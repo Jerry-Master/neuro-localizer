@@ -1,0 +1,223 @@
+import { Camera, ChevronLeft, Ellipsis, Languages, ListChecks, Mic, PencilLine } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { SECTIONS } from './catalog/catalog'
+import type { Locale } from './catalog/types'
+import { Ctx, type AppCtx } from './app/ctx'
+import { EXAMPLES } from './app/examples'
+import { tr, trn } from './i18n/strings'
+import { blockers, serialize } from './model/exam'
+import { reducer } from './model/store'
+import { emptyState } from './model/types'
+import { validateExam } from './model/validate'
+import { runEngine } from './engine/run'
+import { PhotoCapture, VoiceCapture } from './components/Capture'
+import { FinalCheck } from './components/FinalCheck'
+import { NATURES, ResultCard } from './components/Result'
+import { ReviewBody, ReviewFooter, reviewCounts } from './components/Review'
+import { SectionView } from './components/Section'
+import { Sheet } from './components/Sheet'
+import { ViewerPanel } from './components/Viewer'
+
+type Panel = null | 'voice' | 'photo' | 'review' | 'final'
+const useDesktop = () => {
+  const q = '(min-width: 1100px)'
+  const [d, setD] = useState(() => typeof matchMedia !== 'undefined' && matchMedia(q).matches)
+  useEffect(() => { const m = matchMedia(q); const f = () => setD(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f) }, [])
+  return d
+}
+
+export function App() {
+  const params = new URLSearchParams(location.search)
+  const [l, setL] = useState<Locale>(params.get('lang') === 'en' ? 'en' : 'es')
+  const [state, dispatch] = useReducer(reducer, undefined, emptyState)
+  const [openMore, setOpenMore] = useState<Set<string>>(new Set())
+  const [open, setOpen] = useState<string>('motor')
+  const [panel, setPanel] = useState<Panel>(null)
+  const [result, setResult] = useState<any>(null)
+  const [busy, setBusy] = useState(false)
+  const [engineError, setEngineError] = useState(false)
+  const [problems, setProblems] = useState<string[]>([])
+  const [nature, setNature] = useState('')
+  const [toastMsg, setToastMsg] = useState<string | null>(null)
+  const [menu, setMenu] = useState(false)
+  const [mobileResult, setMobileResult] = useState(false)
+  const desktop = useDesktop()
+  const toastT = useRef<number | undefined>(undefined)
+  const t = (k: Parameters<typeof tr>[0], p?: Record<string, string | number>) => tr(k, l, p)
+
+  useEffect(() => { document.documentElement.lang = l }, [l])
+  const toast = useCallback((m: string) => { setToastMsg(m); window.clearTimeout(toastT.current); toastT.current = window.setTimeout(() => setToastMsg(null), 2000) }, [])
+  const toggleMore = useCallback((id: string, on?: boolean) => setOpenMore((s) => {
+    const n = new Set(s); const want = on ?? !n.has(id); if (want) n.add(id); else n.delete(id); return n
+  }), [])
+  const ctx: AppCtx = useMemo(() => ({ l, state, dispatch, toast, openMore, toggleMore }), [l, state, toast, openMore, toggleMore])
+
+  const nFindings = Object.keys(state.entries).length
+  const { unconf } = reviewCounts(state.entries, state.pending.length)
+  const toReview = unconf + state.pending.length
+  const blocked = blockers(state).length > 0
+
+  // Demo hooks for screenshots / examples: ?example=<case>&review=<text>
+  useEffect(() => {
+    const ex = params.get('example'); const rv = params.get('review'); const go = params.get('localize')
+    ;(async () => {
+      if (ex) { const e = EXAMPLES.find((x) => x.id === ex); if (e) dispatch({ type: 'load', exam: await e.load() }) }
+      if (go && ex) setTimeout(() => document.getElementById('nl-localize-direct')?.click(), 50)
+      if (rv) setPanel('voice')
+    })()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const localize = async () => {
+    setEngineError(false); setProblems([])
+    let exam: any
+    try { exam = serialize(state, { locale: l }) } catch { setPanel('final'); return }
+    const v = validateExam(exam, l)
+    if (!v.ok) { console.error('[NeuroUI] validación', v.raw); setProblems(v.problems); setPanel('final'); return }
+    setBusy(true)
+    try {
+      const out = await runEngine(exam)
+      setResult(out); setPanel(null); setNature('')
+      if (!desktop) setMobileResult(true)
+    } catch (e) { console.error('[NeuroUI] motor', e); setEngineError(true) } finally { setBusy(false) }
+  }
+
+  const lesionType = NATURES.find((n) => n.id === nature)?.viewer
+  const payload = result?.highlight ?? null
+  const reviewSubtitle = trn('review.subtitle', toReview, l, { pending: state.pending.length })
+
+  const header = (
+    <header className="nl-header">
+      {!desktop && mobileResult
+        ? <button type="button" className="nl-btn nl-btn-tertiary" onClick={() => setMobileResult(false)}><ChevronLeft size={20} aria-hidden="true" />{t('common.action.edit')}</button>
+        : <div className="nl-brand"><span className="nl-brand-title">{t('app.title')}</span><span className="nl-brand-sub">{t('app.subtitle')}</span></div>}
+      <div className="nl-header-actions">
+        {desktop && <>
+          <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('voice')}><Mic size={18} aria-hidden="true" />{t('input.voice')}</button>
+          <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('photo')}><Camera size={18} aria-hidden="true" />{t('input.photo')}</button>
+        </>}
+        <button type="button" className="nl-icon-btn" onClick={() => setL(l === 'es' ? 'en' : 'es')} aria-label={t('app.lang')} title={t('app.lang')}><Languages size={20} /></button>
+        <span className="nl-menu">
+          <button type="button" className="nl-icon-btn" aria-label={t('app.menu')} aria-expanded={menu} onClick={() => setMenu((m) => !m)}><Ellipsis size={22} /></button>
+          {menu && (
+            <span className="nl-menu-pop nl-menu-right" role="menu">
+              <span className="nl-menu-title">{t('app.examples')}</span>
+              {EXAMPLES.map((e) => (
+                <button key={e.id} type="button" role="menuitem" onClick={async () => { dispatch({ type: 'load', exam: await e.load() }); setResult(null); setMenu(false); setMobileResult(false) }}>{e.name![l]}</button>
+              ))}
+              <hr />
+              <button type="button" role="menuitem" onClick={() => { if (!nFindings || confirm(t('app.newExamConfirm'))) { dispatch({ type: 'reset' }); setResult(null); setMobileResult(false) } setMenu(false) }}>{t('app.newExam')}</button>
+            </span>
+          )}
+        </span>
+      </div>
+    </header>
+  )
+
+  const inputBar = (
+    <div className="nl-inputs" role="group" aria-label={t('input.title')}>
+      <button type="button" className="nl-input-btn" onClick={() => setPanel('voice')}><Mic size={22} aria-hidden="true" />{t('input.voice')}</button>
+      <button type="button" className="nl-input-btn" onClick={() => setPanel('photo')}><Camera size={22} aria-hidden="true" />{t('input.photo')}</button>
+      <button type="button" className="nl-input-btn" onClick={() => document.querySelector('.nl-section')?.scrollIntoView({ behavior: 'smooth' })}><PencilLine size={22} aria-hidden="true" />{t('input.manual')}</button>
+    </div>
+  )
+
+  const form = (
+    <div className="nl-form">
+      {!desktop && inputBar}
+      {nFindings === 0 && <p className="nl-empty">{t('copy.empty.findings')}</p>}
+      {toReview > 0 && (
+        <button type="button" className="nl-review-banner" onClick={() => setPanel('review')}>
+          <ListChecks size={20} aria-hidden="true" />{trn('actionbar.pending', toReview, l)}<span className="nl-review-banner-cta">{t('actionbar.review')}</span>
+        </button>
+      )}
+      <div className="nl-sections">
+        {SECTIONS.map((s) => <SectionView key={s.id} sec={s} desktop={desktop} open={open === s.id} onToggle={() => setOpen(open === s.id ? '' : s.id)} />)}
+      </div>
+    </div>
+  )
+
+  const resultBlock = result ? <ResultCard out={result} nature={nature} setNature={setNature} /> : <p className="nl-empty">{t('copy.empty.result')}</p>
+
+  const localizeBtn = (
+    <button type="button" className="nl-btn nl-btn-primary nl-localize" disabled={busy || nFindings === 0} onClick={() => setPanel('final')}>
+      {busy ? t('copy.loading.localize') : t('common.action.localize')}
+    </button>
+  )
+
+  const reviewSheet = panel === 'review' && (
+    <Sheet title={t('review.title')} subtitle={reviewSubtitle} onClose={() => setPanel(null)} tall footer={<ReviewFooter onKeep={() => setPanel(null)} />}>
+      <ReviewBody />
+    </Sheet>
+  )
+
+  return (
+    <Ctx.Provider value={ctx}>
+      <div className={`nl-app${desktop ? ' is-desktop' : ' is-mobile'}`}>
+        {header}
+        {desktop ? (
+          <main className="nl-main">
+            <div className="nl-col-form">{form}</div>
+            <aside className="nl-col-side" aria-label={t('result.heading')}>
+              {panel === 'review' ? (
+                <div className="nl-sidepanel">
+                  <div className="nl-sidepanel-head"><h2>{t('review.title')}</h2><p className="nl-muted">{reviewSubtitle}</p></div>
+                  <div className="nl-sidepanel-body"><ReviewBody /></div>
+                  <div className="nl-sidepanel-foot"><ReviewFooter onKeep={() => setPanel(null)} /></div>
+                </div>
+              ) : (
+                <>
+                  <ViewerPanel payload={payload} lesionType={lesionType} />
+                  <div className="nl-side-scroll">{engineError && <p className="nl-notice nl-notice-warn" role="alert">{t('copy.error.engine')}</p>}{resultBlock}</div>
+                  <div className="nl-side-foot">
+                    <span className="nl-muted nl-small">{trn('actionbar.progress', nFindings, l)}</span>
+                    {localizeBtn}
+                  </div>
+                </>
+              )}
+            </aside>
+          </main>
+        ) : mobileResult && result ? (
+          <main className="nl-main-mobile nl-result-screen">
+            <ViewerPanel payload={payload} lesionType={lesionType} compact />
+            {resultBlock}
+          </main>
+        ) : (
+          <main className="nl-main-mobile">{form}</main>
+        )}
+        {!desktop && !(mobileResult && result) && (
+          <div className="nl-actionbar">
+            <div className="nl-actionbar-info">
+              <span>{trn('actionbar.progress', nFindings, l)}</span>
+              {toReview > 0 && <button type="button" className="nl-link" onClick={() => setPanel('review')}>{t('section.pending', { count: toReview })}</button>}
+            </div>
+            {localizeBtn}
+          </div>
+        )}
+        {reviewSheet && !desktop && reviewSheet}
+        {panel === 'voice' && (
+          <Sheet title={t('voice.title')} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
+            <VoiceCapture initialText={params.get('review') ?? ''} onDone={() => setPanel('review')} />
+          </Sheet>
+        )}
+        {panel === 'photo' && (
+          <Sheet title={t('photo.title')} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
+            <PhotoCapture onDone={() => setPanel('review')} />
+          </Sheet>
+        )}
+        {panel === 'final' && (
+          <Sheet title={t('final.title')} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'} tall
+            footer={<>
+              {toReview > 0 && <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('review')}>{t('actionbar.review')}</button>}
+              <button type="button" className="nl-btn nl-btn-primary nl-grow" disabled={blocked || busy} onClick={localize}>{busy ? t('copy.loading.localize') : t('final.go')}</button>
+            </>}>
+            <FinalCheck problems={problems} />
+            {engineError && <p className="nl-notice nl-notice-warn" role="alert">{t('copy.error.engine')}</p>}
+          </Sheet>
+        )}
+        <button id="nl-localize-direct" type="button" hidden onClick={localize} />
+        {toastMsg && <div className="nl-toast" role="status">{toastMsg}</div>}
+      </div>
+    </Ctx.Provider>
+  )
+}

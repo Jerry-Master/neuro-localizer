@@ -1,0 +1,100 @@
+// Form state ⇄ exam JSON (schema 0.2.0). The form is the only source of what is sent.
+import { allLeaves, COMPOUNDS, lookupLeaf, SCHEMA_VERSION, UI_VERSION } from '../catalog/catalog'
+import type { Locale, Txt } from '../catalog/types'
+import { t } from '../catalog/values'
+import { flatten, setAt } from './pointer'
+import type { Entry, ExamState, Source } from './types'
+
+const method = (s: Source): 'voice' | 'ocr' | 'form' => (s === 'voice' || s === 'ocr' ? s : 'form')
+
+export interface SerializeOpts { locale: Locale; examId?: string; createdAt?: string }
+
+/** Builds the exam payload from confirmed entries. Throws if anything is unconfirmed or pending. */
+export function serialize(state: ExamState, o: SerializeOpts): any {
+  const entries = Object.entries(state.entries)
+  if (entries.some(([, e]) => !e.ok) || state.pending.length) throw new Error('unconfirmed findings')
+  const exam: any = { schema_version: SCHEMA_VERSION, meta: {} }
+  const provenance: Record<string, string> = {}
+  const methods = new Set<string>()
+  // Clinical (catalog) order, deterministic.
+  const order = new Map(allLeaves().map((p, i) => [p, i]))
+  for (const [ptr, e] of entries.sort(([a], [b]) => (order.get(a) ?? 1e9) - (order.get(b) ?? 1e9))) {
+    setAt(exam, ptr, e.v)
+    provenance[ptr] = method(e.src)
+    methods.add(method(e.src))
+  }
+  // A recorded sensory level always travels with its convention (default ASIA: last normal segment).
+  if (exam.sensory?.level && !exam.sensory.level_convention) exam.sensory.level_convention = 'last_normal'
+  const meta = exam.meta
+  exam.meta = {
+    exam_id: o.examId ?? `ex-${Date.now().toString(36)}`,
+    created_at: o.createdAt ?? new Date().toISOString(),
+    locale: o.locale,
+    ui_version: UI_VERSION,
+    input_methods: methods.size ? [...methods].sort() : ['form'],
+    confirmed_by_user: true,
+    provenance,
+    ...meta,
+  }
+  return exam
+}
+
+/** Loads an exam (e.g. an example case) into form entries. Returns unknown leaves (not representable). */
+export function deserialize(exam: any, src: Source = 'form', ok = true): { entries: Record<string, Entry>; unknown: string[] } {
+  const entries: Record<string, Entry> = {}
+  const unknown: string[] = []
+  const prov = exam?.meta?.provenance ?? {}
+  for (const [ptr, v] of flatten(exam)) {
+    if (ptr === '/schema_version' || (ptr.startsWith('/meta/') && !['/meta/handedness', '/meta/nihss'].includes(ptr))) continue
+    if (!lookupLeaf(ptr)) { unknown.push(ptr); continue }
+    const p = prov[ptr]
+    entries[ptr] = { v: v as any, src: p === 'voice' || p === 'ocr' ? p : src, ok }
+  }
+  return { entries, unknown }
+}
+
+export interface Blocker { kind: 'unconfirmed' | 'pending' | 'incomplete'; text: Txt; ptr?: string }
+
+/** Everything that must be resolved before the exam can be sent. */
+export function blockers(state: ExamState): Blocker[] {
+  const out: Blocker[] = []
+  const unconf = Object.values(state.entries).filter((e) => !e.ok).length
+  if (unconf) out.push({ kind: 'unconfirmed', text: unconf === 1 ? t('1 hallazgo sin confirmar', '1 unconfirmed finding') : t(`${unconf} hallazgos sin confirmar`, `${unconf} unconfirmed findings`) })
+  const np = state.pending.length
+  if (np) out.push({ kind: 'pending', text: np === 1 ? t('1 hallazgo por revisar', '1 finding to review') : t(`${np} hallazgos por revisar`, `${np} findings to review`) })
+  const keys = Object.keys(state.entries)
+  for (const c of COMPOUNDS) {
+    for (const side of c.base.includes('{S}') ? (['L', 'R'] as const) : [undefined]) {
+      const base = side ? c.base.replace('{S}', side) : c.base
+      if (!keys.some((k) => k.startsWith(base + '/'))) continue
+      for (const r of c.required) if (!state.entries[`${base}/${r}`]) {
+        const sideTxt = side ? (side === 'R' ? t(' (lado derecho)', ' (right side)') : t(' (lado izquierdo)', ' (left side)')) : t('', '')
+        out.push({ kind: 'incomplete', ptr: `${base}/${r}`, text: t(`${c.label.es}${sideTxt.es}: falta completar`, `${c.label.en}${sideTxt.en}: incomplete`) })
+        break
+      }
+    }
+  }
+  const vf = state.entries['/cranial_nerves/II/visual_fields/pattern']?.v
+  if (typeof vf === 'string') {
+    if (vf.startsWith('homonymous') && !state.entries['/cranial_nerves/II/visual_fields/hemifield'])
+      out.push({ kind: 'incomplete', ptr: '/cranial_nerves/II/visual_fields/hemifield', text: t('Campos visuales: indica el hemicampo afectado', 'Visual fields: choose the affected hemifield') })
+    if (['monocular_loss', 'central_scotoma', 'altitudinal_superior', 'altitudinal_inferior'].includes(vf) && !state.entries['/cranial_nerves/II/visual_fields/eye'])
+      out.push({ kind: 'incomplete', ptr: '/cranial_nerves/II/visual_fields/eye', text: t('Campos visuales: indica el ojo afectado', 'Visual fields: choose the affected eye') })
+  }
+  return out
+}
+
+/** Non-blocking plausibility notes (03 §6.3). */
+export function softWarnings(state: ExamState): Txt[] {
+  const out: Txt[] = []
+  const v = (p: string) => state.entries[p]?.v
+  for (const s of ['L', 'R'] as const) {
+    const sideTxt = s === 'R' ? t('lado derecho', 'right side') : t('lado izquierdo', 'left side')
+    const clash = (clonus: string, dtr: string) => v(clonus) === 'sustained' && ['0', '1+'].includes(String(v(dtr)))
+    if (clash(`/reflexes/clonus/ankle/${s}/state`, `/reflexes/deep_tendon/achilles/${s}`) || clash(`/reflexes/clonus/patellar/${s}/state`, `/reflexes/deep_tendon/patellar/${s}`))
+      out.push(t(`Clonus sostenido con reflejo 0–1+ en el mismo lado (${sideTxt.es}): revisa ambos datos.`, `Sustained clonus with a 0–1+ reflex on the same side (${sideTxt.en}): check both findings.`))
+  }
+  return out
+}
+
+export const KNOWN_LEAVES = allLeaves

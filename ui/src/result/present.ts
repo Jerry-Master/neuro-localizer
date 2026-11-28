@@ -1,0 +1,237 @@
+// Turns the engine output (contract 0.2.1) into clinical copy: title, location, territory, reasoning (templates
+// T01–T18, medical-review §2.4, re-rendered from template_id + params), scale, notices. Never shows IDs, rule
+// codes, scores, UMN/LMN, or raw side codes.
+import { NERVE_LABELS } from '../catalog/catalog'
+import type { Locale } from '../catalog/types'
+import { adj, hacia, lado, relation } from '../i18n/side'
+import { tr } from '../i18n/strings'
+import { pointerLabel } from '../model/format'
+
+type P = Record<string, any>
+type Tpl = (p: P, l: Locale, ctx: Ctx) => string | null
+interface Ctx { chain: any[] }
+
+const APHASIA: Record<string, { es: string; en: string }> = {
+  broca: { es: 'de Broca', en: "Broca's" }, wernicke: { es: 'de Wernicke', en: "Wernicke's" }, global: { es: 'global', en: 'global' },
+  conduction: { es: 'de conducción', en: 'conduction' }, transcortical_motor: { es: 'transcortical motora', en: 'transcortical motor' },
+  transcortical_sensory: { es: 'transcortical sensitiva', en: 'transcortical sensory' }, anomic: { es: 'anómica', en: 'anomic' },
+  mixed_transcortical: { es: 'transcortical mixta', en: 'mixed transcortical' },
+}
+const nerveName = (id: string, l: Locale) => NERVE_LABELS[id]?.[l] ?? ''
+const list = (xs: string[], l: Locale) => {
+  const a = xs.filter(Boolean)
+  if (a.length <= 1) return a.join('')
+  return `${a.slice(0, -1).join(', ')} ${l === 'es' ? 'y' : 'and'} ${a[a.length - 1]}`
+}
+const roots = (s: unknown) => String(s ?? '').split(',').map((x) => x.trim()).filter((x) => /^[CTLS]\d|^Co/.test(x))
+
+/** Side of the hemiparesis in the chain (for T15a/b). */
+const paresisSide = (ctx: Ctx) => ctx.chain.find((s) => /^drv\.(mot\.00[2-5]|umn\.00[12])$/.test(s.template_id) && (s.params?.side === 'L' || s.params?.side === 'R'))?.params.side
+
+const ES: Record<string, Tpl> = {
+  'drv.umn.001': (p, l) => `Debilidad en el ${lado(p.side, l)} con signos de primera motoneurona.`,
+  'drv.umn.002': (p, l) => `Debilidad en el ${lado(p.side, l)} sin signos de primera motoneurona (plantar no extensor): por sí sola no permite localizar.`,
+  'drv.lmn.001': (p, l) => `Debilidad en el ${lado(p.side, l)} con signos de segunda motoneurona (reflejos disminuidos o abolidos, atrofia, fasciculaciones o hipotonía).`,
+  'drv.mot.000': () => 'Fuerza normal en los cuatro miembros y plantares no extensores: sin signos de afectación piramidal.',
+  'drv.mot.002': (p, l) => p.face
+    ? `Hemiparesia braquiofacial ${adj(p.side, 'f', l)}: están más afectados la cara y el brazo que la pierna (fuerza distal media: brazo ${p.arm_mean}, pierna ${p.leg_mean}).`
+    : `Hemiparesia ${adj(p.side, 'f', l)} de predominio braquial: el brazo está más afectado que la pierna (fuerza distal media: brazo ${p.arm_mean}, pierna ${p.leg_mean}).`,
+  'drv.mot.003': (p, l) => `Hemiparesia ${adj(p.side, 'f', l)} de predominio crural: la pierna está más afectada que el brazo${p.leg_mean !== undefined ? ` (fuerza distal media: pierna ${p.leg_mean}, brazo ${p.arm_mean})` : ''}.`,
+  'drv.mot.004': (p, l) => `Monoparesia crural ${adj(p.side, 'f', l)}, con los brazos y la otra pierna normales.`,
+  'drv.mot.005': (p, l) => `Hemiparesia ${adj(p.side, 'f', l)} proporcionada: cara, brazo y pierna afectados de forma parecida.`,
+  'drv.sen.001': (p) => `Nivel sensitivo en ${p.level}: primer segmento alterado con los inferiores también alterados. El segmento medular no coincide con la vértebra.`,
+  'drv.sen.004': () => 'Hipoestesia termoalgésica con vibración y posición normales: disociación espinotalámica.',
+  'drv.sen.005': (p, l) => `Hipoestesia termoalgésica en la cara ${adj(p.side, 'f', l)} y en el hemicuerpo ${adj(p.opposite_side, 'm', l)}: patrón cruzado (alterno).`,
+  'drv.sen.006': (p, l) => `Afectación de los cordones posteriores del ${lado(p.side, l)} (nivel ${p.dc_level}) y de la vía espinotalámica del ${lado(p.opposite_side, l)} (nivel ${p.stt_level}): disociación de hemimédula.`,
+  'drv.ctx.001': (p) => `Afasia ${APHASIA[p.type]?.es ?? ''}: se atribuye al hemisferio dominante para el lenguaje.`.replace('Afasia :', 'Afasia:'),
+  'drv.ctx.002': (p, l, ctx) => {
+    const ps = paresisSide(ctx)
+    if (ps && ps !== p.toward) return `Desviación conjugada de la mirada ${hacia(p.toward, l)}, en sentido contrario a la hemiparesia: patrón hemisférico (la mirada se dirige hacia la lesión).`
+    if (ps && ps === p.toward) return `Desviación conjugada de la mirada ${hacia(p.toward, l)}, hacia el mismo lado que la hemiparesia: orienta a protuberancia o tálamo (la mirada se aparta de la lesión).`
+    return `Desviación conjugada de la mirada ${hacia(p.toward, l)}.`
+  },
+  'drv.aut.001': (p, l) => `Ptosis parcial y miosis en el ojo ${adj(p.side, 'm', l)}: síndrome de Horner ${adj(p.side, 'm', l)}; por sí solo no localiza (vía simpática ipsilateral).`,
+  'drv.cn.010': (p, l) => `Paladar asimétrico, más débil en el ${lado(p.side, l)}, con disfagia o disfonía: afectación de los pares IX y X del ${lado(p.side, l)} (núcleo ambiguo o nervio).`,
+  'drv.crb.001': (p, l) => `Ataxia de los miembros del ${lado(p.side, l)} con fuerza y sensibilidad profunda conservadas: orienta a cerebelo o pedúnculo cerebeloso ipsilateral.`,
+  'drv.pn.010': (p, l) => `Debilidad de dorsiflexión, extensión del dedo gordo y eversión, con inversión algo mejor y flexión plantar normal: patrón del nervio peroneo común ${adj(p.side, 'm', l)}.`,
+  'drv.pn.011': (p, l) => `Alteración sensitiva del ${lado(p.side, l)} limitada al territorio de: ${list(String(p.nerves ?? '').split(',').map((n) => nerveName(n.trim(), l)), l)}.`,
+  'drv.pn.020': (p, l) => `Debilidad del abductor corto del pulgar o hipoestesia de los dedos I a III de la mano ${adj(p.side, 'f', l)}, con el nervio cubital indemne: patrón del nervio mediano distal.`,
+  'drv.pn.030': (p, l) => `Debilidad de interóseos o del abductor del meñique, o hipoestesia cubital de la mano ${adj(p.side, 'f', l)}, con el nervio mediano indemne: patrón cubital.`,
+  'drv.pn.040': (p, l) => `Caída de la muñeca y de los dedos de la mano ${adj(p.side, 'f', l)} (extensores débiles).`,
+  'drv.rad.005': (p, l) => `Hay debilidad en ${p.affected} músculos de nervios distintos con la raíz ${p.root} en común y músculos de raíces vecinas mejor conservados: es compatible con afectación de la raíz ${p.root} ${adj(p.side, 'f', l)}. Un único nervio periférico no lo explicaría.`,
+  'drv.rad.006': (p, l) => `Alteración sensitiva limitada al dermatoma ${p.root} del ${lado(p.side, l)}.`,
+  'drv.rad.007': (p, l) => `Debilidad en músculos de ${p.nerves} nervios distintos con raíz común (${list(roots(p.roots), l)}): compatible con afectación de raíz o de plexo.`,
+  'drv.rad.008': (p, l) => `Debilidad de segunda motoneurona en miotomas no contiguos de las piernas (${list(roots(p.roots), l)}): patrón polirradicular.`,
+  'drv.sac.001': () => 'Hipoestesia en silla de montar (S3–S5).',
+  'drv.sac.002': () => 'Disfunción de esfínteres o reflejos sacros (anal o bulbocavernoso) abolidos.',
+}
+const EN: Record<string, Tpl> = {
+  'drv.umn.001': (p, l) => `Weakness on the ${lado(p.side, l)} with upper motor neuron signs.`,
+  'drv.umn.002': (p, l) => `Weakness on the ${lado(p.side, l)} without upper motor neuron signs (plantar not extensor): not localizing by itself.`,
+  'drv.lmn.001': (p, l) => `Weakness on the ${lado(p.side, l)} with lower motor neuron signs (reduced or absent reflexes, atrophy, fasciculations or hypotonia).`,
+  'drv.mot.000': () => 'Normal strength in all four limbs and non-extensor plantars: no signs of pyramidal involvement.',
+  'drv.mot.002': (p, l) => `${p.face ? 'Faciobrachial hemiparesis' : 'Arm-predominant hemiparesis'} on the ${lado(p.side, l)} (mean distal strength: arm ${p.arm_mean}, leg ${p.leg_mean}).`,
+  'drv.mot.003': (p, l) => `Leg-predominant hemiparesis on the ${lado(p.side, l)}.`,
+  'drv.mot.004': (p, l) => `Crural monoparesis on the ${lado(p.side, l)}, with normal arms and other leg.`,
+  'drv.mot.005': (p, l) => `Proportionate hemiparesis on the ${lado(p.side, l)}: face, arm and leg similarly affected.`,
+  'drv.sen.001': (p) => `Sensory level at ${p.level}: first altered segment with the lower ones also altered. The cord segment does not match the vertebra.`,
+  'drv.sen.004': () => 'Pain and temperature loss with normal vibration and position: spinothalamic dissociation.',
+  'drv.sen.005': (p, l) => `Pain and temperature loss on the ${adj(p.side, 'f', l)} face and the ${adj(p.opposite_side, 'm', l)} body: crossed (alternating) pattern.`,
+  'drv.sen.006': (p, l) => `Posterior column involvement on the ${lado(p.side, l)} (level ${p.dc_level}) and spinothalamic involvement on the ${lado(p.opposite_side, l)} (level ${p.stt_level}): hemicord dissociation.`,
+  'drv.ctx.001': (p) => `${APHASIA[p.type]?.en ?? ''} aphasia: attributed to the language-dominant hemisphere.`.trim(),
+  'drv.ctx.002': (p, l, ctx) => {
+    const ps = paresisSide(ctx)
+    if (ps && ps !== p.toward) return `Conjugate gaze deviation ${hacia(p.toward, l)}, away from the hemiparesis: hemispheric pattern (the eyes look towards the lesion).`
+    if (ps && ps === p.toward) return `Conjugate gaze deviation ${hacia(p.toward, l)}, towards the hemiparesis: suggests pons or thalamus.`
+    return `Conjugate gaze deviation ${hacia(p.toward, l)}.`
+  },
+  'drv.aut.001': (p, l) => `Partial ptosis and miosis of the ${adj(p.side, 'm', l)} eye: ${adj(p.side, 'm', l)} Horner syndrome; not localizing by itself.`,
+  'drv.crb.001': (p, l) => `Limb ataxia on the ${lado(p.side, l)} with preserved strength and deep sensation: suggests ipsilateral cerebellum or cerebellar peduncle.`,
+  'drv.pn.010': (p, l) => `Weak dorsiflexion, hallux extension and eversion with better inversion and normal plantar flexion: ${adj(p.side, 'm', l)} common peroneal nerve pattern.`,
+  'drv.pn.040': (p, l) => `Wrist and finger drop of the ${adj(p.side, 'f', l)} hand (weak extensors).`,
+  'drv.rad.005': (p, l) => `Weakness in ${p.affected} muscles of different nerves sharing root ${p.root}, with neighbouring roots better preserved: compatible with involvement of the ${adj(p.side, 'f', l)} ${p.root} root.`,
+  'drv.rad.006': (p, l) => `Sensory change limited to the ${p.root} dermatome on the ${lado(p.side, l)}.`,
+}
+
+const HIDDEN = /^(nrm|rnk)\./
+/** Sanitizes engine free text when no UI template exists: no IDs, no UMN/LMN, sides spelled out. */
+export function sanitize(text: string, l: Locale): string {
+  let s = String(text ?? '')
+  s = s.replace(/\s*Discriminadores?:.*$/s, '').replace(/\s*Discriminators?:.*$/s, '')
+  s = s.replace(/\(([^()]*?)(prior|recalculado por el motor)[^()]*\)/g, '').replace(/\bprior\b/g, l === 'es' ? 'frecuencia' : 'frequency')
+  s = s.replace(/\bUMN\b/g, l === 'es' ? 'primera motoneurona' : 'upper motor neuron').replace(/\bLMN\b/g, l === 'es' ? 'segunda motoneurona' : 'lower motor neuron')
+  s = s.replace(/\bclono\b/g, 'clonus').replace(/\bfuerte\(s\)/g, '')
+  s = s.replace(/\bn\. (glúteo|tibial|mediano|cubital|radial|peroneo|ciático|femoral|obturador|axilar|musculocutáneo)\b/g, 'nervio $1')
+  s = s.replace(/\bn\. ([a-z_]+)\b/g, (m, id) => nerveName(`n.${id}`, l) || m)
+  s = s.replace(/\b(ACM|ACA|ACP|PICA|AICA|SCA|ACoP|ACI)\s+(izq|der)\./g, (_m, a, sd) => `${a} ${sd === 'izq' ? 'izquierda' : 'derecha'}`)
+  s = s.replace(/\b[Nn]\. ([a-záéíóú]+(?: [a-záéíóú]+)?) (izq|der)\./g, (_m, n, sd) => `nervio ${n} ${sd === 'izq' ? 'izquierdo' : 'derecho'}`)
+  s = s.replace(/\b(izq|der)\.(?=\s|$|[,;:)])/g, (_m, sd) => (sd === 'izq' ? '(lado izquierdo)' : '(lado derecho)'))
+  s = s.replace(/\s{2,}/g, ' ').replace(/\s+([.,;:])/g, '$1').trim()
+  return s
+}
+
+export function renderStep(step: any, l: Locale, chain: any[]): string | null {
+  if (!step || HIDDEN.test(step.template_id ?? '')) return null
+  const tpl = (l === 'es' ? ES : EN)[step.template_id]
+  const out = tpl?.(step.params ?? {}, l, { chain })
+  if (out) return out
+  if (l === 'en') return null // engine fallback text is Spanish-only in places; better silent than mixed
+  return sanitize(step.text, l)
+}
+
+/** Scale (MedBot §2.5 ⚑): rank 1 and any within 0.10 = Más; others ≥ 0.15 = También; < 0.15 = Menos. */
+export type Scale = 'most' | 'also' | 'less'
+export function scaleOf(h: any, hyps: any[]): Scale {
+  const top = hyps[0]?.confidence ?? 0
+  if (h === hyps[0] || top - (h.confidence ?? 0) <= 0.1) return 'most'
+  return (h.confidence ?? 0) >= 0.15 ? 'also' : 'less'
+}
+
+const LEVEL_TITLE: Record<string, { es: string; en: string; g: 'm' | 'f' }> = {
+  cortex: { es: 'Afectación cortical', en: 'Cortical involvement', g: 'f' },
+  subcortical: { es: 'Afectación subcortical', en: 'Subcortical involvement', g: 'f' },
+  brainstem: { es: 'Afectación del tronco del encéfalo', en: 'Brainstem involvement', g: 'm' },
+  cerebellum: { es: 'Afectación cerebelosa', en: 'Cerebellar involvement', g: 'f' },
+  spinal_cord: { es: 'Afectación medular', en: 'Spinal cord involvement', g: 'f' },
+  root: { es: 'Afectación radicular', en: 'Root involvement', g: 'f' },
+  plexus: { es: 'Afectación del plexo', en: 'Plexus involvement', g: 'm' },
+  peripheral_nerve: { es: 'Afectación de nervio periférico', en: 'Peripheral nerve involvement', g: 'm' },
+  muscle: { es: 'Afectación muscular', en: 'Muscle involvement', g: 'f' },
+  nmj: { es: 'Afectación de la unión neuromuscular', en: 'Neuromuscular junction involvement', g: 'f' },
+}
+/** Clinical title in one sentence, side as a full word: «Afectación cortical izquierda». */
+export function hypothesisTitle(h: any, l: Locale): string {
+  const lt = LEVEL_TITLE[h.level]
+  if (!lt) return structureName(h, l)
+  const side = h.side
+  if (side === 'L' || side === 'R') {
+    if (lt.g === 'f' && l === 'es') return `${lt.es} ${adj(side, 'f', l)}`
+    return l === 'es' ? `${lt.es} (${lado(side, l)})` : `${lt.en} (${lado(side, l)})`
+  }
+  if (side === 'bilateral') return l === 'es' ? `${lt.es} bilateral` : `Bilateral ${lt.en.toLowerCase()}`
+  if (side === 'midline') return l === 'es' ? `${lt.es} (línea media)` : `${lt.en} (midline)`
+  return lt[l]
+}
+export const structureName = (h: any, l: Locale) => sanitize(h.structure?.label ?? '', l)
+export function territoryName(h: any, l: Locale): string | null {
+  const lab = h.vascular_territory?.label
+  if (!lab) return null
+  return sanitize(String(lab).split(' — ')[0], l)
+}
+
+/** Ipsilateral/contralateral sentence computed from finding sides (derive steps) and the lesion side. */
+export function lateralitySentence(h: any, chain: any[], l: Locale): string | null {
+  const lesion = h.side
+  if (lesion !== 'L' && lesion !== 'R') return null
+  const sides = new Set<string>()
+  for (const s of chain) {
+    if (s.stage !== 'derive') continue
+    const sd = s.params?.body_side ?? s.params?.side
+    if (sd === 'L' || sd === 'R') sides.add(sd)
+    if (s.template_id === 'drv.sen.005' || s.template_id === 'drv.sen.006') { sides.add('L'); sides.add('R') }
+  }
+  if (!sides.size) return null
+  const other = lesion === 'L' ? 'R' : 'L'
+  const rels = [...sides].map((sd) => relation(sd, lesion))
+  if (rels.includes('ipsi') && rels.includes('contra')) return tr('result.lesionSideMixed', l, { side: lado(lesion, l), side2: lado(lesion, l), other: lado(other, l) })
+  if (rels.includes('contra')) return tr('result.lesionSide', l, { side: lado(lesion, l), other: lado(other, l) })
+  return tr('result.lesionSideIpsi', l, { side: lado(lesion, l) })
+}
+
+/** 3–5 clinical sentences for the leading hypothesis (no numbering, no IDs). */
+export function reasoningFor(h: any, out: any, l: Locale): string[] {
+  const chain: any[] = out.reasoning_chain ?? []
+  // Derived signs describe this patient's findings (shared by all hypotheses); localize steps are summarized below.
+  const derive = chain.filter((s) => s.stage === 'derive')
+  const lines = derive.map((s) => renderStep(s, l, chain)).filter((x): x is string => !!x).slice(0, 4)
+  const nm = structureName(h, l)
+  lines.push(tr('result.compatible', l, { name: /^[A-ZÁÉÍÓÚ][a-záéíóúñ]/.test(nm) ? nm[0].toLowerCase() + nm.slice(1) : nm }))
+  const lat = lateralitySentence(h, chain, l)
+  if (lat) lines.push(lat)
+  const terr = territoryName(h, l)
+  if (terr) lines.push(tr('result.territoryText', l, { name: terr }))
+  return lines
+}
+
+const labelList = (ptrs: string[] | undefined, l: Locale) => [...new Set((ptrs ?? []).map((p) => pointerLabel(p, l)).filter(Boolean))].join(', ')
+export const notExplained = (h: any, l: Locale) => labelList(h.unexplained, l)
+export const against = (h: any, l: Locale) => labelList(h.contradicting, l)
+export const suggestions = (out: any, l: Locale) => labelList((out.suggested_exams ?? []).map((s: any) => s.pointer), l)
+
+const WARN: Record<string, { es: string; en: string }> = {
+  ASSUMPTION_LEFT_LANGUAGE_DOMINANCE: { es: 'No se indicó la dominancia manual ni del lenguaje: se asume el hemisferio izquierdo.', en: 'Hand and language dominance were not indicated: the left hemisphere is assumed.' },
+  CROSSED_APHASIA: { es: 'Afasia con hemiparesia ipsilateral al hemisferio dominante: infrecuente; valora lesión bilateral u otra.', en: 'Aphasia with hemiparesis ipsilateral to the dominant hemisphere: uncommon; consider a bilateral or other lesion.' },
+  ACUTE_PHASE_UMN_MAY_BE_FLACCID: { es: 'En la fase aguda, una lesión de primera motoneurona puede cursar con flacidez y sin reflejos; la ausencia de signos piramidales no la descarta.', en: 'In the acute phase, an upper motor neuron lesion may be flaccid and areflexic; absent pyramidal signs do not exclude it.' },
+  SPINAL_SHOCK_POSSIBLE: { es: 'Debilidad flácida y sin reflejos con nivel sensitivo: puede tratarse de shock medular.', en: 'Flaccid, areflexic weakness with a sensory level: this may be spinal shock.' },
+  SEGMENT_NOT_VERTEBRAL: { es: 'El segmento medular no coincide con el nivel vertebral (±1 nivel, variable entre personas).', en: 'The cord segment does not match the vertebral level (±1 level, variable between people).' },
+  SENSORY_ATAXIA_NOT_EXCLUDED: { es: 'Ataxia con propiocepción y vibración no exploradas: no se descarta una ataxia sensitiva.', en: 'Ataxia with proprioception and vibration not examined: sensory ataxia is not excluded.' },
+  MULTIFOCAL_OR_UNEXPLAINED: { es: 'La posibilidad principal deja {n} hallazgos sin explicar: valora una afectación multifocal o difusa.', en: 'The leading possibility leaves {n} findings unexplained: consider multifocal or diffuse involvement.' },
+  NEGLECT_IN_DOMINANT_HEMISPHERE: { es: 'Negligencia con el hemisferio contralateral dominante para el lenguaje: posible, aunque infrecuente.', en: 'Neglect with a language-dominant contralateral hemisphere: possible but uncommon.' },
+}
+export function notices(out: any, l: Locale): string[] {
+  return (out.warnings ?? []).flatMap((w: any) => {
+    const tpl = WARN[w.code]
+    if (!tpl) { if (import.meta.env?.DEV) console.debug('[NeuroUI] aviso sin texto clínico', w.code); return [] }
+    const n = w.params?.n ?? (String(w.text ?? '').match(/deja (\d+)/)?.[1] ?? '')
+    return [tpl[l].replace('{n}', String(n))]
+  })
+}
+
+export interface Presented {
+  status: 'ok' | 'none'
+  low: boolean
+  main?: any
+  others: any[]
+}
+export function present(out: any): Presented {
+  const hyps: any[] = out?.hypotheses ?? []
+  if (!hyps.length || out.status === 'insufficient_data') return { status: 'none', low: false, others: [] }
+  return { status: 'ok', low: out.status === 'low_confidence' || (hyps[0].confidence ?? 1) < 0.5, main: hyps[0], others: hyps.slice(1) }
+}
+
+/** Discriminators (contract 0.2.1): «A favor» / «En contra», never weights or IDs. */
+export function discriminators(h: any, l: Locale): { pro: string[]; con: string[] } {
+  const ds: any[] = h.discriminators ?? []
+  const lab = (d: any) => sanitize(String(d.label ?? ''), l) || labelList(d.findings, l)
+  return { pro: ds.filter((d) => d.weight > 0).map(lab).filter(Boolean), con: ds.filter((d) => d.weight < 0).map(lab).filter(Boolean) }
+}
