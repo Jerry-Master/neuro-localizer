@@ -271,24 +271,8 @@ p { margin: 0; }
 .nl-role-territory { background: var(--nl-sys-territory); }
 .nl-sys-cortex { background: var(--nl-sys-cortex); } .nl-sys-brainstem { background: var(--nl-sys-brainstem); } .nl-sys-spinal { background: var(--nl-sys-spinal); }
 .nl-sys-vessels { background: var(--nl-sys-vessels-art); } .nl-sys-territories { background: var(--nl-sys-territory); } .nl-sys-deep { background: var(--nl-sys-deep); } .nl-sys-pns { background: var(--nl-sys-nerves); }
-.nl-viewer-tools { position: absolute; left: var(--nl-space-2); bottom: var(--nl-space-2); display: flex; gap: var(--nl-space-1); }
-.nl-tool { display: inline-flex; align-items: center; gap: var(--nl-space-1); min-height: var(--nl-hit); min-width: var(--nl-hit); justify-content: center; padding: 0 var(--nl-space-2);
-  border-radius: var(--nl-radius-md); border: 1px solid var(--nl-viewer-label-border); background: var(--nl-viewer-label-bg); color: var(--nl-viewer-label-fg); font-size: var(--nl-text-xs); font-weight: var(--nl-weight-semibold); }
-.nl-tool.is-on { border-color: var(--nl-primary); color: var(--nl-primary); }
-.nl-structures { position: absolute; left: var(--nl-space-2); bottom: calc(var(--nl-hit) + var(--nl-space-3)); width: min(300px, calc(100% - 2 * var(--nl-space-2))); padding: var(--nl-space-3);
-  background: var(--nl-surface); border: 1px solid var(--nl-border); border-radius: var(--nl-radius-md); box-shadow: var(--nl-shadow-2); display: flex; flex-direction: column; gap: var(--nl-space-1); z-index: 2; }
-.nl-structures h3 { font-size: var(--nl-text-sm); font-weight: var(--nl-weight-semibold); margin-bottom: var(--nl-space-1); }
 .nl-switch-row { display: flex; align-items: center; gap: var(--nl-space-2); min-height: 40px; font-size: var(--nl-text-sm); }
 .nl-switch-row input { margin-left: auto; width: 20px; height: 20px; accent-color: var(--nl-primary); }
-.nl-views-wrap { position: relative; }
-.nl-views { display: flex; gap: var(--nl-space-1); padding: var(--nl-space-2); padding-right: 56px; overflow-x: auto; align-items: center; scrollbar-width: none; }
-.nl-views::-webkit-scrollbar { display: none; }
-.nl-views-wrap::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 64px; pointer-events: none; background: linear-gradient(to right, transparent, var(--nl-surface) 80%); transition: opacity var(--nl-dur) var(--nl-ease); }
-.nl-views-wrap.is-end::after, .nl-views-wrap.is-end .nl-views-next { opacity: 0; pointer-events: none; }
-.nl-views-next { position: absolute; z-index: 1; top: 50%; right: var(--nl-space-1); transform: translateY(-50%); width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%;
-  border: 1px solid var(--nl-border-strong); background: var(--nl-surface); color: var(--nl-text); box-shadow: var(--nl-shadow-1); transition: opacity var(--nl-dur) var(--nl-ease); }
-.nl-views-label { font-size: var(--nl-text-xs); color: var(--nl-text-muted); font-weight: var(--nl-weight-semibold); margin-right: var(--nl-space-1); }
-.nl-views .nl-chip { white-space: nowrap; flex-shrink: 0; }
 /* The viewer's own debug-only details never show in this app. */
 .nl-viewer .n3d small { display: none; }
 

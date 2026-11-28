@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.1",
+  "schema_version": "0.2.2",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-010-conus",
   "engine": {
     "version": "0.2.0",
-    "ruleset_version": "0.2.1"
+    "ruleset_version": "0.2.2"
   },
   "status": "localized",
   "derived_signs": [
@@ -126,6 +126,8 @@
         "atlas_id": "sc.conus",
         "label": "Cono medular (S2–Co1)"
       },
+      "compatibility": "most",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.CONUS_MEDULLARIS",
         "label": "Síndrome del cono medular"
@@ -133,7 +135,7 @@
       "vascular_territory": null,
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 25.5,
+      "score": 25,
       "prior": 0,
       "score_breakdown": {
         "explained": 23,
@@ -141,7 +143,7 @@
         "hard": 0,
         "incompatible": 0,
         "soft": 0,
-        "discriminators": 2.5
+        "discriminators": 2
       },
       "discriminators": [
         {
@@ -157,8 +159,8 @@
         },
         {
           "id": "DSC-PATELLAR_KEPT_ACHILLES_LOST",
-          "weight": 1,
-          "label": "rotulianos normales con aquíleo disminuido (patrón sacro/cono)",
+          "weight": 0.5,
+          "label": "rotulianos normales con aquíleo disminuido (patrón sacro/epicono: no separa cono de cola baja)",
           "findings": [
             "/reflexes/deep_tendon/patellar/L",
             "/reflexes/deep_tendon/patellar/R",
@@ -181,7 +183,7 @@
           ]
         }
       ],
-      "confidence": 0.92,
+      "confidence": 0.88,
       "explains": [
         "/motor/groups/ankle_plantarflexion/L",
         "/motor/groups/ankle_plantarflexion/R",
@@ -234,6 +236,8 @@
         "atlas_id": "pns.m.cauda_equina",
         "label": "Cola de caballo"
       },
+      "compatibility": "less",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.CAUDA_EQUINA",
         "label": "Síndrome de cola de caballo"
@@ -264,7 +268,7 @@
           ]
         }
       ],
-      "confidence": 0.08,
+      "confidence": 0.12,
       "explains": [
         "/motor/groups/ankle_plantarflexion/L",
         "/motor/groups/ankle_plantarflexion/R",
@@ -396,7 +400,7 @@
         "side": "L",
         "opposite_side": "R"
       },
-      "text": "Debilidad del lado izquierdo con signos de segunda motoneurona (hipo/arreflexia fiable, atrofia, fasciculaciones o hipotonía).",
+      "text": "Debilidad del lado izquierdo clara con signos de segunda motoneurona (arreflexia o reflejo menor que el del otro lado, atrofia o fasciculaciones; la hipotonía solo apoya).",
       "supporting_findings": [
         "/reflexes/deep_tendon/achilles/L"
       ],
@@ -415,7 +419,7 @@
         "side": "R",
         "opposite_side": "L"
       },
-      "text": "Debilidad del lado derecho con signos de segunda motoneurona (hipo/arreflexia fiable, atrofia, fasciculaciones o hipotonía).",
+      "text": "Debilidad del lado derecho clara con signos de segunda motoneurona (arreflexia o reflejo menor que el del otro lado, atrofia o fasciculaciones; la hipotonía solo apoya).",
       "supporting_findings": [
         "/reflexes/deep_tendon/achilles/R"
       ],
@@ -546,9 +550,9 @@
         "lesion_side": "midline",
         "from": "S2",
         "to": "Co1",
-        "discriminators": "DSC-LEGS_SYMMETRIC:1,DSC-PATELLAR_KEPT_ACHILLES_LOST:1,DSC-SPHINCTER:0.5"
+        "discriminators": "DSC-LEGS_SYMMETRIC:1,DSC-PATELLAR_KEPT_ACHILLES_LOST:0.5,DSC-SPHINCTER:0.5"
       },
-      "text": "Silla de montar + esfínteres/piernas: cono medular (S2–Co1); simétrico, esfínter precoz, rotulianos conservados, puede haber signos de primera motoneurona. A favor: afectación de piernas simétrica; rotulianos normales con aquíleo disminuido (patrón sacro/cono); disfunción esfinteriana/reflejos sacros abolidos.",
+      "text": "Silla de montar + esfínteres/piernas: cono medular (S2–Co1); simétrico, esfínter precoz, rotulianos conservados; signos de primera motoneurona solo si hay afectación del epicono. A favor: afectación de piernas simétrica; rotulianos normales con aquíleo disminuido (patrón sacro/epicono: no separa cono de cola baja); disfunción esfinteriana/reflejos sacros abolidos.",
       "supporting_findings": [
         "/sensory/patterns/saddle",
         "/sensory/regions/pain_temp/S3/L",
@@ -614,7 +618,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-SC-003:25.5:0:0.92,LOC-CE-001:22.5:0.5:0.08"
+        "ranking": "LOC-SC-003:25:0:0.88,LOC-CE-001:22.5:0.5:0.12"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
@@ -637,7 +641,7 @@
         "atlas_id": "sc.conus",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.92,
+        "confidence": 0.88,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -645,7 +649,7 @@
         "atlas_id": "sc.s2.l.onuf",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.92,
+        "confidence": 0.88,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -653,7 +657,7 @@
         "atlas_id": "sc.s2.l.sacral_parasympathetic",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.92,
+        "confidence": 0.88,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -661,7 +665,7 @@
         "atlas_id": "sc.s2.r.onuf",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.92,
+        "confidence": 0.88,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -669,7 +673,7 @@
         "atlas_id": "sc.s2.r.sacral_parasympathetic",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.92,
+        "confidence": 0.88,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -677,7 +681,7 @@
         "atlas_id": "sc.s3.l.onuf",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.92,
+        "confidence": 0.88,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -685,7 +689,7 @@
         "atlas_id": "sc.s3.l.sacral_parasympathetic",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.92,
+        "confidence": 0.88,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -693,7 +697,7 @@
         "atlas_id": "sc.s3.r.onuf",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.92,
+        "confidence": 0.88,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -701,7 +705,7 @@
         "atlas_id": "sc.s3.r.sacral_parasympathetic",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.92,
+        "confidence": 0.88,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -709,7 +713,7 @@
         "atlas_id": "sc.s4.l.onuf",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.92,
+        "confidence": 0.88,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -717,7 +721,7 @@
         "atlas_id": "sc.s4.l.sacral_parasympathetic",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.92,
+        "confidence": 0.88,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -725,7 +729,7 @@
         "atlas_id": "sc.s4.r.onuf",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.92,
+        "confidence": 0.88,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -733,7 +737,7 @@
         "atlas_id": "sc.s4.r.sacral_parasympathetic",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.92,
+        "confidence": 0.88,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -741,7 +745,7 @@
         "atlas_id": "pns.m.cauda_equina",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.08,
+        "confidence": 0.12,
         "hypothesis": "h2",
         "label": "Cola de caballo"
       },
@@ -749,7 +753,7 @@
         "atlas_id": "pns.cauda_equina.l.group",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.08,
+        "confidence": 0.12,
         "hypothesis": "h2",
         "label": "Cola de caballo"
       },
@@ -757,7 +761,7 @@
         "atlas_id": "pns.cauda_equina.r.group",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.08,
+        "confidence": 0.12,
         "hypothesis": "h2",
         "label": "Cola de caballo"
       }
@@ -773,16 +777,25 @@
   "suggested_exams": [],
   "warnings": [
     {
-      "code": "SPINAL_SHOCK_POSSIBLE",
-      "text": "Debilidad flácida y sin reflejos con nivel sensitivo: puede tratarse de shock medular.",
+      "code": "CONUS_CAUDA_IMAGING",
+      "text": "Silla de montar o alteración esfinteriana: la exploración no separa con fiabilidad cono, epicono y cola de caballo; requiere imagen urgente de la columna lumbar y el cono.",
       "pointers": [
-        "/reflexes/deep_tendon/achilles/L",
-        "/reflexes/deep_tendon/achilles/R"
+        "/sensory/patterns/saddle",
+        "/sensory/regions/pain_temp/S3/L",
+        "/sensory/regions/pain_temp/S3/R",
+        "/sensory/regions/pain_temp/S4/L",
+        "/sensory/regions/pain_temp/S4/R",
+        "/sensory/regions/pain_temp/S5/L",
+        "/sensory/regions/pain_temp/S5/R",
+        "/sphincters/anal_tone",
+        "/sphincters/voluntary_anal_contraction",
+        "/sphincters/bladder",
+        "/sphincters/bowel",
+        "/reflexes/superficial/anal/L",
+        "/reflexes/superficial/anal/R",
+        "/reflexes/superficial/bulbocavernosus/L",
+        "/reflexes/superficial/bulbocavernosus/R"
       ]
-    },
-    {
-      "code": "SEGMENT_NOT_VERTEBRAL",
-      "text": "Segmento medular S2–Co1 ≠ nivel vertebral: ≈ cuerpo vertebral T12–L1, ±1 nivel (variable entre individuos; no confundir con la apófisis espinosa)."
     }
   ]
 }

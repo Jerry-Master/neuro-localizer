@@ -10,6 +10,8 @@ import { fn, type Cond, type Discriminator } from "./dsl.ts";
 const LR = (c: (side: "L" | "R") => Cond): Cond => ({ any: [c("L"), c("R")] });
 const d = (id: string, when: Cond, es: string, en: string): Discriminator => ({ id, when, es, en });
 const MEDIAN_FOREARM = ["thumb_flexion", "finger_flexion_median", "forearm_pronation", "wrist_flexion"];
+/** MedBot ronda 3 (LOC-PN-021/022): proximal median = FCR + pronator teres (not the AIN muscles FPL / FDP II–III). */
+const PROXIMAL_MEDIAN = ["wrist_flexion", "forearm_pronation"];
 
 const LIST: Discriminator[] = [
   // ---- foot drop: peroneal vs L5 vs sciatic vs lumbosacral trunk
@@ -33,6 +35,10 @@ const LIST: Discriminator[] = [
     "músculos del mediano en antebrazo conservados", "median forearm muscles spared"),
   d("DSC-PALMAR_CUTANEOUS_SPARED", fn("sensIs", { regions: ["n.median_palmar_cutaneous"], is: "normal" }), "eminencia tenar (rama cutánea palmar, sale antes del túnel) indemne", "thenar eminence (palmar cutaneous branch, arises before the tunnel) spared"),
   d("DSC-PALMAR_CUTANEOUS_LOSS", fn("sensIs", { regions: ["n.median_palmar_cutaneous"], is: "abnormal" }), "hipoestesia en eminencia tenar (rama cutánea palmar)", "thenar eminence sensory loss (palmar cutaneous branch)"),
+  d("DSC-PROXIMAL_MEDIAN_WEAK", fn("mus", { groups: PROXIMAL_MEDIAN, is: "weak" }), "flexor radial del carpo o pronador redondo débiles (mediano por encima del antebrazo)", "weak flexor carpi radialis or pronator teres (median above the forearm)"),
+  d("DSC-AIN_PURE", { all: [fn("sensIs", { regions: ["n.median"], is: "normal" }), fn("mus", { group: "wrist_flexion", is: "normal" })] },
+    "sensibilidad del mediano normal y flexor radial del carpo conservado (interóseo anterior puro)", "normal median sensation and spared flexor carpi radialis (pure anterior interosseous)"),
+  d("DSC-APB_INTEROSSEI_SPARED", fn("mus", { groups: ["thumb_abduction", "finger_abduction"], is: "normal", all: true }), "abductor corto del pulgar e interóseos conservados (C8–T1)", "abductor pollicis brevis and interossei spared (C8–T1)"),
   d("DSC-MEDIAN_SENSORY_LOSS", fn("sensIs", { regions: ["n.median"], is: "abnormal" }), "hipoestesia en territorio del mediano (dedos I–III)", "median-territory sensory loss (digits I–III)"),
   // ---- ulnar / C8 / lower trunk
   d("DSC-ULNAR_INTRINSIC_WEAK", fn("mus", { group: "finger_abduction", is: "weak" }), "interóseos/ADM débiles (cubital)", "weak interossei/ADM (ulnar)"),
@@ -59,12 +65,17 @@ const LIST: Discriminator[] = [
   d("DSC-EXTENSOR_PLANTAR", LR((s) => ({ val: `/reflexes/plantar/${s}/response`, in: ["extensor"] })), "plantar extensor (signo de primera motoneurona: médula/cono, no cola)", "extensor plantar (upper motor neuron sign: cord/conus, not cauda)"),
   d("DSC-PATELLAR_REDUCED", LR((s) => fn("dtrIs", { reflex: "patellar", is: "reduced", side: s })), "rotuliano disminuido (L3–L4: raíces por encima del cono)", "reduced knee jerk (L3–L4: roots above the conus)"),
   d("DSC-PATELLAR_KEPT_ACHILLES_LOST", { all: [fn("dtrIs", { reflex: "patellar", is: "normal", side: "L" }), fn("dtrIs", { reflex: "patellar", is: "normal", side: "R" }), LR((s) => fn("dtrIs", { reflex: "achilles", is: "reduced", side: s }))] },
-    "rotulianos normales con aquíleo disminuido (patrón sacro/cono)", "normal knee jerks with reduced ankle jerk (sacral/conus pattern)"),
+    "rotulianos normales con aquíleo disminuido (patrón sacro/epicono: no separa cono de cola baja)", "normal knee jerks with reduced ankle jerk (sacral/epiconus pattern: does not separate conus from low cauda)"),
   d("DSC-SPHINCTER", fn("sphincter"), "disfunción esfinteriana/reflejos sacros abolidos", "sphincter dysfunction / absent sacral reflexes"),
   d("DSC-POLYRADICULAR", fn("polyradicular"), "debilidad de segunda motoneurona en miotomas no contiguos (polirradicular)", "LMN weakness in non-contiguous myotomes (polyradicular)"),
   d("DSC-SACRAL_LEVEL", fn("sacralLevel"), "nivel sensitivo en segmentos sacros (orienta al cono medular)", "sensory level in sacral segments (points to the conus medullaris)"),
   d("DSC-LEG_AREFLEXIA", LR((s) => fn("dtrIs", { reflexes: ["patellar", "achilles"], is: "reduced", side: s, all: true })), "arreflexia o hiporreflexia de la pierna (segunda motoneurona; también posible en el shock medular)", "leg hypo/areflexia (lower motor neuron; also possible in spinal shock)"),
+  d("DSC-LMN_BILATERAL_NO_UMN", { all: [fn("lmn", { side: "L" }), fn("lmn", { side: "R" }), { not: LR((s) => fn("umn", { side: s })) }] },
+    "segunda motoneurona en ambas piernas sin signos de primera motoneurona", "lower motor neuron signs in both legs without upper motor neuron signs"),
   // ---- cortex vs subcortex
+  d("DSC-HEMIPARESIS_EQUAL_NO_CORTICAL", { all: [fn("hemiparesis", { mode: "equal" }), { val: "/cranial_nerves/VII/lower_face/{S}", in: ["weak"] },
+    { not: { any: [fn("gaze"), fn("aphasia"), fn("neglect", { side: "S" }), { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_hemianopia", "homonymous_inferior_quadrantanopia", "homonymous_superior_quadrantanopia"] }] } }] },
+    "hemiparesia proporcionada cara = brazo = pierna sin signos corticales", "proportional face = arm = leg hemiparesis without cortical signs"),
   d("DSC-CORTICAL_SIGNS", { any: [fn("gaze"), { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_hemianopia", "homonymous_inferior_quadrantanopia", "homonymous_superior_quadrantanopia"] }, fn("neglect", { side: "S" })] },
     "signos corticales (desviación de la mirada, campo visual, negligencia)", "cortical signs (gaze deviation, visual field, neglect)"),
 ];

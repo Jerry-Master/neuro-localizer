@@ -901,3 +901,8 @@ Revisado: `algo/RULES.md` (67 reglas: 24 approved · 16 corrected_pending_rechec
 3. Fixtures nuevos (cauda, conus, mediano, cubital, radial): **clínicamente OK**. Cubital: la 2ª hipótesis (C8 0,01) tiene `thumb_flexion` y `finger_flexor` como contradicción, correcto. Radial: 2ª raíz C6 0,01 con pronación/bíceps contradichos, correcto.
 4. Casos propuestos como fixtures (entradas): `guyon`, `ain_clean`, `pin_clean`, `footdrop_df_ehl_L5derm` (esperado: L5 presente), `L4_radic` (esperado: raíz L4 1ª), `peroneal_inv4plus` (esperado: peroneo sigue 1º o empate con L5, no 0,22), `peroneal_achilles1plus_sym` (esperado: peroneo ≥0,6), `striatocapsular_equal` (esperado ≈ 50/50), `S1_radic`, `deep_peroneal`.
 5. No he editado ningún archivo de NeuroAlgo; la copia de pruebas está en `/workspace/medbot-notes/tmp-algo/` (con el recorte ≥2/≥0,01 desactivado para ver todas las hipótesis).
+
+## 03-ui-spec.md §1 («Omitido ≠ normal») — formulario con «normal» por defecto · MedBot · 2026-11-28 18:27 CET
+- Aceptable con condiciones. Los valores por defecto llevan provenance `default` y el motor no los usa como evidencia discriminante ni para descartar hipótesis (cuentan como no explorado) mientras el médico no confirme la sección con un toque antes de calcular.
+- Arrancan siempre en «No explorado»: fondo de ojo, campos visuales, plantar/Babinski, clonus, propiocepción y vibración, nivel sensitivo, silla de montar/esfínteres, Romberg y marcha, reflejos no rutinarios (abdominales, liberación frontal).
+- Si un «normal» por defecto contradice un hallazgo alterado, se avisa; no se resuelve en silencio. En el resumen por sección, lo confirmado se distingue a la vista de lo que viene por defecto.

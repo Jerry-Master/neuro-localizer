@@ -1,17 +1,21 @@
-// NeuroLoc engine: normalize → derive signs → localize → discriminators → rank → output (localization schema 0.2.1).
+// NeuroLoc engine: normalize → derive signs → localize → discriminators → rank → output (localization schema 0.2.2).
 // Deterministic: rule order, side order (L, R) and stable sorting fix every tie.
-import { normalize, opp, SIDES, get, type Side, type Fact } from "./normalize.ts";
+import { normalize, opp, SIDES, get, mrc, type Side, type Fact } from "./normalize.ts";
 import { PREDICATES, dominantHemisphere, type Ctx, type Sign, type Params } from "./predicates.ts";
 import { DERIVE, LOCALIZE, RANK_RULE, NRM_RULE, type Cond, type LocRule, type HypTemplate } from "./rules.ts";
 import { DISCRIMINATORS } from "./discriminators.ts";
+import { CATCH_ALL } from "./rules-coarse.ts";
 import { RADIC_ROOTS } from "./data/roots.ts";
 import { MUSCLES } from "./data/muscles.ts";
 import { segIndex, segShift, segToken } from "./segments.ts";
 import { APHASIA_NAME, NERVE_NAME, SIDE_F, SIDE_LADO, SIDE_WORD, TOWARD, T, W, render, type Locale } from "./i18n.ts";
 
-export const SCHEMA_VERSION = "0.2.1";
+export const SCHEMA_VERSION = "0.2.2";
 export const ENGINE_VERSION = "0.2.0";
-export const RULESET_VERSION = "0.2.1";
+export const RULESET_VERSION = "0.2.2";
+/** Coarse fallback (0.2.2): confidence cap when only coarse hypotheses exist, and fixed weight of a coarse hypothesis appended after specific ones. */
+export const COARSE_CAP = 0.5;
+export const COARSE_APPENDED = 0.05;
 /** Fallback when no registry is passed (= pinned version; explicit bump to 0.4.2-draft). */
 export const DEFAULT_REGISTRY_VERSION = "0.4.2-draft";
 /** Registry version the test suite is pinned to. Bump only with an explicit change and green tests (VP P3). */
@@ -95,7 +99,31 @@ interface Hyp {
   fit: number; prior: number; params: Params; ctx: Ctx;
 }
 
-export const localize = (exam: any, options: Options = {}): any => {
+/** exam 0.2.2: values whose meta.provenance is "default" (pre-filled by the form) are NOT examined: removed before
+ * scoring, so they never count as normal/against/spared evidence nor as abnormal. Provenance keys may be a leaf or an
+ * ancestor pointer (nearest wins). Empty objects left behind are pruned. */
+export const stripDefaults = (exam: any): any => {
+  const prov: Record<string, string> = exam?.meta?.provenance ?? {};
+  if (!Object.values(prov).includes("default")) return exam;
+  const method = (p: string): string | undefined => {
+    for (let q = p; q; q = q.slice(0, q.lastIndexOf("/"))) if (q in prov) return prov[q];
+    return undefined;
+  };
+  const walk = (node: any, p: string): any => {
+    if (p === "/meta" || p === "/schema_version") return node;
+    if (method(p) === "default") return undefined;
+    if (node === null || typeof node !== "object" || Array.isArray(node)) return node;
+    const out: any = {};
+    for (const k of Object.keys(node)) { const v = walk(node[k], `${p}/${k}`); if (v !== undefined) out[k] = v; }
+    return Object.keys(out).length || p === "" ? out : undefined;
+  };
+  return walk(exam, "");
+};
+/** Top-level exam sections suggested when nothing abnormal was found (not examined or only form defaults). */
+const SECTIONS = ["mental_status", "speech", "cranial_nerves", "motor", "reflexes", "sensory", "coordination", "gait"];
+
+export const localize = (examIn: any, options: Options = {}): any => {
+  const exam = stripDefaults(examIn);
   const locale: Locale = exam?.meta?.locale === "en" ? "en" : "es";
   const sw = SIDE_WORD[locale];
   const norm = normalize(exam);
@@ -160,6 +188,7 @@ export const localize = (exam: any, options: Options = {}): any => {
       if (tpl.span === "root") span = { from: rule.root!, to: rule.root! };
       if (tpl.span === "hemicord") span = cordSpan(ctx, [S!], [opp(S!)]) ?? undefined;
       if (tpl.span === "transverse") span = cordSpan(ctx, ["L", "R"], ["L", "R"]) ?? undefined;
+      if (tpl.span === "params" && typeof r.params.span_from === "string" && typeof r.params.span_to === "string") span = { from: r.params.span_from, to: r.params.span_to };
       if (tpl.span && !span) continue;
       const rootMuscles = rule.root ? MUSCLES.filter((m) => m.roots.includes(rule.root!)).map((m) => m.id) : [];
       const globs = tpl.explains.flatMap((g) => g.includes("{ROOT_MUSCLES}") ? rootMuscles.map((m) => g.replace("{ROOT_MUSCLES}", m)) : [g]).map((g) => subSide(g, S));
@@ -192,7 +221,9 @@ export const localize = (exam: any, options: Options = {}): any => {
       const contraSet = new Set(contra);
       const explains = norm.abnormal.filter((f: Fact) => !contraSet.has(f.pointer) && matches(globs, f.pointer)).map((f) => f.pointer);
       const unexplained = norm.abnormal.filter((f) => !contraSet.has(f.pointer) && !explains.includes(f.pointer)).map((f) => f.pointer);
-      bd.explained = explains.length; bd.unexplained = unexplained.length;
+      // MedBot ronda 3 (RNK-PARS-001): findings that are only weak evidence (MRC 4+/5−) weigh 0.5.
+      const wt = (ptr: string) => { const m = (ptr.startsWith("/motor/groups/") || ptr.startsWith("/cranial_nerves/XI/")) ? mrc(get(exam, ptr)) : null; return m && !m.definite ? 0.5 : 1; };
+      bd.explained = r2(explains.reduce((a, x) => a + wt(x), 0)); bd.unexplained = r2(unexplained.reduce((a, x) => a + wt(x), 0));
       const w = RANK_RULE.weights;
       const fit = r2(bd.explained * w.explained - bd.unexplained * w.unexplained - bd.hard * w.hard - bd.incompatible * w.incompatible - bd.soft * w.soft + bd.discriminators);
       hyps.push({ rule, order, S, root: rule.root, tpl, lesion, span, explains, unexplained, contradicting: uniq(contra), signIds: uniq(r.signIds),
@@ -202,12 +233,34 @@ export const localize = (exam: any, options: Options = {}): any => {
 
   // ---- rank (RNK-PARS-001 rev. MedBot recheck): key = fit + prior·w (log-odds, w = 1, ⚑ order of magnitude);
   // ties → rule order → side. Confidence = relative weight (softmax), capped at 0.95; always ≥ 2 hypotheses if ≥ 2 fired.
+  // 0.2.2: specific rules always outrank coarse fallback rules (rules-coarse.ts). Coarse hypotheses are ranked on their own
+  // (cap COARSE_CAP) only when no specific rule fired; otherwise up to 2 are appended (weight COARSE_APPENDED) for
+  // abnormal findings that no kept specific hypothesis explains.
   const key = (h: Hyp) => h.fit + RANK_RULE.weights.prior * h.prior;
-  hyps.sort((a, b) => key(b) - key(a) || a.order - b.order || (a.S ?? "").localeCompare(b.S ?? ""));
-  const ws = hyps.map((h) => Math.exp(key(h) - (hyps.length ? key(hyps[0]) : 0)));
-  const total = ws.reduce((x, y) => x + y, 0);
-  const conf = ws.map((x) => Math.min(RANK_RULE.maxConfidence, r2(x / total)));
-  const kept = hyps.map((h, i) => ({ h, c: conf[i] })).filter((x, i) => i < 2 || x.c >= 0.01).slice(0, 4);
+  const sortH = (xs: Hyp[]) => xs.sort((a, b) => key(b) - key(a) || a.order - b.order || (a.S ?? "").localeCompare(b.S ?? ""));
+  const rankSet = (xs: Hyp[], cap: number, minC: number) => {
+    sortH(xs);
+    const ws = xs.map((h) => Math.exp(key(h) - (xs.length ? key(xs[0]) : 0)));
+    const total = ws.reduce((x, y) => x + y, 0);
+    return xs.map((h, i) => ({ h, c: Math.min(cap, h.tpl.cap ?? 1, r2(ws[i] / total)), coarse: !!h.rule.coarse }))
+      .filter((x, i) => i < 2 || x.c >= minC).slice(0, 4);
+  };
+  const specific = hyps.filter((h) => !h.rule.coarse), coarseH = hyps.filter((h) => h.rule.coarse);
+  let kept: { h: Hyp; c: number; coarse: boolean }[];
+  if (specific.length) {
+    kept = rankSet(specific, RANK_RULE.maxConfidence, 0.01);
+    const covered = new Set(kept.flatMap(({ h }) => h.explains));
+    const open = norm.abnormal.map((f) => f.pointer).filter((p) => !covered.has(p));
+    const cand = sortH(coarseH.filter((h) => h.explains.some((p) => open.includes(p))));
+    const gain = (h: Hyp) => h.explains.filter((p) => open.includes(p)).length;
+    cand.sort((a, b) => gain(b) - gain(a));
+    const nonCatch = cand.filter((h) => h.rule.id !== CATCH_ALL);
+    for (const h of (nonCatch.length ? nonCatch : cand).slice(0, 2)) kept.push({ h, c: COARSE_APPENDED, coarse: true });
+  } else kept = rankSet(coarseH, COARSE_CAP, 0.05);
+  // UI buckets (01 §6.2): most = rank 1 and near-ties (≥ 0.8 × top); also = ≥ 0.15; less = the rest and appended coarse.
+  const c1 = kept[0]?.c ?? 0;
+  const bucket = (k: { c: number; coarse: boolean }, i: number) =>
+    k.coarse && specific.length ? "less" : i === 0 || k.c >= 0.8 * c1 ? "most" : k.c >= 0.15 ? "also" : "less";
 
   // ---- reasoning chain
   const chain: any[] = [];
@@ -228,7 +281,8 @@ export const localize = (exam: any, options: Options = {}): any => {
   const tplParams = (h: Hyp): { atlas: Params; label: Params } => {
     const sp: Params = h.span ? { from: segToken(h.span.from), to: segToken(h.span.to) } : {};
     const lat = toAtlasLat(h.lesion);
-    const label: Params = { s: sw[h.lesion], s_f: SIDE_F[locale][h.lesion], s_lado: SIDE_LADO[locale][h.lesion], ...(h.root ? { root: h.root } : {}), ...(h.span ? { range: h.span.from === h.span.to ? h.span.from : `${h.span.from}–${h.span.to}` } : {}) };
+    const label: Params = { s: sw[h.lesion], s_f: SIDE_F[locale][h.lesion], s_lado: SIDE_LADO[locale][h.lesion], ...(h.root ? { root: h.root } : {}), ...(h.span ? { range: h.span.from === h.span.to ? h.span.from : `${h.span.from}–${h.span.to}` } : {}),
+      ...(h.S ? { S: sw[h.S], S_f: SIDE_F[locale][h.S], S_lado: SIDE_LADO[locale][h.S], O: sw[opp(h.S)], O_f: SIDE_F[locale][opp(h.S)] } : {}) };
     return { atlas: { s: lat, o: lat === "l" ? "r" : lat === "r" ? "l" : "m", ...sp, ...(h.root ? { root: h.root.toLowerCase() } : {}) }, label };
   };
   // Weights stay in params.discriminators / hypotheses[].discriminators (technical); the sentence only says for/against.
@@ -251,13 +305,13 @@ export const localize = (exam: any, options: Options = {}): any => {
 
   // ---- hypotheses + highlight
   const regions: any[] = [], spans: any[] = [];
-  const hypotheses = kept.map(({ h, c }, i) => {
+  const hypotheses = kept.map(({ h, c, coarse }, i) => {
     const id = `h${i + 1}`;
     const { atlas, label } = tplParams(h);
     const A = (t: string) => render(t, atlas), L = (t: string) => render(t, label);
     const structureLabel = L(h.tpl.structure[locale]);
     for (const hl of h.tpl.highlight) {
-      if (hl.when && !evalCond(hl.when, h.ctx).ok) continue;
+      if (!hl.atlas_id || (hl.when && !evalCond(hl.when, h.ctx).ok)) continue;
       const role = i === 0 ? hl.role : hl.role === "lesion" ? "candidate" : hl.role === "territory" ? "territory" : null;
       if (!role) continue;
       const isLes = role === "lesion" || role === "candidate";
@@ -274,7 +328,8 @@ export const localize = (exam: any, options: Options = {}): any => {
     return {
       id, rank: i + 1, level: h.tpl.level, ...(h.tpl.sublevel ? { sublevel: h.tpl.sublevel } : {}),
       ...(h.span ? { span: { from: segToken(h.span.from), to: segToken(h.span.to) } } : {}),
-      side: h.lesion, structure: { atlas_id: A(h.tpl.structure.atlas_id), label: structureLabel },
+      side: h.lesion, structure: { ...(h.tpl.structure.atlas_id ? { atlas_id: A(h.tpl.structure.atlas_id) } : {}), label: structureLabel },
+      compatibility: bucket(kept[i], i), specificity: coarse ? "coarse" : "specific",
       syndrome: h.tpl.syndrome ? { code: h.tpl.syndrome.code, label: h.tpl.syndrome[locale] } : null,
       vascular_territory: h.tpl.territory ? { atlas_id: A(h.tpl.territory.atlas_id), label: L(h.tpl.territory[locale]) } : null,
       lesion_pattern: h.tpl.lesion_pattern, lesion_type: "unspecified",
@@ -296,7 +351,7 @@ export const localize = (exam: any, options: Options = {}): any => {
     const central = PREDICATES.weakIn(base, { side: S, limb: "arm" }).ok && PREDICATES.weakIn(base, { side: S, limb: "leg" }).ok;
     if (central && !has("SIGN.UMN_PATTERN") && !has("SIGN.LMN_PATTERN")) warn("ACUTE_PHASE_UMN_MAY_BE_FLACCID", {}, PREDICATES.weakIn(base, { side: S }).cites);
   }
-  if (top && top.tpl.level === "spinal_cord") {
+  if (top && top.tpl.level === "spinal_cord" && top.tpl.sublevel !== "conus") {
     const fl = SIDES.flatMap((S) => PREDICATES.flaccid(base, { side: S, limb: "leg" }).cites);
     if (fl.length && !signs.some((x) => x.code === "SIGN.UMN_PATTERN")) warn("SPINAL_SHOCK_POSSIBLE", {}, fl);
     if (top.span) {
@@ -307,17 +362,26 @@ export const localize = (exam: any, options: Options = {}): any => {
     }
   }
   for (const sg of signs) if (sg.code === "SIGN.APPENDICULAR_ATAXIA" && sg.params.sensory_checked === 0) warn("SENSORY_ATAXIA_NOT_EXCLUDED", {}, sg.cites);
-  let status = norm.abnormal.length === 0 ? "insufficient_data" : kept.length === 0 ? "no_rule_matched" : "localized";
-  if (top && top.unexplained.length >= 3) { status = "inconsistent_findings"; warn("MULTIFOCAL_OR_UNEXPLAINED", { n: top.unexplained.length }, top.unexplained); }
+  // MedBot ronda 3 Q3: fixed imaging note whenever saddle or sphincter findings exist (conus vs cauda not separable by exam).
+  const sac = signs.filter((x) => x.code === "SIGN.SADDLE_SENSORY_LOSS" || x.code === "SIGN.SPHINCTER_DYSFUNCTION");
+  if (sac.length) warn("CONUS_CAUDA_IMAGING", {}, uniq(sac.flatMap((x) => x.cites)));
+  let status = norm.abnormal.length === 0 ? "insufficient_data" : kept.length === 0 ? "no_rule_matched" : specific.length ? "localized" : "low_confidence";
+  if (top && top.unexplained.length >= 3) { if (specific.length) status = "inconsistent_findings"; warn("MULTIFOCAL_OR_UNEXPLAINED", { n: top.unexplained.length }, top.unexplained); }
+  else if (top && top.unexplained.length) warn("UNEXPLAINED_FINDINGS", { n: top.unexplained.length }, top.unexplained);
+  if (top && !specific.length) warn("COARSE_LOCALIZATION_ONLY", {}, top.explains);
+  if (!norm.abnormal.length) warn("NO_ABNORMAL_FINDINGS");
 
   // ---- suggested exams (h1 only; pointers not present in input)
-  const suggested = (top?.tpl.suggest ?? []).filter((x) => get(exam, x.pointer) === undefined).map((x) => ({ pointer: x.pointer, reason: x[locale] }));
+  const suggested: any[] = (top?.tpl.suggest ?? []).filter((x) => get(exam, x.pointer) === undefined).map((x) => ({ pointer: x.pointer, reason: x[locale] }));
+  // 0.2.2: zero abnormal findings → what to examine next (sections not examined, or only form defaults).
+  if (!norm.abnormal.length) for (const sec of SECTIONS) if (exam?.[sec] === undefined)
+    suggested.push({ pointer: `/${sec}`, reason: T[`sec.${sec}`][locale], code: "EXAMINE_SECTION" });
 
   const registry_version = options.registry?.registry_version ?? DEFAULT_REGISTRY_VERSION;
   const h1 = kept[0];
-  const camera = h1 ? { focus: render(h1.h.tpl.camera.focus, tplParams(h1.h).atlas), view: render(h1.h.tpl.camera.view, tplParams(h1.h).atlas) } : undefined;
+  const camera = h1 && h1.h.tpl.camera.focus ? { focus: render(h1.h.tpl.camera.focus, tplParams(h1.h).atlas), view: render(h1.h.tpl.camera.view, tplParams(h1.h).atlas) } : undefined;
   return {
-    schema_version: SCHEMA_VERSION, registry_version, exam_id: exam?.meta?.exam_id ?? "unknown",
+    schema_version: SCHEMA_VERSION, registry_version, exam_id: examIn?.meta?.exam_id ?? "unknown",
     engine: { version: ENGINE_VERSION, ruleset_version: RULESET_VERSION }, status,
     derived_signs: signs.map((x) => ({ id: x.id, code: x.code, ...(x.bodySide ? { body_side: x.bodySide } : {}), supporting_findings: x.cites, rule_id: x.ruleId })),
     hypotheses, reasoning_chain: chain,

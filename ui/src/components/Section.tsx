@@ -1,13 +1,18 @@
-import { ChevronDown, CircleHelp, Plus, Sparkles } from 'lucide-react'
+import { Check, ChevronDown, CircleDashed, CircleHelp, OctagonAlert, Plus, Sparkles } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { isSided, leafPtr, leavesOf, MODALITIES, MODALITY_LABELS } from '../catalog/catalog'
 import type { Field, Group, Section } from '../catalog/types'
 import { useApp, useT } from '../app/ctx'
 import { shortcutPatches } from '../model/store'
+import { isDefaultSection, sectionSummary } from '../model/defaults'
+import { ux } from '../i18n/ux'
+import { SensoryLevel } from './SensoryLevel'
 import { FieldRow } from './FieldRow'
 
 const fieldHasValue = (fl: Field, entries: Record<string, unknown>) => leavesOf(fl).some((p) => p in entries) || Object.keys(entries).some((k) => k.startsWith(fl.ptr.replace('/{S}', '') + '/'))
 const visible = (fl: Field, get: (p: string) => any) => fl.control !== 'hidden' && (!fl.visibleIf || fl.visibleIf(get))
+/** Per-modality sensory levels are edited in the visual dermatome picker, not as rows. */
+const inPicker = (fl: Field) => /^\/sensory\/level\/[^/]+\/\{S\}$/.test(fl.ptr)
 
 export function sectionStats(sec: Section, entries: Record<string, any>, openMore: Set<string>) {
   const get = (p: string) => entries[p]?.v
@@ -43,15 +48,14 @@ function RegionsGroup({ g }: { g: Group }) {
       {rows.map((fl) => <FieldRow key={fl.ptr} fl={fl} />)}
       <div className="nl-regions-add">
         {byMod && (
-          <select className="nl-select" aria-label={t('section.regions.add')} value={mod} onChange={(e) => setMod(e.target.value)}>
-            {MODALITIES.map((m) => <option key={m} value={m}>{MODALITY_LABELS[m][l]}</option>)}
-          </select>
+          <div className="nl-chips" role="radiogroup" aria-label={t('section.regions.add')}>
+            {MODALITIES.map((m) => <button key={m} type="button" role="radio" aria-checked={mod === m} className={`nl-chip${mod === m ? ' is-on' : ''}`} onClick={() => setMod(m)}>{MODALITY_LABELS[m][l]}</button>)}
+          </div>
         )}
-        <select className="nl-select" aria-label={t('section.regions.add')} value="" onChange={(e) => { if (e.target.value) setAdded((a) => [...a, e.target.value]) }}>
-          <option value="">{t('section.regions.add')}…</option>
-          {choices.map((f) => <option key={f.ptr} value={f.ptr}>{byMod ? f.label[l].split(' · ').slice(1).join(' · ') : f.label[l]}</option>)}
-        </select>
-        <Plus size={18} aria-hidden="true" className="nl-muted" />
+        <span className="nl-small nl-muted nl-regions-add-title"><Plus size={16} aria-hidden="true" />{t('section.regions.add')}</span>
+        <div className="nl-seg nl-seg-wrap" role="group" aria-label={t('section.regions.add')}>
+          {choices.map((f) => <button key={f.ptr} type="button" className="nl-seg-btn" onClick={() => setAdded((a) => [...a, f.ptr])}>{byMod ? f.label[l].split(' · ').slice(1).join(' · ') : f.label[l]}</button>)}
+        </div>
       </div>
     </div>
   )
@@ -66,7 +70,7 @@ function GroupView({ g, showMoreFields }: { g: Group; showMoreFields: boolean })
       <RegionsGroup g={g} />
     </div>
   )
-  const fields = g.fields.filter((fl) => visible(fl, get) && (!fl.more || showMoreFields || fieldHasValue(fl, state.entries)))
+  const fields = g.fields.filter((fl) => !inPicker(fl) && visible(fl, get) && (!fl.more || showMoreFields || fieldHasValue(fl, state.entries)))
   if (!fields.length) return null
   return (
     <div className="nl-group">
@@ -76,38 +80,65 @@ function GroupView({ g, showMoreFields }: { g: Group; showMoreFields: boolean })
   )
 }
 
-export function SectionView({ sec, open, onToggle, desktop }: { sec: Section; open: boolean; onToggle: () => void; desktop: boolean }) {
+export function SectionView({ sec, open, onToggle }: { sec: Section; open: boolean; onToggle: () => void; desktop?: boolean }) {
   const { state, dispatch, openMore, toggleMore, l } = useApp()
   const { t, tn } = useT()
-  const moreGroups = sec.groups.filter((g) => g.more)
+  const moreGroups = sec.groups.filter((g) => g.more && !(g.id === 'sens.more.level'))
+  const levelGroup = sec.groups.find((g) => g.id === 'sens.more.level')
   const hasMoreFields = sec.groups.some((g) => !g.more && g.fields.some((f) => f.more))
   const moreId = `${sec.id}.more`
   const moreOpen = openMore.has(moreId)
   const stats = useMemo(() => sectionStats(sec, state.entries, openMore), [sec, state.entries, openMore])
-  const expanded = desktop || open
+  const sum = useMemo(() => sectionSummary(sec, state.entries, l), [sec, state.entries, l])
+  const byDefault = isDefaultSection(sec.id)
   const shortcut = () => {
     const mrcOnly = sec.id === 'motor'
     dispatch({ type: 'shortcut', patches: shortcutPatches(sec.id, openMore, mrcOnly) })
   }
+  const unexplore = () => {
+    if (sum.status === 'abnormal' && !confirm(ux('sec.confirmUnexplored', l))) return
+    dispatch({ type: 'sectionUnexplored', section: sec.id })
+  }
+  const SumIcon = sum.status === 'normal' ? Check : sum.status === 'abnormal' ? OctagonAlert : CircleDashed
   const bodyId = `sec-${sec.id}`
   return (
-    <section className={`nl-section${expanded ? ' is-open' : ''}`} aria-labelledby={`${bodyId}-h`}>
+    <section className={`nl-section nl-sec-${sum.status}${open ? ' is-open' : ''}`} aria-labelledby={`${bodyId}-h`} data-section={sec.id}>
       <h3 className="nl-section-h" id={`${bodyId}-h`}>
-        <button type="button" className="nl-section-toggle" aria-expanded={expanded} aria-controls={bodyId} onClick={onToggle} disabled={desktop}>
-          <span className="nl-section-title">{sec.title[l]}</span>
+        <button type="button" className="nl-section-toggle" aria-expanded={open} aria-controls={bodyId} onClick={onToggle}>
+          <span className="nl-section-head-text">
+            <span className="nl-section-title">{sec.title[l]}</span>
+            <span className={`nl-section-sum nl-sum-${sum.status}`}><SumIcon size={16} aria-hidden="true" /><span>{sum.text}</span></span>
+          </span>
           <span className="nl-section-meta">
             {stats.unconf > 0 && <span className="nl-pill nl-st-unconfirmed"><CircleHelp size={14} aria-hidden="true" />{tn('section.pending', stats.unconf)}</span>}
-            <span className="nl-counter" aria-label={t('section.counterAria', { done: stats.done, total: stats.total, name: sec.title[l] })}>{t('section.counter', { done: stats.done, total: stats.total })}</span>
-            {!desktop && <ChevronDown size={20} aria-hidden="true" className="nl-chev" />}
+            <ChevronDown size={20} aria-hidden="true" className="nl-chev" />
           </span>
         </button>
       </h3>
-      {expanded && (
+      {open && (
         <div className="nl-section-body" id={bodyId}>
-          {sec.shortcut && (
-            <button type="button" className="nl-btn nl-btn-tertiary nl-shortcut" onClick={shortcut}><Sparkles size={16} aria-hidden="true" />{sec.shortcut[l]}</button>
-          )}
-          {sec.groups.filter((g) => !g.more).map((g) => <GroupView key={g.id} g={g} showMoreFields={moreOpen} />)}
+          <div className="nl-section-actions">
+            {sum.status !== 'unexplored' && (
+              <button type="button" className="nl-btn nl-btn-secondary nl-sec-btn" onClick={unexplore} title={ux('sec.action.unexploredHelp', l)}>
+                <CircleDashed size={18} aria-hidden="true" />{ux('sec.action.unexplored', l)}
+              </button>
+            )}
+            {byDefault && sum.status === 'unexplored' && (
+              <button type="button" className="nl-btn nl-btn-secondary nl-sec-btn" onClick={() => dispatch({ type: 'sectionNormal', section: sec.id })} title={ux('sec.action.normalHelp', l)}>
+                <Check size={18} aria-hidden="true" />{ux('sec.action.normal', l)}
+              </button>
+            )}
+            {!byDefault && sec.shortcut && (
+              <button type="button" className="nl-btn nl-btn-tertiary nl-shortcut" onClick={shortcut}><Sparkles size={16} aria-hidden="true" />{sec.shortcut[l]}</button>
+            )}
+            {byDefault && sum.status !== 'unexplored' && <span className="nl-muted nl-small nl-sec-note">{ux('sec.defaultNote', l)}</span>}
+          </div>
+          {sec.groups.filter((g) => !g.more).map((g) => (
+            <div key={g.id}>
+              <GroupView g={g} showMoreFields={moreOpen} />
+              {g.id === 'sens.overall' && levelGroup && <SensoryLevel />}
+            </div>
+          ))}
           {moreGroups.filter((g) => moreOpen || g.fields.some((fl) => fieldHasValue(fl, state.entries))).map((g) => <GroupView key={g.id} g={g} showMoreFields />)}
           {(moreGroups.length > 0 || hasMoreFields) && (
             <button type="button" className="nl-more" aria-expanded={moreOpen} onClick={() => { toggleMore(moreId); moreGroups.forEach((g) => toggleMore(g.id, !moreOpen)) }}>

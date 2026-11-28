@@ -6,6 +6,7 @@ import { findingText } from './format'
 import { last, parent } from './pointer'
 import type { Entry, ExamState, Pending, Patch, Source } from './types'
 import { emptyState } from './types'
+import { defaultEntry, defaultPatches, initialState, isDefaultSection, reconcile, sectionOf, withReplace } from './defaults'
 
 export type Action =
   | { type: 'set'; ptr: string; v: Value; src?: Source }
@@ -20,12 +21,16 @@ export type Action =
   | { type: 'dismiss'; id: string }
   | { type: 'load'; exam: unknown }
   | { type: 'reset' }
+  /** Section starts again as explicit normal (default systems) — doctor's own values are kept. */
+  | { type: 'sectionNormal'; section: string }
+  /** Section not examined: nothing from it is sent. */
+  | { type: 'sectionUnexplored'; section: string }
 
 let seq = 0
 const nextId = () => `p${++seq}`
 
 /** Drops entries that are no longer meaningful: hidden by visibility rules or orphaned dependents. */
-function prune(entries: Record<string, Entry>): Record<string, Entry> {
+export function prune(entries: Record<string, Entry>): Record<string, Entry> {
   const out = { ...entries }
   const get = (p: string) => out[p]?.v
   let changed = true
@@ -39,7 +44,7 @@ function prune(entries: Record<string, Entry>): Record<string, Entry> {
       if (hidden || orphan) { delete out[ptr]; changed = true }
     }
   }
-  return out
+  return reconcile(out)
 }
 
 function applyPatches(state: ExamState, patches: Patch[], src: Source, ok: boolean, raw?: string): ExamState {
@@ -47,7 +52,7 @@ function applyPatches(state: ExamState, patches: Patch[], src: Source, ok: boole
   const pending = [...state.pending]
   for (const p of patches) {
     const cur = entries[p.ptr]
-    if (cur && cur.ok && String(cur.v) !== String(p.v) && src !== 'form' && src !== 'shortcut') {
+    if (cur && cur.ok && cur.src !== 'default' && String(cur.v) !== String(p.v) && src !== 'form' && src !== 'shortcut') {
       // Conflict between input paths: both values offered, the doctor must choose (03 §2).
       pending.push({
         id: nextId(), src, raw: raw ?? '', question: t('Hay dos valores distintos: elige uno', 'Two different values: choose one'),
@@ -55,7 +60,7 @@ function applyPatches(state: ExamState, patches: Patch[], src: Source, ok: boole
       })
       continue
     }
-    entries[p.ptr] = { v: p.v, src, ok, raw }
+    entries[p.ptr] = withReplace(cur, { v: p.v, src, ok, raw }, p.ptr)
   }
   return { ...state, entries: prune(entries), pending }
 }
@@ -66,11 +71,16 @@ export function reducer(state: ExamState, a: Action): ExamState {
       const prev = state.entries[a.ptr]
       // Editing a proposed value keeps its origin but the doctor's edit counts as confirmation.
       const src = a.src ?? (prev && !prev.ok ? prev.src : 'form')
-      return { ...state, entries: prune({ ...state.entries, [a.ptr]: { v: a.v, src, ok: true, raw: prev?.raw } }) }
+      return { ...state, entries: prune({ ...state.entries, [a.ptr]: withReplace(prev, { v: a.v, src, ok: true, raw: prev?.raw }, a.ptr) }) }
     }
-    case 'clear':
-    case 'discard': {
+    case 'clear': {
       const entries = { ...state.entries }; delete entries[a.ptr]
+      return { ...state, entries: prune(entries) }
+    }
+    case 'discard': {
+      // Discarding a proposal that had replaced a default normal brings the default back.
+      const entries = { ...state.entries }; const prev = entries[a.ptr]; delete entries[a.ptr]
+      if (prev?.replacedDefault !== undefined) entries[a.ptr] = defaultEntry(prev.replacedDefault)
       return { ...state, entries: prune(entries) }
     }
     case 'restore':
@@ -108,7 +118,17 @@ export function reducer(state: ExamState, a: Action): ExamState {
       return { ...emptyState(), entries: prune(entries) }
     }
     case 'reset':
-      return emptyState()
+      return initialState()
+    case 'sectionNormal': {
+      if (!isDefaultSection(a.section)) return state
+      const entries = { ...state.entries }
+      for (const p of defaultPatches(a.section)) if (!entries[p.ptr]) entries[p.ptr] = defaultEntry(p.v)
+      return { ...state, entries: prune(entries) }
+    }
+    case 'sectionUnexplored': {
+      const entries = Object.fromEntries(Object.entries(state.entries).filter(([p]) => sectionOf(p) !== a.section))
+      return { ...state, entries: prune(entries) }
+    }
   }
 }
 

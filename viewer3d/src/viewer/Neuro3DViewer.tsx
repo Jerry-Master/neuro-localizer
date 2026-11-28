@@ -1,8 +1,7 @@
 import { Component, forwardRef, Suspense, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode, RefObject } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { AdaptiveDpr, CameraControls, GizmoHelper, PerformanceMonitor, useGLTF } from '@react-three/drei'
-import type { CameraControlsImpl } from '@react-three/drei'
+import { AdaptiveDpr, CameraControls, CameraControlsImpl, GizmoHelper, PerformanceMonitor, useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import { LAYERS, layerDefaults, type LayerDef } from './layers'
 import { Registry, type RegistryJson } from './registry'
@@ -28,6 +27,8 @@ export interface Neuro3DViewerProps {
   isolate?: boolean
   /** Modo depuración (?debug=1): IDs en etiquetas y ganchos window.__n3d. */
   debug?: boolean
+  /** Cubo de orientación (arriba a la derecha). La app de ui/ lo desactiva: sus controles son Ampliar, Estructuras y Recentrar. */
+  gizmo?: boolean
   onResolved?: (r: ResolvedEntry[]) => void
   onRegionSelected?: (pick: RegionPick | null) => void
   onViewChange?: (v: ViewName | null) => void
@@ -345,7 +346,11 @@ function Rig(props: {
   useEffect(() => {
     const c = controls.current; if (!c || !meshes.length) return
     const s = boundsOfLayers(null).getBoundingSphere(new THREE.Sphere())
-    c.minDistance = 12; c.maxDistance = Math.max(400, fitDist(s.radius) * 2.2)
+    // zoom: de ~5 % del tamaño del modelo (mín. 10 mm) a 1,15× la distancia que lo encuadra entero
+    c.minDistance = Math.max(10, s.radius * 0.05); c.maxDistance = fitDist(s.radius) * 1.15
+    // rotación sin voltear (no pasa por los polos) y objetivo confinado a la caja del modelo + 10 %: el usuario no se pierde
+    c.minPolarAngle = 0.08; c.maxPolarAngle = Math.PI - 0.08
+    const box = boundsOfLayers(null); if (!box.isEmpty()) c.setBoundary(box.clone().expandByScalar(s.radius * 0.1))
     camera.near = 1; camera.far = 6000; camera.updateProjectionMatrix()
   }, [meshes, boundsOfLayers, fitDist, camera])
 
@@ -372,14 +377,17 @@ function Rig(props: {
     return () => { removeEventListener('keydown', set); removeEventListener('keyup', set) }
   }, [])
 
-  return <CameraControls ref={controls} makeDefault regress smoothTime={reducedMotion() ? 0 : 0.3} draggingSmoothTime={0.12}
+  // un dedo rota, dos dedos acercan y desplazan; ratón: izq. rota, derecha/Mayús desplaza, rueda acerca
+  const A = CameraControlsImpl.ACTION
+  const touches = useMemo(() => ({ one: A.TOUCH_ROTATE, two: A.TOUCH_DOLLY_TRUCK, three: A.NONE }), [A])
+  return <CameraControls ref={controls} makeDefault regress touches={touches} smoothTime={reducedMotion() ? 0 : 0.3} draggingSmoothTime={0.12}
     dollyToCursor dollySpeed={0.8} onControlStart={() => { interacted.current = true }} />
 }
 
 /* ------------------------------------------------------------------ selección y etiquetas */
 interface Hit { id: string; point: THREE.Vector3; terr?: string }
-function Picker(props: { meshes: RegionMesh[]; onTap: (h: Hit | null, touch: boolean) => void; onDouble: (h: Hit | null) => void; onHover: (h: Hit | null, x: number, y: number) => void }) {
-  const { meshes, onTap, onDouble, onHover } = props
+function Picker(props: { gizmo: boolean; meshes: RegionMesh[]; onTap: (h: Hit | null, touch: boolean) => void; onDouble: (h: Hit | null) => void; onHover: (h: Hit | null, x: number, y: number) => void }) {
+  const { meshes, onTap, onDouble, onHover, gizmo } = props
   const gl = useThree(s => s.gl), camera = useThree(s => s.camera)
   useEffect(() => {
     const ray = new THREE.Raycaster(); const v = new THREE.Vector2(); const el = gl.domElement
@@ -393,7 +401,7 @@ function Picker(props: { meshes: RegionMesh[]; onTap: (h: Hit | null, touch: boo
     }
     const hit = (x: number, y: number): Hit | null => {
       const r = el.getBoundingClientRect()
-      if (x > r.right - 104 && y < r.top + 104) return null           // zona del cubo de orientación
+      if (gizmo && x > r.right - 104 && y < r.top + 104) return null           // zona del cubo de orientación
       v.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1)
       ray.setFromCamera(v, camera)
       const h = ray.intersectObjects(targets(), false)[0]
@@ -430,7 +438,7 @@ function Picker(props: { meshes: RegionMesh[]; onTap: (h: Hit | null, touch: boo
       el.removeEventListener('pointerdown', onDown); el.removeEventListener('pointerup', onUp); el.removeEventListener('pointercancel', onCancel)
       el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerleave', onLeave)
     }
-  }, [meshes, gl, camera, onTap, onDouble, onHover])
+  }, [meshes, gl, camera, onTap, onDouble, onHover, gizmo])
   return null
 }
 
@@ -483,7 +491,7 @@ function HeadLight() {
 
 /* ------------------------------------------------------------------ componente */
 export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>(function Neuro3DViewer(props, ref) {
-  const { registryUrl = assetUrl('registry.json'), context = 'solid', autoGhost = true, isolate = false, debug = false,
+  const { registryUrl = assetUrl('registry.json'), context = 'solid', autoGhost = true, isolate = false, debug = false, gizmo = true,
     onResolved, onRegionSelected, onViewChange, onReady } = props
   const [registry, setRegistry] = useState<Registry | null>(null)
   const [regError, setRegError] = useState(false)
@@ -619,10 +627,10 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
             <Suspense fallback={null}><Layer def={def} lod={lod} onLoaded={onLoaded} /></Suspense>
           </LayerBoundary>)}
         <Appearance meshes={allMeshes} hl={hl} selectedIds={selectedIds} layers={layers} context={context} autoGhost={autoGhost} isolate={isolate} hiddenHemi={hiddenHemi} />
-        <Picker meshes={allMeshes} onTap={onTap} onDouble={onDouble} onHover={onHover} />
+        <Picker gizmo={gizmo} meshes={allMeshes} onTap={onTap} onDouble={onDouble} onHover={onHover} />
         <Rig meshes={allMeshes} lesionIds={lesionIds} lesionSide={lesionSide} payloadKey={payload} hintView={payload?.camera_hint?.view} navRef={navRef} setHiddenHemi={setHiddenHemi} onView={onView} />
         <LabelTracker anchors={[{ el: pinRef, point: selected && pinVisible ? selected.point : null }, { el: lesionRef, point: lesionAnchor && !(selected && pinVisible) ? lesionAnchor.point : null }]} />
-        {baseReady && <Gizmo onFace={v => navRef.current?.setView(v)} />}
+        {gizmo && baseReady && <Gizmo onFace={v => navRef.current?.setView(v)} />}
       </Canvas>
 
       <div className="n3d-label n3d-hover" ref={hoverRef} aria-hidden="true"><span /></div>

@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.1",
+  "schema_version": "0.2.2",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-005-peroneal-l",
   "engine": {
     "version": "0.2.0",
-    "ruleset_version": "0.2.1"
+    "ruleset_version": "0.2.2"
   },
   "status": "localized",
   "derived_signs": [
@@ -58,6 +58,8 @@
         "atlas_id": "pns.lumbosacral.l.common_peroneal",
         "label": "N. peroneo común izquierdo (región más frecuente: cabeza del peroné)"
       },
+      "compatibility": "most",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.COMMON_PERONEAL_NEUROPATHY",
         "label": "Afectación del nervio peroneo común"
@@ -116,6 +118,8 @@
         "atlas_id": "pns.lumbosacral.l.root_l5",
         "label": "Raíz L5 izquierda"
       },
+      "compatibility": "also",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.RADICULOPATHY_L5",
         "label": "Afectación de la raíz L5"
@@ -187,6 +191,8 @@
         "atlas_id": "pns.lumbosacral.l.sciatic",
         "label": "N. ciático izquierdo, división peronea"
       },
+      "compatibility": "less",
+      "specificity": "specific",
       "syndrome": null,
       "vascular_territory": null,
       "lesion_pattern": "focal",

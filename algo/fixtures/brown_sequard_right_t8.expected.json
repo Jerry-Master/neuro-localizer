@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.1",
+  "schema_version": "0.2.2",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-003-brown-sequard-r-t8",
   "engine": {
     "version": "0.2.0",
-    "ruleset_version": "0.2.1"
+    "ruleset_version": "0.2.2"
   },
   "status": "localized",
   "derived_signs": [
@@ -73,6 +73,8 @@
         "atlas_id": "sc.t8.r.hemicord",
         "label": "Hemimédula derecha T8"
       },
+      "compatibility": "most",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.BROWN_SEQUARD",
         "label": "Síndrome de Brown-Séquard (hemisección medular)"
@@ -137,6 +139,8 @@
         "atlas_id": "sc.t8.m.cord",
         "label": "Médula T8 (transversa)"
       },
+      "compatibility": "less",
+      "specificity": "specific",
       "syndrome": null,
       "vascular_territory": null,
       "lesion_pattern": "transverse",

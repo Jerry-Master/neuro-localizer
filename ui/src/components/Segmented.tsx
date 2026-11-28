@@ -2,11 +2,11 @@ import type { VisualState } from '../model/format'
 
 export interface SegOption { value: string; label: string; state: Exclude<VisualState, 'unconfirmed'>; help?: string }
 /** Single choice among few options. Tapping the selected one again returns it to "No explorado". */
-export function Segmented({ options, value, onChange, label, unconfirmed, dense }: {
-  options: SegOption[]; value: string | undefined; onChange: (v: string | undefined) => void; label: string; unconfirmed?: boolean; dense?: boolean
+export function Segmented({ options, value, onChange, label, unconfirmed, dense, wrap }: {
+  options: SegOption[]; value: string | undefined; onChange: (v: string | undefined) => void; label: string; unconfirmed?: boolean; dense?: boolean; wrap?: boolean
 }) {
   return (
-    <div className={`nl-seg${dense ? ' nl-seg-dense' : ''}`} role="radiogroup" aria-label={label}>
+    <div className={`nl-seg${dense ? ' nl-seg-dense' : ''}${wrap ? ' nl-seg-wrap' : ''}`} role="radiogroup" aria-label={label}>
       {options.map((o) => {
         const on = value === o.value
         return (

@@ -1,4 +1,4 @@
-# 01 — NeuroLoc data contract · **v0.2.1** (`schema_version: "0.2.1"`)
+# 01 — NeuroLoc data contract · **v0.2.2** (`schema_version: "0.2.2"`)
 Owner: NeuroAlgo. Non-clinical prototype.
 The machine-readable files are the source of truth. This doc covers conventions, scoring, the changelog and open questions. 0.x = unstable (semver).
 
@@ -87,12 +87,11 @@ New in 0.2.1: `LOC-SUB-002` (dominant striatocapsular), `LOC-CTX-003` (isolated 
 Near-miss tests (8, `engine.test.ts`): peroneal → L5 / sciatic / deep peroneal; ulnar elbow → Guyon; CTS → proximal median; radial → PIN; conus → cauda; conus + extensor plantars stays conus.
 
 ## 8. CHANGELOG
+### 0.2.2 — 2026-11-28 (additive)
+- **Safety net:** coarse fallback rules `LOC-CRS-*` (`algo/src/rules-coarse.ts`, pending MedBot): ≥1 abnormal finding ⇒ ≥1 hypothesis. Specific rules always outrank coarse; coarse-only cap 0.5, status `low_confidence`; ≤2 coarse appended (0.05) for findings no specific hypothesis explains. Output: `hypotheses[].compatibility` (most/also/less), `.specificity`, new levels/sublevels, `suggested_exams[].code` (`EXAMINE_SECTION`); warnings `UNEXPLAINED_FINDINGS`, `COARSE_LOCALIZATION_ONLY`, `NO_ABNORMAL_FINDINGS`, `CONUS_CAUDA_IMAGING`. `insufficient_data` only with zero abnormal findings.
+- **Input:** `meta.provenance` may be `default` (form pre-fill) = not examined (never normal/against/spared evidence). Exam + output schema 0.2.2. Battery test (all 1-sign + ≥24k 2-sign exams). Decisions: `docs/decisions.md`.
 ### 0.2.1 — 2026-11-28
-- **Contract:** shared `side` enum (VP P4); `meta.provenance` required (all fixtures); Ajv `strict:true` fixes; new optional input fields (§2); output discriminators, sublevel conus/cauda_equina, `polyradicular`.
-- **Registry pinned to 0.4.2-draft** (explicit bumps 0.3.0 → 0.4.0 → 0.4.1 → 0.4.2; 606 regions / 1753 IDs; no ID removed or renamed): engine default and tested version; new site IDs used (§5).
-- **MedBot recheck (§01-v0.2.0 A–E) applied:** 24 approved; 21 corrections (UMN/LMN/MOT thresholds, dominance check, bulbar, CTX-001 variants, SUB-001 incompatibles, BS-031 alternative core, PN-012 no knee-flexion penalty, per-muscle spared-root soft + no-multi-nerve soft, log-odds priors, cap 0.95, ≥2 hypotheses); plexus S1 penalty removed; fixtures: case 1 SUB-002 h2, case 2 AICA kept, case 3 monoparesis, case 4 three nerves; T8 resolved (registry wins, ±1).
-- **Ranking discrimination:** RNK-DISC-001 + margin test + near-miss tests (§4, §7).
-- **New rules + 5 goldens** (§6, §7). **Terminology (VP/NeuroDesign/MedBot):** no IDs/scores in visible text, MedBot Spanish terms, localized nerve/aphasia names; tests.
+Side enum; provenance required; Ajv strict; registry pinned 0.4.2-draft; MedBot recheck applied; RNK-DISC-001 + margin test; new PNS/conus/cauda rules + goldens; terminology tests. Detail in git history.
 ### 0.2.0 — 2026-11-28
 Split from the 93 KB doc; MedBot §01-v0 A–C, abbreviations, 03-ui-spec §5/§9 applied. Detail in git history.
 

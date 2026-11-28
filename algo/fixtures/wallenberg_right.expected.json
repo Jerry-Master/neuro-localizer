@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.1",
+  "schema_version": "0.2.2",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-002-wallenberg-r",
   "engine": {
     "version": "0.2.0",
-    "ruleset_version": "0.2.1"
+    "ruleset_version": "0.2.2"
   },
   "status": "localized",
   "derived_signs": [
@@ -93,6 +93,8 @@
         "atlas_id": "bs.medulla.r.lateral_group",
         "label": "Bulbo lateral derecho"
       },
+      "compatibility": "most",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.LATERAL_MEDULLARY",
         "label": "Síndrome bulbar lateral (Wallenberg)"
@@ -164,6 +166,8 @@
         "atlas_id": "bs.pons.r.middle_cerebellar_peduncle",
         "label": "Protuberancia lateral inferior (lado derecho)"
       },
+      "compatibility": "less",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.LATERAL_INFERIOR_PONTINE",
         "label": "Síndrome pontino lateral inferior (AICA)"

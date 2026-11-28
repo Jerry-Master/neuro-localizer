@@ -1,4 +1,4 @@
-import { ArrowLeftRight, Camera, Ellipsis, Mic, PencilLine, Sparkles } from 'lucide-react'
+import { ArrowLeftRight, Camera, Ellipsis, Info, Mic, PencilLine, PlusCircle, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 import { DTR, isSided, leafPtr, lookupLeaf } from '../catalog/catalog'
 import { DTR_HELP, MRC_HELP, MRC_MODS, PLANTAR_HELP } from '../catalog/help'
@@ -9,6 +9,8 @@ import { parent, last } from '../model/pointer'
 import type { Entry, Source } from '../model/types'
 import { Segmented, type SegOption } from './Segmented'
 import { StateBadge } from './StateBadge'
+import { SidePicker } from './SensoryLevel'
+import { ux } from '../i18n/ux'
 
 const SIDES = ['R', 'L'] as const
 
@@ -30,20 +32,25 @@ export function displayState(fl: Field, ptr: string, entries: Record<string, Ent
 
 export function OriginChip({ src }: { src: Source }) {
   const { t } = useT()
-  if (src === 'form') return null
+  if (src === 'form' || src === 'default') return null
   const Icon = src === 'voice' ? Mic : src === 'ocr' ? Camera : src === 'shortcut' ? Sparkles : PencilLine
   const label = src === 'voice' ? t('common.origin.voice') : src === 'ocr' ? t('common.origin.photo') : t('common.origin.shortcut')
   return <span className="nl-origin"><Icon size={14} aria-hidden="true" />{label}</span>
 }
 
 /** The control for one leaf (one side). */
-export function LeafControl({ fl, ptr, compact }: { fl: Field; ptr: string; compact?: boolean }) {
+export function LeafControl({ fl, ptr, also, compact }: { fl: Field; ptr: string; also?: string[]; compact?: boolean }) {
   const { state, dispatch, l } = useApp()
   const { t } = useT()
+  const [showMods, setShowMods] = useState(false)
+  // `also`: the same value is written to these leaves too ("Bilateral" = D and I in one tap).
+  const targets = [ptr, ...(also ?? [])]
+  const vals = targets.map((p) => state.entries[p]?.v)
+  const same = vals.every((x) => String(x) === String(vals[0]))
   const e = state.entries[ptr]
-  const v = e?.v
-  const unconf = !!e && !e.ok
-  const set = (nv: Value | undefined) => dispatch(nv === undefined || nv === '' ? { type: 'clear', ptr } : { type: 'set', ptr, v: nv })
+  const v = same ? e?.v : undefined
+  const unconf = targets.some((p) => state.entries[p] && !state.entries[p].ok)
+  const set = (nv: Value | undefined) => { for (const p of targets) dispatch(nv === undefined || nv === '' ? { type: 'clear', ptr: p } : { type: 'set', ptr: p, v: nv }) }
   const label = fl.label[l]
   const opt = (o: string, help?: string): SegOption => ({ value: o, label: optionLabel(fl, o, l), state: stateOf(fl, ptr, o, state.entries), help })
 
@@ -59,7 +66,10 @@ export function LeafControl({ fl, ptr, compact }: { fl: Field; ptr: string; comp
         <div className="nl-mrc">
           <Segmented label={label} options={bases} value={base} unconfirmed={unconf}
             onChange={(b) => set(b === undefined ? undefined : b)} />
-          {base && MRC_MODS[base].length > 0 && (
+          {base && MRC_MODS[base].length > 0 && !(mod || showMods || base !== '5') && (
+            <button type="button" className="nl-mod nl-mod-more" aria-label={ux('mrc.subgradesShow', l)} title={ux('mrc.subgradesShow', l)} onClick={() => setShowMods(true)}><PlusCircle size={16} aria-hidden="true" />±</button>
+          )}
+          {base && MRC_MODS[base].length > 0 && (mod || showMods || base !== '5') && (
             <div className="nl-mods" role="group" aria-label={t('finding.modifier')}>
               {MRC_MODS[base].map((m) => {
                 const val = base + m, on = mod === m
@@ -76,13 +86,14 @@ export function LeafControl({ fl, ptr, compact }: { fl: Field; ptr: string; comp
     case 'dtr': {
       const m = ptr.match(/^\/reflexes\/deep_tendon\/([^/]+)\/(L|R)$/)
       const rptr = m ? `/reflexes/reinforced/${m[1]}/${m[2]}` : ''
+      const rptrs = targets.map((p) => p.match(/^\/reflexes\/deep_tendon\/([^/]+)\/(L|R)$/)).filter(Boolean).map((x) => `/reflexes/reinforced/${x![1]}/${x![2]}`)
       const reinforced = state.entries[rptr]?.v === true
       return (
         <div className="nl-dtr">
           <Segmented label={label} options={DTR.map((o) => ({ ...opt(o, DTR_HELP[o]?.[l]), label: o }))} value={v === undefined ? undefined : String(v)} unconfirmed={unconf} onChange={set} />
           {m && (v === '0' || v === '1+') && (
             <label className="nl-switch-inline">
-              <input type="checkbox" checked={reinforced} onChange={(ev) => dispatch(ev.target.checked ? { type: 'set', ptr: rptr, v: true } : { type: 'clear', ptr: rptr })} />
+              <input type="checkbox" checked={reinforced} onChange={(ev) => rptrs.forEach((rp) => dispatch(ev.target.checked ? { type: 'set', ptr: rp, v: true } : { type: 'clear', ptr: rp }))} />
               <span>{t('finding.reinforced')}</span>
             </label>
           )}
@@ -99,12 +110,8 @@ export function LeafControl({ fl, ptr, compact }: { fl: Field; ptr: string; comp
         value={v === undefined ? undefined : String(v)} unconfirmed={unconf} onChange={(x) => set(x === undefined ? undefined : x === 'true')} />
     case 'select':
     case 'segment':
-      return (
-        <select className={`nl-select${unconf ? ' is-unconfirmed' : ''}`} aria-label={label} value={v === undefined ? '' : String(v)} onChange={(ev) => set(ev.target.value || undefined)}>
-          <option value="">{t('finding.state.unexplored')}</option>
-          {(fl.options ?? []).map((o) => <option key={o} value={o}>{optionLabel(fl, o, l)}</option>)}
-        </select>
-      )
+      // Segmented buttons (≥ 44 px) instead of a native select; long lists wrap.
+      return <Segmented label={label} wrap options={(fl.options ?? []).map((o) => opt(o))} value={v === undefined ? undefined : String(v)} unconfirmed={unconf} onChange={set} />
     case 'number':
       return (
         <span className="nl-num">
@@ -145,11 +152,24 @@ function sideValueText(fl: Field, ptr: string, entries: Record<string, Entry>, l
   return valueText(fl, e.v, l)
 }
 
-/** One finding: label + control(s) + state + origin. Paired fields show D above I. */
+/** Short visible notice: this abnormal value replaced (or contradicts) a default normal. */
+export function ReplacedNotice() {
+  const { l } = useApp()
+  return <p className="nl-replaced"><Info size={14} aria-hidden="true" />{ux('replaced.default', l)}</p>
+}
+
+/** «Asimetría D/I»: both sides explored and ≥ 1 ROT grade apart. */
+export function dtrAsymmetry(fl: Field, r: Value | undefined, li: Value | undefined): { r: string; l: string } | null {
+  if (fl.control !== 'dtr' || r === undefined || li === undefined) return null
+  return Math.abs(DTR.indexOf(String(r) as any) - DTR.indexOf(String(li) as any)) >= 1 ? { r: String(r), l: String(li) } : null
+}
+
+/** One finding: label + one control with D · I · Bilateral + state + origin. */
 export function FieldRow({ fl }: { fl: Field }) {
   const { state, dispatch, l } = useApp()
   const { t } = useT()
   const [menu, setMenu] = useState(false)
+  const [target, setTarget] = useState<'R' | 'L' | 'both' | null>(null)
   if (fl.control === 'hidden') return null
   if (fl.visibleIf && !fl.visibleIf((p) => state.entries[p]?.v)) return null
   if (fl.requires) {
@@ -161,16 +181,21 @@ export function FieldRow({ fl }: { fl: Field }) {
   const ptrs = isSided(fl) ? SIDES.map((s) => leafPtr(fl, s)) : [fl.ptr]
   const states = ptrs.map((p) => displayState(fl, p, state.entries))
   const agg = rowState(states)
-  const srcs = [...new Set(ptrs.map((p) => state.entries[p]?.src).filter((s): s is Source => !!s && s !== 'form'))]
+  const srcs = [...new Set(ptrs.map((p) => state.entries[p]?.src).filter((s): s is Source => !!s && s !== 'form' && s !== 'default'))]
   const anyValue = ptrs.some((p) => state.entries[p])
   const dense = fl.control === 'mrc' || fl.control === 'dtr'
+  const sideVals = ptrs.map((p) => state.entries[p]?.v)
+  const sidesEqual = ptrs.length === 2 && String(sideVals[0]) === String(sideVals[1])
+  // One control, one tap per side: D, I, or Bilateral (two values, each side can differ). Equal sides start on D
+  // with the other side shown below; different sides start on Bilateral so both values are visible.
+  const tgt: 'R' | 'L' | 'both' = target ?? (sidesEqual ? 'R' : 'both')
+  const sidedText = ptrs.length === 2
+    ? (sidesEqual ? stateText(fl, ptrs[0], states[0], state.entries, l, t)
+      : `${t('finding.side.R')} ${stateText(fl, ptrs[0], states[0], state.entries, l, t)} · ${t('finding.side.L')} ${stateText(fl, ptrs[1], states[1], state.entries, l, t)}`)
+    : undefined
 
   // ROT asymmetry badge: both sides explored and ≥1 grade apart. Never red, never says which side is abnormal.
-  let asym: { r: string; l: string } | null = null
-  if (fl.control === 'dtr' && ptrs.length === 2) {
-    const [r, li] = ptrs.map((p) => state.entries[p]?.v)
-    if (r !== undefined && li !== undefined && Math.abs(DTR.indexOf(String(r) as any) - DTR.indexOf(String(li) as any)) >= 1) asym = { r: String(r), l: String(li) }
-  }
+  const asym = ptrs.length === 2 ? dtrAsymmetry(fl, state.entries[ptrs[0]]?.v, state.entries[ptrs[1]]?.v) : null
 
   return (
     <div className={`nl-row nl-row-${agg}${dense ? ' nl-row-dense' : ''}`} data-ptr={fl.ptr}>
@@ -179,6 +204,7 @@ export function FieldRow({ fl }: { fl: Field }) {
         <span className="nl-row-meta">
           {srcs.map((s) => <OriginChip key={s} src={s} />)}
           {!isSided(fl) && <StateBadge state={states[0]} text={stateText(fl, ptrs[0], states[0], state.entries, l, t)} info={fl.control === 'dtr'} />}
+          {isSided(fl) && <StateBadge state={agg} text={sidedText} info={fl.control === 'dtr'} />}
           {anyValue && (
             <span className="nl-menu">
               <button type="button" className="nl-icon-btn sm" aria-label={t('app.menu')} aria-expanded={menu} onClick={() => setMenu((m) => !m)}><Ellipsis size={18} /></button>
@@ -191,22 +217,34 @@ export function FieldRow({ fl }: { fl: Field }) {
       </div>
       {isSided(fl) ? (
         <div className="nl-sides">
-          {SIDES.map((s, i) => (
-            <div key={s} className={`nl-side nl-side-${states[i]}`}>
-              <span className="nl-side-tag" aria-label={s === 'R' ? 'derecho' : 'izquierdo'}>{t(s === 'R' ? 'finding.side.R' : 'finding.side.L')}</span>
-              <div className="nl-side-body">
-                <LeafControl fl={fl} ptr={ptrs[i]} />
-                <StateBadge state={states[i]} text={stateText(fl, ptrs[i], states[i], state.entries, l, t)} info={fl.control === 'dtr'} />
-                {i === 0 && asym && (
-                  <span className="nl-asym" title={t('finding.asymHelp', asym)}><ArrowLeftRight size={14} aria-hidden="true" />{t('finding.asym')}</span>
-                )}
+          <SidePicker value={tgt} onChange={setTarget} />
+          {(tgt === 'both' ? SIDES : [tgt]).map((sd) => {
+            const i = sd === 'R' ? 0 : 1
+            return (
+              <div key={sd} className={`nl-side nl-side-${states[i]}`}>
+                {tgt === 'both' && <span className="nl-side-tag" aria-label={sd === 'R' ? 'derecho' : 'izquierdo'}>{t(sd === 'R' ? 'finding.side.R' : 'finding.side.L')}</span>}
+                <div className="nl-side-body">
+                  <LeafControl fl={fl} ptr={ptrs[i]} />
+                  {sd === 'R' && tgt === 'both' && asym && (
+                    <span className="nl-asym" title={t('finding.asymHelp', asym)}><ArrowLeftRight size={14} aria-hidden="true" />{t('finding.asym')}</span>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
+          {tgt !== 'both' && asym && (
+            <span className="nl-asym" title={t('finding.asymHelp', asym)}><ArrowLeftRight size={14} aria-hidden="true" />{t('finding.asym')}</span>
+          )}
+          {tgt !== 'both' && (
+            <p className="nl-side-other nl-muted nl-small">
+              {ux(tgt === 'R' ? 'side.other.L' : 'side.other.R', l, { value: stateText(fl, ptrs[tgt === 'R' ? 1 : 0], states[tgt === 'R' ? 1 : 0], state.entries, l, t) ?? '' })}
+            </p>
+          )}
         </div>
       ) : (
         <div className="nl-single"><LeafControl fl={fl} ptr={fl.ptr} /></div>
       )}
+      {ptrs.some((p) => state.entries[p]?.replacedDefault !== undefined) && <ReplacedNotice />}
       {ptrs.map((p) => state.entries[p]).filter((e) => e && !e.ok && e.raw).slice(0, 1).map((e, i) => <p key={i} className="nl-row-raw">«{e!.raw}»</p>)}
     </div>
   )

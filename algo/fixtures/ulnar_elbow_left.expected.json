@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.1",
+  "schema_version": "0.2.2",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-007-ulnar-elbow-l",
   "engine": {
     "version": "0.2.0",
-    "ruleset_version": "0.2.1"
+    "ruleset_version": "0.2.2"
   },
   "status": "localized",
   "derived_signs": [
@@ -52,6 +52,8 @@
         "atlas_id": "pns.brachial.l.ulnar.cubital_tunnel",
         "label": "N. cubital izquierdo en el codo"
       },
+      "compatibility": "most",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.ULNAR_NEUROPATHY_ELBOW",
         "label": "Afectación del nervio cubital en el codo"
@@ -59,10 +61,10 @@
       "vascular_territory": null,
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 7,
+      "score": 6.5,
       "prior": 1.5,
       "score_breakdown": {
-        "explained": 7,
+        "explained": 6.5,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
@@ -106,6 +108,8 @@
         "atlas_id": "pns.brachial.l.root_c8",
         "label": "Raíz C8 izquierda"
       },
+      "compatibility": "less",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.RADICULOPATHY_C8",
         "label": "Afectación de la raíz C8"
@@ -113,10 +117,10 @@
       "vascular_territory": null,
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 2.5,
+      "score": 2,
       "prior": 1.5,
       "score_breakdown": {
-        "explained": 6,
+        "explained": 5.5,
         "unexplained": 1,
         "hard": 0,
         "incompatible": 0,
@@ -301,7 +305,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-PN-030:7:1.5:0.95,LOC-RAD-018:2.5:1.5:0.01"
+        "ranking": "LOC-PN-030:6.5:1.5:0.95,LOC-RAD-018:2:1.5:0.01"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [

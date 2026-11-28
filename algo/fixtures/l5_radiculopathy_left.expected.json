@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.1",
+  "schema_version": "0.2.2",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-004-l5-radic-l",
   "engine": {
     "version": "0.2.0",
-    "ruleset_version": "0.2.1"
+    "ruleset_version": "0.2.2"
   },
   "status": "localized",
   "derived_signs": [
@@ -76,6 +76,8 @@
         "atlas_id": "pns.lumbosacral.l.root_l5",
         "label": "Raíz L5 izquierda"
       },
+      "compatibility": "most",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.RADICULOPATHY_L5",
         "label": "Afectación de la raíz L5"
@@ -83,15 +85,15 @@
       "vascular_territory": null,
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 15,
+      "score": 14,
       "prior": 1.5,
       "score_breakdown": {
-        "explained": 12,
+        "explained": 11.5,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
         "soft": 0,
-        "discriminators": 3
+        "discriminators": 2.5
       },
       "discriminators": [
         {
@@ -112,7 +114,7 @@
         },
         {
           "id": "DSC-L5_DERMATOME",
-          "weight": 1,
+          "weight": 0.5,
           "label": "hipoestesia en dermatoma L5 (cara lateral de pierna incluida)",
           "findings": [
             "/sensory/regions/pain_temp/L5/L",
@@ -158,19 +160,21 @@
         "atlas_id": "pns.lumbosacral.l.plexus",
         "label": "Plexo lumbosacro izquierdo (tronco lumbosacro)"
       },
+      "compatibility": "less",
+      "specificity": "specific",
       "syndrome": null,
       "vascular_territory": null,
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 15,
+      "score": 14,
       "prior": -0.5,
       "score_breakdown": {
-        "explained": 12,
+        "explained": 11.5,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
         "soft": 0,
-        "discriminators": 3
+        "discriminators": 2.5
       },
       "discriminators": [
         {
@@ -191,7 +195,7 @@
         },
         {
           "id": "DSC-L5_DERMATOME",
-          "weight": 1,
+          "weight": 0.5,
           "label": "hipoestesia en dermatoma L5 (cara lateral de pierna incluida)",
           "findings": [
             "/sensory/regions/pain_temp/L5/L",
@@ -372,7 +376,7 @@
         "lesion_side": "L",
         "from": "L5",
         "to": "L5",
-        "discriminators": "DSC-INV_WEAK:1,DSC-HIPABD_WEAK:1,DSC-L5_DERMATOME:1"
+        "discriminators": "DSC-INV_WEAK:1,DSC-HIPABD_WEAK:1,DSC-L5_DERMATOME:0.5"
       },
       "text": "Debilidad en músculos de la raíz L5 del lado izquierdo (miotomo de ≥2 nervios si está presente; dermatoma y reflejo solo de apoyo): compatible con afectación de la raíz L5 izquierda. A favor: inversión débil (tibial posterior: L5 vía n. tibial); abducción de cadera débil (n. glúteo superior, proximal al ciático); hipoestesia en dermatoma L5 (cara lateral de pierna incluida).",
       "supporting_findings": [
@@ -401,7 +405,7 @@
         "roots": "L5",
         "nerves": 3,
         "lesion_side": "L",
-        "discriminators": "DSC-INV_WEAK:1,DSC-HIPABD_WEAK:1,DSC-L5_DERMATOME:1"
+        "discriminators": "DSC-INV_WEAK:1,DSC-HIPABD_WEAK:1,DSC-L5_DERMATOME:0.5"
       },
       "text": "Alternativa de baja certeza: plexo lumbosacro/tronco lumbosacro izquierdo (≥2 nervios con raíz común); no distinguible de raíz sin dolor radicular/Lasègue/EMG paraespinal. A favor: inversión débil (tibial posterior: L5 vía n. tibial); abducción de cadera débil (n. glúteo superior, proximal al ciático); hipoestesia en dermatoma L5 (cara lateral de pierna incluida).",
       "supporting_findings": [
@@ -426,7 +430,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-RAD-051:15:1.5:0.88,LOC-PLX-002:15:-0.5:0.12"
+        "ranking": "LOC-RAD-051:14:1.5:0.88,LOC-PLX-002:14:-0.5:0.12"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],

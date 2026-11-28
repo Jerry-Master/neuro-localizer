@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.1",
+  "schema_version": "0.2.2",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-008-radial-sg-r",
   "engine": {
     "version": "0.2.0",
-    "ruleset_version": "0.2.1"
+    "ruleset_version": "0.2.2"
   },
   "status": "localized",
   "derived_signs": [
@@ -63,6 +63,8 @@
         "atlas_id": "pns.brachial.r.radial.spiral_groove",
         "label": "N. radial derecho en el canal de torsión"
       },
+      "compatibility": "most",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.RADIAL_NEUROPATHY_SPIRAL_GROOVE",
         "label": "Afectación del nervio radial en el canal de torsión"
@@ -118,6 +120,8 @@
         "atlas_id": "pns.brachial.r.root_c6",
         "label": "Raíz C6 derecha"
       },
+      "compatibility": "less",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.RADICULOPATHY_C6",
         "label": "Afectación de la raíz C6"
@@ -223,7 +227,7 @@
         "side": "R",
         "opposite_side": "L"
       },
-      "text": "Debilidad del lado derecho con signos de segunda motoneurona (hipo/arreflexia fiable, atrofia, fasciculaciones o hipotonía).",
+      "text": "Debilidad del lado derecho clara con signos de segunda motoneurona (arreflexia o reflejo menor que el del otro lado, atrofia o fasciculaciones; la hipotonía solo apoya).",
       "supporting_findings": [
         "/reflexes/deep_tendon/brachioradialis/R"
       ],

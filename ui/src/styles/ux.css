@@ -1,0 +1,74 @@
+/* "Normal por defecto" form, dermatome picker, examples and action bar (design system v0.2 tokens). */
+
+/* Section header: title + one-line summary of what is sent */
+.nl-section-head-text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; text-align: left; }
+.nl-section-sum { display: inline-flex; align-items: center; gap: var(--nl-space-1); font-size: var(--nl-text-sm); font-weight: var(--nl-weight-medium); line-height: 1.3; }
+.nl-section-sum > span { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.nl-section-sum svg { flex-shrink: 0; }
+.nl-sum-normal { color: var(--nl-state-normal-fg); }
+.nl-sum-abnormal { color: var(--nl-state-abnormal-fg); }
+.nl-sum-unexplored { color: var(--nl-text-muted); }
+.nl-section.nl-sec-abnormal { border-color: var(--nl-state-abnormal-border); }
+.nl-section.nl-sec-unexplored { border-style: dashed; border-color: var(--nl-state-unexplored-border); }
+.nl-section-toggle:disabled { cursor: pointer; }
+.nl-sections .nl-section .nl-chev { display: inline-block; }
+.nl-section-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-2); padding: var(--nl-space-3) var(--nl-space-1) var(--nl-space-1); }
+.nl-sec-btn { min-height: var(--nl-hit); }
+.nl-sec-note { flex: 1 1 160px; }
+
+/* Segmented controls: ≥ 44 px, long lists wrap instead of a native select */
+.nl-seg-btn { min-height: var(--nl-hit); }
+.nl-seg-wrap { flex-wrap: wrap; }
+.nl-seg-wrap .nl-seg-btn { flex: 0 1 auto; padding: 0 var(--nl-space-3); }
+.nl-mod { min-height: var(--nl-hit); height: auto; }
+.nl-mod-more { display: inline-flex; align-items: center; gap: 2px; color: var(--nl-text-muted); background: var(--nl-surface); }
+
+/* One-tap side: D · I · Bilateral */
+.nl-sidepick { display: inline-flex; gap: 4px; }
+.nl-sidepick-btn { min-width: var(--nl-hit); min-height: var(--nl-hit); }
+.nl-sides .nl-side { display: block; }
+.nl-side-other { margin: 0 var(--nl-space-1); }
+
+/* Sensory level picker */
+.nl-level { border: 1px solid var(--nl-border); border-radius: var(--nl-radius-md); padding: var(--nl-space-2) var(--nl-space-3) var(--nl-space-3); margin-top: var(--nl-space-3); background: var(--nl-surface); }
+.nl-level-controls { display: flex; flex-direction: column; gap: var(--nl-space-2); }
+.nl-level-body-wrap { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--nl-space-3); align-items: start; margin-top: var(--nl-space-3); }
+.nl-level-fig { width: 92px; height: auto; position: sticky; top: calc(var(--nl-header-h) + var(--nl-space-2)); }
+.nl-level-body { fill: var(--nl-surface-2); stroke: var(--nl-border-strong); stroke-width: 1; }
+.nl-level-shade { fill: var(--nl-state-abnormal-mild-border); opacity: .55; }
+.nl-level-line { stroke: var(--nl-state-abnormal-fg); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.nl-level-side { font-size: 10px; font-weight: 700; fill: var(--nl-text-muted); text-anchor: middle; }
+.nl-level-grid { display: flex; flex-direction: column; gap: var(--nl-space-2); min-width: 0; }
+.nl-level-region-title { display: block; font-size: var(--nl-text-xs); font-weight: var(--nl-weight-semibold); color: var(--nl-text-muted); margin-bottom: 2px; }
+.nl-level-btns { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 4px; }
+.nl-level-btn { padding: 0; font-variant-numeric: tabular-nums; font-weight: var(--nl-weight-semibold); }
+.nl-level-conv { display: flex; flex-direction: column; gap: var(--nl-space-1); margin: var(--nl-space-2) 0; }
+
+/* Localizar: fixed, with the count of abnormal findings marked */
+.nl-localize { display: inline-flex; align-items: center; justify-content: center; gap: var(--nl-space-2); }
+.nl-localize-count { min-width: 26px; height: 26px; padding: 0 6px; border-radius: var(--nl-radius-pill); background: var(--nl-primary-contrast); color: var(--nl-primary);
+  font-size: var(--nl-text-sm); font-weight: var(--nl-weight-bold); display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+.nl-side-foot { position: sticky; bottom: 0; background: var(--nl-surface); }
+
+/* Example cases */
+.nl-examples { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--nl-space-2); }
+.nl-example { display: flex; align-items: center; gap: var(--nl-space-3); width: 100%; min-height: 56px; padding: var(--nl-space-2) var(--nl-space-3); text-align: left;
+  border: 1px solid var(--nl-border); border-radius: var(--nl-radius-md); background: var(--nl-surface); font-weight: var(--nl-weight-medium); color: var(--nl-text); }
+.nl-example:hover { background: var(--nl-surface-2); }
+.nl-example svg { color: var(--nl-primary); flex-shrink: 0; }
+
+/* Final check: what is sent per system */
+.nl-final-list li > span:first-child { display: flex; flex-direction: column; }
+.nl-final-sum { font-size: var(--nl-text-sm); color: var(--nl-text-muted); }
+.nl-final-abnormal .nl-final-sum { color: var(--nl-state-abnormal-fg); }
+
+/* Result: folded nature, chips */
+.nl-nature-fold .nl-chips { margin-top: var(--nl-space-2); }
+/* Never set position, transform or filter on .nl-viewer or its containers (Neuro3D's «Ampliar» overlay relies on it). */
+.nl-regions-add { display: flex; flex-direction: column; align-items: stretch; gap: var(--nl-space-2); }
+.nl-regions-add-title { display: inline-flex; align-items: center; gap: var(--nl-space-1); }
+.nl-confirm-defaults { margin: var(--nl-space-3) 0; padding: var(--nl-space-3); border: 1px solid var(--nl-border); border-radius: var(--nl-radius-md); background: var(--nl-surface); }
+.nl-check { display: flex; align-items: center; gap: var(--nl-space-2); min-height: var(--nl-hit); font-weight: var(--nl-weight-medium); }
+.nl-check input { width: 22px; height: 22px; }
+.nl-sides .nl-side:has(.nl-side-tag) { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: var(--nl-space-2); }
+.nl-replaced { display: flex; align-items: center; gap: var(--nl-space-1); margin: var(--nl-space-1) var(--nl-space-1) 0; font-size: var(--nl-text-sm); font-weight: var(--nl-weight-medium); color: var(--nl-state-abnormal-mild-fg); }

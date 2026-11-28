@@ -67,16 +67,22 @@ const noUmn = (ctx: Ctx, a: any): Res => {
   return yes([`/reflexes/plantar/${s}`, ...weak.map((g) => P(g, s))]);
 };
 
-/** DRV-LMN-001 (corrected): weakness + (reduced reliable DTR | atrophy | fasciculations | hypotonia). */
+/** DRV-LMN-001 (MedBot ronda 3): DEFINITE weakness + (reliable DTR 0, or ≥1 grade below the examined contralateral
+ * (1+ only without contralateral), or atrophy/fasciculations). Hypotonia only supports (cited, never sufficient). */
 const lmn = (ctx: Ctx, a: any): Res => {
-  const s = side(ctx, a?.side);
-  if (!weakList(ctx, [...ARM, ...LEG], s).length || hasSign(ctx, "SIGN.UMN_PATTERN", s)) return NO;
+  const s = side(ctx, a?.side), o = opp(s);
+  if (!weakList(ctx, [...ARM, ...LEG], s, true).length || hasSign(ctx, "SIGN.UMN_PATTERN", s)) return NO;
   const c: string[] = [];
   const limbs = [...(weakList(ctx, ARM, s).length ? ARM_DTR : []), ...(weakList(ctx, LEG, s).length ? LEG_DTR : [])];
-  for (const r of limbs) if (!DTR[r].lowReliability && dtrRank(get(ctx.exam, `/reflexes/deep_tendon/${r}/${s}`)) >= 0 && dtrRank(get(ctx.exam, `/reflexes/deep_tendon/${r}/${s}`)) <= 1) c.push(`/reflexes/deep_tendon/${r}/${s}`);
+  for (const r of limbs) {
+    if (DTR[r].lowReliability) continue;
+    const v = dtrRank(get(ctx.exam, `/reflexes/deep_tendon/${r}/${s}`)), w = dtrRank(get(ctx.exam, `/reflexes/deep_tendon/${r}/${o}`));
+    if (v === 0 || (v >= 0 && (w >= 0 ? w - v >= 1 : v <= 1))) c.push(`/reflexes/deep_tendon/${r}/${s}`);
+  }
   for (const k of ["atrophy", "fasciculations"]) for (const g of Object.keys(ctx.exam?.motor?.[k] ?? {})) if (ctx.exam.motor[k][g]?.[s] === "present") c.push(`/motor/${k}/${g}/${s}`);
+  if (!c.length) return NO;
   for (const l of ["upper_limb", "lower_limb"]) if (get(ctx.exam, `/motor/tone/${l}/${s}`) === "reduced") c.push(`/motor/tone/${l}/${s}`);
-  return c.length ? yes(c) : NO;
+  return yes(c);
 };
 
 /** SIGN.NO_PYRAMIDAL_SIGNS (was MOT-000): ≥1 group per limb all 5, plantar both non-extensor, no strong/support UMN. */
@@ -421,7 +427,8 @@ const dtrIs = (ctx: Ctx, a: any): Res => {
   const hits = rs.filter((r) => {
     const v = dtrRank(get(ctx.exam, `/reflexes/deep_tendon/${r}/${s}`)), w = dtrRank(get(ctx.exam, `/reflexes/deep_tendon/${r}/${o}`));
     if (v < 0) return false;
-    if (a.is === "reduced") return v <= 1 || (w >= 0 && w - v >= 1);
+    // MedBot ronda 3 (RNK-DISC-001/DRV-LMN-001): 0, or ≥1 grade below the examined contralateral; 1+ only without contralateral.
+    if (a.is === "reduced") return v === 0 || (w >= 0 ? w - v >= 1 : v <= 1);
     if (a.is === "brisk") return v >= 3;
     return v === 2;
   });
@@ -518,10 +525,47 @@ const moreAffected = (ctx: Ctx, a: any): Res => {
   return ds > dO || (ds === dO && s === "L") ? yes(weakList(ctx, LEG, s).map((g) => P(g, s))) : NO;
 };
 
+// ---------------------------------------------------------------- coarse fallback (rules-coarse.ts)
+const gm = (pat: string[], seg: string[]): boolean => {
+  if (!pat.length) return !seg.length;
+  if (pat[0] === "**") return gm(pat.slice(1), seg) || (seg.length > 0 && gm(pat, seg.slice(1)));
+  return seg.length > 0 && (pat[0] === "*" || pat[0] === seg[0]) && gm(pat.slice(1), seg.slice(1));
+};
+const subS = (ctx: Ctx, t: string) => (ctx.S ? t.replaceAll("{S}", ctx.S).replaceAll("{O}", opp(ctx.S)) : t);
+/** Abnormal findings matching any item: glob g ({S}/{O} substituted), optional allowed values v, optional object field match obj.
+ * `exclude` globs are never matched. Cites the matching pointers. */
+const abn = (ctx: Ctx, a: any): Res => {
+  const items: { g: string; v?: unknown[]; obj?: Record<string, unknown> }[] = a.items;
+  const ex: string[] = (a.exclude ?? []).map((g: string) => subS(ctx, g));
+  const hits = ctx.norm.abnormal.filter((f) => {
+    const seg = f.pointer.split("/").slice(1);
+    if (ex.some((g) => gm(g.split("/").slice(1), seg))) return false;
+    return items.some((it) => {
+      if (!gm(subS(ctx, it.g).split("/").slice(1), seg)) return false;
+      if (it.v && !it.v.map((x) => (typeof x === "string" ? subS(ctx, x) : x)).includes(f.value)) return false;
+      if (it.obj) for (const [k, want] of Object.entries(it.obj)) {
+        const got = (f.value as any)?.[k];
+        const ws = (Array.isArray(want) ? want : [want]).map((x) => (typeof x === "string" ? subS(ctx, x) : x));
+        if (!ws.includes(got)) return false;
+      }
+      return true;
+    });
+  }).map((f) => f.pointer);
+  return hits.length >= (a.min ?? 1) ? yes(hits) : NO;
+};
+/** Span for a suspended (central cord) pattern: pattern from/to, default C5–T1. */
+const patternSpan = (ctx: Ctx): Res => {
+  const p = get(ctx.exam, "/sensory/patterns/suspended") as any;
+  if (!p) return NO;
+  const from = typeof p.from === "string" ? p.from : "C5", to = typeof p.to === "string" ? p.to : "T1";
+  const [a, b] = segIndex(from) <= segIndex(to) ? [from, to] : [to, from];
+  return yes(["/sensory/patterns/suspended"], { span_from: a, span_to: b });
+};
+
 export const PREDICATES: Record<string, (ctx: Ctx, args: any) => Res> = {
   umn, noUmn, lmn, noPyramidal, hemiparesis, monoLeg, aphasia, gaze, gazeRel, neglect, horner, bulbar,
   ataxia, midlineAtaxia, level, dissocStt, dissocDc, crossed, sameSideHemi, hemicord, myotome, dermatome,
   multiNerve, mainRootWeak, rootListedWeak, multiNerveThisRoot, mainRootSpared, rootReflexNormal, peroneal, deepPeroneal, territoryLoss,
   legNormal, weakIn, flaccid, mus, musBetter, dtrIs, sensIs, sensoryDeficit, legSymmetry, saddle, sphincter,
-  polyradicular, dominantIs, anyVal, sacralLevel, moreAffected,
+  polyradicular, dominantIs, anyVal, sacralLevel, moreAffected, abn, patternSpan,
 };

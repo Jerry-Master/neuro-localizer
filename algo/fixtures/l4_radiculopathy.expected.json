@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.1",
+  "schema_version": "0.2.2",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-012-l4-radic-l",
   "engine": {
     "version": "0.2.0",
-    "ruleset_version": "0.2.1"
+    "ruleset_version": "0.2.2"
   },
   "status": "localized",
   "derived_signs": [
@@ -62,6 +62,8 @@
         "atlas_id": "pns.lumbosacral.l.root_l4",
         "label": "Raíz L4 izquierda"
       },
+      "compatibility": "most",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.RADICULOPATHY_L4",
         "label": "Afectación de la raíz L4"
@@ -110,6 +112,8 @@
         "atlas_id": "pns.lumbosacral.l.plexus",
         "label": "Plexo lumbosacro izquierdo (tronco lumbosacro)"
       },
+      "compatibility": "also",
+      "specificity": "specific",
       "syndrome": null,
       "vascular_territory": null,
       "lesion_pattern": "focal",
@@ -202,7 +206,7 @@
         "side": "L",
         "opposite_side": "R"
       },
-      "text": "Debilidad del lado izquierdo con signos de segunda motoneurona (hipo/arreflexia fiable, atrofia, fasciculaciones o hipotonía).",
+      "text": "Debilidad del lado izquierdo clara con signos de segunda motoneurona (arreflexia o reflejo menor que el del otro lado, atrofia o fasciculaciones; la hipotonía solo apoya).",
       "supporting_findings": [
         "/reflexes/deep_tendon/patellar/L"
       ],

@@ -5,7 +5,7 @@ import { useApp, useT } from '../app/ctx'
 import { leafLabel, tx } from '../model/format'
 import { describePatch } from '../model/store'
 import type { Entry } from '../model/types'
-import { LeafControl, OriginChip } from './FieldRow'
+import { LeafControl, OriginChip, ReplacedNotice } from './FieldRow'
 import { StateBadge } from './StateBadge'
 
 const ORDER = new Map(allLeaves().map((p, i) => [p, i]))
@@ -77,6 +77,7 @@ export function ReviewBody() {
                   <span className="nl-row-meta"><OriginChip src={e.src} /><StateBadge state="unconfirmed" /></span>
                 </div>
                 <LeafControl fl={fl} ptr={ptr} compact />
+                {e.replacedDefault !== undefined && <ReplacedNotice />}
                 <div className="nl-rrow-actions">
                   <button type="button" className="nl-btn nl-btn-primary sm" onClick={() => { dispatch({ type: 'confirm', ptr }); toast(t('review.confirmedToast')) }}><Check size={16} aria-hidden="true" />{t('common.action.confirm')}</button>
                   <button type="button" className="nl-btn nl-btn-tertiary nl-danger sm" onClick={() => discard(ptr, e)}><X size={16} aria-hidden="true" />{t('common.action.discard')}</button>

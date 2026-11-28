@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://neuroloc.app/schemas/exam/0.2.1",
+  "$id": "https://neuroloc.app/schemas/exam/0.2.2",
   "title": "NeuroLoc structured neurological exam v0.2.0",
   "type": "object",
   "required": [
@@ -10,7 +10,7 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "0.2.1"
+      "const": "0.2.2"
     },
     "meta": {
       "type": "object",
@@ -54,7 +54,13 @@
             "$ref": "#/$defs/pointer"
           },
           "additionalProperties": {
-            "$ref": "#/$defs/inputMethod"
+            "enum": [
+              "voice",
+              "ocr",
+              "form",
+              "default"
+            ],
+            "description": "0.2.2: 'default' = pre-filled by the form, treated as NOT examined by the engine."
           },
           "minProperties": 1,
           "description": "Required (03-ui-spec v0.3). Map JSON Pointer (section or finding) → input method."

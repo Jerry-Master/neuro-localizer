@@ -1,14 +1,14 @@
-import { Camera, ChevronLeft, Ellipsis, ListChecks, Mic, PencilLine } from 'lucide-react'
+import { BookOpen, Camera, ChevronLeft, Ellipsis, ListChecks, Mic } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { SECTIONS } from './catalog/catalog'
-import { sectionStats } from './components/Section'
 import type { Locale } from './catalog/types'
 import { Ctx, type AppCtx } from './app/ctx'
 import { EXAMPLES } from './app/examples'
 import { tr, trn } from './i18n/strings'
 import { blockers, serialize } from './model/exam'
 import { reducer } from './model/store'
-import { emptyState } from './model/types'
+import { abnormalCount, initialState } from './model/defaults'
+import { ux, uxn } from './i18n/ux'
 import { validateExam } from './model/validate'
 import { runEngine } from './engine/run'
 import { PhotoCapture, VoiceCapture } from './components/Capture'
@@ -20,7 +20,7 @@ import { SectionView } from './components/Section'
 import { Sheet } from './components/Sheet'
 import { ViewerPanel } from './components/Viewer'
 
-type Panel = null | 'voice' | 'photo' | 'review' | 'final'
+type Panel = null | 'voice' | 'photo' | 'review' | 'final' | 'examples'
 const useDesktop = () => {
   const q = '(min-width: 1100px)'
   const [d, setD] = useState(() => typeof matchMedia !== 'undefined' && matchMedia(q).matches)
@@ -32,15 +32,17 @@ export function App() {
   const params = new URLSearchParams(location.search)
   // ES/EN selector hidden in the demo (decision VP); i18n stays: ?lang=en still works.
   const [l] = useState<Locale>(params.get('lang') === 'en' ? 'en' : 'es')
-  const [state, dispatch] = useReducer(reducer, undefined, emptyState)
+  const [state, dispatch] = useReducer(reducer, undefined, initialState)
   const [openMore, setOpenMore] = useState<Set<string>>(new Set())
-  const [open, setOpen] = useState<string>('motor')
+  // All sections folded at rest: each header already says what will be sent.
+  const [open, setOpen] = useState<string>('')
   const [panel, setPanel] = useState<Panel>(null)
   const [result, setResult] = useState<any>(null)
   const [busy, setBusy] = useState(false)
   const [engineError, setEngineError] = useState(false)
   const [problems, setProblems] = useState<string[]>([])
   const [nature, setNature] = useState('')
+  const [confirmDefaults, setConfirmDefaults] = useState(false)
   const [toastMsg, setToastMsg] = useState<string | null>(null)
   const [menu, setMenu] = useState(false)
   const [mobileResult, setMobileResult] = useState(false)
@@ -56,8 +58,8 @@ export function App() {
   const ctx: AppCtx = useMemo(() => ({ l, state, dispatch, toast, openMore, toggleMore }), [l, state, toast, openMore, toggleMore])
 
   const nFindings = Object.keys(state.entries).length
-  const progress = useMemo(() => SECTIONS.reduce((a, s) => { const x = sectionStats(s, state.entries, openMore); return { done: a.done + x.done, total: a.total + x.total } }, { done: 0, total: 0 }), [state.entries, openMore])
-  const progressText = tr('actionbar.progress', l, progress)
+  const nAbnormal = useMemo(() => abnormalCount(state.entries), [state.entries])
+  const progressText = uxn('bar.abnormal', nAbnormal, l)
   const { unconf } = reviewCounts(state.entries, state.pending.length)
   const toReview = unconf + state.pending.length
   const blocked = blockers(state).length > 0
@@ -76,7 +78,7 @@ export function App() {
   const localize = async () => {
     setEngineError(false); setProblems([])
     let exam: any
-    try { exam = serialize(state, { locale: l }) } catch { setPanel('final'); return }
+    try { exam = serialize(state, { locale: l, confirmDefaults }) } catch { setPanel('final'); return }
     const v = validateExam(exam, l)
     if (!v.ok) { console.error('[NeuroUI] validación', v.raw); setProblems(v.problems); setPanel('final'); return }
     setBusy(true)
@@ -98,6 +100,7 @@ export function App() {
         : <div className="nl-brand"><span className="nl-brand-title">{t('app.title')}</span><span className="nl-brand-sub">{t('app.subtitle')}</span></div>}
       <div className="nl-header-actions">
         {desktop && <>
+          <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('examples')}><BookOpen size={18} aria-hidden="true" />{ux('examples.button', l)}</button>
           <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('voice')}><Mic size={18} aria-hidden="true" />{t('input.voice')}</button>
           <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('photo')}><Camera size={18} aria-hidden="true" />{t('input.photo')}</button>
         </>}
@@ -105,12 +108,7 @@ export function App() {
           <button type="button" className="nl-icon-btn" aria-label={t('app.menu')} aria-expanded={menu} onClick={() => setMenu((m) => !m)}><Ellipsis size={22} /></button>
           {menu && (
             <span className="nl-menu-pop nl-menu-right" role="menu">
-              <span className="nl-menu-title">{t('app.examples')}</span>
-              {EXAMPLES.map((e) => (
-                <button key={e.id} type="button" role="menuitem" onClick={async () => { dispatch({ type: 'load', exam: await e.load() }); setResult(null); setMenu(false); setMobileResult(false) }}>{e.name![l]}</button>
-              ))}
-              <hr />
-              <button type="button" role="menuitem" onClick={() => { if (!nFindings || confirm(t('app.newExamConfirm'))) { dispatch({ type: 'reset' }); setResult(null); setMobileResult(false) } setMenu(false) }}>{t('app.newExam')}</button>
+              <button type="button" role="menuitem" onClick={() => { if (!nFindings || confirm(t('app.newExamConfirm'))) { dispatch({ type: 'reset' }); setConfirmDefaults(false); setResult(null); setMobileResult(false) } setMenu(false) }}>{t('app.newExam')}</button>
             </span>
           )}
         </span>
@@ -122,7 +120,7 @@ export function App() {
     <div className="nl-inputs" role="group" aria-label={t('input.title')}>
       <button type="button" className="nl-input-btn" onClick={() => setPanel('voice')}><Mic size={22} aria-hidden="true" />{t('input.voice')}</button>
       <button type="button" className="nl-input-btn" onClick={() => setPanel('photo')}><Camera size={22} aria-hidden="true" />{t('input.photo')}</button>
-      <button type="button" className="nl-input-btn" onClick={() => document.querySelector('.nl-section')?.scrollIntoView({ behavior: 'smooth' })}><PencilLine size={22} aria-hidden="true" />{t('input.manual')}</button>
+      <button type="button" className="nl-input-btn" onClick={() => setPanel('examples')}><BookOpen size={22} aria-hidden="true" />{ux('examples.button', l)}</button>
     </div>
   )
 
@@ -136,7 +134,7 @@ export function App() {
         </button>
       )}
       <div className="nl-sections">
-        {SECTIONS.map((s) => <SectionView key={s.id} sec={s} desktop={desktop} open={open === s.id} onToggle={() => setOpen(open === s.id ? '' : s.id)} />)}
+        {SECTIONS.map((s) => <SectionView key={s.id} sec={s} open={open === s.id} onToggle={() => setOpen(open === s.id ? '' : s.id)} />)}
       </div>
     </div>
   )
@@ -146,6 +144,7 @@ export function App() {
   const localizeBtn = (
     <button type="button" className="nl-btn nl-btn-primary nl-localize" disabled={busy || nFindings === 0} onClick={() => setPanel('final')}>
       {busy ? t('copy.loading.localize') : t('common.action.localize')}
+      {!busy && nAbnormal > 0 && <span className="nl-localize-count" aria-label={ux('bar.badgeAria', l, { count: nAbnormal })}>{nAbnormal}</span>}
     </button>
   )
 
@@ -204,6 +203,22 @@ export function App() {
             <VoiceCapture initialText={params.get('review') ?? ''} onDone={() => setPanel('review')} />
           </Sheet>
         )}
+        {panel === 'examples' && (
+          <Sheet title={ux('examples.title', l)} subtitle={ux('examples.subtitle', l)} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
+            <ul className="nl-examples">
+              {EXAMPLES.map((e) => (
+                <li key={e.id}>
+                  <button type="button" className="nl-example" data-example={e.id} onClick={async () => {
+                    if (nAbnormal > 0 && !confirm(ux('examples.replace', l))) return
+                    dispatch({ type: 'load', exam: await e.load() }); setResult(null); setMobileResult(false); setOpen(''); setPanel(null)
+                  }}>
+                    <BookOpen size={20} aria-hidden="true" /><span>{e.name![l]}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </Sheet>
+        )}
         {panel === 'photo' && (
           <Sheet title={t('photo.title')} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
             <PhotoCapture onDone={() => setPanel('review')} />
@@ -215,7 +230,7 @@ export function App() {
               {toReview > 0 && <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('review')}>{t('actionbar.review')}</button>}
               <button type="button" className="nl-btn nl-btn-primary nl-grow" disabled={blocked || busy} onClick={localize}>{busy ? t('copy.loading.localize') : t('final.go')}</button>
             </>}>
-            <FinalCheck problems={problems} />
+            <FinalCheck problems={problems} confirmDefaults={confirmDefaults} setConfirmDefaults={setConfirmDefaults} />
             {engineError && <p className="nl-notice nl-notice-warn" role="alert">{t('copy.error.engine')}</p>}
           </Sheet>
         )}

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://neuroloc.app/schemas/localization/0.2.1",
+  "$id": "https://neuroloc.app/schemas/localization/0.2.2",
   "title": "NeuroLoc localization result v0.2.0",
   "type": "object",
   "additionalProperties": false,
@@ -17,7 +17,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.2.1"
+      "const": "0.2.2"
     },
     "registry_version": {
       "$ref": "#/$defs/semver"
@@ -47,7 +47,8 @@
         "localized",
         "insufficient_data",
         "no_rule_matched",
-        "inconsistent_findings"
+        "inconsistent_findings",
+        "low_confidence"
       ]
     },
     "derived_signs": {
@@ -120,7 +121,13 @@
               "plexus",
               "peripheral_nerve",
               "nmj",
-              "muscle"
+              "muscle",
+              "hemisphere",
+              "cns_unspecified",
+              "pns_unspecified",
+              "cranial_nerve",
+              "visual_pathway",
+              "undetermined"
             ]
           },
           "sublevel": {
@@ -129,7 +136,11 @@
               "pons",
               "medulla",
               "conus",
-              "cauda_equina"
+              "cauda_equina",
+              "unspecified",
+              "optic_nerve",
+              "chiasm",
+              "retrochiasmal"
             ]
           },
           "span": {
@@ -292,6 +303,21 @@
                 }
               }
             }
+          },
+          "compatibility": {
+            "enum": [
+              "most",
+              "also",
+              "less"
+            ],
+            "description": "0.2.2 UI bucket: Más compatible / También compatible / Menos compatible (01 §6.2)."
+          },
+          "specificity": {
+            "enum": [
+              "specific",
+              "coarse"
+            ],
+            "description": "0.2.2: coarse = fallback rule (rules-coarse.ts), low capped confidence."
           }
         },
         "allOf": [
@@ -570,6 +596,12 @@
           },
           "reason": {
             "type": "string"
+          },
+          "code": {
+            "enum": [
+              "EXAMINE_SECTION"
+            ],
+            "description": "0.2.2: typed reason; EXAMINE_SECTION = section not examined (or only form defaults) when no abnormal finding."
           }
         }
       }

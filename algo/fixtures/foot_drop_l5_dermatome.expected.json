@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.1",
+  "schema_version": "0.2.2",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-011-foot-drop-l5-derm-l",
   "engine": {
     "version": "0.2.0",
-    "ruleset_version": "0.2.1"
+    "ruleset_version": "0.2.2"
   },
   "status": "localized",
   "derived_signs": [
@@ -54,6 +54,8 @@
         "atlas_id": "pns.lumbosacral.l.root_l5",
         "label": "Raíz L5 izquierda"
       },
+      "compatibility": "most",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.RADICULOPATHY_L5",
         "label": "Afectación de la raíz L5"
@@ -61,7 +63,7 @@
       "vascular_territory": null,
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 7,
+      "score": 6.5,
       "prior": 1.5,
       "score_breakdown": {
         "explained": 7,
@@ -69,12 +71,12 @@
         "hard": 0,
         "incompatible": 0,
         "soft": 1,
-        "discriminators": 0.5
+        "discriminators": 0
       },
       "discriminators": [
         {
           "id": "DSC-L5_DERMATOME",
-          "weight": 1,
+          "weight": 0.5,
           "label": "hipoestesia en dermatoma L5 (cara lateral de pierna incluida)",
           "findings": [
             "/sensory/regions/pain_temp/L5/L"
@@ -97,7 +99,7 @@
           ]
         }
       ],
-      "confidence": 0.77,
+      "confidence": 0.55,
       "explains": [
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/hallux_extension/L",
@@ -130,6 +132,8 @@
         "atlas_id": "pns.lumbosacral.l.common_peroneal",
         "label": "N. peroneo común izquierdo (región más frecuente: cabeza del peroné)"
       },
+      "compatibility": "also",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.COMMON_PERONEAL_NEUROPATHY",
         "label": "Afectación del nervio peroneo común"
@@ -137,7 +141,7 @@
       "vascular_territory": null,
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 4.5,
+      "score": 5,
       "prior": 2,
       "score_breakdown": {
         "explained": 7,
@@ -145,12 +149,12 @@
         "hard": 0,
         "incompatible": 0,
         "soft": 0,
-        "discriminators": -2.5
+        "discriminators": -2
       },
       "discriminators": [
         {
           "id": "DSC-L5_DERMATOME",
-          "weight": -1,
+          "weight": -0.5,
           "label": "hipoestesia en dermatoma L5 (cara lateral de pierna incluida)",
           "findings": [
             "/sensory/regions/pain_temp/L5/L"
@@ -165,7 +169,7 @@
           ]
         }
       ],
-      "confidence": 0.1,
+      "confidence": 0.2,
       "explains": [
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/hallux_extension/L",
@@ -197,11 +201,13 @@
         "atlas_id": "pns.lumbosacral.l.sciatic",
         "label": "N. ciático izquierdo, división peronea"
       },
+      "compatibility": "less",
+      "specificity": "specific",
       "syndrome": null,
       "vascular_territory": null,
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 6,
+      "score": 6.5,
       "prior": 0,
       "score_breakdown": {
         "explained": 7,
@@ -209,19 +215,19 @@
         "hard": 0,
         "incompatible": 0,
         "soft": 0,
-        "discriminators": -1
+        "discriminators": -0.5
       },
       "discriminators": [
         {
           "id": "DSC-L5_DERMATOME",
-          "weight": -1,
+          "weight": -0.5,
           "label": "hipoestesia en dermatoma L5 (cara lateral de pierna incluida)",
           "findings": [
             "/sensory/regions/pain_temp/L5/L"
           ]
         }
       ],
-      "confidence": 0.06,
+      "confidence": 0.12,
       "explains": [
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/hallux_extension/L",
@@ -253,6 +259,8 @@
         "atlas_id": "pns.lumbosacral.l.deep_peroneal",
         "label": "N. peroneo profundo izquierdo"
       },
+      "compatibility": "less",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.DEEP_PERONEAL_NEUROPATHY",
         "label": "Afectación del nervio peroneo profundo"
@@ -260,7 +268,7 @@
       "vascular_territory": null,
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 5,
+      "score": 5.5,
       "prior": 1,
       "score_breakdown": {
         "explained": 6,
@@ -268,19 +276,19 @@
         "hard": 0,
         "incompatible": 0,
         "soft": 0,
-        "discriminators": -1
+        "discriminators": -0.5
       },
       "discriminators": [
         {
           "id": "DSC-L5_DERMATOME",
-          "weight": -1,
+          "weight": -0.5,
           "label": "hipoestesia en dermatoma L5 (cara lateral de pierna incluida)",
           "findings": [
             "/sensory/regions/pain_temp/L5/L"
           ]
         }
       ],
-      "confidence": 0.06,
+      "confidence": 0.12,
       "explains": [
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/hallux_extension/L",
@@ -405,7 +413,7 @@
         "root": "L5",
         "from": "L5",
         "to": "L5",
-        "discriminators": "DSC-L5_DERMATOME:1,DSC-INV_SPARED:-0.25,DSC-HIPABD_SPARED:-0.25"
+        "discriminators": "DSC-L5_DERMATOME:0.5,DSC-INV_SPARED:-0.25,DSC-HIPABD_SPARED:-0.25"
       },
       "text": "Debilidad en músculos de la raíz L5 del lado izquierdo (miotomo de ≥2 nervios si está presente; dermatoma y reflejo solo de apoyo): compatible con afectación de la raíz L5 izquierda. A favor: hipoestesia en dermatoma L5 (cara lateral de pierna incluida). En contra: inversión (tibial posterior, L5-tibial) conservada; abducción de cadera (glúteo medio, L5) conservada.",
       "supporting_findings": [
@@ -431,7 +439,7 @@
         "side": "L",
         "opposite_side": "R",
         "lesion_side": "L",
-        "discriminators": "DSC-L5_DERMATOME:-1,DSC-SUPERFICIAL_PERONEAL_SPARED:-1.5"
+        "discriminators": "DSC-L5_DERMATOME:-0.5,DSC-SUPERFICIAL_PERONEAL_SPARED:-1.5"
       },
       "text": "Músculos peroneos débiles con o sin pérdida sensitiva peronea del lado izquierdo: compatible con afectación del nervio peroneo común izquierdo; la cabeza del peroné es el punto más frecuente (dato de frecuencia, no un hallazgo). En contra: hipoestesia en dermatoma L5 (cara lateral de pierna incluida); peroneo superficial indemne (eversión normal, dorso del pie sin déficit): favorece peroneo profundo.",
       "supporting_findings": [
@@ -453,7 +461,7 @@
         "side": "L",
         "opposite_side": "R",
         "lesion_side": "L",
-        "discriminators": "DSC-L5_DERMATOME:-1"
+        "discriminators": "DSC-L5_DERMATOME:-0.5"
       },
       "text": "Diferencial siempre presente: nervio ciático izquierdo, división peronea (indistinguible del peroneo común sin EMG). En contra: hipoestesia en dermatoma L5 (cara lateral de pierna incluida).",
       "supporting_findings": [
@@ -474,7 +482,7 @@
         "side": "L",
         "opposite_side": "R",
         "lesion_side": "L",
-        "discriminators": "DSC-L5_DERMATOME:-1"
+        "discriminators": "DSC-L5_DERMATOME:-0.5"
       },
       "text": "Dorsiflexión y extensión del dedo gordo débiles con eversión normal del lado izquierdo: nervio peroneo profundo izquierdo. En contra: hipoestesia en dermatoma L5 (cara lateral de pierna incluida).",
       "supporting_findings": [
@@ -495,7 +503,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-RAD-051:7:1.5:0.77,LOC-PN-010:4.5:2:0.1,LOC-PN-012:6:0:0.06,LOC-PN-011:5:1:0.06"
+        "ranking": "LOC-RAD-051:6.5:1.5:0.55,LOC-PN-010:5:2:0.2,LOC-PN-012:6.5:0:0.12,LOC-PN-011:5.5:1:0.12"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [
@@ -522,7 +530,7 @@
         "atlas_id": "pns.lumbosacral.l.root_l5",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.77,
+        "confidence": 0.55,
         "hypothesis": "h1",
         "label": "Raíz L5 izquierda"
       },
@@ -530,7 +538,7 @@
         "atlas_id": "pns.lumbosacral.l.common_peroneal",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.1,
+        "confidence": 0.2,
         "hypothesis": "h2",
         "label": "N. peroneo común izquierdo (región más frecuente: cabeza del peroné)"
       },
@@ -538,7 +546,7 @@
         "atlas_id": "pns.lumbosacral.l.sciatic",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.06,
+        "confidence": 0.12,
         "hypothesis": "h3",
         "label": "N. ciático izquierdo, división peronea"
       },
@@ -546,7 +554,7 @@
         "atlas_id": "pns.lumbosacral.l.deep_peroneal",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.06,
+        "confidence": 0.12,
         "hypothesis": "h4",
         "label": "N. peroneo profundo izquierdo"
       }

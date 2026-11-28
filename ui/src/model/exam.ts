@@ -5,9 +5,24 @@ import { t } from '../catalog/values'
 import { flatten, setAt } from './pointer'
 import type { Entry, ExamState, Source } from './types'
 
-const method = (s: Source): 'voice' | 'ocr' | 'form' => (s === 'voice' || s === 'ocr' ? s : 'form')
+import schema from '../../../algo/schema/exam.schema.json'
 
-export interface SerializeOpts { locale: Locale; examId?: string; createdAt?: string }
+/** exam 0.2.2 adds 'default' to meta.provenance. Switches on by itself when the schema on disk accepts it
+ *  (until then Ajv strict would reject it, so untouched defaults travel as 'form'). */
+export const SCHEMA_ACCEPTS_DEFAULT: boolean = ((schema as any).properties?.meta?.properties?.provenance?.additionalProperties?.enum
+  ?? (schema as any).$defs?.inputMethod?.enum ?? []).includes('default')
+type Method = 'voice' | 'ocr' | 'form' | 'default'
+/** Provenance of one entry: untouched defaults are 'default' unless the doctor confirmed them in the final check. */
+export const method = (s: Source, confirmDefaults = false, acceptsDefault = SCHEMA_ACCEPTS_DEFAULT): Method =>
+  s === 'voice' || s === 'ocr' ? s : s === 'default' && !confirmDefaults && acceptsDefault ? 'default' : 'form'
+
+export interface SerializeOpts {
+  locale: Locale; examId?: string; createdAt?: string
+  /** «Confirmo como normales las secciones no tocadas» (final check): untouched defaults are sent as 'form'. */
+  confirmDefaults?: boolean
+  /** Test hook; defaults to what the schema on disk accepts. */
+  acceptsDefault?: boolean
+}
 
 /** Builds the exam payload from confirmed entries. Throws if anything is unconfirmed or pending. */
 export function serialize(state: ExamState, o: SerializeOpts): any {
@@ -20,8 +35,10 @@ export function serialize(state: ExamState, o: SerializeOpts): any {
   const order = new Map(allLeaves().map((p, i) => [p, i]))
   for (const [ptr, e] of entries.sort(([a], [b]) => (order.get(a) ?? 1e9) - (order.get(b) ?? 1e9))) {
     setAt(exam, ptr, e.v)
-    provenance[ptr] = method(e.src)
-    methods.add(method(e.src))
+    const m = method(e.src, o.confirmDefaults, o.acceptsDefault)
+    provenance[ptr] = m
+    // input_methods (0.2.2) stays voice | ocr | form: a pre-filled default is not an input method.
+    methods.add(m === 'default' ? 'form' : m)
   }
   // A recorded sensory level always travels with its convention (default ASIA: last normal segment).
   if (exam.sensory?.level && !exam.sensory.level_convention) exam.sensory.level_convention = 'last_normal'

@@ -1,16 +1,19 @@
 import { CircleDashed, OctagonAlert, TriangleAlert } from 'lucide-react'
 import { lookupLeaf, SECTIONS } from '../catalog/catalog'
 import { useApp, useT } from '../app/ctx'
+import { ux } from '../i18n/ux'
 import { blockers, softWarnings } from '../model/exam'
 import { pointerLabel, tx } from '../model/format'
+import { sectionSummary, untouchedSections } from '../model/defaults'
 
 /** Final confirmation (03 §6): summary per system + what was not examined. "Localizar" always passes here. */
-export function FinalCheck({ problems }: { problems: string[] }) {
+export function FinalCheck({ problems, confirmDefaults, setConfirmDefaults }: { problems: string[]; confirmDefaults: boolean; setConfirmDefaults: (v: boolean) => void }) {
   const { state, l } = useApp()
   const { t, tn } = useT()
   const bl = blockers(state)
   const warn = softWarnings(state)
-  const per = SECTIONS.map((s) => ({ s, n: Object.keys(state.entries).filter((p) => lookupLeaf(p)?.ref.section.id === s.id).length }))
+  const untouched = untouchedSections(state.entries)
+  const per = SECTIONS.map((s) => ({ s, n: Object.keys(state.entries).filter((p) => lookupLeaf(p)?.ref.section.id === s.id).length, sum: sectionSummary(s, state.entries, l) }))
   return (
     <div className="nl-final">
       {bl.length > 0 && (
@@ -23,8 +26,23 @@ export function FinalCheck({ problems }: { problems: string[] }) {
       {warn.map((w, i) => <p key={i} className="nl-notice nl-notice-info"><TriangleAlert size={16} aria-hidden="true" />{tx(w, l)}</p>)}
       <h3 className="nl-group-title">{t('final.recorded')}</h3>
       <ul className="nl-final-list">
-        {per.filter((x) => x.n > 0).map(({ s, n }) => <li key={s.id}><span>{s.title[l]}</span><span className="nl-counter">{tn('final.findings', n)}</span></li>)}
+        {per.filter((x) => x.n > 0).map(({ s, n, sum }) => (
+          <li key={s.id} className={`nl-final-${sum.status}`}>
+            <span><span className="nl-final-name">{s.title[l]}</span><span className="nl-final-sum">{sum.text}</span></span>
+            <span className="nl-counter">{tn('final.findings', n)}</span>
+          </li>
+        ))}
       </ul>
+      {untouched.length > 0 && (
+        <div className="nl-confirm-defaults">
+          <label className="nl-check">
+            <input type="checkbox" checked={confirmDefaults} onChange={(e) => setConfirmDefaults(e.target.checked)} />
+            <span>{ux('final.confirmDefaults', l)}</span>
+          </label>
+          <p className="nl-small nl-muted">{untouched.map((s) => s.title[l]).join(' · ')}</p>
+          <p className="nl-small nl-muted">{ux('final.confirmDefaultsHelp', l)}</p>
+        </div>
+      )}
       <h3 className="nl-group-title">{t('final.omitted')}</h3>
       {per.some((x) => x.n === 0)
         ? <ul className="nl-final-list nl-omitted">{per.filter((x) => x.n === 0).map(({ s }) => <li key={s.id}><CircleDashed size={16} aria-hidden="true" />{s.title[l]}</li>)}</ul>

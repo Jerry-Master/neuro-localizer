@@ -5,6 +5,7 @@
 import { RADIC_ROOTS } from "./data/roots.ts";
 
 import { PNS_DERIVE, PNS_RULES } from "./rules-pns.ts";
+import { COARSE_RULES } from "./rules-coarse.ts";
 import { MB, fn, sign, type Cond, type Text, type Validation, type DeriveRule, type HL, type HypTemplate, type LocRule, type Rule } from "./dsl.ts";
 export type { Cond, Text, Validation, DeriveRule, HL, HypTemplate, LocRule, Rule, DiscRef, Discriminator } from "./dsl.ts";
 
@@ -15,7 +16,7 @@ export const DERIVE: DeriveRule[] = [
   { id: "DRV-UMN-002", stage: "derive", forEach: "side", when: fn("noUmn"), code: "SIGN.NO_UMN_SIGNS", bodySide: "S", validation: "pending", review: `${MB} DRV-LMN-001`,
     text: { es: "Debilidad {S_lado} sin signos de primera motoneurona (plantar flexor): por sí sola no permite localizar.", en: "{S} weakness without an upper motor neuron pattern (flexor plantar examined); not localizing by itself." } },
   { id: "DRV-LMN-001", stage: "derive", forEach: "side", when: fn("lmn"), code: "SIGN.LMN_PATTERN", bodySide: "S", validation: "corrected_pending_recheck", review: `${MB} DRV-LMN-001`,
-    text: { es: "Debilidad {S_lado} con signos de segunda motoneurona (hipo/arreflexia fiable, atrofia, fasciculaciones o hipotonía).", en: "{S} weakness with lower motor neuron signs (reliable hypo/areflexia, atrophy, fasciculations or hypotonia)." } },
+    text: { es: "Debilidad {S_lado} clara con signos de segunda motoneurona (arreflexia o reflejo menor que el del otro lado, atrofia o fasciculaciones; la hipotonía solo apoya).", en: "Definite {S} weakness with lower motor neuron signs (areflexia or a reflex lower than the other side, atrophy or fasciculations; hypotonia only supports)." } },
   { id: "DRV-MOT-000", stage: "derive", forEach: "none", when: fn("noPyramidal"), code: "SIGN.NO_PYRAMIDAL_SIGNS", bodySide: "none", validation: "corrected_pending_recheck", review: `${MB} DRV-MOT-000`,
     text: { es: "Fuerza normal en los cuatro miembros y plantares no extensores: sin signos de afectación piramidal (no prueba que la vía esté indemne).", en: "Normal strength in all four limbs and non-extensor plantars: no pyramidal signs (does not prove the tract is intact)." } },
   { id: "DRV-MOT-002", stage: "derive", forEach: "side", when: fn("hemiparesis", { mode: "arm_gt_leg" }), code: "SIGN.HEMIPARESIS_ARM_GT_LEG", bodySide: "S", validation: "corrected_pending_recheck", review: `${MB} DRV-MOT-002`,
@@ -93,10 +94,10 @@ const vt = (atlas_id: string, es: string, en: string) => ({ atlas_id, es: es + V
 
 /** Root-specific discriminators (RNK-DISC-001). coversSpared: the root's own spared-muscle discriminators replace mainRootSpared. */
 const ROOT_DISC: Record<string, { refs: { id: string; weight: number }[]; coversSpared?: boolean }> = {
-  L5: { coversSpared: true, refs: [{ id: "DSC-INV_WEAK", weight: 1 }, { id: "DSC-HIPABD_WEAK", weight: 1 }, { id: "DSC-L5_DERMATOME", weight: 1 },
+  L5: { coversSpared: true, refs: [{ id: "DSC-INV_WEAK", weight: 1 }, { id: "DSC-HIPABD_WEAK", weight: 1 }, { id: "DSC-L5_DERMATOME", weight: 0.5 },
     { id: "DSC-INV_SPARED", weight: -0.25 }, { id: "DSC-HIPABD_SPARED", weight: -0.25 }, { id: "DSC-ACHILLES_REDUCED", weight: -0.5 }, { id: "DSC-TIBIAL_TERRITORY_LOSS", weight: -0.5 }] },
   C7: { refs: [{ id: "DSC-TRICEPS_WEAK", weight: 1 }, { id: "DSC-C7_MEDIAN_WEAK", weight: 1 }, { id: "DSC-TRICEPS_REFLEX_REDUCED", weight: 1 }, { id: "DSC-BRACHIORADIALIS_WEAK", weight: -1 }] },
-  C8: { refs: [{ id: "DSC-APB_WEAK", weight: 1 }, { id: "DSC-MABC_LOSS", weight: 1 }, { id: "DSC-MABC_SPARED", weight: -1 }] },
+  C8: { refs: [{ id: "DSC-APB_WEAK", weight: 1 }, { id: "DSC-MABC_LOSS", weight: 1 }, { id: "DSC-MABC_SPARED", weight: -1 }, { id: "DSC-APB_INTEROSSEI_SPARED", weight: -1 }] },
 };
 
 export const LOCALIZE: LocRule[] = [
@@ -109,6 +110,7 @@ export const LOCALIZE: LocRule[] = [
       territory: vt("terr.mca.{s}.superior_division", "ACM {s_f}, división superior", "{s} MCA, superior division"),
       explains: ["/mental_status/language/*", ...HEMI_EXPLAINS, "/cranial_nerves/eom/gaze_deviation", "/cranial_nerves/eom/horizontal_gaze_palsy", "/sensory/**/{S}", "/sensory/cortical/**"],
       contradicts: [{ when: fn("gazeRel", { rel: "toward" }), kind: "hard" }],
+      discriminators: [{ id: "DSC-HEMIPARESIS_EQUAL_NO_CORTICAL", weight: -0.5 }],
       highlight: [
         { atlas_id: "ctx.{s}.precentral", role: "lesion" }, { atlas_id: "ctx.{s}.parsopercularis", role: "lesion" },
         { atlas_id: "ctx.{s}.parstriangularis", role: "lesion" }, { atlas_id: "ctx.{s}.caudalmiddlefrontal", role: "lesion" },
@@ -182,7 +184,7 @@ export const LOCALIZE: LocRule[] = [
       territory: vt("terr.mca.{s}.lenticulostriate", "Perforantes lenticuloestriadas (lado {s})", "{s} lenticulostriate perforators"),
       explains: ["/mental_status/language/*", ...HEMI_EXPLAINS, "/cranial_nerves/eom/gaze_deviation", "/sensory/**/{S}"],
       contradicts: [{ when: { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_hemianopia", "homonymous_superior_quadrantanopia", "homonymous_inferior_quadrantanopia"] }, kind: "soft" }],
-      discriminators: [{ id: "DSC-CORTICAL_SIGNS", weight: -1 }],
+      discriminators: [{ id: "DSC-CORTICAL_SIGNS", weight: -1 }, { id: "DSC-HEMIPARESIS_EQUAL_NO_CORTICAL", weight: 1 }],
       highlight: [{ atlas_id: "sub.{s}.putamen", role: "lesion" }, { atlas_id: "sub.{s}.caudate", role: "lesion" }, { atlas_id: "wm.{s}.internal_capsule_anterior_limb", role: "lesion" },
         { atlas_id: "wm.{s}.internal_capsule_posterior_limb", role: "lesion" }, { atlas_id: "terr.mca.{s}.lenticulostriate", role: "territory" }, ...VIS_FEF("parietal")],
       camera: { focus: "sub.{s}.putamen", view: "superior" }, layers: ["subcortical", "vessels"] } },
@@ -259,7 +261,7 @@ export const LOCALIZE: LocRule[] = [
       contradicts: [{ when: fn("legNormal", { side: "L" }), kind: "soft" }, { when: fn("legNormal", { side: "R" }), kind: "soft" },
         { when: { all: [fn("level", { modalities: ["pain_temp"], side: "L" }), { not: fn("level", { modalities: ["pain_temp"], side: "R" }) }] }, kind: "soft" },
         { when: { all: [fn("level", { modalities: ["vibration"], side: "R" }), { not: fn("level", { modalities: ["vibration"], side: "L" }) }] }, kind: "soft" }],
-      discriminators: [{ id: "DSC-SACRAL_LEVEL", weight: -3 }, { id: "DSC-LEG_AREFLEXIA", weight: -1 }, { id: "DSC-POLYRADICULAR", weight: -1 }, { id: "DSC-LEGS_ASYMMETRIC", weight: -0.5 }],
+      discriminators: [{ id: "DSC-SACRAL_LEVEL", weight: -3 }, { id: "DSC-LEG_AREFLEXIA", weight: -1 }, { id: "DSC-POLYRADICULAR", weight: -1 }, { id: "DSC-LEGS_ASYMMETRIC", weight: -0.5 }, { id: "DSC-LMN_BILATERAL_NO_UMN", weight: -1.5 }],
       highlight: [{ atlas_id: "sc.{from}.m.cord", role: "lesion" }],
       camera: { focus: "sc.{from}.m.cord", view: "posterior" }, layers: ["spinal_cord"] } },
 
@@ -270,7 +272,7 @@ export const LOCALIZE: LocRule[] = [
       structure: { atlas_id: "pns.lumbosacral.{s}.plexus", es: "Plexo lumbosacro {s} (tronco lumbosacro)", en: "{s} lumbosacral plexus (lumbosacral trunk)" }, syndrome: null, territory: null,
       explains: ["/motor/groups/*/{S}", "/reflexes/deep_tendon/*/{S}", "/sensory/regions/**/{S}", "/sensory/overall/*", "/gait/*", "/gait/*/{S}"],
       // MedBot recheck: spared S1 does not contradict the lumbosacral trunk; root vs trunk is decided by the prior only.
-      contradicts: [], discriminators: [{ id: "DSC-INV_WEAK", weight: 1 }, { id: "DSC-HIPABD_WEAK", weight: 1 }, { id: "DSC-L5_DERMATOME", weight: 1 }],
+      contradicts: [], discriminators: [{ id: "DSC-INV_WEAK", weight: 1 }, { id: "DSC-HIPABD_WEAK", weight: 1 }, { id: "DSC-L5_DERMATOME", weight: 0.5 }],
       highlight: [{ atlas_id: "pns.lumbosacral.{s}.plexus", role: "lesion" }],
       camera: { focus: "pns.lumbosacral.{s}.plexus", view: "posterior" }, layers: ["peripheral_nerves"] } },
 
@@ -283,7 +285,7 @@ export const LOCALIZE: LocRule[] = [
       explains: ["/motor/groups/ankle_dorsiflexion/{S}", "/motor/groups/hallux_extension/{S}", "/motor/groups/ankle_eversion/{S}", "/sensory/regions/*/n.superficial_peroneal/{S}", "/sensory/regions/*/n.deep_peroneal/{S}", "/sensory/regions/*/L5/{S}", "/sensory/overall/*", "/gait/pattern", "/gait/heel_walk/{S}"],
       contradicts: [{ when: fn("weakIn", { groups: ["ankle_plantarflexion"], definite: false }), kind: "incompatible" }],
       discriminators: [{ id: "DSC-INV_WEAK", weight: -3 }, { id: "DSC-HIPABD_WEAK", weight: -3 }, { id: "DSC-HAMSTRING_WEAK", weight: -3 }, { id: "DSC-ACHILLES_REDUCED", weight: -2 },
-        { id: "DSC-TIBIAL_TERRITORY_LOSS", weight: -2 }, { id: "DSC-L5_DERMATOME", weight: -1 }, { id: "DSC-SUPERFICIAL_PERONEAL_SPARED", weight: -1.5 }],
+        { id: "DSC-TIBIAL_TERRITORY_LOSS", weight: -2 }, { id: "DSC-L5_DERMATOME", weight: -0.5 }, { id: "DSC-SUPERFICIAL_PERONEAL_SPARED", weight: -1.5 }],
       highlight: [{ atlas_id: "pns.lumbosacral.{s}.common_peroneal", role: "lesion" }, { atlas_id: "pns.lumbosacral.{s}.deep_peroneal", role: "pathway", order: 1 }, { atlas_id: "pns.lumbosacral.{s}.superficial_peroneal", role: "pathway", order: 2 },
         { atlas_id: "pns.lumbosacral.{s}.tibial", role: "spared", when: { val: "/motor/groups/ankle_inversion/{S}", in: ["5"] } }],
       camera: { focus: "pns.lumbosacral.{s}.common_peroneal", view: "lateral_{s}" }, layers: ["peripheral_nerves"],
@@ -300,7 +302,7 @@ export const LOCALIZE: LocRule[] = [
       contradicts: [],
       discriminators: [{ id: "DSC-HIPABD_WEAK", weight: -3 }, { id: "DSC-HAMSTRING_WEAK", weight: 1.5 }, { id: "DSC-ACHILLES_REDUCED", weight: 1 }, { id: "DSC-TIBIAL_TERRITORY_LOSS", weight: 1 },
         // partial sciatic lesions often spare the tibial division → no penalty for a spared tibial division.
-        { id: "DSC-INV_WEAK", weight: 0.5 }, { id: "DSC-L5_DERMATOME", weight: -1 }],
+        { id: "DSC-INV_WEAK", weight: 0.5 }, { id: "DSC-L5_DERMATOME", weight: -0.5 }],
       highlight: [{ atlas_id: "pns.lumbosacral.{s}.sciatic", role: "lesion" }],
       camera: { focus: "pns.lumbosacral.{s}.sciatic", view: "posterior" }, layers: ["peripheral_nerves"] } },
 
@@ -313,7 +315,7 @@ export const LOCALIZE: LocRule[] = [
       syndrome: { code: "SYN.DEEP_PERONEAL_NEUROPATHY", es: "Afectación del nervio peroneo profundo", en: "Deep peroneal mononeuropathy" }, territory: null,
       explains: ["/motor/groups/ankle_dorsiflexion/{S}", "/motor/groups/hallux_extension/{S}", "/sensory/regions/*/n.deep_peroneal/{S}", "/sensory/overall/*", "/gait/pattern", "/gait/heel_walk/{S}"],
       contradicts: [],
-      discriminators: [{ id: "DSC-SUPERFICIAL_PERONEAL_LOSS", weight: -2 }, { id: "DSC-INV_WEAK", weight: -3 }, { id: "DSC-HIPABD_WEAK", weight: -3 }, { id: "DSC-L5_DERMATOME", weight: -1 }],
+      discriminators: [{ id: "DSC-SUPERFICIAL_PERONEAL_LOSS", weight: -2 }, { id: "DSC-INV_WEAK", weight: -3 }, { id: "DSC-HIPABD_WEAK", weight: -3 }, { id: "DSC-L5_DERMATOME", weight: -0.5 }],
       highlight: [{ atlas_id: "pns.lumbosacral.{s}.deep_peroneal", role: "lesion" }, { atlas_id: "pns.lumbosacral.{s}.superficial_peroneal", role: "spared" }],
       camera: { focus: "pns.lumbosacral.{s}.deep_peroneal", view: "lateral_{s}" }, layers: ["peripheral_nerves"] } },
 
@@ -354,6 +356,7 @@ export const RANK_RULE = { id: "RNK-PARS-001", discId: "RNK-DISC-001", validatio
   weights: { explained: 1, unexplained: 1, hard: 3, incompatible: 1, soft: 0.5, prior: 1 }, maxConfidence: 0.95 };
 export const DISC_RULE = { id: "RNK-DISC-001", validation: "pending" as Validation, review: "VP request (round 3); weights ⚑ for MedBot" };
 export const NRM_RULE = { id: "NRM-SIDE-001", validation: "corrected_pending_recheck" as Validation, review: `${MB} NRM-SIDE-001` };
+LOCALIZE.push(...COARSE_RULES);
 export const RULES: Rule[] = [...DERIVE, ...LOCALIZE];
 
 // ---- medical_validation after MedBot recheck of 0.2.0 (medical-review.md "01-data-contract.md v0.2.0 — recheck MedBot").

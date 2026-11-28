@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.1",
+  "schema_version": "0.2.2",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-009-cauda-equina",
   "engine": {
     "version": "0.2.0",
-    "ruleset_version": "0.2.1"
+    "ruleset_version": "0.2.2"
   },
   "status": "localized",
   "derived_signs": [
@@ -45,15 +45,6 @@
     },
     {
       "id": "D4",
-      "code": "SIGN.LMN_PATTERN",
-      "body_side": "R",
-      "supporting_findings": [
-        "/reflexes/deep_tendon/achilles/R"
-      ],
-      "rule_id": "DRV-LMN-001"
-    },
-    {
-      "id": "D5",
       "code": "SIGN.SENSORY_LEVEL",
       "supporting_findings": [
         "/sensory/regions/pain_temp/S1/R",
@@ -63,7 +54,7 @@
       "rule_id": "DRV-SEN-001"
     },
     {
-      "id": "D6",
+      "id": "D5",
       "code": "SIGN.SADDLE_SENSORY_LOSS",
       "supporting_findings": [
         "/sensory/patterns/saddle",
@@ -75,7 +66,7 @@
       "rule_id": "DRV-SAC-001"
     },
     {
-      "id": "D7",
+      "id": "D6",
       "code": "SIGN.SPHINCTER_DYSFUNCTION",
       "supporting_findings": [
         "/sphincters/anal_tone",
@@ -89,7 +80,7 @@
       "rule_id": "DRV-SAC-002"
     },
     {
-      "id": "D8",
+      "id": "D7",
       "code": "SIGN.POLYRADICULAR_LMN",
       "supporting_findings": [
         "/motor/groups/hip_abduction/L",
@@ -118,6 +109,8 @@
         "atlas_id": "pns.m.cauda_equina",
         "label": "Cola de caballo"
       },
+      "compatibility": "most",
+      "specificity": "specific",
       "syndrome": {
         "code": "SYN.CAUDA_EQUINA",
         "label": "Síndrome de cola de caballo"
@@ -125,10 +118,10 @@
       "vascular_territory": null,
       "lesion_pattern": "polyradicular",
       "lesion_type": "unspecified",
-      "score": 32.5,
+      "score": 31.5,
       "prior": 0.5,
       "score_breakdown": {
-        "explained": 30,
+        "explained": 29,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
@@ -215,8 +208,8 @@
       "contradicting": [],
       "reasoning_step_ids": [
         "S1",
-        "S10",
-        "S12"
+        "S9",
+        "S11"
       ],
       "rule_ids": [
         "LOC-CE-001",
@@ -237,14 +230,16 @@
         "atlas_id": "sc.l4.m.cord",
         "label": "Médula L4–L5 (transversa)"
       },
+      "compatibility": "less",
+      "specificity": "specific",
       "syndrome": null,
       "vascular_territory": null,
       "lesion_pattern": "transverse",
       "lesion_type": "unspecified",
-      "score": 18.5,
+      "score": 17.5,
       "prior": 0,
       "score_breakdown": {
-        "explained": 27,
+        "explained": 26,
         "unexplained": 3,
         "hard": 0,
         "incompatible": 0,
@@ -343,8 +338,8 @@
       "contradicting": [],
       "reasoning_step_ids": [
         "S1",
-        "S11",
-        "S12"
+        "S10",
+        "S11"
       ],
       "rule_ids": [
         "LOC-SC-001",
@@ -455,7 +450,7 @@
         "side": "L",
         "opposite_side": "R"
       },
-      "text": "Debilidad del lado izquierdo con signos de segunda motoneurona (hipo/arreflexia fiable, atrofia, fasciculaciones o hipotonía).",
+      "text": "Debilidad del lado izquierdo clara con signos de segunda motoneurona (arreflexia o reflejo menor que el del otro lado, atrofia o fasciculaciones; la hipotonía solo apoya).",
       "supporting_findings": [
         "/reflexes/deep_tendon/patellar/L",
         "/reflexes/deep_tendon/achilles/L"
@@ -469,25 +464,6 @@
     },
     {
       "id": "S5",
-      "stage": "derive",
-      "template_id": "drv.lmn.001",
-      "params": {
-        "side": "R",
-        "opposite_side": "L"
-      },
-      "text": "Debilidad del lado derecho con signos de segunda motoneurona (hipo/arreflexia fiable, atrofia, fasciculaciones o hipotonía).",
-      "supporting_findings": [
-        "/reflexes/deep_tendon/achilles/R"
-      ],
-      "rule_ids": [
-        "DRV-LMN-001"
-      ],
-      "derived_sign_ids": [
-        "D4"
-      ]
-    },
-    {
-      "id": "S6",
       "stage": "derive",
       "template_id": "drv.sen.001",
       "params": {
@@ -503,11 +479,11 @@
         "DRV-SEN-001"
       ],
       "derived_sign_ids": [
-        "D5"
+        "D4"
       ]
     },
     {
-      "id": "S7",
+      "id": "S6",
       "stage": "derive",
       "template_id": "drv.sac.001",
       "params": {},
@@ -523,11 +499,11 @@
         "DRV-SAC-001"
       ],
       "derived_sign_ids": [
-        "D6"
+        "D5"
       ]
     },
     {
-      "id": "S8",
+      "id": "S7",
       "stage": "derive",
       "template_id": "drv.sac.002",
       "params": {},
@@ -545,11 +521,11 @@
         "DRV-SAC-002"
       ],
       "derived_sign_ids": [
-        "D7"
+        "D6"
       ]
     },
     {
-      "id": "S9",
+      "id": "S8",
       "stage": "derive",
       "template_id": "drv.rad.008",
       "params": {
@@ -569,11 +545,11 @@
         "DRV-RAD-008"
       ],
       "derived_sign_ids": [
-        "D8"
+        "D7"
       ]
     },
     {
-      "id": "S10",
+      "id": "S9",
       "stage": "localize",
       "template_id": "loc.ce.001",
       "params": {
@@ -612,7 +588,7 @@
       "supporting_steps": []
     },
     {
-      "id": "S11",
+      "id": "S10",
       "stage": "localize",
       "template_id": "loc.sc.001",
       "params": {
@@ -648,11 +624,11 @@
       "supporting_steps": []
     },
     {
-      "id": "S12",
+      "id": "S11",
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-CE-001:32.5:0.5:0.95,LOC-SC-001:18.5:0:0"
+        "ranking": "LOC-CE-001:31.5:0.5:0.95,LOC-SC-001:17.5:0:0"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
@@ -661,8 +637,8 @@
         "RNK-DISC-001"
       ],
       "supporting_steps": [
-        "S10",
-        "S11"
+        "S9",
+        "S10"
       ]
     }
   ],
@@ -719,5 +695,24 @@
     ]
   },
   "suggested_exams": [],
-  "warnings": []
+  "warnings": [
+    {
+      "code": "CONUS_CAUDA_IMAGING",
+      "text": "Silla de montar o alteración esfinteriana: la exploración no separa con fiabilidad cono, epicono y cola de caballo; requiere imagen urgente de la columna lumbar y el cono.",
+      "pointers": [
+        "/sensory/patterns/saddle",
+        "/sensory/regions/pain_temp/S3/L",
+        "/sensory/regions/pain_temp/S3/R",
+        "/sensory/regions/pain_temp/S4/L",
+        "/sensory/regions/pain_temp/S4/R",
+        "/sphincters/anal_tone",
+        "/sphincters/voluntary_anal_contraction",
+        "/sphincters/bladder",
+        "/reflexes/superficial/anal/L",
+        "/reflexes/superficial/anal/R",
+        "/reflexes/superficial/bulbocavernosus/L",
+        "/reflexes/superficial/bulbocavernosus/R"
+      ]
+    }
+  ]
 }

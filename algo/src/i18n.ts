@@ -51,7 +51,19 @@ export const T: Record<string, Record<Locale, string>> = {
     en: "Possibilities are ordered by the findings they explain and those that contradict them, adjusted for how frequent each site is; anything not examined does not count. The relative weight is neither a probability nor a diagnosis.",
   },
 };
+T["sec.mental_status"] = { es: "Explorar estado mental y lenguaje.", en: "Examine mental status and language." };
+T["sec.speech"] = { es: "Explorar el habla.", en: "Examine speech." };
+T["sec.cranial_nerves"] = { es: "Explorar pares craneales y campos visuales.", en: "Examine cranial nerves and visual fields." };
+T["sec.motor"] = { es: "Explorar fuerza, tono y trofismo.", en: "Examine strength, tone and bulk." };
+T["sec.reflexes"] = { es: "Explorar reflejos osteotendinosos y plantares.", en: "Examine tendon and plantar reflexes." };
+T["sec.sensory"] = { es: "Explorar sensibilidad.", en: "Examine sensation." };
+T["sec.coordination"] = { es: "Explorar coordinación.", en: "Examine coordination." };
+T["sec.gait"] = { es: "Explorar marcha y Romberg.", en: "Examine gait and Romberg." };
 export const W: Record<string, Record<Locale, string>> = {
+  NO_ABNORMAL_FINDINGS: { es: "No hay hallazgos alterados explorados: no se puede localizar. Los valores por defecto del formulario no cuentan como explorados.", en: "No abnormal examined findings: nothing to localize. Form default values do not count as examined." },
+  UNEXPLAINED_FINDINGS: { es: "La posibilidad principal deja {n} hallazgo(s) sin explicar (se listan como «sin explicar»).", en: "The leading possibility leaves {n} finding(s) unexplained (listed as unexplained)." },
+  COARSE_LOCALIZATION_ONLY: { es: "Hallazgos poco específicos: solo se puede localizar de forma aproximada; la incertidumbre es alta.", en: "Non-specific findings: only an approximate localization is possible; uncertainty is high." },
+  CONUS_CAUDA_IMAGING: { es: "Silla de montar o alteración esfinteriana: la exploración no separa con fiabilidad cono, epicono y cola de caballo; requiere imagen urgente de la columna lumbar y el cono.", en: "Saddle or sphincter findings: the exam cannot reliably separate conus, epiconus and cauda equina; urgent imaging of the lumbar spine and conus is needed." },
   ASSUMPTION_LEFT_LANGUAGE_DOMINANCE: { es: "No se indicó la dominancia manual ni del lenguaje: se asume el hemisferio izquierdo.", en: "Aphasia is the only lateralizing sign: left-hemisphere language dominance assumed." },
   CROSSED_APHASIA: { es: "Afasia con hemiparesia ipsilateral al hemisferio dominante: infrecuente; valora una lesión bilateral u otra.", en: "Aphasia with hemiparesis ipsilateral to the dominant hemisphere (rare crossed aphasia, bilateral or other lesion)." },
   ACUTE_PHASE_UMN_MAY_BE_FLACCID: { es: "En la fase aguda, una lesión de primera motoneurona puede cursar con flacidez y sin reflejos; la ausencia de signos piramidales no la descarta.", en: "Central-distribution weakness without clear UMN or LMN signs: an acute upper motor neuron lesion may be flaccid." },

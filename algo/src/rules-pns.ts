@@ -58,7 +58,7 @@ export const PNS_RULES: LocRule[] = [
     "{s} proximal median (elbow/forearm: pronator, supracondylar): involves forearm muscles and the palmar cutaneous branch.",
     { ...ARM_PN, prior: 0, ...nerve(`${BR}.median`, "N. mediano {s} proximal (codo/antebrazo)", "{s} proximal median nerve (elbow/forearm)", null),
       explains: [...MEDIAN_HAND, ...MEDIAN_FOREARM, "/sensory/regions/*/n.median_palmar_cutaneous/{S}"], contradicts: [],
-      discriminators: [{ id: "DSC-MEDIAN_FOREARM_WEAK", weight: 1 }, { id: "DSC-PALMAR_CUTANEOUS_LOSS", weight: 1 }, { id: "DSC-MEDIAN_FOREARM_SPARED", weight: -1.5 },
+      discriminators: [{ id: "DSC-PROXIMAL_MEDIAN_WEAK", weight: 1 }, { id: "DSC-PALMAR_CUTANEOUS_LOSS", weight: 1 }, { id: "DSC-MEDIAN_FOREARM_SPARED", weight: -1.5 },
         { id: "DSC-PALMAR_CUTANEOUS_SPARED", weight: -0.5 }, { id: "DSC-ULNAR_INTRINSIC_WEAK", weight: -3 }],
       highlight: [{ atlas_id: `${BR}.median`, role: "lesion" }], camera: { focus: `${BR}.median`, view: "anterior" } }),
   L("LOC-PN-022", "side", sign("SIGN.AIN_PATTERN"),
@@ -66,7 +66,7 @@ export const PNS_RULES: LocRule[] = [
     "{S} anterior interosseous variant: purely motor branch of the {s} median nerve (FPL, FDP II–III, pronator quadratus), no sensory loss.",
     { ...ARM_PN, prior: -0.5, ...nerve(`${BR}.anterior_interosseous`, "N. interóseo anterior {s}", "{s} anterior interosseous nerve", "SYN.AIN_SYNDROME", "Síndrome del interóseo anterior", "Anterior interosseous syndrome"),
       explains: ["/motor/groups/thumb_flexion/{S}", "/motor/groups/finger_flexion_median/{S}", "/motor/groups/forearm_pronation/{S}"], contradicts: [],
-      discriminators: [{ id: "DSC-MEDIAN_SENSORY_LOSS", weight: -3 }, { id: "DSC-APB_WEAK", weight: -2 }],
+      discriminators: [{ id: "DSC-MEDIAN_SENSORY_LOSS", weight: -3 }, { id: "DSC-APB_WEAK", weight: -2 }, { id: "DSC-PROXIMAL_MEDIAN_WEAK", weight: -2 }, { id: "DSC-AIN_PURE", weight: 1 }],
       highlight: [{ atlas_id: `${BR}.anterior_interosseous`, role: "lesion" }], camera: { focus: `${BR}.anterior_interosseous`, view: "anterior" } }),
   // ---- ulnar
   L("LOC-PN-030", "side", sign("SIGN.ULNAR_HAND_PATTERN"),
@@ -108,15 +108,15 @@ export const PNS_RULES: LocRule[] = [
       highlight: [{ atlas_id: `${BR}.posterior_interosseous`, role: "lesion" }], camera: { focus: `${BR}.posterior_interosseous`, view: "posterior" } }),
   // ---- conus vs cauda (lesion is midline; laterality of cauda = more affected side)
   L("LOC-SC-003", "none", { all: [fn("saddle"), { any: [fn("sphincter"), fn("weakIn", { side: "L", limb: "leg", definite: false }), fn("weakIn", { side: "R", limb: "leg", definite: false })] }] },
-    "Silla de montar + esfínteres/piernas: cono medular (S2–Co1); simétrico, esfínter precoz, rotulianos conservados, puede haber signos de primera motoneurona.",
-    "Saddle + sphincter/leg findings: conus medullaris (S2–Co1); symmetric, early sphincter, knee jerks kept, UMN signs possible.",
+    "Silla de montar + esfínteres/piernas: cono medular (S2–Co1); simétrico, esfínter precoz, rotulianos conservados; signos de primera motoneurona solo si hay afectación del epicono.",
+    "Saddle + sphincter/leg findings: conus medullaris (S2–Co1); symmetric, early sphincter, knee jerks kept; upper motor neuron signs only if the epiconus is involved.",
     { level: "spinal_cord", sublevel: "conus", span: { from: "S2", to: "Co1" }, lesionSide: "midline", prior: 0, lesion_pattern: "focal", layers: ["spinal_cord"],
       structure: { atlas_id: "sc.conus", es: "Cono medular (S2–Co1)", en: "Conus medullaris (S2–Co1)" },
       syndrome: { code: "SYN.CONUS_MEDULLARIS", es: "Síndrome del cono medular", en: "Conus medullaris syndrome" }, territory: null,
       explains: [...SACRAL, "/sensory/overall/*", "/reflexes/deep_tendon/achilles/*", "/reflexes/plantar/*", "/reflexes/clonus/**",
         ...["ankle_plantarflexion", "knee_flexion", "hip_extension"].map((g) => `/motor/groups/${g}/*`), "/sensory/regions/*/S1/*", "/gait/*"],
       contradicts: [],
-      discriminators: [{ id: "DSC-LEGS_SYMMETRIC", weight: 1 }, { id: "DSC-EXTENSOR_PLANTAR", weight: 2 }, { id: "DSC-PATELLAR_KEPT_ACHILLES_LOST", weight: 1 }, { id: "DSC-SPHINCTER", weight: 0.5 },
+      discriminators: [{ id: "DSC-LEGS_SYMMETRIC", weight: 1 }, { id: "DSC-EXTENSOR_PLANTAR", weight: 1 }, { id: "DSC-PATELLAR_KEPT_ACHILLES_LOST", weight: 0.5 }, { id: "DSC-SPHINCTER", weight: 0.5 },
         { id: "DSC-LEGS_ASYMMETRIC", weight: -1.5 }, { id: "DSC-PATELLAR_REDUCED", weight: -1.5 }, { id: "DSC-POLYRADICULAR", weight: -1 }],
       // registry 0.4.0: Onuf nucleus + sacral parasympathetic (S2–S4) when sphincter function is impaired.
       highlight: [{ atlas_id: "sc.conus", role: "lesion" }, ...["s2", "s3", "s4"].flatMap((lv) => ["l", "r"].flatMap((x) => [

@@ -27,6 +27,7 @@ export function ResultCard({ out, nature, setNature }: { out: any; nature: strin
   const [missing, setMissing] = useState(false)
   const [help, setHelp] = useState(false)
   const [full, setFull] = useState(false)
+  const [natOpen, setNatOpen] = useState(false)
   const p = present(out)
   if (p.status === 'none') return (
     <article className="nl-result"><p className="nl-notice nl-notice-info">{t('result.none')}</p><Footer /></article>
@@ -49,17 +50,23 @@ export function ResultCard({ out, nature, setNature }: { out: any; nature: strin
       <dl className="nl-summary">
         <div><dt>{t('result.location')}</dt><dd>{structureName(h, l)}</dd></div>
         {terr && <div><dt>{t('result.territory')}</dt><dd>{terr}</dd></div>}
-        <div>
-          <dt>{t('result.nature')}</dt>
-          <dd>
-            <select className={`nl-select nl-nature${nat ? ' is-set' : ''}`} aria-label={t('result.nature')} value={nature} onChange={(e) => setNature(e.target.value)}>
-              <option value="">{t('result.natureNone')}</option>
-              {NATURES.map((n) => <option key={n.id} value={n.id}>{n[l]}</option>)}
-            </select>
-            <span className="nl-muted nl-small nl-block-text">{t('result.natureHelp')}</span>
-          </dd>
-        </div>
       </dl>
+      {/* Optional and folded: the doctor's own hypothesis of the cause only recolours the 3D view. */}
+      <section className="nl-fold nl-nature-fold">
+        <button type="button" className="nl-fold-btn" aria-expanded={natOpen} onClick={() => setNatOpen((x) => !x)}>
+          <ChevronDown size={18} aria-hidden="true" className={natOpen ? 'nl-rot' : ''} />{t('result.nature')}{nat && !natOpen ? `: ${nat[l]}` : ''}
+        </button>
+        {natOpen && (
+          <>
+            <div className="nl-chips" role="radiogroup" aria-label={t('result.nature')}>
+              {NATURES.map((n) => (
+                <button key={n.id} type="button" role="radio" aria-checked={nature === n.id} className={`nl-chip${nature === n.id ? ' is-on' : ''}`} onClick={() => setNature(nature === n.id ? '' : n.id)}>{n[l]}</button>
+              ))}
+            </div>
+            <p className="nl-muted nl-small">{t('result.natureHelp')}</p>
+          </>
+        )}
+      </section>
       <section className="nl-reasoning">
         <h3>{t('result.reasoning')}</h3>
         <ul>{split.main.map((s, i) => <li key={i}>{s}</li>)}</ul>
@@ -68,10 +75,10 @@ export function ResultCard({ out, nature, setNature }: { out: any; nature: strin
             <button type="button" className="nl-fold-btn" aria-expanded={full} onClick={() => setFull((x) => !x)}>
               <ChevronDown size={18} aria-hidden="true" className={full ? 'nl-rot' : ''} />{full ? t('result.reasoningLess') : t('result.reasoningFull')}
             </button>
-            {full && <ul>{split.rest.map((s, i) => <li key={i}>{s}</li>)}</ul>}
+            {full && <><ul>{split.rest.map((s, i) => <li key={i}>{s}</li>)}</ul><Disc h={h} /></>}
           </div>
         )}
-        <Disc h={h} />
+        {split.rest.length === 0 && <Disc h={h} />}
       </section>
       {notes.length > 0 && (
         <section className="nl-notes">

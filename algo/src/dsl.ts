@@ -14,7 +14,9 @@ export interface DeriveRule {
 export interface HL { atlas_id: string; role: "lesion" | "pathway" | "territory" | "spared"; order?: number; when?: Cond; }
 export interface HypTemplate {
   level: string; sublevel?: string; lesionSide: "ipsi" | "contra" | "bilateral" | "midline" | "dominant";
-  span?: "root" | "hemicord" | "transverse" | { from: string; to: string };
+  span?: "root" | "hemicord" | "transverse" | "params" | { from: string; to: string };
+  /** Per-rule confidence cap (low-certainty rules, MedBot ronda 3 ≈0.5 ⚑). */
+  cap?: number;
   structure: { atlas_id: string } & Text; syndrome: ({ code: string } & Text) | null;
   territory: ({ atlas_id: string } & Text) | null; lesion_pattern: string; prior: number;
   explains: string[]; contradicts: { when: Cond; kind: "hard" | "incompatible" | "soft"; perFinding?: boolean }[];
@@ -27,6 +29,8 @@ export interface LocRule {
   id: string; stage: "localize"; forEach: "none" | "side"; root?: string; when: Cond;
   hyp: HypTemplate; variants?: { when: Cond; set: Partial<HypTemplate> }[];
   text: Text; validation: Validation; review: string;
+  /** Coarse fallback rule (rules-coarse.ts): used only when no specific rule explains the findings. */
+  coarse?: boolean;
 }
 export type Rule = DeriveRule | LocRule;
 export const MB = "medical-review.md §01-v0 A";
