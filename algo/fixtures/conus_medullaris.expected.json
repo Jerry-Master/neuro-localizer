@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.2",
+  "schema_version": "0.3.0",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-010-conus",
   "engine": {
-    "version": "0.2.0",
-    "ruleset_version": "0.2.2"
+    "version": "0.3.0",
+    "ruleset_version": "0.3.0"
   },
   "status": "localized",
   "derived_signs": [
@@ -797,5 +797,46 @@
         "/reflexes/superficial/bulbocavernosus/R"
       ]
     }
-  ]
+  ],
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Cono medular (S2–Co1)",
+      "probability": 0.88
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.88
+      },
+      {
+        "scope": "level",
+        "code": "spinal_cord",
+        "label": "médula espinal",
+        "probability": 0.88
+      },
+      {
+        "scope": "side",
+        "code": "spinal_cord.midline",
+        "label": "médula espinal línea media",
+        "probability": 0.88
+      },
+      {
+        "scope": "region",
+        "code": "spinal_cord.midline.S",
+        "label": "médula espinal sacra línea media",
+        "probability": 0.88
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Cono medular (S2–Co1)",
+        "probability": 0.88
+      }
+    ]
+  }
 }

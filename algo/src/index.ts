@@ -3,3 +3,9 @@ export { localize, SCHEMA_VERSION, ENGINE_VERSION, RULESET_VERSION, DEFAULT_REGI
 export { RULES, DERIVE, LOCALIZE, RANK_RULE, NRM_RULE } from "./rules.ts";
 export { MUSCLES, DTR } from "./data/muscles.ts";
 export { MRC_TABLE } from "./normalize.ts";
+export { nextExams, type NextExam, type Outcome } from "./next.ts";
+export { stripDefaults } from "./engine.ts";
+export { traceRules, traceCond, type RuleTrace, type TraceNode } from "./trace.ts";
+export { PREDICATES } from "./predicates.ts";
+export { DISCRIMINATORS } from "./discriminators.ts";
+export { COARSE_CAP } from "./engine.ts";

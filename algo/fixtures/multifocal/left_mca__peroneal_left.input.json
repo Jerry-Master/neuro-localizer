@@ -1,0 +1,211 @@
+{
+  "schema_version": "0.2.2",
+  "meta": {
+    "exam_id": "left_mca__peroneal_left",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "handedness": "right",
+    "provenance": {
+      "/mental_status": "form",
+      "/speech": "form",
+      "/cranial_nerves": "form",
+      "/motor": "voice",
+      "/reflexes": "voice",
+      "/sensory": "voice",
+      "/coordination": "form",
+      "/gait": "form"
+    }
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "language": {
+      "fluency": "nonfluent",
+      "comprehension": "intact",
+      "repetition": "impaired",
+      "naming": "impaired",
+      "aphasia_type": "broca"
+    },
+    "neglect": {
+      "side": "none"
+    }
+  },
+  "speech": {
+    "dysarthria": "present"
+  },
+  "cranial_nerves": {
+    "II": {
+      "visual_fields": {
+        "pattern": "full"
+      }
+    },
+    "eom": {
+      "gaze_deviation": "L",
+      "horizontal_gaze_palsy": "R"
+    },
+    "VII": {
+      "forehead": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "eye_closure": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "lower_face": {
+        "R": "weak",
+        "L": "normal"
+      }
+    },
+    "XII": {
+      "deviation": "R"
+    }
+  },
+  "motor": {
+    "groups": {
+      "shoulder_abduction": {
+        "R": "2",
+        "L": "5"
+      },
+      "elbow_flexion": {
+        "R": "3",
+        "L": "5"
+      },
+      "elbow_extension": {
+        "R": "2",
+        "L": "5"
+      },
+      "wrist_extension": {
+        "R": "1",
+        "L": "5"
+      },
+      "finger_flexion": {
+        "R": "1",
+        "L": "5"
+      },
+      "hip_flexion": {
+        "R": "4",
+        "L": "5"
+      },
+      "knee_extension": {
+        "R": "5",
+        "L": "5"
+      },
+      "ankle_dorsiflexion": {
+        "R": "5",
+        "L": "2"
+      },
+      "hip_abduction": {
+        "R": "5",
+        "L": "5"
+      },
+      "knee_flexion": {
+        "R": "5",
+        "L": "5"
+      },
+      "hallux_extension": {
+        "R": "5",
+        "L": "2"
+      },
+      "ankle_eversion": {
+        "R": "5",
+        "L": "3"
+      },
+      "ankle_inversion": {
+        "R": "5",
+        "L": "5"
+      },
+      "ankle_plantarflexion": {
+        "R": "5",
+        "L": "5"
+      }
+    },
+    "tone": {
+      "upper_limb": {
+        "R": "reduced",
+        "L": "normal"
+      }
+    }
+  },
+  "reflexes": {
+    "deep_tendon": {
+      "biceps": {
+        "R": "3+",
+        "L": "2+"
+      },
+      "triceps": {
+        "R": "3+",
+        "L": "2+"
+      },
+      "patellar": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "achilles": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "medial_hamstring": {
+        "R": "2+",
+        "L": "2+"
+      }
+    },
+    "plantar": {
+      "R": {
+        "response": "flexor"
+      },
+      "L": {
+        "response": "flexor"
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "pain_temp": "abnormal",
+      "light_touch": "abnormal",
+      "vibration": "normal",
+      "proprioception": "normal"
+    },
+    "regions": {
+      "light_touch": {
+        "n.superficial_peroneal": {
+          "R": "normal",
+          "L": "hypo"
+        },
+        "n.deep_peroneal": {
+          "R": "normal",
+          "L": "hypo"
+        },
+        "n.sural": {
+          "R": "normal",
+          "L": "normal"
+        }
+      },
+      "pain_temp": {
+        "n.superficial_peroneal": {
+          "R": "normal",
+          "L": "hypo"
+        },
+        "n.deep_peroneal": {
+          "R": "normal",
+          "L": "hypo"
+        }
+      }
+    }
+  },
+  "coordination": {
+    "finger_nose": {
+      "R": "limited_by_weakness",
+      "L": "normal"
+    }
+  },
+  "gait": {
+    "pattern": "steppage",
+    "heel_walk": {
+      "R": "normal",
+      "L": "unable"
+    }
+  }
+}

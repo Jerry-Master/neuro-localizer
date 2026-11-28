@@ -17,7 +17,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.2.2"
+      "const": "0.3.0"
     },
     "registry_version": {
       "$ref": "#/$defs/semver"
@@ -48,7 +48,8 @@
         "insufficient_data",
         "no_rule_matched",
         "inconsistent_findings",
-        "low_confidence"
+        "low_confidence",
+        "multifocal"
       ]
     },
     "derived_signs": {
@@ -627,6 +628,92 @@
           }
         }
       }
+    },
+    "multifocal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lesions",
+        "confidence",
+        "explains",
+        "unexplained"
+      ],
+      "description": "0.3.0: best combination of 2–3 lesions at distinct sites (parsimony-penalized). lesions = hypothesis ids (h1..hk, in order of own contribution). PENDING clinical review.",
+      "properties": {
+        "lesions": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/hypId"
+          }
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "score": {
+          "type": "number"
+        },
+        "prior": {
+          "type": "number"
+        },
+        "explains": {
+          "$ref": "#/$defs/pointers"
+        },
+        "unexplained": {
+          "$ref": "#/$defs/pointers"
+        },
+        "unique": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointers"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "confident",
+        "most_likely",
+        "ladder"
+      ],
+      "description": "0.3.0 certainty ladder: relative weights of all fired hypotheses summed up system → level → side → region → structure. confident = most specific step ≥ 0.7. PENDING clinical review.",
+      "properties": {
+        "confident": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/ladderStep"
+            }
+          ]
+        },
+        "most_likely": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/ladderStep"
+            }
+          ]
+        },
+        "ladder": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ladderStep"
+          }
+        },
+        "lesions": {
+          "type": "integer",
+          "minimum": 2
+        }
+      }
     }
   },
   "$defs": {
@@ -733,6 +820,39 @@
         "midline"
       ],
       "description": "Normalized side code shared across the contract (01 §2). The Neuro3D highlight payload keeps l/r/m (mapping L→l, R→r, midline→m)."
+    },
+    "ladderStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "code",
+        "label",
+        "probability"
+      ],
+      "properties": {
+        "scope": {
+          "enum": [
+            "system",
+            "system_side",
+            "level",
+            "side",
+            "region",
+            "structure"
+          ]
+        },
+        "code": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
     }
   }
 }

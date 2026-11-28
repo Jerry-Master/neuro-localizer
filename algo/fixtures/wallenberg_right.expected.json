@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.2",
+  "schema_version": "0.3.0",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-002-wallenberg-r",
   "engine": {
-    "version": "0.2.0",
-    "ruleset_version": "0.2.2"
+    "version": "0.3.0",
+    "ruleset_version": "0.3.0"
   },
   "status": "localized",
   "derived_signs": [
@@ -617,5 +617,46 @@
       "reason": "Skew / reacción de inclinación ocular: apoya lesión bulbar lateral."
     }
   ],
-  "warnings": []
+  "warnings": [],
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Bulbo lateral derecho",
+      "probability": 0.99
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.99
+      },
+      {
+        "scope": "system_side",
+        "code": "cns.R",
+        "label": "sistema nervioso central, lado derecho",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "brainstem",
+        "label": "tronco del encéfalo",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "brainstem.R",
+        "label": "tronco del encéfalo derecho",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Bulbo lateral derecho",
+        "probability": 0.99
+      }
+    ]
+  }
 }

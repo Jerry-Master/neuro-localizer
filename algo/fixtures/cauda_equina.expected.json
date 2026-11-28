@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.2",
+  "schema_version": "0.3.0",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-009-cauda-equina",
   "engine": {
-    "version": "0.2.0",
-    "ruleset_version": "0.2.2"
+    "version": "0.3.0",
+    "ruleset_version": "0.3.0"
   },
   "status": "localized",
   "derived_signs": [
@@ -714,5 +714,52 @@
         "/reflexes/superficial/bulbocavernosus/R"
       ]
     }
-  ]
+  ],
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Cola de caballo",
+      "probability": 0.99
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "pns",
+        "label": "sistema nervioso periférico",
+        "probability": 0.99
+      },
+      {
+        "scope": "system_side",
+        "code": "pns.L",
+        "label": "sistema nervioso periférico, lado izquierdo",
+        "probability": 0
+      },
+      {
+        "scope": "level",
+        "code": "root",
+        "label": "raíz nerviosa",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "root.midline",
+        "label": "raíz nerviosa línea media",
+        "probability": 0.99
+      },
+      {
+        "scope": "region",
+        "code": "root.midline.L",
+        "label": "raíz nerviosa lumbar línea media",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Cola de caballo",
+        "probability": 0.99
+      }
+    ]
+  }
 }

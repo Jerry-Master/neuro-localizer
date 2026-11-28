@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.2",
+  "schema_version": "0.3.0",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-004-l5-radic-l",
   "engine": {
-    "version": "0.2.0",
-    "ruleset_version": "0.2.2"
+    "version": "0.3.0",
+    "ruleset_version": "0.3.0"
   },
   "status": "localized",
   "derived_signs": [
@@ -480,5 +480,52 @@
       "reason": "Glúteo mayor (S1) y marcha de puntillas: L5 vs S1."
     }
   ],
-  "warnings": []
+  "warnings": [],
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Raíz L5 izquierda",
+      "probability": 0.88
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "pns",
+        "label": "sistema nervioso periférico",
+        "probability": 0.99
+      },
+      {
+        "scope": "system_side",
+        "code": "pns.L",
+        "label": "sistema nervioso periférico, lado izquierdo",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "root",
+        "label": "raíz nerviosa",
+        "probability": 0.88
+      },
+      {
+        "scope": "side",
+        "code": "root.L",
+        "label": "raíz nerviosa izquierda",
+        "probability": 0.88
+      },
+      {
+        "scope": "region",
+        "code": "root.L.L",
+        "label": "raíz nerviosa lumbar izquierda",
+        "probability": 0.88
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Raíz L5 izquierda",
+        "probability": 0.88
+      }
+    ]
+  }
 }

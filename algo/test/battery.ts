@@ -33,7 +33,7 @@ for (const p of ["hemibody", "stocking", "stocking_glove", "saddle", "suspended"
 const NUMERIC: Record<string, unknown[]> = { "/mental_status/gcs": [3, 8, 14], "/mental_status/orientation/count": [0, 2, 3] };
 
 /** All leaf pointers with candidate values, from the schema. */
-const leaves = (): { ptr: string; values: unknown[] }[] => {
+export const leaves = (): { ptr: string; values: unknown[] }[] => {
   const out: { ptr: string; values: unknown[] }[] = [];
   const walk = (node: any, p: string, depth: number) => {
     const n = res(node);

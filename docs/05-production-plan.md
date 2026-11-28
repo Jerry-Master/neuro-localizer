@@ -1,0 +1,72 @@
+# NeuroLoc v3 — plan toward production readiness
+
+Status: implemented in this branch (`v3-production`). Still **not for clinical use**: see "What remains before clinical use" at the end.
+
+## 0. Baseline measured before any change
+
+| Check | Result |
+|---|---|
+| Engine tests (`algo`, node:test) | 223 / 223 |
+| UI tests (`ui`, vitest) | 73 / 73 |
+| Typecheck app + e2e | clean |
+| QA e2e `critical.spec.ts`, Chromium (Pixel 7 + Desktop Chrome) | 14 / 14 |
+| QA e2e, WebKit (iPhone 15 + Desktop Safari) | not runnable in the dev sandbox (Playwright CDN blocked) → run in GitHub Actions |
+
+Coverage audit (`algo/scratch/coverage.ts`): the engine was run on **26,925 exams** (10 fixtures + every single-sign exam + 2-sign combinations from the battery) and every highlighted `atlas_id` was resolved against the meshes actually shipped in `viewer3d/public/assets`.
+
+- Only **2,561 / 26,925 (9.5 %)** results had their main lesion drawable in 3D.
+- Never drawable: nerve roots (C5–S1), cerebellar hemispheres, internal capsule, optic nerve / chiasm / radiation, olfactory nerve, cauda equina, plexus, every peripheral nerve, thalamus and basal ganglia. The `deep` and `pns` layers had `url: null`.
+- **21,738 / 26,925 (81 %)** results were `low_confidence` (only coarse hypotheses).
+
+## 1. Issues → root cause → fix
+
+### 1.1 Parts missing from the 3D atlas
+Root cause: two whole layers (`deep`, `pns`) had no mesh, so `Registry.resolve` returned `layer_unavailable` and the viewer showed a notice instead of the lesion.
+
+Fix:
+- **`deep.glb`** built from BodyParts3D 4.0 (same source, licence and affine ICP registration to fsaverage already used for the vessels): thalamus, caudate, putamen, globus pallidus, internal capsule (split into anterior limb / genu / posterior limb along its antero-posterior axis), cerebellum (split into left / right hemisphere and vermis), lateral geniculate body, optic nerve, chiasm and tracts. The optic radiation (Meyer loop + parietal fibres) and corona radiata are generated as schematic tubes between atlas landmarks. Script: `viewer3d/pipeline/build_deep.py`.
+- **`pns.glb`** generated procedurally (`viewer3d/pipeline/build_pns.py`): ventral/dorsal roots C1–S5 leaving each cord segment of `spinal.glb`, the cauda equina, brachial plexus (roots → trunks → cords), lumbosacral plexus and the named limb nerves on a schematic body in anatomical position (with sub-regions for entrapment sites: carpal tunnel, cubital tunnel, Guyon canal, spiral groove, fibular head). A faint body silhouette gives context. Every region is flagged `fidelity: schematic` and the viewer says so.
+- A coverage test (`algo/test/atlas-coverage.test.ts`) fails CI if any atlas id emitted by the engine for the fixtures and the battery has no renderable mesh or ancestor.
+
+### 1.2 3D hard to navigate; no way to separate structures
+Fix (viewer3d + ui):
+- **Exploded view** ("Separar"): a slider moves structure groups apart along their direction from the brain centre (cortical lobes per hemisphere, cerebellum, brainstem, deep nuclei, cord, nerves), like 3D-brain teaching apps. Positions are updated on the CPU so picking, framing and isolate keep working.
+- **Slice plane** (sagittal / coronal / axial) to look inside without hiding layers.
+- **View presets** always reachable in full screen (L, R, anterior, posterior, superior, inferior) + "fit all".
+- **Structure tree**: per-system and per-structure show / hide, with search.
+- Keyboard: arrows rotate, +/- zoom, 0 recentre, F fit.
+
+### 1.3 Clicking a structure highlights something unhelpful
+Root cause: a tap picked one tiny region (e.g. one level of one tract) and only lightened it; there was no clinical information.
+Fix:
+- A tap selects the **functional unit** (e.g. the whole left lateral corticospinal tract, or the whole pathway from motor cortex to the cord) and outlines it; the rest dims.
+- An **inspector card** says: name, system, fidelity (atlas vs schematic), its role in the current result (lesion / candidate / pathway / spared, which hypothesis), which of *this patient's* findings it explains, and what a lesion there typically produces. Actions: centre, isolate, hide, show whole pathway.
+
+### 1.4 The doctor cannot validate the algorithm
+Fix:
+- **Per-case decision graph** ("Cómo se ha llegado"): findings → derived signs → hypotheses → ranking, drawn as a layered graph; each hypothesis node shows explained / unexplained / contradicting findings and the score breakdown in plain words.
+- **"Why not X?"**: a rule trace (`traceRules`) evaluates *every* localization rule against the exam and shows, for the rules that did not fire, which condition failed.
+- **Rule review page** (`revision.html`): the full rule base rendered as decision trees (ALL / ANY / AT LEAST n / NOT over findings, signs and named predicates), with explains, contradictions, discriminators, priors and validation status. A clinician can mark each rule *agree / objection* with a comment; the review is saved locally and exported as JSON/CSV for the engineering team.
+
+### 1.5 Localization often too uncertain
+Fix (engine, additive):
+- **Certainty ladder** (`summary`): probabilities of the ranked hypotheses are aggregated up the hierarchy (system → level → side → structure). The result states the most specific statement that reaches 70 % (e.g. "left cervical root, C6 most likely") instead of only "uncertain".
+- **Next best exam** (`next_exams`): for the competing hypotheses, the engine simulates the unexamined findings that discriminate them (abnormal vs normal) and ranks them by expected information gain, with "if abnormal → …, if normal → …". This turns "uncertain" into a concrete next step.
+
+### 1.6 Several lesions shown as one or as "uncertain"
+Root cause: ranking only compared single hypotheses; ≥ 3 unexplained findings only produced a warning.
+Fix (engine): a **multifocal search** combines 2–3 fired hypotheses at distinct sites that together explain the findings, with parsimony (each extra lesion costs a fixed penalty) and cross-explanation (a finding incompatible with lesion A but explained by lesion B no longer counts against the pair). If the best combination beats the best single lesion by a margin it is returned in `multifocal`, the status becomes `multifocal`, and the 3D view paints every lesion with its own label. New golden fixtures cover multi-lesion cases; the 10 original goldens are unchanged except for the additive fields.
+
+## 2. Contract changes
+Localization schema **0.3.0** (additive over 0.2.2): `multifocal`, `summary`, `next_exams`, status `multifocal`. Engine exports `traceRules(exam)` and `nextExams(exam)`. Registry gains rendered `deep` and `pns` regions.
+
+## 3. Quality gates
+- New unit tests: multifocal, summary, next exams, rule trace, atlas coverage, explode/inspector logic.
+- New e2e spec `ui/e2e/v3.spec.ts` (QA's `critical.spec.ts` untouched): multi-lesion case shows two lesions, decision graph opens, inspector after a tap, exploded view, rule review page loads; same console/HTTP-error and technical-leak guards.
+- CI: the same `e2e` job now also runs on pull requests and on non-`main` branches (no deploy), so WebKit is verified before anything reaches `main`.
+
+## 4. What remains before clinical use
+- Clinical validation of the new multifocal / certainty logic and of every rule marked `pending` (the review page exists to do this).
+- Prospective evaluation on real, adjudicated cases (sensitivity / top-k accuracy per level).
+- Replace schematic PNS geometry with a registered anatomical source.
+- Regulatory path (EU MDR software as a medical device, likely class IIa; IEC 62304, ISO 14971 risk file), audit log, authentication, data protection review.

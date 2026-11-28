@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.2",
+  "schema_version": "0.3.0",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-001-lmca",
   "engine": {
-    "version": "0.2.0",
-    "ruleset_version": "0.2.2"
+    "version": "0.3.0",
+    "ruleset_version": "0.3.0"
   },
   "status": "localized",
   "derived_signs": [
@@ -587,5 +587,46 @@
       "reason": "Grafestesia/estereognosia: extensión parietal (división inferior)."
     }
   ],
-  "warnings": []
+  "warnings": [],
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)",
+      "probability": 0.95
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.99
+      },
+      {
+        "scope": "system_side",
+        "code": "cns.L",
+        "label": "sistema nervioso central, lado izquierdo",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "cortex",
+        "label": "corteza cerebral",
+        "probability": 0.95
+      },
+      {
+        "scope": "side",
+        "code": "cortex.L",
+        "label": "corteza cerebral izquierda",
+        "probability": 0.95
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)",
+        "probability": 0.95
+      }
+    ]
+  }
 }
