@@ -1,4 +1,5 @@
 import { Info, Layers3, LocateFixed, Maximize2, Minimize2, X } from 'lucide-react'
+import type { PointerEvent as RPointerEvent, TouchEvent as RTouchEvent } from 'react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { HighlightPayload, LayerUiState, LesionType, Neuro3DViewerHandle, ResolvedEntry, ViewName } from '../../../viewer3d/src/viewer/types'
 import { LAYERS, layerDefaults } from '../../../viewer3d/src/viewer/layers'   // single default-layers rule (also for the standalone viewer)
@@ -27,6 +28,36 @@ const GROUPS: { id: 'brain' | 'stem' | 'nerves' | 'arteries'; label: Key; keys: 
 const hasUrl = (k: string) => LAYERS.some((L) => L.key === k && L.url)
 const ROLES = ['lesion', 'candidate', 'pathway', 'spared'] as const
 const HINT_MS = 5000
+
+/** Activation that does not depend on `click` alone: iOS Safari can drop the click after a touch that something else
+ *  handled. Fires on pointerup (if the finger is still over the button) and on click (de-duplicated).
+ *  After a touch that already ran the action, the next document click is swallowed so it cannot land on
+ *  whatever was under the overlay (e.g. «Editar la exploración»). */
+let lastTap = 0   // module-level: the component re-renders between pointerup and click
+function swallowNextClick(ms = 500) {
+  const t0 = Date.now()
+  const onClick = (e: Event) => {
+    if (Date.now() - t0 > ms) { cleanup(); return }
+    e.preventDefault(); e.stopPropagation(); (e as Event & { stopImmediatePropagation?: () => void }).stopImmediatePropagation?.()
+    cleanup()
+  }
+  const cleanup = () => { document.removeEventListener('click', onClick, true); clearTimeout(tid) }
+  const tid = window.setTimeout(cleanup, ms)
+  document.addEventListener('click', onClick, true)
+}
+function tapProps(fn: () => void) {
+  return {
+    onPointerDown: (e: RPointerEvent) => e.stopPropagation(),
+    onTouchStart: (e: RTouchEvent) => e.stopPropagation(),
+    onPointerUp: (e: RPointerEvent<HTMLButtonElement>) => {
+      if (e.pointerType === 'mouse') return
+      e.stopPropagation()
+      const el = document.elementFromPoint(e.clientX, e.clientY)
+      if (el && e.currentTarget.contains(el)) { lastTap = Date.now(); swallowNextClick(500); fn() }
+    },
+    onClick: () => { if (Date.now() - lastTap > 700) fn() },
+  }
+}
 
 export function ViewerPanel({ payload, lesionType, compact }: { payload: HighlightPayload | null; lesionType?: LesionType; compact?: boolean }) {
   const { t, l } = useT()
@@ -123,7 +154,7 @@ export function ViewerPanel({ payload, lesionType, compact }: { payload: Highlig
           <Neuro3DViewer ref={ref} payload={effective} layers={cur} isolate={isolate} autoGhost gizmo={false} onViewChange={setView} onResolved={onResolved} />
         </Suspense>
         {full && (
-          <button type="button" ref={closeBtnRef} className="nl-vbtn nl-vclose" onClick={closeVisor} aria-label={t('common.action.close')} title={t('common.action.close')}><X size={20} aria-hidden="true" /></button>
+          <button type="button" ref={closeBtnRef} className="nl-vbtn nl-vclose" {...tapProps(closeVisor)} aria-label={t('common.action.close')} title={t('common.action.close')}><X size={20} aria-hidden="true" /></button>
         )}
         {full && caption && <div className="nl-vpill" title={caption.name}><span>{caption.name}</span></div>}
         {hint && (
@@ -139,11 +170,11 @@ export function ViewerPanel({ payload, lesionType, compact }: { payload: Highlig
         )}
         {full && <p className="nl-vproto">{t('viewer.proto')}</p>}
         <div className="nl-vctl" role="toolbar" aria-label={t('viewer.title')}>
-          <button type="button" ref={expandBtnRef} className="nl-vbtn" onClick={full ? closeVisor : openVisor} aria-label={t(full ? 'viewer.collapse' : 'viewer.expand')} title={t(full ? 'viewer.collapse' : 'viewer.expand')}>
+          <button type="button" ref={expandBtnRef} className="nl-vbtn" {...tapProps(full ? closeVisor : openVisor)} aria-label={t(full ? 'viewer.collapse' : 'viewer.expand')} title={t(full ? 'viewer.collapse' : 'viewer.expand')}>
             {full ? <Minimize2 size={20} aria-hidden="true" /> : <Maximize2 size={20} aria-hidden="true" />}
           </button>
-          <button type="button" ref={panelBtnRef} className={`nl-vbtn${panel ? ' is-on' : ''}`} aria-expanded={panel} onClick={() => setPanel((p) => !p)} aria-label={t('viewer.structures')} title={t('viewer.structures')}><Layers3 size={20} aria-hidden="true" /></button>
-          <button type="button" className="nl-vbtn" onClick={() => ref.current?.focusLesion()} aria-label={t('viewer.recenter')} title={t('viewer.recenter')}><LocateFixed size={20} aria-hidden="true" /></button>
+          <button type="button" ref={panelBtnRef} className={`nl-vbtn${panel ? ' is-on' : ''}`} aria-expanded={panel} {...tapProps(() => setPanel((p) => !p))} aria-label={t('viewer.structures')} title={t('viewer.structures')}><Layers3 size={20} aria-hidden="true" /></button>
+          <button type="button" className="nl-vbtn" {...tapProps(() => ref.current?.focusLesion())} aria-label={t('viewer.recenter')} title={t('viewer.recenter')}><LocateFixed size={20} aria-hidden="true" /></button>
         </div>
         {panel && (
           <div className="nl-vpanel" ref={panelRef} role="dialog" aria-label={t('viewer.structures')}>

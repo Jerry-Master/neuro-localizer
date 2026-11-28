@@ -1,0 +1,36 @@
+// E2E (production preview, 390×844): 0 abnormal findings → «Pendiente de explorar»; a tap opens that section.
+// Usage: BASE=http://localhost:4182/neuro-localizer/ node scripts/e2e-zero.mjs  (also writes ux-result-insufficient.png)
+import fs from 'node:fs'
+import { chromium } from 'playwright-core'
+const BASE = (process.env.BASE ?? 'http://127.0.0.1:4174/neuro-localizer/').replace(/\/?$/, '/')
+const OUT = new URL('../../docs/screenshots-ui/', import.meta.url).pathname
+const exe = process.env.CHROME ?? ['/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => fs.existsSync(p))
+const browser = await chromium.launch({ executablePath: exe, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, locale: 'es-ES' })
+const page = await ctx.newPage()
+const errs = []
+page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => m.type() === 'error' && errs.push(m.text()))
+page.on('response', (r) => r.status() >= 400 && errs.push(`${r.status()} ${r.url()}`))
+const fail = (m) => { console.error('FAIL', m); process.exitCode = 1 }
+await page.goto(BASE, { waitUntil: 'networkidle' })
+await page.locator('.nl-actionbar .nl-localize').click()
+await page.locator('.nl-sheet-foot .nl-btn-primary').click()
+await page.waitForSelector('[data-result="zero"]', { timeout: 20000 })
+await page.waitForFunction(() => !document.querySelector('.n3d-state'), null, { timeout: 60000 }).catch(() => {})
+await page.waitForTimeout(2500)
+const text = await page.locator('[data-result="zero"]').innerText()
+if (!text.includes('No has marcado hallazgos alterados: no hay datos para localizar una lesión')) fail('zero text')
+if (!text.includes('Pendiente de explorar')) fail('pending title')
+if (text.includes('Explora estas secciones')) fail('old EXAMINE_SECTION list still shown')
+const lines = text.split('\n').map((x) => x.trim())
+for (const s of ['Pares craneales', 'Fuerza y tono (motor)', 'Reflejos', 'Sensibilidad', 'Coordinación']) if (lines.includes(s)) fail(`default section listed: ${s}`)
+await page.evaluate(() => { const el = document.querySelector('.nl-result'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 70) })
+await page.waitForTimeout(300)
+await page.screenshot({ path: `${OUT}ux-result-insufficient.png` })
+await page.locator('[data-examine="gait"]').click()
+await page.waitForTimeout(600)
+const cls = await page.locator('section[data-section="gait"]').getAttribute('class')
+if (!cls?.includes('is-open')) fail('tap did not open the section')
+if (errs.length) fail(errs.join('; '))
+console.log(process.exitCode ? 'e2e-zero: FAILED' : 'e2e-zero: OK', '\n' + text)
+await browser.close()

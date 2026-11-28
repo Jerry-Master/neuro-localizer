@@ -2,8 +2,8 @@
    Controls: 3 round buttons (Ampliar/Reducir, Estructuras, Recentrar). Mobile: column bottom-right; desktop (>=1100): row top-right. */
 .nl-viewer-canvas { touch-action: none; }
 
-.nl-vctl { position: absolute; z-index: 3; right: var(--nl-space-3); bottom: var(--nl-space-3); display: flex; flex-direction: column; gap: var(--nl-space-2); }
-.nl-vbtn { display: inline-grid; place-items: center; width: var(--nl-hit); height: var(--nl-hit); padding: 0; border-radius: 50%; cursor: pointer;
+.nl-vctl { position: absolute; z-index: 1200; pointer-events: auto; right: var(--nl-space-3); bottom: var(--nl-space-3); display: flex; flex-direction: column; gap: var(--nl-space-2); }
+.nl-vbtn { position: relative; z-index: 1200; pointer-events: auto; touch-action: manipulation; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; display: inline-grid; place-items: center; width: var(--nl-hit); height: var(--nl-hit); padding: 0; border-radius: 50%; cursor: pointer;
   border: 1px solid var(--nl-viewer-label-border); color: var(--nl-viewer-label-fg); box-shadow: var(--nl-shadow-2);
   background: color-mix(in srgb, var(--nl-surface) 90%, transparent); -webkit-tap-highlight-color: transparent; }
 .nl-vbtn:focus-visible, .nl-vpanel button:focus-visible, .nl-vpanel input:focus-visible { outline: 3px solid var(--nl-focus); outline-offset: 2px; }
@@ -13,7 +13,7 @@
 }
 
 /* Estructuras panel: bottom sheet on mobile, popover under the button on desktop */
-.nl-vpanel { position: fixed; z-index: 1100; left: 0; right: 0; bottom: 0; max-height: 80dvh; overflow-y: auto; overscroll-behavior: contain;
+.nl-vpanel { position: fixed; z-index: 1300; left: 0; right: 0; bottom: 0; max-height: 80dvh; overflow-y: auto; overscroll-behavior: contain;
   padding: var(--nl-space-3) var(--nl-space-4) calc(var(--nl-space-4) + var(--nl-safe-bottom)); background: var(--nl-surface); color: var(--nl-text);
   border-radius: var(--nl-radius-xl) var(--nl-radius-xl) 0 0; box-shadow: var(--nl-shadow-sheet); display: flex; flex-direction: column; gap: var(--nl-space-1); }
 .nl-vpanel-head { display: flex; align-items: center; justify-content: space-between; }
@@ -46,7 +46,7 @@
 
 /* ---------- #/visor: fixed overlay, 100dvh, safe areas (iPhone Safari has no Fullscreen API) ---------- */
 html.nl-viewer-lock, body.nl-viewer-lock { overflow: hidden; overscroll-behavior: none; }
-.nl-viewer.is-full, .nl-result-screen .nl-viewer.is-full { position: fixed; inset: 0; z-index: 1000; width: 100%; height: 100vh; height: 100dvh; display: flex; flex-direction: column; border: 0;
+.nl-viewer.is-full { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; border: 0;
   background: linear-gradient(var(--nl-viewer-bg-top), var(--nl-viewer-bg-bottom)); touch-action: none; }
 .nl-viewer.is-full .nl-viewer-canvas { flex: 1; min-height: 0; height: auto; border-radius: 0; background: none; }
 .nl-viewer.is-full .nl-vctl { right: calc(var(--nl-space-3) + env(safe-area-inset-right, 0px)); bottom: calc(var(--nl-space-3) + var(--nl-safe-bottom)); }
@@ -54,7 +54,7 @@ html.nl-viewer-lock, body.nl-viewer-lock { overflow: hidden; overscroll-behavior
   .nl-viewer.is-full .nl-vctl { bottom: auto; top: calc(var(--nl-space-3) + var(--nl-safe-top)); }
   .nl-viewer.is-full .nl-vpanel { top: calc(var(--nl-space-3) + var(--nl-safe-top) + var(--nl-hit) + var(--nl-space-2)); position: fixed; right: var(--nl-space-3); }
 }
-.nl-vclose { position: absolute; z-index: 3; top: calc(var(--nl-space-3) + var(--nl-safe-top)); left: calc(var(--nl-space-3) + env(safe-area-inset-left, 0px)); }
+.nl-vclose { position: absolute; z-index: 1200; top: calc(var(--nl-space-3) + var(--nl-safe-top)); left: calc(var(--nl-space-3) + env(safe-area-inset-left, 0px)); }
 .nl-vpill { position: absolute; z-index: 2; top: calc(var(--nl-space-3) + var(--nl-safe-top)); left: 50%; transform: translateX(-50%); height: var(--nl-hit); display: flex; align-items: center;
   max-width: calc(100% - 2 * (var(--nl-hit) + var(--nl-space-3) + var(--nl-space-2) + env(safe-area-inset-left, 0px))); padding: 0 var(--nl-space-4); border-radius: var(--nl-radius-pill);
   background: color-mix(in srgb, var(--nl-surface) 90%, transparent); border: 1px solid var(--nl-viewer-label-border); box-shadow: var(--nl-shadow-2); color: var(--nl-viewer-label-fg);

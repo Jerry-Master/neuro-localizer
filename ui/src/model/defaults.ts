@@ -2,7 +2,7 @@
 // Honest by construction: what the form shows is exactly what is sent (an entry = a value sent to the
 // engine; no entry = not examined, omitted). One tap per section turns it into "No explorado".
 import { FIELDS, isSided, leafPtr, lookupLeaf, MODALITIES, SECTIONS } from '../catalog/catalog'
-import type { Field, Locale, Section, Value } from '../catalog/types'
+import type { Field, Locale, Section, Txt, Value } from '../catalog/types'
 import { ux, type UxKey } from '../i18n/ux'
 import { valueState, valueText } from './format'
 import type { Entry, ExamState, Patch } from './types'
@@ -178,3 +178,31 @@ export function sectionSummary(sec: Section, entries: Record<string, Entry>, l: 
 }
 
 export const sectionById = (id: string) => SECTIONS.find((s) => s.id === id)
+
+// ---------- «Pendiente de explorar» (0 abnormal findings, VP) ----------
+export interface PendingItem { section: string; label: Txt; ptr?: string }
+
+/** What is still «No explorado» right now: whole sections with nothing sent, and inside the other sections the
+ *  routine fields (not under «Más», not conditional) with no value sent (fondo de ojo, plantar…). Never anything
+ *  that shows as normal by default. */
+export function pendingItems(entries: Record<string, Entry>): PendingItem[] {
+  const out: PendingItem[] = []
+  for (const sec of SECTIONS) {
+    const has = Object.keys(entries).some((p) => sectionOf(p) === sec.id)
+    if (!has) { out.push({ section: sec.id, label: sec.title }); continue }
+    for (const g of sec.groups) {
+      if (g.more || g.kind === 'regions') continue
+      for (const fl of g.fields) {
+        if (fl.more || fl.requires || fl.visibleIf || fl.control === 'hidden') continue
+        const leaves = isSided(fl) ? [leafPtr(fl, 'R'), leafPtr(fl, 'L')] : [fl.ptr]
+        if (leaves.some((p) => entries[p])) continue
+        out.push({ section: sec.id, label: fl.label, ptr: fl.ptr })
+      }
+    }
+  }
+  return out
+}
+
+/** Sections with at least one value normal by default: never suggested as «to examine». */
+export const hasDefaults = (sectionId: string, entries: Record<string, Entry>) =>
+  Object.entries(entries).some(([p, e]) => e.src === 'default' && sectionOf(p) === sectionId)

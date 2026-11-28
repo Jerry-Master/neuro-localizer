@@ -31,8 +31,10 @@ describe('normal por defecto', () => {
     expect(Object.values(st.entries).every(isDefault)).toBe(true)
     expect(sectionSummary(sec('mental'), st.entries, 'es').text).toBe('No explorado · no se envía')
     expect(abnormalCount(st.entries)).toBe(0)
-    // Provenance follows the schema on disk: 'default' once exam 0.2.2 accepts it, 'form' until then.
-    expect(new Set(Object.values(exam.meta.provenance))).toEqual(new Set([SCHEMA_ACCEPTS_DEFAULT ? 'default' : 'form']))
+    // exam 0.2.2 on disk accepts 'default': untouched defaults go out as such (Ajv strict above).
+    expect(SCHEMA_ACCEPTS_DEFAULT).toBe(true)
+    expect(new Set(Object.values(exam.meta.provenance))).toEqual(new Set(['default']))
+    expect(exam.meta.input_methods).toEqual(['form'])
   })
 
   it('one abnormal tap changes only that value and the one-line summary says it', () => {
@@ -100,6 +102,17 @@ describe('provenance de los valores por defecto (exam 0.2.2)', () => {
     // Schema without 'default' (0.2.1): always form, Ajv strict stays green.
     expect(new Set(Object.values(at(st, { acceptsDefault: false })))).toEqual(new Set(['form']))
     expect(validateExam(serialize(st, { locale: 'es' })).raw).toEqual([])
+  })
+  it('real schema 0.2.2 + Ajv strict: default / form / checkbox', () => {
+    const st = reducer(initialState(), { type: 'set', ptr: '/motor/groups/elbow_flexion/R', v: '4' })
+    const plain = serialize(st, { locale: 'es' })
+    expect(plain.schema_version).toBe('0.2.2')
+    expect(validateExam(plain).raw).toEqual([])
+    expect(plain.meta.provenance['/motor/groups/elbow_flexion/R']).toBe('form')
+    expect(plain.meta.provenance['/motor/groups/elbow_flexion/L']).toBe('default')
+    const confirmed = serialize(st, { locale: 'es', confirmDefaults: true })
+    expect(validateExam(confirmed).raw).toEqual([])
+    expect(new Set(Object.values(confirmed.meta.provenance))).toEqual(new Set(['form']))
   })
   it('summary «N confirmados · M por defecto» and the untouched list of the final check', () => {
     const st = reducer(initialState(), { type: 'set', ptr: '/motor/groups/elbow_flexion/R', v: '5' })

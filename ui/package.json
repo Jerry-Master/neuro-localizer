@@ -9,7 +9,10 @@
     "preview": "vite preview --host 127.0.0.1 --port 4174",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
-    "shots": "node scripts/screenshots.mjs"
+    "shots": "node scripts/screenshots.mjs",
+    "test:e2e": "playwright test -c e2e/playwright.config.ts",
+    "e2e": "playwright test -c e2e/playwright.config.ts",
+    "typecheck:e2e": "tsc -p e2e/tsconfig.json"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -22,6 +25,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

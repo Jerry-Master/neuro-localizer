@@ -38,6 +38,7 @@ export function App() {
   const [open, setOpen] = useState<string>('')
   const [panel, setPanel] = useState<Panel>(null)
   const [result, setResult] = useState<any>(null)
+  const [sentExam, setSentExam] = useState<any>(null)
   const [busy, setBusy] = useState(false)
   const [engineError, setEngineError] = useState(false)
   const [problems, setProblems] = useState<string[]>([])
@@ -84,7 +85,7 @@ export function App() {
     setBusy(true)
     try {
       const out = await runEngine(exam)
-      setResult(out); setPanel(null); setNature('')
+      setResult(out); setSentExam(exam); setPanel(null); setNature('')
       if (!desktop) setMobileResult(true)
     } catch (e) { console.error('[NeuroUI] motor', e); setEngineError(true) } finally { setBusy(false) }
   }
@@ -139,7 +140,15 @@ export function App() {
     </div>
   )
 
-  const resultBlock = result ? <ResultCard out={result} nature={nature} setNature={setNature} /> : <p className="nl-empty">{t('copy.empty.result')}</p>
+  const resultBlock = result ? <ResultCard out={result} nature={nature} setNature={setNature} exam={sentExam} onExamine={(id, ptr) => {
+    // Open that section in the form (mobile: back from the result screen), at the field when there is one.
+    setMobileResult(false); setOpen(id)
+    window.setTimeout(() => {
+      const sec = document.querySelector(`section[data-section="${id}"]`)
+      const row = ptr ? sec?.querySelector(`[data-ptr="${ptr}"]`) : null
+      ;(row ?? sec)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 50)
+  }} /> : <p className="nl-empty">{t('copy.empty.result')}</p>
 
   const localizeBtn = (
     <button type="button" className="nl-btn nl-btn-primary nl-localize" disabled={busy || nFindings === 0} onClick={() => setPanel('final')}>

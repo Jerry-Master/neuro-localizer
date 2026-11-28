@@ -7,6 +7,15 @@ const e = (es: string, en: string): Entry => ({ es, en })
 
 export const UX = {
   'sec.normal': e('Normal', 'Normal'),
+  'result.lowConfidence': e('Resultado con baja confianza: faltan datos o hay hallazgos poco específicos.', 'Low-confidence result: data are missing or the findings are not very specific.'),
+  'result.zero': e('No has marcado hallazgos alterados: no hay datos para localizar una lesión.', 'You have not marked any abnormal findings: there are no data to localize a lesion.'),
+  'result.pending.title': e('Pendiente de explorar', 'Still to examine'),
+  'result.pending.help': e('Toca un elemento para abrir su sección en la exploración.', 'Tap an item to open its section in the examination.'),
+  'result.pending.none': e('No queda nada sin explorar.', 'Nothing is left unexamined.'),
+  'result.coarse': e('Localización aproximada', 'Approximate localization'),
+  'result.unexplained': e('Sin explicar', 'Not explained'),
+  'result.examine.title': e('Explora estas secciones', 'Examine these sections'),
+  'result.examine.help': e('Toca una sección para abrirla en la exploración.', 'Tap a section to open it in the examination.'),
   'replaced.default': e('Sustituye el normal por defecto', 'Replaces the default normal'),
   'sum.confirmed.one': e('1 confirmado', '1 confirmed'),
   'sum.confirmed.other': e('{count} confirmados', '{count} confirmed'),

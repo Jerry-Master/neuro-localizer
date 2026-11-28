@@ -1,7 +1,9 @@
 // Turns the engine output (contract 0.2.1) into clinical copy: title, location, territory, reasoning (templates
 // T01–T18, medical-review §2.4, re-rendered from template_id + params), scale, notices. Never shows IDs, rule
 // codes, scores, UMN/LMN, or raw side codes.
-import { NERVE_LABELS } from '../catalog/catalog'
+import { FIELDS, lookupLeaf, NERVE_LABELS, SECTIONS } from '../catalog/catalog'
+import { findingPhrase } from '../model/defaults'
+import { getAt } from '../model/pointer'
 import type { Locale } from '../catalog/types'
 import { adj, hacia, lado, relation } from '../i18n/side'
 import { tr } from '../i18n/strings'
@@ -122,6 +124,8 @@ export function renderStep(step: any, l: Locale, chain: any[]): string | null {
 /** Scale (MedBot §2.5 ⚑): rank 1 and any within 0.10 = Más; others ≥ 0.15 = También; < 0.15 = Menos. */
 export type Scale = 'most' | 'also' | 'less'
 export function scaleOf(h: any, hyps: any[]): Scale {
+  // 0.2.2: the engine gives the bucket (most / also / less); our own estimate only for older outputs.
+  if (h?.compatibility === 'most' || h?.compatibility === 'also' || h?.compatibility === 'less') return h.compatibility
   const top = hyps[0]?.confidence ?? 0
   if (h === hyps[0] || top - (h.confidence ?? 0) <= 0.1) return 'most'
   return (h.confidence ?? 0) >= 0.15 ? 'also' : 'less'
@@ -142,7 +146,7 @@ const LEVEL_TITLE: Record<string, { es: string; en: string; g: 'm' | 'f' }> = {
 /** Clinical title in one sentence, side as a full word: «Afectación cortical izquierda». */
 export function hypothesisTitle(h: any, l: Locale): string {
   const lt = LEVEL_TITLE[h.level]
-  if (!lt) return structureName(h, l)
+  if (!lt) { const n = structureName(h, l); return n.charAt(0).toUpperCase() + n.slice(1) }
   const side = h.side
   if (side === 'L' || side === 'R') {
     if (lt.g === 'f' && l === 'es') return `${lt.es} ${adj(side, 'f', l)}`
@@ -228,14 +232,49 @@ export function notices(out: any, l: Locale): string[] {
 
 export interface Presented {
   status: 'ok' | 'none'
+  /** Older heuristic (no 0.2.2 status): few findings. */
   low: boolean
+  /** 0.2.2 status low_confidence. */
+  lowStatus: boolean
+  /** Sections to examine (EXAMINE_SECTION). */
+  examine: string[]
   main?: any
   others: any[]
 }
 export function present(out: any): Presented {
   const hyps: any[] = out?.hypotheses ?? []
-  if (!hyps.length || out.status === 'insufficient_data') return { status: 'none', low: false, others: [] }
-  return { status: 'ok', low: out.status === 'low_confidence' || (hyps[0].confidence ?? 1) < 0.5, main: hyps[0], others: hyps.slice(1) }
+  const lowStatus = out?.status === 'low_confidence'
+  if (!hyps.length || out.status === 'insufficient_data') return { status: 'none', low: false, lowStatus: false, others: [], examine: examineSections(out) }
+  return { status: 'ok', low: !lowStatus && (hyps[0].confidence ?? 1) < 0.5, lowStatus, main: hyps[0], others: hyps.slice(1), examine: examineSections(out) }
+}
+
+/** 0.2.2 coarse fallback hypotheses are shown softly as «Localización aproximada». */
+export const isCoarse = (h: any) => h?.specificity === 'coarse'
+
+/** Section of the form for an exam pointer (section or finding), e.g. '/gait' → gait, '/cranial_nerves/II' → cranial. */
+export function sectionForPointer(ptr: string): string | undefined {
+  const hit = lookupLeaf(ptr); if (hit) return hit.ref.section.id
+  const f = FIELDS.find(({ field }) => field.ptr === ptr || field.ptr.startsWith(ptr + '/'))
+  return f?.section.id
+}
+/** suggested_exams with code EXAMINE_SECTION → form sections to examine (deduplicated, form order). */
+export function examineSections(out: any): string[] {
+  const ids = new Set((out?.suggested_exams ?? []).filter((x: any) => x.code === 'EXAMINE_SECTION').map((x: any) => sectionForPointer(String(x.pointer))).filter(Boolean))
+  return SECTIONS.filter((x) => ids.has(x.id)).map((x) => x.id)
+}
+
+/** «Sin explicar»: clinical phrases of the unexplained findings, read from the exam that was sent. Never pointers. */
+export function unexplainedPhrases(h: any, exam: any, l: Locale): string[] {
+  const out: string[] = []
+  for (const ptr of (h?.unexplained ?? []) as string[]) {
+    const hit = lookupLeaf(ptr)
+    const v = exam ? getAt(exam, ptr) : undefined
+    const phrase = hit && v !== undefined && v !== null && (typeof v !== 'object' || Array.isArray(v))
+      ? findingPhrase(hit.ref.field, v as any, hit.side, l)
+      : pointerLabel(ptr, l)
+    if (phrase && !out.includes(phrase)) out.push(phrase)
+  }
+  return out
 }
 
 /** Discriminators (contract 0.2.1): «A favor» / «En contra», never weights or IDs. */

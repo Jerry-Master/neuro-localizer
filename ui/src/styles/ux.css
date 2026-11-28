@@ -72,3 +72,13 @@
 .nl-check input { width: 22px; height: 22px; }
 .nl-sides .nl-side:has(.nl-side-tag) { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: var(--nl-space-2); }
 .nl-replaced { display: flex; align-items: center; gap: var(--nl-space-1); margin: var(--nl-space-1) var(--nl-space-1) 0; font-size: var(--nl-text-sm); font-weight: var(--nl-weight-medium); color: var(--nl-state-abnormal-mild-fg); }
+.nl-tags { display: inline-flex; flex-wrap: wrap; gap: var(--nl-space-1); align-items: center; }
+.nl-coarse { display: inline-flex; align-items: center; padding: 2px var(--nl-space-2); border-radius: var(--nl-radius-pill); border: 1px dashed var(--nl-border-strong); color: var(--nl-text-muted); font-size: var(--nl-text-xs); font-weight: var(--nl-weight-semibold); }
+.nl-unexplained { margin-top: var(--nl-space-3); }
+.nl-unexplained ul { margin: 0; padding-left: var(--nl-space-5); }
+.nl-examine { margin-top: var(--nl-space-4); }
+.nl-examine ul { list-style: none; padding: 0; margin: var(--nl-space-2) 0 0; display: flex; flex-direction: column; gap: var(--nl-space-2); }
+.nl-examine .nl-example { justify-content: space-between; }
+
+/* Ampliar: el aside sticky crea contexto de apilamiento; con el visor a pantalla completa lo subimos por encima de la cabecera (NeuroQA). */
+.nl-col-side:has(.nl-viewer.is-full) { z-index: 1000; }
