@@ -1,6 +1,6 @@
 # NeuroLoc v3 — plan toward production readiness
 
-Status: implemented in this branch (`v3-production`). Still **not for clinical use**: see "What remains before clinical use" at the end.
+Status: implemented in branch `v3-production`. Verified locally: engine 240/240, UI 81/81, typechecks, build, e2e 24/24 on Chromium (QA `critical.spec.ts` + new `v3.spec.ts`). WebKit projects run in GitHub Actions (`ci.yml`) once the branch is pushed. Still **not for clinical use**: see "What remains before clinical use" at the end.
 
 ## 0. Baseline measured before any change
 
@@ -51,14 +51,14 @@ Fix:
 ### 1.5 Localization often too uncertain
 Fix (engine, additive):
 - **Certainty ladder** (`summary`): probabilities of the ranked hypotheses are aggregated up the hierarchy (system → level → side → structure). The result states the most specific statement that reaches 70 % (e.g. "left cervical root, C6 most likely") instead of only "uncertain".
-- **Next best exam** (`next_exams`): for the competing hypotheses, the engine simulates the unexamined findings that discriminate them (abnormal vs normal) and ranks them by expected information gain, with "if abnormal → …, if normal → …". This turns "uncertain" into a concrete next step.
+- **Next best exam** (`nextExams()`): for the competing hypotheses, the engine simulates the unexamined findings that discriminate them (abnormal vs normal) and ranks them by the expected gain in localization specificity (depth of the confident ladder step + weight of the top structure), with "if abnormal → …, if normal → …". This turns "uncertain" into a concrete next step.
 
 ### 1.6 Several lesions shown as one or as "uncertain"
 Root cause: ranking only compared single hypotheses; ≥ 3 unexplained findings only produced a warning.
 Fix (engine): a **multifocal search** combines 2–3 fired hypotheses at distinct sites that together explain the findings, with parsimony (each extra lesion costs a fixed penalty) and cross-explanation (a finding incompatible with lesion A but explained by lesion B no longer counts against the pair). If the best combination beats the best single lesion by a margin it is returned in `multifocal`, the status becomes `multifocal`, and the 3D view paints every lesion with its own label. New golden fixtures cover multi-lesion cases; the 10 original goldens are unchanged except for the additive fields.
 
 ## 2. Contract changes
-Localization schema **0.3.0** (additive over 0.2.2): `multifocal`, `summary`, `next_exams`, status `multifocal`. Engine exports `traceRules(exam)` and `nextExams(exam)`. Registry gains rendered `deep` and `pns` regions.
+Localization schema **0.3.0** (additive over 0.2.2): `multifocal`, `summary`, status `multifocal`. Separate engine exports (not in the `localize` output, so the result never waits for them): `nextExams(exam)` and `traceRules(exam)`. New meshes for the registry's `deep` and `pns` regions.
 
 ## 3. Quality gates
 - New unit tests: multifocal, summary, next exams, rule trace, atlas coverage, explode/inspector logic.
