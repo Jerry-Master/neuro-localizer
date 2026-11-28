@@ -15,7 +15,7 @@ TOL_PCT = 0.5
 EXPECTED = PIPELINE / "expected.json"
 RAW_MANIFEST = PIPELINE / "raw.sha256"
 RAW_GLOBS = ["tpl-fsaverage_hemi-*_den-*", "template_description.json", "liu/*", "bp3d/*.txt", "bp3d/*.zip",
-             "bs_sc/allen_*", "bs_sc/aan/*", "bs_sc/hcp/*", "bs_sc/PAM50.zip", "hra/*.glb", "ona/*.glb"]
+             "bs_sc/allen_*", "bs_sc/aan/*", "bs_sc/hcp/*", "bs_sc/PAM50.zip", "hra/*.glb", "ona/*.glb", "mni152/*.nii.gz"]
 VOLATILE = {"bs_sc/allen_structures.json"}   # respuesta de una API: puede cambiar sin que cambie el atlas
 
 

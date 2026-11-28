@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Descarga TODOS los atlas originales desde sus URLs oficiales a RAW_DIR y verifica su sha256 (pipeline/raw.sha256).
-#   bash pipeline/fetch_raw.sh [--raw DIR] [--only fsaverage,liu,bp3d,bs_sc]
+#   bash pipeline/fetch_raw.sh [--raw DIR] [--only fsaverage,liu,bp3d,bs_sc,mni152]
 # RAW_DIR / --raw: ruta de la carpeta (admite "~" y espacios; relativa => desde viewer3d/; por defecto pipeline/raw).
 # Idempotente: un fichero que ya está con el sha256 correcto no se vuelve a bajar. Si una descarga falla, NO aborta:
 # imprime el bloque MANUAL (URL, nombre, ruta, sha256) y sigue con el resto; al final sale con código 3 si falta algo.
@@ -141,6 +141,15 @@ if want bs_sc || want brainstem; then
       "$GT" copy "$RAW/ona/$_f" "$RAW/ona/dq/$_f.tmp.glb" >/dev/null && "$GT" dequantize "$RAW/ona/dq/$_f.tmp.glb" "$RAW/ona/dq/$_f" >/dev/null \
         && rm -f "$RAW/ona/dq/$_f.tmp.glb"
     else echo "  AVISO: falta $GT (haz 'npm ci' en viewer3d/); no puedo crear ona/dq/$_f" >&2; MISSING="$MISSING ona/dq/$_f"; fi
+  done
+fi
+
+# --- 5) Plantilla MNI152NLin6Asym 1 mm (TemplateFlow; = FSL MNI152_T1_1mm): fondo y rejilla de export_nii.py ---
+if want mni152; then
+  echo "== MNI152NLin6Asym 1 mm (TemplateFlow)"
+  M=https://templateflow.s3.amazonaws.com/tpl-MNI152NLin6Asym
+  for n in tpl-MNI152NLin6Asym_res-01_T1w.nii.gz tpl-MNI152NLin6Asym_res-01_desc-brain_mask.nii.gz; do
+    get "mni152/$n" "$M/$n" "página: https://www.templateflow.org/browse/ (MNI152NLin6Asym, res-01)"
   done
 fi
 

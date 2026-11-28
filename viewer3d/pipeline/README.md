@@ -25,7 +25,7 @@ Orden de prioridad: `--raw DIR` → variable `RAW_DIR` → por defecto `viewer3d
 - **Una ruta relativa se resuelve desde `viewer3d/`** (donde corre `npm`/`make`): `RAW_DIR=../atlas` es `<repo>/atlas` (ya en `.gitignore`).
 - Se expande `~` y se admiten espacios: `RAW_DIR=~/Desktop/neuro-localizer/atlas`, `RAW_DIR="$HOME/Mi Carpeta/atlas"`.
 - La regla vive en un solo sitio por lenguaje: `pipeline/paths.py` (`raw_dir()`, `REPO`, `VIEWER`, `PIPELINE`, `OUT`, `ASSETS`, `REGISTRY`, `REGISTRY_PUBLIC`) y `pipeline/lib.sh` (`resolve_raw`, `sha256_of`). Los scripts nuevos deben usar `from paths import raw_dir`.
-- Disposición dentro de RAW_DIR: `tpl-fsaverage_*`, `liu/`, `bp3d/`, `bs_sc/` (+ `PAM50/`), `hra/`, `ona/` (+ `ona/dq/`, derivado local).
+- Disposición dentro de RAW_DIR: `tpl-fsaverage_*`, `liu/`, `bp3d/`, `bs_sc/` (+ `PAM50/`), `hra/`, `ona/` (+ `ona/dq/`, derivado local), `mni152/`; salida opcional `nii/` (ver «NIfTI por atlas»).
 
 ## Pasos (los ejecuta `build_all.sh`, en este orden)
 1. **`fetch_raw.sh`** — descarga todo a RAW_DIR desde las URLs originales y verifica sha256 contra `pipeline/raw.sha256`. Idempotente (un fichero presente con hash correcto no se vuelve a bajar). Si una descarga falla **no aborta**: imprime un bloque `MANUAL` (URL, ruta, sha256) y sigue; termina con código 3 si falta algo. `build_brainstem.fetch.sh` es un envoltorio de `fetch_raw.sh --only bs_sc`. `--list` imprime ruta · URL · sha256 de cada fichero.
@@ -38,9 +38,56 @@ Orden de prioridad: `--raw DIR` → variable `RAW_DIR` → por defecto `viewer3d
    - `build_brainstem.py` → `brainstem.{high,low}.glb`; `build_spinal.py` → `spinal.{high,low}.glb` (proceso del tronco/médula; meshopt `--level medium`). `SKIP_BS_SC=1` los omite.
 5. **`build_registry.py`** → `public/registry.json` derivado **solo** del registro canónico (sin parches paralelos).
 6. **`verify.py outputs`** — compara con `pipeline/expected.json` (ver «Determinismo»).
+7. *(opcional, `--nii` / `NII=1`)* **`export_nii.py`** → `$RAW_DIR/nii/` (un NIfTI por atlas; ver abajo). Si falla, avisa y el build sigue.
 
-Opciones: `--skip-fetch`, `--migrate`, `--only cortex,territories,vessels,brainstem,spinal`, `--strict`, `--raw DIR`.
+Opciones: `--skip-fetch`, `--migrate`, `--only cortex,territories,vessels,brainstem,spinal`, `--strict`, `--raw DIR`, `--nii`.
 Aparte: `npm run build && npm run preview` y luego `npm run shots` / `npm run perf` (capturas y rendimiento; no forman parte de `build_all`).
+
+## NIfTI por atlas (`export_nii.py`, `make nii`)
+Un `.nii.gz` por atlas (volumen entero de etiquetas uint16, qform = sform) + tablas de etiquetas `.txt` (ITK-SNAP),
+`.ctbl` (3D Slicer) y `.lut` (FSLeyes), `LEEME.md` (qué es cada fichero, espacio, vóxel, fuente, nº de etiquetas y cómo abrirlo)
+y `resumen.json`. Salida: `--out DIR` / `NII_DIR` / por defecto **`$RAW_DIR/nii`**. **No usa red**: solo lee RAW_DIR; si falta
+una fuente, omite ese atlas, dice qué fichero falta y cómo conseguirlo, sigue con los demás y sale con código 3.
+No hay dependencias nuevas (numpy, scipy, nibabel, trimesh de `requirements.txt`). Tarda ≈1 min y ocupa ≈14 MB (11 MB son la plantilla MNI152).
+
+```bash
+# macOS (bash 3.2, make de Xcode) y Linux: idéntico. Una vez, con red:
+cd viewer3d
+python3 -m venv .venv && .venv/bin/pip install -r pipeline/requirements.txt && npm ci
+bash pipeline/fetch_raw.sh --raw ~/Desktop/neuro-localizer/atlas          # 71 ficheros (+ ona/dq/ y descompresión)
+# Sin red a partir de aquí:
+make nii RAW_DIR=~/Desktop/neuro-localizer/atlas                          # -> ~/Desktop/neuro-localizer/atlas/nii/
+#   = .venv/bin/python pipeline/export_nii.py --raw ~/Desktop/neuro-localizer/atlas
+#   opciones: ONLY=liu,desikan (--only), NII_DIR=/otra/carpeta (--out); dentro del build: build_all.sh --nii
+itksnap -g ~/Desktop/neuro-localizer/atlas/nii/MNI152.nii.gz -s .../liu.nii.gz -l .../liu.txt
+```
+Si ya tienes los 69 ficheros anteriores, basta `bash pipeline/fetch_raw.sh --only mni152` (2 ficheros, 11 MB). Sin red:
+copia `mni152/` desde otra máquina (sha256 en `raw.sha256`).
+
+| Fichero | Contenido | Espacio | Vóxel | Etiquetas |
+|---|---|---|---|---|
+| `MNI152` | plantilla T1 (intensidad) | MNI152NLin6Asym (= FSL MNI152 1 mm), 182×218×182 | 1 mm | — |
+| `liu` | territorios arteriales Liu 2023 nivel 1 | rejilla de `MNI152` | 1 mm | 32 |
+| `aan` | PAG, mRt y PnO (Harvard AAN v2.0) | rejilla de `MNI152` | 1 mm | 5 |
+| `hcp` | 8 haces HCP-1065 (CST, LM, ET, FLM × lado) | rejilla de `MNI152` | 1 mm | 8 |
+| `desikan` | corteza Desikan-Killiany proyectada a la SG de MNI152 | rejilla de `MNI152` | 1 mm | 68 |
+| `allen_brainstem` | 18 estructuras del tronco (Allen HRA 3D 2020) | ICBM 2009b sym, recortado | 0,5 mm | 18 |
+| `ona_brainstem` | tronco, 15 núcleos y raíces III–XII (ONA) voxelizados | ICBM 2009b (ajuste ONA) | 0,5 mm | 64 |
+| `pam50_tracts` | 36 haces/regiones + LCR (argmax, p ≥ 0,3) + SB/SG restantes | plantilla PAM50 enderezada | 0,5 mm | 39 |
+| `pam50_levels` | segmentos medulares C1–S5 | plantilla PAM50 enderezada | 0,5 mm | 30 |
+| `hra_spinal_cord` | médula C1–S5 del varón VH, voxelizada | **nativo HRA** (no MNI) | 0,5 mm | 30 |
+| `bp3d_vessels` | 48 arterias `vasc.*` del visor, voxelizadas | **nativo BodyParts3D** (no MNI) | 0,5 mm | 48 |
+
+Decisiones y limitaciones (detalle en el `LEEME.md` generado):
+- **PAM50 en dos ficheros**: un vóxel no puede ser a la vez haz y nivel. Haces = argmax de los 37 mapas de probabilidad si p ≥ 0,3; el resto de la médula va a 51 (SB) / 52 (SG). Se exportan segmentos **medulares** (`PAM50_spinal_levels`), no vertebrales.
+- **Sin registros inventados**: `hra_spinal_cord` y `bp3d_vessels` quedan en su espacio nativo (origen arbitrario). El ICP afín BodyParts3D→fsaverage y el anclaje de la médula HRA al bulbo que usa el visor son aproximaciones del visor y **no** se aplican aquí.
+- `desikan` es una **aproximación**: fsaverage (MNI305) → MNI152 con la matriz lineal de FreeSurfer y etiqueta por vértice más cercano sobre la SG de MNI152 (k-medias de 3 clases en la máscara cerebral, ≤ 5 mm de la pial; sin tronco ni cerebelo usando Liu). La pial media de fsaverage tiene surcos anchos: rellenarla directamente caía dentro de la SB. Sin `mni152/` se usa esa banda de 3 mm (peor).
+- `liu`: la cabecera original no trae origen; se usa la rejilla MNI 181×217×181 estándar (como `terr_lib.py`), copiada sin interpolar.
+- `allen_brainstem`: Allen etiqueta las estructuras pares solo a la izquierda; no se refleja. IDs de Allen renumerados 1..N.
+- `allen_brainstem`/`ona_brainstem` (ICBM 2009b) y `MNI152` (NLin6Asym) difieren en ~1–3 mm; rejillas distintas: en ITK-SNAP ábrelos con el propio atlas como imagen principal o usa FSLeyes/Slicer (alinean por coordenadas de mundo).
+- Mallas: relleno exacto par-impar si la malla es cerrada; si no (los segmentos HRA son tubos sin tapas), cierre + relleno corte a corte. Estructuras < 0,5 mm pueden perder detalle; las pequeñas se pintan encima de las grandes.
+- Nombres en español si están en el registro; si no, el de la fuente (p. ej. varios haces PAM50, estructuras de Allen, ventrículos de Liu).
+- **Pendiente**: registro real de BodyParts3D/HRA a MNI (no hay uno publicado); PAM50 a MNI con SCT (`sct_register_to_template`); niveles vertebrales PAM50; Allen bilateral si se acepta el espejo; nombres en español para las etiquetas que solo tienen nombre en inglés; `.seg.nrrd` de Slicer si hiciera falta.
 
 ## Determinismo y verificación
 La salida de las capas de corteza, territorios y vasos fue **bit a bit idéntica** entre una ejecución limpia en un directorio nuevo
@@ -62,6 +109,7 @@ numpy/scipy/scikit-image/meshoptimizer, así que `verify.py outputs` aplica esta
 | Médula | PAM50 r20250730 (Spinal Cord Toolbox) | https://github.com/spinalcordtoolbox/PAM50/releases/tag/r20250730 |
 | Médula | HRA CCF v1.2 `VH_M_Spinal_Cord.glb` | jsDelivr fijado a commit de `hubmapconsortium/ccf-releases` |
 | Tronco | Open Neuroanatomy Atlas (Z-Anatomy sobre BodyParts3D) | https://openneuroatlas.net/brainstem/ (fijado por sha256; `ona.sha256`) |
+| NIfTI (fondo) | MNI152NLin6Asym 1 mm, T1 + máscara cerebral (solo `export_nii.py`) | TemplateFlow `tpl-MNI152NLin6Asym` — https://templateflow.s3.amazonaws.com/tpl-MNI152NLin6Asym/ |
 Licencias y créditos: `docs/asset-sources.md`, `viewer3d/public/CREDITS.md`.
 
 ## MANUAL — si un atlas no se puede bajar con el script
@@ -91,7 +139,7 @@ Tras `npm ci`, `fetch_raw.sh` también genera `ona/dq/` (GLB descuantizados, der
 
 > Filas de `spinal.*` y `registry.json` fijadas el 28-nov-2026 (registro 0.4.2-draft). Si cambian, regenerar con `python3 pipeline/verify.py --update outputs --only=<capa>`.
 
-## Anexo: los 69 ficheros de RAW_DIR (ruta · URL · sha256)
+## Anexo: los 71 ficheros de RAW_DIR (ruta · URL · sha256)
 | Ruta dentro de RAW_DIR | URL | sha256 |
 |---|---|---|
 | `tpl-fsaverage_hemi-L_den-10k_pial.surf.gii` | <https://templateflow.s3.amazonaws.com/tpl-fsaverage/tpl-fsaverage_hemi-L_den-10k_pial.surf.gii> | `2201cd917aae312477747c06c6a7a4a7cc8debe28b053190afbe1622ae0ee699` |
@@ -163,3 +211,5 @@ Tras `npm ci`, `fetch_raw.sh` también genera `ona/dq/` (GLB descuantizados, der
 | `ona/bs_cn_trochlear_nerve.glb` | <https://openneuroatlas.net/assets/brainstem/bs_cn_trochlear_nerve.glb> | `20ecf2ca5db8780f8e49a73cfac1ac2a211be928bd298777f93c4d7549f1a7f1` |
 | `ona/bs_cn_vagus_nerve.glb` | <https://openneuroatlas.net/assets/brainstem/bs_cn_vagus_nerve.glb> | `2fb19fcf97b91af13a5c2689021fcdcdd9023663cd7f57553325f44acdbe4768` |
 | `ona/bs_cn_vestibulocochlear_nerve.glb` | <https://openneuroatlas.net/assets/brainstem/bs_cn_vestibulocochlear_nerve.glb> | `3d4491961ff82b5a10b9d581addffa1b82761926a0c6609881c6072105954f29` |
+| `mni152/tpl-MNI152NLin6Asym_res-01_T1w.nii.gz` | <https://templateflow.s3.amazonaws.com/tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_T1w.nii.gz> | `f675946c0a077e0682885c3d6085f10acb0dd22b2274a6cbbf04969c08a77258` |
+| `mni152/tpl-MNI152NLin6Asym_res-01_desc-brain_mask.nii.gz` | <https://templateflow.s3.amazonaws.com/tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_desc-brain_mask.nii.gz> | `6d540075dac093fa5070a929dc5ea52795d54cc9ab57fe1272086dc70314b428` |

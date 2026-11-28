@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Pipeline completo, un solo comando:  fetch -> verificación de atlas -> migraciones -> capas -> registry -> verificación de salidas.
-#   bash pipeline/build_all.sh [--raw DIR] [--skip-fetch] [--migrate] [--only cortex,territories,vessels,brainstem,spinal] [--strict]
+#   bash pipeline/build_all.sh [--raw DIR] [--skip-fetch] [--migrate] [--only cortex,territories,vessels,brainstem,spinal] [--strict] [--nii]
 # Entorno: RAW_DIR (carpeta de atlas; admite "~" y espacios; relativa => desde viewer3d/; por defecto pipeline/raw),
-#          PYTHON (por defecto python3), SKIP_BS_SC=1 (omite tronco y médula), MIGRATE=1 (= --migrate: ejecuta pipeline/migrations/registry_*.py).
+#          PYTHON (por defecto python3), SKIP_BS_SC=1 (omite tronco y médula), MIGRATE=1 (= --migrate: ejecuta pipeline/migrations/registry_*.py),
+#          NII=1 (= --nii: al final exporta un NIfTI por atlas a $RAW_DIR/nii con export_nii.py; opcional, no rompe el build).
 # --raw DIR equivale a exportar RAW_DIR (todos los pasos lo heredan). --strict: falla si algún atlas difiere de raw.sha256.
 # Compatible con bash 3.2 (macOS).
 set -eu
 # shellcheck source=lib.sh
 . "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib.sh"
 PY="${PYTHON:-python3}"
-FETCH=1; STRICT=""; ONLY=""; MIGRATE="${MIGRATE:-0}"
+FETCH=1; STRICT=""; ONLY=""; MIGRATE="${MIGRATE:-0}"; NII="${NII:-0}"
 while [ $# -gt 0 ]; do
   case "$1" in
     --raw) export RAW_DIR="$2"; shift 2 ;;
@@ -17,8 +18,9 @@ while [ $# -gt 0 ]; do
     --skip-fetch) FETCH=0; shift ;;
     --strict) STRICT="--strict"; shift ;;
     --migrate) MIGRATE=1; shift ;;
+    --nii) NII=1; shift ;;
     --only) ONLY="$2"; shift 2 ;;
-    -h|--help) sed -n 2,9p "$0"; exit 0 ;;
+    -h|--help) sed -n 2,10p "$0"; exit 0 ;;
     *) echo "argumento desconocido: $1" >&2; exit 2 ;;
   esac
 done
@@ -68,4 +70,8 @@ fi
 step "4. registry.json (derivado del registro canónico)"; $PY "$PIPE/build_registry.py"
 step "5. verificación de salidas (sha256 o tolerancia)"
 if [ -n "$ONLY" ]; then $PY "$PIPE/verify.py" outputs "--only=$ONLY"; else $PY "$PIPE/verify.py" outputs; fi
+if [ "$NII" = 1 ]; then
+  step "6. NIfTI por atlas (opcional) -> $RAW_DIR/nii"
+  $PY "$PIPE/export_nii.py" || echo "   AVISO: export_nii.py terminó con errores (ver arriba); los GLB no se ven afectados" >&2
+fi
 echo "== build_all: OK"
