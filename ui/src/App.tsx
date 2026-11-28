@@ -14,6 +14,7 @@ import { runEngine } from './engine/run'
 import { PhotoCapture, VoiceCapture } from './components/Capture'
 import { FinalCheck } from './components/FinalCheck'
 import { NATURES, ResultCard } from './components/Result'
+import { mapHighlight } from './result/highlight'
 import { ReviewBody, ReviewFooter, reviewCounts } from './components/Review'
 import { SectionView } from './components/Section'
 import { Sheet } from './components/Sheet'
@@ -87,7 +88,7 @@ export function App() {
   }
 
   const lesionType = NATURES.find((n) => n.id === nature)?.viewer
-  const payload = result?.highlight ?? null
+  const payload = useMemo(() => mapHighlight(result?.highlight, result?.hypotheses), [result])
   const reviewSubtitle = trn('review.subtitle', toReview, l, { pending: state.pending.length })
 
   const header = (

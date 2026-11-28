@@ -53,11 +53,14 @@ export function fullName(reg: Reg, id: string): string | null {
 }
 
 export interface Caption { name: string; more: number }
-export function lesionCaption(payload: { regions: { atlas_id: string; role?: string }[] } | null, reg: Reg | null): Caption | null {
-  if (!payload || !reg) return null
-  const lesion = payload.regions.filter((r) => (r.role ?? 'lesion') === 'lesion')
+export function lesionCaption(payload: { regions: { atlas_id: string; role?: string; label?: string }[]; spans?: { atlas_id: string; role?: string; label?: string; from?: string; to?: string }[] } | null, reg: Reg | null): Caption | null {
+  if (!payload) return null
+  const lesion = (payload.regions ?? []).filter((r) => (r.role ?? 'lesion') === 'lesion')
   const names: string[] = []
-  for (const r of lesion) { const n = fullName(reg, r.atlas_id); if (n && !names.includes(n)) names.push(n) }
+  for (const r of lesion) {
+    const n = (r.label && r.label.trim()) || (reg ? fullName(reg, r.atlas_id) : null)
+    if (n && !names.includes(n)) names.push(n)
+  }
   return names.length ? { name: names[0], more: names.length - 1 } : null
 }
 export const captionMore = (more: number, l: Locale) => (more > 0 ? trn('viewer.more', more, l) : '')

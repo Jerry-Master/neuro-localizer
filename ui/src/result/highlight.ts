@@ -1,0 +1,60 @@
+// Maps the engine highlight (contract neuroloc.highlight/0.1) into something the 3D viewer can
+// paint: spinal `spans` are a pattern without a level (`sc.<lat>.<tract>`, from/to inclusive) and
+// must be expanded to concrete IDs (`sc.t8.r.hemicord`). A span with role `lesion` is the main
+// localization — never a candidate. We do not change the engine payload; this is a UI view of it.
+import type { HighlightPayload, RegionEntry, Role, SpanEntry } from '../../../viewer3d/src/viewer/types'
+
+const LEVELS = [
+  ...Array.from({ length: 8 }, (_, i) => `c${i + 1}`),
+  ...Array.from({ length: 12 }, (_, i) => `t${i + 1}`),
+  ...Array.from({ length: 5 }, (_, i) => `l${i + 1}`),
+  ...Array.from({ length: 5 }, (_, i) => `s${i + 1}`),
+  'co1',
+] as const
+
+export function expandSpan(span: { atlas_id: string; from?: string; to?: string }): string[] {
+  const from = String(span.from ?? '').toLowerCase()
+  const to = String(span.to ?? '').toLowerCase()
+  const m = span.atlas_id.match(/^sc\.(l|r|m)\.(.+)$/)
+  if (!m || !from || !to) return []
+  const a = LEVELS.indexOf(from as (typeof LEVELS)[number])
+  const b = LEVELS.indexOf(to as (typeof LEVELS)[number])
+  if (a < 0 || b < 0) return []
+  const [lo, hi] = a <= b ? [a, b] : [b, a]
+  return LEVELS.slice(lo, hi + 1).map((lv) => `sc.${lv}.${m[1]}.${m[2]}`)
+}
+
+function hypothesisLabel(span: SpanEntry, hypotheses: any[] | undefined): string | undefined {
+  const h = hypotheses?.find((x) => x.id === span.hypothesis)
+  const lab = h?.structure?.label
+  return typeof lab === 'string' && lab.trim() ? lab.trim() : undefined
+}
+
+/** Engine highlight → viewer payload: lesion spans become concrete `role: 'lesion'` regions. */
+export function mapHighlight(raw: HighlightPayload | null | undefined, hypotheses?: any[]): HighlightPayload | null {
+  if (!raw) return null
+  const regions: RegionEntry[] = [...(raw.regions ?? [])]
+  const leftover: SpanEntry[] = []
+  for (const span of raw.spans ?? []) {
+    const ids = expandSpan(span)
+    if (!ids.length) { leftover.push(span); continue }
+    const role = (span.role ?? 'lesion') as Role
+    const label = span.label ?? (role === 'lesion' ? hypothesisLabel(span, hypotheses) : undefined)
+    for (const atlas_id of ids) {
+      if (regions.some((r) => r.atlas_id === atlas_id && (r.role ?? 'lesion') === role && r.hypothesis === span.hypothesis)) continue
+      const entry: RegionEntry = {
+        atlas_id,
+        role,
+        lesion_type: span.lesion_type,
+        hypothesis: span.hypothesis,
+        confidence: span.confidence,
+        label,
+        order: span.order,
+      }
+      // Main localization first, so the caption and the viewer's lesion anchor pick it up.
+      if (role === 'lesion') regions.unshift(entry)
+      else regions.push(entry)
+    }
+  }
+  return { ...raw, regions, spans: leftover }
+}
