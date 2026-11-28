@@ -6,3 +6,4 @@
 - 2026-11-28 (Jose): Licencias ignoradas de momento (Jose contactará con los autores después). Criterio = realismo/utilidad. Registrar fuente/autor/licencia de cada asset en docs/asset-sources.md.
 - 2026-11-28 (VP): Docs ligeros (<15 KB); esquemas/fixtures como JSON en algo/. NeuroAlgo: luz verde Fase 1 (motor TS declarativo + tests de 5 casos) tras aplicar revisión MedBot.
 - 2026-11-28 (VP): Repositorio en https://github.com/Jerry-Master/neuro-localizer.git (rama main). Despliegue automático a GitHub Pages (https://jerry-master.github.io/neuro-localizer/). Datos crudos de atlas (`viewer3d/pipeline/raw/`) y `deploy/` excluidos del repo; los assets procesados de `viewer3d/public/` sí se versionan. Flujo en `.github/workflows/pages.yml`.
+- 2026-11-28 (Jose): Código canónico en github.com/Jerry-Master/neuro-localizer (main), publicado en https://jerry-master.github.io/neuro-localizer/ vía Actions. Nada de hosts de terceros. Push con gh desde el box (VP).

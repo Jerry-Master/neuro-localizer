@@ -19,6 +19,7 @@ const runs = [
 const pct = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))] }
 const results = []
 for (const r of runs) {
+  console.error('▶', r.name)
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: r.dpr ?? 3, isMobile: true, hasTouch: true })
   const page = await ctx.newPage()
   const cdp = await ctx.newCDPSession(page)
