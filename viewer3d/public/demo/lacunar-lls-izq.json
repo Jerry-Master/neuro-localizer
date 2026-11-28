@@ -1,0 +1,27 @@
+{
+  "schema": "neuroloc.highlight/0.1",
+  "registry_version": "0.1.0",
+  "case_id": "demo-lacunar-lls-izq",
+  "title": "Infarto lacunar en territorio lenticuloestriado izquierdo (ejemplo ilustrativo, sin validar por MedBot)",
+  "regions": [
+    {
+      "atlas_id": "terr.mca.l.lenticulostriate",
+      "role": "lesion",
+      "lesion_type": "ischemic",
+      "hypothesis": "h1"
+    },
+    {
+      "atlas_id": "terr.achoroidal.l.main",
+      "role": "candidate",
+      "lesion_type": "ischemic",
+      "hypothesis": "h2"
+    },
+    {
+      "atlas_id": "terr.pica.l.main",
+      "role": "candidate",
+      "lesion_type": "ischemic",
+      "hypothesis": "h3",
+      "label": "PICA → fallback a cerebeloso inferior (PICA+AICA)"
+    }
+  ]
+}

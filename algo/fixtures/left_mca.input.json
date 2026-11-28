@@ -1,0 +1,140 @@
+{
+  "schema_version": "0.2.0",
+  "meta": {
+    "exam_id": "ex-001-lmca",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "handedness": "right"
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "language": {
+      "fluency": "nonfluent",
+      "comprehension": "intact",
+      "repetition": "impaired",
+      "naming": "impaired",
+      "aphasia_type": "broca"
+    },
+    "neglect": {
+      "side": "none"
+    }
+  },
+  "speech": {
+    "dysarthria": "present"
+  },
+  "cranial_nerves": {
+    "II": {
+      "visual_fields": {
+        "pattern": "full"
+      }
+    },
+    "eom": {
+      "gaze_deviation": "L",
+      "horizontal_gaze_palsy": "R"
+    },
+    "VII": {
+      "forehead": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "eye_closure": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "lower_face": {
+        "R": "weak",
+        "L": "normal"
+      }
+    },
+    "XII": {
+      "deviation": "R"
+    }
+  },
+  "motor": {
+    "groups": {
+      "shoulder_abduction": {
+        "R": "2",
+        "L": "5"
+      },
+      "elbow_flexion": {
+        "R": "3",
+        "L": "5"
+      },
+      "elbow_extension": {
+        "R": "2",
+        "L": "5"
+      },
+      "wrist_extension": {
+        "R": "1",
+        "L": "5"
+      },
+      "finger_flexion": {
+        "R": "1",
+        "L": "5"
+      },
+      "hip_flexion": {
+        "R": "4",
+        "L": "5"
+      },
+      "knee_extension": {
+        "R": "4+",
+        "L": "5"
+      },
+      "ankle_dorsiflexion": {
+        "R": "4",
+        "L": "5"
+      }
+    },
+    "tone": {
+      "upper_limb": {
+        "R": "reduced",
+        "L": "normal"
+      }
+    }
+  },
+  "reflexes": {
+    "deep_tendon": {
+      "biceps": {
+        "R": "3+",
+        "L": "2+"
+      },
+      "triceps": {
+        "R": "3+",
+        "L": "2+"
+      },
+      "patellar": {
+        "R": "3+",
+        "L": "2+"
+      },
+      "achilles": {
+        "R": "2+",
+        "L": "2+"
+      }
+    },
+    "plantar": {
+      "R": {
+        "response": "extensor"
+      },
+      "L": {
+        "response": "flexor"
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "pain_temp": "normal",
+      "light_touch": "normal",
+      "vibration": "normal",
+      "proprioception": "normal"
+    }
+  },
+  "coordination": {
+    "finger_nose": {
+      "R": "limited_by_weakness",
+      "L": "normal"
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": "0.2.0",
+  "meta": {
+    "exam_id": "ex-003-brown-sequard-r-t8",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "language": {
+      "aphasia_type": "none"
+    }
+  },
+  "cranial_nerves": {
+    "II": {
+      "visual_fields": {
+        "pattern": "full"
+      }
+    },
+    "VII": {
+      "forehead": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "eye_closure": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "lower_face": {
+        "R": "normal",
+        "L": "normal"
+      }
+    }
+  },
+  "motor": {
+    "groups": {
+      "shoulder_abduction": {
+        "R": "5",
+        "L": "5"
+      },
+      "elbow_flexion": {
+        "R": "5",
+        "L": "5"
+      },
+      "elbow_extension": {
+        "R": "5",
+        "L": "5"
+      },
+      "finger_abduction": {
+        "R": "5",
+        "L": "5"
+      },
+      "hip_flexion": {
+        "R": "2",
+        "L": "5"
+      },
+      "knee_extension": {
+        "R": "2",
+        "L": "5"
+      },
+      "knee_flexion": {
+        "R": "2",
+        "L": "5"
+      },
+      "ankle_dorsiflexion": {
+        "R": "1",
+        "L": "5"
+      },
+      "ankle_plantarflexion": {
+        "R": "2",
+        "L": "5"
+      }
+    },
+    "tone": {
+      "lower_limb": {
+        "R": "spastic",
+        "L": "normal"
+      }
+    }
+  },
+  "reflexes": {
+    "deep_tendon": {
+      "biceps": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "triceps": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "patellar": {
+        "R": "4+",
+        "L": "2+"
+      },
+      "achilles": {
+        "R": "3+",
+        "L": "2+"
+      }
+    },
+    "plantar": {
+      "R": {
+        "response": "extensor"
+      },
+      "L": {
+        "response": "flexor"
+      }
+    },
+    "clonus": {
+      "ankle": {
+        "R": {
+          "state": "sustained"
+        },
+        "L": {
+          "state": "absent"
+        }
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "pain_temp": "abnormal",
+      "vibration": "abnormal",
+      "proprioception": "abnormal"
+    },
+    "level": {
+      "pain_temp": {
+        "L": "T10"
+      },
+      "vibration": {
+        "R": "T8"
+      },
+      "proprioception": {
+        "R": "T8"
+      }
+    },
+    "level_convention": "first_abnormal"
+  },
+  "coordination": {
+    "heel_shin": {
+      "R": "limited_by_weakness",
+      "L": "normal"
+    }
+  },
+  "gait": {
+    "pattern": "unable"
+  }
+}

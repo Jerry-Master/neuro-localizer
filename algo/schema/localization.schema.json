@@ -1,0 +1,637 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neuroloc.app/schemas/localization/0.2.0",
+  "title": "NeuroLoc localization result v0.2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_version",
+    "exam_id",
+    "engine",
+    "status",
+    "derived_signs",
+    "hypotheses",
+    "reasoning_chain",
+    "highlight"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.2.0"
+    },
+    "registry_version": {
+      "$ref": "#/$defs/semver"
+    },
+    "exam_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "ruleset_version"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "ruleset_version": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "localized",
+        "insufficient_data",
+        "no_rule_matched",
+        "inconsistent_findings"
+      ]
+    },
+    "derived_signs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "code",
+          "supporting_findings",
+          "rule_id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^D[0-9]+$"
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^SIGN\\.[A-Z0-9_]+$"
+          },
+          "body_side": {
+            "enum": [
+              "L",
+              "R",
+              "bilateral"
+            ]
+          },
+          "supporting_findings": {
+            "$ref": "#/$defs/pointers"
+          },
+          "rule_id": {
+            "$ref": "#/$defs/ruleId"
+          }
+        }
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "rank",
+          "level",
+          "side",
+          "structure",
+          "lesion_pattern",
+          "lesion_type",
+          "score",
+          "confidence",
+          "explains",
+          "reasoning_step_ids",
+          "rule_ids"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/hypId"
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "level": {
+            "enum": [
+              "cortex",
+              "subcortical",
+              "brainstem",
+              "cerebellum",
+              "spinal_cord",
+              "root",
+              "plexus",
+              "peripheral_nerve",
+              "nmj",
+              "muscle"
+            ]
+          },
+          "sublevel": {
+            "enum": [
+              "midbrain",
+              "pons",
+              "medulla"
+            ]
+          },
+          "span": {
+            "$ref": "#/$defs/span"
+          },
+          "side": {
+            "$ref": "#/$defs/lat"
+          },
+          "structure": {
+            "$ref": "#/$defs/labelled"
+          },
+          "syndrome": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "code",
+                  "label"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "pattern": "^SYN\\.[A-Z0-9_]+$"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          },
+          "vascular_territory": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/labelled"
+              }
+            ]
+          },
+          "lesion_pattern": {
+            "enum": [
+              "focal",
+              "multifocal",
+              "diffuse",
+              "length_dependent",
+              "hemisection",
+              "transverse",
+              "anterior_cord",
+              "central_cord",
+              "posterior_cord"
+            ]
+          },
+          "lesion_type": {
+            "$ref": "#/$defs/lesionType"
+          },
+          "score": {
+            "type": "number"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "explains": {
+            "$ref": "#/$defs/pointers"
+          },
+          "unexplained": {
+            "$ref": "#/$defs/pointers"
+          },
+          "contradicting": {
+            "$ref": "#/$defs/pointers"
+          },
+          "reasoning_step_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^S[0-9]+$"
+            }
+          },
+          "rule_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ruleId"
+            }
+          },
+          "prior": {
+            "type": "number",
+            "description": "Frequency prior (RNK-PARS-001). Tiebreaker only; labelled as a prior, not a finding."
+          },
+          "score_breakdown": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "explained",
+              "unexplained",
+              "hard",
+              "incompatible",
+              "soft"
+            ],
+            "description": "score = explained − unexplained − 3·hard − incompatible − 0.5·soft (RNK-PARS-001). Unexamined findings never count.",
+            "properties": {
+              "explained": {
+                "type": "number",
+                "minimum": 0
+              },
+              "unexplained": {
+                "type": "number",
+                "minimum": 0
+              },
+              "hard": {
+                "type": "number",
+                "minimum": 0
+              },
+              "incompatible": {
+                "type": "number",
+                "minimum": 0
+              },
+              "soft": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "level": {
+                  "const": "brainstem"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "sublevel"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "level": {
+                  "enum": [
+                    "spinal_cord",
+                    "root"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "span"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "reasoning_chain": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "stage",
+          "text",
+          "supporting_findings",
+          "rule_ids",
+          "template_id",
+          "params"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^S[0-9]+$"
+          },
+          "stage": {
+            "enum": [
+              "normalize",
+              "derive",
+              "localize",
+              "rank"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "supporting_findings": {
+            "$ref": "#/$defs/pointers"
+          },
+          "supporting_steps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^S[0-9]+$"
+            }
+          },
+          "derived_sign_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^D[0-9]+$"
+            }
+          },
+          "rule_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ruleId"
+            }
+          },
+          "template_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_.]+$"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "highlight": {
+      "description": "Payload passed verbatim to Neuro3D setHighlights() (02-atlas-ids.md §3).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "registry_version",
+        "case_id",
+        "regions"
+      ],
+      "properties": {
+        "schema": {
+          "const": "neuroloc.highlight/0.1"
+        },
+        "registry_version": {
+          "$ref": "#/$defs/semver"
+        },
+        "case_id": {
+          "type": "string"
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "atlas_id",
+              "role",
+              "hypothesis"
+            ],
+            "properties": {
+              "atlas_id": {
+                "$ref": "#/$defs/atlasId"
+              },
+              "fallback_atlas_id": {
+                "$ref": "#/$defs/atlasId"
+              },
+              "role": {
+                "$ref": "#/$defs/role"
+              },
+              "lesion_type": {
+                "$ref": "#/$defs/lesionType"
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "hypothesis": {
+                "$ref": "#/$defs/hypId"
+              },
+              "label": {
+                "type": "string"
+              },
+              "order": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "spans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "atlas_id",
+              "from",
+              "to",
+              "role",
+              "hypothesis"
+            ],
+            "properties": {
+              "atlas_id": {
+                "type": "string",
+                "pattern": "^sc\\.[lrm]\\.[a-z0-9_]+$"
+              },
+              "from": {
+                "$ref": "#/$defs/seg"
+              },
+              "to": {
+                "$ref": "#/$defs/seg"
+              },
+              "role": {
+                "$ref": "#/$defs/role"
+              },
+              "lesion_type": {
+                "$ref": "#/$defs/lesionType"
+              },
+              "hypothesis": {
+                "$ref": "#/$defs/hypId"
+              }
+            }
+          }
+        },
+        "camera_hint": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "focus": {
+              "$ref": "#/$defs/atlasId"
+            },
+            "view": {
+              "enum": [
+                "auto",
+                "lateral_l",
+                "lateral_r",
+                "anterior",
+                "posterior",
+                "superior",
+                "inferior",
+                "medial_l",
+                "medial_r"
+              ]
+            }
+          }
+        },
+        "layers_hint": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "suggested_exams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pointer",
+          "reason"
+        ],
+        "properties": {
+          "pointer": {
+            "$ref": "#/$defs/pointer"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "text"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "pointers": {
+            "$ref": "#/$defs/pointers"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+    },
+    "lat": {
+      "enum": [
+        "l",
+        "r",
+        "m",
+        "bilateral"
+      ]
+    },
+    "seg": {
+      "type": "string",
+      "pattern": "^(c[1-8]|t([1-9]|1[0-2])|l[1-5]|s[1-5]|co1)$"
+    },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/seg"
+        },
+        "to": {
+          "$ref": "#/$defs/seg"
+        }
+      }
+    },
+    "hypId": {
+      "type": "string",
+      "pattern": "^h[0-9]+$"
+    },
+    "atlasId": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$"
+    },
+    "role": {
+      "enum": [
+        "lesion",
+        "candidate",
+        "pathway",
+        "spared",
+        "territory"
+      ]
+    },
+    "lesionType": {
+      "enum": [
+        "ischemic",
+        "hemorrhagic",
+        "compressive",
+        "neoplastic",
+        "demyelinating",
+        "inflammatory_infectious",
+        "degenerative",
+        "traumatic",
+        "vascular_malformation",
+        "unspecified",
+        "metabolic_toxic",
+        "hereditary",
+        "autoimmune"
+      ]
+    },
+    "labelled": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label"
+      ],
+      "properties": {
+        "atlas_id": {
+          "$ref": "#/$defs/atlasId"
+        },
+        "label": {
+          "type": "string"
+        }
+      }
+    },
+    "pointer": {
+      "type": "string",
+      "pattern": "^(/[^/]+)+$"
+    },
+    "pointers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pointer"
+      }
+    },
+    "ruleId": {
+      "type": "string",
+      "pattern": "^(NRM|DRV|LOC|RNK)-[A-Z0-9]+-[0-9]{3}$"
+    }
+  }
+}

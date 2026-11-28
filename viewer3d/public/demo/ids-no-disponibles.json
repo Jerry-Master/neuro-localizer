@@ -1,0 +1,12 @@
+{
+  "schema": "neuroloc.highlight/0.1",
+  "registry_version": "0.1.0",
+  "case_id": "demo-capas-no-disponibles",
+  "title": "Prueba: IDs de tronco y médula (capas aún no disponibles) + ID desconocido",
+  "regions": [
+    { "atlas_id": "bs.pons.r.abducens_nucleus", "role": "lesion", "lesion_type": "demyelinating", "hypothesis": "h1" },
+    { "atlas_id": "sc.c5.r.hemicord", "role": "lesion", "lesion_type": "compressive", "hypothesis": "h2" },
+    { "atlas_id": "foo.bar", "role": "candidate", "lesion_type": "unspecified" }
+  ],
+  "spans": [ { "atlas_id": "sc.r.lateral_corticospinal", "from": "c5", "to": "c6", "role": "pathway", "lesion_type": "compressive", "hypothesis": "h2" } ]
+}

@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+out/
+coverage/
+target/
+*.tsbuildinfo
+
+# Deploy tooling (cloudflared binary + DropHTML claim link — do not commit)
+deploy/
+
+# Raw atlas downloads (FreeSurfer/TemplateFlow, Allen, PAM50, BodyParts3D, NIfTI, zips).
+# Regenerate with the scripts in viewer3d/pipeline/ (see README).
+viewer3d/pipeline/raw/
+
+# Intermediate GLBs / pipeline scratch (processed runtime assets live in viewer3d/public/)
+viewer3d/pipeline/out/
+
+# Docs backups
+docs/_backup/
+
+# Generated review screenshots
+viewer3d/screenshots-review/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Do not commit individual files larger than 50 MB

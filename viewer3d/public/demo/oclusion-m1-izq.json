@@ -1,0 +1,14 @@
+{
+  "schema": "neuroloc.highlight/0.1",
+  "registry_version": "0.3.0-draft",
+  "case_id": "demo-oclusion-m1-izq",
+  "title": "Oclusión de M1 izquierda con su territorio (ejemplo ilustrativo, sin validar por MedBot)",
+  "regions": [
+    { "atlas_id": "vasc.mca.l.m1", "role": "lesion", "lesion_type": "ischemic", "confidence": 0.8, "hypothesis": "h1", "label": "M1 izq. ocluida" },
+    { "atlas_id": "vasc.mca.l.lenticulostriates", "role": "pathway", "lesion_type": "ischemic", "hypothesis": "h1", "label": "Lenticuloestriadas (distales a la oclusión)" },
+    { "atlas_id": "vasc.mca.l.m2_insular", "role": "pathway", "lesion_type": "ischemic", "hypothesis": "h1", "label": "M2 insular (sin flujo)" },
+    { "atlas_id": "vasc.mca.l.inferior_division", "role": "pathway", "lesion_type": "ischemic", "hypothesis": "h1", "label": "División inferior" },
+    { "atlas_id": "vasc.mca.l.m4_cortical", "role": "pathway", "lesion_type": "ischemic", "hypothesis": "h1", "label": "Ramas corticales ACM izq." },
+    { "atlas_id": "terr.mca.l.territory", "role": "candidate", "lesion_type": "ischemic", "confidence": 0.7, "hypothesis": "h1", "label": "Territorio ACM izq. en riesgo" }
+  ]
+}

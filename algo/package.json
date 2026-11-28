@@ -1,0 +1,22 @@
+{
+  "name": "@neuroloc/engine",
+  "version": "0.1.0",
+  "description": "NeuroLoc deterministic, interpretable lesion-localization engine (pure TypeScript, browser-runnable).",
+  "type": "module",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "node --test test/",
+    "localize": "node src/cli.ts localize",
+    "regen-expected": "node test/regen-expected.ts"
+  },
+  "engines": { "node": ">=23.6" },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "ajv": "^8.17.1",
+    "typescript": "^5.7.2"
+  }
+}

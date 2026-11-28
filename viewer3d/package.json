@@ -1,0 +1,31 @@
+{
+  "name": "neuroloc-viewer3d",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "assets": "bash pipeline/fetch_raw.sh && python3 pipeline/build_cortex.py && python3 pipeline/build_territories_deep.py && python3 pipeline/build_registry.py && gltf-transform meshopt pipeline/out/cortex.41k.raw.glb public/assets/cortex.41k.glb --level medium && gltf-transform meshopt pipeline/out/cortex.10k.raw.glb public/assets/cortex.10k.glb --level medium && gltf-transform simplify pipeline/out/territories_deep.raw.glb pipeline/out/territories_deep.simp.glb --ratio 0.15 --error 0.01 && gltf-transform meshopt pipeline/out/territories_deep.simp.glb public/assets/territories_deep.glb --level medium",
+    "shots": "node pipeline/screenshots.mjs",
+    "perf": "node pipeline/perf.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "playwright-core": "^1.65.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}

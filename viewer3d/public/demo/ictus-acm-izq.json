@@ -1,0 +1,78 @@
+{
+  "schema": "neuroloc.highlight/0.1",
+  "registry_version": "0.1.0",
+  "case_id": "demo-acm-izq",
+  "title": "Ictus isquémico ACM izquierda, división superior (ejemplo ilustrativo, sin validar por MedBot)",
+  "regions": [
+    {
+      "atlas_id": "ctx.l.precentral",
+      "role": "lesion",
+      "lesion_type": "ischemic",
+      "confidence": 0.8,
+      "hypothesis": "h1",
+      "label": "Giro precentral izq. (motor: hemiparesia der. braquiofacial)"
+    },
+    {
+      "atlas_id": "ctx.l.parsopercularis",
+      "role": "lesion",
+      "lesion_type": "ischemic",
+      "confidence": 0.8,
+      "hypothesis": "h1",
+      "label": "Pars opercular izq. (afasia motora)"
+    },
+    {
+      "atlas_id": "ctx.l.postcentral",
+      "role": "lesion",
+      "lesion_type": "ischemic",
+      "confidence": 0.7,
+      "hypothesis": "h1",
+      "label": "Giro poscentral izq. (hipoestesia der.)"
+    },
+    {
+      "atlas_id": "ctx.l.caudalmiddlefrontal",
+      "role": "candidate",
+      "lesion_type": "ischemic",
+      "confidence": 0.5,
+      "hypothesis": "h1"
+    },
+    {
+      "atlas_id": "ctx.l.parstriangularis",
+      "role": "candidate",
+      "lesion_type": "ischemic",
+      "confidence": 0.5,
+      "hypothesis": "h1"
+    },
+    {
+      "atlas_id": "ctx.l.supramarginal",
+      "role": "candidate",
+      "lesion_type": "ischemic",
+      "confidence": 0.4,
+      "hypothesis": "h1"
+    },
+    {
+      "atlas_id": "ctx.l.insula",
+      "role": "candidate",
+      "lesion_type": "ischemic",
+      "confidence": 0.4,
+      "hypothesis": "h1"
+    },
+    {
+      "atlas_id": "ctx.l.precentral.hand_knob",
+      "role": "lesion",
+      "lesion_type": "ischemic",
+      "hypothesis": "h1",
+      "label": "ID fino inexistente -> fallback al ancestro"
+    },
+    {
+      "atlas_id": "terr.mca.l.superior_division",
+      "role": "candidate",
+      "lesion_type": "ischemic",
+      "hypothesis": "h1",
+      "label": "Territorio ACM izq., división superior (no existe en el atlas → fallback a terr.mca.l.territory)"
+    }
+  ],
+  "camera_hint": {
+    "focus": "ctx.l.precentral",
+    "view": "auto"
+  }
+}

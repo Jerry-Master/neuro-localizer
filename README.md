@@ -1,0 +1,54 @@
+# NeuroLoc
+
+Prototipo que localiza lesiones neurológicas a partir del examen neurológico (sin historial médico), de forma determinista e interpretable, y las muestra en un atlas 3D.
+
+**PROTOTIPO — NO APTO PARA USO CLÍNICO.**
+
+Demo: https://jerry-master.github.io/neuro-localizer/
+
+## Estructura
+
+- `docs/` — especificaciones, contratos de datos, registro de atlas y decisiones
+- `algo/` — motor de reglas (TypeScript, determinista)
+- `viewer3d/` — visor 3D (React + TypeScript + Three.js / react-three-fiber)
+- `ui/` — interfaz de entrada del examen (en diseño)
+
+## Cómo ejecutarlo en local
+
+Visor 3D:
+
+```bash
+cd viewer3d
+npm ci
+npm run dev          # http://127.0.0.1:5173
+```
+
+Parámetros opcionales: `?lod=low` (mallas más ligeras) y `?case=demo/ids-no-disponibles.json`.
+
+Motor de localización:
+
+```bash
+cd algo
+npm ci
+npm test
+```
+
+## Datos crudos del atlas
+
+Los atlas originales (FreeSurfer/TemplateFlow, Allen, PAM50, BodyParts3D, NIfTI, etc.) **no** se incluyen en este repositorio: pesan más de 1 GB. Lo que sí va al repo son los GLB y JSON ya procesados en `viewer3d/public/`, que es lo que usa la app en tiempo de ejecución.
+
+Para regenerar esos assets desde las fuentes:
+
+```bash
+cd viewer3d
+bash pipeline/fetch_raw.sh                 # corteza fsaverage + territorios Liu
+bash pipeline/build_brainstem.fetch.sh     # tronco, médula, tractos, PAM50
+npm run assets                             # conversión + meshopt (corteza y territorios)
+# además: pipeline/build_brainstem.py, build_spinal.py, build_vessels.py, build_registry.py
+```
+
+Detalles en `docs/viewer3d-pipeline.md`. Fuentes y licencias en `docs/asset-sources.md`.
+
+## Publicación
+
+El repositorio es https://github.com/Jerry-Master/neuro-localizer (rama `main`). Un push a `main` lanza GitHub Actions, construye el visor y lo publica en GitHub Pages: https://jerry-master.github.io/neuro-localizer/

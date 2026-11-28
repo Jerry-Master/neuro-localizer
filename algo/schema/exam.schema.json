@@ -1,0 +1,1565 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neuroloc.app/schemas/exam/0.2.0",
+  "title": "NeuroLoc structured neurological exam v0.2.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "meta"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.2.0"
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exam_id",
+        "confirmed_by_user"
+      ],
+      "properties": {
+        "exam_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "locale": {
+          "enum": [
+            "es",
+            "en"
+          ]
+        },
+        "ui_version": {
+          "type": "string"
+        },
+        "input_methods": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/inputMethod"
+          }
+        },
+        "confirmed_by_user": {
+          "const": true
+        },
+        "provenance": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/pointer"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/inputMethod"
+          }
+        },
+        "handedness": {
+          "enum": [
+            "right",
+            "left",
+            "ambidextrous",
+            "unknown"
+          ],
+          "description": "P4: used to infer language dominance when dominant_hemisphere is absent."
+        },
+        "nihss": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        }
+      }
+    },
+    "mental_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "consciousness": {
+          "enum": [
+            "alert",
+            "drowsy",
+            "stupor",
+            "coma"
+          ]
+        },
+        "gcs": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 15
+        },
+        "orientation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "person": {
+              "$ref": "#/$defs/oriented"
+            },
+            "place": {
+              "$ref": "#/$defs/oriented"
+            },
+            "time": {
+              "$ref": "#/$defs/oriented"
+            },
+            "situation": {
+              "$ref": "#/$defs/oriented"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            }
+          }
+        },
+        "attention": {
+          "$ref": "#/$defs/intact"
+        },
+        "language": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "fluency": {
+              "enum": [
+                "fluent",
+                "nonfluent",
+                "mute"
+              ]
+            },
+            "comprehension": {
+              "$ref": "#/$defs/intact"
+            },
+            "repetition": {
+              "$ref": "#/$defs/intact"
+            },
+            "naming": {
+              "$ref": "#/$defs/intact"
+            },
+            "reading": {
+              "$ref": "#/$defs/intact"
+            },
+            "writing": {
+              "$ref": "#/$defs/intact"
+            },
+            "aphasia_type": {
+              "enum": [
+                "none",
+                "broca",
+                "wernicke",
+                "global",
+                "conduction",
+                "transcortical_motor",
+                "transcortical_sensory",
+                "mixed_transcortical",
+                "anomic",
+                "unclassified"
+              ]
+            },
+            "dominant_hemisphere": {
+              "enum": [
+                "L",
+                "R",
+                "bilateral",
+                "unknown"
+              ],
+              "description": "P4: known language dominance (e.g. Wada/fMRI). Overrides handedness."
+            }
+          }
+        },
+        "neglect": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "side"
+          ],
+          "properties": {
+            "side": {
+              "enum": [
+                "none",
+                "L",
+                "R"
+              ]
+            },
+            "modalities": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "visual",
+                  "tactile",
+                  "motor",
+                  "auditory"
+                ]
+              }
+            }
+          }
+        },
+        "cortical_signs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "anosognosia": {
+              "$ref": "#/$defs/presence"
+            },
+            "apraxia": {
+              "$ref": "#/$defs/presence"
+            },
+            "gerstmann": {
+              "$ref": "#/$defs/presence"
+            }
+          }
+        }
+      }
+    },
+    "speech": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dysarthria": {
+          "$ref": "#/$defs/presence"
+        },
+        "dysarthria_type": {
+          "enum": [
+            "spastic",
+            "flaccid",
+            "ataxic_scanning",
+            "hypokinetic",
+            "hyperkinetic",
+            "mixed"
+          ]
+        },
+        "apraxia_of_speech": {
+          "$ref": "#/$defs/presence"
+        }
+      }
+    },
+    "cranial_nerves": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "I": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "smell": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/grade3"
+              }
+            }
+          }
+        },
+        "II": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "acuity": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "normal",
+                  "reduced",
+                  "light_perception",
+                  "no_light_perception"
+                ]
+              }
+            },
+            "visual_fields": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "pattern"
+              ],
+              "properties": {
+                "pattern": {
+                  "enum": [
+                    "full",
+                    "homonymous_hemianopia",
+                    "homonymous_superior_quadrantanopia",
+                    "homonymous_inferior_quadrantanopia",
+                    "bitemporal_hemianopia",
+                    "binasal_hemianopia",
+                    "monocular_loss",
+                    "central_scotoma",
+                    "altitudinal_superior",
+                    "altitudinal_inferior",
+                    "constricted"
+                  ]
+                },
+                "hemifield": {
+                  "enum": [
+                    "L",
+                    "R"
+                  ]
+                },
+                "eye": {
+                  "$ref": "#/$defs/sideBi"
+                },
+                "macular_sparing": {
+                  "type": "boolean"
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "pattern": {
+                        "enum": [
+                          "homonymous_hemianopia",
+                          "homonymous_superior_quadrantanopia",
+                          "homonymous_inferior_quadrantanopia"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "hemifield"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "pattern": {
+                        "enum": [
+                          "monocular_loss",
+                          "central_scotoma",
+                          "altitudinal_superior",
+                          "altitudinal_inferior"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "eye"
+                    ]
+                  }
+                }
+              ]
+            },
+            "rapd": {
+              "enum": [
+                "none",
+                "L",
+                "R"
+              ]
+            },
+            "fundus": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "normal",
+                  "papilledema",
+                  "optic_atrophy",
+                  "other"
+                ]
+              }
+            },
+            "visual_extinction": {
+              "$ref": "#/$defs/presence"
+            }
+          }
+        },
+        "pupils": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "size": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "normal",
+                  "miotic",
+                  "mydriatic"
+                ]
+              }
+            },
+            "light_reaction": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "brisk",
+                  "sluggish",
+                  "nonreactive"
+                ]
+              }
+            },
+            "anisocoria_greater_in": {
+              "enum": [
+                "none",
+                "light",
+                "dark"
+              ]
+            },
+            "light_reaction_consensual": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "brisk",
+                  "sluggish",
+                  "nonreactive"
+                ]
+              }
+            },
+            "size_mm": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 9
+              }
+            },
+            "anisocoria_mm": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8
+            }
+          }
+        },
+        "eyelids": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ptosis": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "none",
+                  "partial",
+                  "complete"
+                ]
+              }
+            }
+          }
+        },
+        "eom": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cn3_palsy": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "none",
+                  "partial",
+                  "complete"
+                ]
+              }
+            },
+            "cn4_palsy": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "cn6_palsy": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "none",
+                  "partial",
+                  "complete"
+                ]
+              }
+            },
+            "ino": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "horizontal_gaze_palsy": {
+              "enum": [
+                "none",
+                "L",
+                "R",
+                "bilateral"
+              ]
+            },
+            "gaze_deviation": {
+              "enum": [
+                "none",
+                "L",
+                "R"
+              ]
+            },
+            "vertical_gaze_palsy": {
+              "enum": [
+                "none",
+                "upgaze",
+                "downgaze",
+                "both"
+              ]
+            },
+            "skew_deviation": {
+              "$ref": "#/$defs/presence"
+            },
+            "diplopia": {
+              "enum": [
+                "absent",
+                "binocular_horizontal",
+                "binocular_vertical",
+                "monocular"
+              ]
+            },
+            "nystagmus": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "present"
+              ],
+              "properties": {
+                "present": {
+                  "$ref": "#/$defs/presence"
+                },
+                "type": {
+                  "enum": [
+                    "horizontal",
+                    "horizontal_torsional",
+                    "vertical_upbeat",
+                    "vertical_downbeat",
+                    "torsional",
+                    "gaze_evoked"
+                  ]
+                },
+                "fast_phase": {
+                  "enum": [
+                    "L",
+                    "R",
+                    "direction_changing",
+                    "up",
+                    "down"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "V": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sensation": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "pain_temp",
+                  "light_touch"
+                ]
+              },
+              "additionalProperties": {
+                "type": "object",
+                "propertyNames": {
+                  "enum": [
+                    "V1",
+                    "V2",
+                    "V3"
+                  ]
+                },
+                "additionalProperties": {
+                  "$ref": "#/$defs/lr",
+                  "additionalProperties": {
+                    "$ref": "#/$defs/sensValue"
+                  }
+                }
+              }
+            },
+            "corneal_reflex": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/grade3"
+              }
+            },
+            "jaw_motor": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "normal",
+                  "weak"
+                ]
+              }
+            },
+            "jaw_deviation": {
+              "enum": [
+                "none",
+                "L",
+                "R"
+              ]
+            }
+          }
+        },
+        "VII": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "forehead": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "normal",
+                  "weak"
+                ]
+              }
+            },
+            "eye_closure": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "normal",
+                  "weak"
+                ]
+              }
+            },
+            "lower_face": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "normal",
+                  "weak"
+                ]
+              }
+            },
+            "automatic_voluntary_dissociation": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "taste_anterior": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/grade3"
+              }
+            },
+            "hyperacusis": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            }
+          }
+        },
+        "VIII": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hearing": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/grade3"
+              }
+            },
+            "weber": {
+              "enum": [
+                "midline",
+                "lateralizes_L",
+                "lateralizes_R"
+              ]
+            },
+            "rinne": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "positive",
+                  "negative"
+                ]
+              }
+            },
+            "head_impulse": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "normal",
+                  "abnormal"
+                ]
+              }
+            }
+          }
+        },
+        "IX_X": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "palate_elevation": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "normal",
+                  "weak"
+                ]
+              }
+            },
+            "uvula_deviation": {
+              "enum": [
+                "none",
+                "L",
+                "R"
+              ]
+            },
+            "gag": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/grade3"
+              }
+            },
+            "dysphagia": {
+              "$ref": "#/$defs/presence"
+            },
+            "dysphonia": {
+              "$ref": "#/$defs/presence"
+            }
+          }
+        },
+        "XI": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "scm": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/mrc"
+              }
+            },
+            "trapezius": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/mrc"
+              }
+            }
+          }
+        },
+        "XII": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "deviation": {
+              "enum": [
+                "none",
+                "L",
+                "R"
+              ]
+            },
+            "atrophy": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "fasciculations": {
+              "$ref": "#/$defs/presence"
+            }
+          }
+        }
+      }
+    },
+    "motor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "groups": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/muscleGroupId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/lr",
+            "additionalProperties": {
+              "$ref": "#/$defs/mrc"
+            }
+          }
+        },
+        "tone": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "upper_limb": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/tone"
+              }
+            },
+            "lower_limb": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/tone"
+              }
+            }
+          }
+        },
+        "atrophy": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/muscleGroupId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/lr",
+            "additionalProperties": {
+              "$ref": "#/$defs/presence"
+            }
+          }
+        },
+        "fasciculations": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/muscleGroupId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/lr",
+            "additionalProperties": {
+              "$ref": "#/$defs/presence"
+            }
+          }
+        },
+        "maintenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "arm": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "none",
+                  "pronator_drift",
+                  "downward_drift",
+                  "upward_lateral_drift"
+                ]
+              }
+            },
+            "leg": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "enum": [
+                  "none",
+                  "downward_drift"
+                ]
+              }
+            }
+          }
+        },
+        "ashworth": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "upper_limb": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/ashworth"
+              }
+            },
+            "lower_limb": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/ashworth"
+              }
+            }
+          }
+        },
+        "scapular_winging": {
+          "$ref": "#/$defs/lr",
+          "additionalProperties": {
+            "$ref": "#/$defs/presence"
+          }
+        }
+      }
+    },
+    "reflexes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "deep_tendon": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/dtrId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/lr",
+            "additionalProperties": {
+              "$ref": "#/$defs/dtr"
+            }
+          }
+        },
+        "jaw_jerk": {
+          "$ref": "#/$defs/dtr"
+        },
+        "plantar": {
+          "$ref": "#/$defs/lr",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "response"
+            ],
+            "properties": {
+              "response": {
+                "enum": [
+                  "flexor",
+                  "extensor",
+                  "mute",
+                  "equivocal",
+                  "not_obtainable"
+                ]
+              },
+              "inferred": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "superficial": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/superficialId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/lr",
+            "additionalProperties": {
+              "$ref": "#/$defs/grade3p"
+            }
+          }
+        },
+        "clonus": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "ankle",
+              "patellar"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/lr",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "state"
+              ],
+              "properties": {
+                "state": {
+                  "enum": [
+                    "absent",
+                    "unsustained",
+                    "sustained"
+                  ]
+                },
+                "beats": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "pyramidal_signs": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "hoffmann",
+              "chaddock",
+              "oppenheim",
+              "gordon",
+              "rossolimo"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/lr",
+            "additionalProperties": {
+              "$ref": "#/$defs/presence"
+            }
+          }
+        },
+        "frontal_release": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "grasp": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "palmomental": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "snout": {
+              "$ref": "#/$defs/presence"
+            },
+            "sucking": {
+              "$ref": "#/$defs/presence"
+            },
+            "glabellar": {
+              "$ref": "#/$defs/presence"
+            }
+          }
+        },
+        "reinforced": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/dtrId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/lr",
+            "additionalProperties": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "sensory": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "overall": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/modality"
+          },
+          "additionalProperties": {
+            "enum": [
+              "normal",
+              "abnormal"
+            ]
+          }
+        },
+        "regions": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/modality"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/regionId"
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/lr",
+              "additionalProperties": {
+                "$ref": "#/$defs/sensValue"
+              }
+            }
+          }
+        },
+        "patterns": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hemibody": {
+              "$ref": "#/$defs/sensPattern"
+            },
+            "stocking": {
+              "$ref": "#/$defs/sensPattern"
+            },
+            "stocking_glove": {
+              "$ref": "#/$defs/sensPattern"
+            },
+            "saddle": {
+              "$ref": "#/$defs/sensPattern"
+            },
+            "suspended": {
+              "$ref": "#/$defs/sensPattern"
+            },
+            "crossed": {
+              "$ref": "#/$defs/sensPattern"
+            }
+          }
+        },
+        "level": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/modality"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/lr",
+            "additionalProperties": {
+              "$ref": "#/$defs/segment"
+            }
+          }
+        },
+        "level_convention": {
+          "enum": [
+            "last_normal",
+            "first_abnormal"
+          ],
+          "default": "last_normal"
+        },
+        "cortical": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "graphesthesia",
+              "stereognosis",
+              "two_point_discrimination"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/lr",
+            "additionalProperties": {
+              "$ref": "#/$defs/intact"
+            }
+          }
+        },
+        "extinction": {
+          "$ref": "#/$defs/lr",
+          "additionalProperties": {
+            "$ref": "#/$defs/presence"
+          }
+        },
+        "positive": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/regionId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/lr",
+            "additionalProperties": {
+              "enum": [
+                "paresthesia",
+                "dysesthesia",
+                "allodynia"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "coordination": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "finger_nose": {
+          "$ref": "#/$defs/lr",
+          "additionalProperties": {
+            "enum": [
+              "normal",
+              "dysmetria",
+              "intention_tremor",
+              "limited_by_weakness"
+            ]
+          }
+        },
+        "heel_shin": {
+          "$ref": "#/$defs/lr",
+          "additionalProperties": {
+            "enum": [
+              "normal",
+              "ataxic",
+              "limited_by_weakness"
+            ]
+          }
+        },
+        "rapid_alternating": {
+          "$ref": "#/$defs/lr",
+          "additionalProperties": {
+            "enum": [
+              "normal",
+              "dysdiadochokinesia",
+              "limited_by_weakness"
+            ]
+          }
+        },
+        "truncal_ataxia": {
+          "$ref": "#/$defs/presence"
+        },
+        "rebound": {
+          "$ref": "#/$defs/lr",
+          "additionalProperties": {
+            "enum": [
+              "normal",
+              "impaired"
+            ]
+          }
+        }
+      }
+    },
+    "gait": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pattern": {
+          "enum": [
+            "normal",
+            "hemiparetic",
+            "spastic_paraparetic",
+            "spastic_scissoring",
+            "cerebellar_ataxic",
+            "sensory_ataxic",
+            "vestibular",
+            "apraxic_frontal",
+            "parkinsonian",
+            "steppage",
+            "waddling",
+            "antalgic",
+            "unable",
+            "other"
+          ]
+        },
+        "tandem": {
+          "enum": [
+            "normal",
+            "impaired",
+            "unable"
+          ]
+        },
+        "heel_walk": {
+          "$ref": "#/$defs/lr",
+          "additionalProperties": {
+            "$ref": "#/$defs/walkTest"
+          }
+        },
+        "toe_walk": {
+          "$ref": "#/$defs/lr",
+          "additionalProperties": {
+            "$ref": "#/$defs/walkTest"
+          }
+        },
+        "lateropulsion": {
+          "enum": [
+            "none",
+            "L",
+            "R"
+          ]
+        },
+        "romberg": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "result"
+          ],
+          "properties": {
+            "result": {
+              "enum": [
+                "negative",
+                "positive",
+                "unable_to_stand"
+              ]
+            },
+            "fall_direction": {
+              "enum": [
+                "L",
+                "R",
+                "forward",
+                "backward"
+              ]
+            },
+            "unsteady_eyes_open": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "fatigability": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ptosis": {
+          "$ref": "#/$defs/lr",
+          "additionalProperties": {
+            "$ref": "#/$defs/presence"
+          }
+        },
+        "diplopia": {
+          "$ref": "#/$defs/presence"
+        },
+        "bulbar": {
+          "$ref": "#/$defs/presence"
+        },
+        "limb": {
+          "$ref": "#/$defs/presence"
+        }
+      }
+    },
+    "meningeal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nuchal_rigidity": {
+          "$ref": "#/$defs/presence"
+        },
+        "kernig": {
+          "$ref": "#/$defs/presence"
+        },
+        "brudzinski": {
+          "$ref": "#/$defs/presence"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "lr": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "L",
+          "R"
+        ]
+      },
+      "minProperties": 1
+    },
+    "sideBi": {
+      "enum": [
+        "L",
+        "R",
+        "bilateral"
+      ]
+    },
+    "pointer": {
+      "type": "string",
+      "pattern": "^(/[^/]+)+$"
+    },
+    "inputMethod": {
+      "enum": [
+        "voice",
+        "ocr",
+        "form"
+      ]
+    },
+    "presence": {
+      "enum": [
+        "absent",
+        "present"
+      ]
+    },
+    "intact": {
+      "enum": [
+        "intact",
+        "impaired"
+      ]
+    },
+    "oriented": {
+      "enum": [
+        "oriented",
+        "disoriented"
+      ]
+    },
+    "grade3": {
+      "enum": [
+        "normal",
+        "reduced",
+        "absent"
+      ]
+    },
+    "grade3p": {
+      "enum": [
+        "present",
+        "reduced",
+        "absent"
+      ]
+    },
+    "mrc": {
+      "enum": [
+        "0",
+        "1",
+        "2",
+        "2+",
+        "3-",
+        "3",
+        "3+",
+        "4-",
+        "4",
+        "4+",
+        "5-",
+        "5"
+      ]
+    },
+    "dtr": {
+      "enum": [
+        "0",
+        "1+",
+        "2+",
+        "3+",
+        "4+"
+      ]
+    },
+    "tone": {
+      "enum": [
+        "normal",
+        "reduced",
+        "spastic",
+        "rigid_leadpipe",
+        "rigid_cogwheel"
+      ]
+    },
+    "walkTest": {
+      "enum": [
+        "normal",
+        "impaired",
+        "unable"
+      ]
+    },
+    "modality": {
+      "enum": [
+        "pain_temp",
+        "light_touch",
+        "vibration",
+        "proprioception"
+      ]
+    },
+    "sensValue": {
+      "enum": [
+        "normal",
+        "hypo",
+        "anesthesia",
+        "hyper"
+      ]
+    },
+    "segment": {
+      "type": "string",
+      "pattern": "^(C[1-8]|T([1-9]|1[0-2])|L[1-5]|S[1-5])$"
+    },
+    "dermatome": {
+      "type": "string",
+      "pattern": "^(C[2-8]|T([1-9]|1[0-2])|L[1-5]|S[1-5])$"
+    },
+    "nerveTerritory": {
+      "enum": [
+        "n.axillary",
+        "n.musculocutaneous",
+        "n.radial_superficial",
+        "n.medial_antebrachial_cutaneous",
+        "n.median",
+        "n.ulnar",
+        "n.lateral_femoral_cutaneous",
+        "n.femoral_saphenous",
+        "n.obturator",
+        "n.superficial_peroneal",
+        "n.deep_peroneal",
+        "n.sural",
+        "n.tibial_plantar"
+      ]
+    },
+    "regionId": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/dermatome"
+        },
+        {
+          "$ref": "#/$defs/nerveTerritory"
+        }
+      ]
+    },
+    "sensPattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "side",
+        "modalities",
+        "value"
+      ],
+      "properties": {
+        "side": {
+          "$ref": "#/$defs/sideBi",
+          "description": "Body side affected. For 'crossed', the face side is the opposite one."
+        },
+        "modalities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/modality"
+          }
+        },
+        "value": {
+          "enum": [
+            "hypo",
+            "anesthesia",
+            "hyper"
+          ]
+        },
+        "includes_face": {
+          "type": "boolean"
+        },
+        "upper_bound": {
+          "enum": [
+            "toes",
+            "ankle",
+            "mid_calf",
+            "knee",
+            "thigh",
+            "fingers",
+            "wrist",
+            "forearm"
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/segment"
+        },
+        "to": {
+          "$ref": "#/$defs/segment"
+        }
+      }
+    },
+    "muscleGroupId": {
+      "enum": [
+        "neck_flexion",
+        "neck_extension",
+        "shoulder_initial_abduction",
+        "shoulder_abduction",
+        "shoulder_adduction",
+        "shoulder_external_rotation",
+        "scapular_protraction",
+        "elbow_flexion",
+        "elbow_extension",
+        "forearm_pronation",
+        "forearm_supination",
+        "wrist_extension",
+        "wrist_flexion",
+        "finger_extension",
+        "finger_flexion",
+        "finger_flexion_median",
+        "finger_flexion_ulnar",
+        "finger_abduction",
+        "thumb_abduction",
+        "thumb_extension",
+        "thumb_flexion",
+        "hip_flexion",
+        "hip_extension",
+        "hip_abduction",
+        "hip_adduction",
+        "knee_extension",
+        "knee_flexion",
+        "ankle_dorsiflexion",
+        "ankle_plantarflexion",
+        "ankle_inversion",
+        "ankle_eversion",
+        "hallux_extension"
+      ]
+    },
+    "dtrId": {
+      "enum": [
+        "biceps",
+        "brachioradialis",
+        "triceps",
+        "finger_flexor",
+        "patellar",
+        "adductor",
+        "medial_hamstring",
+        "tibialis_posterior",
+        "achilles"
+      ]
+    },
+    "superficialId": {
+      "enum": [
+        "abdominal_upper",
+        "abdominal_lower",
+        "cremasteric",
+        "anal"
+      ]
+    },
+    "ashworth": {
+      "enum": [
+        "0",
+        "1",
+        "1+",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  }
+}

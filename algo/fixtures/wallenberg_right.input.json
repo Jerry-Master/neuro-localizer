@@ -1,0 +1,211 @@
+{
+  "schema_version": "0.2.0",
+  "meta": {
+    "exam_id": "ex-002-wallenberg-r",
+    "locale": "es",
+    "input_methods": [
+      "form",
+      "voice"
+    ],
+    "confirmed_by_user": true
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "language": {
+      "aphasia_type": "none"
+    }
+  },
+  "speech": {
+    "dysarthria": "present"
+  },
+  "cranial_nerves": {
+    "pupils": {
+      "size": {
+        "R": "miotic",
+        "L": "normal"
+      },
+      "light_reaction": {
+        "R": "brisk",
+        "L": "brisk"
+      }
+    },
+    "eyelids": {
+      "ptosis": {
+        "R": "partial",
+        "L": "none"
+      }
+    },
+    "eom": {
+      "nystagmus": {
+        "present": "present",
+        "type": "horizontal_torsional"
+      },
+      "diplopia": "absent"
+    },
+    "V": {
+      "sensation": {
+        "pain_temp": {
+          "V1": {
+            "R": "hypo",
+            "L": "normal"
+          },
+          "V2": {
+            "R": "hypo",
+            "L": "normal"
+          },
+          "V3": {
+            "R": "hypo",
+            "L": "normal"
+          }
+        },
+        "light_touch": {
+          "V1": {
+            "R": "normal",
+            "L": "normal"
+          },
+          "V2": {
+            "R": "normal",
+            "L": "normal"
+          },
+          "V3": {
+            "R": "normal",
+            "L": "normal"
+          }
+        }
+      },
+      "corneal_reflex": {
+        "R": "reduced",
+        "L": "normal"
+      }
+    },
+    "VII": {
+      "forehead": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "eye_closure": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "lower_face": {
+        "R": "normal",
+        "L": "normal"
+      }
+    },
+    "VIII": {
+      "hearing": {
+        "R": "normal",
+        "L": "normal"
+      }
+    },
+    "IX_X": {
+      "palate_elevation": {
+        "R": "weak",
+        "L": "normal"
+      },
+      "uvula_deviation": "L",
+      "gag": {
+        "R": "reduced",
+        "L": "normal"
+      },
+      "dysphagia": "present",
+      "dysphonia": "present"
+    },
+    "XII": {
+      "deviation": "none"
+    }
+  },
+  "motor": {
+    "groups": {
+      "shoulder_abduction": {
+        "R": "5",
+        "L": "5"
+      },
+      "elbow_flexion": {
+        "R": "5",
+        "L": "5"
+      },
+      "elbow_extension": {
+        "R": "5",
+        "L": "5"
+      },
+      "finger_flexion": {
+        "R": "5",
+        "L": "5"
+      },
+      "hip_flexion": {
+        "R": "5",
+        "L": "5"
+      },
+      "knee_extension": {
+        "R": "5",
+        "L": "5"
+      },
+      "ankle_dorsiflexion": {
+        "R": "5",
+        "L": "5"
+      }
+    }
+  },
+  "reflexes": {
+    "deep_tendon": {
+      "biceps": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "patellar": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "achilles": {
+        "R": "2+",
+        "L": "2+"
+      }
+    },
+    "plantar": {
+      "R": {
+        "response": "flexor"
+      },
+      "L": {
+        "response": "flexor"
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "pain_temp": "abnormal",
+      "light_touch": "normal",
+      "vibration": "normal",
+      "proprioception": "normal"
+    },
+    "patterns": {
+      "hemibody": {
+        "side": "L",
+        "modalities": [
+          "pain_temp"
+        ],
+        "value": "hypo",
+        "includes_face": false
+      }
+    }
+  },
+  "coordination": {
+    "finger_nose": {
+      "R": "dysmetria",
+      "L": "normal"
+    },
+    "heel_shin": {
+      "R": "ataxic",
+      "L": "normal"
+    },
+    "rapid_alternating": {
+      "R": "dysdiadochokinesia",
+      "L": "normal"
+    },
+    "truncal_ataxia": "present"
+  },
+  "gait": {
+    "pattern": "cerebellar_ataxic",
+    "lateropulsion": "R"
+  }
+}

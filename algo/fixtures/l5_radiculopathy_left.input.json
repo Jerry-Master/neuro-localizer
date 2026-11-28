@@ -1,0 +1,122 @@
+{
+  "schema_version": "0.2.0",
+  "meta": {
+    "exam_id": "ex-004-l5-radic-l",
+    "locale": "es",
+    "input_methods": [
+      "ocr",
+      "form"
+    ],
+    "confirmed_by_user": true
+  },
+  "motor": {
+    "groups": {
+      "hip_flexion": {
+        "R": "5",
+        "L": "5"
+      },
+      "hip_abduction": {
+        "R": "5",
+        "L": "4"
+      },
+      "knee_extension": {
+        "R": "5",
+        "L": "5"
+      },
+      "knee_flexion": {
+        "R": "5",
+        "L": "4+"
+      },
+      "ankle_dorsiflexion": {
+        "R": "5",
+        "L": "4"
+      },
+      "hallux_extension": {
+        "R": "5",
+        "L": "3"
+      },
+      "ankle_inversion": {
+        "R": "5",
+        "L": "4"
+      },
+      "ankle_eversion": {
+        "R": "5",
+        "L": "4"
+      },
+      "ankle_plantarflexion": {
+        "R": "5",
+        "L": "5"
+      }
+    },
+    "tone": {
+      "lower_limb": {
+        "R": "normal",
+        "L": "normal"
+      }
+    }
+  },
+  "reflexes": {
+    "deep_tendon": {
+      "patellar": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "medial_hamstring": {
+        "R": "2+",
+        "L": "1+"
+      },
+      "achilles": {
+        "R": "2+",
+        "L": "2+"
+      }
+    },
+    "plantar": {
+      "R": {
+        "response": "flexor"
+      },
+      "L": {
+        "response": "flexor"
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "pain_temp": "abnormal",
+      "light_touch": "abnormal",
+      "vibration": "normal"
+    },
+    "regions": {
+      "pain_temp": {
+        "L5": {
+          "R": "normal",
+          "L": "hypo"
+        },
+        "S1": {
+          "R": "normal",
+          "L": "normal"
+        },
+        "L4": {
+          "R": "normal",
+          "L": "normal"
+        }
+      },
+      "light_touch": {
+        "L5": {
+          "R": "normal",
+          "L": "hypo"
+        }
+      }
+    }
+  },
+  "gait": {
+    "pattern": "normal",
+    "heel_walk": {
+      "R": "normal",
+      "L": "impaired"
+    },
+    "toe_walk": {
+      "R": "normal",
+      "L": "normal"
+    }
+  }
+}
