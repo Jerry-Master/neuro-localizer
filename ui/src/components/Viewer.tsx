@@ -16,7 +16,13 @@ function layerDefaults(p: HighlightPayload | null): Record<string, LayerUiState>
   for (const L of LAYERS) {
     if (!L.url) continue
     const inCase = L.domains.some((d) => doms.has(d))
-    out[L.key] = { visible: L.key === 'territories' ? inCase : L.key === 'vessels' ? (!p || inCase || doms.has('terr')) : true, opacity: 1 }
+    // Brainstem/cord cases (e.g. Wallenberg): the arteries and an opaque territory would hide the lesion, so arteries
+    // stay off unless the case asks for them and the territory is drawn translucent.
+    const deep = ['bs', 'sc', 'cn'].some((d) => doms.has(d))
+    out[L.key] = {
+      visible: L.key === 'territories' ? inCase : L.key === 'vessels' ? (!p || inCase || (doms.has('terr') && !deep)) : true,
+      opacity: L.key === 'territories' && deep ? 0.22 : 1,
+    }
   }
   return out
 }

@@ -82,14 +82,14 @@ Tras `npm ci`, `fetch_raw.sh` también genera `ona/dq/` (GLB descuantizados, der
 | `assets/brainstem.low.glb` | 24455 | 86 | `870fe80dc2f38801ab4a456bfc493cf1d01a47b60d7915357827d222e0e9df75` |
 | `assets/cortex.10k.glb` | 40960 | 86 | `1044a15a8d93e4355d6b630abb5e7b0eb682ae096f2448f3e43226a870d4208a` |
 | `assets/cortex.41k.glb` | 163840 | 86 | `86ef8804d29f4408e1654778ed84a8a53b99fd596086a37356bfeaf792ba9ede` |
-| `assets/spinal.high.glb` | 62677 | 564 | `b3280be663ea85dc1b30d46273655849dbd417a207ef459c800097a70fce9f42` |
-| `assets/spinal.low.glb` | 29730 | 552 | `abd3022c8d75087ddac93ff1f95e05e7c5a5c2932ed18c8ef4be028ba3b21ac7` |
+| `assets/spinal.high.glb` | 53965 | 508 | `7a711d89e2ae7e7c0f7788f5df7eec685c349c4c58c6ae78a37e3eea5ac508db` |
+| `assets/spinal.low.glb` | 24654 | 488 | `776e3e2bb13e1b8f164ffa1f7e9e2bfc1f55b8770030cc2a22db5cca6ef79464` |
 | `assets/territories_deep.glb` | 40984 | 14 | `df30e64794348b93b998990f6dc68d08e0624414fffa12f2ca5c2c1c8188a1d6` |
 | `assets/vessels.high.glb` | 35954 | 48 | `d5026e27b67428684ab7de92aba5b91c89e09a23e6a3a5f66f5ed05628377889` |
 | `assets/vessels.low.glb` | 13730 | 48 | `b7930b2e0f6ba8bd0dcd56761892fa382ace08cb06171c466ed9452543e8795d` |
-| `registry.json` | — | 1572 IDs | `bf2e60499fc7ac63b52f82d61ec31bea0c1ab25e224f3daa30a482b9000a4b06` |
+| `registry.json` | — | 1753 IDs (0.4.2-draft) | `ca547af712296423bd7a33cfe23a0dbf6e77b8c565dcb10e2380fb4d5507a39a` |
 
-> `spinal.*` y `registry.json` están en rehecho por el proceso del tronco/médula y del registro (sus filas son provisionales): regenerar con `python3 pipeline/verify.py --update outputs --only=spinal` (y `registry`) cuando terminen. `brainstem.*` ya coincide bit a bit entre el directorio limpio y el repo.
+> Filas de `spinal.*` y `registry.json` fijadas el 28-nov-2026 (registro 0.4.2-draft). Si cambian, regenerar con `python3 pipeline/verify.py --update outputs --only=<capa>`.
 
 ## Anexo: los 69 ficheros de RAW_DIR (ruta · URL · sha256)
 | Ruta dentro de RAW_DIR | URL | sha256 |
