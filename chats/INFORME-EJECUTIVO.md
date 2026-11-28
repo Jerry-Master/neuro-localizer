@@ -29,6 +29,7 @@ Principio de Jose: primero que funcione, arquitectura simple, fácil de escalar;
 | Neuro3D | `be89d4cb-d32e-431c-bbca-e924a3be21f7` | Visor 3D + atlas + IDs |
 | NeuroUI | `d8924fe9-2c86-4c33-bf0e-190f79e637ff` | UI clínica (3 vías) |
 | NeuroDesign | `0a9258f2-e521-4d3f-8fca-b21e7169bfef` | Diseño visual/producto (creado tras t12u) |
+| NeuroQA | `d74b5dce-0857-427f-b917-fabc748b6e39` | Tester QA (creado tras t54u); Playwright e2e; PASS antes de publicar |
 
 Prompts de creación y reconstruidos: `chats/agents/`.  
 Transcripts raw: `chats/raw/<Nombre>/`.
@@ -136,7 +137,9 @@ Fuentes: `docs/04-design-system.md`, `docs/04b-demo-cleanup.md`, commits de dise
 - Atlas originales en `~/Desktop/neuro-localizer/atlas/` (no en git) + scripts reproducibles en el repo.
 - Documentar la sesión multi-agente en `chats/` para replay (Grok Bot u open models).
 
-## 9. Estado actual (al cerrar este informe)
+## 9. Estado al cerrar el primer paquete `chats/` (17:49 Europe/Madrid)
+
+El estado posterior (versión 2, contrato 0.2.2, visor a pantalla completa, NeuroQA) está en la **§12**.
 
 - **Live:** https://jerry-master.github.io/neuro-localizer/ (aún no cumple el listón t12u de «modelo 3D entero + UI clínica limpia»; VP no debe enseñar hasta pasar revisión de capturas).
 - **Motor:** contrato **0.2.1**, **185/185** tests, typecheck/build OK (`cbbb9f9`). Reglas nuevas: mediano (STC), cubital, radial, cono, cola de caballo.
@@ -161,3 +164,69 @@ Fuentes: `docs/04-design-system.md`, `docs/04b-demo-cleanup.md`, commits de dise
 - Transcript **completa** Jose↔VP: no accesible vía herramientas de transcript desde el subagente documentador; hay summary parcial, mensajes reconstruidos y el tráfico VP↔bots extraído de cada bot (`raw/VP/`).
 - Subagentes puntuales (executors de NeuroAlgo/NeuroDesign/etc.): sus ids aparecen en tool calls; no se exportó una carpeta por cada sand-subagent (el trabajo queda en el working tree y en la transcript del bot padre).
 - Grok Bot genérico `0c5556f1-…` (onboarding) no forma parte del equipo NeuroLoc.
+
+## 12. Sesión v2 (tarde del 28 de noviembre, tras el primer paquete `chats/`)
+
+**Corte anterior:** commit `e8628fa` (17:49 Europe/Madrid), este informe §§1–11.  
+**Corte de esta actualización:** ~18:55 Europe/Madrid. Transcripts de bots reexportadas/ampliadas; la transcript Jose↔VP sigue sin ser leíble por API desde un subagente (se usan el parent t32u–t55u y los briefs de VP en los chats de los bots).
+
+### 12.1 Lo que pidió Jose (versión 2, usable antes del 75 % de tokens)
+
+Tras ver la app en Pages, Jose pidió una segunda versión usable con:
+
+1. **Nunca «información insuficiente»** si hay al menos un hallazgo anormal: siempre una localización (aunque sea gruesa y con incertidumbre). «Insuficiente» solo con cero anormales, y entonces decir qué explorar.
+2. **3D ampliable a pantalla completa**, usable en Safari iPhone, con **como máximo tres controles** visibles (demasiadas opciones en el visor).
+3. **Formulario usable:** todo normal por defecto, solo se toca lo alterado; secciones plegables, botones grandes, «Localizar» fijo abajo; un «No explorado» de un toque.
+4. **Pantallas reales en Figma** (página «Pantallas» del archivo de diseño), en móvil.
+
+Más adelante, en el chat (textos en `raw/VP/jose-mensajes-reconstruidos.md`):
+
+- t32u / t46u: los atlas en crudo (también `.nii`) en su Mac; la descarga no había llegado.
+- t33u / t42u: recortar alcance para publicar antes del 75 %; preguntar si ya estaban el 3D, el formulario y los tests.
+- t34–t36: primero pensó subir el plan de Figma; luego **se negó a pagar** y pidió quedarse en el plan gratis.
+- t38–t39: que VP metiera las pantallas desde el navegador, «como un humano»; Jose se logueó si hacía falta.
+- t48u: subir todos los cambios al repo para verlos en la página.
+- t51u: **no se puede salir de pantalla completa** en el iPhone; añadir un tester para estos detalles.
+- t53u–t54u: testar también en web; **crear un bot tester**, no testar VP («you are the vicepresident»).
+- t55u: actualizar `chats/` y revisar si la descarga del atlas había terminado.
+
+### 12.2 Cómo se resolvió cada petición
+
+**Motor (nunca vacío con un anormal).** NeuroAlgo entregó una red de seguridad en `algo/src/rules-coarse.ts` (reglas `LOC-CRS-*`, nivel grueso, tope de peso 0,5, status `low_confidence`). Contrato **0.2.2** aditivo: provenance `'default'` se excluye antes de puntuar (no discrimina ni descarta hipótesis), según MedBot. Cero anormales → `insufficient` + `suggested_exams`. Batería combinatoria: **26.913** exámenes (2.297 de 1 signo + 24.616 de 2); `npm test` **223/223**, tsc limpio. Los goldens de top-1 no cambian (conus 0,92→0,88; foot_drop_l5 0,77→0,55, aún con margen). Las familias nuevas detalladas (UNM, miopatía, etc.) quedan diferidas y entran por la vía gruesa. Publicado en `e5e1fe9`.
+
+**Formulario.** NeuroUI: secciones plegables, normales por defecto, botones ≥44 px (0 selects), «Localizar» fijo abajo. MedBot lo aceptó con condiciones (mensaje a VP ~18:27): los defaults llevan provenance `default` y el motor no los usa como evidencia; el médico no puede tratar lo omitido como explorado. **Empiezan como «No explorado»:** fondo de ojo, campos visuales, plantar/Babinski, clonus, propiocepción y vibración, nivel sensitivo, silla de montar y esfínteres, Romberg y marcha (paciente encamado), reflejos no rutinarios (abdominales, liberación frontal). Si un default contradice un alterado, se avisa. Ajuste posterior: Marcha entera en «No explorado»; con cero alterados, el resultado dice «No has marcado hallazgos alterados…» y lista solo «Pendiente de explorar» (nunca lo que se ve normal por defecto). Parte de esto quedó en `e5e1fe9`; los últimos ajustes de resultado 0.2.2 y de la lista «Pendiente de explorar» estaban **sin commit** al cerrar esta actualización (73 tests en verde según NeuroUI; luego 68+ y e2e a 390 px).
+
+**3D a pantalla completa.** Neuro3D: ruta `#/visor`, overlay fijo que respeta safe-area, lesión encuadrada, 3 controles (Ampliar / Estructuras / Recentrar). Se cierra con Cerrar, Reducir, Esc y el botón atrás. Entrega sin commit primero; entró en `e5e1fe9`. **Bug en producción (iPhone Safari):** Jose no podía salir de pantalla completa (t51u). Neuro3D no reprodujo el fallo en el commit `e5e1fe9` con WebKit iPhone 15, pero cerró causas probables (pointerup + click de respaldo, `touch-action: manipulation`, z-index 1200, `closeVisor` fuerza la salida a los 350 ms si `history.back()` no hace nada, overlay con `inset:0` en vez de `100dvh`). Su prueba `viewer3d/scripts/visor-webkit.mjs` reportó 96 PASS / 0 FAIL en emulación Linux; el arreglo **sigue sin commit** y falta confirmación en el iPhone real de Jose. NeuroQA debe validarlo antes de republicar.
+
+**Figma.** NeuroDesign preparó las 4 pantallas móviles (390 px) como maqueta (`/workspace/neuroloc-figma/mock/screens.html` y capturas), pero **no pudo escribir en el archivo**: la cuenta de Jose está en el plan Starter y Figma cortó el acceso al llegar al cupo de llamadas MCP (20 lecturas/mes según la doc; las de escritura, en teoría, no cuentan, pero el corte ya estaba activo). Jose primero dijo que subiría el plan y que le avisaran para subir las pantallas; luego se negó a pagar y pidió una vía en el plan gratis. VP metió las 4 pantallas **como imágenes** en la página «Pantallas» del archivo [NeuroLoc — Sistema de diseño y pantallas](https://www.figma.com/design/v2MVjOOUUiacqOgVYTn6Nm/NeuroLoc-%E2%80%94-Sistema-de-dise%C3%B1o-y-pantallas?node-id=1-100) desde el navegador, tras el login de Jose; no gasta cupo MCP. Los 6 borradores antiguos no se tocaron. No son capas editables. Pendiente: sustituirlas por capas nativas cuando se renueve el cupo, con el mínimo de llamadas.
+
+**Atlas locales en el Mac.** La primera descarga a `~/Desktop/neuro-localizer/atlas` **falló en silencio**: el Mac se desconectó al lanzarla y no se comprobó. Se relanzó. El plan es ~**69 archivos / ~1,1 GB** desde las fuentes originales, con sha256. Los volúmenes se guardan en `.nii` / `.nii.gz` (p. ej. Liu `ArterialAtlas.nii`); Desikan es superficie `.gii` y BodyParts3D son mallas `.obj`. Los glb derivados de ONA exigieron `npm ci` en el pipeline. A las ~18:45, VP informó **689 MB de ~1,1 GB**, en BodyParts3D (penúltima fuente). En t55u Jose pidió revisar si ya había terminado (comprobación a cargo de VP en ese turno).
+
+### 12.3 Commits de esta franja (`e8628fa` → `e5e1fe9`)
+
+```
+e5e1fe9 v2: formulario simplificado (normal por defecto + No explorado), visor 3D ampliable a pantalla completa con 3 controles, motor con red de seguridad (ningún hallazgo anormal sin localización, defaults no discriminan), contrato 0.2.2
+e77c71f Neuro3D: encuadre automático de la lesión, panel de estructuras cerrado por defecto, corteza atenuada en lesiones de tronco/médula
+1a96c2c UI: lesiones medulares (spans) como localización más compatible, con leyenda y etiqueta
+620dfff Neuro3D: tronco y médula resaltados en la app (arterias ocultas y territorio translúcido en lesiones de tronco/médula), S3–S5, hashes del pipeline fijados
+6faa87e Snapshot integrado: motor (218 tests), tronco/médula y registro actualizados, workflow instala deps compartidas (Node 22)
+5c9f73e Publicar la app clínica ui/ en GitHub Pages + arreglos de UX (ayuda del visor, etiquetas, contadores)
+5cf60bd Neuro3D: pipeline reproducible desde atlas originales (fetch_raw.sh, build_all.sh, RAW_DIR, README con URLs y sha256)
+```
+
+Live de `e5e1fe9`: https://jerry-master.github.io/neuro-localizer/ (aún no incluye el arreglo de salida del visor ni los últimos ajustes de resultado 0.2.2 / «Pendiente de explorar»).
+
+### 12.4 NeuroQA y lección de orquestación
+
+Jose (t51u, t53u, t54u) pidió un tester que recorra la app en iPhone simulado **y en web**, y que **VP no teste** («create a tester bot, dont test yourself, you are the vicepresident»). VP creó **NeuroQA** (`d74b5dce-0857-427f-b917-fabc748b6e39`) a las 18:51 Europe/Madrid. Encargo: validar el arreglo de salida a pantalla completa en WebKit iPhone 15 y escritorio; terminar `ui/e2e/` (iPhone 15 WebKit, Pixel 7, Desktop Chrome, Desktop Safari); engancharla a `.github/workflows/pages.yml` para bloquear el deploy si falla; reportar bugs a los dueños. No commit. Al exportar esta carpeta, NeuroQA había empezado las dos vías y aún no había entregado el PASS.
+
+**Lección:** *VP must not test; delegate to NeuroQA.* El vicepresidente orquesta, publica y habla con Jose; las pruebas de producto las hace el bot tester, con evidencia, antes de cada publicación.
+
+### 12.5 Pendiente al cierre de esta actualización
+
+1. PASS de NeuroQA del arreglo de salida de `#/visor` (iPhone 15 + escritorio) y de la batería e2e; enganche al workflow; **entonces** VP comitea lo que sigue sin commit y republica.
+2. Sin commit en el árbol (no formar parte de un commit de solo `chats/`): arreglo iOS del visor, resultado 0.2.2 / «Pendiente de explorar», tests e2e, capturas QA, `visor-webkit.mjs`, etc.
+3. Familias de reglas detalladas (UNM, miopatía, …) y gestos extra del 3D (diferidos por presupuesto).
+4. Figma: capas editables cuando se renueve el cupo Starter; no subir de plan (Jose no paga).
+5. Verificar en el Mac que la descarga de atlas (~69 ficheros, ~1,1 GB) haya terminado y que los `.nii` / `.nii.gz` abran.
+6. Confirmación humana en el iPhone de Jose de que se sale de pantalla completa.

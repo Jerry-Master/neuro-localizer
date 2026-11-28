@@ -1,6 +1,6 @@
 # chats/ — documentación de la sesión multi-agente NeuroLoc
 
-Paquete para entender, auditar y **repetir** el trabajo del 2026-11-28 (Jose + VP + MedBot + NeuroAlgo + Neuro3D + NeuroUI + NeuroDesign).
+Paquete para entender, auditar y **repetir** el trabajo del 2026-11-28 (Jose + VP + MedBot + NeuroAlgo + Neuro3D + NeuroUI + NeuroDesign + NeuroQA).
 
 Todo el texto narrativo está en **español**. Las transcripts raw se conservan tal cual (con secretos redactados).
 
@@ -22,6 +22,7 @@ Todo el texto narrativo está en **español**. Las transcripts raw se conservan 
 - [agents/Neuro3D.md](./agents/Neuro3D.md)
 - [agents/NeuroUI.md](./agents/NeuroUI.md)
 - [agents/NeuroDesign.md](./agents/NeuroDesign.md)
+- [agents/NeuroQA.md](./agents/NeuroQA.md)
 
 ### Raw
 
@@ -34,7 +35,7 @@ Todo el texto narrativo está en **español**. Las transcripts raw se conservan 
 
 ## Limitaciones
 
-1. La transcript **completa** Jose↔VP no se pudo leer con `ReadTranscript`/`SearchTranscripts` desde el subagente de documentación (el id de VP resolvía a la sesión del executor). Se documenta con summary/reconstrucción + tráfico entre bots.
+1. La transcript **completa** Jose↔VP no se pudo leer con `ReadTranscript`/`SearchTranscripts` desde el subagente de documentación (el id de VP resolvía a la sesión del executor). Se documenta con summary/reconstrucción + tráfico entre bots. En la actualización de las ~18:55 se añadieron los turnos t32u–t55u (visibles en el parent) y las peticiones v2 anteriores, reconstruidas a partir de los briefs de VP en las transcripts de los bots.
 2. Subagentes `sand-subagent-*` no tienen carpeta propia; su trabajo aparece en la transcript del bot padre y en el working tree.
 3. Secretos (tokens `gh`, device codes, claim links, passwords, emails no públicos) están **redactados**.
 

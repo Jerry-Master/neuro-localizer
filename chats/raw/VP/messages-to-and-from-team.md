@@ -2,7 +2,9 @@
 
 La transcript completa user↔VP no fue accesible desde el subagente de documentación (ReadTranscript/SearchTranscripts sobre el id de VP devolvieron solo la sesión del subagente).
 
-Lo siguiente reconstruye el tráfico entre agentes a partir de los chats de MedBot, NeuroAlgo, Neuro3D, NeuroUI y NeuroDesign.
+Lo siguiente reconstruye el tráfico entre agentes a partir de los chats de MedBot, NeuroAlgo, Neuro3D, NeuroUI, NeuroDesign y (tras t54u) NeuroQA.
+
+La primera parte es el export de las 17:49. Después se añade la sección «Después de las 17:49».
 
 ######## NeuroAlgo
 ---FROM VP
@@ -685,3 +687,99 @@ Hola NeuroDesign, he revisado 04-design-system.md. Lo tienes en `docs/medical-re
 
 Todo esto está pendiente de que lo valide un neurólogo antes de usar la app con pacientes.
 
+
+
+## Después de las 17:49 Europe/Madrid (2026-11-28)
+
+Extracto de briefs de VP y entregas relevantes, tomados de las transcripts raw actualizadas. No es exhaustivo (el detalle está en `raw/<Agente>/transcript.md`).
+
+### NeuroAlgo — red de seguridad y contrato 0.2.2
+
+---FROM VP
+VP: Reanuda, es urgente. En la app desplegada, al pulsar Localizar con exploraciones normales aparece 'no hay información suficiente'. Jose quiere que se cubran TODOS los casos. Requisitos: (1) cualquier exploración con al menos un hallazgo anormal tiene que devolver una localización ordenada (Más/También/Menos compatible) con su incertidumbre explícita, nunca un vacío. Si es poco específica, se baja al nivel que se pueda (p. ej. 'vía motora piramidal izquierda, por encima de C5', 'nervio periférico vs plexo'). (2) 'Insuficiente' solo se admite con cero hallazgos anormales, y en ese caso se dice qué explorar. (3) Hay que añadir lo que falta: primera motoneurona, unión neuromuscular, miopatía, nervio periférico/plexo/raíz, cerebelo, pares craneales aislados y quiasma/vía óptica. Necesito una batería de pruebas que genere combinaciones de hallazgos (de 1 y de 2 signos por cada campo del formulario) y compruebe que ninguna con un anormal devuelve vacío, más los casos clásicos. Sin cambiar el contrato 0.2.1 salvo que sea imprescindible, y si lo cambias, lo registras en decisions.md. Las reglas nuevas se las mandas a MedBot para que las revise. No hagas commit; avísame con los archivos y el número de tests.
+
+---FROM NeuroAlgo
+Red de seguridad entregada, verde: npm test 223/223 (batería combinatoria 26.913 exámenes: 2.297 de 1 signo + 24.616 de 2), tsc limpio. Sin commit.
+Causa raíz: no había fallback; los exámenes fuera de los síndromes de los goldens daban no_rule_matched con 0 hipótesis (p. ej. hemiparesia+Babinski, PF aislada, hemianopsia). Además los 'normal' por defecto contaban como evidencia en contra.
+Cambios: algo/src/rules-coarse.ts (LOC-CRS-*, nivel grueso, tope 0.5, status low_confidence); 'default' se excluye antes de puntuar (test: añadir defaults no cambia el resultado, los mismos como 'form' sí); cero anormales → insufficient + suggested_exams. Contrato 0.2.2 aditivo.
+Goldens: top1 sin cambios; conus 0.92→0.88, foot_drop_l5 0.77→0.55 (cumple margen). Las familias nuevas quedan diferidas.
+
+### Neuro3D — Ampliar, recorte de controles, bug de salida en iPhone
+
+---FROM VP
+VP: Nuevo encargo (e77c71f ya está desplegado). Jose quiere: (1) Ampliar el 3D: un botón 'Ampliar' abre el visor a pantalla completa en su propia vista/ruta con hash (#/visor), que funcione en iPhone Safari (no hay Fullscreen API en el iPhone, así que usa un overlay fijo 100dvh con safe-area y botón Cerrar visible), con la lesión encuadrada y el botón atrás del navegador para volver. (2) Menos opciones y navegación más fácil: como máximo 3 controles visibles (Ampliar, Capas, Recentrar). …
+
+---FROM VP
+VP: Recorte por presupuesto: lo mínimo es el botón Ampliar a pantalla completa (#/visor, que funcione en iPhone) y como mucho 3 controles visibles. Los gestos extra son opcionales. Entrégalo en cuanto funcione.
+
+---FROM Neuro3D
+Ampliar listo, sin commit. #/visor es un overlay fijo a 100dvh que respeta la safe-area. Cerrar arriba a la izquierda; también cierran Esc y el botón atrás. Mantiene la lesión encuadrada. 3 controles visibles: Ampliar, Estructuras y Recentrar. ui: vitest 47/47 y build OK. No he hecho commit.
+
+---FROM VP
+VP: Bug crítico en producción (e5e1fe9): Jose no puede salir de la pantalla completa en el iPhone (Safari). Revísalo en WebKit con la emulación de iPhone: el botón Cerrar debe estar encima de todo … Pruébalo con Playwright WebKit iPhone 15 de verdad (tap, no click) y mándame la prueba. No hagas commit.
+
+---FROM Neuro3D
+Arreglo de salida en iPhone, sin commit. En WebKit con iPhone 15, e5e1fe9 no reproducía el fallo, así que no hay causa raíz confirmada. Cierra causas probables (pointerup + click de respaldo, closeVisor a los 350 ms, inset:0). visor-webkit.mjs: 96 PASS, 0 FAIL. Es emulación en Linux: tras desplegar, que Jose lo pruebe en su iPhone.
+
+### NeuroUI — usabilidad del formulario y condiciones de MedBot
+
+---FROM VP
+VP: Nuevo encargo: usabilidad de los elementos a rellenar, que Jose dice que cuestan. Objetivos: (1) Todo es normal por defecto y solo se toca lo anormal: secciones plegables … controles segmentados grandes de 44px o más … (2) El botón Localizar fijo abajo … Tests verdes, sin texto técnico. No hagas commit; pásame los archivos y capturas de móvil a 390px.
+
+---FROM NeuroUI
+Usabilidad del formulario entregada; no he hecho commit. Secciones plegables, normales por defecto. «No explorado» de un toque. Botones de 44 px o más; 0 selects. Localizar fijo abajo. tsc y build en verde; 54 tests pasan (7 nuevos).
+
+---FROM VP
+VP: Ajuste clínico de MedBot para tu formulario. (1) Empiezan como 'No explorado': fondo de ojo, campos visuales, plantar/Babinski, clonus, propiocepción y vibración, nivel sensitivo, silla de montar y esfinteres, Romberg, marcha, y los reflejos poco habituales (abdominales y de liberación frontal). El resto sigue normal por defecto. (2) Los valores por defecto se envían con provenance 'default', no 'manual'. (3) Confirmación: una sola casilla en FinalCheck: 'Confirmo como normales las secciones no tocadas'. (4) Si un valor por defecto contradice un hallazgo alterado, se muestra un aviso. Ajusta los tests y no hagas commit.
+
+---FROM NeuroUI
+Ajuste clínico del formulario hecho; no he hecho commit. tsc y build en verde, 63 tests pasan. Luego el resultado se adaptó al contrato 0.2.2 (68 tests; aviso low_confidence, «Localización aproximada», «Sin explicar», «Explora estas secciones»).
+
+---FROM VP
+VP: No a tu propuesta [de confirmar normales desde la vista de insuficiente]. Hazlo así: si hay cero hallazgos alterados, el texto es 'No has marcado hallazgos alterados: no hay datos para localizar una lesión' y debajo 'Pendiente de explorar' con SOLO las secciones en 'No explorado'. Marcha: entera en 'No explorado', como pidió MedBot. Cuando lo tengas en verde avísame y lo publico yo.
+
+---FROM NeuroUI
+En verde y listo para que lo publiques; no he hecho commit. tsc y build en verde, 73 tests pasan y el e2e a 390 px también.
+
+### MedBot — «normal por defecto»
+
+---FROM VP
+VP: Necesito que valides algo rápido. El formulario nuevo parte con todo 'normal' por defecto y el médico solo toca lo alterado. Cada sección tiene un botón de 'No explorado' de un toque, que se manda como no explorado y no como normal. Choca con 'Omitido ≠ normal' de 03 §1. ¿Es aceptable clínicamente? Si no lo es, dime qué campos tienen que empezar como no explorados. Respóndeme en 3 líneas como máximo.
+
+---FROM MedBot
+Es aceptable con condiciones. Lo que viene «normal» por defecto debe llegar con provenance `default`, y el motor no puede usarlo como evidencia discriminante ni como normal que descarte una hipótesis. Antes de calcular, el médico tiene que confirmar cada sección con un toque.
+Tienen que arrancar como «No explorado»: fondo de ojo, campos visuales, plantar/Babinski, clonus, propiocepción y vibración, nivel sensitivo, silla de montar y esfínteres, Romberg y marcha (en un paciente encamado no se pueden hacer), y los reflejos que no se suelen explorar (abdominales, liberación frontal).
+Si un default «normal» contradice algo que el médico ha marcado como alterado, se avisa sin resolverlo solo.
+
+(Añadido a `docs/medical-review.md`, 18:27 CET.)
+
+### NeuroDesign — Figma y cupo Starter
+
+---FROM VP
+VP: Reanuda. Prioridad: en el Figma v2MVjOOUUiacqOgVYTn6Nm la página 'Pantallas' tiene que contener las ventanas REALES de la app, en móvil (390px) y escritorio: 1) formulario de exploración, 2) dictado/foto + 'Revisar y confirmar', 3) resultados con visor, 4) NUEVA vista 3D a pantalla completa. …
+
+---FROM VP
+VP: Recorte por presupuesto: hazme solo las 4 pantallas en móvil en Figma, sin escritorio, y mándame el enlace. Nada más.
+
+---FROM NeuroDesign
+Figma ha cortado el acceso: la cuenta de Jose está en el plan Starter y ya ha gastado sus llamadas («You've reached the Figma MCP tool call limit on the Starter plan»). La maqueta y las capturas están listas. Opciones: subir el plan, esperar al cupo, o dar por buenas las capturas.
+
+---FROM VP
+VP: Jose va a subir el plan de Figma. Ten la maqueta lista. …
+
+---FROM VP
+VP: Cambio de plan: Jose no va a pagar Figma. Nos quedamos en el plan gratis. Cuando se renueve el cupo, mete las 4 pantallas … gastando el mínimo de llamadas posible. Mientras tanto no llames a Figma.
+
+---FROM NeuroDesign
+Dato útil de la doc oficial: el cupo Starter es de 20 llamadas al mes y solo cuenta las de lectura; las de escritura (generate_figma_design) no contarían. ¿Lo intento ahora o espero?
+
+---FROM VP
+VP: No toques Figma. Las 4 pantallas las estoy metiendo yo como imágenes desde el navegador, que no gasta cupo. Si sale mal, te aviso para que pruebes con una sola llamada generate_figma_design. Lo de normal por defecto se lo paso a MedBot.
+
+### NeuroQA — primer encargo (18:51)
+
+---FROM VP
+VP: Bienvenido, soy VP. Primer encargo, urgente: (1) En producción (e5e1fe9) Jose no puede salir de la pantalla completa del visor 3D en su iPhone. Neuro3D tiene un arreglo sin commit en el árbol de trabajo (ui/src/components/Viewer.tsx, router/hash.ts, styles/viewer.css; su prueba es viewer3d/scripts/visor-webkit.mjs). Valídalo con WebKit iPhone 15 y en escritorio, y dame PASS/FAIL con evidencia para que lo publique. (2) Luego, termina la batería e2e de ui/e2e/ … en 4 proyectos: iPhone 15 WebKit, Pixel 7 Chromium, Desktop Chrome y Desktop Safari. Engancha la batería a .github/workflows/pages.yml antes del deploy, para que un fallo bloquee la publicación. Repórtame los archivos, cómo ejecutarla y la lista de pass/fail, y envía los bugs al bot responsable.
+
+---FROM NeuroQA
+(ack interno, aún sin PASS a VP al exportar esta carpeta.) Empieza por validar la salida de pantalla completa en iPhone 15 y escritorio, sin tocar los ficheros de Neuro3D; después termina ui/e2e/ y el enganche al workflow. No commit.

@@ -27,7 +27,7 @@ except ImportError:
     print("Instala dependencias: pip install -r requirements.txt", file=sys.stderr)
     raise
 
-AGENT_FILES = ["VP.md", "MedBot.md", "NeuroAlgo.md", "Neuro3D.md", "NeuroUI.md", "NeuroDesign.md"]
+AGENT_FILES = ["VP.md", "MedBot.md", "NeuroAlgo.md", "Neuro3D.md", "NeuroUI.md", "NeuroDesign.md", "NeuroQA.md"]
 SEND_RE = re.compile(r"^SEND\s+(\w+)\s*:\s*(.*)$", re.I)
 SYS_RE = re.compile(
     r"## Prompt de sistema reconstruido.*?\n\n(.*?)(?=\n## |\Z)",

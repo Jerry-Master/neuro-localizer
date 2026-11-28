@@ -11,8 +11,9 @@ Este directorio permite recrear el trabajo multi-agente **(a)** en Grok Bot / Cu
 4. **Neuro3D** — idem.
 5. **NeuroUI** — idem.
 6. **NeuroDesign** — más tarde, cuando el listón de demo lo exija (tras el rechazo de la demo con debug).
+7. **NeuroQA** — cuando Jose pida un tester dedicado (t54u): no es VP quien prueba la app. Usar `chats/agents/NeuroQA.md`.
 
-Wire teammates: cada bot debe poder `SendToAgent` a VP, MedBot y a los pares técnicos. VP es quien habla con el usuario.
+Wire teammates: cada bot debe poder `SendToAgent` a VP, MedBot y a los pares técnicos. VP es quien habla con el usuario. NeuroQA reporta bugs a NeuroUI/Neuro3D/NeuroAlgo y el PASS/FAIL a VP.
 
 ### Mensajes iniciales del usuario (Jose), en orden lógico
 1. Definir NeuroLoc (examen solo; UI tres vías; atlas 3D; VP supervisa; MedBot médico no técnico).
@@ -24,6 +25,8 @@ Wire teammates: cada bot debe poder `SendToAgent` a VP, MedBot y a los pares té
 7. (Tras demo debug) Listón clínico + bot de diseño.
 8. Atlas locales en Desktop/`atlas/` + scripts reproducibles en repo.
 9. Documentar en `chats/`.
+10. (v2) Cubrir todos los casos (nunca «información insuficiente» si hay un hallazgo anormal); 3D ampliable; formulario usable; pantallas en Figma.
+11. Crear un bot tester (NeuroQA) y no dejar que VP teste.
 
 Textos reconstruidos: `raw/VP/jose-mensajes-reconstruidos.md`.
 
@@ -39,6 +42,7 @@ Ver `raw/VP/messages-to-and-from-team.md`. El primero típico:
 - Mensajes cortos; specs en disco.
 - Debug UI solo `?debug=1`.
 - Jose no ve demos hasta que VP revise capturas.
+- **VP no testa**; delega en NeuroQA. No publicar sin PASS de NeuroQA (y, cuando esté enganchada, la batería debe bloquear el workflow de Pages).
 
 ## b) Con modelos abiertos (Qwen / DeepSeek / vLLM / Ollama)
 
@@ -53,12 +57,14 @@ Cargar el bloque **«Prompt de sistema reconstruido»** de cada fichero en `chat
 | Neuro3D | 64k–128k | 32B–72B code + visión si hay capturas |
 | NeuroUI | 32k–64k | 32B code |
 | NeuroDesign | 32k | 14B–32B |
+| NeuroQA | 32k–64k | 32B code (Playwright/e2e) |
 
 ### Herramientas mínimas por agente
 - **Todos:** leer/escribir ficheros bajo el repo workspace; buscar en el repo.
 - **NeuroAlgo / Neuro3D / NeuroUI:** shell (`npm test`, `tsc`, pipelines).
 - **Neuro3D / investigación:** web fetch.
-- **VP:** shell + `git` + mensajería al bus.
+- **NeuroQA:** shell + Playwright (WebKit iPhone 15, Pixel 7, Desktop Chrome/Safari); no modifica código de producto.
+- **VP:** shell + `git` + mensajería al bus. No ejecuta las pruebas de producto: las pide a NeuroQA.
 - **Nadie excepto VP (o un humano):** `git push` a remoto con credenciales.
 
 ### Bus de mensajes

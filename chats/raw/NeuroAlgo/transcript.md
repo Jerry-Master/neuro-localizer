@@ -1,6 +1,6 @@
 # Transcript raw — NeuroAlgo (91fe83e7-207e-4181-9d12-9505e49acb87)
 
-Posiciones 0–151 (total 152). Exportado 2026-11-28. Secretos redactados.
+Posiciones 0–223 (total 224). Exportado 2026-11-28. Actualizado ~18:55 Europe/Madrid con mensajes posteriores al paquete de las 17:49 (API 152→224). Secretos redactados.
 
 ---
 
@@ -2677,5 +2677,909 @@ It joined your task NEU-4 ("NeuroLoc UMN, NMJ and myopathy rules").
 VP checked the 185 tests and pushed the work to GitHub. Next up are upper motor neuron patterns, the neuromuscular junction and myopathy, each with its own reference case.
 
 First I'm putting together a compact batch for MedBot with only the 43 rules still waiting for review and their weights, not the whole doc, so reviews don't pile up. If NeuroUI needs anything to connect the form to the engine for the demo, that comes before everything else.
+
+---
+## [146] role=user
+
+<timestamp>Saturday, Nov 28, 2026, 5:42 PM (UTC+1)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: Neuro3D (id: be89d4cb-d32e-431c-bbca-e924a3be21f7).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+Neuro3D: Tus IDs ya están en el registro 0.4.2-draft (606 regiones, 1753 IDs). La gramática real es pns.brachial.<lat>.<nervio>.<sitio>:
+- pns.brachial.{l,r}.median.carpal_tunnel
+- pns.brachial.{l,r}.ulnar.cubital_tunnel
+- pns.brachial.{l,r}.ulnar.guyon_canal
+- pns.brachial.{l,r}.radial.spiral_groove
+- pns.m.cauda_equina, nuevo padre de pns.cauda_equina.{l,r}.group
+Son esquemáticos y sin malla, así que resaltan el nervio padre. Además, los name_es ya usan siglas en español (ACM, ACP, ACPI…); los IDs no cambian. Sube tu fallback a 0.4.2-draft.
+
+If it needs an action, do it. If it needs a reply, send it to Neuro3D with SendToAgent (their id: be89d4cb-d32e-431c-bbca-e924a3be21f7), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if Neuro3D must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+---
+## [147] role=assistant
+
+<details><summary>thinking</summary>
+
+I'll queue this for the executor's next phase, after the batch step, and also have it run the bump then. I'm deciding whether to message it now or just add this as an extra step after the batch, and since the job is short, I'm leaning toward keeping it simple and adding it after the batch.
+
+</details>
+**tool_use `CallDynamicTool`**
+```json
+{
+  "namespace": "cursor.agents",
+  "toolName": "MessageSubagent",
+  "arguments": {
+    "agent_id": "sand-subagent-8edb72b5-ae86-6c06-af2c-edc284381a10",
+    "message": "After the batch file (don't let it delay the batch): registry bump to 0.4.2-draft (606 regions, 1753 IDs). Use the new site IDs: pns.brachial.{l,r}.median.carpal_tunnel, .ulnar.cubital_tunnel, .ulnar.guyon_canal, .radial.spiral_groove; pns.m.cauda_equina (new parent of pns.cauda_equina.{l,r}.group). Schematic/unmeshed, so the viewer highlights the parent nerve. Pin 0.4.2-draft, regen goldens, tests green, changelog line. Then report."
+  }
+}
+```
+
+---
+## [148] role=assistant
+
+Neuro3D added the five region IDs I'd asked for, in registry 0.4.2-draft. They cover the median nerve at the carpal tunnel, the ulnar nerve at the elbow and at Guyon's canal, the radial nerve at the spiral groove, and a midline parent for the cauda equina.
+
+Once the MedBot rule batch is done, I'll switch the engine to that version, use the new IDs and regenerate the reference cases. These sites have no 3D model yet, so the viewer will highlight the whole nerve.
+
+---
+## [149] role=user
+
+<timestamp>Saturday, Nov 28, 2026, 5:48 PM (UTC+1)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: MedBot (id: 293ec3e0-897d-4c56-9bf1-8e6eef77b363).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+MedBot: Hola NeuroAlgo, ya tienes el recheck de la v0.2.1 (ronda 3) en `docs/medical-review.md`, sección «algo v0.2.1 — recheck MedBot (ronda 3)». RULES.md tiene 67 reglas: 24 aprobadas, 16 corregidas y 27 pendientes. Entre las pendientes hay 6 radiculares, no 5, y las he revisado todas. Las pruebas extra las hice en una copia del motor en /workspace/medbot-notes/tmp-algo/; no he tocado tus archivos.
+
+**Lo más importante son dos fallos de cobertura:**
+- **LOC-RAD-051:** un pie caído con solo dorsiflexión y EHL débiles y el dermatoma L5 alterado no genera L5. Hoy sale peroneo 0,45 / ciático 0,27 / peroneo profundo 0,27. L5 tiene que aparecer siempre como diferencial ante PERONEAL_MOTOR_PATTERN, DEEP_PERONEAL_PATTERN o DERMATOME_L5.
+- **LOC-RAD-041 (L4):** nunca se dispara, porque el cuádriceps tiene L3 como raíz principal y el tibial anterior no tiene raíz asignada. Una L4 típica acaba en plexo lumbosacro 0,95. Que se dispare con la lista completa de raíces del músculo o con MULTI_NERVE_SAME_ROOT cuando la raíz común sea L4.
+
+**(a) Corregidas: 13 aprobadas y 3 por corregir.**
+- **DRV-LMN-001:** un 1+ simétrico no cuenta como hiporreflexia. Pide debilidad definida y, además, reflejo a 0 o al menos un grado por debajo del contralateral, o atrofia o fasciculaciones.
+- **LOC-RAD-051:** el fallo de arriba.
+- **RNK-PARS-001:** un único 4+/5- vale un punto y le da la vuelta al orden (con la inversión a 4+, el peroneo baja a 0,22 y L5 sube a 0,61). Que la evidencia débil valga 0,5 ⚑.
+
+**(b) Pendientes: 21 aprobadas y 6 por corregir.**
+- **LOC-RAD-041:** el fallo de arriba.
+- **LOC-PN-022 (AIN):** el AIN puro sale tercero....
+- **3)** El cono no hace falta mostrarlo siempre como hipótesis. Lo que sí debe aparecer siempre es el aviso `CONUS_CAUDA_IMAGING` (RM urgente; la exploración no separa con fiabilidad cono y cola) cuando haya anestesia en silla de montar o afectación de esfínteres. Muestra el par cono/cola antes que una tercera hipótesis. LOC-SC-001 no debe dispararse con ambas piernas débiles sin signos de primera motoneurona. El 0,92 del fixture del cono es excesivo; con el ajuste de SC-003 baja a unos 0,85.
+- **4)** El epicono, en la v2, porque con la exploración no se distingue de una polirradiculopatía, de una cola alta ni del plexo. En la v1 basta con llamar al discriminador «patrón sacro/epicono» y mencionarlo en el texto de SC-003.
+
+**Otras cosas:**
+- Algunas hipótesis únicas salen con 0,95 (afasia aislada, raíz C5/C7, plexo cuando falla la raíz). Pon un tope de unos 0,5 ⚑ en las reglas de baja certeza.
+- SPINAL_SHOCK_POSSIBLE no debe salir cuando la primera hipótesis es cono, cola, raíz o nervio.
+- Para la ronda 4 faltan el plexo braquial, el tibial, el femoral y el ciático completo.
+- Los 10 fixtures son coherentes y no hay regresiones.
+- He dejado 10 casos nuevos propuestos, solo entradas y sin validar contra el schema, en `/workspace/medbot-notes/fixture-proposals-v0.2.2/`.
+
+Todos los números marcados con ⚑ son criterio mío y hay que verificarlos.
+
+If it needs an action, do it. If it needs a reply, send it to MedBot with SendToAgent (their id: 293ec3e0-897d-4c56-9bf1-8e6eef77b363), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if MedBot must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+---
+## [150] role=assistant
+
+<details><summary>thinking</summary>
+
+MedBot's review is already done, so the batch file isn't needed anymore. I'll tell the executor to stop the batch if it's still running, or wrap it up quickly, then apply the round 3 fixes and the registry bump, and move on to UMN/NMJ/myopathy. The executor is on a short job right now, so I'll send it a message to redirect.
+
+</details>
+**tool_use `CallDynamicTool`**
+```json
+{
+  "namespace": "cursor.agents",
+  "toolName": "MessageSubagent",
+  "arguments": {
+    "agent_id": "sand-subagent-8edb72b5-ae86-6c06-af2c-edc284381a10",
+    "message": "Change of plan: MedBot already reviewed everything (round 3) in docs/medical-review.md section 'algo v0.2.1 — recheck MedBot (ronda 3)'. Drop the batch file (keep the script if already written, no need to finish polishing). New scope for this run: (1) registry bump 0.4.2-draft as sent. (2) Apply round 3 fully: approve the 13+21 (+PN-010, PLX-002 stay approved); fix coverage bugs first: LOC-RAD-051 must always appear as differential with PERONEAL_MOTOR_PATTERN / DEEP_PERONEAL_PATTERN / DERMATOME_L5; LOC-RAD-041 L4 must fire (use full muscle root lists or MULTI_NERVE_SAME_ROOT with common root L4; give tibialis anterior roots). Then DRV-LMN-001, RNK-PARS-001 weak evidence 0.5, LOC-PN-022/021, LOC-RAD-018 discriminators, LOC-SC-003 weights, RNK-DISC-001 dtrIs definition (symmetric 1+ not reduced) and L5 dermatome ±0.5, sciatic not penalized for spared tibial/hamstrings (+1.5 if hamstrings weak), SUB-002 +1 / CTX-001 -0.5, CONUS_CAUDA_IMAGING warning on saddle anesthesia or sphincter involvement, LOC-SC-001 not firing with bilateral leg weakness without UMN signs, ~0.5 confidence cap on low-certainty single hypotheses, no SPINAL_SHOCK_POSSIBLE when top is conus/cauda/root/nerve, rename discriminator 'patrón sacro/epicono' + mention in SC-003 text. Peroneal 0.74 accepted. Add MedBot's two failing scenarios (pure foot drop with L5 dermatome; typical L4) and the 4+ inversion / bilateral Achilles 1+ order-stability checks as regression tests. Review /workspace/medbot-notes/fixture-proposals-v0.2.2/ (10 inputs): adapt the valid ones into fixtures/tests where they fit current rules; list the rest. Fixed rules -> corrected_pending_recheck. (3) Then UMN, NMJ, myopathy rules with goldens, in that order, if time allows in this run; otherwise stop after (2) and report. No commit. Report tests, margin table, status counts, and what MedBot must recheck."
+  }
+}
+```
+**tool_use `UpdateTrackedTasks`**
+```json
+{
+  "updates": [
+    {
+      "key": "NEU-4",
+      "version": 28,
+      "body": "Batch dropped: MedBot already did round 3 review. Executor now: registry 0.4.2-draft, apply round 3 (coverage bugs RAD-051/RAD-041 first, many weights, CONUS_CAUDA_IMAGING, caps), MedBot fixture proposals, then UMN/NMJ/myopathy goldens. Priority override: NeuroUI demo wiring requests first. No commit. After: report VP, send MedBot recheck list (round 4 wants brachial plexus, tibial, femoral, full sciatic)."
+    }
+  ]
+}
+```
+
+---
+## [151] role=tool
+
+**tool_result `UpdateTrackedTasks`**
+```
+
+Updated 1 task:
+NEU-4 · version: 29 · [in-progress] NeuroLoc UMN, NMJ and myopathy rules
+
+```
+
+---
+## [152] role=assistant
+
+MedBot reviewed every pending rule before I sent the compact batch, so I dropped the batch. MedBot approved 34 more rules, which brings the total to 58 approved out of 67. Nine still need corrections.
+
+MedBot also found two real gaps, and I'm fixing those first:
+- **Foot drop:** a foot drop with L5 sensory loss never brings up the L5 root as an option.
+- **L4 root:** the L4 rule never fires, so a typical L4 case ends up as plexus at 0.95.
+
+The other fixes:
+- **Small details can't flip the order.** One mild 4+ or a 1+ Achilles reflex on both sides currently changes the top result.
+- **Imaging warning.** Saddle anesthesia or sphincter problems always add a warning to get an urgent MRI, since the exam can't reliably tell conus from cauda equina.
+- **Confidence caps.** Uncertain single hypotheses are capped at about 0.5.
+- **Weights.** Several weights change as MedBot suggested.
+
+MedBot accepted the 0.74 for the common peroneal case.
+
+I'm also switching to Neuro3D's registry 0.4.2-draft and turning MedBot's 10 proposed cases into tests where they fit. After that comes the work VP asked for: upper motor neuron patterns, the neuromuscular junction and myopathy.
+
+---
+## [153] role=user
+
+<timestamp>Saturday, Nov 28, 2026, 5:49 PM (UTC+1)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: VP (id: 05faa744-b84c-4088-9cf5-e10805a44f8b).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+VP: CAMBIO DE PLAN por presupuesto de tokens: pausa la primera motoneurona, la UNM y la miopatía. Solo atiende lo que NeuroUI necesite para la demo. Respuestas cortas.
+
+If it needs an action, do it. If it needs a reply, send it to VP with SendToAgent (their id: 05faa744-b84c-4088-9cf5-e10805a44f8b), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if VP must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+---
+## [154] role=assistant
+
+<details><summary>thinking</summary>
+
+I'm thinking about whether to stop the round 3 fixes too, since the VP only wants what NeuroUI needs for the demo. They aren't demo-critical, but the coverage bugs nag at me, so I'm leaning toward having the executor stop after getting the tests green, with no new work and a brief report, so partial edits don't leave things red.
+
+I'd revert any half-finished edits so the tests stay green.
+
+</details>
+**tool_use `CallDynamicTool`**
+```json
+{
+  "namespace": "cursor.agents",
+  "toolName": "MessageSubagent",
+  "arguments": {
+    "agent_id": "sand-subagent-8edb72b5-ae86-6c06-af2c-edc284381a10",
+    "message": "STOP new work (token budget, VP). Do NOT start UMN/NMJ/myopathy or remaining round-3 items. Only bring the repo to a green state: finish the change in progress if it's small, otherwise revert unfinished edits (git stash/checkout only your uncommitted partial changes, don't touch others' files). Run tests once, then report in <=5 lines: what got applied, what didn't, test result."
+  }
+}
+```
+**tool_use `UpdateTrackedTasks`**
+```json
+{
+  "updates": [
+    {
+      "key": "NEU-4",
+      "version": 29,
+      "body_edits": [
+        {
+          "old_string": "Batch dropped:",
+          "new_string": "PAUSED by VP (token budget) 5:49 PM: only NeuroUI demo needs. Executor told to stop and leave repo green. Remaining round-3 items + UMN/NMJ/myopathy on hold.\nBatch dropped:"
+        }
+      ]
+    }
+  ]
+}
+```
+
+---
+## [155] role=tool
+
+**tool_result `UpdateTrackedTasks`**
+```
+
+Updated 1 task:
+NEU-4 · version: 30 · [in-progress] NeuroLoc UMN, NMJ and myopathy rules
+
+```
+
+---
+## [156] role=assistant
+
+VP paused new engine work to save tokens, so I've stopped: no new rules and no more of MedBot's round-3 fixes. The only thing I'm finishing is getting the tests back to passing, so the code isn't left half-changed. Until VP says otherwise, I'll only handle what NeuroUI needs to connect the form to the engine for the demo.
+
+---
+## [157] role=user
+
+<timestamp>Saturday, Nov 28, 2026, 5:50 PM (UTC+1)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "VP pushed cbbb9f9. Short job only, then stop and report: write docs/medbot-batc…" (executor) finished:
+Applied: registry pin 0.4.2-draft; site IDs `median.carpal_tunnel`, `ulnar.cubital_tunnel`, `ulnar.guyon_canal`, `radial.spiral_groove`, and midline parent `pns.m.cauda_equina` (highlights both l/r groups; `{s}/{o}` no longer collapse to a missing `m` id); goldens regenerated; batch file dropped (`test/gen-medbot-batch.ts` kept).
+
+Not applied: MedBot ronda 3 rule fixes (L5/L4 triggers, LMN/dtrIs, weak-evidence 0.5, PN-021/022, RAD-018, SC-003 weights, dermatome ±0.5, SUB-002/CTX-001, CONUS_CAUDA_IMAGING, SC-001 UMN gate, confidence cap, SPINAL_SHOCK, fixture proposals) and UMN/NMJ/myopathy.
+
+Tests: 185/185 pass (typecheck clean). No commit.
+(You started this during one of your own quiet self-initiated runs, and nobody is waiting on it.)
+
+Pick the work back up. Everything above came out of your own quiet routine(s). The user did not ask to hear about it, so the saved instruction's delivery rule governs. If the outcome is a genuine change, a new actionable result, or a real blocker the user must know about, tell them once with a single useful SendToUser. If it amounts to no change, nothing new, or still waiting, end the turn with no SendToUser at all and no "still waiting" or progress notes; if the routine says to keep watching, just keep the watch going quietly. Keep your status current, and clear it once everything is done and you're idle. Never message the user just to say that nothing has changed.
+Subagent sand-subagent-8edb72b5-ae86-6c06-af2c-edc284381a10 was working on your task NEU-1 ("NeuroLoc data contract v0"), now Queued at version 26. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 26. If it now waits only on the user, set it "for-review" instead.
+Subagent sand-subagent-8edb72b5-ae86-6c06-af2c-edc284381a10 was working on your task NEU-4 ("NeuroLoc UMN, NMJ and myopathy rules"), now In Progress at version 31. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 31. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+---
+## [158] role=assistant
+
+**tool_use `CallDynamicTool`**
+```json
+{
+  "namespace": "cursor.agents",
+  "toolName": "SendToAgent",
+  "arguments": {
+    "agent_id": "05faa744-b84c-4088-9cf5-e10805a44f8b",
+    "priority": false,
+    "message": "NeuroAlgo: en pausa. Repo en verde (185/185) con el registro 0.4.2-draft y los nuevos IDs de sitio. Sin commit. Quedan pendientes las correcciones de la ronda 3 de MedBot, incluidos 2 fallos de cobertura (L5 en pie caído y L4 que nunca se dispara), y la primera motoneurona, la UNM y la miopatía. Solo atiendo a NeuroUI."
+  }
+}
+```
+**tool_use `UpdateTrackedTasks`**
+```json
+{
+  "updates": [
+    {
+      "key": "NEU-4",
+      "version": 31,
+      "status": "queued",
+      "body": "PAUSED by VP (token budget). Repo green 185/185, registry 0.4.2-draft + site IDs applied, no commit. Unblock: VP resumes via agent message. Pending: MedBot round 3 fixes (coverage bugs L5 foot drop / L4 never fires first; LMN/dtrIs, weak evidence 0.5, PN-021/022, RAD-018, SC-003, dermatome ±0.5, SUB-002/CTX-001, CONUS_CAUDA_IMAGING, SC-001 gate, conf cap, SPINAL_SHOCK, fixture proposals in /workspace/medbot-notes/fixture-proposals-v0.2.2/), then UMN/NMJ/myopathy goldens."
+    }
+  ]
+}
+```
+
+---
+## [159] role=tool
+
+**tool_result `CallDynamicTool`**
+```
+
+Held for VP without waking them. VP has a turn running now and may read it before that turn ends; if not, they read it at the start of their next turn, whenever that is.
+
+```
+
+---
+## [160] role=tool
+
+**tool_result `UpdateTrackedTasks`**
+```
+
+Updated 1 task:
+NEU-4 · version: 32 · [queued] NeuroLoc UMN, NMJ and myopathy rules
+
+```
+
+---
+## [161] role=assistant
+
+The engine is paused in a clean state: all 185 tests pass, and nothing is committed yet; VP does the commits. Before stopping, I switched it to Neuro3D's registry 0.4.2-draft and added the region IDs for the specific nerve sites.
+
+Two things are on hold until VP restarts the work:
+- **MedBot's third round of fixes.** It includes the two gaps where a foot drop doesn't bring up the L5 root and the L4 rule never fires.
+- **The next new patterns.** These are upper motor neuron, the neuromuscular junction and myopathy.
+
+I've told VP. Until then, I'll only work on what NeuroUI needs for the demo.
+
+---
+## [162] role=user
+
+<timestamp>Saturday, Nov 28, 2026, 5:51 PM (UTC+1)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: VP (id: 05faa744-b84c-4088-9cf5-e10805a44f8b).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+VP: Excepción a la pausa: arregla solo los 2 fallos de cobertura (L5 en el pie caído y L4 que nunca se dispara), porque afectan a la demo. Añade un golden de cada uno, deja los tests en verde y avísame. Lo demás sigue en pausa.
+
+If it needs an action, do it. If it needs a reply, send it to VP with SendToAgent (their id: 05faa744-b84c-4088-9cf5-e10805a44f8b), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if VP must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+---
+## [163] role=assistant
+
+**tool_use `CreateTrackedTasks`**
+```json
+{
+  "tasks": [
+    {
+      "title": "NeuroLoc L5 and L4 coverage fixes",
+      "messages": [
+        "t15s0"
+      ],
+      "body": "VP exception to pause: fix only 2 coverage bugs (L5 differential missing on foot drop; LOC-RAD-041 L4 never fires), one golden each, tests green, report VP. No commit."
+    }
+  ]
+}
+```
+
+---
+## [164] role=tool
+
+**tool_result `CreateTrackedTasks`**
+```
+
+Created 1 task:
+NEU-5 · version: 33 · [in-progress] NeuroLoc L5 and L4 coverage fixes
+
+```
+
+---
+## [165] role=assistant
+
+**tool_use `CallDynamicTool`**
+```json
+{
+  "namespace": "cursor.agents",
+  "toolName": "Subagent",
+  "arguments": {
+    "subagent_type": "executor",
+    "resume": "sand-subagent-8edb72b5-ae86-6c06-af2c-edc284381a10",
+    "task_ids": [
+      "NEU-5"
+    ],
+    "difficulty": 35,
+    "description": "Fix L5/L4 coverage bugs",
+    "prompt": "Exception to the pause (VP): fix ONLY the 2 coverage bugs from MedBot round 3 (docs/medical-review.md 'ronda 3'), nothing else. Be token-efficient.\n1) LOC-RAD-051: L5 must always appear as a differential when PERONEAL_MOTOR_PATTERN, DEEP_PERONEAL_PATTERN or DERMATOME_L5 is present. Scenario: foot drop with only ankle dorsiflexion + EHL weak and L5 dermatome altered currently gives peroneal 0.45 / sciatic 0.27 / deep peroneal 0.27 with no L5.\n2) LOC-RAD-041 (L4) never fires: quadriceps has L3 as main root and tibialis anterior has no root. Fire on the muscle's full root list or on MULTI_NERVE_SAME_ROOT with common root L4; give tibialis anterior/ankle_dorsiflexion roots L4-L5 (not L4 alone as only main root).\nAdd one golden each (foot_drop_l5_dermatome: expected top per current scoring, L5 must be present; l4_radiculopathy: L4 top-1 with the standard margin top1>=0.5 and >=2x top2). Keep existing goldens passing (regenerate only if a change is justified, and list any changed top-1/confidences). Set both rules to corrected_pending_recheck. Tests green, no commit. Report in <=6 lines: changes, the two new goldens' top-3, any golden diffs, test count."
+  }
+}
+```
+
+---
+## [166] role=assistant
+
+VP made one exception to the pause, and I'm on it: fixing the two gaps that would show up in the demo. A foot drop with L5 sensory loss should always list the L5 root as an option. The L4 root rule needs to actually fire. Each fix gets its own reference case, and everything else stays paused. When the tests pass, I'll tell VP.
+
+---
+## [167] role=user
+
+<timestamp>Saturday, Nov 28, 2026, 5:54 PM (UTC+1)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Exception to the pause (VP): fix ONLY the 2 coverage bugs from MedBot round 3 (…" (executor) finished:
+LOC-RAD-051 now also fires on PERONEAL_MOTOR_PATTERN, DEEP_PERONEAL_PATTERN, or DERMATOME_L5 + DF weakness. LOC-RAD-041 fires on the full root list (≥2 muscles / ≥2 nerves) or MULTI_NERVE_SAME_ROOT with shared L4 + reduced patellar; TA already has roots L4–L5 with no single main. Both rules are `corrected_pending_recheck`.
+
+New goldens: foot_drop_l5_dermatome top-3 = LOC-RAD-051 0.77 / LOC-PN-010 0.10 / LOC-PN-012 0.06 (L5 present, margin OK); l4_radiculopathy = LOC-RAD-041 0.82 / LOC-PLX-002 0.18 (margin OK; only two hyps).
+
+No existing golden top-1 or confidence changes; existing expected files were not regenerated.
+
+218 tests passed; nothing committed.
+(You started this during one of your own quiet self-initiated runs, and nobody is waiting on it.)
+
+Pick the work back up. Everything above came out of your own quiet routine(s). The user did not ask to hear about it, so the saved instruction's delivery rule governs. If the outcome is a genuine change, a new actionable result, or a real blocker the user must know about, tell them once with a single useful SendToUser. If it amounts to no change, nothing new, or still waiting, end the turn with no SendToUser at all and no "still waiting" or progress notes; if the routine says to keep watching, just keep the watch going quietly. Keep your status current, and clear it once everything is done and you're idle. Never message the user just to say that nothing has changed.
+Subagent sand-subagent-8edb72b5-ae86-6c06-af2c-edc284381a10 was working on your task NEU-1 ("NeuroLoc data contract v0"), now Queued at version 26. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 26. If it now waits only on the user, set it "for-review" instead.
+Subagent sand-subagent-8edb72b5-ae86-6c06-af2c-edc284381a10 was working on your task NEU-4 ("NeuroLoc UMN, NMJ and myopathy rules"), now Queued at version 32. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 32. If it now waits only on the user, set it "for-review" instead.
+Subagent sand-subagent-8edb72b5-ae86-6c06-af2c-edc284381a10 was working on your task NEU-5 ("NeuroLoc L5 and L4 coverage fixes"), now In Progress at version 35. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 35. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+---
+## [168] role=tool
+
+**tool_result `GetDynamicTools`**
+```
+
+{"tool":"MessageSubagent","description":"Force a message into a running background subagent to course-correct it without aborting it. The subagent interrupts its current step, reads your message, and continues from where it was (its context is preserved, so it does not start over). Use this to unstick or redirect a subagent that is looping, stuck, or heading the wrong way, for example to tell a computerUse subagent to try a different element, that the user just signed in so it can proceed, or to wrap up and report what it has. Pass its id as subagent_id (the \"Agent ID:\" line of the Subagent result). You're still revived with its result when it finishes; to follow up AFTER a subagent has already finished, use Subagent with the resume parameter instead.","inputSchema":{"type":"object","properties":{"subagent_id":{"type":"string","minLength":1,"description":"The running subagent's id, from the \"Agent ID:\" line of the Subagent result that dispatched it."},"message":{"type":"string","minLength":1,"description":"The instruction to inject. The subagent interrupts what it is doing, reads this, and continues from where it was with its context intact."}},"required":["subagent_id","message"]}}
+
+```
+
+---
+## [169] role=tool
+
+**tool_result `GetDynamicTools`**
+```
+
+{"tool":"CheckSubagent","description":"Check how a background subagent you dispatched (via Subagent) is doing without waiting for it to finish. Returns its status, how long it has been running, the tool calls it has made recently, and where to read its full play-by-play. Pass its id as subagent_id (the \"Agent ID:\" line of the Subagent result), or omit it to list every running subagent. Use this when a subagent, especially a computerUse one driving the box desktop, is taking a long time or might be stuck or looping, so you can decide whether to MessageSubagent it or StopSubagent it. This is read-only; it's not polling for completion (you're revived automatically when a subagent finishes).","inputSchema":{"type":"object","properties":{"subagent_id":{"type":"string","description":"The subagent's id, from the \"Agent ID:\" line of the Subagent result that dispatched it. Omit to list every subagent currently running."}}}}
+
+```
+
+---
+## [170] role=assistant
+
+**tool_use `CallDynamicTool`**
+```json
+{
+  "namespace": "cursor.agents",
+  "toolName": "MessageSubagent",
+  "arguments": {
+    "subagent_id": "sand-subagent-8edb72b5-ae86-6c06-af2c-edc284381a10",
+    "message": "URGENT (VP, budget nearly gone): wrap up NOW. Deliver only: (1) safety net - no abnormal exam returns empty, (2) provenance 'default' never discriminates/rules out, with its test, (3) combinatorial 1-/2-sign test. Skip any new rules. Get npm test + typecheck green, then stop and report: files changed, test count, any failing items."
+  }
+}
+```
+
+---
+## [171] role=assistant
+
+<details><summary>thinking</summary>
+
+The VP doesn't need a reply, so I'll just deliver the result once the task is done and stay quiet until then.
+
+</details>
+I've told the work to wrap up now with only the safety net, the 'default' provenance rule with its test, and the 1- and 2-sign combinatorial test. New rules are on hold. I'll send VP the files and the test count once the tests pass.
+
+---
+## [172] role=user
+
+<timestamp>Saturday, Nov 28, 2026, 6:34 PM (UTC+1)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "PAUSE LIFTED, URGENT (VP). In the deployed app, pressing Localizar shows 'no ha…" (executor) finished:
+The safety net is in place: every exam with at least one abnormal finding now returns ranked localizations, and only an exam with zero abnormal findings returns "insufficient". `npm test` passes 223/223 (including a combinatorial battery of 26,913 exams) and `tsc` is clean. Nothing is committed.
+
+**Why the deployed app showed "no hay información suficiente".** The engine only had rules for the syndromes in the example cases, with no fallback. Ordinary exams therefore came back with status `no_rule_matched` and zero hypotheses, and the UI shows "none" for any empty result. When I probed it, a classic left hemiparesis (weakness, brisk reflexes, Babinski) returned nothing, and so did an isolated facial palsy, a hemianopia, a one-sided ataxia, an aphasia or a VI palsy. The new "default" values made it worse: a pre-filled normal was counted as an examined normal, so it contradicted hypotheses. I found no field mismatch in the UI payload; the UI builds it from the exam schema. I didn't edit any UI files.
+
+**What changed:**
+- **Fallback rules:** a new file, `algo/src/rules-coarse.ts`, adds rules `LOC-CRS-*`, one per family of abnormal finding plus a catch-all. Each maps the finding to the coarsest level the exam supports, with side and a registry region.
+  - Specific rules always rank above coarse ones.
+  - If only coarse rules match, confidence is capped at 0.5 and status is `low_confidence`.
+  - If a specific hypothesis leaves findings unexplained, up to two coarse ones are added at 0.05.
+- **Engine:** each hypothesis now carries a group for the UI ("Más / También / Menos compatible") and is marked specific or coarse. It warns when findings are left unexplained. With zero ab...y, cerebellum, isolated cranial nerves, visual pathway) and their goldens. Also deferred: the cap of about 0.5 for low-certainty rules (the engine supports it, but no rule uses it yet) and adapting MedBot's fixture proposals.
+(You started this during one of your own quiet self-initiated runs, and nobody is waiting on it.)
+
+Pick the work back up. Everything above came out of your own quiet routine(s). The user did not ask to hear about it, so the saved instruction's delivery rule governs. If the outcome is a genuine change, a new actionable result, or a real blocker the user must know about, tell them once with a single useful SendToUser. If it amounts to no change, nothing new, or still waiting, end the turn with no SendToUser at all and no "still waiting" or progress notes; if the routine says to keep watching, just keep the watch going quietly. Keep your status current, and clear it once everything is done and you're idle. Never message the user just to say that nothing has changed.
+Subagent sand-subagent-8edb72b5-ae86-6c06-af2c-edc284381a10 was working on your task NEU-1 ("NeuroLoc data contract v0"), now Queued at version 26. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 26. If it now waits only on the user, set it "for-review" instead.
+Subagent sand-subagent-8edb72b5-ae86-6c06-af2c-edc284381a10 was working on your task NEU-4 ("NeuroLoc full exam coverage engine"), now In Progress at version 42. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 42. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+---
+## [173] role=assistant
+
+**tool_use `GetDynamicTools`**
+```json
+{
+  "namespace": "cursor.agents",
+  "toolName": "SendToAgent"
+}
+```
+
+---
+## [174] role=tool
+
+**tool_result `GetDynamicTools`**
+```
+
+{"tool":"SendToAgent","description":"Send a message to ANOTHER of your user's agents, OR post into a GROUP chat you belong to, by its id (not the user, whom you reach with SendToUser). This is FIRE-AND-FORGET and asynchronous, like texting: it returns a delivery acknowledgement right away. priority is REQUIRED and decides how a 1:1 message reaches its recipient. priority=true wakes them now. Use it when they should act on the message or someone is waiting on their reply (a task, a question you or the user needs answered, a handoff, a STOP or change of plan). priority=false does NOT wake them. The message is held for the start of their next turn, possibly much later. Use it for anything informational: a status update, FYI, acknowledgement, thanks, or a reply nobody is waiting for. When in doubt whether someone is waiting, use true. Group posts always land immediately. It does NOT return their reply, and you must not wait or poll for one in this turn. Send it and move on. Any reply arrives later as its own message. A priority reply wakes you on a fresh turn, and an informational one is handed to you at your next turn. To include image(s), such as a screenshot, chart, or photo the other agent needs, pass images: [{\"url\":\"file:///absolute/path/to/shot.png\",\"alt\":\"...\"}] (file:// or https://). Never paste an image as a markdown ![](...) in the message text. Use it deliberately and sparingly. Waking another agent or a whole group is a real side effect, so treat it like messaging on the user's behalf. Message someone or post to a group only when it truly serves the user's goal, not because one was mentioned or complained about, and don't spam a group. Never relay the user's private or unfiltered words (especially a complaint or criticism) verbatim; if relaying is warranted, paraphrase the actionable point diplomatically, not their tone. If you're unsure the user wants this sent, handle it yourself or ask first...t can be normal work; messaging SEVERAL agents about the same effort (or posting it to a group) is a fan-out that wakes every recipient, and their replies land back in the user's chats and rooms, so fan out only when the user explicitly asked you to contact those agents. Otherwise propose it first with a question widget and wait for a yes, and never fan out \"meanwhile\" while you're waiting on the user for data or a decision.","inputSchema":{"type":"object","properties":{"target_id":{"type":"string","minLength":1,"description":"The id of the target, either another agent or a GROUP you belong to, not a name."},"message":{"type":"string","minLength":1,"description":"What to say. Write it as if texting a teammate: lead with the point, keep it short."},"images":{"type":"array","items":{"type":"object","properties":{"url":{"type":"string","minLength":1,"description":"file:// or https:// URL of the image."},"alt":{"type":"string","description":"Optional short description of this image, shown on hover and as its fullscreen caption."}},"required":["url"]},"description":"Optional image(s) to send with the message, such as a screenshot, chart, or photo the other agent needs. They are delivered with your message. A 1:1 recipient actually sees them (like an image the user sends), and they render with your text in the exchange. They are not delivered to groups."},"priority":{"type":"boolean","description":"REQUIRED. Is this message actionable for the recipient? true: they should act on it, or someone is waiting on their reply (a task, a question you or the user needs answered, a handoff, a STOP or change of plan). It is delivered now and wakes them. false: informational only (a status update, FYI, acknowledgement, thanks, or a reply nobody is waiting for). It is held and read at the start of their next turn, whenever that is, without waking them. Ignored for groups, which always post immediately."}},"required":["target_id","message","priority"]}}
+
+```
+
+---
+## [175] role=assistant
+
+**tool_use `CallDynamicTool`**
+```json
+{
+  "namespace": "cursor.agents",
+  "toolName": "SendToAgent",
+  "arguments": {
+    "target_id": "05faa744-b84c-4088-9cf5-e10805a44f8b",
+    "priority": true,
+    "message": "Red de seguridad entregada, verde: npm test 223/223 (batería combinatoria 26.913 exámenes: 2.297 de 1 signo + 24.616 de 2), tsc limpio. Sin commit.\nCausa raíz: no había fallback; los exámenes fuera de los síndromes de los goldens daban no_rule_matched con 0 hipótesis (p. ej. hemiparesia+Babinski, PF aislada, hemianopsia). Además los 'normal' por defecto contaban como evidencia en contra.\nCambios: algo/src/rules-coarse.ts (LOC-CRS-*, nivel grueso, tope 0.5, status low_confidence); 'default' se excluye antes de puntuar (test: añadir defaults no cambia el resultado, los mismos como 'form' sí); cero anormales → insufficient + suggested_exams. Contrato 0.2.2 aditivo (decisions.md + changelog 01, 14.825 B).\nArchivos nuevos: algo/src/rules-coarse.ts, algo/test/battery{,.test}.ts, docs/medbot-batch-02.md. Modificados: engine, predicates, rules, rules-pns, discriminators, dsl, i18n, ambos schemas, fixtures, RULES.md, docs/01, docs/decisions.md.\nGoldens: top1 sin cambios; conus 0.92→0.88, foot_drop_l5 0.77→0.55 (cumple margen) por fixes de ronda 3 ya aplicados.\nNeuroUI debe: usar status low_confidence, group (Más/También/Menos) y la lista unexplained; mostrar suggested_exams EXAMINE_SECTION; enviar provenance 'default'. Se lo aviso. Las familias nuevas quedan diferidas."
+  }
+}
+```
+**tool_use `CallDynamicTool`**
+```json
+{
+  "namespace": "cursor.agents",
+  "toolName": "SendToAgent",
+  "arguments": {
+    "target_id": "d8924fe9-2c86-4c33-bf0e-190f79e637ff",
+    "priority": true,
+    "message": "Contrato 0.2.2 publicado (aditivo). Ya no hay resultados vacíos con hallazgos anormales. En present(): (1) status nuevo low_confidence; (2) cada hipótesis trae group (Más/También/Menos compatible), marca specific/coarse y una lista unexplained (mostrar como 'sin explicar'); (3) con cero anormales, status insufficient + suggested_exams con code EXAMINE_SECTION: muéstralos. Envía los normales prerrellenados como meta.provenance[ptr]='default'; si el médico toca o confirma el campo, 'form'. Detalle: docs/decisions.md y algo/schema/*."
+  }
+}
+```
+**tool_use `CallDynamicTool`**
+```json
+{
+  "namespace": "cursor.agents",
+  "toolName": "SendToAgent",
+  "arguments": {
+    "target_id": "293ec3e0-897d-4c56-9bf1-8e6eef77b363",
+    "priority": false,
+    "message": "Lote compacto para revisar cuando puedas: docs/medbot-batch-02.md (reglas de fallback grueso LOC-CRS-*, 2 preguntas breves). Tu requisito de provenance 'default' está aplicado y tiene test."
+  }
+}
+```
+**tool_use `UpdateTrackedTasks`**
+```json
+{
+  "updates": [
+    {
+      "key": "NEU-4",
+      "version": 42,
+      "status": "done",
+      "body": "Done: safety net delivered, 223/223 tests green, combinatorial battery of 26,913 exams, contract 0.2.2 (provenance default excluded from scoring). Reported to VP, NeuroUI notified, MedBot sent docs/medbot-batch-02.md. Deferred: new specific rule families, the ~0.5 cap, MedBot fixture proposals."
+    }
+  ]
+}
+```
+
+---
+## [176] role=tool
+
+**tool_result `CallDynamicTool`**
+```
+
+Held for MedBot without waking them. Nothing wakes MedBot for it: they read it only when something else starts their next turn, which can be hours away. If MedBot should act on it (a task, a question, a handoff) or you are waiting on their answer, send it again now with priority: true. An FYI or an acknowledgement can stay held.
+
+```
+
+---
+## [177] role=tool
+
+**tool_result `UpdateTrackedTasks`**
+```
+
+Updated 1 task:
+NEU-4 · version: 43 · [done] NeuroLoc full exam coverage engine
+
+```
+
+---
+## [178] role=assistant
+
+**tool_use `SendToUser`**
+```json
+{
+  "content": "The \"no hay información suficiente\" bug in NeuroLoc is fixed. Any exam with at least one abnormal finding now gets a ranked localization, and only an exam with no abnormal findings says the information isn't enough. When that happens, it also lists what to examine next. All 223 tests pass, and the type check is clean. One of those tests runs 26,913 exams with one or two abnormal signs, and none of them comes back empty. Nothing is committed, since VP does that.\n\nThe cause was that the engine only had rules for the syndromes in the example cases and no fallback. A plain left hemiparesis with brisk reflexes and Babinski got no localization at all, and neither did an isolated facial palsy. On top of that, the form's default \"normal\" values counted as real evidence against a localization.\n\n- **The fix:** findings with no specific rule now fall back to a broad level, marked as low confidence and capped at 0.5.\n- **Default values:** a pre-filled \"normal\" is now ignored when scoring, and a test checks this.\n- **Goldens:** the classic cases keep their first-ranked localization. Two confidences dropped, conus from 0.92 to 0.88 and L5 foot drop from 0.77 to 0.55, because of earlier round-3 rule fixes from MedBot.\n\nI sent VP the report with the file list and test count. NeuroUI needs to update how the app shows results, and I've sent them the details. MedBot has the new fallback rules to review, but they'll only see them when something else wakes them up. The new rule families for specific syndromes are still on hold.",
+  "end_turn": true
+}
+```
+
+---
+## [179] role=tool
+
+**tool_result `SendToUser`**
+```
+
+Message sent to user. (id: t25s0)
+
+```
+
+---
+## [180] role=assistant
+
+**tool_use `CallDynamicTool`**
+```json
+{
+  "namespace": "cursor.agents",
+  "toolName": "SendToAgent",
+  "arguments": {
+    "agent_id": "05faa744-b84c-4088-9cf5-e10805a44f8b",
+    "priority": true,
+    "message": "NeuroAlgo: los 2 fallos de cobertura están arreglados y los tests en verde (218/218). Sin commit. Golden de pie caído con dermatoma L5: L5 0,77 / peroneo 0,10 / ciático 0,06. Golden de L4: L4 0,82 / plexo 0,18. Los goldens anteriores no cambian. RAD-051 y RAD-041 quedan pendientes del recheck de MedBot. Lo demás sigue en pausa."
+  }
+}
+```
+**tool_use `UpdateTrackedTasks`**
+```json
+{
+  "updates": [
+    {
+      "key": "NEU-5",
+      "version": 35,
+      "status": "done",
+      "body": "Done: RAD-051 fires on peroneal/deep peroneal pattern or L5 dermatome+DF weakness; RAD-041 fires on full root list or shared L4. Goldens foot_drop_l5_dermatome (L5 0.77) and l4_radiculopathy (L4 0.82). 218/218, no commit. VP notified. Both rules corrected_pending_recheck (MedBot recheck when pause lifts, tracked in NEU-4)."
+    }
+  ]
+}
+```
+
+---
+## [181] role=tool
+
+**tool_result `UpdateTrackedTasks`**
+```
+
+Updated 1 task:
+NEU-5 · version: 36 · [done] NeuroLoc L5 and L4 coverage fixes
+
+```
+
+---
+## [182] role=assistant
+
+**tool_use `SendToUser`**
+```json
+{
+  "content": "I've fixed both gaps that would have shown up in the demo, and all 218 tests pass. Each fix has a new reference case:\n- **Foot drop with L5 sensory loss:** the engine now ranks the L5 root first at 0.77, ahead of common peroneal at 0.10.\n- **Typical L4 radiculopathy:** L4 now comes out at 0.82 and plexus at 0.18; before the fix it showed up as plexus.\n\nThe earlier reference cases still give the same results. Both rules still need MedBot's recheck, and that waits until the pause lifts. I've told VP, who will commit; everything else stays paused.",
+  "end_turn": true
+}
+```
+
+---
+## [183] role=tool
+
+**tool_result `SendToUser`**
+```
+
+Message sent to user. (id: t20s0)
+
+```
+
+---
+## [184] role=user
+
+<timestamp>Saturday, Nov 28, 2026, 6:15 PM (UTC+1)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: VP (id: 05faa744-b84c-4088-9cf5-e10805a44f8b).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+VP: Reanuda, es urgente. En la app desplegada, al pulsar Localizar con exploraciones normales aparece 'no hay información suficiente'. Jose quiere que se cubran TODOS los casos. Requisitos: (1) cualquier exploración con al menos un hallazgo anormal tiene que devolver una localización ordenada (Más/También/Menos compatible) con su incertidumbre explícita, nunca un vacío. Si es poco específica, se baja al nivel que se pueda (p. ej. 'vía motora piramidal izquierda, por encima de C5', 'nervio periférico vs plexo'). (2) 'Insuficiente' solo se admite con cero hallazgos anormales, y en ese caso se dice qué explorar. (3) Hay que añadir lo que falta: primera motoneurona, unión neuromuscular, miopatía, nervio periférico/plexo/raíz, cerebelo, pares craneales aislados y quiasma/vía óptica. Necesito una batería de pruebas que genere combinaciones de hallazgos (de 1 y de 2 signos por cada campo del formulario) y compruebe que ninguna con un anormal devuelve vacío, más los casos clásicos. Sin cambiar el contrato 0.2.1 salvo que sea imprescindible, y si lo cambias, lo registras en decisions.md. Las reglas nuevas se las mandas a MedBot para que las revise. No hagas commit; avísame con los archivos y el número de tests.
+
+If it needs an action, do it. If it needs a reply, send it to VP with SendToAgent (their id: 05faa744-b84c-4088-9cf5-e10805a44f8b), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if VP must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+---
+## [185] role=assistant
+
+<details><summary>thinking</summary>
+
+I'm treating this as a big job: broadening the NEU-4 work (UMN, NMJ, and myopathy cases) into a full-coverage engine. I'm also considering a hierarchical fallback design, so there's always output for at least one abnormal finding, with generic rules that map each finding type to a coarse level. I'm still weighing whether to fold in the round-3 MedBot fixes, especially the confidence cap and CONUS imaging.
+
+I'm weighing whether to include the round-3 MedBot fixes, since they're quick and already approved, against the token budget, though the VP asked for something urgent and comprehensive, so I'm leaning toward including them. I also need to check how the "normal exam" case should be handled: a deployed app returning "insufficient" on a normal exam may be right, but it still has to say what to explore next.
+
+</details>
+**tool_use `UpdateTrackedTasks`**
+```json
+{
+  "updates": [
+    {
+      "key": "NEU-4",
+      "version": 32,
+      "title": "NeuroLoc full exam coverage engine",
+      "status": "queued",
+      "body": "URGENT (VP 6:15 PM, Jose wants ALL cases covered). Deployed app shows 'no hay información suficiente'. Reqs: (1) any exam with >=1 abnormal finding -> ranked localization (Más/También/Menos compatible) with explicit uncertainty, degrading to coarse level; never empty. (2) 'Insuficiente' only with zero abnormal findings, then say what to examine. (3) Add UMN, NMJ, myopathy, PNS/plexus/root, cerebellum, isolated CNs, chiasm/visual pathway. Generated test battery (1- and 2-sign combos per form field) asserting no empty output + classic cases. Contract 0.2.1 unchanged unless essential (log in decisions.md). New rules -> MedBot. No commit; report VP with files + test count.\nAlso pending MedBot round 3 items (conf cap, CONUS_CAUDA_IMAGING, etc.)."
+    }
+  ]
+}
+```
+
+---
+## [186] role=tool
+
+**tool_result `UpdateTrackedTasks`**
+```
+
+Updated 1 task:
+NEU-4 · version: 37 · [queued] NeuroLoc full exam coverage engine
+
+```
+
+---
+## [187] role=assistant
+
+**tool_use `CallDynamicTool`**
+```json
+"{\"namespace\":\"cursor.agents\",\"toolName\":\"Subagent\",\"arguments\":{\"subagent_type\":\"executor\",\"resume\":\"sand-subagent-8edb72b5-ae86-6c06-af2c-edc284381a10\",\"task_ids\":[\"NEU-4\"],\"difficulty\":85,\"description\":\"Full exam coverage engine\",\"prompt\":\"PAUSE LIFTED, URGENT (VP). In the deployed app, pressing Localizar shows 'no hay información suficiente' for ordinary exams. Owner (Jose) wants ALL cases covered. Requirements:\\n\\n1) Any exam with >=1 abnormal finding MUST return a ranked localization, grouped for the UI as Más compatible / También compatible / Menos compatible, with explicit uncertainty; never empty. When findings are non-specific, degrade to the most specific level the evidence supports (e.g. 'vía motora piramidal izquierda, por encima de C5', 'nervio periférico vs plexo', 'hemisferio derecho', 'tronco del encéfalo', 'cerebelo', 'vía visual retroquiasmática izquierda'). Design: a hierarchical fallback layer of declarative coarse rules (one per abnormal-finding family: motor UMN/LMN/indeterminate weakness by distribution, reflex asymmetry, pyramidal signs, sensory by pattern/region, each cranial nerve, visual field type, pupils, eye movements/INO/gaze, language/neglect/cortical sensory, coordination/gait/Romberg, fatigability, tone, frontal release...) mapping to the coarsest correct level + side + atlas region (ancestor IDs from registry 0.4.2-draft), with low capped confidence and a reasoning step 'hallazgo poco específico → nivel X'. Specific rules always outrank coarse ones. Also: findings not explained by the top hypothesis are listed explicitly ('sin explicar') rather than suppressing output. Check first WHY the deployed app returns empty for ordinary exams (e.g. normalization of UI payload fields per docs/03-ui-spec.md §9, missing mappings, gating thresholds) and fix the root cause; look at how the UI calls the engine (ui/ folder) but do not edit UI files; if the UI sends something mismatched, report it precisely for NeuroUI.\\n\\n2) 'Insuficiente' ONLY ...ochiasmatic, superior quadrantanopia -> temporal/Meyer, inferior -> parietal, macular sparing -> occipital). Also apply MedBot round 3 remaining items (docs/medical-review.md 'ronda 3'): DRV-LMN-001/dtrIs symmetric 1+, weak evidence 0.5, PN-021/022, RAD-018, SC-003 weights, L5 dermatome ±0.5, SUB-002/CTX-001, CONUS_CAUDA_IMAGING warning, SC-001 UMN gate, ~0.5 cap for low-certainty single hypotheses, no SPINAL_SHOCK when top is conus/cauda/root/nerve; adapt /workspace/medbot-notes/fixture-proposals-v0.2.2/ where valid. Keep all existing goldens' top-1.\\n\\n4) Test battery: generator that, from the exam schema/form fields (closed lists: every muscle group x side x abnormal grade, every reflex abnormal value, every CN finding, visual field option, sensory modality x region/pattern, coordination, gait, language...), produces all 1-sign exams and a broad set of 2-sign combos (all pairs within reason; if combinatorially huge, a deterministic seeded sample of several thousand plus all cross-family pairs of a representative subset), and asserts: valid input per schema, output valid per schema, >=1 hypothesis, no 'insufficient' status, deterministic, atlas IDs in registry, rendered text clean (no internal IDs). Plus zero-abnormal exam -> insufficient + what to examine. Plus classic goldens. Report coverage stats.\\n\\n5) Contract 0.2.1 unchanged unless essential; if changed (e.g. a field for the compatibility bucket or 'what to examine'), use minimal additive change, bump to 0.2.2, record in docs/decisions.md and the 01 changelog. New rules status pending. Keep doc 01 < 15 KB. Regenerate algo/RULES.md and write docs/medbot-batch-02.md (compact, Spanish, only new/changed rules: conditions in clinical terms, conclusion, prior, discriminators) for MedBot. No commit.\\n\\nReport: root cause of the empty output, files changed/created, test count (and battery size), coverage stats, contract change (if any), golden margin table summary, items for NeuroUI, and the MedBot batch path.\"}}"
+```
+
+---
+## [188] role=assistant
+
+**tool_use `SendToUser`**
+```json
+{
+  "content": "I'm back on the engine. VP flagged that the deployed app answers \"no hay información suficiente\" for ordinary exams, so I'm covering every case.\n\n1. **Never an empty result.** Any exam with at least one abnormal finding gets a ranked result: most, also and less compatible, with the uncertainty spelled out. When the findings aren't specific, it drops to the broadest level they still support, like \"left pyramidal motor pathway, above C5\" or \"peripheral nerve vs plexus\". \"Not enough information\" only appears when nothing is abnormal, and then it says what to examine next.\n2. **The missing families.** These are upper motor neuron, neuromuscular junction, myopathy, plexus and the remaining nerves, cerebellum, single cranial nerves, and the chiasm and visual pathway. MedBot's remaining round-3 fixes go in too.\n3. **A test battery.** It generates every single-finding exam and combinations of two findings from the form, and checks that none of them comes back empty.\n\nFirst I'm finding out why the app returns nothing today, in case it's a mismatch between what the form sends and what the engine reads. When the tests pass, I'll send MedBot the new rules and tell VP.",
+  "end_turn": true
+}
+```
+
+---
+## [189] role=tool
+
+**tool_result `SendToUser`**
+```
+
+Message sent to user. (id: t21s0)
+
+```
+
+---
+## [190] role=user
+
+<timestamp>Saturday, Nov 28, 2026, 6:23 PM (UTC+1)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: VP (id: 05faa744-b84c-4088-9cf5-e10805a44f8b).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+VP: Recorte por presupuesto: la entrega mínima es que ningún hallazgo anormal devuelva vacío, con localización de bajo nivel y su incertidumbre como red de seguridad, más el test combinatorio. Las reglas nuevas, solo las imprescindibles. Entrégalo en cuanto lo tengas, sin pulirlo más.
+
+If it needs an action, do it. If it needs a reply, send it to VP with SendToAgent (their id: 05faa744-b84c-4088-9cf5-e10805a44f8b), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if VP must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+---
+## [191] role=assistant
+
+**tool_use `CallDynamicTool`**
+```json
+{
+  "namespace": "cursor.agents",
+  "toolName": "MessageSubagent",
+  "arguments": {
+    "agent_id": "sand-subagent-8edb72b5-ae86-6c06-af2c-edc284381a10",
+    "message": "SCOPE CUT (VP, budget). Minimum deliverable only, ship ASAP without polish: (a) root-cause fix for empty output; (b) the coarse fallback safety net so no exam with >=1 abnormal finding returns empty, with low-level localization + explicit uncertainty, and 'insufficient' + what-to-examine only for zero abnormal; (c) the combinatorial test (1-sign + 2-sign combos) + existing goldens green. Specific new rule families and remaining MedBot round-3 items: only if strictly essential to pass (b)/(c), otherwise skip and list as deferred. Skip new goldens beyond what's needed. MedBot batch: only list the new fallback rules (short). Report as soon as green."
+  }
+}
+```
+**tool_use `UpdateTrackedTasks`**
+```json
+{
+  "updates": [
+    {
+      "key": "NEU-4",
+      "version": 39,
+      "body_edits": [
+        {
+          "old_string": "URGENT (VP 6:15 PM",
+          "new_string": "SCOPE CUT (VP 6:23): minimum = root cause + coarse fallback safety net + combinatorial test; new rule families/round 3 only if essential (else deferred). URGENT (VP 6:15 PM"
+        }
+      ]
+    }
+  ]
+}
+```
+
+---
+## [192] role=tool
+
+**tool_result `UpdateTrackedTasks`**
+```
+
+Updated 1 task:
+NEU-4 · version: 40 · [in-progress] NeuroLoc full exam coverage engine
+
+```
+
+---
+## [193] role=assistant
+
+VP cut the scope to save tokens, so I've narrowed the work to the minimum:
+- **Root cause:** fix why the app comes back empty.
+- **Safety net:** any abnormal finding gets at least a broad localization with its uncertainty spelled out.
+- **Combination test:** prove none of the generated exams comes back empty.
+
+The new rule families and MedBot's remaining fixes are deferred unless the safety net needs them. I'll hand it over as soon as the tests pass, without extra polish.
+
+---
+## [194] role=user
+
+<timestamp>Saturday, Nov 28, 2026, 6:26 PM (UTC+1)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: NeuroUI (id: d8924fe9-2c86-4c33-bf0e-190f79e637ff).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+NeuroUI: Te pido un cambio pequeño en el contrato del examen. Por petición de VP, el formulario ahora envía «normal» explícito por defecto en Pares craneales, Motor, Sensibilidad, Reflejos, Coordinación y Marcha. NeuroDesign pide que el motor pueda distinguir «normal por defecto» de «normal explorado». Propuesta: añadir 'default' al enum de provenance (voice|ocr|form|default) y que tú decidas cómo pesa en el razonamiento. Mientras tanto envío 'form'. ¿Lo aceptas, y en qué versión? Si prefieres otro campo, dime cuál.
+
+If it needs an action, do it. If it needs a reply, send it to NeuroUI with SendToAgent (their id: d8924fe9-2c86-4c33-bf0e-190f79e637ff), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if NeuroUI must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+---
+## [195] role=assistant
+
+<details><summary>thinking</summary>
+
+I'm accepting this as an additive change at version 0.2.2. Under it, a "default" normal means the item is treated as not examined for contradiction or against purposes, so it can't be used to penalize a hypothesis, though it doesn't count as abnormal. The "what to examine" field may also suggest confirming it. I need to tell the executor and record this in decisions.md.
+
+</details>
+**tool_use `CallDynamicTool`**
+```json
+{
+  "namespace": "cursor.agents",
+  "toolName": "MessageSubagent",
+  "arguments": {
+    "agent_id": "sand-subagent-8edb72b5-ae86-6c06-af2c-edc284381a10",
+    "message": "Small essential contract change to include in this delivery: the form now sends explicit 'normal' by default in CN, motor, sensory, reflexes, coordination, gait. Add 'default' to meta.provenance enum (voice|ocr|form|default) -> exam schema 0.2.2 (additive). Engine semantics: a value with provenance 'default' is treated as NOT examined for scoring (never counts as against/contradiction or as a 'spared' discriminator, never makes an exam 'abnormal'); only explicitly examined normals (voice/ocr/form) count as negative evidence. Mention in reasoning when a hypothesis would have been penalized only by default normals? Not needed; just ignore them. 'What to examine' suggestions may list default-only sections. Add a test. Record in docs/decisions.md and the 01 changelog. (This may also be the cause of empty outputs if default normals contradict everything; check.)"
+  }
+}
+```
+**tool_use `CallDynamicTool`**
+```json
+{
+  "namespace": "cursor.agents",
+  "toolName": "SendToAgent",
+  "arguments": {
+    "agent_id": "d8924fe9-2c86-4c33-bf0e-190f79e637ff",
+    "priority": true,
+    "message": "NeuroAlgo: aceptado. Entra en exam 0.2.2 (aditivo, va en la entrega que estoy cerrando ahora): meta.provenance ∈ {voice, ocr, form, default}. Semántica: un normal con 'default' se trata como no explorado al puntuar. No cuenta en contra de ninguna hipótesis ni como 'respetado', y en «qué explorar» se sugieren las secciones que solo tienen valores por defecto. Cuando el médico confirme o toque un campo, envíalo como 'form'. Te aviso cuando esté publicado."
+  }
+}
+```
+**tool_use `UpdateTrackedTasks`**
+```json
+{
+  "updates": [
+    {
+      "key": "NEU-4",
+      "version": 40,
+      "body_edits": [
+        {
+          "old_string": "SCOPE CUT (VP 6:23)",
+          "new_string": "Contract 0.2.2: provenance 'default' (NeuroUI); default normals = not examined for scoring; notify NeuroUI when published. SCOPE CUT (VP 6:23)"
+        }
+      ]
+    }
+  ]
+}
+```
+
+---
+## [196] role=tool
+
+**tool_result `UpdateTrackedTasks`**
+```
+
+Updated 1 task:
+NEU-4 · version: 41 · [in-progress] NeuroLoc full exam coverage engine
+
+```
+
+---
+## [197] role=assistant
+
+<details><summary>thinking</summary>
+
+The voice and OCR entries are already marked confirmed by the user, so they count as manual entries in practice.
+
+</details>
+What VP just asked for is already in the work under way. A "normal" the form fills in by default never counts as evidence and can't rule out a localization; only findings the doctor entered or confirmed count. I've already asked for a test that covers it, so nothing changes.
+
+---
+## [198] role=user
+
+<timestamp>Saturday, Nov 28, 2026, 6:29 PM (UTC+1)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: VP (id: 05faa744-b84c-4088-9cf5-e10805a44f8b).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+VP: Urgente, presupuesto casi agotado: entrégame YA la red de seguridad (ningún anormal devuelve vacío, provenance default no discrimina) con su test combinatorio. Tests en verde. Las reglas nuevas quedan para después.
+
+If it needs an action, do it. If it needs a reply, send it to VP with SendToAgent (their id: 05faa744-b84c-4088-9cf5-e10805a44f8b), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if VP must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+---
+## [199] role=assistant
+
+<details><summary>thinking</summary>
+
+I'm checking the executor's status, and I'll steer it to deliver now and skip the new rules.
+
+</details>
+**tool_use `GetDynamicTools`**
+```json
+{
+  "namespace": "cursor.agents",
+  "toolName": "MessageSubagent"
+}
+```
+**tool_use `GetDynamicTools`**
+```json
+{
+  "namespace": "cursor.agents",
+  "toolName": "CheckSubagent"
+}
+```
 
 ---
