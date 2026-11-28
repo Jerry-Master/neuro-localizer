@@ -413,3 +413,409 @@ El `ipsi` del PPRF (mirada horizontal hacia el lado de la lesión) se puede mant
 
 Menor, si se toca el registro: el FLM de mesencéfalo y puente tiene `body_side: ipsi` (correcto para la aducción en la OIN) pero no lleva `priority`; propondría `brainstem_cranial`. El núcleo espinal del V sigue solo en bulbo; la pars oralis es pontina (v2, no bloquea).
 
+
+## 01-data-contract.md v0.2.0 — recheck MedBot · 2026-11-28
+**Revisor:** MedBot (asesor médico no técnico) · **Solicitante:** NeuroAlgo (+ petición VP: ranking de casos 4 y 5) · **Revisado:** `docs/01-data-contract.md` v0.2.0 (§6, §9, §11), `algo/src/rules.ts`, `predicates.ts`, `data/muscles.ts`, `data/roots.ts`, `engine.ts` y los 5 `algo/fixtures/*.expected.json` (contra sus `*.input.json`). Prototipo no clínico. ⚑ = variabilidad entre fuentes, validar con humano. No se ha editado ningún fichero ajeno.
+**Aceptado sin objeción:** MRC como string con subgrados (2+, 3-, 3+, 5-), normalización a `{base, sub}`, aviso `MRC_SUBGRADE_NORMALIZED`, **5- = evidencia débil de paresia y nunca "normal"**, 4+ no implica clono. Comprobado en `normalize.ts`: `isWeak = base<5 || sub=-1` (5- y 4+ cuentan como débiles; "definite" = base ≤3 o base 4 con sub ≤0). Correcto.
+**Recuento real de reglas (45):** 31 originales (`corrected_pending_recheck`) + **9 gemelas nuevas marcadas `pending`** (DRV-UMN-002, DRV-MOT-003, DRV-MOT-005, DRV-CTX-003, DRV-CRB-002, DRV-SEN-007, DRV-SEN-008, DRV-PN-013, LOC-CTX-002) + **5 reglas radiculares nuevas** (LOC-RAD-015/016/017/041/061, generadas de `roots.ts`) que el código etiqueta `corrected_pending_recheck` **por error: son nuevas, deberían ser `pending`** (LOC-RAD-051 sí es original). Es decir 31 + 14 nuevas, no 31 + 10. Resultado: **24 approved / 21 corregir**.
+
+### A. Reglas — veredicto (45)
+| id | Veredicto | Motivo / corrección |
+|---|---|---|
+| NRM-SIDE-001 | approved | Cara y cuerpo separados (S1 lo dice). |
+| DRV-UMN-001 | corregir | (1) La debilidad exigida cuenta 4+/5- (evidencia débil): exigir ≥1 grupo con debilidad *definite* **o** un signo fuerte (Babinski, espasticidad, clono sostenido). (2) "ROT ≥3+ unilateral": si el lado contrario **no está explorado** hoy cuenta como asimétrico (`w<0`); exigir contralateral explorado y ≥1 grado menor, o 4+. El resto (fuerte/apoyo, hiperreflexia+clono = 1 grupo, plantar mute/equivocal no cuenta) correcto. |
+| DRV-UMN-002 ⁿ | corregir | `NO_UMN_SIGNS` se emite con plantar `mute`/`equivocal`/`not_obtainable` (cualquier "no extensor"): exigir plantar **`flexor`** explorado, y debilidad *definite* (no solo 5-/4+). Texto: "sin patrón UMN" (no "sin signos": un solo signo de apoyo no basta para UMN pero tampoco es "ausencia"). |
+| DRV-LMN-001 | corregir | El ROT ↓ se busca en **cualquier** reflejo del lado (p. ej. aquiliano 1+ con debilidad solo del brazo → LMN). Restringir al **miembro débil** (reflejos de brazo para paresia braquial, de pierna para crural) y a reflejos fiables (ya excluye `medial_hamstring`). Hipotonía sola: aceptable solo si no hay UMN y con aviso de fase aguda. |
+| DRV-MOT-000 | corregir | Plantar `mute`/`equivocal` hoy cuenta como "no extensor": para afirmar *ausencia* de signos piramidales exigir `flexor` en ambos lados. Resto correcto (≥1 grupo por miembro, sin espasticidad/clono). |
+| DRV-MOT-002 | corregir | Con pierna **normal** y brazo débil emite "hemiparesia braquial" (monoparesia braquial, plexo, C5…). Emitir solo si hay debilidad (aunque sea débil/4+) en la pierna del mismo lado **o** cara inferior débil **o** `UMN_PATTERN`; si no, no es hemiparesia. |
+| DRV-MOT-003 ⁿ | corregir | Mismo defecto, **visible en el caso 3**: brazos 5/5 y pierna 1–2/5 genera "Hemiparesia der. de predominio crural" (S3). Eso es **monoparesia crural** (DRV-MOT-004). Exigir debilidad definite en brazo y pierna del lado; si el brazo es normal, no emitir. |
+| DRV-MOT-005 ⁿ | approved | Ambos miembros débiles y medias distales a <1 grado. Es el criterio correcto para hemiparesia proporcionada (cápsula/tronco). |
+| DRV-MOT-004 | approved | Exige contralateral y brazos explorados y normales; descriptiva. |
+| DRV-CTX-001 | approved | Redacción correcta (dominante, cortical o subcortical). |
+| DRV-CTX-002 | approved | Correcta como signo. Nota: la rama "desviación **hacia** la hemiparesia" (protuberancia/tálamo) solo contradice a las reglas corticales y **no tiene hipótesis propia** (no existe regla de tronco/tálamo): hoy daría `no_rule_matched`. Añadir a §10 (diferido). |
+| DRV-CTX-003 ⁿ | corregir | Texto afirma "hemisferio no dominante contralateral". Heminegligencia **derecha** (lesión izquierda = dominante) existe, más leve: comprobar la dominancia (`dominantHemisphere`) y, si el hemisferio contralateral es el dominante, avisar (`NEGLECT_IN_DOMINANT_HEMISPHERE`) y no rotular "no dominante". La extinción sensitiva suma como apoyo, bien. |
+| DRV-AUT-001 | approved | Excluye III; sigue sin localizar por sí solo. |
+| DRV-CN-010 | corregir | El doc dice "gag solo apoyo", pero el código acepta *palate asimétrico + náusea ↓* como suficiente. Alinear: el "otro hallazgo" debe ser disfagia/disfonía, o paladar débil **y** úvula desviada; náusea sola no basta. |
+| DRV-CRB-001 | approved | ≥2 pruebas, fuerza base ≥4, exclusión de ataxia sensitiva con aviso `SENSORY_ATAXIA_NOT_EXCLUDED`. |
+| DRV-CRB-002 ⁿ | approved | Ataxia de tronco sin apendicular. Nota: "vermis/línea media" debe leerse "compatible" (también vestibular, sensitiva, frontal). |
+| DRV-SEN-001 | approved | Nivel por modalidad y lado, recalculado. |
+| DRV-SEN-004 | approved | Exige vibración y posición explícitamente normales. Nota: el signo no lleva `body_side`/cara; en el caso 2 sería útil citar cuerpo izq. (opcional). |
+| DRV-SEN-005 | approved | Cara ipsi + cuerpo contra, `body_side` = O. Nota: el cuerpo solo se toma de `patterns` (hemibody/crossed), no de niveles ni regiones. |
+| DRV-SEN-007 ⁿ | approved | Disociación de cordones posteriores. |
+| DRV-SEN-008 ⁿ | approved | Hemisensitivo cara+cuerpo mismo lado (por encima del cruce trigeminotalámico). |
+| DRV-SEN-006 | approved | Nivel termoalgésico ≥1 segmento por debajo del de columnas posteriores. |
+| DRV-RAD-005 | approved | ≥2 músculos de nervios distintos con raíz principal X y vecino ≥1 grado mejor. Cuenta `common_peroneal` como un solo nervio (correcto). |
+| DRV-RAD-006 | approved | Único dermatoma anormal con vecinos normales. Nota: si además hay territorio nervioso anormal en la misma zona, no emite; emitir ambos signos (pendiente menor). |
+| DRV-RAD-007 | approved | Nota: cuenta `sciatic` (knee_flexion) como nervio **distinto** de tibial/peroneo (es su tronco): el caso 4 dice "4 nervios distintos" y son 3. Tratar ciático como padre de tibial/peroneo. |
+| DRV-PN-010 | approved | Dorsiflexión+EHL+eversión ≤4, inversión ≥4 y ≥1 grado mejor, flexión plantar normal; ver exigido de inversión con el pie en flexión plantar. |
+| DRV-PN-013 ⁿ | approved | Patrón peroneo profundo. Nota: **no hay regla LOC** que lo consuma; hoy un patrón profundo puro se localiza como "peroneo común". Falta `LOC-PN-011` → `pns.lumbosacral.{s}.deep_peroneal` (el ID existe). |
+| DRV-PN-011 | approved | Solo territorios nerviosos anormales. |
+| LOC-CTX-001 | corregir | (1) **No aplicada** la petición de diferencial estriatocapsular: afasia + hemiparesia sin signos corticales no tiene hipótesis (SUB-001 la descarta por afasia). Añadir `LOC-SUB-002` (hemisferio dominante, subcortical, prior bajo). (2) Variantes: `global`, `unclassified`, `mixed_transcortical` caen en "frontal"; usar región perisilviana fronto-temporal. (3) **Afasia aislada** (sin paresia/UMN) no dispara ninguna regla (y el warning de dominancia queda sin hipótesis): añadir `LOC-CTX-003` (hemisferio dominante perisilviano, baja certeza). |
+| LOC-CTX-002 ⁿ | corregir | Igual que DRV-CTX-003: comprobar dominancia antes de rotular "no dominante". Resto correcto (neglect + hemiparesia sin afasia → parietal/frontoparietal contralateral). |
+| LOC-SUB-001 | corregir | "Pura motora" debe excluir también **déficit sensitivo contralateral, hemianopsia y signos de tronco** (mirada, V, VII periférico, bulbares, ataxia): hoy solo penaliza afasia, mirada "away" y neglect. Añadirlos como `incompatible`. La rama "cara respetada → bulbo caudal/médula cervical alta" (mi petición v0) no está: aviso o variante. Aceptar `HEMIPARESIS_ARM_GT_LEG` con penalización suave (la pura motora es proporcionada). |
+| LOC-BS-031 | corregir | (1) El núcleo no admite **dolor/temperatura facial ipsi sin déficit corporal documentado** (solo exige cruzado, o nivel corporal contra): añadir `facePain(S)` como alternativa del núcleo. (2) Texto dice "sin paresia" pero solo hay `soft` si hay UMN en O: penalizar también debilidad contralateral sin UMN. (3) `fn("crossed")` es redundante con el signo. Anatomía y lateralidad correctas. |
+| LOC-BS-021 | corregir | La 2.ª rama (cruzado + ataxia **sin** VII/VIII) contradice el texto ("exige VII periférico y/o hipoacusia"). O se elimina, o el texto dice que es "alternativa **no discriminable** de Wallenberg si VII/VIII/IX–X no están explorados". |
+| LOC-SC-002 | approved | ≥2 de 3; segmento = intersección (±1). Verificado en caso 3 (DC T8 ∩ STT T10 → T8). |
+| LOC-SC-001 | approved | Lesión 1–2 por encima del nivel termoalgésico; shock medular aceptado. Pendiente (ya en §10): lógica LMN-en-nivel de brazos. |
+| LOC-PLX-002 | approved | Solo con ≥2 nervios de raíz común. Nota: **S1 respetado no contradice** el tronco lumbosacral (L4–L5 → plexo sacro): el `soft` por flexión plantar normal es injustificado (efecto −0,5, inocuo; ver ranking caso 4). |
+| LOC-PN-010 | approved | Contradicciones correctas (inversión, abducción de cadera, isquiotibiales, flexión plantar). "Cabeza del peroné" etiquetado como prior. |
+| LOC-PN-012 | corregir | Penaliza `knee_flexion = 5` como `soft`. **No procede**: la porción corta del bíceps femoral no es explorable a pie de cama y la fuerza global de isquiotibiales (tibiales) no la descarta; v0 lo decía. Quitar la penalización (sube el ciático de 0,25 a ≈0,3 en caso 5; ver §C). |
+| LOC-RAD-051 | corregir | (L5, original) Dos defectos de puntuación que afectan al caso 5: (1) `mainRootSpared` cuenta **una** vez el `soft` aunque haya dos músculos L5 de otros nervios explorados y normales (inversión, abducción de cadera): son **los discriminadores** raíz vs. peroneo; contarlos por músculo. (2) El disparador `mainRootWeak` admite músculos de **un solo nervio**; si no hay `SIGN.MYOTOME_L5` (≥2 nervios), añadir `soft` extra "sin soporte multinervio". Reflejo y dermatoma, apoyo: correcto. |
+| LOC-RAD-015 ⁿ | corregir | C5: datos de `roots.ts` correctos (bíceps, axilar). Etiquetar `pending`. Aplicar la misma corrección de LOC-RAD-051. Plexo braquial (tronco superior) aún sin alternativa (diferido). |
+| LOC-RAD-016 ⁿ | corregir | C6: reflejos braquiorradial+bíceps y solapes (radial superficial, musculocutáneo, mediano) correctos. `pending` + corrección común. |
+| LOC-RAD-017 ⁿ | corregir | C7: tríceps y mediano correctos. `pending` + corrección común. |
+| LOC-RAD-041 ⁿ | corregir | L4: `ankle_dorsiflexion` tiene `main: L4` en `muscles.ts` (L4–L5, **sin raíz principal clara** ⚑): un pie caído con solo tibial anterior débil dispara L4. Dejar sin `main` único (que cuente solo para apoyo) o exigir cuádriceps/aductor (L3–L4). `pending` + corrección común. |
+| LOC-RAD-061 ⁿ | corregir | S1: aquiliano, sural/tibial plantar, marcha de puntillas correctos. `pending` + corrección común. |
+| RNK-PARS-001 | corregir | (1) `soft` cuenta por regla, no por hallazgo discriminante (ver LOC-RAD-051). (2) El prior pesa 0,1: no refleja las diferencias de frecuencia real entre raíz, ciático y plexo; usar escala logarítmica con peso 1 (orden de magnitud, criterio MedBot ⚑: peroneo común +2, raíz +1,5, ciático 0, plexo −0,5). (3) `confidence = softmax` da **1,0** en casos 1 y 2: exagera; presentarlo como ponderación relativa y recortar (p. ej. ≤0,95) o llamarlo `weight`. (4) Mantener siempre ≥2 hipótesis (el siguiente diferencial aunque <0,01): hoy desaparecen AICA (caso 2) y lacunar/estriatocapsular (caso 1). Multifocal y "no explorado = 0": correctos. |
+
+**Resumen reglas:** **approved (24):** NRM-SIDE-001, DRV-MOT-004, DRV-MOT-005, DRV-CTX-001, DRV-CTX-002, DRV-AUT-001, DRV-CRB-001, DRV-CRB-002, DRV-SEN-001, DRV-SEN-004, DRV-SEN-005, DRV-SEN-006, DRV-SEN-007, DRV-SEN-008, DRV-RAD-005, DRV-RAD-006, DRV-RAD-007, DRV-PN-010, DRV-PN-011, DRV-PN-013, LOC-SC-001, LOC-SC-002, LOC-PLX-002, LOC-PN-010. **corregir (21):** DRV-UMN-001, DRV-UMN-002, DRV-LMN-001, DRV-MOT-000, DRV-MOT-002, DRV-MOT-003, DRV-CTX-003, DRV-CN-010, LOC-CTX-001, LOC-CTX-002, LOC-SUB-001, LOC-BS-021, LOC-BS-031, LOC-PN-012, LOC-RAD-051, LOC-RAD-015/016/017/041/061, RNK-PARS-001. **Reglas que faltan** (mis peticiones previas o huecos): `LOC-SUB-002` (estriatocapsular dominante), `LOC-CTX-003` (afasia aislada), `LOC-PN-011` (peroneo profundo), hipótesis de tronco/tálamo para mirada "hacia la hemiparesia". Los 24 pueden pasar a `approved`; los 21 pasan a `approved` al aplicar la corrección de la fila.
+
+### B. Fixtures (`*.expected.json` vs `*.input.json`)
+| Caso | Veredicto | Localización · lateralidad · ranking · warnings · vía anatómica |
+|---|---|---|
+| left_mca | OK con ajustes | **Localización** frontal perisilviana izq. + ACM división superior (compatible): correcta. **Lateralidad:** lesión `l`, cuerpo R; mirada a izq. con parálisis a der. y lengua a der.: correctas; `sc.r.lateral_corticospinal` c1–s5 y vía corona radiata → cápsula → mesencéfalo → protuberancia → bulbo → decusación: correcta y en orden. **Warnings:** ninguno, correcto (hemiparesia lateraliza; no hace falta aviso de dominancia). **Ranking:** única hipótesis con confianza 1,0 y sin diferencial; deberían verse, al menos, estriatocapsular dominante (LOC-SUB-002) y la ACM división inferior; ver RNK-PARS-001. |
+| wallenberg_right | OK con ajustes | Bulbo lateral dcho.: correcto. Cara dcha. + cuerpo izq.; Horner, IX–X (úvula a la izq., lado sano), ataxia y lateropulsión dchas.; pirámide y lemnisco medial `spared`: correctos (`bs.medulla.r.spinothalamic_tract` explica cuerpo izq.). Cámara lateral_r: correcta. **Warnings:** [] correcto (propiocepción explícitamente normal). **Ranking:** una sola hipótesis (confianza 1,0); AICA desaparece por <0,01: conservar como diferencial "poco probable" (VII/VIII normales, IX–X sin explicar). |
+| brown_sequard_right_t8 | **corregir** | Hemisección dcha. T8 (segmento = DC T8 ∩ STT T10), transversa como alternativa 0,18 (algo alta pero razonable): correctas; vías `sc.t8.r.*` y lateral_spinothalamic r (explica dolor/temp. izq.): correctas. **Defecto: S3 "Hemiparesia der. de predominio crural" con brazos 5/5** → DRV-MOT-003 mal definida (es monoparesia crural; S4 ya lo dice). Warning `SEGMENT_NOT_VERTEBRAL`: ver §D (el texto "≈T5–T6" es aceptable; añadir "±1"). Sin reflejos abdominales (ya corregido). |
+| l5_radiculopathy_left | OK con ajustes | Raíz L5 izq. (miotomo ≥2 nervios + dermatoma L5, `NO_UMN_SIGNS`): correcto; peroneo común y ciático desaparecen por inversión/abducción/isquiotibiales débiles (**bien**). Texto "4 nervios distintos": son 3 (el ciático es el tronco de tibial/peroneo). Sugerencias: falta Lasègue/elevación de pierna recta y dolor radicular (el esquema no tiene ítem). Ranking: §C. |
+| common_peroneal_left | OK con ajustes | Peroneo común izq. (profundo + superficial, sural normal, inversión y abducción conservadas, sin UMN): correcto; `spared` tibial correcto. Ranking: §C. `suggested_exams` solo lista sensibilidad plantar; añadir texto (no puntero) "reexplorar inversión con pie en flexión plantar y abducción de cadera" (ya examinados). |
+
+### C. ¿Es razonable el ranking diferencial? (petición VP)
+**Caso 4 (L5 izq.): raíz L5 0,64 > plexo/tronco lumbosacro 0,35 — razonable en orden; el 0,35 es algo alto.** Discriminadores: abducción de cadera (glúteo superior), inversión (tibial posterior, nervio tibial) y flexión de rodilla ≥4+ débiles ⇒ **no es peroneo común ni ciático distal** (correctamente eliminados); dermatoma L5 aislado (no un territorio nervioso) y reflejo isquiotibial interno ↓ (⚑ poco fiable) apoyan raíz; flexión plantar y extensión de rodilla normales delimitan L5. **Raíz vs. tronco lumbosacro no se separa con el examen** (el tronco = L4–L5 y conserva S1); el motor lo dice bien ("baja certeza") pero 0,35 sobreestima una alternativa mucho menos frecuente (plexopatía lumbosacral ≪ radiculopatía L5, ⚑ orden de magnitud 1:10): con prior en escala logarítmica quedaría ≈0,1–0,2. Debe mostrarse con el texto "no distinguible sin dolor radicular/Lasègue/EMG paraespinal". El penalti `soft` por S1 normal al plexo no es válido (el tronco respeta S1).
+**Caso 5 (peroneo izq.): peroneo común 0,46 > raíz L5 0,28 > ciático (div. peronea) 0,25 — el orden es clínicamente defendible, pero por razones erróneas.** (a) **Peroneo común primero: correcto** (patrón profundo+superficial, eversión débil, inversión y abducción de cadera normales, sural normal, ROT simétricos) y es la causa más frecuente de pie caído de origen nervioso (⚑ frecuencia). (b) **L5 segunda** es razonable por frecuencia (radiculopatía L5 es el gran imitador del pie caído), pero hoy sufre solo −0,5 pese a **dos discriminadores L5 normales** (inversión, abducción de cadera) y a que la debilidad afecta a músculos de **un solo nervio** (peroneo común): debe penalizarse más (por músculo y por falta de soporte multinervio). (c) **Ciático división peronea tercero** es razonable (rara), pero su penalización por "isquiotibiales 5" **es inválida** (corta del bíceps no explorable; ver LOC-PN-012). Si solo se corrigen (b) y (c), el ciático pasa a empatar en ajuste con el peroneo común y superaría a L5: por eso hay que corregir **también el prior** (RNK, peso 1 en log-odds): resultado esperado ≈ peroneo 0,55–0,65 > L5 0,15–0,25 > ciático 0,05–0,15 (⚑ orden de magnitud). Orden final recomendado = el actual, pero con puntuaciones justificadas. Discriminadores a sugerir en la UI: inversión con pie en flexión plantar, abducción de cadera, dolor lumbar/radicular y Lasègue (L5), sensibilidad plantar/flexión plantar (ciático/tibial), percusión en cabeza del peroné.
+
+### D. Conflicto T8 (segmento ↔ vértebra) — decisión
+- **Registro 0.3.0-draft:** `sc.t8.m.cord.vertebral_range = [t5, t6]`; es la interpolación de la regla R5 (torácico bajo T7–T12: vértebra ≈ segmento −3 ⇒ T8 → T5; con el límite entre −2 y −3 hacia T6–T7 ⇒ T5–T6), ya revisada (ítem 10, "interpolación aceptable").
+- **Mi "T6–T7" del caso 3 (v0) era una cifra suelta, no derivada de R5:** corresponde a −1/−2, inconsistente con la regla de −2/−3. **Errata MedBot: retiro "T6–T7".**
+- **Decisión:** **mantener el registro: segmento T8 ≈ vértebra T5–T6**, con variabilidad ±1 (hasta T4–T7) y dos matices que explican la discrepancia ⚑: (i) el cuerpo vertebral y la apófisis espinosa difieren ~1 nivel en la columna dorsal media (la espinosa de T5 cae sobre el cuerpo de T6), (ii) las fuentes varían ±1. **Ambos valores se solapan en T6**, que es el centro razonable ("≈T6"); no hace falta cambiar los rangos por segmento.
+- **Qué fichero cambia:** **ninguno del registro de Neuro3D** (sin cambio en `atlas-registry-draft.json`). Cambios propuestos: (1) **NeuroAlgo:** `01-data-contract.md` §9.5 → "resuelto: T8 ≈ T5–T6 (registro), ±1, ver medical-review §D; MedBot retira T6–T7"; y plantilla de `SEGMENT_NOT_VERTEBRAL`: añadir "±1 nivel (≈T5–T6; hasta T4–T7)" y "cuerpo vertebral" para no confundir con apófisis espinosa. (2) **MedBot (este fichero):** errata anterior. (3) **Neuro3D (informativo):** abrir entrada de changelog para 0.3.0-draft (NeuroAlgo §11.3 la echa en falta); no depende de esta decisión.
+
+### E. Otros puntos de la §11
+- **Pregunta 2 (§11):** ver §C. Plexo 0,35 → bajar a ≈0,1–0,2; **L5 0,28 vs ciático 0,25**: orden aceptable, no los números (ver §C).
+- **Tabla `muscles.ts`:** de acuerdo con P1 (FDP dividido, FPL, braquiorradial, supraespinoso/serrato/pronador en v2). Única objeción: `main: L4` de `ankle_dorsiflexion` (LOC-RAD-041).
+- **Estado de validación sugerido:** subir a `approved` los 24 de §A; los 21 `corregir` pasan a `corrected_pending_recheck` hasta aplicar; las 5 radiculares nuevas, `pending`.
+
+## 04-design-system.md — terminología MedBot
+**Revisor:** MedBot (asesor médico no técnico) · **Solicitante:** NeuroDesign (VP) · **Fecha:** 2026-11-28 · **Alcance:** `docs/04-design-system.md` v0.1 (§6.1, §6.2, §7, §8.2, §8.4–8.5, §9, §10, §12) + `04b-demo-cleanup.md` §C. **Estado:** propuesta de terminología clínica; prototipo no clínico; **no se ha editado `04-design-system.md`**. ⚑ = variabilidad real entre fuentes o umbral «criterio MedBot» sin validar: debe confirmarlo un neurólogo antes de usar la app con pacientes. Sin citas bibliográficas (semiología de consenso). Coherente con: MRC raw/base/sub, 5- = paresia débil (nunca normal), ROT NINDS 0–4+, clonus y plantar aparte, el motor no infiere etiología, territorio vascular = «compatible», ≥2 hipótesis, confianza = peso relativo.
+
+### 0. Resumen de decisiones
+1. **Color de ROT:** 0 / 4+ / clonus sostenido = rojo; 1+ / 3+ = ámbar; 2+ = verde. Un ROT aislado nunca se lee como «patológico»: añadir **insignia de asimetría** (≥1 grado entre lados) y texto «puede ser normal si es simétrico».
+2. **Color de MRC:** solo `5` es verde. `5-`, `4+`, `4`, `4-` = ámbar. `3+`, `3`, `3-`, `2+`, `2`, `1`, `0` = rojo. Subgrados aceptados como valor crudo (se actualiza el texto de §6.2, que dice «MedBot desaconsejó 2+/3+»: ya no aplica).
+3. **Escala de hipótesis:** sustituir «Más compatible / Posible / Menos probable» por **«Más compatible / También compatible / Menos compatible»** (una sola raíz: nada de «probable»).
+4. **«Tipo probable» (§9) debe desaparecer** del resumen del resultado: el motor siempre emite `lesion_type = unspecified`. Si hay tipo de lesión en la demo, es **dato de contexto que introduce el médico**, nunca resultado.
+5. **Lateralidad en frases:** palabras completas con concordancia (izquierdo/izquierda, derecho/derecha, bilateral, ambos/ambas, línea media), no «der./izq.». Abreviaturas solo en chips y etiquetas 3D. Helpers `adj/np/en/del/lado/hacia` (§2.2–2.3).
+6. **Capas:** renombrar el botón «Capas» → **«Estructuras»** (§10 prohíbe «capa»); nombres en §3.1; no prometer «venas» (el atlas solo tiene arterias).
+7. **«Exploración» en vez de «Examen»** (español de España; §10 ya lo recomienda y el resto del doc no lo aplica).
+8. Fugas técnicas del motor que **no** deben llegar a pantalla: pasos `nrm.side.001` y `rnk.pars.001`, «UMN/LMN», «clono», «n. superficial peroneal», «fuerte(s)», «h1 … fit 22» (§2.7).
+
+### 1. Escalas: color y textos de ayuda
+**Principios.** (a) El color expresa **intensidad visual de la desviación respecto a lo esperable**, no gravedad ni diagnóstico (rojo ≠ urgencia; en el token, `abnormal` = «marcado»). (b) Nunca solo color: icono + texto del valor + borde (§6.1). Como ámbar y rojo se confunden con daltonismo, distinguir **también por icono**: ámbar `triangle-alert` (o `info` en 1+/3+), rojo icono distinto (p. ej. `octagon-alert`) y borde 2 px. (c) En el estado ámbar de **ROT** no escribir «Alterado»: escribir el valor («1+ · Disminuido»; «3+ · Vivo»), porque 1+ y 3+ pueden ser normales.
+
+#### 1.1 MRC (fuerza)
+| Valor | Color | Texto de ayuda (≤ 60 car.) | Nota |
+|---|---|---|---|
+| 0 | Rojo | Sin contracción visible ni palpable | |
+| 1 | Rojo | Contracción visible o palpable, sin movimiento | |
+| 2 | Rojo | Movimiento solo con la gravedad eliminada | |
+| 2+ | Rojo | Subgrado informal: entre 2 y 3 | ⚑ no estándar |
+| 3- | Rojo | Subgrado informal: vence la gravedad solo en parte del recorrido | ⚑ |
+| 3 | Rojo | Vence la gravedad, no vence resistencia | |
+| 3+ | Rojo | Subgrado informal: vence la gravedad y una resistencia mínima | ⚑ |
+| 4- | Ámbar | Vence resistencia leve | ⚑ definición variable |
+| 4 | Ámbar | Vence gravedad y resistencia moderada, pero débil | |
+| 4+ | Ámbar | Vence casi toda la resistencia; aún débil | ⚑ |
+| 5- | Ámbar | Casi normal: ligera debilidad (no se cuenta como normal) | decisión previa MedBot |
+| 5 | Verde | Fuerza normal | único «normal» |
+- **Justificación.** MRC ≤3 = no vence resistencia: déficit funcional marcado (rojo). 4 abarca un rango amplio y es la zona gris (ámbar). 5- no es normal (coherente con el motor: «paresia débil»). Un MRC <5 es anormal por sí mismo, por eso **no** lleva insignia de asimetría (a diferencia de los ROT).
+- **Texto ayuda de 4-/4/4+:** «leve / moderada / intensa» es el uso más extendido pero **varía entre fuentes** ⚑; mantener la ayuda corta y no usarla como criterio del motor (el motor usa `base`).
+- **Subgrados en la UI (mejora simple):** en vez de una segunda fila fija `2+ 3- 3+ 4- 4+ 5-`, mostrar bajo «Más» un modificador **−/+ solo donde existe**: base 2 → solo `+`; bases 3 y 4 → `−`/`+`; base 5 → solo `−`; bases 0 y 1 → ninguno. Así no se pueden generar `0±`, `1±` ni `5+` (que el parser rechaza). La UI sigue sin redondear y envía el string.
+- Fuera de escala (voz/OCR): «5+», «0±», «4-5» (rango) → fila ámbar «A revisar» y **sin valor** hasta que el médico elija (textos en §4.2).
+
+#### 1.2 Reflejos osteotendinosos (NINDS 0–4+)
+| Valor | Color | Texto de ayuda | Justificación |
+|---|---|---|---|
+| 0 | Rojo | Ausente, también con reforzamiento | Ver nota «reforzamiento» |
+| 1+ | Ámbar | Disminuido (hipoactivo); puede ser normal | Hiporreflexia fisiológica frecuente (p. ej. aquíleo en mayores) |
+| 2+ | Verde | Normal | |
+| 3+ | Ámbar | Vivo; puede ser normal si es simétrico | Hiperreflexia aislada no específica |
+| 4+ | Rojo | Muy vivo (exaltado); suele acompañarse de clonus (anótalo aparte) | Ver nota «4+» |
+- **Nota reforzamiento (⚑):** «0 frente a 1+ cuando solo aparece con reforzamiento (Jendrassik)» varía entre fuentes. Regla simple: si el interruptor «Con reforzamiento» está activo, **0 y 1+ se pintan ámbar** (no se afirma ausencia); sin él, 0 = rojo. El motor ya guarda `reinforced`.
+- **Nota 4+:** rojo aunque no se haya anotado clonus; **4+ no activa el clonus** (ítem aparte, ya decidido). En la ayuda de 4+ evitar «con clonus» como definición cerrada: decir «suele acompañarse de». (El diccionario de abreviaturas dice «4+ exaltado con clonus»: dejarlo como descripción NINDS, pero en la UI el clonus es otro ítem.)
+- **Insignia de asimetría** (entre las dos filas D/I del mismo reflejo, solo si ambos lados están explorados): aparece si la diferencia es **≥1 grado** (mismo umbral que usa el motor para «ROT asimétrico»). Texto: «Asimetría D/I» + tooltip «Diferencia de ≥1 grado entre lados (D 3+ · I 2+). La asimetría suele informar más que el grado aislado.» **No indicar qué lado es el patológico** (coherente con la regla «D > I sin grado: no decidir»). Color: neutro/ámbar con icono `arrow-left-right`; **nunca rojo** (el rojo queda para el valor).
+- **Simétrico 1+ o 3+ en ambos lados:** ámbar en ambos, sin insignia; la ayuda ya dice «puede ser normal».
+- **Contradicciones reales** (aviso ámbar informativo en la fila): clonus sostenido con reflejo 0–1+ en el mismo lado; «plejía» (MRC 0) con movimiento anotado. **No** es contradicción MRC 0 con reflejo vivo (aviso informativo, §4.2).
+
+#### 1.3 Clonus, plantar y otros (ampliación por coherencia)
+| Ítem | Valor | Color | Ayuda |
+|---|---|---|---|
+| Clonus | Ausente | Verde | Sin sacudidas rítmicas |
+| | Agotable (no sostenido) | Ámbar | Se extingue solo; 1–2 sacudidas pueden ser normales ⚑ (guardar nº de sacudidas; la UI no fija umbral) |
+| | Sostenido (inagotable) | Rojo | Persiste mientras se mantiene el estiramiento; signo de primera motoneurona |
+| Plantar | Flexor | Verde | Flexión del dedo gordo (normal) |
+| | Extensor | Rojo | Extensión del dedo gordo (Babinski): signo de vía piramidal |
+| | Mudo | **Neutro** (gris, icono `info`) | Sin respuesta; no cuenta como normal ni como patológico |
+| | Equívoco | **Neutro** | Respuesta dudosa; repite o confirma |
+| | No obtenible | **Neutro** | No se puede explorar (p. ej. lesión local) |
+- Mudo/equívoco/no obtenible **no se pintan de verde** (el motor no los cuenta como normales). «Mudo» es válido en España («respuesta plantar muda/indiferente»); mantener «Mudo» con la ayuda.
+- Ashworth modificada (si se muestra): 0 verde · 1, 1+ ámbar · 2, 3, 4 rojo. **Rotular siempre «Ashworth»**: el `1+` de Ashworth y el `1+` de reflejos no son lo mismo.
+
+### 2. Plantillas del razonamiento y lateralidad
+#### 2.1 Parámetros (enum, sin texto)
+`side` = lado del cuerpo/cara donde se observa el hallazgo (L/R/bilateral/midline); `lesion_side` = lado anatómico de la lesión (tras decusación); en síndromes cruzados, `face_side` y `body_side`. **La relación ipsilateral/contralateral la calcula la UI** (mismo lado → ipsilateral; distinto → contralateral): no hace falta otro parámetro. El motor hoy emite `S`, `O`, `s` ya como «izq./der.» y rellena `params` con inglés («n. superficial peroneal»): debe emitir **solo enum e ids** (decisión contrato 0.2.1) y la UI traduce.
+Nota para el lado en pares cruzados: cara y cuerpo se lateralizan **por separado** (regla R1b ya aplicada).
+
+#### 2.2 Formas del lado
+| enum | adj. m. sg | adj. f. sg | adj. m. pl | adj. f. pl | `lado()` (sin género) | `hacia()` |
+|---|---|---|---|---|---|---|
+| `L` | izquierdo | izquierda | izquierdos | izquierdas | lado izquierdo | hacia la izquierda |
+| `R` | derecho | derecha | derechos | derechas | lado derecho | hacia la derecha |
+| `bilateral` | bilateral | bilateral | bilaterales | bilaterales | ambos lados | (no aplica a mirada/desviación: no existe «mirada bilateral»; no usar) |
+| `midline` | **sin adjetivo**: «de la línea media» (todos los géneros) | = | = | = | línea media | hacia la línea media |
+
+Cuantificador solo para `bilateral`: **ambos** (m.) / **ambas** (f.) + sustantivo en plural: «ambos hemisferios», «ambas piernas». Locuciones fijas: «en ambos lados», «de ambos lados», «en la línea media», «de la línea media».
+- `ipsilateral`/`contralateral`: **invariables en género**, plural «-es»; usar siempre «ipsilateral/contralateral» (no mezclar con «homolateral»). Con referente: «contralateral a la lesión»; sin referente: «del lado opuesto».
+- `midline` solo con sustantivos **no pareados** (vermis, cuerpo calloso, tronco, médula). Con un sustantivo pareado (hemisferio, brazo) el helper no debe generar «hemisferio de la línea media»: usar la **forma de reserva** `X (lado)` → «vermis cerebeloso (línea media)», «protuberancia (lado izquierdo)», «mesencéfalo (ambos lados)».
+- Abreviaturas «izq./der.» y «I/D»: solo chips, etiquetas 3D y tablas; **nunca dentro de una frase de razonamiento**. Dentro de una frase, «lado derecho» sin género es el comodín seguro: `lado(side)`.
+
+#### 2.3 Sintagmas por sustantivo (género y contracción; helpers `np(n,s)`, `en`, `del`, `a`)
+`np` = con artículo; `del` = «de/del + np» (de+el → del; de+la → de la); `en` = «en + np»; `a` = «a/al + np».
+| Sustantivo (género) | `L` | `R` | `bilateral` | `midline` |
+|---|---|---|---|---|
+| hemisferio (m) | el hemisferio izquierdo | el hemisferio derecho | ambos hemisferios | — (reserva) |
+| hemisferio cerebeloso (m) | el hemisferio cerebeloso izquierdo | … derecho | ambos hemisferios cerebelosos | — |
+| hemicuerpo (m) | el hemicuerpo izquierdo | el hemicuerpo derecho | ambos hemicuerpos | — |
+| hemicara (f) | la hemicara izquierda | la hemicara derecha | ambas hemicaras | — |
+| cara (f) | la cara izquierda | la cara derecha | ambos lados de la cara | — |
+| brazo (m) · mano (f) · pierna (f) · pie (m) | el brazo izquierdo · la mano izquierda · la pierna izquierda · el pie izquierdo | (derech@) | ambos brazos · ambas manos · ambas piernas · ambos pies | — |
+| miembro superior/inferior (m) | el miembro inferior izquierdo | … derecho | ambos miembros inferiores | — |
+| hemimédula (f) | la hemimédula izquierda | la hemimédula derecha | ambos lados de la médula | la línea media de la médula |
+| vía/haz (f) / lemnisco (m) | la vía corticoespinal izquierda | … derecha | ambas vías corticoespinales | — |
+| núcleo (m) | el núcleo ambiguo izquierdo | … derecho | ambos núcleos ambiguos | — |
+| nervio (m) | el nervio peroneo común izquierdo | … derecho | ambos nervios peroneos comunes | — |
+| raíz (f) | la raíz L5 izquierda | la raíz L5 derecha | ambas raíces L5 | — |
+| plexo (m) | el plexo lumbosacro izquierdo | … derecho | ambos plexos lumbosacros | — |
+| arteria (f) | la arteria cerebral media izquierda (la ACM izquierda) | … derecha | ambas arterias cerebrales medias | — |
+| cordón (m) · asta (f, «el asta») | el cordón posterior izquierdo · el asta anterior izquierda | … | ambos cordones posteriores | — |
+| bulbo (m) · tálamo (m) · pedúnculo cerebeloso (m) | el bulbo lateral izquierdo | … derecho | ambos lados del bulbo | — |
+| protuberancia (f) · mesencéfalo (m) | reserva: «la protuberancia (lado izquierdo)» | … | «la protuberancia (ambos lados)» | «la protuberancia (línea media)» |
+| vermis (m) · cuerpo calloso (m) | — | — | — | el vermis cerebeloso · el cuerpo calloso |
+Notas: el **territorio** no lleva lado propio: «el territorio de la arteria cerebral media izquierda». «Hemiparesia/hemiplejía» es femenino («hemiparesia derecha»). «Síndrome», «signo», «patrón», «nivel» masculino; «paresia», «debilidad», «afectación» femenino. Con el motor ya emitiendo `region` (brazo, pierna, hemicuerpo…) el helper resuelve el género por diccionario, nunca por heurística de terminación.
+
+**Género del grupo muscular** (para `adj(side, g)` tras el nombre del movimiento; el adjetivo concuerda con la **parte** corporal final): hombro (m) · codo (m) · muñeca (f) · dedos de la mano (m. pl.) · cadera (f) · rodilla (f) · tobillo (m) · dedo gordo/hallux (m) · mano (f). «Flexión del codo izquierdo», «extensión de la muñeca derecha», «flexión de la cadera izquierda», «extensión del dedo gordo derecho», «flexión de los dedos de la mano derecha» (el lado va tras «mano»).
+
+#### 2.4 Plantillas (es). Pseudo-notación `{param}` y helpers; sin concatenar frases (§11.3 del doc)
+| id (propuesto = id del motor) | Plantilla | Ejemplo |
+|---|---|---|
+| T01 `mot.weak` (debilidad focal) | Debilidad de {grupo} {adj(side, g_grupo)}: fuerza {mrc}/5. | Debilidad de dorsiflexión del tobillo izquierdo: fuerza 3/5. |
+| T02 `drv.umn.001` (1.ª motoneurona) | Debilidad {en(hemicuerpo, side)} con signos de primera motoneurona ({signos}). Es compatible con afectación de la vía corticoespinal {adj(lesion_side, f)}. | Debilidad en el hemicuerpo derecho con signos de primera motoneurona (plantar extensor, clonus sostenido). Es compatible con afectación de la vía corticoespinal izquierda. |
+| T03 `drv.umn.002` (sin signos de 1.ª MN) | Debilidad {en(region, side)} sin signos de primera motoneurona (plantar no extensor): por sí sola no permite localizar. | Debilidad en la pierna izquierda sin signos de primera motoneurona (plantar no extensor): por sí sola no permite localizar. |
+| T04a `drv.mot.002` | Hemiparesia braquiofacial {adj(side, f)}: están más afectados la cara y el brazo que la pierna (fuerza distal media: brazo {arm}, pierna {leg}). | Hemiparesia braquiofacial derecha: … |
+| T04b `drv.mot.003` | Hemiparesia {adj(side, f)} de predominio crural: la pierna está más afectada que el brazo (fuerza distal media: pierna {leg}, brazo {arm}). | |
+| T04c `drv.mot.005` | Hemiparesia {adj(side, f)} proporcionada: cara, brazo y pierna afectados de forma parecida. | |
+| T05 `drv.sen.001` (nivel sensitivo) | Nivel sensitivo en {seg} para {modalidad}, {en(hemicuerpo, side)}: primer segmento alterado con los inferiores también alterados. El segmento medular no coincide con la vértebra (≈ {vert}, aproximado). | Nivel sensitivo en T8 para dolor y temperatura, en el hemicuerpo izquierdo: … |
+| T06 `drv.sen.005` + `loc.bs.031` (cruzado/alterno) | Hipoestesia termoalgésica {en(cara, face_side)} y {en(hemicuerpo, body_side)}: patrón cruzado (alterno). Es compatible con afectación del bulbo lateral {adj(lesion_side, m)} (núcleo y tracto espinal del trigémino y vía espinotalámica, ya decusada). | Hipoestesia termoalgésica en la cara derecha y en el hemicuerpo izquierdo: patrón cruzado (alterno). Es compatible con afectación del bulbo lateral derecho (…). |
+| T07a decusación (vía ya cruzada) | Los signos {en(hemicuerpo, body_side)} se explican por una lesión {adj(lesion_side, f)}: {tract_np} ya ha cruzado la línea media por encima de este nivel (decusación en {nivel}). | Los signos en el hemicuerpo derecho se explican por una lesión izquierda: la vía corticoespinal ya ha cruzado … (decusación piramidal, bulbo). |
+| T07b decusación (aún sin cruzar) | Los signos {en(hemicuerpo, body_side)} son ipsilaterales a la lesión: {tract_np} aún no ha cruzado a este nivel (decusación en {nivel}). | |
+| T08 `loc.*` territorio | Este patrón es compatible con el territorio de {np(arteria, lesion_side)}{division}. Es un patrón de localización: no indica la causa. | …de la arteria cerebral media izquierda, división superior. |
+| T09 `drv.rad.005/007` (raíz vs nervio) | Hay debilidad en {n} músculos de nervios distintos con la raíz {root} en común y músculos de raíces vecinas mejor conservados: es compatible con afectación de {np(raíz {root}, side)}. Un único nervio periférico no lo explicaría. | …de la raíz L5 izquierda. … |
+| T10 `loc.plx.002` (alternativa) | Alternativa de menor peso: afectación de {np(plexo, side)}. Con la exploración actual no se distingue de la afectación radicular; faltan datos (p. ej. músculos paraespinales). | …del plexo lumbosacro izquierdo. |
+| T11 `drv.pn.010`/`loc.pn.010` | Debilidad de dorsiflexión, extensión del dedo gordo y eversión, con inversión algo mejor y flexión plantar normal: patrón compatible con afectación del nervio peroneo común {adj(side, m)}. La cabeza del peroné es el punto más frecuente (dato de frecuencia, no un hallazgo). | … peroneo común izquierdo. |
+| T12a hallazgo no explicado | Hallazgo no explicado por esta localización: {hallazgo} ({lado(side)}). | …: reflejo aquíleo ausente (lado izquierdo). |
+| T12b dato en contra | Dato en contra: {hallazgo} es normal ({lado(side)}). | |
+| T13 dato no explorado | Para afinar la localización, explora: {lista}. | … explora: propiocepción, reflejo plantar. |
+| T14 `drv.ctx.001` (afasia) | Afasia {tipo}: se atribuye al hemisferio dominante para el lenguaje ({np(hemisferio, dom)}).  [Si no se indicó dominancia:] No se indicó la dominancia: se asume el hemisferio izquierdo. | |
+| T15a `drv.ctx.002` (mirada, hemisférico) | Desviación conjugada de la mirada {hacia(toward)}, en sentido contrario a la hemiparesia: patrón hemisférico (la mirada se dirige hacia la lesión). | Desviación conjugada de la mirada hacia la izquierda, … |
+| T15b | Desviación conjugada de la mirada {hacia(toward)}, hacia el mismo lado que la hemiparesia: orienta a protuberancia o tálamo (la mirada se aparta de la lesión). | |
+| T16 midline | Ataxia del tronco y de la marcha con miembros sin ataxia: patrón de línea media; compatible con afectación del {vermis} ({lado(lesion_side)}). | …del vermis cerebeloso (línea media). |
+| T17 bilateral | Debilidad en {np(miembros inferiores, bilateral)} con signos de primera motoneurona: compatible con afectación bilateral de las vías corticoespinales (p. ej. médula o región parasagital). | Debilidad en ambos miembros inferiores … |
+| T18 `drv.aut.001` | Ptosis parcial y miosis {en(ojo, side)}: síndrome de Horner {adj(side, m)}; por sí solo no localiza (vía simpática ipsilateral). | … síndrome de Horner derecho; … |
+Reglas de redacción: (1) «compatible con afectación de…», nunca «lesión de… → diagnóstico» ni «causado por». (2) Evitar «infarto/ictus/neuropatía/radiculopatía» en texto del motor: usar «afectación de la raíz/nervio»; para el bulbo lateral, **«síndrome bulbar lateral»** (el epónimo «Wallenberg» solo entre paréntesis en el detalle, porque implica infarto). (3) Fuerza en frases como «3/5»; en chips «MRC 3»; ROT «3+ (vivo)». (4) Segmento ≠ vértebra siempre que aparezca un nivel. (5) Una frase = un hallazgo → inferencia; las advertencias (fase aguda, shock medular) van como avisos aparte.
+
+#### 2.5 Escala de compatibilidad
+- **Veredicto:** «Más compatible / Posible / Menos probable» **mezcla dos ejes**: «compatible» (¿encaja con los hallazgos?) y «probable/posible» (¿cuál es la probabilidad?). «Probable» sugiere probabilidad diagnóstica y el motor solo da un **peso relativo** entre las hipótesis mostradas. Proponemos: **«Más compatible» · «También compatible» · «Menos compatible»**. (La alternativa «Más compatible / Compatible / Poco compatible» es válida, pero «Poco compatible» se lee como casi descartada y aquí siempre se muestran ≥2 hipótesis; los comparativos son honestos: dicen «relativo».)
+- **Umbrales (criterio MedBot ⚑, sin validar; sobre el peso relativo `confidence`):** *Más compatible* = hipótesis de rango 1, y cualquier otra a ≤0,10 de ella; *También compatible* = resto con peso ≥0,15; *Menos compatible* = peso <0,15. Contraste con los 5 casos: c1 1,0 → Más; c2 AICA <0,01 → Menos; c3 0,82 / 0,18 → Más / También; c4 0,64 / 0,35 → Más / También; c5 0,46 / 0,28 / 0,25 → Más / También / También. Si el motor cambia la normalización (p. ej. al bajar el plexo a ≈0,1–0,2, decisión previa), los umbrales se recalibran.
+- **Texto de ayuda de la escala** (icono `info`): «Peso relativo entre las posibilidades mostradas. No es una probabilidad ni un diagnóstico.»
+- Nunca mostrar el número ni «%»; nunca «descartado/excluido» (el motor no excluye; solo puede decir «Dato en contra», T12b).
+- Con `status = inconsistent_findings` o pocos hallazgos: aviso ámbar sobre la lista; no cambiar la etiqueta.
+
+### 3. Estructuras, tipos de lesión y etiquetas 3D
+#### 3.1 Nombres de las capas (botón y panel «Estructuras»)
+| Capa (nombre en el panel) | Contiene | Nota |
+|---|---|---|
+| **Corteza cerebral** | corteza (lóbulos, bandas M1/S1, Broca, Wernicke) | Dejar la corteza **separada** de la sustancia blanca: fusionarlas («Corteza y sustancia blanca») impide ocultar la corteza para ver cápsula interna o corona radiada |
+| **Sustancia blanca** | corona radiada, cápsula interna, cuerpo calloso | |
+| **Núcleos profundos** | tálamo, caudado, putamen, globo pálido, hipocampo, amígdala | Subtítulo en «Más»: «Tálamo, ganglios basales y estructuras límbicas profundas» (el tálamo no es un ganglio basal; hipocampo y amígdala no lo son) |
+| **Cerebelo** | hemisferios, vermis, núcleo dentado | |
+| **Tronco del encéfalo** | mesencéfalo, protuberancia, bulbo, núcleos y tractos | |
+| **Pares craneales** | I–XII, quiasma | Mejor separada del tronco: la lesión puede ser del nervio |
+| **Médula espinal** | segmentos, tractos, cono medular | |
+| **Raíces, plexos y nervios** | plexos braquial y lumbosacro, nervios periféricos, cauda equina | «Nervios periféricos» (nombre actual) se queda corto: hay raíces y plexos |
+| **Arterias** | arterias cerebrales, vertebrobasilares, espinales | «Vasos (arterias/venas)» no: el atlas no tiene venas; no prometerlas |
+| **Territorios arteriales** | territorios (ACM sup./inf., ACA, ACP, PICA…) | Etiqueta de ayuda: «Patrones de localización; no indican la causa» |
+En móvil pueden plegarse en 6 interruptores (Corteza · Estructuras profundas [sustancia blanca + núcleos + cerebelo] · Tronco y pares · Médula · Raíces, plexos y nervios · Arterias y territorios) si la hoja resulta larga; el nombre largo exacto de §3.1 queda para escritorio. **Evitar «Capas»** en el botón (el propio §10 lo prohíbe); sugerencia: «Estructuras». Vistas: añadir «Vista» como etiqueta del grupo; «Sagital medio» y «Corte axial» correctos. Cubo de orientación: rotular los ejes como **«Sup.–Inf.»**, no «S–I», para que la «I» no se confunda con «izquierda» (D–I).
+
+#### 3.2 Tipos de lesión
+- **¿Deben existir en la demo?** **Sí solo como dato de contexto opcional del médico; no como resultado del motor.** El motor siempre emite `lesion_type = unspecified` y el principio «no infiere etiología» es del contrato. Consecuencias: (a) quitar «**Tipo probable**» del resumen del resultado (§9, punto 2): sustituirlo por **«Territorio vascular compatible»** y, si el médico lo indicó, **«Naturaleza de la lesión (indicada por ti)»**; (b) la leyenda de tipos (§8.5) no debe aparecer con «No especificada» siempre: sin tipo indicado, un **único color de lesión** (elección de NeuroDesign; no reutilizar el de un tipo concreto para que no se lea como tipo) y sin leyenda de tipos; (c) los títulos de los casos demo del tipo «Ictus isquémico de ACM izquierda» (04b §A) deben rotularse como **caso de ejemplo** (contexto del caso), no como salida del motor.
+- **Si el médico puede indicarlo** (campo «Naturaleza de la lesión, opcional»): rótulo siempre «indicada por ti / dato de contexto»; **no altera el ranking ni el razonamiento**; chip con borde discontinuo (misma convención que «sin confirmar» = dato no validado).
+- **Lista propuesta** (nombres clínicos; agrupa «Vascular»): **Vascular isquémica · Vascular hemorrágica · Malformación vascular · Tumoral · Desmielinizante · Inflamatoria (no infecciosa) · Infecciosa · Traumática · Compresiva · Degenerativa · Metabólico-tóxica · Hereditaria · No indicada**.
+- **«Inflamatoria/infecciosa»:** **separar** (clínica y manejo distintos; «inflamatoria» incluye la autoinmune, que el contrato lista aparte: unificar como «Inflamatoria/autoinmune» o «Inflamatoria (no infecciosa)»). **«Desmielinizante»** es en la práctica un subtipo inflamatorio: mantenerlo aparte por uso clínico, sabiendo que se solapan.
+- **«Malformación vascular»:** válido pero **otro eje** (estructura, no mecanismo): una malformación puede sangrar; rotularla dentro del grupo «Vascular» («Vascular: malformación») para no mezclar ejes con «isquémica/hemorrágica».
+- **«Compresiva»** es un **mecanismo**, no una etiología (un tumor o una hernia discal comprimen): mantenerla si el médico la usa («Compresiva (extrínseca)»), con esa aclaración en la ayuda.
+- «Neoplásica» (actual) → **«Tumoral»** (más habitual en la clínica diaria; ambos son válidos).
+- Accesibilidad: el amarillo `#F0E442` (inflamatoria/infecciosa) tiene contraste insuficiente sobre la corteza clara `#d8cdc4`; revisar contraste si se mantienen colores por tipo.
+
+#### 3.3 Roles en la leyenda (§8.5)
+| Rol (actual) | Propuesta | Motivo |
+|---|---|---|
+| Lesión | **Localización más compatible** | «Lesión» es correcto, pero la localización es una hipótesis |
+| Candidata / «Posible afectación» | **Posible afectación** (en hipótesis alternativas: «Alternativa») | |
+| Vía implicada | **Vía implicada** | |
+| Respetada | **Sin signos de afectación** | Decisión previa MedBot: «no hay signos» ≠ «indemne» |
+| (territorio) | **Territorio vascular compatible** | |
+
+#### 3.4 Etiquetas flotantes del 3D
+Regla: **nombre base ≤ 14 caracteres sin el lado**; lado como sufijo « izq.»/« der.» (≤ 5 más) o chip I/D. `Núcleo` completo si cabe (evita «N.» = nervio/núcleo); `N.` = nervio. El nombre completo va en el detalle (panel de resultado), no en el visor; si no hay nombre corto, **no mostrar etiqueta**.
+| Estructura | Etiqueta | | Estructura | Etiqueta |
+|---|---|---|---|---|
+| Corteza | Corteza | | Arteria cerebral media | ACM |
+| Lóbulos | Frontal · Parietal · Temporal · Occipital | | Arteria cerebral anterior / posterior | ACA · ACP |
+| Ínsula · cingulado | Ínsula · Cingulado | | Carótida interna | ACI |
+| Corteza motora primaria (giro precentral) | C. motora | | A. basilar · A. vertebral | A. basilar · A. vertebral |
+| M1 por regiones | Motora, cara · Motora, mano · Motora, pierna | | Cerebelosas | PICA · AICA · SCA ⚑ (siglas inglesas usadas en español; alternativa ACPI/ACAI/ACS) |
+| Corteza somatosensitiva primaria | C. sensitiva | | Comunicantes | ACoA · ACoP |
+| Broca · Wernicke · Heschl | Broca · Wernicke · Heschl | | A. espinal anterior | A. espinal ant. |
+| Tálamo · caudado · putamen | Tálamo · Caudado · Putamen | | A. radicular magna | Adamkiewicz (detalle: «arteria radicular magna») |
+| Globo pálido | G. pálido | | Territorio ACM (sup./inf./prof.) | Terr. ACM · ACM sup. · ACM inf. · Lenticuloestr. |
+| Hipocampo · amígdala | Hipocampo · Amígdala | | Territorios ACA/ACP | Terr. ACA · Terr. ACP |
+| Cápsula interna (brazo ant./rodilla/brazo post.) | C. interna (segmento en el detalle) | | Médula (completa) | Médula |
+| Corona radiada · cuerpo calloso | Corona radiada · Cuerpo calloso | | Segmento medular | Seg. T8 |
+| Cerebelo (hemisferio) · vermis | Cerebelo · Vermis | | Tractos medulares | Corticoespinal · Espinotalámico · Cordón post. · Asta anterior |
+| Núcleo dentado | Núcleo dentado | | Cono medular · cauda equina | Cono medular · Cauda equina |
+| Mesencéfalo · protuberancia · bulbo | Mesencéfalo · Protuberancia · Bulbo | | Plexo braquial · lumbosacro | Plexo braquial · P. lumbosacro |
+| Bulbo lateral (reg. «grupo Wallenberg») | Bulbo lateral | | Raíz | Raíz L5 |
+| Núcleos de pares: III · IV · VI · V motor · VII | Núcleo del III · del IV · del VI · motor V · facial | | Nervios periféricos | N. ciático · Peroneo común · N. mediano · N. cubital · N. radial · N. tibial · N. femoral · N. axilar |
+| Núcleo ambiguo · hipogloso · solitario | Núcleo ambiguo · del XII · Solitario | | Pares craneales | N. óptico · N. oculomotor · N. facial · N. trigémino · N. vago · N. hipogloso; largos: **N. VIII**, **N. IX** |
+| Oliva inferior · núcleos grácil/cuneiforme | Oliva inferior · Núcleo grácil · Nuc. cuneiforme | | Quiasma | Quiasma óptico |
+| Tractos de tronco | Corticoespinal · Lemnisco medial · Espinotalámico · FLM · Ped. cerebeloso | | | |
+- **M1 es homógrafo:** «M1» = corteza motora primaria y «M1» = segmento de la ACM. En el visor la segunda lleva siempre «ACM» delante; **no** abreviar la corteza motora como «M1» en etiquetas (usar «C. motora»).
+- **Nombres del registro a corregir** (no editado): «Par craneal 5 (Trigémino)» → «Nervio trigémino (V)» (idem resto: «Nervio óptico (II)»); **«Bulbo lateral (grupo Wallenberg)» → «Bulbo lateral»** (epónimo implica infarto); «Precentral/Poscentral» → «Corteza motora primaria (giro precentral)»/«Corteza somatosensitiva primaria (giro poscentral)»; «Médula espinal (completa)» → «Médula espinal»; «Núcleo cuneiforme» válido (también «núcleo cuneado»); «Pars opercular/triangular» → «Porción opercular/triangular»; nombres largos de la médula («Fibras simpáticas descendentes (hipotalamoespinales) T3 der.») → corto «Simpáticas desc. T3 der.» en etiqueta.
+- **Anatomía respecto a 04 §8.4:** «Lateral izq./der.» es el lado **del paciente**; mostrar el cubo de orientación (§8.5) para evitar la confusión visor/paciente.
+
+### 4. «Revisar y confirmar» y resto de textos
+#### 4.1 Cadenas existentes
+| Texto actual | Veredicto | Propuesta | Motivo |
+|---|---|---|---|
+| «Revisar y confirmar» | OK | — | |
+| «N hallazgos extraídos · M por revisar» | Corregir | «N hallazgos detectados · M por revisar» (plural i18n: «1 hallazgo detectado») | «Extraídos» suena a informática |
+| «Flexión de codo D» | Corregir | «Flexión del codo D» (en frases: «flexión del codo derecho») | Contracción; ver §2.3 |
+| Etiquetas de grupos | Proponer | Abducción del hombro · Flexión/Extensión del codo · Extensión de la muñeca · Flexión de los dedos · Abducción del 5.º dedo · Flexión de la cadera · Extensión de la rodilla · Dorsiflexión del tobillo · Flexión plantar del tobillo · Extensión del dedo gordo | Género/contracción homogéneos |
+| «A revisar» (fila ambigua) | OK | + línea: «Elige un valor para poder confirmar.» | Aclara el bloqueo |
+| «Confirmar todo» · «Revisa 2 hallazgos» | OK+nota | «Revisa 1 hallazgo / 2 hallazgos» (plural) | Concordancia |
+| «Seguir en el formulario» | Corregir | «Seguir en la exploración» | «Formulario» es jerga; coherente con «Exploración» |
+| «Ver texto original» · «Descartar» · «Deshacer» | OK | — | |
+| «Voz: 4 · Foto: 5» (conflicto) | OK+nota | «Voz: 4 · Foto: 5. Elige el valor correcto.» | Añade la acción |
+| «Todo 5» (atajo) | Corregir | «Fuerza 5 en todos los grupos visibles» | Aclara alcance; los ítems quedan «sin confirmar» (decisión previa) |
+| «Normal en todo el sistema» | OK+nota | «Marcar el sistema como normal (por confirmar)» | Evita que lo normal se asuma |
+| «Elige 3+ o 4+» (ROT exaltados) | OK+nota | «“Exaltados”: indica el grado (3+ vivos o 4+ muy vivos).» | 4+ no implica clonus; añadir ayuda |
+| «“Reflejos exaltados”: indica si son 3+ o 4+.» | OK | Unificar con la anterior | |
+| «4 · movimiento contra resistencia moderada» | Corregir | Usar tabla §1.1 («Vence gravedad y resistencia moderada, pero débil») | MRC 4 incluye gravedad |
+| Chip «Bilateral» · «Hacia D/I» | OK | — | |
+| Plantar «Mudo» | OK+nota | Añadir ayuda «Sin respuesta» | §1.3 |
+| Alterado (estado ámbar de ROT) | Corregir | Mostrar el valor («1+ · Disminuido»), no «Alterado» | §1 principio (c) |
+| «Examen neurológico» (cabecera) · «← Examen» · «Editar examen» · «Completa el examen…» · «datos del examen» | Corregir | «Exploración neurológica» · «← Exploración» · «Editar exploración» · «Completa la exploración y pulsa Localizar.» · «datos de la exploración» | Español de España |
+| «Estado mental y habla» | Corregir | «Estado mental, lenguaje y habla» | Habla ≠ lenguaje (disartria vs afasia) |
+| «Motor» · «Reflejos» · «Sensibilidad» · «Coordinación · Marcha · Meníngeos» | Ajustar | «Fuerza y tono (motor)» · «Reflejos» · «Sensibilidad» · «Coordinación · Marcha y equilibrio · Signos meníngeos» | Terminología habitual |
+| «24 de 58 ítems» | Corregir | «24 de 58 explorados» | «Ítems» es jerga |
+| «Se muestra la protuberancia; la estructura exacta no está modelada.» | Corregir | «Se resalta la protuberancia; la estructura exacta no aparece en el atlas 3D.» | «Modelada» es jerga técnica |
+| «Los hallazgos actuales no permiten localizar…» / «No se puede localizar con los hallazgos actuales…» | Unificar | «Con los hallazgos actuales no se puede localizar la lesión. Añade o confirma más datos de la exploración.» | Dos redacciones |
+| «Pocos hallazgos: la localización es orientativa.» | OK | — | |
+| «No tenemos acceso al micrófono…» | OK+nota | «No se puede acceder al micrófono. Actívalo…» | Consistente con «no culpar» y voz impersonal |
+| «Título clínico: Lesión cortical frontoparietal izquierda» | OK | — | |
+| «Hemiparesia braquiofacial derecha → afectación de la vía corticoespinal izquierda» | Corregir | «… → compatible con afectación de la vía corticoespinal izquierda» | No afirmar causalidad |
+| §9 «Tipo probable» | **Quitar** | Ver §3.2 | No hay etiología |
+| §9/§1.7 «Más compatible / Posible / Menos probable» | Corregir | §2.5 | |
+| «Territorio vascular» (resumen) | Corregir | «Territorio vascular compatible» | Decisión previa |
+| «Qué no encaja → No explica: …» | OK | — | |
+| «Candidata (atenuado)» → «Posible afectación» | OK | Ver §3.3 | |
+| Leyenda «Lesión» | Ajustar | «Localización más compatible» | §3.3 |
+| «Capas» | Corregir | «Estructuras» | §3.1 |
+| Cubo «D–I, A–P, S–I» | Corregir | «D–I, A–P, Sup.–Inf.» | I = izquierda vs inferior |
+
+#### 4.2 Textos que faltan (propuestos)
+| Situación | Texto |
+|---|---|
+| Valor MRC fuera de escala («5+», «0±») | «“5+” no es un grado MRC. Elige 5 o 5-.» · «“0±” no es un grado MRC válido. Elige 0 o 1.» |
+| MRC como rango («4-5», «4/5-5/5») | «“4-5” parece un rango. Indica un solo grado.» |
+| MRC sin músculo o sin lado | «Indica el grupo muscular y el lado de este valor.» |
+| Fuerza regional («4/5 en MSD») | «Fuerza indicada para todo el miembro. Indica el grupo muscular o guárdala como regional.» |
+| Reflejo «+» suelto | «“+” puede ser 1+ o “presente”. Elige el grado.» |
+| Reflejo «++» | «“++” se interpreta como 2+ (normal). Confírmalo.» |
+| Rango de reflejo («++/+++») | «Indica un solo grado: 2+ o 3+.» |
+| «D > I» sin grado | «Indica el grado de cada lado.» |
+| «ROT normales» global | «Se proponen 10 reflejos normales (2+). Confirma o edita.» |
+| Reflejo sin lado / plantar sin lado | «Indica el lado.» · «Indica el lado del reflejo plantar; no se asume bilateral.» |
+| «Babinski negativo» | «“Negativo” = no extensor. Se anota como flexor (inferido). Confírmalo.» |
+| Reforzamiento | «Con reforzamiento (Jendrassik)» (interruptor) · «Con reforzamiento no se distingue 0 de 1+.» ⚑ |
+| Plejía con reflejos vivos | «Plejía con reflejos vivos: es posible en una lesión de primera motoneurona.» (informativo, no bloquea) |
+| Contradicción real | «Clonus sostenido con reflejo 0–1+ en el mismo lado: revisa ambos datos.» · «Plejía (MRC 0) con movimiento anotado: revisa ambos datos.» |
+| Abreviatura ambigua (RCP, PC, RN, MII, HH) | «“{abreviatura}” puede significar {opción A} u {opción B}. Elige la correcta.» (siempre elegir; no auto-resolver) |
+| Sin lado en hallazgo lateralizable | «Falta el lado (D/I).» |
+| Asimetría | «Asimetría D/I» (§1.2) |
+| Fase aguda | «En la fase aguda, una lesión de primera motoneurona puede cursar con flacidez y sin reflejos; la ausencia de signos piramidales no la descarta.» |
+| Shock medular | «Debilidad flácida y sin reflejos con nivel sensitivo: puede tratarse de shock medular.» |
+| Dominancia asumida | «No se indicó la dominancia manual ni del lenguaje: se asume el hemisferio izquierdo.» |
+| Afasia cruzada | «Afasia con hemiparesia ipsilateral al hemisferio dominante: infrecuente; valora lesión bilateral u otra.» |
+| Multifocal | «La posibilidad principal deja {n} hallazgos sin explicar: valora una afectación multifocal o difusa.» |
+| Estado del resultado (ayuda de escala) | «Peso relativo entre las posibilidades mostradas. No es una probabilidad ni un diagnóstico.» |
+| Aviso de prototipo | «Prototipo de investigación. No sustituye el juicio clínico.» (OK) |
+Nota: los avisos del motor (`W[...]` en `algo/src/i18n.ts`) usan «UMN/LMN», «clono», «Paresia der.» y «lesión de primera motoneurona»: alinear con esta tabla («primera/segunda motoneurona» completo, «clonus» como en el diccionario de abreviaturas, lado con concordancia). T como segmento vertebral: la UI muestra **T** (T8, convención ASIA); en España también se escribe «D8» (dorsal): el parser lo trata como alias solo en contexto de segmento/vértebra (por la confusión con D = derecha).
+
+### 5. Fugas técnicas del motor (para NeuroAlgo/NeuroUI; no mostrar tal cual)
+- Pasos **`nrm.side.001`** («Normalización: … Cara y cuerpo se agrupan por separado…») y **`rnk.pars.001`** («h1 LOC-CTX-001 fit 22 (22/22) → 1»): **ocultarlos** como pasos de razonamiento (son técnicos y contienen IDs, `fit`, números). Si se quiere explicar el orden, una frase fija: «Las posibilidades se ordenan según los hallazgos que explican y los que contradicen; lo no explorado no cuenta.»
+- Siglas/palabras: «UMN/LMN», «clono», «fuerte(s)», «hiperreflexia y clono cuentan como un solo grupo», «n. superficial peroneal».
+- «Paresia der.»/«izq.» en frases (T02/T03).
+- `drv.sen.001`: «recalculado por el motor como primer segmento alterado» → ocultar (detalle técnico).
+
+### 6. Variabilidad y pendientes
+⚑ **Variabilidad real:** definición de 4-/4/4+ y de 2+/3-/3+; 0 frente a 1+ con reforzamiento; umbral de clonus patológico (nº de sacudidas); siglas PICA/AICA/SCA vs ACPI/ACAI/ACS; «cuneiforme/cuneado»; «Barré/Mingazzini»; umbrales de «Más/También/Menos compatible» (criterio MedBot, sin validar); lista de tipos de lesión (no hay lista universal). **Pendiente de validar por neurólogo** antes de cualquier uso con pacientes; no se han citado fuentes bibliográficas.
+
+## atlas-registry 0.4.0-draft — revisión MedBot (ronda 3)
+**Revisor:** MedBot · **Solicitante:** Neuro3D (`docs/registry-changelog.md` 0.4.0-draft, lo que queda 1–5) · **Alcance:** altas nuevas del registro 0.4.0-draft (595 regiones). No he editado el JSON. Prototipo no clínico; ⚑ = variabilidad o criterio a verificar por un humano.
+
+La ingestión de la ronda 2 (body_side, vestibulares, Broca/Wernicke, paracentral, EW, sural, cola, CST anterior, vertebral_range, FLM) se ve aplicada con fidelidad. Respuestas a las altas y dudas de 0.4:
+
+**1) Altas nuevas — nombres, padres, body_side, niveles, priority.** En conjunto están bien planteadas. Errores y matices:
+
+- **VPL / VPM.** Nombres, `parent`/`fallback_to` = tálamo, `body_side: contra`, `priority: sensory`: correctos (VPL = cuerpo, VPM = cara, ambos ya cruzados).
+- **Vía visual.** Tracto óptico fuera de `cn`, radiación con Meyer (campo *superior* contra, «pie en el cielo») y parte parietal/dorsal (campo *inferior* contra), CGL con priority visual y padre tálamo (metatálamo: aceptable), bancos de V1: superior/cúneo ↔ campo *inferior*, inferior/lingual ↔ campo *superior*. `body_side: contra` y fallback de los bancos a `pericalcarine`: correctos. El tracto y la radiación no tienen padre: aceptable (no hay un ancestro wm con malla).
+- **V1–V3 y Gasser.** Nombres (oftálmico, maxilar, mandibular), `body_side: ipsi`, parent/fallback al nervio V, nota motora de V3 y reflejo corneal en V1: correctos.
+- **Error de jerarquía:** a `cn.5.{l,r}.nerve` y `cn.8.{l,r}.nerve` se les ha puesto `parent: bs.pons.m.gross` para heredar geometría. El V y el VIII extraaxiales **no son partes del puente** (Gasser está en el cavum de Meckel; V1–V3 salen por la base del cráneo; el VIII entra en el ángulo pontocerebeloso / unión). Ese `parent` ensucia el árbol (resaltar «hijos del puente» arrastraría todo el V/VIII) y no se ha hecho con los demás pares. Propuesta: quitar ese `parent`; si hace falta un recurso de visualización mientras no haya malla de pares, usar `fallback_to` en el propio nervio, etiquetado como **aproximación solo de visualización**, no como padre anatómico. El VIII, si acaso, caería antes a la unión que al puente «grueso».
+- **VIII dividido.** Coclear y vestibular, `body_side: ipsi`, parent/fallback al nervio: correctos (hipoacusia nuclear/periférica ipsilateral; el vestibular periférico se lateraliza al mismo lado, con matices de nistagmo).
+- **FEF.** `priority: frontal_eye_field`, `body_side` vacío, lesión destructiva → mirada hacia la lesión: correctos. Ver pregunta 4 para el fallback. Limpieza menor: `priority_note` de la raíz sigue diciendo «aún no hay región FEF».
+- **STN.** Nombre, `body_side: contra` (hemibalismo), `priority: basal_ganglia`: correctos. Sin padre ni fallback: no lo cuelgues del tálamo (no es un núcleo talámico). Si hace falta visualización, el mesencéfalo rostral / unión mesencéfalo-diencéfalo es un vecino tosco, siempre como aproximación de visualización.
+- **Trigeminotalámico ventral.** Nombre, niveles (mesencéfalo/puente/bulbo), `body_side: contra`, `priority: sensory`: correctos en puente y mesencéfalo (ya cruzado, hacia el VPM). En el bulbo el tracto **aún está cruzando**: `contra` vale para las fibras ya cruzadas, con nota de aproximación. Ver pregunta 2 para el fallback.
+- **FLM bulbar.** Nombre, laterality l/r, `body_side: ipsi`, `priority: brainstem_cranial`: aceptables como continuidad del fascículo. La OIN se sigue localizando con el FLM pontino/mesencefálico. Ver pregunta 2.
+- **Onuf y parasimpático sacro.** `levels_valid: [s2, s4]`, `body_side: ipsi`, `priority: spinal`, schematic: el rango es el correcto. Ver pregunta 6. Matiz: Onuf es asta ventral (lámina IX); el parasimpático sacro es la columna intermediolateral sacra, no el asta ventral. El fallback «al segmento / asta» no debe mezclarlos (Onuf → asta ventral; parasimpático → IML sacro o, si no hay malla, al segmento grueso, no a Onuf).
+
+**2) Fallbacks que no son ancestro estricto.** Aceptables solo como **aproximación de visualización**, nunca como identidad anatómica, y con etiqueta visible («aproximación, no es la estructura»).
+- **Trigeminotalámico → espinotalámico del mismo nivel: no es el mejor, y en el bulbo es engañoso.** El trigeminotalámico ventral, una vez cruzado, asciende junto al **lemnisco medial** (hacia el VPM). El espinotalámico es un vecino más lateral (lemnisco espinal) en puente y mesencéfalo; en el **bulbo** está en el tegmento lateral (Wallenberg) y el trigeminotalámico cruzado es más medial, junto al lemnisco. Resaltar el espinotalámico bulbar por un hallazgo de VTTT sugeriría un Wallenberg, que no es el sitio. **Mejor fallback en los tres niveles: lemnisco medial del mismo lado y nivel.** En puente/mesencéfalo el espinotalámico puede quedar como segundo vecino, no como primero. Si no hay malla del lemnisco, caer al grosor de ese nivel, no al espinotalámico bulbar.
+- **FLM bulbar → FLM pontino: no es el preferible.** Es el mismo fascículo un nivel más rostral, pero el visor marcaría **puente** (territorio típico de OIN) cuando la hipótesis es bulbar. **Mejor: `bs.medulla.{l,r o m}.gross`** (nivel correcto, grosero). El FLM pontino solo como último recurso, con aviso explícito de que es el tramo rostral, no el sitio de la lesión.
+
+**3) ¿Grupo `vestibular_complex`?** **Bastan las notas cruzadas en v1.** Un grupo sería útil para resaltar el complejo entero cuando no se puede decidir puente vs bulbo, pero la gramática actual (`bs.<midbrain|pons|medulla>.<lat>.…`) no tiene un nivel «unión». No hace falta inventar un token solo para esto; si más adelante se añade, acordar la gramática con NeuroAlgo y que los miembros sean los dos IDs ya existentes.
+
+**4) FEF: fallback a `caudalmiddlefrontal`, no a `superiorfrontal`.** La ubicación clásica es el **giro frontal medio posterior / unión con el surco precentral**, cerca del encuentro con el surco frontal superior (enseñanza habitual, a menudo BA 8; ⚑ varía entre sujetos y entre estudios de imagen). En Desikan-Killiany, `caudalmiddlefrontal` es la parcela única más cercana. `superiorfrontal` es enorme (incluye cortés medial, AES/pre-AES) y se iluminaría casi todo lo que no es FEF. El FEF puede rozar el borde lateral de `superiorfrontal` y la orilla anterior de `precentral`; el fallback sigue siendo una aproximación de visualización. Lo ideal, cuando haya geometría propia, es una banda de vértices en la unión surco frontal superior–surco precentral, no una parcela entera.
+
+**5) Recorte práctico de Wernicke en una malla Desikan-Killiany.** No hay límite de consenso; lo que sigue es **criterio MedBot / convención operativa, ⚑**, no un recorte publicado sobre DK (no cito atlas de vértices).
+1. Universo = vértices de `superiortemporal` (no el lóbulo temporal entero).
+2. Plano coronal de corte = **margen posterior del giro transverso de Heschl** (`transversetemporal`). Hito alternativo en la convexidad, aproximadamente al mismo nivel anteroposterior: el pie del giro poscentral (donde el surco central se acerca a la cisura de Silvio).
+3. Conservar solo los vértices de `superiortemporal` **por detrás** de ese plano: STG lateral posterior + planum temporale (cara superior del STG detrás de Heschl, que en DK suele ir en `superiortemporal`, no en una parcela propia).
+4. **No incluir `transversetemporal`** (corteza auditiva primaria, A1).
+5. No incluir `supramarginal` ni `inferiorparietal`, ni el polo, ni los dos tercios anteriores del STG.
+6. Cascarón opcional (ya en `optional_shell`): vértices de `bankssts` posteriores al mismo plano.
+El «tercio posterior» es una fracción aproximada; el corte en el margen posterior de Heschl es más reproducible en la malla que un tercio por longitud de arco.
+
+**6) Onuf y parasimpático sacro en S3–S4, con PAM50 solo hasta S2.** **Aceptable como aproximación**, si se marca con claridad.
+- Onuf: asta ventral (lámina IX), **principalmente S2–S3**, rango habitual S2–S4 (a veces se menciona S1). ⚑
+- Parasimpático sacro: columna intermediolateral sacra, **S2–S4** (vejiga, recto).
+- Mantener `levels_valid: [s2, s4]` (el rango anatómico no debe recortarse a S2 solo porque falte malla).
+- Donde no haya geometría (S3–S4, y el IML sacro en general), mostrar S2 si es lo único disponible, con rótulo del tipo: «Onuf ≈ S2–S3 (rango S2–S4); parasimpático sacro S2–S4; geometría PAM50 hasta S2; S3–S4 esquemáticos — aproximación de visualización». No mapear en silencio S3–S4 sobre S2, ni fundir Onuf con el parasimpático.
+

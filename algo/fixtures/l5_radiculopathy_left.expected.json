@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.0",
-  "registry_version": "0.3.0-draft",
+  "schema_version": "0.2.1",
+  "registry_version": "0.4.1-draft",
   "exam_id": "ex-004-l5-radic-l",
   "engine": {
-    "version": "0.1.0",
-    "ruleset_version": "0.2.0"
+    "version": "0.2.0",
+    "ruleset_version": "0.2.1"
   },
   "status": "localized",
   "derived_signs": [
@@ -15,7 +15,6 @@
       "supporting_findings": [
         "/reflexes/plantar/L",
         "/motor/groups/hip_abduction/L",
-        "/motor/groups/knee_flexion/L",
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/ankle_inversion/L",
         "/motor/groups/ankle_eversion/L",
@@ -72,28 +71,56 @@
         "from": "l5",
         "to": "l5"
       },
-      "side": "l",
+      "side": "L",
       "structure": {
         "atlas_id": "pns.lumbosacral.l.root_l5",
-        "label": "Raíz L5 izq."
+        "label": "Raíz L5 izquierda"
       },
       "syndrome": {
         "code": "SYN.RADICULOPATHY_L5",
-        "label": "Radiculopatía L5"
+        "label": "Afectación de la raíz L5"
       },
       "vascular_territory": null,
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 12,
-      "prior": 1,
+      "score": 15,
+      "prior": 1.5,
       "score_breakdown": {
         "explained": 12,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
-        "soft": 0
+        "soft": 0,
+        "discriminators": 3
       },
-      "confidence": 0.64,
+      "discriminators": [
+        {
+          "id": "DSC-INV_WEAK",
+          "weight": 1,
+          "label": "inversión débil (tibial posterior: L5 vía n. tibial)",
+          "findings": [
+            "/motor/groups/ankle_inversion/L"
+          ]
+        },
+        {
+          "id": "DSC-HIPABD_WEAK",
+          "weight": 1,
+          "label": "abducción de cadera débil (n. glúteo superior, proximal al ciático)",
+          "findings": [
+            "/motor/groups/hip_abduction/L"
+          ]
+        },
+        {
+          "id": "DSC-L5_DERMATOME",
+          "weight": 1,
+          "label": "hipoestesia en dermatoma L5 (cara lateral de pierna incluida)",
+          "findings": [
+            "/sensory/regions/pain_temp/L5/L",
+            "/sensory/regions/light_touch/L5/L"
+          ]
+        }
+      ],
+      "confidence": 0.88,
       "explains": [
         "/motor/groups/hip_abduction/L",
         "/motor/groups/knee_flexion/L",
@@ -118,32 +145,61 @@
       ],
       "rule_ids": [
         "LOC-RAD-051",
-        "RNK-PARS-001"
+        "RNK-PARS-001",
+        "RNK-DISC-001"
       ]
     },
     {
       "id": "h2",
       "rank": 2,
       "level": "plexus",
-      "side": "l",
+      "side": "L",
       "structure": {
         "atlas_id": "pns.lumbosacral.l.plexus",
-        "label": "Plexo lumbosacro izq. (tronco lumbosacro)"
+        "label": "Plexo lumbosacro izquierdo (tronco lumbosacro)"
       },
       "syndrome": null,
       "vascular_territory": null,
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 11.5,
-      "prior": 0,
+      "score": 15,
+      "prior": -0.5,
       "score_breakdown": {
         "explained": 12,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
-        "soft": 1
+        "soft": 0,
+        "discriminators": 3
       },
-      "confidence": 0.35,
+      "discriminators": [
+        {
+          "id": "DSC-INV_WEAK",
+          "weight": 1,
+          "label": "inversión débil (tibial posterior: L5 vía n. tibial)",
+          "findings": [
+            "/motor/groups/ankle_inversion/L"
+          ]
+        },
+        {
+          "id": "DSC-HIPABD_WEAK",
+          "weight": 1,
+          "label": "abducción de cadera débil (n. glúteo superior, proximal al ciático)",
+          "findings": [
+            "/motor/groups/hip_abduction/L"
+          ]
+        },
+        {
+          "id": "DSC-L5_DERMATOME",
+          "weight": 1,
+          "label": "hipoestesia en dermatoma L5 (cara lateral de pierna incluida)",
+          "findings": [
+            "/sensory/regions/pain_temp/L5/L",
+            "/sensory/regions/light_touch/L5/L"
+          ]
+        }
+      ],
+      "confidence": 0.12,
       "explains": [
         "/motor/groups/hip_abduction/L",
         "/motor/groups/knee_flexion/L",
@@ -159,9 +215,7 @@
         "/gait/heel_walk/L"
       ],
       "unexplained": [],
-      "contradicting": [
-        "/motor/groups/ankle_plantarflexion/L"
-      ],
+      "contradicting": [],
       "reasoning_step_ids": [
         "S1",
         "S5",
@@ -170,7 +224,8 @@
       ],
       "rule_ids": [
         "LOC-PLX-002",
-        "RNK-PARS-001"
+        "RNK-PARS-001",
+        "RNK-DISC-001"
       ]
     }
   ],
@@ -186,7 +241,7 @@
         "n_R": 0,
         "n_global": 2
       },
-      "text": "Normalización: 12 hallazgos anormales (pares craneales: 0; cuerpo izq.: 10; cuerpo der.: 0; sin lado: 2). Cara y cuerpo se agrupan por separado; no explorado = omitido.",
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
       "supporting_findings": [
         "/motor/groups/hip_abduction/L",
         "/motor/groups/knee_flexion/L",
@@ -210,14 +265,13 @@
       "stage": "derive",
       "template_id": "drv.umn.002",
       "params": {
-        "S": "izq.",
-        "O": "der."
+        "side": "L",
+        "opposite_side": "R"
       },
-      "text": "Paresia izq. sin signos de primera motoneurona (plantar no extensor); no localizador por sí solo.",
+      "text": "Debilidad del lado izquierdo sin signos de primera motoneurona (plantar flexor): por sí sola no permite localizar.",
       "supporting_findings": [
         "/reflexes/plantar/L",
         "/motor/groups/hip_abduction/L",
-        "/motor/groups/knee_flexion/L",
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/ankle_inversion/L",
         "/motor/groups/ankle_eversion/L",
@@ -235,13 +289,13 @@
       "stage": "derive",
       "template_id": "drv.rad.005",
       "params": {
-        "S": "izq.",
-        "O": "der.",
+        "side": "L",
+        "opposite_side": "R",
         "root": "L5",
         "affected": 4,
         "controls": 1
       },
-      "text": "Debilidad en 4 músculos de nervios distintos con raíz principal L5 y músculos de raíces vecinas ≥1 grado mejores (1 control(es) normales): miotomo L5 izq.",
+      "text": "Debilidad en 4 músculos de nervios distintos con raíz principal L5 y músculos de raíces vecinas mejor conservados: compatible con miotomo L5 izquierdo.",
       "supporting_findings": [
         "/motor/groups/hip_abduction/L",
         "/motor/groups/ankle_inversion/L",
@@ -261,11 +315,11 @@
       "stage": "derive",
       "template_id": "drv.rad.006",
       "params": {
-        "S": "izq.",
-        "O": "der.",
+        "side": "L",
+        "opposite_side": "R",
         "root": "L5"
       },
-      "text": "Alteración sensitiva limitada al dermatoma L5 izq. (mapas solapados; zonas autónomas como referencia).",
+      "text": "Alteración sensitiva limitada al dermatoma L5 izquierdo (mapas solapados; zonas autónomas como referencia).",
       "supporting_findings": [
         "/sensory/regions/pain_temp/L5/L",
         "/sensory/regions/light_touch/L5/L",
@@ -284,12 +338,12 @@
       "stage": "derive",
       "template_id": "drv.rad.007",
       "params": {
-        "S": "izq.",
-        "O": "der.",
+        "side": "L",
+        "opposite_side": "R",
         "roots": "L5",
-        "nerves": 4
+        "nerves": 3
       },
-      "text": "Músculos débiles de 4 nervios distintos con raíz común (L5): compatible con raíz o plexo/tronco.",
+      "text": "Músculos débiles de 3 nervios distintos con raíz común (L5): compatible con raíz o plexo/tronco.",
       "supporting_findings": [
         "/motor/groups/hip_abduction/L",
         "/motor/groups/knee_flexion/L",
@@ -310,25 +364,25 @@
       "stage": "localize",
       "template_id": "loc.rad.051",
       "params": {
-        "S": "izq.",
-        "O": "der.",
+        "side": "L",
+        "opposite_side": "R",
         "root": "L5",
         "affected": 4,
         "controls": 1,
-        "s": "izq.",
-        "from": "l5",
-        "to": "l5",
-        "FROM": "L5",
-        "TO": "L5",
-        "range": "L5"
+        "lesion_side": "L",
+        "from": "L5",
+        "to": "L5",
+        "discriminators": "DSC-INV_WEAK:1,DSC-HIPABD_WEAK:1,DSC-L5_DERMATOME:1"
       },
-      "text": "Debilidad en músculos de raíz L5 izq. (miotomo de ≥2 nervios si presente; dermatoma y reflejo solo de apoyo): raíz L5 izq.",
+      "text": "Debilidad en músculos de la raíz L5 del lado izquierdo (miotomo de ≥2 nervios si está presente; dermatoma y reflejo solo de apoyo): compatible con afectación de la raíz L5 izquierda. A favor: inversión débil (tibial posterior: L5 vía n. tibial); abducción de cadera débil (n. glúteo superior, proximal al ciático); hipoestesia en dermatoma L5 (cara lateral de pierna incluida).",
       "supporting_findings": [
         "/motor/groups/hip_abduction/L",
         "/motor/groups/ankle_inversion/L",
         "/motor/groups/ankle_eversion/L",
         "/motor/groups/hallux_extension/L",
-        "/motor/groups/ankle_plantarflexion/L"
+        "/motor/groups/ankle_plantarflexion/L",
+        "/sensory/regions/pain_temp/L5/L",
+        "/sensory/regions/light_touch/L5/L"
       ],
       "rule_ids": [
         "LOC-RAD-051"
@@ -342,20 +396,23 @@
       "stage": "localize",
       "template_id": "loc.plx.002",
       "params": {
-        "S": "izq.",
-        "O": "der.",
+        "side": "L",
+        "opposite_side": "R",
         "roots": "L5",
-        "nerves": 4,
-        "s": "izq."
+        "nerves": 3,
+        "lesion_side": "L",
+        "discriminators": "DSC-INV_WEAK:1,DSC-HIPABD_WEAK:1,DSC-L5_DERMATOME:1"
       },
-      "text": "Alternativa de baja certeza: plexo lumbosacro/tronco lumbosacro izq. (≥2 nervios con raíz común; sin paraespinales no se distingue de raíz).",
+      "text": "Alternativa de baja certeza: plexo lumbosacro/tronco lumbosacro izquierdo (≥2 nervios con raíz común); no distinguible de raíz sin dolor radicular/Lasègue/EMG paraespinal. A favor: inversión débil (tibial posterior: L5 vía n. tibial); abducción de cadera débil (n. glúteo superior, proximal al ciático); hipoestesia en dermatoma L5 (cara lateral de pierna incluida).",
       "supporting_findings": [
         "/motor/groups/hip_abduction/L",
         "/motor/groups/knee_flexion/L",
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/ankle_inversion/L",
         "/motor/groups/ankle_eversion/L",
-        "/motor/groups/hallux_extension/L"
+        "/motor/groups/hallux_extension/L",
+        "/sensory/regions/pain_temp/L5/L",
+        "/sensory/regions/light_touch/L5/L"
       ],
       "rule_ids": [
         "LOC-PLX-002"
@@ -369,14 +426,13 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "h1 LOC-RAD-051 fit 12 (12/12, prior +1) → 0.64; h2 LOC-PLX-002 fit 11.5 (12/12) → 0.35"
+        "ranking": "LOC-RAD-051:15:1.5:0.88,LOC-PLX-002:15:-0.5:0.12"
       },
-      "text": "Ranking por ajuste (explicados − sin explicar − contradicciones; no explorado = 0); prior de frecuencia y parsimonia solo desempatan: h1 LOC-RAD-051 fit 12 (12/12, prior +1) → 0.64; h2 LOC-PLX-002 fit 11.5 (12/12) → 0.35.",
-      "supporting_findings": [
-        "/motor/groups/ankle_plantarflexion/L"
-      ],
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
       "rule_ids": [
-        "RNK-PARS-001"
+        "RNK-PARS-001",
+        "RNK-DISC-001"
       ],
       "supporting_steps": [
         "S6",
@@ -386,24 +442,24 @@
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.3.0-draft",
+    "registry_version": "0.4.1-draft",
     "case_id": "ex-004-l5-radic-l",
     "regions": [
       {
         "atlas_id": "pns.lumbosacral.l.root_l5",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.64,
+        "confidence": 0.88,
         "hypothesis": "h1",
-        "label": "Raíz L5 izq."
+        "label": "Raíz L5 izquierda"
       },
       {
         "atlas_id": "pns.lumbosacral.l.plexus",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.35,
+        "confidence": 0.12,
         "hypothesis": "h2",
-        "label": "Plexo lumbosacro izq. (tronco lumbosacro)"
+        "label": "Plexo lumbosacro izquierdo (tronco lumbosacro)"
       }
     ],
     "camera_hint": {

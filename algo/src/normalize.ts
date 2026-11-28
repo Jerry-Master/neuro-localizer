@@ -63,6 +63,13 @@ const compoundAbnormal = (p: string, v: any): boolean => {
   return false;
 };
 
+/** Snellen "20/40" or decimal → decimal acuity (NaN-safe: unknown → 1). */
+const acuityDecimal = (v: unknown): number => {
+  if (typeof v === "number") return v;
+  const m = /^(\d+)\/(\d+)$/.exec(String(v));
+  return m ? Number(m[1]) / Number(m[2]) : 1;
+};
+
 const leafAbnormal = (p: string, v: unknown): boolean => {
   const keys = p.split("/");
   const last = keys[keys.length - 1];
@@ -76,6 +83,9 @@ const leafAbnormal = (p: string, v: unknown): boolean => {
   if (p.startsWith("/sensory/level/") || p.startsWith("/sensory/positive/")) return true;
   if (p.startsWith("/sensory/overall/")) return v === "abnormal";
   if (p.startsWith("/cranial_nerves/VIII/rinne/")) return v === "negative";
+  if (p.startsWith("/sphincters/")) return v !== "normal" && v !== "present";
+  if (p.startsWith("/cranial_nerves/II/acuity_measured/")) return acuityDecimal(v) < 0.8;
+  if (p.startsWith("/cranial_nerves/II/pupils/accommodation/")) return v !== "brisk";
   if (GRADED_KEYS.has(field)) return v !== "normal";
   if (typeof v === "boolean") return false;
   return !NORMAL_WORDS.has(String(v));

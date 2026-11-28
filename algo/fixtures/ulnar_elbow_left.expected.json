@@ -1,0 +1,353 @@
+{
+  "schema_version": "0.2.1",
+  "registry_version": "0.4.1-draft",
+  "exam_id": "ex-007-ulnar-elbow-l",
+  "engine": {
+    "version": "0.2.0",
+    "ruleset_version": "0.2.1"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.NO_UMN_SIGNS",
+      "body_side": "L",
+      "supporting_findings": [
+        "/reflexes/plantar/L",
+        "/motor/groups/finger_flexion_ulnar/L",
+        "/motor/groups/finger_abduction/L"
+      ],
+      "rule_id": "DRV-UMN-002"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.ULNAR_HAND_PATTERN",
+      "body_side": "L",
+      "supporting_findings": [
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/thumb_abduction/L"
+      ],
+      "rule_id": "DRV-PN-030"
+    },
+    {
+      "id": "D3",
+      "code": "SIGN.NERVE_TERRITORY_SENSORY_LOSS",
+      "body_side": "L",
+      "supporting_findings": [
+        "/sensory/regions/pain_temp/n.ulnar/L",
+        "/sensory/regions/pain_temp/n.ulnar_dorsal_cutaneous/L",
+        "/sensory/regions/pain_temp/n.median/L",
+        "/sensory/regions/pain_temp/n.medial_antebrachial_cutaneous/L"
+      ],
+      "rule_id": "DRV-PN-011"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "peripheral_nerve",
+      "side": "L",
+      "structure": {
+        "atlas_id": "pns.brachial.l.ulnar",
+        "label": "N. cubital izquierdo en el codo"
+      },
+      "syndrome": {
+        "code": "SYN.ULNAR_NEUROPATHY_ELBOW",
+        "label": "Afectación del nervio cubital en el codo"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 7,
+      "prior": 1.5,
+      "score_breakdown": {
+        "explained": 7,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.95,
+      "explains": [
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/finger_flexion_ulnar/L",
+        "/motor/groups/wrist_flexion_ulnar/L",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/pain_temp",
+        "/sensory/regions/pain_temp/n.ulnar/L",
+        "/sensory/regions/pain_temp/n.ulnar_dorsal_cutaneous/L"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S3",
+        "S5",
+        "S7"
+      ],
+      "rule_ids": [
+        "LOC-PN-030",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "root",
+      "span": {
+        "from": "c8",
+        "to": "c8"
+      },
+      "side": "L",
+      "structure": {
+        "atlas_id": "pns.brachial.l.root_c8",
+        "label": "Raíz C8 izquierda"
+      },
+      "syndrome": {
+        "code": "SYN.RADICULOPATHY_C8",
+        "label": "Afectación de la raíz C8"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 2.5,
+      "prior": 1.5,
+      "score_breakdown": {
+        "explained": 6,
+        "unexplained": 1,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 3,
+        "discriminators": -1
+      },
+      "discriminators": [
+        {
+          "id": "DSC-MABC_SPARED",
+          "weight": -1,
+          "label": "cara medial del antebrazo indemne",
+          "findings": [
+            "/sensory/regions/pain_temp/n.medial_antebrachial_cutaneous/L"
+          ]
+        }
+      ],
+      "confidence": 0.01,
+      "explains": [
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/finger_flexion_ulnar/L",
+        "/motor/groups/wrist_flexion_ulnar/L",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/pain_temp",
+        "/sensory/regions/pain_temp/n.ulnar/L"
+      ],
+      "unexplained": [
+        "/sensory/regions/pain_temp/n.ulnar_dorsal_cutaneous/L"
+      ],
+      "contradicting": [
+        "/motor/groups/thumb_flexion/L",
+        "/reflexes/deep_tendon/finger_flexor/L"
+      ],
+      "reasoning_step_ids": [
+        "S1",
+        "S6",
+        "S7"
+      ],
+      "rule_ids": [
+        "LOC-RAD-018",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 7,
+        "n_head": 0,
+        "n_L": 5,
+        "n_R": 0,
+        "n_global": 2
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/finger_flexion_ulnar/L",
+        "/motor/groups/wrist_flexion_ulnar/L",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/pain_temp",
+        "/sensory/regions/pain_temp/n.ulnar/L",
+        "/sensory/regions/pain_temp/n.ulnar_dorsal_cutaneous/L"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.umn.002",
+      "params": {
+        "side": "L",
+        "opposite_side": "R"
+      },
+      "text": "Debilidad del lado izquierdo sin signos de primera motoneurona (plantar flexor): por sí sola no permite localizar.",
+      "supporting_findings": [
+        "/reflexes/plantar/L",
+        "/motor/groups/finger_flexion_ulnar/L",
+        "/motor/groups/finger_abduction/L"
+      ],
+      "rule_ids": [
+        "DRV-UMN-002"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.pn.030",
+      "params": {
+        "side": "L",
+        "opposite_side": "R"
+      },
+      "text": "Interóseos/ADM débiles y/o hipoestesia cubital del lado izquierdo con mediano indemne: patrón cubital.",
+      "supporting_findings": [
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/thumb_abduction/L"
+      ],
+      "rule_ids": [
+        "DRV-PN-030"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "derive",
+      "template_id": "drv.pn.011",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "nerves": "n.ulnar,n.ulnar_dorsal_cutaneous"
+      },
+      "text": "Alteración sensitiva izquierda limitada a territorio(s) nervioso(s): nervio cubital, rama cutánea dorsal del cubital.",
+      "supporting_findings": [
+        "/sensory/regions/pain_temp/n.ulnar/L",
+        "/sensory/regions/pain_temp/n.ulnar_dorsal_cutaneous/L",
+        "/sensory/regions/pain_temp/n.median/L",
+        "/sensory/regions/pain_temp/n.medial_antebrachial_cutaneous/L"
+      ],
+      "rule_ids": [
+        "DRV-PN-011"
+      ],
+      "derived_sign_ids": [
+        "D3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "localize",
+      "template_id": "loc.pn.030",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "lesion_side": "L"
+      },
+      "text": "Patrón cubital del lado izquierdo: compatible con afectación del nervio cubital izquierdo en el codo (punto más frecuente: dato de frecuencia, no un hallazgo); FDP IV–V/FCU y la rama cutánea dorsal apoyan el codo.",
+      "supporting_findings": [
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/thumb_abduction/L"
+      ],
+      "rule_ids": [
+        "LOC-PN-030"
+      ],
+      "supporting_steps": [
+        "S3"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "localize",
+      "template_id": "loc.rad.018",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "lesion_side": "L",
+        "root": "C8",
+        "from": "C8",
+        "to": "C8",
+        "discriminators": "DSC-MABC_SPARED:-1"
+      },
+      "text": "Debilidad en músculos de la raíz C8 del lado izquierdo (miotomo de ≥2 nervios si está presente; dermatoma y reflejo solo de apoyo): compatible con afectación de la raíz C8 izquierda. En contra: cara medial del antebrazo indemne.",
+      "supporting_findings": [
+        "/motor/groups/wrist_flexion_ulnar/L",
+        "/motor/groups/finger_flexion_ulnar/L",
+        "/sensory/regions/pain_temp/n.medial_antebrachial_cutaneous/L"
+      ],
+      "rule_ids": [
+        "LOC-RAD-018"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S7",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-PN-030:7:1.5:0.95,LOC-RAD-018:2.5:1.5:0.01"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [
+        "/motor/groups/thumb_flexion/L",
+        "/reflexes/deep_tendon/finger_flexor/L"
+      ],
+      "rule_ids": [
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ],
+      "supporting_steps": [
+        "S5",
+        "S6"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.1-draft",
+    "case_id": "ex-007-ulnar-elbow-l",
+    "regions": [
+      {
+        "atlas_id": "pns.brachial.l.ulnar",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "N. cubital izquierdo en el codo"
+      },
+      {
+        "atlas_id": "pns.brachial.l.root_c8",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.01,
+        "hypothesis": "h2",
+        "label": "Raíz C8 izquierda"
+      }
+    ],
+    "camera_hint": {
+      "focus": "pns.brachial.l.ulnar",
+      "view": "anterior"
+    },
+    "layers_hint": [
+      "peripheral_nerves"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": []
+}

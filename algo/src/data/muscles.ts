@@ -1,5 +1,5 @@
-// Closed list of muscle groups (exam schema 0.2.0 motor.groups keys).
-// roots = usual range, main = main clinical root, nerve = named trunk nerve (for
+// Closed list of muscle groups (exam schema 0.2.1 motor.groups keys).
+// roots = usual range, main = main clinical root ("-" = no single main root: support only, MedBot recheck LOC-RAD-041), nerve = named trunk nerve (for
 // root-vs-nerve logic), branch = terminal branch when relevant.
 // Source: docs/medical-review.md "01-data-contract v0 — revisión MedBot" P1 and
 // "03-ui-spec §5 fila 3". Ranges vary ±1 segment between sources (⚑).
@@ -23,11 +23,13 @@ export const MUSCLES: readonly MuscleDef[] = [
   m("shoulder_external_rotation", "infraspinatus", "C5", "C6", "C5", "suprascapular", "arm", false),
   m("scapular_protraction", "serratus anterior", "C5", "C7", "C6", "long_thoracic", "arm", false),
   m("elbow_flexion", "biceps / brachialis", "C5", "C6", "C5", "musculocutaneous", "arm", false),
+  m("elbow_flexion_brachioradialis", "brachioradialis (mid-prone)", "C5", "C6", "C6", "radial", "arm", false),
   m("elbow_extension", "triceps", "C6", "C8", "C7", "radial", "arm", false),
   m("forearm_pronation", "pronator teres", "C6", "C7", "C6", "median", "arm", false),
   m("forearm_supination", "supinator / biceps", "C5", "C6", "C6", "radial", "arm", false, "posterior_interosseous"),
   m("wrist_extension", "extensor carpi radialis", "C6", "C7", "C6", "radial", "arm", true),
-  m("wrist_flexion", "FCR (median) / FCU (ulnar)", "C6", "C8", "C7", "median", "arm", true),
+  m("wrist_flexion", "flexor carpi radialis", "C6", "C7", "C7", "median", "arm", true),
+  m("wrist_flexion_ulnar", "flexor carpi ulnaris", "C7", "T1", "C8", "ulnar", "arm", true),
   m("finger_extension", "extensor digitorum", "C7", "C8", "C7", "radial", "arm", true, "posterior_interosseous"),
   m("finger_flexion", "FDP/FDS (grip, generic)", "C7", "T1", "C8", "median", "arm", true),
   m("finger_flexion_median", "FDP II–III", "C7", "C8", "C8", "median", "arm", true, "anterior_interosseous"),
@@ -42,7 +44,7 @@ export const MUSCLES: readonly MuscleDef[] = [
   m("hip_adduction", "adductors", "L2", "L4", "L3", "obturator", "leg", false),
   m("knee_extension", "quadriceps", "L2", "L4", "L3", "femoral", "leg", false),
   m("knee_flexion", "hamstrings", "L5", "S2", "S1", "sciatic", "leg", false),
-  m("ankle_dorsiflexion", "tibialis anterior", "L4", "L5", "L4", "common_peroneal", "leg", true, "deep_peroneal"),
+  m("ankle_dorsiflexion", "tibialis anterior", "L4", "L5", "-", "common_peroneal", "leg", true, "deep_peroneal"),
   m("ankle_plantarflexion", "gastrocnemius-soleus", "S1", "S2", "S1", "tibial", "leg", true),
   m("ankle_inversion", "tibialis posterior (foot plantarflexed)", "L4", "L5", "L5", "tibial", "leg", true),
   m("ankle_eversion", "peronei", "L5", "S1", "L5", "common_peroneal", "leg", true, "superficial_peroneal"),

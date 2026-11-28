@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.0",
-  "registry_version": "0.3.0-draft",
+  "schema_version": "0.2.1",
+  "registry_version": "0.4.1-draft",
   "exam_id": "ex-005-peroneal-l",
   "engine": {
-    "version": "0.1.0",
-    "ruleset_version": "0.2.0"
+    "version": "0.2.0",
+    "ruleset_version": "0.2.1"
   },
   "status": "localized",
   "derived_signs": [
@@ -53,28 +53,30 @@
       "id": "h1",
       "rank": 1,
       "level": "peripheral_nerve",
-      "side": "l",
+      "side": "L",
       "structure": {
         "atlas_id": "pns.lumbosacral.l.common_peroneal",
-        "label": "N. peroneo común izq. (región más frecuente: cabeza del peroné)"
+        "label": "N. peroneo común izquierdo (región más frecuente: cabeza del peroné)"
       },
       "syndrome": {
         "code": "SYN.COMMON_PERONEAL_NEUROPATHY",
-        "label": "Mononeuropatía del peroneo común"
+        "label": "Afectación del nervio peroneo común"
       },
       "vascular_territory": null,
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
       "score": 11,
-      "prior": 1,
+      "prior": 2,
       "score_breakdown": {
         "explained": 11,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
-        "soft": 0
+        "soft": 0,
+        "discriminators": 0
       },
-      "confidence": 0.46,
+      "discriminators": [],
+      "confidence": 0.74,
       "explains": [
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/hallux_extension/L",
@@ -109,28 +111,47 @@
         "from": "l5",
         "to": "l5"
       },
-      "side": "l",
+      "side": "L",
       "structure": {
         "atlas_id": "pns.lumbosacral.l.root_l5",
-        "label": "Raíz L5 izq."
+        "label": "Raíz L5 izquierda"
       },
       "syndrome": {
         "code": "SYN.RADICULOPATHY_L5",
-        "label": "Radiculopatía L5"
+        "label": "Afectación de la raíz L5"
       },
       "vascular_territory": null,
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 10.5,
-      "prior": 1,
+      "score": 10,
+      "prior": 1.5,
       "score_breakdown": {
         "explained": 11,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
-        "soft": 1
+        "soft": 1,
+        "discriminators": -0.5
       },
-      "confidence": 0.28,
+      "discriminators": [
+        {
+          "id": "DSC-INV_SPARED",
+          "weight": -0.25,
+          "label": "inversión (tibial posterior, L5-tibial) conservada",
+          "findings": [
+            "/motor/groups/ankle_inversion/L"
+          ]
+        },
+        {
+          "id": "DSC-HIPABD_SPARED",
+          "weight": -0.25,
+          "label": "abducción de cadera (glúteo medio, L5) conservada",
+          "findings": [
+            "/motor/groups/hip_abduction/L"
+          ]
+        }
+      ],
+      "confidence": 0.16,
       "explains": [
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/hallux_extension/L",
@@ -145,10 +166,7 @@
         "/gait/heel_walk/L"
       ],
       "unexplained": [],
-      "contradicting": [
-        "/motor/groups/hip_abduction/L",
-        "/motor/groups/ankle_inversion/L"
-      ],
+      "contradicting": [],
       "reasoning_step_ids": [
         "S1",
         "S6",
@@ -156,32 +174,35 @@
       ],
       "rule_ids": [
         "LOC-RAD-051",
-        "RNK-PARS-001"
+        "RNK-PARS-001",
+        "RNK-DISC-001"
       ]
     },
     {
       "id": "h3",
       "rank": 3,
       "level": "peripheral_nerve",
-      "side": "l",
+      "side": "L",
       "structure": {
         "atlas_id": "pns.lumbosacral.l.sciatic",
-        "label": "N. ciático izq., división peronea"
+        "label": "N. ciático izquierdo, división peronea"
       },
       "syndrome": null,
       "vascular_territory": null,
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 10.5,
+      "score": 11,
       "prior": 0,
       "score_breakdown": {
         "explained": 11,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
-        "soft": 1
+        "soft": 0,
+        "discriminators": 0
       },
-      "confidence": 0.25,
+      "discriminators": [],
+      "confidence": 0.1,
       "explains": [
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/hallux_extension/L",
@@ -196,9 +217,7 @@
         "/gait/heel_walk/L"
       ],
       "unexplained": [],
-      "contradicting": [
-        "/motor/groups/knee_flexion/L"
-      ],
+      "contradicting": [],
       "reasoning_step_ids": [
         "S1",
         "S3",
@@ -223,7 +242,7 @@
         "n_R": 0,
         "n_global": 3
       },
-      "text": "Normalización: 11 hallazgos anormales (pares craneales: 0; cuerpo izq.: 8; cuerpo der.: 0; sin lado: 3). Cara y cuerpo se agrupan por separado; no explorado = omitido.",
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
       "supporting_findings": [
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/hallux_extension/L",
@@ -246,10 +265,10 @@
       "stage": "derive",
       "template_id": "drv.umn.002",
       "params": {
-        "S": "izq.",
-        "O": "der."
+        "side": "L",
+        "opposite_side": "R"
       },
-      "text": "Paresia izq. sin signos de primera motoneurona (plantar no extensor); no localizador por sí solo.",
+      "text": "Debilidad del lado izquierdo sin signos de primera motoneurona (plantar flexor): por sí sola no permite localizar.",
       "supporting_findings": [
         "/reflexes/plantar/L",
         "/motor/groups/ankle_dorsiflexion/L",
@@ -268,10 +287,10 @@
       "stage": "derive",
       "template_id": "drv.pn.010",
       "params": {
-        "S": "izq.",
-        "O": "der."
+        "side": "L",
+        "opposite_side": "R"
       },
-      "text": "Dorsiflexión, extensión del hallux y eversión débiles con inversión (pie en flexión plantar) ≥1 grado mejor y flexión plantar normal: patrón peroneo izq.",
+      "text": "Dorsiflexión, extensión del hallux y eversión débiles con inversión (pie en flexión plantar) ≥1 grado mejor y flexión plantar normal: patrón peroneo izquierdo.",
       "supporting_findings": [
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/hallux_extension/L",
@@ -292,11 +311,11 @@
       "stage": "derive",
       "template_id": "drv.pn.011",
       "params": {
-        "S": "izq.",
-        "O": "der.",
-        "nerves": "n. superficial peroneal, n. deep peroneal"
+        "side": "L",
+        "opposite_side": "R",
+        "nerves": "n.superficial_peroneal,n.deep_peroneal"
       },
-      "text": "Alteración sensitiva izq. limitada a territorio(s) nervioso(s): n. superficial peroneal, n. deep peroneal.",
+      "text": "Alteración sensitiva izquierda limitada a territorio(s) nervioso(s): nervio peroneo superficial, nervio peroneo profundo.",
       "supporting_findings": [
         "/sensory/regions/light_touch/n.superficial_peroneal/L",
         "/sensory/regions/light_touch/n.deep_peroneal/L",
@@ -316,11 +335,11 @@
       "stage": "localize",
       "template_id": "loc.pn.010",
       "params": {
-        "S": "izq.",
-        "O": "der.",
-        "s": "izq."
+        "side": "L",
+        "opposite_side": "R",
+        "lesion_side": "L"
       },
-      "text": "Músculos peroneos débiles ± pérdida sensitiva peronea izq.: n. peroneo común izq.; la cabeza del peroné es la región más frecuente (prior), no un hallazgo.",
+      "text": "Músculos peroneos débiles con o sin pérdida sensitiva peronea del lado izquierdo: compatible con afectación del nervio peroneo común izquierdo; la cabeza del peroné es el punto más frecuente (dato de frecuencia, no un hallazgo).",
       "supporting_findings": [
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/hallux_extension/L",
@@ -341,20 +360,20 @@
       "stage": "localize",
       "template_id": "loc.rad.051",
       "params": {
-        "S": "izq.",
-        "O": "der.",
-        "s": "izq.",
-        "from": "l5",
-        "to": "l5",
-        "FROM": "L5",
-        "TO": "L5",
+        "side": "L",
+        "opposite_side": "R",
+        "lesion_side": "L",
         "root": "L5",
-        "range": "L5"
+        "from": "L5",
+        "to": "L5",
+        "discriminators": "DSC-INV_SPARED:-0.25,DSC-HIPABD_SPARED:-0.25"
       },
-      "text": "Debilidad en músculos de raíz L5 izq. (miotomo de ≥2 nervios si presente; dermatoma y reflejo solo de apoyo): raíz L5 izq.",
+      "text": "Debilidad en músculos de la raíz L5 del lado izquierdo (miotomo de ≥2 nervios si está presente; dermatoma y reflejo solo de apoyo): compatible con afectación de la raíz L5 izquierda. En contra: inversión (tibial posterior, L5-tibial) conservada; abducción de cadera (glúteo medio, L5) conservada.",
       "supporting_findings": [
         "/motor/groups/ankle_eversion/L",
-        "/motor/groups/hallux_extension/L"
+        "/motor/groups/hallux_extension/L",
+        "/motor/groups/ankle_inversion/L",
+        "/motor/groups/hip_abduction/L"
       ],
       "rule_ids": [
         "LOC-RAD-051"
@@ -366,11 +385,11 @@
       "stage": "localize",
       "template_id": "loc.pn.012",
       "params": {
-        "S": "izq.",
-        "O": "der.",
-        "s": "izq."
+        "side": "L",
+        "opposite_side": "R",
+        "lesion_side": "L"
       },
-      "text": "Diferencial siempre presente: n. ciático izq., división peronea (indistinguible del peroneo común sin EMG).",
+      "text": "Diferencial siempre presente: nervio ciático izquierdo, división peronea (indistinguible del peroneo común sin EMG).",
       "supporting_findings": [
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/hallux_extension/L",
@@ -391,16 +410,13 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "h1 LOC-PN-010 fit 11 (11/11, prior +1) → 0.46; h2 LOC-RAD-051 fit 10.5 (11/11, prior +1) → 0.28; h3 LOC-PN-012 fit 10.5 (11/11) → 0.25"
+        "ranking": "LOC-PN-010:11:2:0.74,LOC-RAD-051:10:1.5:0.16,LOC-PN-012:11:0:0.1"
       },
-      "text": "Ranking por ajuste (explicados − sin explicar − contradicciones; no explorado = 0); prior de frecuencia y parsimonia solo desempatan: h1 LOC-PN-010 fit 11 (11/11, prior +1) → 0.46; h2 LOC-RAD-051 fit 10.5 (11/11, prior +1) → 0.28; h3 LOC-PN-012 fit 10.5 (11/11) → 0.25.",
-      "supporting_findings": [
-        "/motor/groups/hip_abduction/L",
-        "/motor/groups/ankle_inversion/L",
-        "/motor/groups/knee_flexion/L"
-      ],
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
       "rule_ids": [
-        "RNK-PARS-001"
+        "RNK-PARS-001",
+        "RNK-DISC-001"
       ],
       "supporting_steps": [
         "S5",
@@ -411,16 +427,16 @@
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.3.0-draft",
+    "registry_version": "0.4.1-draft",
     "case_id": "ex-005-peroneal-l",
     "regions": [
       {
         "atlas_id": "pns.lumbosacral.l.common_peroneal",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.46,
+        "confidence": 0.74,
         "hypothesis": "h1",
-        "label": "N. peroneo común izq. (región más frecuente: cabeza del peroné)"
+        "label": "N. peroneo común izquierdo (región más frecuente: cabeza del peroné)"
       },
       {
         "atlas_id": "pns.lumbosacral.l.deep_peroneal",
@@ -443,17 +459,17 @@
         "atlas_id": "pns.lumbosacral.l.root_l5",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.28,
+        "confidence": 0.16,
         "hypothesis": "h2",
-        "label": "Raíz L5 izq."
+        "label": "Raíz L5 izquierda"
       },
       {
         "atlas_id": "pns.lumbosacral.l.sciatic",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.25,
+        "confidence": 0.1,
         "hypothesis": "h3",
-        "label": "N. ciático izq., división peronea"
+        "label": "N. ciático izquierdo, división peronea"
       }
     ],
     "camera_hint": {

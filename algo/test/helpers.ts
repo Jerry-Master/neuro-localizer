@@ -10,7 +10,7 @@ export const REGISTRY = load("../docs/atlas-registry-draft.json");
 export const CASES = readdirSync(ROOT + "fixtures").filter((f) => f.endsWith(".input.json")).map((f) => f.replace(".input.json", "")).sort();
 export const run = (name: string) => localize(load(`fixtures/${name}.input.json`), { registry: REGISTRY });
 
-const ajv = new Ajv2020({ allErrors: true, strict: false, validateFormats: false });
+const ajv = new Ajv2020({ allErrors: true, strict: true, validateFormats: false });
 export const validateExam = ajv.compile(load("schema/exam.schema.json"));
 export const validateOut = ajv.compile(load("schema/localization.schema.json"));
 export const errs = (v: any) => JSON.stringify(v.errors?.slice(0, 5), null, 1);
@@ -36,7 +36,13 @@ for (const p of Object.values<any>(REGISTRY.patterns)) {
     }
   }
 }
-export const atlasIdExists = (id: string) => ids.has(id);
+/** Viewer's expanded ID set (viewer3d/public/registry.json, 1744 IDs at 0.4.1-draft): must agree with the draft. */
+export const VIEWER_REGISTRY = load("../viewer3d/public/registry.json");
+const viewerIds = new Set(Object.keys(VIEWER_REGISTRY.regions));
+/** Ancestors via `parent` only — never `fallback_to` (fallback_kind display_approx is not anatomical, registry 0.4.1). */
+const parentOf = new Map<string, string>(REGISTRY.regions.filter((r: any) => r.parent).map((r: any) => [r.id, r.parent]));
+export const ancestors = (id: string): string[] => { const out: string[] = []; for (let p = parentOf.get(id); p && !out.includes(p); p = parentOf.get(p)) out.push(p); return out; };
+export const atlasIdExists = (id: string) => ids.has(id) && viewerIds.has(id);
 export const spanOK = (s: { atlas_id: string; from: string; to: string }) => {
   const lv = tractOK.get(s.atlas_id);
   return !!lv && lv.includes(s.from) && lv.includes(s.to);
@@ -55,3 +61,12 @@ export const citedPointers = (o: any): string[] => [
   ...(o.warnings ?? []).flatMap((w: any) => w.pointers ?? []),
 ];
 export { get };
+
+/** Clinically reviewed top-1 rule per golden case. */
+export const EXPECTED_TOP: Record<string, string> = {
+  brown_sequard_right_t8: "LOC-SC-002", cauda_equina: "LOC-CE-001", common_peroneal_left: "LOC-PN-010", conus_medullaris: "LOC-SC-003",
+  l5_radiculopathy_left: "LOC-RAD-051", left_mca: "LOC-CTX-001", median_cts_right: "LOC-PN-020", radial_spiral_groove_right: "LOC-PN-040",
+  ulnar_elbow_left: "LOC-PN-030", wallenberg_right: "LOC-BS-031",
+};
+/** Margin criterion (01 §6.1): top1 ≥ 0.5 and top1 ≥ 2 × top2. */
+export const marginOK = (o: any) => { const [a, b] = o.hypotheses; return a.confidence >= 0.5 && a.confidence >= 2 * (b?.confidence ?? 0); };

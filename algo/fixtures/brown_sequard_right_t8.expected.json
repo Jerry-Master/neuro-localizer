@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.0",
-  "registry_version": "0.3.0-draft",
+  "schema_version": "0.2.1",
+  "registry_version": "0.4.1-draft",
   "exam_id": "ex-003-brown-sequard-r-t8",
   "engine": {
-    "version": "0.1.0",
-    "ruleset_version": "0.2.0"
+    "version": "0.2.0",
+    "ruleset_version": "0.2.1"
   },
   "status": "localized",
   "derived_signs": [
@@ -23,17 +23,6 @@
     },
     {
       "id": "D2",
-      "code": "SIGN.HEMIPARESIS_LEG_GT_ARM",
-      "body_side": "R",
-      "supporting_findings": [
-        "/motor/groups/finger_abduction/R",
-        "/motor/groups/ankle_dorsiflexion/R",
-        "/motor/groups/ankle_plantarflexion/R"
-      ],
-      "rule_id": "DRV-MOT-003"
-    },
-    {
-      "id": "D3",
       "code": "SIGN.MONOPARESIS_LEG",
       "body_side": "R",
       "supporting_findings": [
@@ -49,7 +38,7 @@
       "rule_id": "DRV-MOT-004"
     },
     {
-      "id": "D4",
+      "id": "D3",
       "code": "SIGN.SENSORY_LEVEL",
       "supporting_findings": [
         "/sensory/level/pain_temp/L",
@@ -59,7 +48,7 @@
       "rule_id": "DRV-SEN-001"
     },
     {
-      "id": "D5",
+      "id": "D4",
       "code": "SIGN.HEMICORD_SENSORY_DISSOCIATION",
       "body_side": "R",
       "supporting_findings": [
@@ -79,10 +68,10 @@
         "from": "t8",
         "to": "t8"
       },
-      "side": "r",
+      "side": "R",
       "structure": {
         "atlas_id": "sc.t8.r.hemicord",
-        "label": "Hemimédula der. T8"
+        "label": "Hemimédula derecha T8"
       },
       "syndrome": {
         "code": "SYN.BROWN_SEQUARD",
@@ -98,9 +87,11 @@
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
-        "soft": 0
+        "soft": 0,
+        "discriminators": 0
       },
-      "confidence": 0.82,
+      "discriminators": [],
+      "confidence": 0.95,
       "explains": [
         "/motor/groups/hip_flexion/R",
         "/motor/groups/knee_extension/R",
@@ -125,8 +116,8 @@
       "reasoning_step_ids": [
         "S1",
         "S2",
-        "S7",
-        "S9"
+        "S6",
+        "S8"
       ],
       "rule_ids": [
         "LOC-SC-002",
@@ -150,16 +141,45 @@
       "vascular_territory": null,
       "lesion_pattern": "transverse",
       "lesion_type": "unspecified",
-      "score": 15.5,
+      "score": 14,
       "prior": 0,
       "score_breakdown": {
         "explained": 17,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
-        "soft": 3
+        "soft": 3,
+        "discriminators": -1.5
       },
-      "confidence": 0.18,
+      "discriminators": [
+        {
+          "id": "DSC-LEG_AREFLEXIA",
+          "weight": -1,
+          "label": "arreflexia o hiporreflexia de la pierna (segunda motoneurona; también posible en el shock medular)",
+          "findings": [
+            "/reflexes/deep_tendon/patellar/L",
+            "/reflexes/deep_tendon/achilles/L"
+          ]
+        },
+        {
+          "id": "DSC-LEGS_ASYMMETRIC",
+          "weight": -0.5,
+          "label": "afectación de piernas asimétrica (radicular)",
+          "findings": [
+            "/motor/groups/hip_flexion/L",
+            "/motor/groups/hip_flexion/R",
+            "/motor/groups/knee_extension/L",
+            "/motor/groups/knee_extension/R",
+            "/motor/groups/knee_flexion/L",
+            "/motor/groups/knee_flexion/R",
+            "/motor/groups/ankle_dorsiflexion/L",
+            "/motor/groups/ankle_dorsiflexion/R",
+            "/motor/groups/ankle_plantarflexion/L",
+            "/motor/groups/ankle_plantarflexion/R"
+          ]
+        }
+      ],
+      "confidence": 0.05,
       "explains": [
         "/motor/groups/hip_flexion/R",
         "/motor/groups/knee_extension/R",
@@ -191,12 +211,13 @@
       "reasoning_step_ids": [
         "S1",
         "S2",
-        "S8",
-        "S9"
+        "S7",
+        "S8"
       ],
       "rule_ids": [
         "LOC-SC-001",
-        "RNK-PARS-001"
+        "RNK-PARS-001",
+        "RNK-DISC-001"
       ]
     }
   ],
@@ -212,7 +233,7 @@
         "n_R": 12,
         "n_global": 4
       },
-      "text": "Normalización: 17 hallazgos anormales (pares craneales: 0; cuerpo izq.: 1; cuerpo der.: 12; sin lado: 4). Cara y cuerpo se agrupan por separado; no explorado = omitido.",
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
       "supporting_findings": [
         "/motor/groups/hip_flexion/R",
         "/motor/groups/knee_extension/R",
@@ -241,12 +262,12 @@
       "stage": "derive",
       "template_id": "drv.umn.001",
       "params": {
-        "S": "der.",
-        "O": "izq.",
+        "side": "R",
+        "opposite_side": "L",
         "n_strong": 3,
         "n_support": 0
       },
-      "text": "Paresia der. con signos de primera motoneurona (3 fuerte(s), 0 de apoyo; hiperreflexia y clono cuentan como un solo grupo).",
+      "text": "Debilidad del lado derecho con signos de primera motoneurona: compatible con afectación de la vía corticoespinal.",
       "supporting_findings": [
         "/reflexes/plantar/R",
         "/motor/tone/lower_limb/R",
@@ -264,36 +285,12 @@
     {
       "id": "S3",
       "stage": "derive",
-      "template_id": "drv.mot.003",
-      "params": {
-        "S": "der.",
-        "O": "izq.",
-        "face": "no",
-        "arm_mean": 5,
-        "leg_mean": 1.5
-      },
-      "text": "Hemiparesia der. de predominio crural (media MRC distal brazo 5 vs pierna 1.5).",
-      "supporting_findings": [
-        "/motor/groups/finger_abduction/R",
-        "/motor/groups/ankle_dorsiflexion/R",
-        "/motor/groups/ankle_plantarflexion/R"
-      ],
-      "rule_ids": [
-        "DRV-MOT-003"
-      ],
-      "derived_sign_ids": [
-        "D2"
-      ]
-    },
-    {
-      "id": "S4",
-      "stage": "derive",
       "template_id": "drv.mot.004",
       "params": {
-        "S": "der.",
-        "O": "izq."
+        "side": "R",
+        "opposite_side": "L"
       },
-      "text": "Monoparesia crural der. con brazos y pierna contralateral normales (descriptivo; hereda la clase UMN/LMN).",
+      "text": "Monoparesia crural derecha con brazos y pierna contralateral normales (descriptivo; el tipo de motoneurona lo indican los demás signos).",
       "supporting_findings": [
         "/motor/groups/hip_flexion/R",
         "/motor/groups/knee_extension/R",
@@ -308,17 +305,17 @@
         "DRV-MOT-004"
       ],
       "derived_sign_ids": [
-        "D3"
+        "D2"
       ]
     },
     {
-      "id": "S5",
+      "id": "S4",
       "stage": "derive",
       "template_id": "drv.sen.001",
       "params": {
         "level": "T8"
       },
-      "text": "Nivel sensitivo (por modalidad y lado; recalculado por el motor como primer segmento alterado), el más rostral en T8.",
+      "text": "Nivel sensitivo en T8 (primer segmento alterado, con los inferiores también alterados).",
       "supporting_findings": [
         "/sensory/level/pain_temp/L",
         "/sensory/level/vibration/R",
@@ -328,20 +325,20 @@
         "DRV-SEN-001"
       ],
       "derived_sign_ids": [
-        "D4"
+        "D3"
       ]
     },
     {
-      "id": "S6",
+      "id": "S5",
       "stage": "derive",
       "template_id": "drv.sen.006",
       "params": {
-        "S": "der.",
-        "O": "izq.",
+        "side": "R",
+        "opposite_side": "L",
         "dc_level": "T8",
         "stt_level": "T10"
       },
-      "text": "Columnas posteriores der. (nivel T8) y espinotalámico izq. (nivel T10, ≥1 segmento más caudal): disociación de hemimédula.",
+      "text": "Cordones posteriores del lado derecho (nivel T8) y vía espinotalámica del lado izquierdo (nivel T10, ≥1 segmento más caudal): disociación de hemimédula.",
       "supporting_findings": [
         "/sensory/level/vibration/R",
         "/sensory/level/proprioception/R",
@@ -351,27 +348,24 @@
         "DRV-SEN-006"
       ],
       "derived_sign_ids": [
-        "D5"
+        "D4"
       ]
     },
     {
-      "id": "S7",
+      "id": "S6",
       "stage": "localize",
       "template_id": "loc.sc.002",
       "params": {
-        "S": "der.",
-        "O": "izq.",
+        "side": "R",
+        "opposite_side": "L",
         "n_strong": 3,
         "n_support": 0,
         "level": "T10",
-        "s": "der.",
-        "from": "t8",
-        "to": "t8",
-        "FROM": "T8",
-        "TO": "T8",
-        "range": "T8"
+        "lesion_side": "R",
+        "from": "T8",
+        "to": "T8"
       },
-      "text": "UMN y cordones posteriores der. con espinotalámico izq.: hemisección medular der.; segmento T8 = intersección de niveles (±1).",
+      "text": "Signos de primera motoneurona y cordones posteriores del lado derecho con vía espinotalámica del lado izquierdo: hemisección medular derecha; segmento T8 = intersección de niveles (±1).",
       "supporting_findings": [
         "/reflexes/plantar/R",
         "/motor/tone/lower_limb/R",
@@ -390,21 +384,19 @@
       ]
     },
     {
-      "id": "S8",
+      "id": "S7",
       "stage": "localize",
       "template_id": "loc.sc.001",
       "params": {
         "level": "T8",
         "n_strong": 3,
         "n_support": 0,
-        "s": "bilateral",
-        "from": "t8",
-        "to": "t8",
-        "FROM": "T8",
-        "TO": "T8",
-        "range": "T8"
+        "lesion_side": "bilateral",
+        "from": "T8",
+        "to": "T8",
+        "discriminators": "DSC-LEG_AREFLEXIA:-1,DSC-LEGS_ASYMMETRIC:-0.5"
       },
-      "text": "Nivel sensitivo + paresia/UMN de miembros inferiores: médula transversa T8 (1–2 segmentos por encima del nivel termoalgésico).",
+      "text": "Nivel sensitivo y paresia o signos de primera motoneurona en miembros inferiores: médula transversa T8 (1–2 segmentos por encima del nivel termoalgésico). En contra: arreflexia o hiporreflexia de la pierna (segunda motoneurona; también posible en el shock medular); afectación de piernas asimétrica (radicular).",
       "supporting_findings": [
         "/sensory/level/pain_temp/L",
         "/sensory/level/vibration/R",
@@ -413,7 +405,19 @@
         "/motor/tone/lower_limb/R",
         "/reflexes/clonus/ankle/R",
         "/reflexes/deep_tendon/patellar/R",
-        "/reflexes/deep_tendon/achilles/R"
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/ankle_plantarflexion/R"
       ],
       "rule_ids": [
         "LOC-SC-001"
@@ -423,13 +427,13 @@
       ]
     },
     {
-      "id": "S9",
+      "id": "S8",
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "h1 LOC-SC-002 fit 17 (17/17) → 0.82; h2 LOC-SC-001 fit 15.5 (17/17) → 0.18"
+        "ranking": "LOC-SC-002:17:0:0.95,LOC-SC-001:14:0:0.05"
       },
-      "text": "Ranking por ajuste (explicados − sin explicar − contradicciones; no explorado = 0); prior de frecuencia y parsimonia solo desempatan: h1 LOC-SC-002 fit 17 (17/17) → 0.82; h2 LOC-SC-001 fit 15.5 (17/17) → 0.18.",
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [
         "/motor/groups/hip_flexion/L",
         "/motor/groups/knee_extension/L",
@@ -439,17 +443,18 @@
         "/reflexes/plantar/L"
       ],
       "rule_ids": [
-        "RNK-PARS-001"
+        "RNK-PARS-001",
+        "RNK-DISC-001"
       ],
       "supporting_steps": [
-        "S7",
-        "S8"
+        "S6",
+        "S7"
       ]
     }
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.3.0-draft",
+    "registry_version": "0.4.1-draft",
     "case_id": "ex-003-brown-sequard-r-t8",
     "regions": [
       {
@@ -474,7 +479,7 @@
         "atlas_id": "sc.t8.m.cord",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.18,
+        "confidence": 0.05,
         "hypothesis": "h2",
         "label": "Médula T8 (transversa)"
       }
@@ -500,13 +505,13 @@
   "suggested_exams": [
     {
       "pointer": "/sensory/regions/pain_temp",
-      "reason": "Banda ipsilateral de pérdida de todas las modalidades y signos LMN segmentarios precisan el nivel."
+      "reason": "Banda ipsilateral de pérdida de todas las modalidades y signos de segunda motoneurona segmentarios precisan el nivel."
     }
   ],
   "warnings": [
     {
       "code": "SEGMENT_NOT_VERTEBRAL",
-      "text": "Segmento medular T8 ≠ nivel vertebral: ≈ vértebra T5–T6 (aprox., variable entre individuos)."
+      "text": "Segmento medular T8 ≠ nivel vertebral: ≈ cuerpo vertebral T5–T6, ±1 nivel (variable entre individuos; no confundir con la apófisis espinosa)."
     }
   ]
 }

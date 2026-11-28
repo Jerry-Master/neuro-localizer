@@ -1,0 +1,715 @@
+{
+  "schema_version": "0.2.1",
+  "registry_version": "0.4.1-draft",
+  "exam_id": "ex-009-cauda-equina",
+  "engine": {
+    "version": "0.2.0",
+    "ruleset_version": "0.2.1"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.NO_UMN_SIGNS",
+      "body_side": "L",
+      "supporting_findings": [
+        "/reflexes/plantar/L",
+        "/motor/groups/hip_abduction/L",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/hallux_extension/L"
+      ],
+      "rule_id": "DRV-UMN-002"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.NO_UMN_SIGNS",
+      "body_side": "R",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/motor/groups/hallux_extension/R"
+      ],
+      "rule_id": "DRV-UMN-002"
+    },
+    {
+      "id": "D3",
+      "code": "SIGN.LMN_PATTERN",
+      "body_side": "L",
+      "supporting_findings": [
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L"
+      ],
+      "rule_id": "DRV-LMN-001"
+    },
+    {
+      "id": "D4",
+      "code": "SIGN.LMN_PATTERN",
+      "body_side": "R",
+      "supporting_findings": [
+        "/reflexes/deep_tendon/achilles/R"
+      ],
+      "rule_id": "DRV-LMN-001"
+    },
+    {
+      "id": "D5",
+      "code": "SIGN.SENSORY_LEVEL",
+      "supporting_findings": [
+        "/sensory/regions/pain_temp/S1/R",
+        "/sensory/regions/pain_temp/S3/R",
+        "/sensory/regions/pain_temp/S4/R"
+      ],
+      "rule_id": "DRV-SEN-001"
+    },
+    {
+      "id": "D6",
+      "code": "SIGN.SADDLE_SENSORY_LOSS",
+      "supporting_findings": [
+        "/sensory/patterns/saddle",
+        "/sensory/regions/pain_temp/S3/L",
+        "/sensory/regions/pain_temp/S3/R",
+        "/sensory/regions/pain_temp/S4/L",
+        "/sensory/regions/pain_temp/S4/R"
+      ],
+      "rule_id": "DRV-SAC-001"
+    },
+    {
+      "id": "D7",
+      "code": "SIGN.SPHINCTER_DYSFUNCTION",
+      "supporting_findings": [
+        "/sphincters/anal_tone",
+        "/sphincters/voluntary_anal_contraction",
+        "/sphincters/bladder",
+        "/reflexes/superficial/anal/L",
+        "/reflexes/superficial/anal/R",
+        "/reflexes/superficial/bulbocavernosus/L",
+        "/reflexes/superficial/bulbocavernosus/R"
+      ],
+      "rule_id": "DRV-SAC-002"
+    },
+    {
+      "id": "D8",
+      "code": "SIGN.POLYRADICULAR_LMN",
+      "supporting_findings": [
+        "/motor/groups/hip_abduction/L",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/hallux_extension/L",
+        "/motor/groups/hallux_extension/R"
+      ],
+      "rule_id": "DRV-RAD-008"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "root",
+      "sublevel": "cauda_equina",
+      "span": {
+        "from": "l2",
+        "to": "s5"
+      },
+      "side": "L",
+      "structure": {
+        "atlas_id": "pns.cauda_equina.l.group",
+        "label": "Cola de caballo (predominio izquierdo)"
+      },
+      "syndrome": {
+        "code": "SYN.CAUDA_EQUINA",
+        "label": "Síndrome de cola de caballo"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "polyradicular",
+      "lesion_type": "unspecified",
+      "score": 32.5,
+      "prior": 0.5,
+      "score_breakdown": {
+        "explained": 30,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 2.5
+      },
+      "discriminators": [
+        {
+          "id": "DSC-LEGS_ASYMMETRIC",
+          "weight": 1,
+          "label": "afectación de piernas asimétrica (radicular)",
+          "findings": [
+            "/motor/groups/hip_abduction/L",
+            "/motor/groups/hip_abduction/R",
+            "/motor/groups/knee_extension/L",
+            "/motor/groups/knee_extension/R",
+            "/motor/groups/knee_flexion/L",
+            "/motor/groups/knee_flexion/R",
+            "/motor/groups/ankle_dorsiflexion/L",
+            "/motor/groups/ankle_dorsiflexion/R",
+            "/motor/groups/ankle_plantarflexion/L",
+            "/motor/groups/ankle_plantarflexion/R",
+            "/motor/groups/hallux_extension/L",
+            "/motor/groups/hallux_extension/R"
+          ]
+        },
+        {
+          "id": "DSC-PATELLAR_REDUCED",
+          "weight": 1,
+          "label": "rotuliano disminuido (L3–L4: raíces por encima del cono)",
+          "findings": [
+            "/reflexes/deep_tendon/patellar/L"
+          ]
+        },
+        {
+          "id": "DSC-POLYRADICULAR",
+          "weight": 0.5,
+          "label": "debilidad de segunda motoneurona en miotomas no contiguos (polirradicular)",
+          "findings": [
+            "/motor/groups/hip_abduction/L",
+            "/motor/groups/knee_extension/L",
+            "/motor/groups/knee_flexion/L",
+            "/motor/groups/ankle_dorsiflexion/L",
+            "/motor/groups/ankle_plantarflexion/L",
+            "/motor/groups/hallux_extension/L",
+            "/motor/groups/hallux_extension/R"
+          ]
+        }
+      ],
+      "confidence": 0.95,
+      "explains": [
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/hip_abduction/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/hallux_extension/L",
+        "/motor/groups/hallux_extension/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/superficial/anal/L",
+        "/reflexes/superficial/anal/R",
+        "/reflexes/superficial/bulbocavernosus/L",
+        "/reflexes/superficial/bulbocavernosus/R",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/patterns/saddle",
+        "/sensory/regions/pain_temp/L4/L",
+        "/sensory/regions/pain_temp/L5/L",
+        "/sensory/regions/pain_temp/S1/L",
+        "/sensory/regions/pain_temp/S1/R",
+        "/sensory/regions/pain_temp/S3/L",
+        "/sensory/regions/pain_temp/S3/R",
+        "/sensory/regions/pain_temp/S4/L",
+        "/sensory/regions/pain_temp/S4/R",
+        "/sphincters/anal_tone",
+        "/sphincters/voluntary_anal_contraction",
+        "/sphincters/bladder"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S10",
+        "S12"
+      ],
+      "rule_ids": [
+        "LOC-CE-001",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "spinal_cord",
+      "span": {
+        "from": "l4",
+        "to": "l5"
+      },
+      "side": "bilateral",
+      "structure": {
+        "atlas_id": "sc.l4.m.cord",
+        "label": "Médula L4–L5 (transversa)"
+      },
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "transverse",
+      "lesion_type": "unspecified",
+      "score": 18.5,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 27,
+        "unexplained": 3,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": -5.5
+      },
+      "discriminators": [
+        {
+          "id": "DSC-SACRAL_LEVEL",
+          "weight": -3,
+          "label": "nivel sensitivo en segmentos sacros (orienta al cono medular)",
+          "findings": [
+            "/sensory/regions/pain_temp/S1/R",
+            "/sensory/regions/pain_temp/S3/R",
+            "/sensory/regions/pain_temp/S4/R"
+          ]
+        },
+        {
+          "id": "DSC-LEG_AREFLEXIA",
+          "weight": -1,
+          "label": "arreflexia o hiporreflexia de la pierna (segunda motoneurona; también posible en el shock medular)",
+          "findings": [
+            "/reflexes/deep_tendon/patellar/L",
+            "/reflexes/deep_tendon/achilles/L"
+          ]
+        },
+        {
+          "id": "DSC-POLYRADICULAR",
+          "weight": -1,
+          "label": "debilidad de segunda motoneurona en miotomas no contiguos (polirradicular)",
+          "findings": [
+            "/motor/groups/hip_abduction/L",
+            "/motor/groups/knee_extension/L",
+            "/motor/groups/knee_flexion/L",
+            "/motor/groups/ankle_dorsiflexion/L",
+            "/motor/groups/ankle_plantarflexion/L",
+            "/motor/groups/hallux_extension/L",
+            "/motor/groups/hallux_extension/R"
+          ]
+        },
+        {
+          "id": "DSC-LEGS_ASYMMETRIC",
+          "weight": -0.5,
+          "label": "afectación de piernas asimétrica (radicular)",
+          "findings": [
+            "/motor/groups/hip_abduction/L",
+            "/motor/groups/hip_abduction/R",
+            "/motor/groups/knee_extension/L",
+            "/motor/groups/knee_extension/R",
+            "/motor/groups/knee_flexion/L",
+            "/motor/groups/knee_flexion/R",
+            "/motor/groups/ankle_dorsiflexion/L",
+            "/motor/groups/ankle_dorsiflexion/R",
+            "/motor/groups/ankle_plantarflexion/L",
+            "/motor/groups/ankle_plantarflexion/R",
+            "/motor/groups/hallux_extension/L",
+            "/motor/groups/hallux_extension/R"
+          ]
+        }
+      ],
+      "confidence": 0,
+      "explains": [
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/hip_abduction/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/hallux_extension/L",
+        "/motor/groups/hallux_extension/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/superficial/anal/L",
+        "/reflexes/superficial/anal/R",
+        "/reflexes/superficial/bulbocavernosus/L",
+        "/reflexes/superficial/bulbocavernosus/R",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/patterns/saddle",
+        "/sensory/regions/pain_temp/L4/L",
+        "/sensory/regions/pain_temp/L5/L",
+        "/sensory/regions/pain_temp/S1/L",
+        "/sensory/regions/pain_temp/S1/R",
+        "/sensory/regions/pain_temp/S3/L",
+        "/sensory/regions/pain_temp/S3/R",
+        "/sensory/regions/pain_temp/S4/L",
+        "/sensory/regions/pain_temp/S4/R"
+      ],
+      "unexplained": [
+        "/sphincters/anal_tone",
+        "/sphincters/voluntary_anal_contraction",
+        "/sphincters/bladder"
+      ],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S11",
+        "S12"
+      ],
+      "rule_ids": [
+        "LOC-SC-001",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 30,
+        "n_head": 0,
+        "n_L": 15,
+        "n_R": 9,
+        "n_global": 6
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/hip_abduction/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/hallux_extension/L",
+        "/motor/groups/hallux_extension/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/superficial/anal/L",
+        "/reflexes/superficial/anal/R",
+        "/reflexes/superficial/bulbocavernosus/L",
+        "/reflexes/superficial/bulbocavernosus/R",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/patterns/saddle",
+        "/sensory/regions/pain_temp/L4/L",
+        "/sensory/regions/pain_temp/L5/L",
+        "/sensory/regions/pain_temp/S1/L",
+        "/sensory/regions/pain_temp/S1/R",
+        "/sensory/regions/pain_temp/S3/L",
+        "/sensory/regions/pain_temp/S3/R",
+        "/sensory/regions/pain_temp/S4/L",
+        "/sensory/regions/pain_temp/S4/R",
+        "/sphincters/anal_tone",
+        "/sphincters/voluntary_anal_contraction",
+        "/sphincters/bladder"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.umn.002",
+      "params": {
+        "side": "L",
+        "opposite_side": "R"
+      },
+      "text": "Debilidad del lado izquierdo sin signos de primera motoneurona (plantar flexor): por sí sola no permite localizar.",
+      "supporting_findings": [
+        "/reflexes/plantar/L",
+        "/motor/groups/hip_abduction/L",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/hallux_extension/L"
+      ],
+      "rule_ids": [
+        "DRV-UMN-002"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.umn.002",
+      "params": {
+        "side": "R",
+        "opposite_side": "L"
+      },
+      "text": "Debilidad del lado derecho sin signos de primera motoneurona (plantar flexor): por sí sola no permite localizar.",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/motor/groups/hallux_extension/R"
+      ],
+      "rule_ids": [
+        "DRV-UMN-002"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "derive",
+      "template_id": "drv.lmn.001",
+      "params": {
+        "side": "L",
+        "opposite_side": "R"
+      },
+      "text": "Debilidad del lado izquierdo con signos de segunda motoneurona (hipo/arreflexia fiable, atrofia, fasciculaciones o hipotonía).",
+      "supporting_findings": [
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L"
+      ],
+      "rule_ids": [
+        "DRV-LMN-001"
+      ],
+      "derived_sign_ids": [
+        "D3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "derive",
+      "template_id": "drv.lmn.001",
+      "params": {
+        "side": "R",
+        "opposite_side": "L"
+      },
+      "text": "Debilidad del lado derecho con signos de segunda motoneurona (hipo/arreflexia fiable, atrofia, fasciculaciones o hipotonía).",
+      "supporting_findings": [
+        "/reflexes/deep_tendon/achilles/R"
+      ],
+      "rule_ids": [
+        "DRV-LMN-001"
+      ],
+      "derived_sign_ids": [
+        "D4"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "derive",
+      "template_id": "drv.sen.001",
+      "params": {
+        "level": "S1"
+      },
+      "text": "Nivel sensitivo en S1 (primer segmento alterado, con los inferiores también alterados).",
+      "supporting_findings": [
+        "/sensory/regions/pain_temp/S1/R",
+        "/sensory/regions/pain_temp/S3/R",
+        "/sensory/regions/pain_temp/S4/R"
+      ],
+      "rule_ids": [
+        "DRV-SEN-001"
+      ],
+      "derived_sign_ids": [
+        "D5"
+      ]
+    },
+    {
+      "id": "S7",
+      "stage": "derive",
+      "template_id": "drv.sac.001",
+      "params": {},
+      "text": "Hipoestesia en silla de montar (S3–S5).",
+      "supporting_findings": [
+        "/sensory/patterns/saddle",
+        "/sensory/regions/pain_temp/S3/L",
+        "/sensory/regions/pain_temp/S3/R",
+        "/sensory/regions/pain_temp/S4/L",
+        "/sensory/regions/pain_temp/S4/R"
+      ],
+      "rule_ids": [
+        "DRV-SAC-001"
+      ],
+      "derived_sign_ids": [
+        "D6"
+      ]
+    },
+    {
+      "id": "S8",
+      "stage": "derive",
+      "template_id": "drv.sac.002",
+      "params": {},
+      "text": "Disfunción esfinteriana o reflejos sacros (anal/bulbocavernoso) abolidos.",
+      "supporting_findings": [
+        "/sphincters/anal_tone",
+        "/sphincters/voluntary_anal_contraction",
+        "/sphincters/bladder",
+        "/reflexes/superficial/anal/L",
+        "/reflexes/superficial/anal/R",
+        "/reflexes/superficial/bulbocavernosus/L",
+        "/reflexes/superficial/bulbocavernosus/R"
+      ],
+      "rule_ids": [
+        "DRV-SAC-002"
+      ],
+      "derived_sign_ids": [
+        "D7"
+      ]
+    },
+    {
+      "id": "S9",
+      "stage": "derive",
+      "template_id": "drv.rad.008",
+      "params": {
+        "roots": "-,L3,L5,S1"
+      },
+      "text": "Debilidad de segunda motoneurona en miotomas no contiguos de las piernas (-, L3, L5, S1): polirradicular.",
+      "supporting_findings": [
+        "/motor/groups/hip_abduction/L",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/hallux_extension/L",
+        "/motor/groups/hallux_extension/R"
+      ],
+      "rule_ids": [
+        "DRV-RAD-008"
+      ],
+      "derived_sign_ids": [
+        "D8"
+      ]
+    },
+    {
+      "id": "S10",
+      "stage": "localize",
+      "template_id": "loc.ce.001",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "roots": "-,L3,L5,S1",
+        "lesion_side": "L",
+        "from": "L2",
+        "to": "S5",
+        "discriminators": "DSC-LEGS_ASYMMETRIC:1,DSC-PATELLAR_REDUCED:1,DSC-POLYRADICULAR:0.5"
+      },
+      "text": "Debilidad de segunda motoneurona polirradicular y asimétrica (predominio izquierdo) con silla de montar/esfínteres: cola de caballo (raíces L2–S5 bajo el cono). A favor: afectación de piernas asimétrica (radicular); rotuliano disminuido (L3–L4: raíces por encima del cono); debilidad de segunda motoneurona en miotomas no contiguos (polirradicular).",
+      "supporting_findings": [
+        "/sensory/patterns/saddle",
+        "/sensory/regions/pain_temp/S3/L",
+        "/sensory/regions/pain_temp/S3/R",
+        "/sensory/regions/pain_temp/S4/L",
+        "/sensory/regions/pain_temp/S4/R",
+        "/motor/groups/hip_abduction/L",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/hallux_extension/L",
+        "/motor/groups/hallux_extension/R",
+        "/motor/groups/hip_abduction/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/reflexes/deep_tendon/patellar/L"
+      ],
+      "rule_ids": [
+        "LOC-CE-001"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S11",
+      "stage": "localize",
+      "template_id": "loc.sc.001",
+      "params": {
+        "level": "S1",
+        "lesion_side": "bilateral",
+        "from": "L4",
+        "to": "L5",
+        "discriminators": "DSC-SACRAL_LEVEL:-3,DSC-LEG_AREFLEXIA:-1,DSC-POLYRADICULAR:-1,DSC-LEGS_ASYMMETRIC:-0.5"
+      },
+      "text": "Nivel sensitivo y paresia o signos de primera motoneurona en miembros inferiores: médula transversa L4–L5 (1–2 segmentos por encima del nivel termoalgésico). En contra: nivel sensitivo en segmentos sacros (orienta al cono medular); arreflexia o hiporreflexia de la pierna (segunda motoneurona; también posible en el shock medular); debilidad de segunda motoneurona en miotomas no contiguos (polirradicular); afectación de piernas asimétrica (radicular).",
+      "supporting_findings": [
+        "/sensory/regions/pain_temp/S1/R",
+        "/sensory/regions/pain_temp/S3/R",
+        "/sensory/regions/pain_temp/S4/R",
+        "/motor/groups/hip_abduction/L",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/hallux_extension/L",
+        "/motor/groups/hallux_extension/R",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L",
+        "/motor/groups/hip_abduction/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R"
+      ],
+      "rule_ids": [
+        "LOC-SC-001"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S12",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-CE-001:32.5:0.5:0.95,LOC-SC-001:18.5:0:0"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ],
+      "supporting_steps": [
+        "S10",
+        "S11"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.1-draft",
+    "case_id": "ex-009-cauda-equina",
+    "regions": [
+      {
+        "atlas_id": "pns.cauda_equina.l.group",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Cola de caballo (predominio izquierdo)"
+      },
+      {
+        "atlas_id": "pns.cauda_equina.r.group",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Cola de caballo (predominio izquierdo)"
+      },
+      {
+        "atlas_id": "sc.conus",
+        "role": "spared",
+        "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "sc.l4.m.cord",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Médula L4–L5 (transversa)"
+      }
+    ],
+    "camera_hint": {
+      "focus": "pns.cauda_equina.l.group",
+      "view": "posterior"
+    },
+    "layers_hint": [
+      "peripheral_nerves",
+      "spinal_cord"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": []
+}

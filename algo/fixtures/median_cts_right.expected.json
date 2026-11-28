@@ -1,0 +1,353 @@
+{
+  "schema_version": "0.2.1",
+  "registry_version": "0.4.1-draft",
+  "exam_id": "ex-006-median-cts-r",
+  "engine": {
+    "version": "0.2.0",
+    "ruleset_version": "0.2.1"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.NO_UMN_SIGNS",
+      "body_side": "R",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/motor/groups/thumb_abduction/R"
+      ],
+      "rule_id": "DRV-UMN-002"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.MEDIAN_HAND_PATTERN",
+      "body_side": "R",
+      "supporting_findings": [
+        "/motor/groups/thumb_abduction/R",
+        "/motor/groups/finger_abduction/R"
+      ],
+      "rule_id": "DRV-PN-020"
+    },
+    {
+      "id": "D3",
+      "code": "SIGN.NERVE_TERRITORY_SENSORY_LOSS",
+      "body_side": "R",
+      "supporting_findings": [
+        "/sensory/regions/pain_temp/n.median/R",
+        "/sensory/regions/light_touch/n.median/R",
+        "/sensory/regions/pain_temp/n.median_palmar_cutaneous/R",
+        "/sensory/regions/pain_temp/n.ulnar/R",
+        "/sensory/regions/pain_temp/n.medial_antebrachial_cutaneous/R"
+      ],
+      "rule_id": "DRV-PN-011"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "peripheral_nerve",
+      "side": "R",
+      "structure": {
+        "atlas_id": "pns.brachial.r.median",
+        "label": "N. mediano derecho en el túnel carpiano"
+      },
+      "syndrome": {
+        "code": "SYN.CARPAL_TUNNEL",
+        "label": "Síndrome del túnel carpiano"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 5,
+      "prior": 2,
+      "score_breakdown": {
+        "explained": 5,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.95,
+      "explains": [
+        "/motor/groups/thumb_abduction/R",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/pain_temp",
+        "/sensory/regions/pain_temp/n.median/R",
+        "/sensory/regions/light_touch/n.median/R"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S3",
+        "S5",
+        "S7"
+      ],
+      "rule_ids": [
+        "LOC-PN-020",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "peripheral_nerve",
+      "side": "R",
+      "structure": {
+        "atlas_id": "pns.brachial.r.median",
+        "label": "N. mediano derecho proximal (codo/antebrazo)"
+      },
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 3,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 5,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": -2
+      },
+      "discriminators": [
+        {
+          "id": "DSC-MEDIAN_FOREARM_SPARED",
+          "weight": -1.5,
+          "label": "músculos del mediano en antebrazo conservados",
+          "findings": [
+            "/motor/groups/thumb_flexion/R",
+            "/motor/groups/finger_flexion_median/R",
+            "/motor/groups/forearm_pronation/R",
+            "/motor/groups/wrist_flexion/R"
+          ]
+        },
+        {
+          "id": "DSC-PALMAR_CUTANEOUS_SPARED",
+          "weight": -0.5,
+          "label": "eminencia tenar (rama cutánea palmar, sale antes del túnel) indemne",
+          "findings": [
+            "/sensory/regions/pain_temp/n.median_palmar_cutaneous/R"
+          ]
+        }
+      ],
+      "confidence": 0.02,
+      "explains": [
+        "/motor/groups/thumb_abduction/R",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/pain_temp",
+        "/sensory/regions/pain_temp/n.median/R",
+        "/sensory/regions/light_touch/n.median/R"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S3",
+        "S6",
+        "S7"
+      ],
+      "rule_ids": [
+        "LOC-PN-021",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 5,
+        "n_head": 0,
+        "n_L": 0,
+        "n_R": 3,
+        "n_global": 2
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/motor/groups/thumb_abduction/R",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/pain_temp",
+        "/sensory/regions/pain_temp/n.median/R",
+        "/sensory/regions/light_touch/n.median/R"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.umn.002",
+      "params": {
+        "side": "R",
+        "opposite_side": "L"
+      },
+      "text": "Debilidad del lado derecho sin signos de primera motoneurona (plantar flexor): por sí sola no permite localizar.",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/motor/groups/thumb_abduction/R"
+      ],
+      "rule_ids": [
+        "DRV-UMN-002"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.pn.020",
+      "params": {
+        "side": "R",
+        "opposite_side": "L"
+      },
+      "text": "Abductor corto del pulgar débil y/o hipoestesia de dedos I–III del lado derecho con cubital indemne: patrón mediano distal.",
+      "supporting_findings": [
+        "/motor/groups/thumb_abduction/R",
+        "/motor/groups/finger_abduction/R"
+      ],
+      "rule_ids": [
+        "DRV-PN-020"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "derive",
+      "template_id": "drv.pn.011",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "nerves": "n.median"
+      },
+      "text": "Alteración sensitiva derecha limitada a territorio(s) nervioso(s): nervio mediano.",
+      "supporting_findings": [
+        "/sensory/regions/pain_temp/n.median/R",
+        "/sensory/regions/light_touch/n.median/R",
+        "/sensory/regions/pain_temp/n.median_palmar_cutaneous/R",
+        "/sensory/regions/pain_temp/n.ulnar/R",
+        "/sensory/regions/pain_temp/n.medial_antebrachial_cutaneous/R"
+      ],
+      "rule_ids": [
+        "DRV-PN-011"
+      ],
+      "derived_sign_ids": [
+        "D3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "localize",
+      "template_id": "loc.pn.020",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "lesion_side": "R"
+      },
+      "text": "Patrón mediano distal del lado derecho: compatible con afectación del nervio mediano derecho en el túnel carpiano (punto más frecuente: dato de frecuencia, no un hallazgo); la rama cutánea palmar (eminencia tenar) sale antes del túnel.",
+      "supporting_findings": [
+        "/motor/groups/thumb_abduction/R",
+        "/motor/groups/finger_abduction/R"
+      ],
+      "rule_ids": [
+        "LOC-PN-020"
+      ],
+      "supporting_steps": [
+        "S3"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "localize",
+      "template_id": "loc.pn.021",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "lesion_side": "R",
+        "discriminators": "DSC-MEDIAN_FOREARM_SPARED:-1.5,DSC-PALMAR_CUTANEOUS_SPARED:-0.5"
+      },
+      "text": "Nervio mediano derecho proximal (codo/antebrazo: pronador, supracondíleo): afecta músculos del antebrazo y la rama cutánea palmar. En contra: músculos del mediano en antebrazo conservados; eminencia tenar (rama cutánea palmar, sale antes del túnel) indemne.",
+      "supporting_findings": [
+        "/motor/groups/thumb_abduction/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/thumb_flexion/R",
+        "/motor/groups/finger_flexion_median/R",
+        "/motor/groups/forearm_pronation/R",
+        "/motor/groups/wrist_flexion/R",
+        "/sensory/regions/pain_temp/n.median_palmar_cutaneous/R"
+      ],
+      "rule_ids": [
+        "LOC-PN-021"
+      ],
+      "supporting_steps": [
+        "S3"
+      ]
+    },
+    {
+      "id": "S7",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-PN-020:5:2:0.95,LOC-PN-021:3:0:0.02"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ],
+      "supporting_steps": [
+        "S5",
+        "S6"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.1-draft",
+    "case_id": "ex-006-median-cts-r",
+    "regions": [
+      {
+        "atlas_id": "pns.brachial.r.median",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "N. mediano derecho en el túnel carpiano"
+      },
+      {
+        "atlas_id": "pns.brachial.r.anterior_interosseous",
+        "role": "spared",
+        "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "pns.brachial.r.median",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.02,
+        "hypothesis": "h2",
+        "label": "N. mediano derecho proximal (codo/antebrazo)"
+      }
+    ],
+    "camera_hint": {
+      "focus": "pns.brachial.r.median",
+      "view": "anterior"
+    },
+    "layers_hint": [
+      "peripheral_nerves"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": []
+}

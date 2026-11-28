@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { localize, RULES } from "../src/index.ts";
+import { RANK_RULE, DISC_RULE } from "../src/rules.ts";
+import { DISCRIMINATORS } from "../src/discriminators.ts";
 import { mrc, isWeak } from "../src/normalize.ts";
 import { load, validateOut, errs, REGISTRY } from "./helpers.ts";
 
@@ -10,9 +12,24 @@ test("rule IDs: format, unique, validation status + review reference", () => {
   assert.equal(new Set(ids).size, ids.length);
   for (const r of RULES as any[]) {
     assert.match(r.id, ID);
-    assert.ok(["corrected_pending_recheck", "pending", "validated"].includes(r.validation), r.id);
+    assert.ok(["approved", "corrected_pending_recheck", "pending"].includes(r.validation), r.id);
     assert.ok(r.review, r.id);
   }
+});
+
+test("MedBot recheck statuses: 23 approved derive/localize rules (+ NRM-SIDE-001); new rules pending", () => {
+  const by = (v: string) => (RULES as any[]).filter((r) => r.validation === v).map((r) => r.id);
+  assert.equal(by("approved").length, 23);
+  for (const id of ["LOC-SUB-002", "LOC-CTX-003", "LOC-PN-011", "LOC-PN-020", "LOC-PN-030", "LOC-PN-040", "LOC-SC-003", "LOC-CE-001", "LOC-RAD-015", "LOC-RAD-018"])
+    assert.equal((RULES as any[]).find((r) => r.id === id)?.validation, "pending", id);
+  assert.equal(DISC_RULE.validation, "pending");
+  assert.equal(RANK_RULE.maxConfidence, 0.95);
+});
+
+test("every discriminator referenced by a rule is defined (and every definition is used)", () => {
+  const used = new Set((RULES as any[]).flatMap((r) => (r.hyp?.discriminators ?? []).map((d: any) => d.id)));
+  for (const id of used) assert.ok(DISCRIMINATORS[id as string], id as string);
+  assert.deepEqual(Object.keys(DISCRIMINATORS).filter((id) => !used.has(id)), []);
 });
 
 test("MRC normalization {base, sub}", () => {
@@ -25,7 +42,7 @@ test("MRC normalization {base, sub}", () => {
 const minimal = () => structuredClone(load("fixtures/common_peroneal_left.input.json"));
 
 test("empty exam → insufficient_data, schema-valid", () => {
-  const out = localize({ schema_version: "0.2.0", meta: { exam_id: "empty", locale: "en", provenance: "test" } } as any);
+  const out = localize({ schema_version: "0.2.1", meta: { exam_id: "empty", locale: "en", provenance: { "/meta": "form" } } } as any);
   assert.equal(out.status, "insufficient_data");
   assert.ok(validateOut(out), errs(validateOut));
 });
@@ -64,6 +81,66 @@ test("mirror symmetry: right-sided peroneal case localizes right", () => {
     ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k === "L" ? "R" : k === "R" ? "L" : k, typeof v === "string" && (v === "L" || v === "R") ? (v === "L" ? "R" : "L") : swap(v)])) : o;
   const m = swap(ex);
   const out = localize(m, { registry: REGISTRY });
-  assert.equal(out.hypotheses[0].side, "r");
+  assert.equal(out.hypotheses[0].side, "R");
   assert.equal(out.hypotheses[0].structure.atlas_id, "pns.lumbosacral.r.common_peroneal");
+});
+
+// ---- near-miss tests (VP: don't overfit the goldens)
+const top = (ex: any) => localize(ex, { registry: REGISTRY }).hypotheses[0].rule_ids[0];
+const fx = (n: string) => structuredClone(load(`fixtures/${n}.input.json`));
+
+test("near-miss: peroneal exam + weak inversion and hip abduction → L5 root", () => {
+  const ex = minimal();
+  ex.motor.groups.ankle_inversion.L = "3"; ex.motor.groups.hip_abduction.L = "4";
+  assert.equal(top(ex), "LOC-RAD-051");
+});
+test("near-miss: peroneal exam + weak hamstrings and reduced ankle jerk → sciatic", () => {
+  const ex = minimal();
+  ex.motor.groups.knee_flexion.L = "4"; ex.reflexes.deep_tendon.achilles.L = "1+";
+  assert.equal(top(ex), "LOC-PN-012");
+});
+test("near-miss: pure deep-peroneal pattern (eversion and dorsum of foot spared) → deep peroneal", () => {
+  const ex = minimal();
+  ex.motor.groups.ankle_eversion.L = "5";
+  ex.sensory.regions.light_touch["n.superficial_peroneal"].L = "normal"; ex.sensory.regions.pain_temp["n.superficial_peroneal"].L = "normal";
+  assert.equal(top(ex), "LOC-PN-011");
+});
+test("near-miss: ulnar hand pattern with FDP IV–V/FCU and dorsal ulnar skin spared → Guyon", () => {
+  const ex = fx("ulnar_elbow_left");
+  ex.motor.groups.finger_flexion_ulnar.L = "5"; ex.motor.groups.wrist_flexion_ulnar.L = "5";
+  ex.sensory.regions.pain_temp["n.ulnar_dorsal_cutaneous"].L = "normal";
+  assert.equal(top(ex), "LOC-PN-031");
+});
+test("near-miss: median hand pattern + weak FPL/FDP II–III and thenar sensory loss → proximal median", () => {
+  const ex = fx("median_cts_right");
+  ex.motor.groups.thumb_flexion.R = "4"; ex.motor.groups.finger_flexion_median.R = "4";
+  ex.sensory.regions.pain_temp["n.median_palmar_cutaneous"].R = "hypo";
+  assert.equal(top(ex), "LOC-PN-021");
+});
+test("near-miss: finger drop, brachioradialis and superficial radial skin spared → posterior interosseous", () => {
+  const ex = fx("radial_spiral_groove_right");
+  ex.motor.groups.wrist_extension.R = "4"; ex.motor.groups.elbow_flexion_brachioradialis.R = "5";
+  ex.reflexes.deep_tendon.brachioradialis.R = "2+"; ex.sensory.regions.light_touch["n.radial_superficial"].R = "normal";
+  ex.sensory.overall.light_touch = "normal";
+  assert.equal(top(ex), "LOC-PN-041");
+});
+test("near-miss: conus case made asymmetric and radicular (L knee jerk lost, L L4–L5 weakness) → cauda equina", () => {
+  const ex = fx("conus_medullaris");
+  Object.assign(ex.motor.groups, { knee_extension: { L: "4", R: "5" }, ankle_dorsiflexion: { L: "3", R: "5" }, hallux_extension: { L: "3", R: "5" } });
+  ex.motor.groups.ankle_plantarflexion.L = "3";
+  ex.reflexes.deep_tendon.patellar.L = "0";
+  assert.equal(top(ex), "LOC-CE-001");
+});
+test("robustness: conus case with bilateral extensor plantars (UMN signs possible in conus) stays conus", () => {
+  const ex = fx("conus_medullaris");
+  ex.reflexes.plantar = { L: { response: "extensor" }, R: { response: "extensor" } };
+  assert.equal(top(ex), "LOC-SC-003");
+});
+test("dominance check: left neglect with known right language dominance warns NEGLECT_IN_DOMINANT_HEMISPHERE", () => {
+  const mk = (dom: string) => ({ schema_version: "0.2.1", meta: { exam_id: "neg", locale: "en", provenance: { "/mental_status": "form" } },
+    mental_status: { neglect: { side: "L" }, language: { dominant_hemisphere: dom } } });
+  const has = (o: any) => o.warnings.some((w: any) => w.code === "NEGLECT_IN_DOMINANT_HEMISPHERE");
+  const a = localize(mk("R") as any, { registry: REGISTRY }), b = localize(mk("L") as any, { registry: REGISTRY });
+  assert.ok(has(a)); assert.ok(!has(b));
+  assert.ok(validateOut(a), errs(validateOut));
 });

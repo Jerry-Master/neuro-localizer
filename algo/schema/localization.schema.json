@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://neuroloc.app/schemas/localization/0.2.0",
+  "$id": "https://neuroloc.app/schemas/localization/0.2.1",
   "title": "NeuroLoc localization result v0.2.0",
   "type": "object",
   "additionalProperties": false,
@@ -17,7 +17,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.2.0"
+      "const": "0.2.1"
     },
     "registry_version": {
       "$ref": "#/$defs/semver"
@@ -71,11 +71,7 @@
             "pattern": "^SIGN\\.[A-Z0-9_]+$"
           },
           "body_side": {
-            "enum": [
-              "L",
-              "R",
-              "bilateral"
-            ]
+            "$ref": "#/$defs/side"
           },
           "supporting_findings": {
             "$ref": "#/$defs/pointers"
@@ -131,14 +127,16 @@
             "enum": [
               "midbrain",
               "pons",
-              "medulla"
+              "medulla",
+              "conus",
+              "cauda_equina"
             ]
           },
           "span": {
             "$ref": "#/$defs/span"
           },
           "side": {
-            "$ref": "#/$defs/lat"
+            "$ref": "#/$defs/side"
           },
           "structure": {
             "$ref": "#/$defs/labelled"
@@ -187,7 +185,8 @@
               "transverse",
               "anterior_cord",
               "central_cord",
-              "posterior_cord"
+              "posterior_cord",
+              "polyradicular"
             ]
           },
           "lesion_type": {
@@ -235,9 +234,10 @@
               "unexplained",
               "hard",
               "incompatible",
-              "soft"
+              "soft",
+              "discriminators"
             ],
-            "description": "score = explained − unexplained − 3·hard − incompatible − 0.5·soft (RNK-PARS-001). Unexamined findings never count.",
+            "description": "score = explained − unexplained − 3·hard − incompatible − 0.5·soft + Σ discriminator weights (RNK-PARS-001, RNK-DISC-001). Unexamined findings never count.",
             "properties": {
               "explained": {
                 "type": "number",
@@ -258,6 +258,38 @@
               "soft": {
                 "type": "number",
                 "minimum": 0
+              },
+              "discriminators": {
+                "type": "number",
+                "description": "Net sum of discriminator weights (positive = supports, negative = against)."
+              }
+            }
+          },
+          "discriminators": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "weight",
+                "label",
+                "findings"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^DSC-[A-Z0-9_]+$"
+                },
+                "weight": {
+                  "type": "number"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "findings": {
+                  "$ref": "#/$defs/pointers"
+                }
               }
             }
           }
@@ -274,7 +306,10 @@
             "then": {
               "required": [
                 "sublevel"
-              ]
+              ],
+              "properties": {
+                "sublevel": true
+              }
             }
           },
           {
@@ -291,7 +326,10 @@
             "then": {
               "required": [
                 "span"
-              ]
+              ],
+              "properties": {
+                "span": true
+              }
             }
           }
         ]
@@ -356,11 +394,33 @@
           },
           "params": {
             "type": "object",
+            "description": "Codes and numbers only, never free text; the UI renders localized text (01 §3).",
+            "properties": {
+              "side": {
+                "$ref": "#/$defs/side"
+              },
+              "opposite_side": {
+                "$ref": "#/$defs/side"
+              },
+              "lesion_side": {
+                "$ref": "#/$defs/side"
+              },
+              "toward": {
+                "$ref": "#/$defs/side"
+              }
+            },
             "additionalProperties": {
-              "type": [
-                "string",
-                "number",
-                "boolean"
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_.:,+\\-]*$"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
               ]
             }
           }
@@ -632,6 +692,15 @@
     "ruleId": {
       "type": "string",
       "pattern": "^(NRM|DRV|LOC|RNK)-[A-Z0-9]+-[0-9]{3}$"
+    },
+    "side": {
+      "enum": [
+        "L",
+        "R",
+        "bilateral",
+        "midline"
+      ],
+      "description": "Normalized side code shared across the contract (01 §2). The Neuro3D highlight payload keeps l/r/m (mapping L→l, R→r, midline→m)."
     }
   }
 }

@@ -1,24 +1,36 @@
-// NeuroLoc engine: normalize → derive signs → localize → rank → output (localization schema 0.2.0).
+// NeuroLoc engine: normalize → derive signs → localize → discriminators → rank → output (localization schema 0.2.1).
 // Deterministic: rule order, side order (L, R) and stable sorting fix every tie.
 import { normalize, opp, SIDES, get, type Side, type Fact } from "./normalize.ts";
-import { PREDICATES, type Ctx, type Sign, type Params } from "./predicates.ts";
+import { PREDICATES, dominantHemisphere, type Ctx, type Sign, type Params } from "./predicates.ts";
 import { DERIVE, LOCALIZE, RANK_RULE, NRM_RULE, type Cond, type LocRule, type HypTemplate } from "./rules.ts";
+import { DISCRIMINATORS } from "./discriminators.ts";
 import { RADIC_ROOTS } from "./data/roots.ts";
 import { MUSCLES } from "./data/muscles.ts";
 import { segIndex, segShift, segToken } from "./segments.ts";
-import { SIDE_WORD, T, W, render, type Locale } from "./i18n.ts";
+import { APHASIA_NAME, NERVE_NAME, SIDE_F, SIDE_LADO, SIDE_WORD, TOWARD, T, W, render, type Locale } from "./i18n.ts";
 
-export const SCHEMA_VERSION = "0.2.0";
-export const ENGINE_VERSION = "0.1.0";
-export const RULESET_VERSION = "0.2.0";
-export const DEFAULT_REGISTRY_VERSION = "0.2.0-draft";
+export const SCHEMA_VERSION = "0.2.1";
+export const ENGINE_VERSION = "0.2.0";
+export const RULESET_VERSION = "0.2.1";
+/** Fallback when no registry is passed (= pinned version; explicit bump to 0.4.1-draft). */
+export const DEFAULT_REGISTRY_VERSION = "0.4.1-draft";
+/** Registry version the test suite is pinned to. Bump only with an explicit change and green tests (VP P3). */
+export const TESTED_REGISTRY_VERSION = "0.4.1-draft";
 export interface Options { registry?: { registry_version: string; regions: any[] }; }
+
+/** Normalized side code shared across the contract (01 §2). */
+export type SideCode = "L" | "R" | "bilateral" | "midline";
+/** Neuro3D highlight payload keeps the registry convention: L→l, R→r, bilateral/midline→m. */
+export const toAtlasLat = (x: SideCode): "l" | "r" | "m" => (x === "L" ? "l" : x === "R" ? "r" : "m");
 
 interface Ev { ok: boolean; cites: string[]; signIds: string[]; params: Params; }
 const FAIL: Ev = { ok: false, cites: [], signIds: [], params: {} };
 const subSide = (t: string, S?: Side): string => (S ? t.replaceAll("{S}", S).replaceAll("{O}", opp(S)) : t);
+const merge = (a: Ev, b: Ev) => { a.cites.push(...b.cites); a.signIds.push(...b.signIds); Object.assign(a.params, b.params); };
+const uniq = <X>(xs: X[]): X[] => [...new Set(xs)];
+const r2 = (x: number) => Math.round(x * 100) / 100;
 
-const evalCond = (c: Cond, ctx: Ctx): Ev => {
+export const evalCond = (c: Cond, ctx: Ctx): Ev => {
   if ("all" in c) {
     const acc: Ev = { ok: true, cites: [], signIds: [], params: {} };
     for (const x of c.all) { const r = evalCond(x, ctx); if (!r.ok) return FAIL; merge(acc, r); }
@@ -37,7 +49,6 @@ const evalCond = (c: Cond, ctx: Ctx): Ev => {
     const v = get(ctx.exam, p);
     const allowed = c.in.map((x) => (typeof x === "string" ? subSide(x, ctx.S) : x));
     if (v === undefined || !allowed.includes(v)) return FAIL;
-    // cite the nearest existing ancestor that is a recorded fact (compound objects)
     const cite = ctx.norm.facts.has(p) ? p : p.split("/").slice(0, -1).join("/");
     return { ok: true, cites: [cite], signIds: [], params: {} };
   }
@@ -51,8 +62,6 @@ const evalCond = (c: Cond, ctx: Ctx): Ev => {
   const r = f(ctx, c.args ?? {});
   return r.ok ? { ok: true, cites: r.cites, signIds: [], params: r.params ?? {} } : FAIL;
 };
-const merge = (a: Ev, b: Ev) => { a.cites.push(...b.cites); a.signIds.push(...b.signIds); Object.assign(a.params, b.params); };
-const uniq = <X>(xs: X[]): X[] => [...new Set(xs)];
 
 /** Glob over pointer segments: '*' = one segment, '**' = zero or more. */
 const globMatch = (pat: string[], seg: string[]): boolean => {
@@ -61,13 +70,6 @@ const globMatch = (pat: string[], seg: string[]): boolean => {
   return seg.length > 0 && (pat[0] === "*" || pat[0] === seg[0]) && globMatch(pat.slice(1), seg.slice(1));
 };
 const matches = (globs: string[], p: string) => globs.some((g) => globMatch(g.split("/").slice(1), p.split("/").slice(1)));
-
-const dominantHemisphere = (exam: any): { side: "l" | "r"; assumed: boolean } => {
-  const d = exam?.mental_status?.language?.dominant_hemisphere;
-  if (d === "L" || d === "R") return { side: d === "L" ? "l" : "r", assumed: false };
-  // P4: handedness (right or left) → left in the large majority; unknown → assume left.
-  return { side: "l", assumed: exam?.meta?.handedness !== "right" };
-};
 
 /** Cord span from sensory levels (first-abnormal segments). STT level → lesion 1–2 segments
  * rostral; posterior-column level → lesion at or rostral; intersection when both (±1). */
@@ -85,10 +87,11 @@ const cordSpan = (ctx: Ctx, dcSides: Side[], sttSides: Side[]): { from: string; 
   return lt ? { from: segShift(lt, -1), to: lt } : null;
 };
 
+interface DiscHit { id: string; weight: number; label: string; findings: string[]; }
 interface Hyp {
-  rule: LocRule; order: number; S?: Side; root?: string; tpl: HypTemplate; lesion: string; span?: { from: string; to: string };
-  explains: string[]; unexplained: string[]; contradicting: string[]; signIds: string[]; cites: string[];
-  breakdown: { explained: number; unexplained: number; hard: number; incompatible: number; soft: number };
+  rule: LocRule; order: number; S?: Side; root?: string; tpl: HypTemplate; lesion: SideCode; span?: { from: string; to: string };
+  explains: string[]; unexplained: string[]; contradicting: string[]; signIds: string[]; cites: string[]; discs: DiscHit[];
+  breakdown: { explained: number; unexplained: number; hard: number; incompatible: number; soft: number; discriminators: number };
   fit: number; prior: number; params: Params; ctx: Ctx;
 }
 
@@ -100,11 +103,27 @@ export const localize = (exam: any, options: Options = {}): any => {
   const base: Ctx = { exam, norm, signs };
   const warnings: { code: string; text: string; pointers?: string[] }[] = [];
   const warn = (code: string, params: Params = {}, pointers?: string[]) => {
-    if (!warnings.some((w) => w.code === code && JSON.stringify(w.pointers) === JSON.stringify(pointers)))
+    if (!warnings.some((w) => w.code === code && JSON.stringify(w.pointers ?? []) === JSON.stringify(pointers ?? [])))
       warnings.push({ code, text: render(W[code][locale], params), ...(pointers?.length ? { pointers } : {}) });
   };
   for (const w of norm.warnings) warn(w.code, { detail: w.text }, w.pointers);
-  const sideParams = (S?: Side): Params => (S ? { S: sw[S], O: sw[opp(S)] } : {});
+
+  /** Stored params hold codes/numbers only; rendering maps codes to localized words (01 §3). */
+  const renderParams = (p: Params): Params => {
+    const out: Params = { ...p };
+    const sides: [string, string][] = [["side", "S"], ["opposite_side", "O"], ["lesion_side", "s"]];
+    for (const [k, ph] of sides) if (typeof p[k] === "string") {
+      const v = p[k] as string;
+      out[ph] = sw[v]; out[`${ph}_f`] = SIDE_F[locale][v]; out[`${ph}_lado`] = SIDE_LADO[locale][v];
+    }
+    if (typeof p.toward === "string") out.toward = TOWARD[locale][p.toward];
+    if (typeof p.face === "boolean") out.face = p.face ? (locale === "es" ? "sí" : "yes") : "no";
+    if (typeof p.type === "string" && APHASIA_NAME[locale][p.type]) out.type = APHASIA_NAME[locale][p.type];
+    if (typeof p.nerves === "string") out.nerves = p.nerves.split(",").map((n) => NERVE_NAME[locale][n] ?? n).join(", ");
+    if (typeof p.roots === "string") out.roots = p.roots.replaceAll(",", ", ");
+    return out;
+  };
+  const sideParams = (S?: Side): Params => (S ? { side: S, opposite_side: opp(S) } : {});
 
   // ---- derive
   for (const rule of DERIVE) {
@@ -115,8 +134,6 @@ export const localize = (exam: any, options: Options = {}): any => {
       const r = evalCond(rule.when, ctx);
       if (!r.ok) continue;
       const params: Params = { ...r.params, ...(b.root ? { root: b.root } : {}) };
-      if ("face" in params) params.face = params.face ? (locale === "es" ? "sí" : "yes") : "no";
-      if ("toward" in params) params.toward = sw[String(params.toward)];
       const bodySide = rule.bodySide === "none" || !b.S ? undefined : rule.bodySide === "S" ? b.S : opp(b.S);
       signs.push({ id: `D${signs.length + 1}`, code: rule.code.replace("{ROOT}", b.root ?? ""), ruleId: rule.id, bound: b.S, bodySide,
         cites: uniq(r.cites), params });
@@ -125,6 +142,7 @@ export const localize = (exam: any, options: Options = {}): any => {
 
   // ---- localize
   const dom = dominantHemisphere(exam);
+  const abnormalSet = new Set(norm.abnormal.map((f) => f.pointer));
   const hyps: Hyp[] = [];
   LOCALIZE.forEach((rule, order) => {
     const binds: (Side | undefined)[] = rule.forEach === "side" ? [...SIDES] : [undefined];
@@ -134,45 +152,62 @@ export const localize = (exam: any, options: Options = {}): any => {
       if (!r.ok) continue;
       let tpl: HypTemplate = rule.hyp;
       for (const v of rule.variants ?? []) if (evalCond(v.when, ctx).ok) { tpl = { ...tpl, ...v.set }; break; }
-      let lesion = tpl.lesionSide === "ipsi" ? S!.toLowerCase() : tpl.lesionSide === "contra" ? opp(S!).toLowerCase() : tpl.lesionSide === "bilateral" ? "bilateral" : dom.side;
-      if (tpl.lesionSide === "dominant" && lesion !== opp(S!).toLowerCase()) { warn("CROSSED_APHASIA", {}, r.cites.filter((p) => p.startsWith("/mental_status"))); continue; }
+      const lesion: SideCode = tpl.lesionSide === "ipsi" ? S! : tpl.lesionSide === "contra" ? opp(S!) : tpl.lesionSide === "bilateral" ? "bilateral"
+        : tpl.lesionSide === "midline" ? "midline" : dom.side;
+      if (tpl.lesionSide === "dominant" && S && lesion !== opp(S)) { warn("CROSSED_APHASIA", {}, r.cites.filter((p) => p.startsWith("/mental_status"))); continue; }
       let span: Hyp["span"];
+      if (typeof tpl.span === "object") span = { ...tpl.span };
       if (tpl.span === "root") span = { from: rule.root!, to: rule.root! };
       if (tpl.span === "hemicord") span = cordSpan(ctx, [S!], [opp(S!)]) ?? undefined;
       if (tpl.span === "transverse") span = cordSpan(ctx, ["L", "R"], ["L", "R"]) ?? undefined;
       if (tpl.span && !span) continue;
       const rootMuscles = rule.root ? MUSCLES.filter((m) => m.roots.includes(rule.root!)).map((m) => m.id) : [];
       const globs = tpl.explains.flatMap((g) => g.includes("{ROOT_MUSCLES}") ? rootMuscles.map((m) => g.replace("{ROOT_MUSCLES}", m)) : [g]).map((g) => subSide(g, S));
-      const bd = { explained: 0, unexplained: 0, hard: 0, incompatible: 0, soft: 0 };
+      const bd = { explained: 0, unexplained: 0, hard: 0, incompatible: 0, soft: 0, discriminators: 0 };
       const contra: string[] = [];
-      const abnormalSet = new Set(norm.abnormal.map((f) => f.pointer));
       for (const c of tpl.contradicts) {
         const e = evalCond(c.when, ctx);
         if (!e.ok) continue;
         // incompatible = abnormal findings the hypothesis cannot produce; soft/hard = expected finding examined and normal.
         const cites = uniq(e.cites).filter((p) => norm.facts.has(p) && (c.kind === "incompatible" ? abnormalSet.has(p) : !abnormalSet.has(p)));
         contra.push(...cites);
-        if (c.kind === "incompatible") bd.incompatible += Math.max(1, cites.filter((p) => abnormalSet.has(p)).length);
-        else bd[c.kind] += 1;
+        if (c.kind === "incompatible") bd.incompatible += Math.max(1, cites.length);
+        else bd[c.kind] += c.perFinding ? Math.max(1, cites.length) : 1;
       }
+      // RNK-DISC-001: weighted discriminators (+ supports, − against). Abnormal findings cited by a negative
+      // discriminator are accounted for by its weight, not again as "unexplained".
+      const discs: DiscHit[] = [];
+      for (const d of tpl.discriminators ?? []) {
+        const def = DISCRIMINATORS[d.id];
+        if (!def) throw new Error(`Unknown discriminator ${d.id}`);
+        const e = evalCond(def.when, ctx);
+        if (!e.ok) continue;
+        const findings = uniq(e.cites).filter((p) => norm.facts.has(p));
+        discs.push({ id: d.id, weight: d.weight, label: def[locale], findings });
+        bd.discriminators += d.weight;
+        // never strips findings the hypothesis itself explains (they stay explained).
+        if (d.weight < 0) contra.push(...findings.filter((p) => !matches(globs, p)));
+      }
+      bd.discriminators = r2(bd.discriminators);
       const contraSet = new Set(contra);
       const explains = norm.abnormal.filter((f: Fact) => !contraSet.has(f.pointer) && matches(globs, f.pointer)).map((f) => f.pointer);
       const unexplained = norm.abnormal.filter((f) => !contraSet.has(f.pointer) && !explains.includes(f.pointer)).map((f) => f.pointer);
       bd.explained = explains.length; bd.unexplained = unexplained.length;
-      const wts = RANK_RULE.weights;
-      const fit = bd.explained * wts.explained - bd.unexplained * wts.unexplained - bd.hard * wts.hard - bd.incompatible * wts.incompatible - bd.soft * wts.soft;
+      const w = RANK_RULE.weights;
+      const fit = r2(bd.explained * w.explained - bd.unexplained * w.unexplained - bd.hard * w.hard - bd.incompatible * w.incompatible - bd.soft * w.soft + bd.discriminators);
       hyps.push({ rule, order, S, root: rule.root, tpl, lesion, span, explains, unexplained, contradicting: uniq(contra), signIds: uniq(r.signIds),
-        cites: uniq(r.cites), breakdown: bd, fit, prior: tpl.prior, params: { ...r.params }, ctx });
+        cites: uniq(r.cites), discs, breakdown: bd, fit, prior: tpl.prior, params: { ...r.params }, ctx });
     }
   });
 
-  // ---- rank (RNK-PARS-001): fit desc, then prior, then rule order, then side order.
-  hyps.sort((a, b) => b.fit - a.fit || b.prior - a.prior || a.order - b.order || (a.S ?? "").localeCompare(b.S ?? ""));
-  // prior weighted 0.1: fit steps are 0.5, so confidence stays monotonic with rank (prior = tiebreaker only).
-  const ws = hyps.map((h) => Math.exp(h.fit + 0.1 * h.prior));
+  // ---- rank (RNK-PARS-001 rev. MedBot recheck): key = fit + prior·w (log-odds, w = 1, ⚑ order of magnitude);
+  // ties → rule order → side. Confidence = relative weight (softmax), capped at 0.95; always ≥ 2 hypotheses if ≥ 2 fired.
+  const key = (h: Hyp) => h.fit + RANK_RULE.weights.prior * h.prior;
+  hyps.sort((a, b) => key(b) - key(a) || a.order - b.order || (a.S ?? "").localeCompare(b.S ?? ""));
+  const ws = hyps.map((h) => Math.exp(key(h) - (hyps.length ? key(hyps[0]) : 0)));
   const total = ws.reduce((x, y) => x + y, 0);
-  const conf = ws.map((w) => Math.round((w / total) * 100) / 100);
-  const kept = hyps.map((h, i) => ({ h, c: conf[i] })).filter((x, i) => i === 0 || x.c >= 0.01).slice(0, 4);
+  const conf = ws.map((x) => Math.min(RANK_RULE.maxConfidence, r2(x / total)));
+  const kept = hyps.map((h, i) => ({ h, c: conf[i] })).filter((x, i) => i < 2 || x.c >= 0.01).slice(0, 4);
 
   // ---- reasoning chain
   const chain: any[] = [];
@@ -188,23 +223,31 @@ export const localize = (exam: any, options: Options = {}): any => {
   for (const sg of signs) {
     const rule = DERIVE.find((r) => r.id === sg.ruleId)!;
     const params = { ...sideParams(sg.bound), ...sg.params };
-    signStep.set(sg.id, step("derive", rule.id.toLowerCase().replaceAll("-", "."), render(rule.text[locale], params), sg.cites, [rule.id], { derived_sign_ids: [sg.id] }, params));
+    signStep.set(sg.id, step("derive", rule.id.toLowerCase().replaceAll("-", "."), render(rule.text[locale], renderParams(params)), sg.cites, [rule.id], { derived_sign_ids: [sg.id] }, params));
   }
   const tplParams = (h: Hyp): { atlas: Params; label: Params } => {
-    const sp: Params = h.span ? { from: segToken(h.span.from), to: segToken(h.span.to), FROM: h.span.from, TO: h.span.to } : {};
-    const rootP: Params = h.root ? { root: h.root.toLowerCase(), ROOT: h.root } : {};
-    const rootL: Params = h.root ? { root: h.root } : {};
-    const l = h.lesion === "bilateral" ? "m" : h.lesion;
-    return { atlas: { s: l, o: l === "l" ? "r" : l === "r" ? "l" : "m", ...sp, ...rootP }, label: { s: sw[h.lesion], ...sp, ...rootL, ...(h.span ? { range: h.span.from === h.span.to ? h.span.from : `${h.span.from}–${h.span.to}` } : {}) } };
+    const sp: Params = h.span ? { from: segToken(h.span.from), to: segToken(h.span.to) } : {};
+    const lat = toAtlasLat(h.lesion);
+    const label: Params = { s: sw[h.lesion], s_f: SIDE_F[locale][h.lesion], s_lado: SIDE_LADO[locale][h.lesion], ...(h.root ? { root: h.root } : {}), ...(h.span ? { range: h.span.from === h.span.to ? h.span.from : `${h.span.from}–${h.span.to}` } : {}) };
+    return { atlas: { s: lat, o: lat === "l" ? "r" : lat === "r" ? "l" : "m", ...sp, ...(h.root ? { root: h.root.toLowerCase() } : {}) }, label };
+  };
+  // Weights stay in params.discriminators / hypotheses[].discriminators (technical); the sentence only says for/against.
+  const discText = (h: Hyp) => {
+    const pro = h.discs.filter((d) => d.weight > 0).map((d) => d.label), con = h.discs.filter((d) => d.weight < 0).map((d) => d.label);
+    const es = locale === "es";
+    return (pro.length ? ` ${es ? "A favor" : "For"}: ${pro.join("; ")}.` : "") + (con.length ? ` ${es ? "En contra" : "Against"}: ${con.join("; ")}.` : "");
   };
   const locSteps = kept.map(({ h }) => {
     const { label } = tplParams(h);
-    const params = { ...sideParams(h.S), ...h.params, ...label };
+    const stored: Params = { ...sideParams(h.S), ...h.params, lesion_side: h.lesion, ...(h.root ? { root: h.root } : {}),
+      ...(h.span ? { from: h.span.from, to: h.span.to } : {}), ...(h.discs.length ? { discriminators: h.discs.map((d) => `${d.id}:${d.weight}`).join(",") } : {}) };
     const deps = h.signIds.map((d) => signStep.get(d)!).filter(Boolean);
-    return step("localize", h.rule.id.toLowerCase().replaceAll("-", "."), render(h.rule.text[locale], params), h.cites, [h.rule.id], { supporting_steps: deps }, params);
+    return step("localize", h.rule.id.toLowerCase().replaceAll("-", "."), render(h.rule.text[locale], { ...renderParams(stored), ...label }) + discText(h),
+      uniq([...h.cites, ...h.discs.flatMap((d) => d.findings)]), [h.rule.id], { supporting_steps: deps }, stored);
   });
-  const ranking = kept.map(({ h, c }, i) => `h${i + 1} ${h.rule.id} fit ${h.fit} (${h.breakdown.explained}/${norm.abnormal.length}${h.prior ? `, prior +${h.prior}` : ""}) → ${c}`).join("; ");
-  const rankStep = kept.length ? step("rank", "rnk.pars.001", render(T["rnk.pars.001"][locale], { ranking }), uniq(kept.flatMap(({ h }) => h.contradicting)), [RANK_RULE.id], { supporting_steps: locSteps }, { ranking }) : undefined;
+  const ranking = kept.map(({ h, c }) => `${h.rule.id}:${h.fit}:${h.prior}:${c}`).join(",");
+  const rankStep = kept.length ? step("rank", "rnk.pars.001", render(T["rnk.pars.001"][locale], {}), uniq(kept.flatMap(({ h }) => h.contradicting)),
+    [RANK_RULE.id, ...(kept.some(({ h }) => h.discs.length) ? [RANK_RULE.discId] : [])], { supporting_steps: locSteps }, { ranking }) : undefined;
 
   // ---- hypotheses + highlight
   const regions: any[] = [], spans: any[] = [];
@@ -235,10 +278,10 @@ export const localize = (exam: any, options: Options = {}): any => {
       syndrome: h.tpl.syndrome ? { code: h.tpl.syndrome.code, label: h.tpl.syndrome[locale] } : null,
       vascular_territory: h.tpl.territory ? { atlas_id: A(h.tpl.territory.atlas_id), label: L(h.tpl.territory[locale]) } : null,
       lesion_pattern: h.tpl.lesion_pattern, lesion_type: "unspecified",
-      score: h.fit, prior: h.prior, score_breakdown: { ...h.breakdown },
+      score: h.fit, prior: h.prior, score_breakdown: { ...h.breakdown }, discriminators: h.discs,
       confidence: c, explains: h.explains, unexplained: h.unexplained, contradicting: h.contradicting,
       reasoning_step_ids: uniq([s1, ...h.signIds.map((d) => signStep.get(d)!), locSteps[i], ...(rankStep ? [rankStep] : [])]),
-      rule_ids: [h.rule.id, RANK_RULE.id],
+      rule_ids: [h.rule.id, RANK_RULE.id, ...(h.discs.length ? [RANK_RULE.discId] : [])],
     };
   });
 
@@ -247,6 +290,7 @@ export const localize = (exam: any, options: Options = {}): any => {
   const aphasia = signs.find((x) => x.code === "SIGN.APHASIA");
   if (aphasia && dom.assumed && !signs.some((x) => x.code === "SIGN.UMN_PATTERN" || x.code.startsWith("SIGN.HEMIPARESIS")) && get(exam, "/cranial_nerves/II/visual_fields/hemifield") === undefined)
     warn("ASSUMPTION_LEFT_LANGUAGE_DOMINANCE", {}, aphasia.cites);
+  for (const sg of signs) if (sg.code === "SIGN.NEGLECT" && sg.bound && dom.side === opp(sg.bound)) warn("NEGLECT_IN_DOMINANT_HEMISPHERE", {}, sg.cites);
   for (const S of SIDES) {
     const has = (code: string) => signs.some((x) => x.code === code && x.bound === S);
     const central = PREDICATES.weakIn(base, { side: S, limb: "arm" }).ok && PREDICATES.weakIn(base, { side: S, limb: "leg" }).ok;
@@ -267,8 +311,7 @@ export const localize = (exam: any, options: Options = {}): any => {
   if (top && top.unexplained.length >= 3) { status = "inconsistent_findings"; warn("MULTIFOCAL_OR_UNEXPLAINED", { n: top.unexplained.length }, top.unexplained); }
 
   // ---- suggested exams (h1 only; pointers not present in input)
-  const suggested = (top?.tpl.suggest ?? []).filter((x) => get(exam, x.pointer) === undefined || x.pointer.split("/").length <= 3)
-    .filter((x) => get(exam, x.pointer) === undefined).map((x) => ({ pointer: x.pointer, reason: x[locale] }));
+  const suggested = (top?.tpl.suggest ?? []).filter((x) => get(exam, x.pointer) === undefined).map((x) => ({ pointer: x.pointer, reason: x[locale] }));
 
   const registry_version = options.registry?.registry_version ?? DEFAULT_REGISTRY_VERSION;
   const h1 = kept[0];

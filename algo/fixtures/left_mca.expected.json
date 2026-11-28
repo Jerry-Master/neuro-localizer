@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.0",
-  "registry_version": "0.3.0-draft",
+  "schema_version": "0.2.1",
+  "registry_version": "0.4.1-draft",
   "exam_id": "ex-001-lmca",
   "engine": {
-    "version": "0.1.0",
-    "ruleset_version": "0.2.0"
+    "version": "0.2.0",
+    "ruleset_version": "0.2.1"
   },
   "status": "localized",
   "derived_signs": [
@@ -59,10 +59,10 @@
       "id": "h1",
       "rank": 1,
       "level": "cortex",
-      "side": "l",
+      "side": "L",
       "structure": {
         "atlas_id": "ctx.l.lobe_frontal",
-        "label": "Corteza frontal perisilviana izq. (opérculo/Broca, precentral, campo ocular frontal)"
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)"
       },
       "syndrome": {
         "code": "SYN.DOMINANT_FRONTAL_PERISYLVIAN",
@@ -70,7 +70,7 @@
       },
       "vascular_territory": {
         "atlas_id": "terr.mca.l.superior_division",
-        "label": "ACM izq., división superior — territorio vascular compatible con el patrón (no implica etiología)"
+        "label": "ACM izquierda, división superior — territorio vascular compatible con el patrón (no implica etiología)"
       },
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
@@ -81,9 +81,11 @@
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
-        "soft": 0
+        "soft": 0,
+        "discriminators": 0
       },
-      "confidence": 1,
+      "discriminators": [],
+      "confidence": 0.95,
       "explains": [
         "/mental_status/language/fluency",
         "/mental_status/language/repetition",
@@ -115,11 +117,92 @@
         "S4",
         "S3",
         "S6",
-        "S7"
+        "S8"
       ],
       "rule_ids": [
         "LOC-CTX-001",
         "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "subcortical",
+      "side": "L",
+      "structure": {
+        "atlas_id": "sub.l.putamen",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+      },
+      "syndrome": {
+        "code": "SYN.DOMINANT_STRIATOCAPSULAR",
+        "label": "Afasia subcortical estriatocapsular"
+      },
+      "vascular_territory": {
+        "atlas_id": "terr.mca.l.lenticulostriate",
+        "label": "Perforantes lenticuloestriadas (lado izquierdo) — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 20,
+      "prior": -1,
+      "score_breakdown": {
+        "explained": 21,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": -1
+      },
+      "discriminators": [
+        {
+          "id": "DSC-CORTICAL_SIGNS",
+          "weight": -1,
+          "label": "signos corticales (desviación de la mirada, campo visual, negligencia)",
+          "findings": [
+            "/cranial_nerves/eom/gaze_deviation",
+            "/cranial_nerves/eom/horizontal_gaze_palsy"
+          ]
+        }
+      ],
+      "confidence": 0.05,
+      "explains": [
+        "/mental_status/language/fluency",
+        "/mental_status/language/repetition",
+        "/mental_status/language/naming",
+        "/mental_status/language/aphasia_type",
+        "/speech/dysarthria",
+        "/cranial_nerves/eom/gaze_deviation",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/XII/deviation",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/tone/upper_limb/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/plantar/R"
+      ],
+      "unexplained": [],
+      "contradicting": [
+        "/cranial_nerves/eom/horizontal_gaze_palsy"
+      ],
+      "reasoning_step_ids": [
+        "S1",
+        "S4",
+        "S3",
+        "S7",
+        "S8"
+      ],
+      "rule_ids": [
+        "LOC-SUB-002",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
       ]
     }
   ],
@@ -135,7 +218,7 @@
         "n_R": 13,
         "n_global": 5
       },
-      "text": "Normalización: 22 hallazgos anormales (pares craneales: 4; cuerpo izq.: 0; cuerpo der.: 13; sin lado: 5). Cara y cuerpo se agrupan por separado; no explorado = omitido.",
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
       "supporting_findings": [
         "/mental_status/language/fluency",
         "/mental_status/language/repetition",
@@ -169,12 +252,12 @@
       "stage": "derive",
       "template_id": "drv.umn.001",
       "params": {
-        "S": "der.",
-        "O": "izq.",
+        "side": "R",
+        "opposite_side": "L",
         "n_strong": 1,
         "n_support": 1
       },
-      "text": "Paresia der. con signos de primera motoneurona (1 fuerte(s), 1 de apoyo; hiperreflexia y clono cuentan como un solo grupo).",
+      "text": "Debilidad del lado derecho con signos de primera motoneurona: compatible con afectación de la vía corticoespinal.",
       "supporting_findings": [
         "/reflexes/plantar/R",
         "/reflexes/deep_tendon/biceps/R",
@@ -193,13 +276,13 @@
       "stage": "derive",
       "template_id": "drv.mot.002",
       "params": {
-        "S": "der.",
-        "O": "izq.",
-        "face": "sí",
+        "side": "R",
+        "opposite_side": "L",
+        "face": true,
         "arm_mean": 1,
         "leg_mean": 4
       },
-      "text": "Hemiparesia der. de predominio braquial (media MRC distal brazo 1 vs pierna 4); cara inferior afectada: sí.",
+      "text": "Hemiparesia derecha de predominio braquial: el brazo está más afectado que la pierna (fuerza distal media: brazo 1, pierna 4); cara inferior afectada: sí.",
       "supporting_findings": [
         "/motor/groups/wrist_extension/R",
         "/motor/groups/finger_flexion/R",
@@ -221,7 +304,7 @@
       "params": {
         "type": "broca"
       },
-      "text": "Afasia (broca): hemisferio dominante para el lenguaje (cortical o perisilviano/subcortical).",
+      "text": "Afasia de Broca: hemisferio dominante para el lenguaje (cortical o perisilviano/subcortical).",
       "supporting_findings": [
         "/mental_status/language/aphasia_type",
         "/mental_status/language/fluency",
@@ -240,9 +323,9 @@
       "stage": "derive",
       "template_id": "drv.ctx.002",
       "params": {
-        "toward": "izq."
+        "toward": "L"
       },
-      "text": "Desviación conjugada de la mirada hacia izq.; su atribución (hemisferio vs tronco) depende del lado de la hemiparesia.",
+      "text": "Desviación conjugada de la mirada hacia la izquierda; su atribución (hemisferio vs tronco) depende del lado de la hemiparesia.",
       "supporting_findings": [
         "/cranial_nerves/eom/gaze_deviation",
         "/cranial_nerves/eom/horizontal_gaze_palsy"
@@ -259,15 +342,15 @@
       "stage": "localize",
       "template_id": "loc.ctx.001",
       "params": {
-        "S": "der.",
-        "O": "izq.",
+        "side": "R",
+        "opposite_side": "L",
         "type": "broca",
-        "face": "sí",
+        "face": true,
         "arm_mean": 1,
         "leg_mean": 4,
-        "s": "izq."
+        "lesion_side": "L"
       },
-      "text": "Afasia + hemiparesia der.: corteza/sustancia blanca perisilviana del hemisferio dominante contralateral (izq.).",
+      "text": "Afasia + hemiparesia derecha: corteza/sustancia blanca perisilviana del hemisferio dominante contralateral (izquierdo).",
       "supporting_findings": [
         "/mental_status/language/aphasia_type",
         "/mental_status/language/fluency",
@@ -289,57 +372,97 @@
     },
     {
       "id": "S7",
+      "stage": "localize",
+      "template_id": "loc.sub.002",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "type": "broca",
+        "face": true,
+        "arm_mean": 1,
+        "leg_mean": 4,
+        "lesion_side": "L",
+        "discriminators": "DSC-CORTICAL_SIGNS:-1"
+      },
+      "text": "Afasia + hemiparesia derecha sin signos corticales obligados: alternativa subcortical estriatocapsular del hemisferio dominante (izquierdo). En contra: signos corticales (desviación de la mirada, campo visual, negligencia).",
+      "supporting_findings": [
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/repetition",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/VII/forehead/R",
+        "/cranial_nerves/eom/gaze_deviation",
+        "/cranial_nerves/eom/horizontal_gaze_palsy"
+      ],
+      "rule_ids": [
+        "LOC-SUB-002"
+      ],
+      "supporting_steps": [
+        "S4",
+        "S3"
+      ]
+    },
+    {
+      "id": "S8",
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "h1 LOC-CTX-001 fit 22 (22/22) → 1"
+        "ranking": "LOC-CTX-001:22:0:0.95,LOC-SUB-002:20:-1:0.05"
       },
-      "text": "Ranking por ajuste (explicados − sin explicar − contradicciones; no explorado = 0); prior de frecuencia y parsimonia solo desempatan: h1 LOC-CTX-001 fit 22 (22/22) → 1.",
-      "supporting_findings": [],
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [
+        "/cranial_nerves/eom/horizontal_gaze_palsy"
+      ],
       "rule_ids": [
-        "RNK-PARS-001"
+        "RNK-PARS-001",
+        "RNK-DISC-001"
       ],
       "supporting_steps": [
-        "S6"
+        "S6",
+        "S7"
       ]
     }
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.3.0-draft",
+    "registry_version": "0.4.1-draft",
     "case_id": "ex-001-lmca",
     "regions": [
       {
         "atlas_id": "ctx.l.precentral",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 1,
+        "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontal perisilviana izq. (opérculo/Broca, precentral, campo ocular frontal)"
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)"
       },
       {
         "atlas_id": "ctx.l.parsopercularis",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 1,
+        "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontal perisilviana izq. (opérculo/Broca, precentral, campo ocular frontal)"
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)"
       },
       {
         "atlas_id": "ctx.l.parstriangularis",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 1,
+        "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontal perisilviana izq. (opérculo/Broca, precentral, campo ocular frontal)"
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)"
       },
       {
         "atlas_id": "ctx.l.caudalmiddlefrontal",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 1,
+        "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontal perisilviana izq. (opérculo/Broca, precentral, campo ocular frontal)"
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)"
       },
       {
         "atlas_id": "terr.mca.l.superior_division",
@@ -381,6 +504,59 @@
         "role": "pathway",
         "hypothesis": "h1",
         "order": 6
+      },
+      {
+        "atlas_id": "ctx.l.grp_fef",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)"
+      },
+      {
+        "atlas_id": "sub.l.putamen",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.05,
+        "hypothesis": "h2",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+      },
+      {
+        "atlas_id": "sub.l.caudate",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.05,
+        "hypothesis": "h2",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+      },
+      {
+        "atlas_id": "wm.l.internal_capsule_anterior_limb",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.05,
+        "hypothesis": "h2",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+      },
+      {
+        "atlas_id": "wm.l.internal_capsule_posterior_limb",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.05,
+        "hypothesis": "h2",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+      },
+      {
+        "atlas_id": "terr.mca.l.lenticulostriate",
+        "role": "territory",
+        "hypothesis": "h2"
+      },
+      {
+        "atlas_id": "ctx.l.grp_fef",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.05,
+        "hypothesis": "h2",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
       }
     ],
     "spans": [

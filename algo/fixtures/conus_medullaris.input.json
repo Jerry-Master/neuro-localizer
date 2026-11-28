@@ -1,0 +1,123 @@
+{
+  "schema_version": "0.2.1",
+  "meta": {
+    "exam_id": "ex-010-conus",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "provenance": {
+      "/motor": "form",
+      "/reflexes": "form",
+      "/sensory": "form",
+      "/sphincters": "form"
+    }
+  },
+  "motor": {
+    "groups": {
+      "hip_flexion": {
+        "L": "5",
+        "R": "5"
+      },
+      "knee_extension": {
+        "L": "5",
+        "R": "5"
+      },
+      "ankle_dorsiflexion": {
+        "L": "5",
+        "R": "5"
+      },
+      "ankle_plantarflexion": {
+        "L": "4",
+        "R": "4"
+      },
+      "knee_flexion": {
+        "L": "5",
+        "R": "5"
+      },
+      "hip_extension": {
+        "L": "4",
+        "R": "4"
+      }
+    },
+    "tone": {
+      "lower_limb": {
+        "L": "normal",
+        "R": "normal"
+      }
+    }
+  },
+  "reflexes": {
+    "deep_tendon": {
+      "patellar": {
+        "L": "2+",
+        "R": "2+"
+      },
+      "achilles": {
+        "L": "0",
+        "R": "0"
+      }
+    },
+    "plantar": {
+      "L": {
+        "response": "flexor"
+      },
+      "R": {
+        "response": "flexor"
+      }
+    },
+    "superficial": {
+      "anal": {
+        "L": "absent",
+        "R": "absent"
+      },
+      "bulbocavernosus": {
+        "L": "absent",
+        "R": "absent"
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "pain_temp": "abnormal",
+      "light_touch": "abnormal"
+    },
+    "patterns": {
+      "saddle": {
+        "side": "bilateral",
+        "modalities": [
+          "pain_temp",
+          "light_touch"
+        ],
+        "value": "anesthesia"
+      }
+    },
+    "regions": {
+      "pain_temp": {
+        "S1": {
+          "L": "normal",
+          "R": "normal"
+        },
+        "S3": {
+          "L": "anesthesia",
+          "R": "anesthesia"
+        },
+        "S4": {
+          "L": "anesthesia",
+          "R": "anesthesia"
+        },
+        "S5": {
+          "L": "anesthesia",
+          "R": "anesthesia"
+        }
+      }
+    }
+  },
+  "sphincters": {
+    "anal_tone": "absent",
+    "voluntary_anal_contraction": "absent",
+    "bladder": "overflow_incontinence",
+    "bowel": "incontinence"
+  }
+}

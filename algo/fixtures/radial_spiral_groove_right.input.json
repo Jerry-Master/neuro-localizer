@@ -1,0 +1,105 @@
+{
+  "schema_version": "0.2.1",
+  "meta": {
+    "exam_id": "ex-008-radial-sg-r",
+    "locale": "es",
+    "input_methods": [
+      "voice"
+    ],
+    "confirmed_by_user": true,
+    "provenance": {
+      "/motor": "voice",
+      "/reflexes": "voice",
+      "/sensory": "voice"
+    }
+  },
+  "motor": {
+    "groups": {
+      "wrist_extension": {
+        "L": "5",
+        "R": "1"
+      },
+      "finger_extension": {
+        "L": "5",
+        "R": "1"
+      },
+      "thumb_extension": {
+        "L": "5",
+        "R": "1"
+      },
+      "elbow_flexion_brachioradialis": {
+        "L": "5",
+        "R": "3"
+      },
+      "forearm_supination": {
+        "L": "5",
+        "R": "4"
+      },
+      "elbow_extension": {
+        "L": "5",
+        "R": "5"
+      },
+      "shoulder_abduction": {
+        "L": "5",
+        "R": "5"
+      },
+      "wrist_flexion": {
+        "L": "5",
+        "R": "5"
+      },
+      "forearm_pronation": {
+        "L": "5",
+        "R": "5"
+      },
+      "elbow_flexion": {
+        "L": "5",
+        "R": "5"
+      }
+    }
+  },
+  "reflexes": {
+    "deep_tendon": {
+      "biceps": {
+        "L": "2+",
+        "R": "2+"
+      },
+      "brachioradialis": {
+        "L": "2+",
+        "R": "1+"
+      },
+      "triceps": {
+        "L": "2+",
+        "R": "2+"
+      }
+    },
+    "plantar": {
+      "L": {
+        "response": "flexor"
+      },
+      "R": {
+        "response": "flexor"
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "light_touch": "abnormal"
+    },
+    "regions": {
+      "light_touch": {
+        "n.radial_superficial": {
+          "L": "normal",
+          "R": "hypo"
+        },
+        "n.median": {
+          "L": "normal",
+          "R": "normal"
+        },
+        "n.ulnar": {
+          "L": "normal",
+          "R": "normal"
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.2.1",
   "meta": {
     "exam_id": "ex-001-lmca",
     "locale": "es",
@@ -7,7 +7,16 @@
       "form"
     ],
     "confirmed_by_user": true,
-    "handedness": "right"
+    "handedness": "right",
+    "provenance": {
+      "/mental_status": "form",
+      "/speech": "form",
+      "/cranial_nerves": "form",
+      "/motor": "form",
+      "/reflexes": "form",
+      "/sensory": "form",
+      "/coordination": "form"
+    }
   },
   "mental_status": {
     "consciousness": "alert",

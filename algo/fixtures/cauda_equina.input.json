@@ -1,0 +1,132 @@
+{
+  "schema_version": "0.2.1",
+  "meta": {
+    "exam_id": "ex-009-cauda-equina",
+    "locale": "es",
+    "input_methods": [
+      "voice",
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "provenance": {
+      "/motor": "form",
+      "/reflexes": "form",
+      "/sensory": "voice",
+      "/sphincters": "voice"
+    }
+  },
+  "motor": {
+    "groups": {
+      "hip_flexion": {
+        "L": "5",
+        "R": "5"
+      },
+      "knee_extension": {
+        "L": "4",
+        "R": "5"
+      },
+      "hip_abduction": {
+        "L": "4",
+        "R": "5"
+      },
+      "ankle_dorsiflexion": {
+        "L": "3",
+        "R": "4+"
+      },
+      "hallux_extension": {
+        "L": "3",
+        "R": "4"
+      },
+      "ankle_plantarflexion": {
+        "L": "3",
+        "R": "4+"
+      },
+      "knee_flexion": {
+        "L": "4",
+        "R": "5"
+      }
+    },
+    "tone": {
+      "lower_limb": {
+        "L": "normal",
+        "R": "normal"
+      }
+    }
+  },
+  "reflexes": {
+    "deep_tendon": {
+      "patellar": {
+        "L": "1+",
+        "R": "2+"
+      },
+      "achilles": {
+        "L": "0",
+        "R": "1+"
+      }
+    },
+    "plantar": {
+      "L": {
+        "response": "flexor"
+      },
+      "R": {
+        "response": "flexor"
+      }
+    },
+    "superficial": {
+      "anal": {
+        "L": "absent",
+        "R": "absent"
+      },
+      "bulbocavernosus": {
+        "L": "absent",
+        "R": "absent"
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "pain_temp": "abnormal",
+      "light_touch": "abnormal"
+    },
+    "patterns": {
+      "saddle": {
+        "side": "bilateral",
+        "modalities": [
+          "pain_temp",
+          "light_touch"
+        ],
+        "value": "hypo"
+      }
+    },
+    "regions": {
+      "pain_temp": {
+        "L4": {
+          "L": "hypo",
+          "R": "normal"
+        },
+        "L5": {
+          "L": "hypo",
+          "R": "normal"
+        },
+        "S1": {
+          "L": "hypo",
+          "R": "hypo"
+        },
+        "S3": {
+          "L": "hypo",
+          "R": "hypo"
+        },
+        "S4": {
+          "L": "hypo",
+          "R": "hypo"
+        }
+      }
+    }
+  },
+  "sphincters": {
+    "anal_tone": "reduced",
+    "voluntary_anal_contraction": "reduced",
+    "bladder": "retention",
+    "bowel": "normal"
+  }
+}

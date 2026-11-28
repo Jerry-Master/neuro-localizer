@@ -1,8 +1,24 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CASES, REGISTRY, load, run, mask, validateExam, validateOut, errs, atlasIdExists, atlasIds, spanOK, citedPointers, get } from "./helpers.ts";
+import { CASES, REGISTRY, ancestors, VIEWER_REGISTRY, EXPECTED_TOP, marginOK, load, run, mask, validateExam, validateOut, errs, atlasIdExists, atlasIds, spanOK, citedPointers, get } from "./helpers.ts";
 
-test("there are 5 fixtures", () => assert.equal(CASES.length, 5));
+import { TESTED_REGISTRY_VERSION, DEFAULT_REGISTRY_VERSION } from "../src/engine.ts";
+
+test("there are 10 fixtures, each with a reviewed expected top-1", () => {
+  assert.equal(CASES.length, 10);
+  assert.deepEqual(Object.keys(EXPECTED_TOP).sort(), CASES);
+});
+test("registry pinned: tests run against TESTED_REGISTRY_VERSION (VP P3); fallback = pin", () => {
+  assert.equal(REGISTRY.registry_version, TESTED_REGISTRY_VERSION);
+  assert.equal(VIEWER_REGISTRY.registry_version, TESTED_REGISTRY_VERSION);
+  assert.equal(DEFAULT_REGISTRY_VERSION, TESTED_REGISTRY_VERSION);
+});
+test("side enum {L,R,bilateral,midline} is used by at least one fixture output param", () => {
+  const sides = CASES.flatMap((n) => run(n).reasoning_chain.flatMap((s: any) => ["side", "opposite_side", "lesion_side"].map((k) => s.params?.[k]).filter(Boolean)));
+  assert.ok(sides.length > 0);
+  for (const v of sides) assert.ok(["L", "R", "bilateral", "midline"].includes(v), v);
+  assert.ok(sides.includes("midline"), "conus case emits lesion_side midline");
+});
 
 for (const name of CASES) {
   test(`${name}`, async (t) => {
@@ -28,6 +44,9 @@ for (const name of CASES) {
         assert.deepEqual((o.highlight.spans ?? []).filter((s: any) => !spanOK(s)), [], "spans");
       }
     });
+    await t.test("fallback_atlas_id (if any) is a `parent` ancestor, never a display_approx fallback", () => {
+      for (const r of out.highlight.regions) if (r.fallback_atlas_id) assert.ok(ancestors(r.atlas_id).includes(r.fallback_atlas_id), r.atlas_id);
+    });
     await t.test("reasoning chain is closed (step, sign and rule references resolve)", () => {
       const steps = new Set(out.reasoning_chain.map((s: any) => s.id));
       const signs = new Set(out.derived_signs.map((d: any) => d.id));
@@ -36,6 +55,22 @@ for (const name of CASES) {
         for (const x of s.supporting_steps ?? []) assert.ok(steps.has(x), x);
         for (const x of s.derived_sign_ids ?? []) assert.ok(signs.has(x), x);
         assert.ok(s.rule_ids.length > 0);
+      }
+    });
+    await t.test(`top-1 is ${EXPECTED_TOP[name]}`, () => assert.equal(out.hypotheses[0].rule_ids[0], EXPECTED_TOP[name]));
+    await t.test("margin: top1 ≥ 0.5 and ≥ 2× top2 (01 §6.1)", () => assert.ok(marginOK(out), JSON.stringify(out.hypotheses.map((h: any) => h.confidence))));
+    await t.test("≥ 2 hypotheses kept (RNK-PARS-001); confidence ≤ 0.95", () => {
+      assert.ok(out.hypotheses.length >= 2);
+      for (const h of out.hypotheses) assert.ok(h.confidence <= 0.95);
+    });
+    await t.test("discriminators are visible in score_breakdown and the reasoning chain", () => {
+      for (const h of out.hypotheses) {
+        const sum = Math.round((h.discriminators ?? []).reduce((a: number, d: any) => a + d.weight, 0) * 100) / 100;
+        assert.equal(h.score_breakdown.discriminators, sum);
+        if (h.discriminators?.length) {
+          const st = out.reasoning_chain.find((s: any) => h.reasoning_step_ids.includes(s.id) && s.stage === "localize");
+          assert.ok(st?.params.discriminators, h.id);
+        }
       }
     });
     await t.test("no etiology assumed (P3)", () => {

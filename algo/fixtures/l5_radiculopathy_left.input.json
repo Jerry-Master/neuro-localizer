@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.2.1",
   "meta": {
     "exam_id": "ex-004-l5-radic-l",
     "locale": "es",
@@ -7,7 +7,13 @@
       "ocr",
       "form"
     ],
-    "confirmed_by_user": true
+    "confirmed_by_user": true,
+    "provenance": {
+      "/motor": "ocr",
+      "/reflexes": "ocr",
+      "/sensory": "ocr",
+      "/gait": "form"
+    }
   },
   "motor": {
     "groups": {

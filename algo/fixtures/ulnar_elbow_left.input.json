@@ -1,0 +1,107 @@
+{
+  "schema_version": "0.2.1",
+  "meta": {
+    "exam_id": "ex-007-ulnar-elbow-l",
+    "locale": "es",
+    "input_methods": [
+      "voice",
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "provenance": {
+      "/motor": "form",
+      "/reflexes": "form",
+      "/sensory": "voice"
+    }
+  },
+  "motor": {
+    "groups": {
+      "finger_abduction": {
+        "L": "3",
+        "R": "5"
+      },
+      "finger_flexion_ulnar": {
+        "L": "4",
+        "R": "5"
+      },
+      "wrist_flexion_ulnar": {
+        "L": "4+",
+        "R": "5"
+      },
+      "thumb_abduction": {
+        "L": "5",
+        "R": "5"
+      },
+      "thumb_flexion": {
+        "L": "5",
+        "R": "5"
+      },
+      "wrist_flexion": {
+        "L": "5",
+        "R": "5"
+      },
+      "elbow_extension": {
+        "L": "5",
+        "R": "5"
+      },
+      "finger_extension": {
+        "L": "5",
+        "R": "5"
+      }
+    }
+  },
+  "reflexes": {
+    "deep_tendon": {
+      "biceps": {
+        "L": "2+",
+        "R": "2+"
+      },
+      "brachioradialis": {
+        "L": "2+",
+        "R": "2+"
+      },
+      "triceps": {
+        "L": "2+",
+        "R": "2+"
+      },
+      "finger_flexor": {
+        "L": "2+",
+        "R": "2+"
+      }
+    },
+    "plantar": {
+      "L": {
+        "response": "flexor"
+      },
+      "R": {
+        "response": "flexor"
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "light_touch": "abnormal",
+      "pain_temp": "abnormal"
+    },
+    "regions": {
+      "pain_temp": {
+        "n.ulnar": {
+          "L": "hypo",
+          "R": "normal"
+        },
+        "n.ulnar_dorsal_cutaneous": {
+          "L": "hypo",
+          "R": "normal"
+        },
+        "n.median": {
+          "L": "normal",
+          "R": "normal"
+        },
+        "n.medial_antebrachial_cutaneous": {
+          "L": "normal",
+          "R": "normal"
+        }
+      }
+    }
+  }
+}

@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.0",
-  "registry_version": "0.3.0-draft",
+  "schema_version": "0.2.1",
+  "registry_version": "0.4.1-draft",
   "exam_id": "ex-002-wallenberg-r",
   "engine": {
-    "version": "0.1.0",
-    "ruleset_version": "0.2.0"
+    "version": "0.2.0",
+    "ruleset_version": "0.2.1"
   },
   "status": "localized",
   "derived_signs": [
@@ -38,9 +38,9 @@
       "supporting_findings": [
         "/cranial_nerves/IX_X/palate_elevation/R",
         "/cranial_nerves/IX_X/uvula_deviation",
-        "/cranial_nerves/IX_X/gag/R",
         "/cranial_nerves/IX_X/dysphagia",
-        "/cranial_nerves/IX_X/dysphonia"
+        "/cranial_nerves/IX_X/dysphonia",
+        "/cranial_nerves/IX_X/gag/R"
       ],
       "rule_id": "DRV-CN-010"
     },
@@ -88,10 +88,10 @@
       "rank": 1,
       "level": "brainstem",
       "sublevel": "medulla",
-      "side": "r",
+      "side": "R",
       "structure": {
         "atlas_id": "bs.medulla.r.lateral_group",
-        "label": "Bulbo lateral der."
+        "label": "Bulbo lateral derecho"
       },
       "syndrome": {
         "code": "SYN.LATERAL_MEDULLARY",
@@ -99,7 +99,7 @@
       },
       "vascular_territory": {
         "atlas_id": "terr.pica.r.main",
-        "label": "Arteria vertebral (V4)/PICA der. — territorio vascular compatible con el patrón (no implica etiología)"
+        "label": "Arteria vertebral (V4)/PICA (lado derecho) — territorio vascular compatible con el patrón (no implica etiología)"
       },
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
@@ -110,9 +110,11 @@
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
-        "soft": 0
+        "soft": 0,
+        "discriminators": 0
       },
-      "confidence": 1,
+      "discriminators": [],
+      "confidence": 0.95,
       "explains": [
         "/speech/dysarthria",
         "/cranial_nerves/pupils/size/R",
@@ -145,10 +147,83 @@
         "S4",
         "S5",
         "S8",
-        "S9"
+        "S10"
       ],
       "rule_ids": [
         "LOC-BS-031",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "brainstem",
+      "sublevel": "pons",
+      "side": "R",
+      "structure": {
+        "atlas_id": "bs.pons.r.middle_cerebellar_peduncle",
+        "label": "Protuberancia lateral inferior (lado derecho)"
+      },
+      "syndrome": {
+        "code": "SYN.LATERAL_INFERIOR_PONTINE",
+        "label": "Síndrome pontino lateral inferior (AICA)"
+      },
+      "vascular_territory": {
+        "atlas_id": "terr.aica.r.main",
+        "label": "AICA (lado derecho) — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 10,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 16,
+        "unexplained": 5,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 2,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0,
+      "explains": [
+        "/speech/dysarthria",
+        "/cranial_nerves/pupils/size/R",
+        "/cranial_nerves/eyelids/ptosis/R",
+        "/cranial_nerves/eom/nystagmus",
+        "/cranial_nerves/V/sensation/pain_temp/V1/R",
+        "/cranial_nerves/V/sensation/pain_temp/V2/R",
+        "/cranial_nerves/V/sensation/pain_temp/V3/R",
+        "/cranial_nerves/V/corneal_reflex/R",
+        "/sensory/overall/pain_temp",
+        "/sensory/patterns/hemibody",
+        "/coordination/finger_nose/R",
+        "/coordination/heel_shin/R",
+        "/coordination/rapid_alternating/R",
+        "/coordination/truncal_ataxia",
+        "/gait/pattern",
+        "/gait/lateropulsion"
+      ],
+      "unexplained": [
+        "/cranial_nerves/IX_X/palate_elevation/R",
+        "/cranial_nerves/IX_X/uvula_deviation",
+        "/cranial_nerves/IX_X/gag/R",
+        "/cranial_nerves/IX_X/dysphagia",
+        "/cranial_nerves/IX_X/dysphonia"
+      ],
+      "contradicting": [
+        "/cranial_nerves/VII/forehead/R",
+        "/cranial_nerves/VIII/hearing/R"
+      ],
+      "reasoning_step_ids": [
+        "S1",
+        "S7",
+        "S5",
+        "S9",
+        "S10"
+      ],
+      "rule_ids": [
+        "LOC-BS-021",
         "RNK-PARS-001"
       ]
     }
@@ -165,7 +240,7 @@
         "n_R": 3,
         "n_global": 6
       },
-      "text": "Normalización: 21 hallazgos anormales (pares craneales: 12; cuerpo izq.: 0; cuerpo der.: 3; sin lado: 6). Cara y cuerpo se agrupan por separado; no explorado = omitido.",
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
       "supporting_findings": [
         "/speech/dysarthria",
         "/cranial_nerves/pupils/size/R",
@@ -219,10 +294,10 @@
       "stage": "derive",
       "template_id": "drv.aut.001",
       "params": {
-        "S": "der.",
-        "O": "izq."
+        "side": "R",
+        "opposite_side": "L"
       },
-      "text": "Ptosis parcial + miosis der.: síndrome de Horner der. (no localiza por sí solo; vía simpática ipsilateral).",
+      "text": "Ptosis parcial y miosis del lado derecho: síndrome de Horner derecho (no localiza por sí solo; vía simpática ipsilateral).",
       "supporting_findings": [
         "/cranial_nerves/eyelids/ptosis/R",
         "/cranial_nerves/pupils/size/R"
@@ -239,16 +314,16 @@
       "stage": "derive",
       "template_id": "drv.cn.010",
       "params": {
-        "S": "der.",
-        "O": "izq."
+        "side": "R",
+        "opposite_side": "L"
       },
-      "text": "Paladar asimétrico (débil der., úvula hacia el lado sano) con náusea ↓/disfagia/disfonía: IX–X der. (núcleo ambiguo o nervio).",
+      "text": "Paladar asimétrico (débil del lado derecho, úvula hacia el lado sano) con náusea disminuida/disfagia/disfonía: IX–X del lado derecho (núcleo ambiguo o nervio).",
       "supporting_findings": [
         "/cranial_nerves/IX_X/palate_elevation/R",
         "/cranial_nerves/IX_X/uvula_deviation",
-        "/cranial_nerves/IX_X/gag/R",
         "/cranial_nerves/IX_X/dysphagia",
-        "/cranial_nerves/IX_X/dysphonia"
+        "/cranial_nerves/IX_X/dysphonia",
+        "/cranial_nerves/IX_X/gag/R"
       ],
       "rule_ids": [
         "DRV-CN-010"
@@ -262,11 +337,11 @@
       "stage": "derive",
       "template_id": "drv.crb.001",
       "params": {
-        "S": "der.",
-        "O": "izq.",
+        "side": "R",
+        "opposite_side": "L",
         "sensory_checked": 1
       },
-      "text": "Ataxia apendicular der. (≥2 pruebas) con fuerza ≥4 y propiocepción/vibración no alteradas (excluye ataxia sensitiva): cerebelo/pedúnculo ipsilateral.",
+      "text": "Ataxia apendicular derecha (≥2 pruebas) con fuerza ≥4 y propiocepción/vibración no alteradas (excluye ataxia sensitiva): cerebelo/pedúnculo ipsilateral.",
       "supporting_findings": [
         "/coordination/finger_nose/R",
         "/coordination/heel_shin/R",
@@ -306,10 +381,10 @@
       "stage": "derive",
       "template_id": "drv.sen.005",
       "params": {
-        "S": "der.",
-        "O": "izq."
+        "side": "R",
+        "opposite_side": "L"
       },
-      "text": "Hipoestesia termoalgésica de la cara der. y del cuerpo izq.: patrón cruzado (núcleo/tracto espinal del V der. + espinotalámico ya cruzado).",
+      "text": "Hipoestesia termoalgésica de la cara derecha y del hemicuerpo izquierdo: patrón cruzado (núcleo/tracto espinal del V derecho + espinotalámico ya cruzado).",
       "supporting_findings": [
         "/cranial_nerves/V/sensation/pain_temp/V1/R",
         "/cranial_nerves/V/sensation/pain_temp/V2/R",
@@ -328,12 +403,12 @@
       "stage": "localize",
       "template_id": "loc.bs.031",
       "params": {
-        "S": "der.",
-        "O": "izq.",
+        "side": "R",
+        "opposite_side": "L",
         "sensory_checked": 1,
-        "s": "der."
+        "lesion_side": "R"
       },
-      "text": "Cara der. + cuerpo izq. (dolor/temperatura) con Horner, IX–X, ataxia y/o nistagmo/lateropulsión der., sin paresia: bulbo lateral der. (Wallenberg).",
+      "text": "Hipoestesia termoalgésica de la cara derecha y del hemicuerpo izquierdo, con Horner, IX–X, ataxia y/o nistagmo/lateropulsión del lado derecho, sin paresia: compatible con síndrome bulbar lateral derecho (Wallenberg).",
       "supporting_findings": [
         "/cranial_nerves/V/sensation/pain_temp/V1/R",
         "/cranial_nerves/V/sensation/pain_temp/V2/R",
@@ -343,9 +418,9 @@
         "/cranial_nerves/pupils/size/R",
         "/cranial_nerves/IX_X/palate_elevation/R",
         "/cranial_nerves/IX_X/uvula_deviation",
-        "/cranial_nerves/IX_X/gag/R",
         "/cranial_nerves/IX_X/dysphagia",
         "/cranial_nerves/IX_X/dysphonia",
+        "/cranial_nerves/IX_X/gag/R",
         "/coordination/finger_nose/R",
         "/coordination/heel_shin/R",
         "/coordination/rapid_alternating/R",
@@ -367,73 +442,108 @@
     },
     {
       "id": "S9",
+      "stage": "localize",
+      "template_id": "loc.bs.021",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "sensory_checked": 1,
+        "lesion_side": "R"
+      },
+      "text": "Alternativa: protuberancia lateral inferior (lado derecho) (AICA). Requiere VII periférico (incluye frente) y/o hipoacusia derecha; si VII/VIII son normales solo queda como alternativa poco probable, no discriminable de Wallenberg cuando VII/VIII/IX–X no se exploran.",
+      "supporting_findings": [
+        "/cranial_nerves/V/sensation/pain_temp/V1/R",
+        "/cranial_nerves/V/sensation/pain_temp/V2/R",
+        "/cranial_nerves/V/sensation/pain_temp/V3/R",
+        "/sensory/patterns/hemibody",
+        "/coordination/finger_nose/R",
+        "/coordination/heel_shin/R",
+        "/coordination/rapid_alternating/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception"
+      ],
+      "rule_ids": [
+        "LOC-BS-021"
+      ],
+      "supporting_steps": [
+        "S7",
+        "S5"
+      ]
+    },
+    {
+      "id": "S10",
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "h1 LOC-BS-031 fit 21 (21/21) → 1"
+        "ranking": "LOC-BS-031:21:0:0.95,LOC-BS-021:10:0:0"
       },
-      "text": "Ranking por ajuste (explicados − sin explicar − contradicciones; no explorado = 0); prior de frecuencia y parsimonia solo desempatan: h1 LOC-BS-031 fit 21 (21/21) → 1.",
-      "supporting_findings": [],
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [
+        "/cranial_nerves/VII/forehead/R",
+        "/cranial_nerves/VIII/hearing/R"
+      ],
       "rule_ids": [
         "RNK-PARS-001"
       ],
       "supporting_steps": [
-        "S8"
+        "S8",
+        "S9"
       ]
     }
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.3.0-draft",
+    "registry_version": "0.4.1-draft",
     "case_id": "ex-002-wallenberg-r",
     "regions": [
       {
         "atlas_id": "bs.medulla.r.spinal_trigeminal_nucleus",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 1,
+        "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Bulbo lateral der."
+        "label": "Bulbo lateral derecho"
       },
       {
         "atlas_id": "bs.medulla.r.spinothalamic_tract",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 1,
+        "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Bulbo lateral der."
+        "label": "Bulbo lateral derecho"
       },
       {
         "atlas_id": "bs.medulla.r.nucleus_ambiguus",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 1,
+        "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Bulbo lateral der."
+        "label": "Bulbo lateral derecho"
       },
       {
         "atlas_id": "bs.medulla.r.inferior_cerebellar_peduncle",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 1,
+        "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Bulbo lateral der."
+        "label": "Bulbo lateral derecho"
       },
       {
         "atlas_id": "bs.medulla.r.descending_sympathetic",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 1,
+        "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Bulbo lateral der."
+        "label": "Bulbo lateral derecho"
       },
       {
         "atlas_id": "bs.medulla.r.vestibular_nuclei",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 1,
+        "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Bulbo lateral der."
+        "label": "Bulbo lateral derecho"
       },
       {
         "atlas_id": "terr.pica.r.main",
@@ -449,6 +559,43 @@
         "atlas_id": "bs.medulla.r.medial_lemniscus",
         "role": "spared",
         "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "bs.medulla.r.spinal_trigeminal_tract",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Bulbo lateral derecho"
+      },
+      {
+        "atlas_id": "bs.pons.r.middle_cerebellar_peduncle",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Protuberancia lateral inferior (lado derecho)"
+      },
+      {
+        "atlas_id": "bs.pons.r.facial_motor_nucleus",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Protuberancia lateral inferior (lado derecho)"
+      },
+      {
+        "atlas_id": "terr.aica.r.main",
+        "role": "territory",
+        "hypothesis": "h2"
+      },
+      {
+        "atlas_id": "bs.pons.r.vestibular_nuclei",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Protuberancia lateral inferior (lado derecho)"
       }
     ],
     "camera_hint": {

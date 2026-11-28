@@ -1,28 +1,64 @@
 // Deterministic text templates (es/en). Placeholders: {name} replaced from params.
 export type Locale = "es" | "en";
 export const SIDE_WORD: Record<Locale, Record<string, string>> = {
-  es: { L: "izq.", R: "der.", l: "izq.", r: "der.", m: "línea media", bilateral: "bilateral" },
-  en: { L: "left", R: "right", l: "left", r: "right", m: "midline", bilateral: "bilateral" },
+  es: { L: "izquierdo", R: "derecho", midline: "de la línea media", bilateral: "bilateral" },
+  en: { L: "left", R: "right", midline: "midline", bilateral: "bilateral" },
 };
-export const render = (tpl: string, params: Record<string, string | number>): string =>
+/** MedBot 04 §2.2: feminine adjective ({S_f}), genderless «del lado …» ({S_lado}) and «hacia …» ({toward}). Abbreviations only in chips/3D. */
+export const SIDE_F: Record<Locale, Record<string, string>> = {
+  es: { L: "izquierda", R: "derecha", midline: "de la línea media", bilateral: "bilateral" },
+  en: SIDE_WORD.en,
+};
+export const SIDE_LADO: Record<Locale, Record<string, string>> = {
+  es: { L: "del lado izquierdo", R: "del lado derecho", midline: "de la línea media", bilateral: "de ambos lados" },
+  en: { L: "on the left", R: "on the right", midline: "in the midline", bilateral: "on both sides" },
+};
+export const TOWARD: Record<Locale, Record<string, string>> = {
+  es: { L: "hacia la izquierda", R: "hacia la derecha", midline: "hacia la línea media" },
+  en: { L: "toward the left", R: "toward the right", midline: "toward the midline" },
+};
+/** Aphasia type enum → localized (MedBot 04 §2.4 T14). */
+export const APHASIA_NAME: Record<Locale, Record<string, string>> = {
+  es: { broca: "de Broca", wernicke: "de Wernicke", conduction: "de conducción", global: "global", anomic: "anómica", transcortical_motor: "transcortical motora",
+    transcortical_sensory: "transcortical sensitiva", mixed_transcortical: "transcortical mixta", unclassified: "no clasificada" },
+  en: { broca: "Broca's", wernicke: "Wernicke's", conduction: "conduction", global: "global", anomic: "anomic", transcortical_motor: "transcortical motor",
+    transcortical_sensory: "transcortical sensory", mixed_transcortical: "mixed transcortical", unclassified: "unclassified" },
+};
+/** Nerve territory codes (exam nerveTerritory enum) → localized names; params keep the code. */
+export const NERVE_NAME: Record<Locale, Record<string, string>> = {
+  es: { "n.axillary": "nervio axilar", "n.musculocutaneous": "nervio musculocutáneo", "n.radial_superficial": "nervio radial superficial",
+    "n.medial_antebrachial_cutaneous": "nervio cutáneo medial del antebrazo", "n.median": "nervio mediano", "n.ulnar": "nervio cubital",
+    "n.ulnar_dorsal_cutaneous": "rama cutánea dorsal del cubital", "n.median_palmar_cutaneous": "rama cutánea palmar del mediano",
+    "n.lateral_femoral_cutaneous": "nervio femorocutáneo", "n.femoral_saphenous": "nervio safeno (femoral)", "n.obturator": "nervio obturador",
+    "n.superficial_peroneal": "nervio peroneo superficial", "n.deep_peroneal": "nervio peroneo profundo", "n.sural": "nervio sural", "n.tibial_plantar": "nervio tibial (planta)" },
+  en: { "n.axillary": "axillary nerve", "n.musculocutaneous": "musculocutaneous nerve", "n.radial_superficial": "superficial radial nerve",
+    "n.medial_antebrachial_cutaneous": "medial antebrachial cutaneous nerve", "n.median": "median nerve", "n.ulnar": "ulnar nerve",
+    "n.ulnar_dorsal_cutaneous": "dorsal ulnar cutaneous branch", "n.median_palmar_cutaneous": "palmar cutaneous branch of the median",
+    "n.lateral_femoral_cutaneous": "lateral femoral cutaneous nerve", "n.femoral_saphenous": "saphenous (femoral) nerve", "n.obturator": "obturator nerve",
+    "n.superficial_peroneal": "superficial peroneal nerve", "n.deep_peroneal": "deep peroneal nerve", "n.sural": "sural nerve", "n.tibial_plantar": "tibial nerve (sole)" },
+};
+export const render = (tpl: string, params: Record<string, string | number | boolean>): string =>
   tpl.replace(/\{([A-Za-z_]+)\}/g, (m, k) => (k in params ? String(params[k]) : m)).replace(/(?<!\.)\.\.(?!\.)/g, ".");
 export const T: Record<string, Record<Locale, string>> = {
   "nrm.side.001": {
-    es: "Normalización: {n_abnormal} hallazgos anormales (pares craneales: {n_head}; cuerpo izq.: {n_L}; cuerpo der.: {n_R}; sin lado: {n_global}). Cara y cuerpo se agrupan por separado; no explorado = omitido.",
-    en: "Normalization: {n_abnormal} abnormal findings (cranial nerves: {n_head}; left body: {n_L}; right body: {n_R}; unsided: {n_global}). Face and body are grouped separately; not examined = omitted.",
+    // MedBot 04 §5: technical step — fixed sentence, counts only in params.
+    es: "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+    en: "Findings are grouped by side; face and body are lateralized separately. Anything not examined is not taken into account.",
   },
   "rnk.pars.001": {
-    es: "Ranking por ajuste (explicados − sin explicar − contradicciones; no explorado = 0); prior de frecuencia y parsimonia solo desempatan: {ranking}.",
-    en: "Ranking by fit (explained − unexplained − contradictions; not examined = 0); frequency prior and parsimony only break ties: {ranking}.",
+    // MedBot 04 §5: fixed sentence; scores, priors and weights only in params.ranking / score_breakdown (?debug=1).
+    es: "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+    en: "Possibilities are ordered by the findings they explain and those that contradict them, adjusted for how frequent each site is; anything not examined does not count. The relative weight is neither a probability nor a diagnosis.",
   },
 };
 export const W: Record<string, Record<Locale, string>> = {
-  ASSUMPTION_LEFT_LANGUAGE_DOMINANCE: { es: "La afasia es el único signo lateralizador: se asume hemisferio izquierdo dominante.", en: "Aphasia is the only lateralizing sign: left-hemisphere language dominance assumed." },
-  CROSSED_APHASIA: { es: "Afasia con hemiparesia ipsilateral al hemisferio dominante (afasia cruzada rara, lesión bilateral u otra).", en: "Aphasia with hemiparesis ipsilateral to the dominant hemisphere (rare crossed aphasia, bilateral or other lesion)." },
-  ACUTE_PHASE_UMN_MAY_BE_FLACCID: { es: "Paresia de distribución central sin signos UMN ni LMN claros: en fase aguda una lesión de primera motoneurona puede ser flácida.", en: "Central-distribution weakness without clear UMN or LMN signs: an acute upper motor neuron lesion may be flaccid." },
-  SPINAL_SHOCK_POSSIBLE: { es: "Paresia flácida/arrefléxica con nivel sensitivo: posible shock medular.", en: "Flaccid/areflexic weakness with a sensory level: possible spinal shock." },
-  SEGMENT_NOT_VERTEBRAL: { es: "Segmento medular {seg} ≠ nivel vertebral: ≈ vértebra {vert} (aprox., variable entre individuos).", en: "Cord segment {seg} ≠ vertebral level: ≈ vertebra {vert} (approximate, varies between individuals)." },
-  SENSORY_ATAXIA_NOT_EXCLUDED: { es: "Ataxia con propiocepción/vibración no exploradas: no se excluye ataxia sensitiva.", en: "Ataxia with proprioception/vibration not examined: sensory ataxia not excluded." },
-  MULTIFOCAL_OR_UNEXPLAINED: { es: "La hipótesis principal deja {n} hallazgos sin explicar: valorar lesión multifocal o difusa.", en: "The leading hypothesis leaves {n} findings unexplained: consider a multifocal or diffuse process." },
+  ASSUMPTION_LEFT_LANGUAGE_DOMINANCE: { es: "No se indicó la dominancia manual ni del lenguaje: se asume el hemisferio izquierdo.", en: "Aphasia is the only lateralizing sign: left-hemisphere language dominance assumed." },
+  CROSSED_APHASIA: { es: "Afasia con hemiparesia ipsilateral al hemisferio dominante: infrecuente; valora una lesión bilateral u otra.", en: "Aphasia with hemiparesis ipsilateral to the dominant hemisphere (rare crossed aphasia, bilateral or other lesion)." },
+  ACUTE_PHASE_UMN_MAY_BE_FLACCID: { es: "En la fase aguda, una lesión de primera motoneurona puede cursar con flacidez y sin reflejos; la ausencia de signos piramidales no la descarta.", en: "Central-distribution weakness without clear UMN or LMN signs: an acute upper motor neuron lesion may be flaccid." },
+  SPINAL_SHOCK_POSSIBLE: { es: "Debilidad flácida y sin reflejos con nivel sensitivo: puede tratarse de shock medular.", en: "Flaccid/areflexic weakness with a sensory level: possible spinal shock." },
+  SEGMENT_NOT_VERTEBRAL: { es: "Segmento medular {seg} ≠ nivel vertebral: ≈ cuerpo vertebral {vert}, ±1 nivel (variable entre individuos; no confundir con la apófisis espinosa).", en: "Cord segment {seg} ≠ vertebral level: ≈ vertebral body {vert}, ±1 level (varies between individuals; not the spinous process)." },
+  SENSORY_ATAXIA_NOT_EXCLUDED: { es: "Ataxia con propiocepción y vibración no exploradas: no se descarta una ataxia sensitiva.", en: "Ataxia with proprioception/vibration not examined: sensory ataxia not excluded." },
+  MULTIFOCAL_OR_UNEXPLAINED: { es: "La posibilidad principal deja {n} hallazgos sin explicar: valora una afectación multifocal o difusa.", en: "The leading hypothesis leaves {n} findings unexplained: consider a multifocal or diffuse process." },
+  NEGLECT_IN_DOMINANT_HEMISPHERE: { es: "Negligencia con hemisferio contralateral dominante para el lenguaje: posible (más leve y rara); no se rotula «no dominante».", en: "Neglect with a language-dominant contralateral hemisphere: possible (milder, rare); not labelled \"non-dominant\"." },
   MRC_SUBGRADE_NORMALIZED: { es: "Subgrado MRC informal normalizado: {detail} (5- = evidencia débil de paresia).", en: "Informal MRC subgrade normalized: {detail} (5- = weak evidence of weakness)." },
 };

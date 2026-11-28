@@ -1,26 +1,27 @@
-# 01 — NeuroLoc data contract · **v0.2.0** (`schema_version: "0.2.0"`)
+# 01 — NeuroLoc data contract · **v0.2.1** (`schema_version: "0.2.1"`)
 Owner: NeuroAlgo. Non-clinical prototype.
-The machine-readable files are the source of truth. This doc covers conventions, rules, the changelog and open questions. 0.x = unstable (semver).
+The machine-readable files are the source of truth. This doc covers conventions, scoring, the changelog and open questions. 0.x = unstable (semver).
 
 ## 1. Files
 | What | Where |
 |---|---|
-| Exam input schema (JSON Schema 2020-12) | `algo/schema/exam.schema.json` |
+| Exam input schema (JSON Schema 2020-12, Ajv `strict:true`) | `algo/schema/exam.schema.json` |
 | Localization output schema (embeds the Neuro3D highlight payload) | `algo/schema/localization.schema.json` |
-| 5 worked cases (input + golden output) | `algo/fixtures/<case>.input.json`, `<case>.expected.json` |
-| Rules (declarative data + validation status) | `algo/src/rules.ts` (table in §6) |
+| 10 worked cases (input + golden output) | `algo/fixtures/<case>.input.json`, `<case>.expected.json` |
+| Rules (declarative data + validation status) | `algo/src/rules.ts`, `rules-pns.ts`, `discriminators.ts`; table **`algo/RULES.md`** (generated) |
 | Myotome/reflex tables (MedBot P1) | `algo/src/data/muscles.ts`, `algo/src/data/roots.ts` |
 | Engine + run commands | `algo/README.md` |
-| Atlas IDs | `docs/atlas-registry-draft.json` (Neuro3D; tested against, §5) |
+| Atlas IDs | `docs/atlas-registry-draft.json` + `viewer3d/public/registry.json` (Neuro3D; pinned, §5) |
 
 ## 2. Conventions (input)
 - **Omitted = not examined.** There is no `null`. "Normal" must be recorded explicitly. Unexamined findings never support or contradict a hypothesis.
 - **Sides:**
-  - Input `L`/`R` = the body side where the finding is observed (face and limbs). Global findings (e.g. aphasia) have no side.
-  - Output `l`/`r`/`m`/`bilateral` = the anatomical side of the lesion. The engine resolves decussations (registry `body_side`, MedBot R1b).
+  - One enum everywhere in our contract: `side ∈ {L, R, bilateral, midline}` (`$defs.side` in both schemas). Input `L`/`R` = body side where the finding is observed; global findings have no side.
+  - Output `hypotheses[].side` = anatomical lesion side (decussations resolved, registry `body_side`, R1b). Params carry `side`, `opposite_side`, `lesion_side`, `toward` as enum codes.
+  - Only the Neuro3D `highlight` payload keeps `l/r/m` (mapping §9.1).
 - **Pointers:** findings are cited as JSON Pointers (RFC 6901) into the input, e.g. `/motor/groups/ankle_dorsiflexion/L`. Compound findings (visual_fields, plantar, clonus, romberg, sensory patterns, nystagmus, neglect) are cited as one object.
 - **Segments:** input `C5`/`T8`/`L5`, output and atlas tokens `c5`/`t8`/`co1`. A segment is not a vertebra: the engine warns `SEGMENT_NOT_VERTEBRAL` using registry `vertebral_range`.
-- **Enums are strings.** `meta.provenance` is required. `confirmed_by_user` is `const true`. `meta.locale` is `es` or `en`.
+- **Enums are strings.** `meta.provenance` is required: `{pointer → voice|ocr|form}` (03-ui-spec v0.3). `confirmed_by_user` is `const true`. `meta.locale` is `es` or `en`.
 - **MRC** (UI never rounds; engine normalizes to `{base, sub}`, MedBot P2 + VP):
 
 | input | 0 | 1 | 2 | 2+ | 3- | 3 | 3+ | 4- | 4 | 4+ | 5- | 5 |
@@ -32,6 +33,7 @@ The machine-readable files are the source of truth. This doc covers conventions,
   - The informal subgrades `2+ 3- 3+ 5-` emit `MRC_SUBGRADE_NORMALIZED`.
   - `4+` never implies clonus. Ankle/patellar clonus are separate items and are never double-counted with hyperreflexia.
 - **Plantar** `{response: flexor|extensor|mute|equivocal|not_obtainable, inferred?}`. Only `extensor` counts. `mute`/`equivocal` count neither as UMN nor as normal.
+- **0.2.1 optional fields:** `pyramidal_signs.schaeffer`; `pupils.accommodation`; `II.acuity_measured` per eye (Snellen `"20/40"` or decimal 0–2; abnormal < 0.8); `superficial.bulbocavernosus`; `sphincters {anal_tone, voluntary_anal_contraction, bladder, bowel}`; muscles `wrist_flexion_ulnar`, `elbow_flexion_brachioradialis`; territories `n.median_palmar_cutaneous`, `n.ulnar_dorsal_cutaneous`.
 - **Clonus** `{state: absent|unsustained|sustained, beats?}`. Only `sustained` is a strong UMN sign.
 - **Pyramidal signs:** `hoffmann`, `chaddock`, `oppenheim`, `gordon`, `rossolimo`. Unilateral Hoffmann is a support sign. `reinforced` flags a DTR obtained with reinforcement.
 - **Tone:** `normal|reduced|spastic|rigid_leadpipe|rigid_cogwheel`. Modified Ashworth `0,1,1+,2,3,4`.
@@ -46,118 +48,69 @@ The machine-readable files are the source of truth. This doc covers conventions,
 - **No etiology (P3):** `lesion_type` is always `unspecified`. A vascular territory is labelled "compatible pattern, does not imply etiology". `lesion_pattern` is separate: focal|hemisection|transverse|….
 
 ## 3. Conventions (output / UI)
-- **a)** `reasoning_chain[]` carries `template_id` (`drv.umn.001`…) and `params`. The engine renders `text` and labels in `meta.locale` from es/en templates, so the UI may re-render.
-- **b)** Hypotheses are ranked `h1…h4`. Each has `score` (fit), `prior` (labelled as a prior), `score_breakdown`, `confidence`, `explains`/`unexplained`/`contradicting` (pointers), `reasoning_step_ids` and `rule_ids`.
-- **c)** `status` is one of `localized|inconsistent_findings|no_rule_matched|insufficient_data`. `warnings[]` contain `{code, text, pointers?}`.
-- **d)** `suggested_exams[]` lists only pointers that are absent from the input.
-- **e)** `highlight` is passed unchanged to Neuro3D `setHighlights()`.
+- **a)** `reasoning_chain[]` carries `template_id`, `params` and rendered `text` (es/en, `meta.locale`). **Params = enums, codes, IDs and numbers only** (pattern `^[A-Za-z0-9_.:,+\-]*$`), never free text; the UI renders localized words, never the raw code.
+- **b)** **User-visible text never contains internal IDs, hypothesis ids, scores or flags** (no `nrm.side.001`, `RNK-…`, `h1`, `fit`, prior, ⚑). Those live only in technical fields (`rule_ids`, `rule_id`, `params`, `score`, `prior`, `score_breakdown`, `discriminators[].weight`), which the UI shows only with `?debug=1`. Spanish follows MedBot terminology (medical-review «04-design-system — terminología» §2, §4–5): «primera/segunda motoneurona» (never UMN/LMN), «clonus», full side words with agreement (`{S}`/`{S_f}`/`{S_lado}`), «afectación de la raíz/del nervio» (never «‑patía»). Tested (`test/terminology.test.ts`).
+- **c)** Hypotheses: `id` (`h1…h4`, technical), `side`, `score` (fit), `prior`, `score_breakdown {explained, unexplained, hard, incompatible, soft, discriminators}`, `discriminators[] {id, weight, label, findings}`, `confidence`, `explains`/`unexplained`/`contradicting`, `reasoning_step_ids`, `rule_ids`. Spinal/root hypotheses carry `span`; `sublevel` ∈ midbrain|pons|medulla|conus|cauda_equina.
+- **d)** `status` ∈ `localized|inconsistent_findings|no_rule_matched|insufficient_data`; `warnings[] {code, text, pointers?}`; `suggested_exams[]` only for absent pointers; `highlight` passed unchanged to Neuro3D `setHighlights()`.
 
-## 4. Engine semantics (summary; detail in `algo/README.md`)
-- **Pipeline:** `NRM-SIDE-001` normalize → derive signs (rules in order, sides L then R) → localize (hypothesis templates) → rank `RNK-PARS-001`.
-- **RNK-PARS-001 (corrected):**
-  - fit = explained − unexplained − 3·hard − incompatible − 0.5·soft.
-  - Soft = an expected finding examined and found normal. Unexamined = 0.
-  - The prior and rule order only break ties. Confidence = softmax(fit + 0.1·prior).
-  - Multifocal processes are allowed: when h1 leaves ≥3 findings unexplained, the engine emits `MULTIFOCAL_OR_UNEXPLAINED` and sets status `inconsistent_findings`.
-- **Warnings:**
-  - `MRC_SUBGRADE_NORMALIZED`
-  - `ACUTE_PHASE_UMN_MAY_BE_FLACCID` (central weakness, no UMN/LMN signs)
-  - `SPINAL_SHOCK_POSSIBLE` (cord hypothesis + flaccid legs)
-  - `SEGMENT_NOT_VERTEBRAL`
-  - `SENSORY_ATAXIA_NOT_EXCLUDED`
-  - `ASSUMPTION_LEFT_LANGUAGE_DOMINANCE`
-  - `CROSSED_APHASIA`
-  - `MULTIFOCAL_OR_UNEXPLAINED`
+## 4. Engine semantics (detail in `algo/README.md`)
+- **Pipeline:** `NRM-SIDE-001` normalize → derive signs → localize → rank `RNK-PARS-001` + `RNK-DISC-001`.
+- **Fit** = explained − unexplained − 3·hard − incompatible − 0.5·soft (× count when `perFinding`) **+ Σ discriminator weights**. Soft = expected finding examined and normal; unexamined = 0.
+- **Discriminators (RNK-DISC-001, pending):** declarative findings with a signed weight per hypothesis (+ supports, − against), e.g. foot drop: inversion (spared in peroneal, weak in L5), hip abduction, hamstrings/Achilles/tibial territory (sciatic), L5 dermatome vs superficial peroneal. Abnormal findings cited by a negative discriminator go to `contradicting` unless the hypothesis explains them. Visible in `score_breakdown.discriminators`, `discriminators[]`, the localize step's `params.discriminators` and its text («A favor: … En contra: …», no weights).
+- **Ranking key** = fit + 1·prior. Priors are log-odds frequency weights (MedBot ⚑ order of magnitude): common peroneal +2, root +1.5, CTS +2, ulnar elbow +1.5, sciatic 0, plexus −0.5, striatocapsular aphasia −1. **Confidence** = softmax of the key, capped at 0.95 = relative weight, not a probability. Always ≥ 2 hypotheses (when ≥ 2 fire), up to 4 with weight ≥ 0.01.
+- **Margin criterion (VP + MedBot):** every golden has the reviewed top‑1 with **top1 ≥ 0.5 and top1 ≥ 2 × top2**. Rationale: ≥ 0.5 means h1 outweighs all alternatives together; ≥ 2× keeps the UI label «Más compatible» unambiguous (MedBot threshold: others within 0.10 would share it) while still showing a real differential. Near-miss tests (one discriminating finding flipped) must move top‑1, which guards against overfitting.
+- **Warnings:** `MRC_SUBGRADE_NORMALIZED`, `ACUTE_PHASE_UMN_MAY_BE_FLACCID`, `SPINAL_SHOCK_POSSIBLE`, `SEGMENT_NOT_VERTEBRAL` (≈ vertebral body, ±1), `SENSORY_ATAXIA_NOT_EXCLUDED`, `ASSUMPTION_LEFT_LANGUAGE_DOMINANCE`, `CROSSED_APHASIA`, `NEGLECT_IN_DOMINANT_HEMISPHERE`, `MULTIFOCAL_OR_UNEXPLAINED` (≥3 unexplained → `inconsistent_findings`).
 
 ## 5. Coordination with Neuro3D
-- Registry `registry_version` is owned by Neuro3D. The engine copies it from the registry it is given (the default without a registry is `0.2.0-draft`). No `TBD:` IDs remain.
-- **Accepted extensions to 02 §3:**
-  - role `territory`
-  - `fallback_atlas_id`
-  - lesion_type values `metabolic_toxic|hereditary|autoimmune`
-  - a separate `lesion_pattern`
-  - a prerelease `registry_version`
-  - highlight passed through unchanged
-- **Highlight by rank:**
-  - h1 uses lesion, pathway, spared and territory.
-  - Lower ranks turn lesion into `candidate`, keep `territory`, and drop pathway and spared.
-  - Cord tracts go in `spans {atlas_id: sc.<lat>.<tract>, from, to}`.
-- **Tests** check every emitted/expected atlas ID against the registry (regions + `sc_*_pattern` expansion with `levels_valid`) and span tracts/levels.
-- Used: `vertebral_range`; `body_side` mirrored in rules (R1b).
+- `registry_version` is Neuro3D's; output copies it from the registry given. **Pinned:** `TESTED_REGISTRY_VERSION = DEFAULT_REGISTRY_VERSION = "0.4.1-draft"` (VP P3: bump only explicitly with green tests). Tests assert the pin and check every emitted atlas ID against the draft (regions + `sc_*_pattern` expansion) **and** the viewer's 1744 expanded IDs. Ancestors: `parent` only, never `fallback_to` (`display_approx`); the engine emits no `fallback_atlas_id` (a test guards it).
+- 0.4.x IDs used: FEF, optic radiation parietal/Meyer, VPL (spared), spinal trigeminal tract, `cn.7`/`cn.8.cochlear`, Onuf + sacral parasympathetic S2–S4, AIN/PIN, deep peroneal, `sc.conus`, cauda `l/r` groups. Unmeshed IDs fall back to the ancestor.
+- **Missing IDs (not invented; parent nerve used, site in label):** median at carpal tunnel, ulnar at cubital tunnel / Guyon, radial at spiral groove; a midline cauda equina parent (both `l`/`r` groups highlighted).
+- 02 §3 extensions and highlight-by-rank: unchanged from 0.2.0 (`algo/README.md`).
 
-## 6. Rules (45). `medical_validation`: all original rules are **corrected_pending_recheck**. ⁿ = new in 0.2.0, **pending** MedBot review.
-Each rule's `review` field points to `medical-review.md` §01-v0 A (rule verdict table).
-**Derive (27):** `DRV-UMN-001` SIGN.UMN_PATTERN · `DRV-UMN-002` ⁿ SIGN.NO_UMN_SIGNS · `DRV-LMN-001` SIGN.LMN_PATTERN · `DRV-MOT-000` SIGN.NO_PYRAMIDAL_SIGNS · `DRV-MOT-002` SIGN.HEMIPARESIS_ARM_GT_LEG · `DRV-MOT-003` ⁿ SIGN.HEMIPARESIS_LEG_GT_ARM · `DRV-MOT-005` ⁿ SIGN.HEMIPARESIS_EQUAL · `DRV-MOT-004` SIGN.MONOPARESIS_LEG · `DRV-CTX-001` SIGN.APHASIA · `DRV-CTX-002` SIGN.CONJUGATE_GAZE_DEVIATION · `DRV-CTX-003` ⁿ SIGN.NEGLECT · `DRV-AUT-001` SIGN.HORNER · `DRV-CN-010` SIGN.BULBAR_LMN_IX_X · `DRV-CRB-001` SIGN.APPENDICULAR_ATAXIA · `DRV-CRB-002` ⁿ SIGN.MIDLINE_ATAXIA · `DRV-SEN-001` SIGN.SENSORY_LEVEL · `DRV-SEN-004` SIGN.DISSOCIATED_SENSORY_LOSS · `DRV-SEN-007` ⁿ SIGN.DISSOCIATED_POSTERIOR_COLUMN · `DRV-SEN-005` SIGN.CROSSED_SENSORY_FACE_BODY · `DRV-SEN-008` ⁿ SIGN.HEMISENSORY_FACE_BODY_SAME_SIDE · `DRV-SEN-006` SIGN.HEMICORD_SENSORY_DISSOCIATION · `DRV-RAD-005` SIGN.MYOTOME_{ROOT} · `DRV-RAD-006` SIGN.DERMATOME_{ROOT} · `DRV-RAD-007` SIGN.MULTI_NERVE_SAME_ROOT · `DRV-PN-010` SIGN.PERONEAL_MOTOR_PATTERN · `DRV-PN-013` ⁿ SIGN.DEEP_PERONEAL_PATTERN · `DRV-PN-011` SIGN.NERVE_TERRITORY_SENSORY_LOSS
+## 6. Rules
+67 rules (ruleset 0.2.1); full table, statuses and discriminator weights in **`algo/RULES.md`**. `medical_validation`: **approved 24** (MedBot recheck), **corrected_pending_recheck 16** (the 21 corrections; 5 radicular rules counted under pending), **pending 27** (new). Each `review` points to medical-review.md §01-v0.2.0 A.
+New in 0.2.1: `LOC-SUB-002` (dominant striatocapsular), `LOC-CTX-003` (isolated aphasia), `LOC-PN-011` (deep peroneal), median `DRV-PN-020/021`, `LOC-PN-020` (CTS), `-021` (proximal), `-022` (AIN); ulnar `DRV-PN-030`, `LOC-PN-030` (elbow), `-031` (Guyon); radial `DRV-PN-040/041`, `LOC-PN-040` (spiral groove), `-041` (PIN); sacral `DRV-SAC-001/002`, `DRV-RAD-008`, `LOC-SC-003` (conus), `LOC-CE-001` (cauda); `LOC-RAD-018` (C8); `RNK-DISC-001`.
 
-**Localize / normalize / rank (18):** `LOC-CTX-001` cortex · SYN.DOMINANT_FRONTAL_PERISYLVIAN · `LOC-CTX-002` ⁿ cortex · SYN.NONDOMINANT_HEMISPHERE · `LOC-SUB-001` subcortical · SYN.PURE_MOTOR_HEMIPARESIS · `LOC-BS-031` brainstem · SYN.LATERAL_MEDULLARY · `LOC-BS-021` brainstem · SYN.LATERAL_INFERIOR_PONTINE · `LOC-SC-002` spinal_cord · SYN.BROWN_SEQUARD · `LOC-SC-001` spinal_cord · `LOC-PLX-002` plexus · `LOC-PN-010` peripheral_nerve · SYN.COMMON_PERONEAL_NEUROPATHY · `LOC-PN-012` peripheral_nerve · `LOC-RAD-015` root · SYN.RADICULOPATHY_C5 · `LOC-RAD-016` root · SYN.RADICULOPATHY_C6 · `LOC-RAD-017` root · SYN.RADICULOPATHY_C7 · `LOC-RAD-041` root · SYN.RADICULOPATHY_L4 · `LOC-RAD-051` root · SYN.RADICULOPATHY_L5 · `LOC-RAD-061` root · SYN.RADICULOPATHY_S1 · `NRM-SIDE-001` — · `RNK-PARS-001` —
-
-Key thresholds (MedBot §A):
-- **UMN:** weakness + (≥1 strong {extensor plantar, spastic tone, sustained clonus} or ≥2 support {DTR ≥3+ asymmetric or unilateral, unilateral Hoffmann}).
-- **LMN:** needs reduced DTR, atrophy, fasciculations or hypotonia. Otherwise the engine emits `SIGN.NO_UMN_SIGNS`, which does not localize.
-- **MOT-002/003/005:** distal arm vs distal leg base means, ≥1 grade apart.
-- **CN-010:** palate asymmetry + ≥1 other finding; gag is support only.
-- **CRB-001:** excludes sensory ataxia.
-- **SEN-005:** face ipsilateral + body contralateral. **SEN-006:** pain level ≥1 segment below the DC level.
-- **RAD-005:** ≥2 muscles of different nerves with main root X (base ≤4) + a neighbour-root muscle ≥1 grade better. **RAD-006:** autonomous zones. **RAD-007:** root or plexus.
-- **PN-010:** inversion tested with the foot plantarflexed and ≥1 grade better, plantarflexion normal. Fibular head = "most frequent site" (prior). Sciatic (PN-012) is always shown as a differential.
-- **CTX-001:** dominant hemisphere, cortical or subcortical. The fluent variant highlights `grp_wernicke` + `bankssts`, plus `supramarginal` only in conduction aphasia (MedBot registry round 2 §4).
-- **CTX-002:** gaze deviation away from the hemiparesis = hemispheric; toward it = pons/thalamus.
-- **SUB-001:** = pure motor hemiparesis, CST from corona radiata to pyramid.
-- **BS-021:** core = whole-face VII or ipsilateral hearing loss + ataxia/crossed sensory.
-- **BS-031:** facial/body pain-temperature loss + ≥2 of {Horner, IX–X, ataxia, nystagmus/lateropulsion}, no paresis.
-- **SC-001:** lesion 1–2 segments above the pain level; spinal shock accepted. **SC-002:** ≥2 of 3, segment = intersection of levels.
-
-## 7. Cases (`algo/fixtures`, golden = engine output reviewed against MedBot §B)
-| case | h1 (conf) | others |
-|---|---|---|
-| left_mca | dominant frontal perisylvian l (1.0), MCA sup. division | SUB-001 excluded (aphasia/gaze incompatible) |
-| wallenberg_right | lateral medulla r (1.0); ML + CST spared | AICA < 0.01 (IX–X) |
-| brown_sequard_right_t8 | hemicord r T8 (0.82): DC T8 ∩ STT T10 | transverse T8 (0.18) |
-| l5_radiculopathy_left | L5 root (0.64); NO_UMN_SIGNS | lumbosacral plexus (0.35, low certainty) |
-| common_peroneal_left | common peroneal l (0.46), frequency prior | L5 root (0.28), sciatic (0.25) |
+## 7. Cases (golden = engine output, reviewed)
+| case | h1 (weight) | h2 (weight) | h3 |
+|---|---|---|---|
+| left_mca | CTX-001 dominant frontal perisylvian l (0.95) | SUB-002 striatocapsular (0.05) | |
+| wallenberg_right | BS-031 lateral medulla r (0.95) | BS-021 AICA (<0.01) | |
+| brown_sequard_right_t8 | SC-002 hemicord r T8 (0.95) | SC-001 transverse (0.05) | |
+| l5_radiculopathy_left | RAD-051 L5 root (0.88) | PLX-002 plexus (0.12) | |
+| common_peroneal_left | PN-010 common peroneal (0.74) | RAD-051 L5 (0.16) | PN-012 sciatic (0.10) |
+| median_cts_right | PN-020 CTS (0.95) | PN-021 proximal median (0.02) | |
+| ulnar_elbow_left | PN-030 ulnar elbow (0.95) | RAD-018 C8 (0.01) | |
+| radial_spiral_groove_right | PN-040 spiral groove (0.95) | RAD-016 C6 (0.01) | |
+| cauda_equina | CE-001 cauda, L predominant (0.95) | SC-001 transverse (<0.01) | |
+| conus_medullaris | SC-003 conus (0.92) | CE-001 cauda (0.08) | |
+Near-miss tests (8, `engine.test.ts`): peroneal → L5 / sciatic / deep peroneal; ulnar elbow → Guyon; CTS → proximal median; radial → PIN; conus → cauda; conus + extensor plantars stays conus.
 
 ## 8. CHANGELOG
+### 0.2.1 — 2026-11-28
+- **Contract:** shared `side` enum (VP P4); `meta.provenance` required (all fixtures); Ajv `strict:true` fixes; new optional input fields (§2); output discriminators, sublevel conus/cauda_equina, `polyradicular`.
+- **Registry pinned to 0.4.1-draft** (explicit bumps 0.3.0 → 0.4.0 → 0.4.1; 597 regions / 1744 IDs; no ID removed or renamed; `sub.{l,r}.subthalamus` parent of STN, `label_short`, `display_approx` fallbacks): engine default and tested version; new 0.4 IDs used (§5).
+- **MedBot recheck (§01-v0.2.0 A–E) applied:** 24 approved; 21 corrections (UMN/LMN/MOT thresholds, dominance check, bulbar, CTX-001 variants, SUB-001 incompatibles, BS-031 alternative core, PN-012 no knee-flexion penalty, per-muscle spared-root soft + no-multi-nerve soft, log-odds priors, cap 0.95, ≥2 hypotheses); plexus S1 penalty removed; fixtures: case 1 SUB-002 h2, case 2 AICA kept, case 3 monoparesis, case 4 three nerves; T8 resolved (registry wins, ±1).
+- **Ranking discrimination:** RNK-DISC-001 + margin test + near-miss tests (§4, §7).
+- **New rules + 5 goldens** (§6, §7). **Terminology (VP/NeuroDesign/MedBot):** no IDs/scores in visible text, MedBot Spanish terms, localized nerve/aphasia names; tests.
 ### 0.2.0 — 2026-11-28
-- **Split** (VP-A): schemas and cases moved to `algo/`; doc 93 KB → <15 KB.
-- **MedBot §01-v0 A (rules):** all 31 verdicts applied (13 OK-with-wording, 18 corrections, listed in §6).
-  - New twins: UMN-002, MOT-003/005, CTX-003, CRB-002, SEN-007/008, PN-013, LOC-CTX-002.
-  - RNK-PARS-001 rewritten (§4).
-- **MedBot §01-v0 B (cases):**
-  - Case 1: dominance warning dropped, syndromes renamed, midbrain CST + pyramidal decussation added.
-  - Case 2: medial_lemniscus marked spared, lateral view, "hipoestesia".
-  - Case 3: abdominal reflexes removed, level intersection explained, segment ≠ vertebra.
-  - Cases 4–5: NO_UMN_SIGNS; affected vs control muscles split; frequency prior instead of "most distal".
-- **MedBot §01-v0 C:**
-  - P1: root ranges in `muscles.ts`.
-  - P2: MRC (as resolved by VP, §2).
-  - P3: no ischemia assumption.
-  - P4: `handedness` + `dominant_hemisphere`.
-  - P5: pain_temp stays joined; the level is recomputed.
-- **MedBot abbreviations C.1–C.4 + 03-ui-spec §5 rows 2–8, §9:** V1–V3; VII components; VIII head impulse; diplopia enum; pupils (consensual, mm); visual-field pattern/hemifield/eye/macular sparing/extinction; speech block; orientation 0–4; 32 muscles; maintenance; Ashworth; plantar/clonus objects; pyramidal and frontal release signs; extra DTRs; sensory crossed/cortical/extinction/positive; gaits; Romberg in gait.
-- **NeuroUI 03-ui-spec §9 v0.2:** MRC enum; template_id + params; engine-computed level, `level_convention`; extra muscles; pyramidal signs/clonus/reinforced; plantar enum; Romberg fall direction.
-- **Neuro3D:** registry 0.2.0-draft, all TBD IDs resolved; §5 extensions; registry-ID test.
-- **Output:** hypothesis `prior` + `score_breakdown`; reasoning steps require `template_id`/`params`; the atlasId pattern no longer allows `TBD:`.
+Split from the 93 KB doc; MedBot §01-v0 A–C, abbreviations, 03-ui-spec §5/§9 applied. Detail in git history.
 
-## 9. Conflicts (resolved, recorded)
-1. **`null` = not examined** (NeuroUI, MedBot §9) vs **omission**: omission kept, and NeuroUI accepted. MedBot gave no medical reason.
-2. **MRC `3+`/`2+`:** MedBot P2 advised against them. VP kept the extended enum with engine normalization. MedBot's `{raw, base, sub}` input object was not adopted; the input stays a string and the engine derives `{base, sub}`.
-3. **Plantar `indifferent`** (MedBot) vs `mute|equivocal|not_obtainable` (NeuroUI): NeuroUI's values adopted; none counts as UMN.
-4. **`level_convention` `unknown`** (MedBot) vs a `last_normal` default (VP/NeuroUI): the default is kept, and the engine recomputes the level from the regions anyway.
-5. **T8 vertebral level:** MedBot case 3 says ≈ T6–T7; registry `vertebral_range` gives T5–T6. The engine shows the registry value as "≈, variable". Neuro3D and MedBot to align.
+## 9. Conflicts and notes (resolved, recorded)
+1. **Note for VP — side mapping:** our contract uses `L|R|bilateral|midline`; the Neuro3D highlight payload keeps `l|r|m` (02 §3). Mapping in the engine (`toAtlasLat`): `L→l`, `R→r`, `midline→m`; `bilateral` → both `l` and `r` regions (no `m`).
+2. 0.2.0 decisions stand: omission = not examined; MRC `2+/3+` normalized; NeuroUI plantar enum; `last_normal` default.
+3. **T8 (former §9.5) resolved:** registry `vertebral_range` wins (T5–T6, ±1; MedBot retracted T6–T7). Warning text: «≈ cuerpo vertebral …, ±1 nivel».
+4. Statuses: the 21 MedBot corrections are `corrected_pending_recheck` (MedBot said "approved once fixed"; kept conservative until MedBot sees the fix). `LOC-PN-010` and `LOC-PLX-002` stay approved, but their contradictions moved into discriminators (`RNK-DISC-001`, pending).
 
 ## 10. Deferred / not applied
-- sacral_sparing (v1)
-- separate pinprick/temperature
-- knee clonus rules (v2)
-- `history.onset`
-- frontal release signs (stored as data only, no rule)
-- Weber / Millard-Gubler, anterior cord, conus/cauda (LOC-SC-003)
-- median/ulnar/radial mononeuropathy, NMJ, myopathy and polyneuropathy rules
-- registry `priority` usage
-- LMN-at-level arm logic for the cord range (SC-001 d)
+- UMN topography beyond current rules, NMJ, myopathy, polyneuropathy (VP: later).
+- Brainstem/thalamic hypothesis for gaze deviation toward the hemiparesis (MedBot recheck).
+- Upper/lower trunk brachial plexus; radicular pain, Lasègue and paraspinal EMG inputs (would separate root vs plexus).
+- From 0.2.0: sacral_sparing, pinprick/temperature split, knee clonus, `history.onset`, frontal release, Weber/Millard-Gubler, anterior cord, `priority`, SC-001 d.
+- Epiconus syndrome (L4–S2 cord) as a third option between conus and cauda.
 
 ## 11. Open questions
-1. MedBot: recheck all `corrected_pending_recheck` and `pending` rules (§6) and the 5 golden outputs.
-2. MedBot: is a plexus confidence of 0.35 vs a root confidence of 0.64 acceptable (case 4)? Is L5 root at 0.28 above sciatic at 0.25 acceptable (case 5)?
-3. Neuro3D: the registry JSON now says `0.3.0-draft` (549 regions) with no changelog entry. Should the engine default track it?
-4. NeuroUI: add raw side codes to `params`?
+- **P3 (answered, VP):** pin the registry version the tests run against; bump only explicitly with green tests. Done: pinned 0.4.1-draft.
+- **P4 (answered, VP, overrides the first answer):** sides go in params as enum codes; never free text (§2, §3).
+- MedBot: recheck the 16 `corrected_pending_recheck` rules, review the 27 pending rules, the discriminator weights ⚑ and priors ⚑ (`algo/RULES.md`) and the 10 goldens.
+- MedBot: case 5 peroneal weight 0.74 vs your 0.55–0.65 (L5 0.16 and sciatic 0.10 are in range). Lower the peroneal prior to ≈ +1.3, or accept?
