@@ -1,0 +1,411 @@
+{
+  "schema_version": "0.2.0",
+  "registry_version": "0.3.0-draft",
+  "exam_id": "ex-001-lmca",
+  "engine": {
+    "version": "0.1.0",
+    "ruleset_version": "0.2.0"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.UMN_PATTERN",
+      "body_side": "R",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R"
+      ],
+      "rule_id": "DRV-UMN-001"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.HEMIPARESIS_ARM_GT_LEG",
+      "body_side": "R",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/VII/forehead/R"
+      ],
+      "rule_id": "DRV-MOT-002"
+    },
+    {
+      "id": "D3",
+      "code": "SIGN.APHASIA",
+      "supporting_findings": [
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/repetition"
+      ],
+      "rule_id": "DRV-CTX-001"
+    },
+    {
+      "id": "D4",
+      "code": "SIGN.CONJUGATE_GAZE_DEVIATION",
+      "supporting_findings": [
+        "/cranial_nerves/eom/gaze_deviation",
+        "/cranial_nerves/eom/horizontal_gaze_palsy"
+      ],
+      "rule_id": "DRV-CTX-002"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "cortex",
+      "side": "l",
+      "structure": {
+        "atlas_id": "ctx.l.lobe_frontal",
+        "label": "Corteza frontal perisilviana izq. (opérculo/Broca, precentral, campo ocular frontal)"
+      },
+      "syndrome": {
+        "code": "SYN.DOMINANT_FRONTAL_PERISYLVIAN",
+        "label": "Síndrome frontal perisilviano dominante"
+      },
+      "vascular_territory": {
+        "atlas_id": "terr.mca.l.superior_division",
+        "label": "ACM izq., división superior — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 22,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 22,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0
+      },
+      "confidence": 1,
+      "explains": [
+        "/mental_status/language/fluency",
+        "/mental_status/language/repetition",
+        "/mental_status/language/naming",
+        "/mental_status/language/aphasia_type",
+        "/speech/dysarthria",
+        "/cranial_nerves/eom/gaze_deviation",
+        "/cranial_nerves/eom/horizontal_gaze_palsy",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/XII/deviation",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/tone/upper_limb/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/plantar/R"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S4",
+        "S3",
+        "S6",
+        "S7"
+      ],
+      "rule_ids": [
+        "LOC-CTX-001",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 22,
+        "n_head": 4,
+        "n_L": 0,
+        "n_R": 13,
+        "n_global": 5
+      },
+      "text": "Normalización: 22 hallazgos anormales (pares craneales: 4; cuerpo izq.: 0; cuerpo der.: 13; sin lado: 5). Cara y cuerpo se agrupan por separado; no explorado = omitido.",
+      "supporting_findings": [
+        "/mental_status/language/fluency",
+        "/mental_status/language/repetition",
+        "/mental_status/language/naming",
+        "/mental_status/language/aphasia_type",
+        "/speech/dysarthria",
+        "/cranial_nerves/eom/gaze_deviation",
+        "/cranial_nerves/eom/horizontal_gaze_palsy",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/XII/deviation",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/tone/upper_limb/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/plantar/R"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.umn.001",
+      "params": {
+        "S": "der.",
+        "O": "izq.",
+        "n_strong": 1,
+        "n_support": 1
+      },
+      "text": "Paresia der. con signos de primera motoneurona (1 fuerte(s), 1 de apoyo; hiperreflexia y clono cuentan como un solo grupo).",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R"
+      ],
+      "rule_ids": [
+        "DRV-UMN-001"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.mot.002",
+      "params": {
+        "S": "der.",
+        "O": "izq.",
+        "face": "sí",
+        "arm_mean": 1,
+        "leg_mean": 4
+      },
+      "text": "Hemiparesia der. de predominio braquial (media MRC distal brazo 1 vs pierna 4); cara inferior afectada: sí.",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/VII/forehead/R"
+      ],
+      "rule_ids": [
+        "DRV-MOT-002"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "derive",
+      "template_id": "drv.ctx.001",
+      "params": {
+        "type": "broca"
+      },
+      "text": "Afasia (broca): hemisferio dominante para el lenguaje (cortical o perisilviano/subcortical).",
+      "supporting_findings": [
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/repetition"
+      ],
+      "rule_ids": [
+        "DRV-CTX-001"
+      ],
+      "derived_sign_ids": [
+        "D3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "derive",
+      "template_id": "drv.ctx.002",
+      "params": {
+        "toward": "izq."
+      },
+      "text": "Desviación conjugada de la mirada hacia izq.; su atribución (hemisferio vs tronco) depende del lado de la hemiparesia.",
+      "supporting_findings": [
+        "/cranial_nerves/eom/gaze_deviation",
+        "/cranial_nerves/eom/horizontal_gaze_palsy"
+      ],
+      "rule_ids": [
+        "DRV-CTX-002"
+      ],
+      "derived_sign_ids": [
+        "D4"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "localize",
+      "template_id": "loc.ctx.001",
+      "params": {
+        "S": "der.",
+        "O": "izq.",
+        "type": "broca",
+        "face": "sí",
+        "arm_mean": 1,
+        "leg_mean": 4,
+        "s": "izq."
+      },
+      "text": "Afasia + hemiparesia der.: corteza/sustancia blanca perisilviana del hemisferio dominante contralateral (izq.).",
+      "supporting_findings": [
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/repetition",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/VII/forehead/R"
+      ],
+      "rule_ids": [
+        "LOC-CTX-001"
+      ],
+      "supporting_steps": [
+        "S4",
+        "S3"
+      ]
+    },
+    {
+      "id": "S7",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "h1 LOC-CTX-001 fit 22 (22/22) → 1"
+      },
+      "text": "Ranking por ajuste (explicados − sin explicar − contradicciones; no explorado = 0); prior de frecuencia y parsimonia solo desempatan: h1 LOC-CTX-001 fit 22 (22/22) → 1.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S6"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.3.0-draft",
+    "case_id": "ex-001-lmca",
+    "regions": [
+      {
+        "atlas_id": "ctx.l.precentral",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 1,
+        "hypothesis": "h1",
+        "label": "Corteza frontal perisilviana izq. (opérculo/Broca, precentral, campo ocular frontal)"
+      },
+      {
+        "atlas_id": "ctx.l.parsopercularis",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 1,
+        "hypothesis": "h1",
+        "label": "Corteza frontal perisilviana izq. (opérculo/Broca, precentral, campo ocular frontal)"
+      },
+      {
+        "atlas_id": "ctx.l.parstriangularis",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 1,
+        "hypothesis": "h1",
+        "label": "Corteza frontal perisilviana izq. (opérculo/Broca, precentral, campo ocular frontal)"
+      },
+      {
+        "atlas_id": "ctx.l.caudalmiddlefrontal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 1,
+        "hypothesis": "h1",
+        "label": "Corteza frontal perisilviana izq. (opérculo/Broca, precentral, campo ocular frontal)"
+      },
+      {
+        "atlas_id": "terr.mca.l.superior_division",
+        "role": "territory",
+        "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "wm.l.corona_radiata",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 1
+      },
+      {
+        "atlas_id": "wm.l.internal_capsule_posterior_limb",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 2
+      },
+      {
+        "atlas_id": "bs.midbrain.l.corticospinal_tract",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 3
+      },
+      {
+        "atlas_id": "bs.pons.l.corticospinal_tract",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 4
+      },
+      {
+        "atlas_id": "bs.medulla.l.corticospinal_tract",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 5
+      },
+      {
+        "atlas_id": "bs.medulla.m.pyramidal_decussation",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 6
+      }
+    ],
+    "spans": [
+      {
+        "atlas_id": "sc.r.lateral_corticospinal",
+        "from": "c1",
+        "to": "s5",
+        "role": "pathway",
+        "hypothesis": "h1"
+      }
+    ],
+    "camera_hint": {
+      "focus": "ctx.l.lobe_frontal",
+      "view": "lateral_l"
+    },
+    "layers_hint": [
+      "cortex",
+      "vessels"
+    ]
+  },
+  "suggested_exams": [
+    {
+      "pointer": "/sensory/cortical",
+      "reason": "Grafestesia/estereognosia: extensión parietal (división inferior)."
+    }
+  ],
+  "warnings": []
+}
