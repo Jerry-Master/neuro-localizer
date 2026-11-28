@@ -1,7 +1,7 @@
 # 04 — Sistema de diseño (NeuroDesign) · v0.1
 
-Estado: base inicial. Tokens implementados en `ui/src/styles/tokens.css` (variables CSS `--nl-*`, claro/oscuro). Alineado con `docs/00-project-brief.md` (listón de la demo), `docs/03-ui-spec.md` (v0.3) y `viewer3d/src/viewer/styles.ts`.
-Idioma de toda la interfaz: **español clínico** (EN después, vía i18n; ver §11). Limpieza de la demo actual: `docs/04b-demo-cleanup.md`.
+Estado: base inicial + decisiones de VP (2026-11-28). Tokens en `ui/src/styles/tokens.css` (variables CSS `--nl-*`, claro/oscuro). Alineado con `docs/00-project-brief.md` (listón de la demo), `docs/03-ui-spec.md` (v0.3), `docs/decisions.md` (contrato 0.2.1, enum `side`) y `viewer3d/src/viewer/styles.ts`.
+Idioma de la demo: **solo español clínico**. Todo el copy vive en un diccionario i18n (estructura de claves en §11.3) para añadir EN más tarde sin tocar componentes. Limpieza de la demo actual: `docs/04b-demo-cleanup.md`.
 
 ## 1. Principios
 1. **Clínico.** Parece una herramienta de consulta, no un panel de desarrollo. Vocabulario y abreviaturas de neurología (D/I, MRC, ROT, ACM), nunca nombres de campos del JSON.
@@ -111,7 +111,7 @@ Reglas del visor: el único color saturado en pantalla es el de la lesión; el r
 ## 5. Componentes clave
 | Componente | Descripción | Notas |
 |---|---|---|
-| `AppHeader` | Título de pantalla, acciones (⋯), aviso de prototipo | Altura 56; sticky |
+| `AppHeader` | Título de pantalla, acciones (⋯) | Altura 56; sticky. El aviso de prototipo **no** va aquí (§10.1) |
 | `SectionAccordion` | Cabecera (título, contador N/M, insignia «por confirmar») + cuerpo | Móvil; en escritorio es `SectionCard` sin plegar |
 | `FindingRow` | Etiqueta del hallazgo + control + estado + origen | Ver §6; mínimo 56 px de alto |
 | `SegmentedControl` | Selección única de pocas opciones | §6.1, §6.2 |
@@ -146,8 +146,9 @@ Pares D/I: dos segmentados apilados con etiqueta de lado a la izquierda («D», 
 **Otros enumerados** con ≤ 4 opciones (normal/disminuido/ausente, presente/ausente) usan el mismo componente; con más de 4, lista modal (hoja inferior en móvil).
 
 ### 6.3 Chips de lateralidad y otros
-- Chips `D` · `I` · `Bilateral` (selección múltiple; `Bilateral` equivale a marcar D+I y se muestra activo cuando ambos lo están). Altura 44 px (36 en escritorio), radio `pill`, texto 14/600. Seleccionado: borde y texto `--nl-primary`, fondo `color-mix(--nl-primary 14 %, surface)`.
-- Lateralidad en dirección (desviación de la lengua, mirada…): chips con la **etiqueta del destino** «Hacia D» / «Hacia I» (03 §1) para no confundir lado corporal con dirección.
+- Chips compactos `D` · `I` · `Bilateral` (selección múltiple; `Bilateral` equivale a marcar D+I y se muestra activo cuando ambos lo están). Si el hallazgo admite línea media (p. ej. Weber), se añade el chip `Línea media` (`side.midline`). Altura 44 px (36 en escritorio), radio `pill`, texto 14/600. Seleccionado: borde y texto `--nl-primary`, fondo `color-mix(--nl-primary 14 %, surface)`.
+- El contrato (0.2.1) envía el lado como enum `side` ∈ `{L, R, bilateral, midline}`. **La UI nunca muestra el código** (`L`, `R`, `bilateral`, `midline`): siempre el texto localizado del diccionario (`side.*`, §11.3). En chips de formulario: `D` / `I` / `Bilateral` / `Línea media`. En frases y razonamiento: «derecho», «izquierdo», «bilateral», «en la línea media» (y las formas acordadas: «derecha», «izquierda»).
+- Lateralidad en dirección (desviación de la lengua, mirada…): chips con la **etiqueta del destino** «Hacia D» / «Hacia I» (`side.toward.R` / `side.toward.L`; 03 §1) para no confundir lado corporal con dirección.
 - Chip de origen (solo lectura): `mic` Voz · `camera` Foto · `pencil-line` Manual · «Atajo».
 
 ### 6.4 Resto
@@ -203,17 +204,17 @@ Barra de chips (`ViewPresets`): **Lateral izq. · Lateral der. · Superior · In
 Orden fijo (de lo más importante a lo secundario):
 1. **Título clínico**, 22 px/600: localización en una frase: «Lesión cortical frontoparietal izquierda» (no «ctx.l.precentral»).
 2. **Resumen en 3 datos** (`ResultCard`): **Localización** (estructura + lado) · **Tipo probable** (chip con color de lesión: «Isquémica») · **Territorio vascular** («ACM izquierda, división superior»).
-3. **Razonamiento en lenguaje clínico**: lista de 3–5 pasos numerados, cada uno una frase con hallazgo → inferencia («Hemiparesia braquiofacial derecha → afectación de la vía corticoespinal izquierda»). Los hallazgos citados enlazan a su ítem del formulario. Se re-renderiza desde `template_id`+`params` en la lengua de la UI (03 §8). Siglas ya aceptadas (ACM, ROT, MRC); sin `h1`, `score`, `rule_id`.
+3. **Razonamiento en lenguaje clínico**: lista de 3–5 pasos numerados, cada uno una frase con hallazgo → inferencia («Hemiparesia braquiofacial derecha → afectación de la vía corticoespinal izquierda»). Los hallazgos citados enlazan a su ítem del formulario. Se re-renderiza desde `template_id`+`params` (contrato 0.2.1): si `params` trae `side`, se localiza con `side.*` y **nunca** se interpola el código crudo. Siglas ya aceptadas (ACM, ROT, MRC); sin `h1`, `score`, `rule_id`.
 4. **Otras posibilidades** (plegado): hipótesis alternativas con etiqueta graduada: «Más compatible», «Posible», «Menos probable». Nunca porcentajes crudos; si el motor da un score, se traduce a la escala. Cada una con «Qué no encaja» («No explica: …») en una línea.
 5. **Qué falta explorar** (opcional, plegado): hallazgos que afinarían la localización.
-6. Aviso discreto de prototipo (§11.4).
+6. **Pie de prototipo** al final del bloque de resultado (§10.1), no en la cabecera ni en una franja fija.
 Interacción: tocar una hipótesis cambia lo mostrado en el visor; tocar una estructura en el visor resalta los pasos del razonamiento que la mencionan.
 Estados: *sin resultado concluyente* («No se puede localizar con los hallazgos actuales. Añade o confirma más hallazgos.»), *resultado con baja confianza* (aviso ámbar «Pocos hallazgos: la localización es orientativa»).
 
 ## 10. Reglas de copy (lenguaje de médico)
 - Español de España, tuteo profesional («Añade…»), frases cortas, voz activa, sin signos de exclamación, sin humor, sin jerga de software.
 - Usa términos de la práctica clínica: «Localizar», «Hallazgos», «Exploración», «No explorado», «Sin confirmar». Evita: «input», «payload», «parsear», «API», «capa», «fallback», «ID», «error 500».
-- Lateralidad: «der.»/«izq.» (D/I en controles compactos). Anatomía con nombre completo y acentos («Núcleo motor del trigémino (V) der.»).
+- Lateralidad: nunca el enum crudo. En prosa, «derecho»/«izquierdo»/«bilateral»/«en la línea media»; en etiquetas anatómicas, «der.»/«izq.»; en chips, D/I. Anatomía con nombre completo y acentos («Núcleo motor del trigémino (V) der.»).
 - Un mensaje = qué pasa + qué puede hacer el médico. Nunca culpar al usuario ni mostrar causa técnica.
 ### Plantillas
 | Situación | Texto |
@@ -233,19 +234,70 @@ Estados: *sin resultado concluyente* («No se puede localizar con los hallazgos 
 | Cargando | «Preparando el atlas…» · «Localizando…» |
 | Éxito discreto | «Hallazgo confirmado» (toast 2 s) |
 Estados de error: `InlineNotice` (icono + texto + acción) junto al elemento afectado; `Toast` solo para confirmaciones breves. Los detalles técnicos van a la consola de desarrollo, nunca a pantalla.
-### 10.1 Aviso de prototipo
-Se mantiene (README: «NO APTO PARA USO CLÍNICO»). Presentación: franja fina neutra (no rojo alarma de 100 % de ancho) o pie del resultado: «Prototipo de investigación. No sustituye el juicio clínico.» Decisión final: VP.
+### 10.1 Pie de prototipo (decisión VP, 2026-11-28)
+**Sin franja fija** (se elimina el banner rojo de la demo actual). El aviso va como **pie discreto al final del resultado** (`ResultCard`), en `--nl-text-muted`, 12 px, sin color de alarma ni mayúsculas sostenidas. Texto exacto, no parafrasear:
+
+> Herramienta de apoyo en fase de prototipo; no sustituye el juicio clínico
+
+Clave i18n: `result.disclaimer`. En pantallas sin resultado (formulario, revisión) el pie no se muestra.
 
 ## 11. Notas de implementación
 1. Importar `ui/src/styles/tokens.css` una vez en la raíz de la app; el visor (`viewer3d`) debe consumir los mismos tokens (copiar o compartir vía paquete) en lugar de `app.css`.
 2. `styles.ts` mantiene los colores en JS por necesidad (Three.js); un test sencillo puede comprobar que coinciden con los `--nl-lesion-*` y `--nl-sys-*`.
-3. i18n: todas las cadenas del §10 y las de la UI en un diccionario es/en; no concatenar frases.
+3. i18n (decisión VP, 2026-11-28): la **demo va solo en español**, pero **todo el copy** (UI, plantillas del §10, tipos de lesión, capas, lados, pie de prototipo) vive en un diccionario. Así se puede añadir EN más tarde sin tocar componentes. No hay cadenas literales en el JSX. No concatenar fragmentos de frase; sí interpolar parámetros (`{count}`, `{name}`, `{side}` ya localizado).
 4. Lo que la demo debe ocultar o cambiar está en `docs/04b-demo-cleanup.md`.
 
-## 12. Pendiente de validar (MedBot) y decisiones abiertas
-- Mapa gravedad-color para MRC y ROT (qué valores son ámbar/rojo).
-- Textos de ayuda de cada grado MRC y escala de reflejos.
-- Redacción de las plantillas del razonamiento y escala graduada de hipótesis («Más compatible / Posible / Menos probable»).
+### 11.3 Diccionario i18n y estructura de claves
+Archivos propuestos (NeuroUI implementa):
+
+```
+ui/src/i18n/es.json    # único locale cargado en la demo
+ui/src/i18n/en.json    # mismo árbol de claves; se rellena después, no se carga aún
+ui/src/i18n/index.ts   # t(key, params?) — resuelve por notación de puntos
+```
+
+Claves en notación de puntos, agrupadas por dominio. El valor de `side` del contrato se traduce **solo** por estas claves, nunca se pinta tal cual.
+
+| Prefijo | Uso | Ejemplos (es) |
+|---|---|---|
+| `common.action.*` | Acciones reutilizables | `localize` «Localizar» · `confirm` «Confirmar» · `discard` «Descartar» · `confirmAll` «Confirmar todo» · `retry` «Reintentar» |
+| `common.origin.*` | Origen del hallazgo | `voice` «Voz» · `photo` «Foto» · `form` «Manual» · `shortcut` «Atajo» |
+| `finding.state.*` | Estados de §6.1 | `unexplored` «No explorado» · `normal` «Normal» · `abnormal` «Alterado» · `unconfirmed` «Sin confirmar» |
+| `side.*` | Enum `side` ∈ `{L,R,bilateral,midline}` (contrato 0.2.1) | ver tabla siguiente |
+| `exam.section.*` | Títulos de sistema del formulario | `mental` · `cranial` · `motor` · `reflexes` · … |
+| `result.*` | Bloque de resultado | `disclaimer` (texto exacto del §10.1) · `location` · `type` · `territory` · `confidence.low` |
+| `lesion.type.*` | Tipo de lesión | `ischemic` «Isquémica» · … (pendiente MedBot, §12) |
+| `lesion.role.*` | Rol en el visor/leyenda | `lesion` «Lesión» · `candidate` «Posible afectación» · `pathway` «Vía implicada» · `spared` «Respetada» |
+| `viewer.layer.*` / `viewer.view.*` / `viewer.gesture.*` | Capas, vistas, pista de gestos | `layer.cortex` «Corteza» · `view.lateralL` «Lateral izq.» (nombres de capa, pendiente MedBot) |
+| `copy.empty.*` / `copy.error.*` / `copy.loading.*` / `copy.success.*` | Plantillas del §10 | `copy.empty.findings` · `copy.error.atlas` · `copy.loading.atlas` |
+| `reasoning.<template_id>` | Plantillas del razonamiento (re-render desde `template_id`+`params`) | el `{side}` de `params` se sustituye **después** de `t('side.'+value)`; redacción pendiente MedBot |
+
+**Localización de `side`** (obligatoria; la UI no muestra `L`/`R`/`bilateral`/`midline`):
+
+| Clave | es |
+|---|---|
+| `side.L` | izquierdo |
+| `side.R` | derecho |
+| `side.bilateral` | bilateral |
+| `side.midline` | en la línea media |
+| `side.L.adj.m` / `side.L.adj.f` | izquierdo / izquierda |
+| `side.R.adj.m` / `side.R.adj.f` | derecho / derecha |
+| `side.L.short` / `side.R.short` | I / D (chips de formulario) |
+| `side.L.abbr` / `side.R.abbr` | izq. / der. (etiquetas anatómicas) |
+| `side.midline.short` | Línea media |
+| `side.toward.L` / `side.toward.R` | Hacia I / Hacia D |
+
+Regla: `t('side.' + params.side)` o la variante (`adj`, `short`, `abbr`, `toward`) según el contexto. Si llega un valor desconocido, no se pinta el código: se omite el lado y se registra en consola de desarrollo.
+
+## 12. Terminología pendiente de MedBot
+Decisión VP (2026-11-28): NeuroDesign pasa esta lista a MedBot y **se cierra entre ambos** (no vuelve a VP). Hasta que MedBot valide, las cadenas de §10 y `lesion.*` / `viewer.layer.*` se publican como propuesta y se marcan en el diccionario con el comentario `_pending: medbot`. No se dan por definitivas en la UI de la demo.
+
+Pendiente de validar:
+- Mapa gravedad-color para MRC y ROT (qué valores son ámbar y cuáles rojo).
+- Textos de ayuda de cada grado MRC y de la escala de reflejos.
+- Redacción de las plantillas del razonamiento (`reasoning.<template_id>`) y escala graduada de hipótesis («Más compatible / Posible / Menos probable»).
 - Nombres de capas, vistas y tipos de lesión en español clínico (p. ej. «Inflamatoria/infecciosa», «Malformación vascular»).
-- Subgrados MRC `2+/3+` (03 §10; ver `medical-review.md`).
-- VP: formato del aviso de prototipo; EN para la demo o solo ES.
+- Nombres cortos para etiquetas flotantes del visor frente al nombre completo del registro.
+- Textos de cada hallazgo en «Revisar y confirmar».
+- Subgrados MRC `2+/3+` (03 §10; ver `docs/medical-review.md`).
+- Formas de `side.*` en contexto clínico (p. ej. si «en la línea media» es la forma preferida para Weber y para estructuras impares).

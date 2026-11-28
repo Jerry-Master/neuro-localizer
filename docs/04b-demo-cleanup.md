@@ -4,6 +4,7 @@ Objetivo: cumplir el listón del brief («CERO elementos técnicos o de debug en
 Demo revisada: https://jerry-master.github.io/neuro-localizer/ . Es una SPA (WebFetch solo devuelve el HTML vacío), así que se ha auditado el **código fuente que publica el workflow** (`viewer3d/src/*`, `viewer3d/public/demo/*.json`, `viewer3d/index.html`) y las capturas `viewer3d/screenshots-review/*.png`. Líneas = estado del repo a 2026-11-28.
 Responsables: **NeuroUI** = `viewer3d/src/App.tsx`, `app.css`, `index.html` y la futura `ui/`; **Neuro3D** = `viewer3d/src/viewer/*` y datos del atlas. Prioridad: P0 = bloquea la demo · P1 = muy visible · P2 = pulido.
 Diseño de referencia: `docs/04-design-system.md` (tokens en `ui/src/styles/tokens.css`).
+Decisiones VP (2026-11-28) ya aplicadas en el design system: pie de prototipo con el texto citado (sin franja); demo solo en español, copy en diccionario i18n (§11.3); `side` ∈ `{L,R,bilateral,midline}` siempre localizado; terminología clínica pendiente de MedBot (§12).
 
 ## A. Quitar (elementos técnicos / debug)
 ### Panel lateral (`App.tsx`) — NeuroUI
@@ -44,7 +45,7 @@ Diseño de referencia: `docs/04-design-system.md` (tokens en `ui/src/styles/toke
 |---|---|---|
 | P0 | Pantalla completa, `App.tsx:36-76` | La demo es **un visor con un panel de depuración al lado**. Cambiar a flujo: Examen → Localizar → Resultado (layouts en diseño §4). Para la demo mínima: pantalla de resultado con visor + `ResultCard` (lesión, tipo, territorio, razonamiento) y casos de ejemplo. |
 | P0 | Visor sin controles | No existen capas por sistema, aislar/transparencia ni vistas predefinidas (solo rotar/zoom por defecto). Listón de la demo: implementar `ViewerToolbar` (diseño §8) — responsable **Neuro3D** (lógica) + **NeuroUI** (barra y paneles). |
-| P1 | `App.tsx:38`, `app.css:4` | Banner rojo `#b00020` a todo el ancho: alarma visual constante. Pasar a franja fina neutra o pie del resultado (diseño §10.1; decisión VP). |
+| P1 | `App.tsx:38`, `app.css:4` | **Quitar el banner rojo** `#b00020` a todo el ancho (alarma visual constante). El aviso de prototipo es un **pie discreto al final del resultado**, texto exacto: «Herramienta de apoyo en fase de prototipo; no sustituye el juicio clínico» (diseño §10.1). Sin franja fija. |
 | P1 | `app.css:21-25` | Móvil: visor 56vh + panel debajo con scroll; sin barra de acción, sin hoja. Rehacer: visor `46dvh` + hoja arrastrable (diseño §4.1). Un único breakpoint (700 px): añadir tablet y escritorio (720/1100). |
 | P1 | `app.css:10` | Botones/`select` a 12 px con `padding: 5px 8px` ≈ 27 px de alto: **por debajo del objetivo táctil** (44 px) y del mínimo de 16 px en inputs (zoom iOS). |
 | P1 | `app.css:7` | Panel fijo de 360 px; en escritorio debe ser 420 px sticky (`--nl-side-panel-w`) y compartir columna con el formulario. |
