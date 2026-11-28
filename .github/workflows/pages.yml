@@ -25,19 +25,24 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: viewer3d/package-lock.json
-      - name: Install and build
-        working-directory: viewer3d
+          cache-dependency-path: ui/package-lock.json
+      - name: Install and build UI
+        working-directory: ui
         run: |
           npm ci
           npm run build
+          # Vite already copies viewer3d/public into dist (publicDir); copy the
+          # atlas models again so a missing publicDir cannot silently drop them.
+          mkdir -p dist/assets
+          cp -a ../viewer3d/public/assets/*.glb dist/assets/
+          cp -a ../viewer3d/public/registry.json dist/registry.json
           cp dist/index.html dist/404.html
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: viewer3d/dist
+          path: ui/dist
 
   deploy:
     needs: build

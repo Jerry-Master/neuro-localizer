@@ -61,10 +61,13 @@ export function LeafControl({ fl, ptr, compact }: { fl: Field; ptr: string; comp
             onChange={(b) => set(b === undefined ? undefined : b)} />
           {base && MRC_MODS[base].length > 0 && (
             <div className="nl-mods" role="group" aria-label={t('finding.modifier')}>
-              {MRC_MODS[base].map((m) => (
-                <button key={m} type="button" aria-pressed={mod === m} className={`nl-mod${mod === m ? ' is-on' : ''}`}
-                  title={MRC_HELP[base + m]?.[l]} onClick={() => set(mod === m ? base : base + m)}>{m === '-' ? '−' : '+'}</button>
-              ))}
+              {MRC_MODS[base].map((m) => {
+                const val = base + m, on = mod === m
+                return (
+                  <button key={m} type="button" aria-pressed={on} className={`nl-mod${on ? ` is-on nl-fill-${unconf ? 'unconfirmed' : stateOf(fl, ptr, val, state.entries)}` : ''}`}
+                    title={MRC_HELP[val]?.[l]} aria-label={`MRC ${val}`} onClick={() => set(on ? base : val)}>{base}{m === '-' ? '−' : '+'}</button>
+                )
+              })}
             </div>
           )}
         </div>

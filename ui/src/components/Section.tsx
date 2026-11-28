@@ -78,7 +78,7 @@ function GroupView({ g, showMoreFields }: { g: Group; showMoreFields: boolean })
 
 export function SectionView({ sec, open, onToggle, desktop }: { sec: Section; open: boolean; onToggle: () => void; desktop: boolean }) {
   const { state, dispatch, openMore, toggleMore, l } = useApp()
-  const { t } = useT()
+  const { t, tn } = useT()
   const moreGroups = sec.groups.filter((g) => g.more)
   const hasMoreFields = sec.groups.some((g) => !g.more && g.fields.some((f) => f.more))
   const moreId = `${sec.id}.more`
@@ -96,8 +96,8 @@ export function SectionView({ sec, open, onToggle, desktop }: { sec: Section; op
         <button type="button" className="nl-section-toggle" aria-expanded={expanded} aria-controls={bodyId} onClick={onToggle} disabled={desktop}>
           <span className="nl-section-title">{sec.title[l]}</span>
           <span className="nl-section-meta">
-            {stats.unconf > 0 && <span className="nl-pill nl-st-unconfirmed"><CircleHelp size={14} aria-hidden="true" />{t('section.pending', { count: stats.unconf })}</span>}
-            <span className="nl-counter">{t('section.counter', { done: stats.done, total: stats.total })}</span>
+            {stats.unconf > 0 && <span className="nl-pill nl-st-unconfirmed"><CircleHelp size={14} aria-hidden="true" />{tn('section.pending', stats.unconf)}</span>}
+            <span className="nl-counter" aria-label={t('section.counterAria', { done: stats.done, total: stats.total, name: sec.title[l] })}>{t('section.counter', { done: stats.done, total: stats.total })}</span>
             {!desktop && <ChevronDown size={20} aria-hidden="true" className="nl-chev" />}
           </span>
         </button>

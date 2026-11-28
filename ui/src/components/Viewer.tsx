@@ -1,9 +1,11 @@
-import { House, Layers, LocateFixed, Focus } from 'lucide-react'
-import { lazy, Suspense, useMemo, useRef, useState } from 'react'
-import type { HighlightPayload, LayerUiState, LesionType, Neuro3DViewerHandle, ViewName } from '../../../viewer3d/src/viewer/types'
+import { ChevronRight, Focus, House, Info, Layers, LocateFixed, X } from 'lucide-react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { HighlightPayload, LayerUiState, LesionType, Neuro3DViewerHandle, ResolvedEntry, ViewName } from '../../../viewer3d/src/viewer/types'
 import { LAYERS } from '../../../viewer3d/src/viewer/layers'
 import { useT } from '../app/ctx'
+import { loadRegistry } from '../engine/run'
 import type { Key } from '../i18n/strings'
+import { captionMore, captionTitle, fullName, lesionCaption, type Reg } from '../result/caption'
 
 const Neuro3DViewer = lazy(() => import('../../../viewer3d/src/viewer/Neuro3DViewer').then((m) => ({ default: m.Neuro3DViewer })))
 
@@ -21,30 +23,65 @@ function layerDefaults(p: HighlightPayload | null): Record<string, LayerUiState>
 
 const VIEWS: ViewName[] = ['left', 'right', 'superior', 'inferior', 'anterior', 'posterior', 'sagittal']
 const ROLES = ['lesion', 'candidate', 'pathway', 'spared'] as const
+const HINT_MS = 5000
 
 export function ViewerPanel({ payload, lesionType, compact }: { payload: HighlightPayload | null; lesionType?: LesionType; compact?: boolean }) {
-  const { t } = useT()
+  const { t, l } = useT()
   const ref = useRef<Neuro3DViewerHandle>(null)
+  const viewsRef = useRef<HTMLDivElement>(null)
   const [layers, setLayers] = useState<Record<string, LayerUiState> | null>(null)
   const [panel, setPanel] = useState(false)
   const [isolate, setIsolate] = useState(false)
   const [view, setView] = useState<ViewName | null>(null)
+  const [hint, setHint] = useState(true)
+  const [reg, setReg] = useState<Reg | null>(null)
+  const [resolved, setResolved] = useState<ResolvedEntry[]>([])
+  const [atEnd, setAtEnd] = useState(false)
+  const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches
+
+  useEffect(() => { loadRegistry().then((r) => setReg(r as Reg)) }, [])
+  useEffect(() => { setHint(true); const id = window.setTimeout(() => setHint(false), HINT_MS); return () => window.clearTimeout(id) }, [payload])
+  const onResolved = useCallback((r: ResolvedEntry[]) => setResolved(r), [])
+  const updateEnd = useCallback(() => { const el = viewsRef.current; if (el) setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) }, [])
+  useEffect(() => { updateEnd(); window.addEventListener('resize', updateEnd); return () => window.removeEventListener('resize', updateEnd) }, [updateEnd])
+
   const effective = useMemo(() => {
     if (!payload) return null
-    const regions = payload.regions.map((r) => ({ ...r, lesion_type: lesionType ?? 'unspecified' as LesionType }))
-    return { ...payload, regions }
+    return { ...payload, regions: payload.regions.map((r) => ({ ...r, lesion_type: lesionType ?? ('unspecified' as LesionType) })) }
   }, [payload, lesionType])
   const cur = layers ?? layerDefaults(effective)
   const roles = new Set((effective?.regions ?? []).map((r) => r.role ?? 'lesion'))
   const hasTerr = (effective?.regions ?? []).some((r) => r.atlas_id.startsWith('terr.'))
+  const caption = useMemo(() => lesionCaption(effective, reg), [effective, reg])
+
+  // Lesion regions the atlas cannot draw: say so (design system §10) instead of leaving the viewer silently empty.
+  const noModel = useMemo(() => {
+    if (!effective || !reg || !resolved.length) return null
+    const lesion = resolved.filter((r) => (r.entry.role ?? 'lesion') === 'lesion')
+    if (!lesion.length || lesion.some((r) => r.renderIds.length)) return null
+    const first = lesion[0]
+    return fullName(reg, first.used ?? first.requested) ?? null
+  }, [effective, reg, resolved])
+
   return (
-    <div className={`nl-viewer${compact ? ' is-compact' : ''}`}>
+    <div className={`nl-viewer${compact ? ' is-compact' : ''}${hint ? ' has-hint' : ''}`}>
+      {caption && (
+        <div className="nl-viewer-caption">
+          <small>{captionTitle(l)}</small>
+          <strong>{caption.name}{caption.more > 0 && <> <span className="nl-more-count">{captionMore(caption.more, l)}</span></>}</strong>
+        </div>
+      )}
       <div className="nl-viewer-canvas">
         <Suspense fallback={<div className="nl-viewer-loading" role="status">…</div>}>
-          <Neuro3DViewer ref={ref} payload={effective} layers={cur} isolate={isolate} autoGhost onViewChange={setView} />
+          <Neuro3DViewer ref={ref} payload={effective} layers={cur} isolate={isolate} autoGhost onViewChange={setView} onResolved={onResolved} />
         </Suspense>
+        {hint && (
+          <button type="button" className="nl-viewer-hint" onClick={() => setHint(false)}>
+            <Info size={14} aria-hidden="true" />{t(coarse ? 'viewer.hintTouch' : 'viewer.hintMouse')}<X size={14} aria-hidden="true" /><span className="nl-sr">{t('common.action.close')}</span>
+          </button>
+        )}
         {roles.size > 0 && (
-          <ul className="nl-legend" aria-label="Leyenda">
+          <ul className="nl-legend" aria-label={t('viewer.title')}>
             {ROLES.filter((r) => roles.has(r)).map((r) => <li key={r}><span className={`nl-swatch nl-role-${r}`} aria-hidden="true" />{t(`viewer.role.${r}` as Key)}</li>)}
             {hasTerr && <li><span className="nl-swatch nl-role-territory" aria-hidden="true" />{t('viewer.role.territory')}</li>}
           </ul>
@@ -69,11 +106,15 @@ export function ViewerPanel({ payload, lesionType, compact }: { payload: Highlig
           </div>
         )}
       </div>
-      <div className="nl-views" role="group" aria-label={t('viewer.views')}>
-        <span className="nl-views-label">{t('viewer.views')}</span>
-        {VIEWS.map((v) => (
-          <button key={v} type="button" className={`nl-chip sm${view === v ? ' is-on' : ''}`} aria-pressed={view === v} onClick={() => ref.current?.setView(v)}>{t(`viewer.view.${v}` as Key)}</button>
-        ))}
+      {noModel && <p className="nl-notice nl-notice-info nl-viewer-note" role="status"><Info size={16} aria-hidden="true" />{t('viewer.noModel', { name: noModel.charAt(0).toLowerCase() + noModel.slice(1) })}</p>}
+      <div className={`nl-views-wrap${atEnd ? ' is-end' : ''}`}>
+        <div className="nl-views" ref={viewsRef} onScroll={updateEnd} role="group" aria-label={t('viewer.views')}>
+          <span className="nl-views-label">{t('viewer.views')}</span>
+          {VIEWS.map((v) => (
+            <button key={v} type="button" className={`nl-chip sm${view === v ? ' is-on' : ''}`} aria-pressed={view === v} onClick={() => ref.current?.setView(v)}>{t(`viewer.view.${v}` as Key)}</button>
+          ))}
+        </div>
+        <button type="button" className="nl-views-next" aria-label={t('viewer.scrollViews')} tabIndex={atEnd ? -1 : 0} onClick={() => viewsRef.current?.scrollBy({ left: 180, behavior: 'smooth' })}><ChevronRight size={18} aria-hidden="true" /></button>
       </div>
     </div>
   )

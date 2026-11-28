@@ -1,6 +1,7 @@
-import { Camera, ChevronLeft, Ellipsis, Languages, ListChecks, Mic, PencilLine } from 'lucide-react'
+import { Camera, ChevronLeft, Ellipsis, ListChecks, Mic, PencilLine } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { SECTIONS } from './catalog/catalog'
+import { sectionStats } from './components/Section'
 import type { Locale } from './catalog/types'
 import { Ctx, type AppCtx } from './app/ctx'
 import { EXAMPLES } from './app/examples'
@@ -28,7 +29,8 @@ const useDesktop = () => {
 
 export function App() {
   const params = new URLSearchParams(location.search)
-  const [l, setL] = useState<Locale>(params.get('lang') === 'en' ? 'en' : 'es')
+  // ES/EN selector hidden in the demo (decision VP); i18n stays: ?lang=en still works.
+  const [l] = useState<Locale>(params.get('lang') === 'en' ? 'en' : 'es')
   const [state, dispatch] = useReducer(reducer, undefined, emptyState)
   const [openMore, setOpenMore] = useState<Set<string>>(new Set())
   const [open, setOpen] = useState<string>('motor')
@@ -53,6 +55,8 @@ export function App() {
   const ctx: AppCtx = useMemo(() => ({ l, state, dispatch, toast, openMore, toggleMore }), [l, state, toast, openMore, toggleMore])
 
   const nFindings = Object.keys(state.entries).length
+  const progress = useMemo(() => SECTIONS.reduce((a, s) => { const x = sectionStats(s, state.entries, openMore); return { done: a.done + x.done, total: a.total + x.total } }, { done: 0, total: 0 }), [state.entries, openMore])
+  const progressText = tr('actionbar.progress', l, progress)
   const { unconf } = reviewCounts(state.entries, state.pending.length)
   const toReview = unconf + state.pending.length
   const blocked = blockers(state).length > 0
@@ -96,7 +100,6 @@ export function App() {
           <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('voice')}><Mic size={18} aria-hidden="true" />{t('input.voice')}</button>
           <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('photo')}><Camera size={18} aria-hidden="true" />{t('input.photo')}</button>
         </>}
-        <button type="button" className="nl-icon-btn" onClick={() => setL(l === 'es' ? 'en' : 'es')} aria-label={t('app.lang')} title={t('app.lang')}><Languages size={20} /></button>
         <span className="nl-menu">
           <button type="button" className="nl-icon-btn" aria-label={t('app.menu')} aria-expanded={menu} onClick={() => setMenu((m) => !m)}><Ellipsis size={22} /></button>
           {menu && (
@@ -170,7 +173,7 @@ export function App() {
                   <ViewerPanel payload={payload} lesionType={lesionType} />
                   <div className="nl-side-scroll">{engineError && <p className="nl-notice nl-notice-warn" role="alert">{t('copy.error.engine')}</p>}{resultBlock}</div>
                   <div className="nl-side-foot">
-                    <span className="nl-muted nl-small">{trn('actionbar.progress', nFindings, l)}</span>
+                    <span className="nl-muted nl-small">{progressText}</span>
                     {localizeBtn}
                   </div>
                 </>
@@ -188,8 +191,8 @@ export function App() {
         {!desktop && !(mobileResult && result) && (
           <div className="nl-actionbar">
             <div className="nl-actionbar-info">
-              <span>{trn('actionbar.progress', nFindings, l)}</span>
-              {toReview > 0 && <button type="button" className="nl-link" onClick={() => setPanel('review')}>{t('section.pending', { count: toReview })}</button>}
+              <span>{progressText}</span>
+              {toReview > 0 && <button type="button" className="nl-link" onClick={() => setPanel('review')}>{trn('section.pending', toReview, l)}</button>}
             </div>
             {localizeBtn}
           </div>

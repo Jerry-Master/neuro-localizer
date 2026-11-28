@@ -3,7 +3,7 @@ import { useState } from 'react'
 import type { LesionType } from '../../../viewer3d/src/viewer/types'
 import { useT } from '../app/ctx'
 import type { Key } from '../i18n/strings'
-import { against, discriminators, hypothesisTitle, notExplained, notices, present, reasoningFor, scaleOf, structureName, suggestions, territoryName } from '../result/present'
+import { against, discriminators, hypothesisTitle, notExplained, notices, present, reasoningSplit, scaleOf, structureName, suggestions, territoryName } from '../result/present'
 
 // Optional, entered by the doctor; never inferred by the engine and never changes the ranking.
 export const NATURES: { id: string; es: string; en: string; viewer: LesionType }[] = [
@@ -26,6 +26,7 @@ export function ResultCard({ out, nature, setNature }: { out: any; nature: strin
   const [others, setOthers] = useState(false)
   const [missing, setMissing] = useState(false)
   const [help, setHelp] = useState(false)
+  const [full, setFull] = useState(false)
   const p = present(out)
   if (p.status === 'none') return (
     <article className="nl-result"><p className="nl-notice nl-notice-info">{t('result.none')}</p><Footer /></article>
@@ -35,6 +36,7 @@ export function ResultCard({ out, nature, setNature }: { out: any; nature: strin
   const sug = suggestions(out, l)
   const notes = notices(out, l)
   const hyps = out.hypotheses
+  const split = reasoningSplit(h, out, l)
   const ScaleTag = ({ hh }: { hh: any }) => <span className={`nl-scale nl-scale-${scaleOf(hh, hyps)}`}>{t(`result.scale.${scaleOf(hh, hyps)}` as Key)}</span>
   const nat = NATURES.find((n) => n.id === nature)
   return (
@@ -60,7 +62,15 @@ export function ResultCard({ out, nature, setNature }: { out: any; nature: strin
       </dl>
       <section className="nl-reasoning">
         <h3>{t('result.reasoning')}</h3>
-        <ul>{reasoningFor(h, out, l).map((s, i) => <li key={i}>{s}</li>)}</ul>
+        <ul>{split.main.map((s, i) => <li key={i}>{s}</li>)}</ul>
+        {split.rest.length > 0 && (
+          <div className="nl-fold-reasoning">
+            <button type="button" className="nl-fold-btn" aria-expanded={full} onClick={() => setFull((x) => !x)}>
+              <ChevronDown size={18} aria-hidden="true" className={full ? 'nl-rot' : ''} />{full ? t('result.reasoningLess') : t('result.reasoningFull')}
+            </button>
+            {full && <ul>{split.rest.map((s, i) => <li key={i}>{s}</li>)}</ul>}
+          </div>
+        )}
         <Disc h={h} />
       </section>
       {notes.length > 0 && (

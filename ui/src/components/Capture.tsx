@@ -69,7 +69,14 @@ export function PhotoCapture({ onDone, ocr = defaultOcr }: { onDone: () => void;
   const [low, setLow] = useState(false)
   const [failed, setFailed] = useState(false)
   const [preview, setPreview] = useState<string | null>(null)
+  const [reader, setReader] = useState<'preparing' | 'ready' | 'failed'>(ocr.prepare ? 'preparing' : 'ready')
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview) }, [preview])
+  // Warm up the text reader in the background as soon as «Foto de notas» opens.
+  useEffect(() => {
+    let alive = true
+    ocr.prepare?.(l).then(() => alive && setReader('ready'), (e) => { console.error('[NeuroUI] OCR prepare', e); if (alive) setReader('failed') })
+    return () => { alive = false }
+  }, [ocr, l])
   const onFile = async (f: File | undefined) => {
     if (!f) return
     setFailed(false); setLow(false); setBusy(true); setProgress(0)
@@ -88,6 +95,7 @@ export function PhotoCapture({ onDone, ocr = defaultOcr }: { onDone: () => void;
         <Camera size={20} aria-hidden="true" />{t('photo.take')}
         <input type="file" accept="image/*" capture="environment" onChange={(e) => onFile(e.target.files?.[0])} />
       </label>
+      {reader === 'preparing' && <p className="nl-progress" role="status"><span>{t('photo.preparing')}</span><span className="nl-bar nl-bar-indeterminate"><span /></span></p>}
       {preview && <img className="nl-preview" src={preview} alt="" />}
       {busy && (
         <div className="nl-progress" role="status">

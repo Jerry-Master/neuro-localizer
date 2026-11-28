@@ -178,19 +178,28 @@ export function lateralitySentence(h: any, chain: any[], l: Locale): string | nu
   return tr('result.lesionSideIpsi', l, { side: lado(lesion, l) })
 }
 
-/** 3–5 clinical sentences for the leading hypothesis (no numbering, no IDs). */
-export function reasoningFor(h: any, out: any, l: Locale): string[] {
+/** Clinical sentences for the leading hypothesis (no numbering, no IDs), in three parts. */
+function reasoningParts(h: any, out: any, l: Locale) {
   const chain: any[] = out.reasoning_chain ?? []
   // Derived signs describe this patient's findings (shared by all hypotheses); localize steps are summarized below.
-  const derive = chain.filter((s) => s.stage === 'derive')
-  const lines = derive.map((s) => renderStep(s, l, chain)).filter((x): x is string => !!x).slice(0, 4)
+  const derive = chain.filter((s) => s.stage === 'derive').map((s) => renderStep(s, l, chain)).filter((x): x is string => !!x)
   const nm = structureName(h, l)
-  lines.push(tr('result.compatible', l, { name: /^[A-ZÁÉÍÓÚ][a-záéíóúñ]/.test(nm) ? nm[0].toLowerCase() + nm.slice(1) : nm }))
+  const closing = [tr('result.compatible', l, { name: /^[A-ZÁÉÍÓÚ][a-záéíóúñ]/.test(nm) ? nm[0].toLowerCase() + nm.slice(1) : nm })]
   const lat = lateralitySentence(h, chain, l)
-  if (lat) lines.push(lat)
+  if (lat) closing.push(lat)
   const terr = territoryName(h, l)
-  if (terr) lines.push(tr('result.territoryText', l, { name: terr }))
-  return lines
+  return { derive, closing, territory: terr ? [tr('result.territoryText', l, { name: terr })] : [] }
+}
+/** All sentences in reading order. */
+export function reasoningFor(h: any, out: any, l: Locale): string[] {
+  const p = reasoningParts(h, out, l)
+  return [...p.derive, ...p.closing, ...p.territory]
+}
+/** 3–5 sentences up front (findings, then the inference); the rest goes under «Ver razonamiento completo». */
+export function reasoningSplit(h: any, out: any, l: Locale): { main: string[]; rest: string[] } {
+  const p = reasoningParts(h, out, l)
+  const room = Math.max(1, 5 - p.closing.length)
+  return { main: [...p.derive.slice(0, room), ...p.closing], rest: [...p.derive.slice(room), ...p.territory] }
 }
 
 const labelList = (ptrs: string[] | undefined, l: Locale) => [...new Set((ptrs ?? []).map((p) => pointerLabel(p, l)).filter(Boolean))].join(', ')
@@ -235,3 +244,4 @@ export function discriminators(h: any, l: Locale): { pro: string[]; con: string[
   const lab = (d: any) => sanitize(String(d.label ?? ''), l) || labelList(d.findings, l)
   return { pro: ds.filter((d) => d.weight > 0).map(lab).filter(Boolean), con: ds.filter((d) => d.weight < 0).map(lab).filter(Boolean) }
 }
+

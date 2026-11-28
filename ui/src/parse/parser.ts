@@ -671,7 +671,7 @@ const AMBIGUOUS: [RegExp, string, Txt][] = [
   [/\bfo\b|\bfondo de ojo\b|\bfunduscopi\w*|\bfundoscopi\w*/, 'FO', t('Fondo de ojo: indica el resultado por ojo en el formulario', 'Fundus: record the result for each eye in the form')],
   [/\bav\b|\bavcc\b|\bavsc\b|\bagudeza visual\b|\bvisual acuity\b/, 'AV', t('Agudeza visual: indica el resultado por ojo en el formulario', 'Visual acuity: record the result for each eye in the form')],
   [/\bcvc\b/, 'CVC', t('«CVC»: ¿campos visuales por confrontación?', '“CVC”: visual fields by confrontation?')],
-  [/\bnormal\b.*\b(exploracion|neurologic\w*)\b|\bexploracion neurologica normal\b|\bneuro exam normal\b/, 'NL', t('«Exploración normal» global: usa «Marcar el sistema como normal» en cada sección si procede', 'Global “normal exam”: use “All normal in this system” in each section if appropriate')],
+  [/\bnormal\b.*\b(exploracion|neurologic\w*)\b|\bexploracion neurologica normal\b|\bneuro exam normal\b/, 'NL', t('«Exploración normal» global: usa «Todo normal en este apartado» en cada sección si procede', 'Global “normal exam”: use “All normal in this section” in each section if appropriate')],
 ]
 const ambiguous: Rule = (s, _si, o) => {
   for (const [re, abbr, q] of AMBIGUOUS) if (re.test(s.low)) {

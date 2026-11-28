@@ -138,7 +138,7 @@ const hasVFDeficit = (get: (p: string) => Value | undefined) => {
 // ---------- sections ----------
 const mental: Section = {
   id: 'mental', title: t('Estado mental, lenguaje y habla', 'Mental status, language and speech'),
-  shortcut: t('Marcar el sistema como normal (por confirmar)', 'Mark system as normal (to confirm)'),
+  shortcut: t('Todo normal en este apartado', 'All normal in this section'),
   groups: [
     {
       id: 'mental.main', fields: [
@@ -208,7 +208,7 @@ const vfOpt: Record<string, Txt> = {
 }
 const cranial: Section = {
   id: 'cranial', title: t('Pares craneales', 'Cranial nerves'),
-  shortcut: t('Marcar el sistema como normal (por confirmar)', 'Mark system as normal (to confirm)'),
+  shortcut: t('Todo normal en este apartado', 'All normal in this section'),
   groups: [
     { id: 'cn.I', title: t('I · Olfato', 'I · Smell'), fields: [f('/cranial_nerves/I/smell/{S}', t('Olfato', 'Smell'), 'seg', GRADE3, { normal: 'normal', severe: ['absent'] })] },
     {
@@ -364,7 +364,7 @@ const PYR: [string, Txt][] = [
 ]
 const reflexes: Section = {
   id: 'reflexes', title: t('Reflejos', 'Reflexes'),
-  shortcut: t('Marcar el sistema como normal (por confirmar)', 'Mark system as normal (to confirm)'),
+  shortcut: t('Todo normal en este apartado', 'All normal in this section'),
   groups: [
     { id: 'rfx.dtr', title: t('Osteotendinosos (0–4+)', 'Deep tendon (0–4+)'), fields: DTRS.filter((d) => !d.more).map((d) => dtrF(`/reflexes/deep_tendon/${d.id}/{S}`, d.label)) },
     {
@@ -425,7 +425,7 @@ const PATTERNS: [string, Txt][] = [
 const segOpts = SEGMENTS as readonly string[]
 const sensory: Section = {
   id: 'sensory', title: t('Sensibilidad', 'Sensation'),
-  shortcut: t('Marcar el sistema como normal (por confirmar)', 'Mark system as normal (to confirm)'),
+  shortcut: t('Todo normal en este apartado', 'All normal in this section'),
   groups: [
     {
       id: 'sens.overall', title: t('Resumen por modalidad', 'Summary by modality'),
@@ -481,7 +481,7 @@ const sensory: Section = {
 
 const coordination: Section = {
   id: 'coordination', title: t('Coordinación', 'Coordination'),
-  shortcut: t('Marcar el sistema como normal (por confirmar)', 'Mark system as normal (to confirm)'),
+  shortcut: t('Todo normal en este apartado', 'All normal in this section'),
   groups: [
     {
       id: 'coord.main', fields: [
@@ -506,7 +506,7 @@ const gaitPatterns: Record<string, Txt> = {
 }
 const gait: Section = {
   id: 'gait', title: t('Marcha y equilibrio', 'Gait and balance'),
-  shortcut: t('Marcar el sistema como normal (por confirmar)', 'Mark system as normal (to confirm)'),
+  shortcut: t('Todo normal en este apartado', 'All normal in this section'),
   groups: [
     {
       id: 'gait.main', fields: [
@@ -541,7 +541,7 @@ const fatigability: Section = {
 }
 const meningeal: Section = {
   id: 'meningeal', title: t('Signos meníngeos', 'Meningeal signs'), folded: true,
-  shortcut: t('Marcar el sistema como normal (por confirmar)', 'Mark system as normal (to confirm)'),
+  shortcut: t('Todo normal en este apartado', 'All normal in this section'),
   groups: [{
     id: 'men.main', fields: [
       presence('/meningeal/nuchal_rigidity', t('Rigidez de nuca', 'Neck stiffness')),
