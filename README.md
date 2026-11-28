@@ -4,6 +4,8 @@ Prototipo que localiza lesiones neurológicas a partir del examen neurológico (
 
 **PROTOTIPO — NO APTO PARA USO CLÍNICO.**
 
+© 2026 José Pérez Cano. Licencia [PolyForm Strict 1.0.0](LICENSE.md): solo uso no comercial, sin redistribución ni modificaciones. Cualquier uso comercial requiere una licencia de pago. Ver [`NOTICE.md`](NOTICE.md).
+
 Demo: https://jerry-master.github.io/neuro-localizer/
 
 ## v3 (rama `v3-production`): qué hay de nuevo
@@ -61,3 +63,11 @@ Detalles en `docs/viewer3d-pipeline.md`. Fuentes y licencias en `docs/asset-sour
 ## Publicación
 
 El repositorio es https://github.com/Jerry-Master/neuro-localizer (rama `main`). Un push a `main` lanza GitHub Actions, construye el visor y lo publica en GitHub Pages: https://jerry-master.github.io/neuro-localizer/
+
+## Licencia
+
+NeuroLoc **no es software libre**. © 2026 José Pérez Cano, bajo la [PolyForm Strict License 1.0.0](LICENSE.md) (detalles en [`NOTICE.md`](NOTICE.md)).
+
+- Permitido sin pagar: uso no comercial (estudio personal, investigación, y uso no comercial por universidades, centros públicos de investigación, organizaciones sanitarias públicas y administraciones).
+- No permitido sin licencia escrita: cualquier uso comercial, redistribuir el software, modificarlo o crear obras derivadas. La licencia comercial puede incluir pago de licencia o royalties. Contacto: https://github.com/Jerry-Master
+- Los activos 3D y demás materiales de terceros (ver `viewer3d/public/CREDITS.md` y `docs/asset-sources.md`) mantienen sus propias licencias.
