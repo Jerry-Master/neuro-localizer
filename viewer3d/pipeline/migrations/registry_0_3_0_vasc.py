@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """0.3.0-draft (2/2): fuentes BodyParts3D 4.0 para vasc.* (concepto FMA + elementos FJ) y nuevos IDs
 vasc.basilar.m.group y vasc.pca.<lat>.posterior_choroidal. Idempotente."""
-import json, pathlib
-REG = pathlib.Path(__file__).resolve().parents[3] / "docs/atlas-registry-draft.json"
+import json, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from paths import REGISTRY as REG
 # atlas_id (lado {lat}) -> (FMA der., FMA izq., [elementos FJ der.]); izq. = mismo FJ + 'M' (espejo BP3D)
 SIDED = {
  "vasc.ica.{lat}.group": ("FMA3949", "FMA4062", ["FJ1682"]),

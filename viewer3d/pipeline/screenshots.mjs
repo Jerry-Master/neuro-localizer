@@ -1,12 +1,12 @@
 // Capturas de revisión (Chromium headless, WebGL por SwiftShader). Requiere `npm run preview` en :4173.
-// Uso: node pipeline/screenshots.mjs [baseUrl]
-import { chromium } from 'playwright-core'
+// Uso: node pipeline/screenshots.mjs [baseUrl]  (por defecto http://127.0.0.1:4173/neuro-localizer/; CHROME=ruta para forzar el navegador)
+import { launch, DEFAULT_BASE, withDebug } from './browser.mjs'
+import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
-const base = process.argv[2] ?? 'http://127.0.0.1:4173/'
-const out = new URL('../screenshots-review/', import.meta.url).pathname
+const base = process.argv[2] ?? DEFAULT_BASE
+const out = fileURLToPath(new URL('../screenshots-review/', import.meta.url))
 fs.mkdirSync(out, { recursive: true })
-const exe = process.env.CHROME ?? ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(p => fs.existsSync(p))
-const browser = await chromium.launch({ executablePath: exe, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
+const browser = await launch()
 const shots = [
   { name: 'desktop-acm-izq', vp: { width: 1280, height: 800 }, q: '' },
   { name: 'desktop-no-disponibles', vp: { width: 1280, height: 800 }, q: '?case=demo/ids-no-disponibles.json' },
@@ -23,8 +23,8 @@ for (const s of shots) {
   const ctx = await browser.newContext({ viewport: s.vp, deviceScaleFactor: s.mobile ? 2 : 1, isMobile: !!s.mobile, hasTouch: !!s.mobile })
   const page = await ctx.newPage()
   const errors = []; page.on('pageerror', e => errors.push(String(e))); page.on('console', m => m.type() === 'error' && errors.push(m.text()))
-  await page.goto(base + s.q, { waitUntil: 'networkidle' })
-  await page.waitForFunction(() => !document.body.innerText.includes('Cargando atlas'), null, { timeout: 60000 })
+  await page.goto(withDebug(base, s.q), { waitUntil: 'networkidle' })
+  await page.waitForFunction(() => !document.body.innerText.includes('Preparando el atlas'), null, { timeout: 60000 })
   if (s.click) { await page.getByText(s.click).click() }
   await page.waitForTimeout(1500)
   const file = `${out}${s.name}.png`

@@ -10,9 +10,11 @@ const exe = process.env.CHROME ?? ['/usr/bin/google-chrome', '/usr/bin/chromium'
 const browser = await chromium.launch({ executablePath: exe, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 const D = { width: 1280, height: 800 }, M = { width: 390, height: 844 }
 // cam: [posición, objetivo] en coordenadas three (mm, MNI305; x der., y sup., z = -posterior)
-const BS = [[-95, -10, -70], [0, -28, 24]], BS_R = [[95, -40, -60], [0, -30, 24]]
-const C5 = [[70, -110, 95], [0, -128, 42]], C5W = [[160, -60, 160], [0, -150, 42]]
+const BS = [[-110, -45, -45], [0, -30, 26]], BS_R = [[105, -55, -40], [0, -32, 26]]
+const C5 = [[45, -105, 85], [0, -128, 41]], C5W = [[150, -40, 170], [0, -110, 30]]
+const ALN = [[-230, -60, 20], [0, -40, 20]]
 const shots = [
+  { name: 'desktop-alineacion-tronco-medula-lateral', vp: D, q: '?case=demo/alineacion-tronco-medula.json', cam: ALN },
   { name: 'desktop-tronco-benedikt-izq', vp: D, q: '?case=demo/tronco-benedikt-izq.json', cam: BS },
   { name: 'desktop-tronco-benedikt-izq-auto', vp: D, q: '?case=demo/tronco-benedikt-izq.json' },
   { name: 'desktop-tronco-abducens-izq-fallback', vp: D, q: '?case=demo/tronco-abducens-izq.json', cam: BS_R },
@@ -29,14 +31,14 @@ for (const s of shots) {
   const ctx = await browser.newContext({ viewport: s.vp, deviceScaleFactor: s.mobile ? 2 : 1, isMobile: !!s.mobile, hasTouch: !!s.mobile })
   const page = await ctx.newPage()
   const errors = []; page.on('pageerror', e => errors.push(String(e))); page.on('console', m => m.type() === 'error' && errors.push(m.text()))
-  await page.goto(base + s.q, { waitUntil: 'networkidle' })
-  await page.waitForFunction(() => !document.body.innerText.includes('Cargando atlas'), null, { timeout: 90000 })
-  await page.waitForFunction(() => (window.__n3dLoaded?.layers ?? []).some(l => l === 'brainstem' || l === 'spinal'), null, { timeout: 90000 })
+  await page.goto(base + s.q + '&debug=1', { waitUntil: 'networkidle' })
+  await page.waitForFunction(() => !/Cargando atlas|Preparando el atlas/.test(document.body.innerText), null, { timeout: 90000 })
+  await page.waitForFunction(() => (window.__n3dLoaded?.layers ?? []).some(l => l === 'brainstem' || l === 'spinal') && (!location.search.includes('alineacion') || window.__n3dLoaded.layers.length >= 3), null, { timeout: 90000 })
   await page.waitForTimeout(1500)
   if (s.cam) {
     await page.evaluate(([p, t]) => {
       const st = window.__n3d; st.camera.position.set(...p); st.camera.near = 1; st.camera.far = 3000; st.camera.updateProjectionMatrix()
-      const c = st.controls; if (c) { c.target.set(...t); c.update() } else st.camera.lookAt(...t)
+      const c = (st.get ? st.get().controls : st.controls); if (c?.setLookAt) c.setLookAt(...p, ...t, false); else if (c?.target) { c.target.set(...t); c.update() } else st.camera.lookAt(...t)
       st.invalidate()
     }, s.cam)
     await page.waitForTimeout(800)

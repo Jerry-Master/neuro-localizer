@@ -6,7 +6,8 @@
 import json, pathlib, numpy as np, nibabel as nb
 from scipy.spatial import cKDTree
 from glb_lib import normals, write_glb
-HERE = pathlib.Path(__file__).parent; ROOT = HERE.parents[1]; BP = HERE / "raw/bp3d"; OUT = HERE / "out"
+from paths import raw_dir, REGISTRY, OUT
+RAW = raw_dir(); BP = RAW / "bp3d"; OUT.mkdir(exist_ok=True)
 BP3D = "bodyparts3d_4.0"
 
 def obj(e):
@@ -27,7 +28,7 @@ def align():
     els = [l.split("\t")[2] for l in open(BP / "partof_element_parts.txt").read().splitlines()[1:]
            if l.split("\t")[0] in ("FMA61819", "FMA67292")]  # hemisferios cerebrales BP3D
     src = bp_to_ras(np.concatenate([obj(e)[0] for e in els]))[::2]
-    dst = np.concatenate([nb.load(HERE / f"raw/tpl-fsaverage_hemi-{h}_den-10k_pial.surf.gii").darrays[0].data for h in "LR"]).astype(float)
+    dst = np.concatenate([nb.load(RAW / f"tpl-fsaverage_hemi-{h}_den-10k_pial.surf.gii").darrays[0].data for h in "LR"]).astype(float)
     A = np.eye(4); s = np.ptp(dst, 0) / np.ptp(src, 0)  # init: cajas envolventes
     A[:3, :3] = np.diag(s); A[:3, 3] = (dst.min(0) + dst.max(0)) / 2 - s * (src.min(0) + src.max(0)) / 2
     td = cKDTree(dst)
@@ -40,7 +41,7 @@ def align():
     return A
 
 if __name__ == "__main__":
-    reg = json.load(open(ROOT / "docs/atlas-registry-draft.json"))
+    reg = json.load(open(REGISTRY))
     elmap = [(r["id"], e) for r in reg["regions"] for s in r.get("sources", []) if s.get("atlas") == BP3D for e in s["elements"]]
     A = align()
     P, N, T, R, ids, off = [], [], [], [], [], 0

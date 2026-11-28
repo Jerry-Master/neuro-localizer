@@ -1,10 +1,10 @@
 // Medición de rendimiento (docs/viewer3d-perf.md). Requiere `npm run preview` en :4173.
 // Chromium headless + SwiftShader (render por software): los tiempos de "GPU" NO son representativos de un móvil real.
-import { chromium } from 'playwright-core'
+import { launch, DEFAULT_BASE, withDebug } from './browser.mjs'
+import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
-const base = process.argv[2] ?? 'http://127.0.0.1:4173/'
-const exe = ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(p => fs.existsSync(p))
-const browser = await chromium.launch({ executablePath: exe, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
+const base = process.argv[2] ?? DEFAULT_BASE
+const browser = await launch()
 const runs = [
   { name: 'ACM (corteza+territorios), LOD alto', q: '?lod=high', layers: 2 },
   { name: 'ACM (corteza+territorios), LOD bajo', q: '?lod=low', layers: 2 },
@@ -25,7 +25,7 @@ for (const r of runs) {
   const cdp = await ctx.newCDPSession(page)
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 })
   const t0 = Date.now()
-  await page.goto(base + r.q, { waitUntil: 'load' })
+  await page.goto(withDebug(base, r.q), { waitUntil: 'load' })
   await page.waitForFunction(n => (window.__n3dLoaded?.layers?.length ?? 0) >= n, r.layers, { timeout: 120000, polling: 100 })
   const loadMs = await page.evaluate(() => window.__n3dLoaded.t)   // ms desde navigationStart
   const wallMs = Date.now() - t0
@@ -61,4 +61,5 @@ for (const r of runs) {
 }
 await browser.close()
 console.log(JSON.stringify(results, null, 1))
-fs.writeFileSync(new URL('./out/perf-results.json', import.meta.url), JSON.stringify(results, null, 1))
+const outDir = fileURLToPath(new URL('./out/', import.meta.url)); fs.mkdirSync(outDir, { recursive: true })
+fs.writeFileSync(outDir + 'perf-results.json', JSON.stringify(results, null, 1))

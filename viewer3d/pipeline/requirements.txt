@@ -1,0 +1,15 @@
+# Python 3.13.5 (probado con 3.13; ver README.md). Instalar en un venv:  python3 -m venv .venv && .venv/bin/pip install -r pipeline/requirements.txt
+numpy==2.5.5
+scipy==1.18.1
+nibabel==5.5.0
+scikit-image==0.26.0
+trimesh==5.2.2              # build_spinal.py (slice_mesh_plane requiere shapely)
+shapely==2.2.0
+fast_simplification==0.2.0  # build_brainstem.py
+# transitivas fijadas (para que la salida sea reproducible)
+networkx==3.7
+pillow==13.0.0
+imageio==2.38.2
+lazy_loader==0.6
+tifffile==2026.11.26
+packaging==26.4

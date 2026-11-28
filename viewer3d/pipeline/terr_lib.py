@@ -3,9 +3,8 @@ El mapeo intensidad -> atlas_id se lee del registro canónico (sources[atlas=liu
 import json, pathlib
 import numpy as np, nibabel as nb
 from scipy import ndimage
-HERE = pathlib.Path(__file__).parent
-ROOT = HERE.parents[1]
-LIU = HERE / "raw/liu/ArterialAtlas.nii"
+from paths import raw_dir, REGISTRY
+LIU = raw_dir() / "liu/ArterialAtlas.nii"
 LIU_ATLAS = "liu_2023_arterial_territories"
 # fsaverage (MNI305) -> MNI152 (FreeSurfer CoordinateSystems wiki)
 M305_152 = np.array([[1.0022, 0.0071, -0.0177, 0.0528], [-0.0146, 0.9990, 0.0027, -1.5519],
@@ -14,7 +13,7 @@ M305_152 = np.array([[1.0022, 0.0071, -0.0177, 0.0528], [-0.0146, 0.9990, 0.0027
 VOX2MNI = np.array([[-1, 0, 0, 90], [0, 1, 0, -126], [0, 0, 1, -72], [0, 0, 0, 1]], float)
 
 def _mapping():
-    reg = json.load(open(ROOT / "docs/atlas-registry-draft.json"))
+    reg = json.load(open(REGISTRY))
     m = {}
     for r in reg["regions"]:
         for s in r.get("sources", []):

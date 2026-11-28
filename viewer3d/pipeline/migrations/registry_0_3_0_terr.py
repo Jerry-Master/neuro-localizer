@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Migración única del registro canónico 0.2.0-draft -> 0.3.0-draft (parte territorios, Liu 2023).
 Idempotente. Hace copia en docs/_backup/ antes de escribir. No borra ni renombra nada."""
-import json, pathlib, shutil
-ROOT = pathlib.Path(__file__).resolve().parents[3]
-REG = ROOT / "docs/atlas-registry-draft.json"
+import json, pathlib, shutil, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from paths import REGISTRY as REG, DOCS
 d = json.load(open(REG))
-bk = ROOT / "docs/_backup/atlas-registry-draft.0.2.0-draft.pre-0.3.0.json"
+bk = DOCS / "_backup/atlas-registry-draft.0.2.0-draft.pre-0.3.0.json"
+bk.parent.mkdir(exist_ok=True)
 if not bk.exists(): shutil.copy(REG, bk)
 R = {r["id"]: r for r in d["regions"]}
 order = [r["id"] for r in d["regions"]]

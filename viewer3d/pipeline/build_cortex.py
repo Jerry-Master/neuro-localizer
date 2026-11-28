@@ -6,8 +6,8 @@ Salida: out/cortex.<den>.raw.glb (luego gltf-transform meshopt). RAS mm -> Y-up:
 import sys, pathlib
 import numpy as np, nibabel as nb
 from glb_lib import normals, write_glb
-HERE = pathlib.Path(__file__).parent
-RAW, OUT = HERE / "raw", HERE / "out"
+from paths import raw_dir, OUT
+RAW = raw_dir(); OUT.mkdir(exist_ok=True)
 DROP = {"unknown", "corpuscallosum"}  # pared medial -> ctx.<lat>.hemisphere
 
 def hemi(den, h, atlas=None):

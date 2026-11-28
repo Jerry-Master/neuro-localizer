@@ -8,7 +8,8 @@ from scipy import ndimage
 from skimage import measure
 import terr_lib
 from glb_lib import normals, write_glb
-OUT = pathlib.Path(__file__).parent / "out"
+from paths import OUT
+OUT.mkdir(exist_ok=True)
 atlas = terr_lib.load_atlas()
 deep = terr_lib.labels("volume")
 P, N, T, R, ids = [], [], [], [], []
