@@ -49,7 +49,13 @@ export interface Neuro3DViewerHandle {
   resetView: () => void
   focusLesion: () => void
   focusRegion: (atlasId: string | string[]) => void
+  /** v3: select a set of structures from outside (structure tree, «whole pathway») — same as a tap, without the tap. */
+  selectIds: (ids: string[], focus?: boolean, label?: string) => void
+  /** v3: every region id that currently has geometry (loaded layers). */
+  getRenderable: () => string[]
 }
+/** v3 slice plane: axis and position 0–1 across the model. */
+export interface ClipState { axis: 'sagittal' | 'coronal' | 'axial'; pos: number }
 export type ViewName = 'left' | 'right' | 'superior' | 'inferior' | 'anterior' | 'posterior' | 'sagittal' | 'neuraxis'
 /** Estado de capas controlado desde fuera (panel de capas). */
 export interface LayerUiState { visible: boolean; opacity: number }

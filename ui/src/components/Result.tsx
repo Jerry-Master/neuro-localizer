@@ -7,6 +7,7 @@ import type { Key } from '../i18n/strings'
 import { against, discriminators, hypothesisTitle, isCoarse, notices, present, reasoningSplit, scaleOf, structureName, suggestions, territoryName, unexplainedPhrases } from '../result/present'
 import { SECTIONS } from '../catalog/catalog'
 import { ux } from '../i18n/ux'
+import { GraphEntry, Ladder, Multifocal, NextExams } from './ResultV3'
 
 // Optional, entered by the doctor; never inferred by the engine and never changes the ranking.
 export const NATURES: { id: string; es: string; en: string; viewer: LesionType }[] = [
@@ -107,14 +108,18 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
     <article className="nl-result" aria-labelledby="res-title">
       <div className="nl-result-head">
         <span className="nl-tags"><ScaleTag hh={h} /><CoarseTag h={h} /></span>
-        <h2 id="res-title" className="nl-result-title">{hypothesisTitle(h, l)}</h2>
+        <h2 id="res-title" className="nl-result-title">{p.lesions && p.lesions.length > 1 ? ux('graph.res.multi', l, { n: p.lesions.length }) : hypothesisTitle(h, l)}</h2>
         {p.lowStatus && <p className="nl-notice nl-notice-warn" role="status"><TriangleAlert size={16} aria-hidden="true" />{ux('result.lowConfidence', l)}</p>}
         {p.low && <p className="nl-notice nl-notice-info">{t('result.lowConfidence')}</p>}
       </div>
-      <dl className="nl-summary">
-        <div><dt>{t('result.location')}</dt><dd>{structureName(h, l)}</dd></div>
-        {terr && <div><dt>{t('result.territory')}</dt><dd>{terr}</dd></div>}
-      </dl>
+      {p.lesions && p.lesions.length > 1 ? <Multifocal out={out} lesions={p.lesions} exam={exam} /> : (
+        <dl className="nl-summary">
+          <div><dt>{t('result.location')}</dt><dd>{structureName(h, l)}</dd></div>
+          {terr && <div><dt>{t('result.territory')}</dt><dd>{terr}</dd></div>}
+        </dl>
+      )}
+      <Ladder out={out} />
+      <NextExams exam={exam} out={out} onExamine={onExamine} />
       {/* Optional and folded: the doctor's own hypothesis of the cause only recolours the 3D view. */}
       <section className="nl-fold nl-nature-fold">
         <button type="button" className="nl-fold-btn" aria-expanded={natOpen} onClick={() => setNatOpen((x) => !x)}>
@@ -179,6 +184,7 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
           )}
         </section>
       )}
+      <GraphEntry out={out} exam={exam} />
       {sug && (
         <section className="nl-fold">
           <button type="button" className="nl-fold-btn" aria-expanded={missing} onClick={() => setMissing((o) => !o)}>

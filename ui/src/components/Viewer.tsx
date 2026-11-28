@@ -1,7 +1,13 @@
-import { Info, Layers3, LocateFixed, Maximize2, Minimize2, X } from 'lucide-react'
+import { Crosshair, Info, Layers3, LocateFixed, Maximize2, Minimize2, Route, Search, Focus, X } from 'lucide-react'
 import type { PointerEvent as RPointerEvent, TouchEvent as RTouchEvent } from 'react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { HighlightPayload, LayerUiState, LesionType, Neuro3DViewerHandle, ResolvedEntry, ViewName } from '../../../viewer3d/src/viewer/types'
+import type { ClipState, HighlightPayload, LayerUiState, LesionType, Neuro3DViewerHandle, ResolvedEntry, ViewName } from '../../../viewer3d/src/viewer/types'
+import type { RegionPick } from '../../../viewer3d/src/viewer/Neuro3DViewer'
+import { blurbOf, isSchematic, pathwayOf, SYSTEM_ES } from '../../../viewer3d/src/viewer/anatomy'
+import { ux, type UxKey } from '../i18n/ux'
+import { findingText } from '../model/format'
+import { getAt } from '../model/pointer'
+import { hypothesisTitle, structureName } from '../result/present'
 import { LAYERS, layerDefaults } from '../../../viewer3d/src/viewer/layers'   // single default-layers rule (also for the standalone viewer)
 import { useT } from '../app/ctx'
 import { loadRegistry } from '../engine/run'
@@ -12,17 +18,20 @@ import '../styles/viewer.css'
 
 const Neuro3DViewer = lazy(() => import('../../../viewer3d/src/viewer/Neuro3DViewer').then((m) => ({ default: m.Neuro3DViewer })))
 
-// "Vista": four presets, inside the Estructuras panel (not first level).
-const VIEWS: { view: ViewName; label: Key }[] = [
-  { view: 'left', label: 'viewer.view.left' }, { view: 'right', label: 'viewer.view.right' },
-  { view: 'superior', label: 'viewer.view.superior' }, { view: 'anterior', label: 'viewer.view.frontal' },
+// "Vista": presets inside the Estructuras panel (not first level). v3: six orthogonal views + the whole model.
+const VIEWS: { view: ViewName; label: UxKey }[] = [
+  { view: 'left', label: 'v3.view.left' }, { view: 'right', label: 'v3.view.right' }, { view: 'anterior', label: 'v3.view.anterior' },
+  { view: 'posterior', label: 'v3.view.posterior' }, { view: 'superior', label: 'v3.view.superior' }, { view: 'inferior', label: 'v3.view.inferior' },
+  { view: 'neuraxis', label: 'v3.view.all' },
 ]
+const SLICES: (ClipState['axis'] | null)[] = [null, 'sagittal', 'coronal', 'axial']
 // The four switches of the Estructuras panel mapped onto the viewer layers (layers.ts).
 // "Nervios" = pns layer; it only shows once that layer has a glb (url) – no dead switch.
-const GROUPS: { id: 'brain' | 'stem' | 'nerves' | 'arteries'; label: Key; keys: string[] }[] = [
+const GROUPS: { id: 'brain' | 'deep' | 'stem' | 'nerves' | 'arteries'; label: Key | UxKey; v3?: boolean; keys: string[] }[] = [
   { id: 'brain', label: 'viewer.sw.brain', keys: ['cortex'] },
+  { id: 'deep', label: 'v3.sw.deep', v3: true, keys: ['deep'] },
   { id: 'stem', label: 'viewer.sw.stem', keys: ['brainstem', 'spinal'] },
-  { id: 'nerves', label: 'viewer.sw.nerves', keys: ['pns'] },
+  { id: 'nerves', label: 'v3.sw.nerves', v3: true, keys: ['pns'] },
   { id: 'arteries', label: 'viewer.sw.arteries', keys: ['vessels', 'territories'] },
 ]
 const hasUrl = (k: string) => LAYERS.some((L) => L.key === k && L.url)
@@ -59,7 +68,7 @@ function tapProps(fn: () => void) {
   }
 }
 
-export function ViewerPanel({ payload, lesionType, compact }: { payload: HighlightPayload | null; lesionType?: LesionType; compact?: boolean }) {
+export function ViewerPanel({ payload, lesionType, compact, out, exam }: { payload: HighlightPayload | null; lesionType?: LesionType; compact?: boolean; out?: any; exam?: any }) {
   const { t, l } = useT()
   const ref = useRef<Neuro3DViewerHandle>(null)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -73,11 +82,15 @@ export function ViewerPanel({ payload, lesionType, compact }: { payload: Highlig
   const [hint, setHint] = useState(true)
   const [reg, setReg] = useState<Reg | null>(null)
   const [resolved, setResolved] = useState<ResolvedEntry[]>([])
+  const [explode, setExplode] = useState(0)
+  const [clip, setClip] = useState<ClipState | null>(null)
+  const [pick, setPick] = useState<RegionPick | null>(null)
+  const [query, setQuery] = useState('')
   const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches
   const full = useHashRoute() === 'visor'   // #/visor: the same viewer instance, fixed full screen (no remount, same case and highlight)
 
   // Estructuras panel: closed by default and for every new case; closes on Esc and on a pointerdown outside it.
-  useEffect(() => { setPanel(false); setLayers(null) }, [payload])
+  useEffect(() => { setPanel(false); setLayers(null); setPick(null); setExplode(0); setClip(null) }, [payload])
   useEffect(() => {
     if (!panel) return
     const down = (e: PointerEvent) => { const t = e.target as Node; if (!panelRef.current?.contains(t) && !panelBtnRef.current?.contains(t)) setPanel(false) }
@@ -129,6 +142,7 @@ export function ViewerPanel({ payload, lesionType, compact }: { payload: Highlig
   }, [effective, reg, resolved])
 
   const defaults = useMemo(() => layerDefaults(effective), [effective])
+  const lesionHyps = useMemo(() => (out?.multifocal?.lesions ?? []).map((id: string) => out.hypotheses.find((h: any) => h.id === id)).filter(Boolean), [out])
   const groupOn = (keys: string[]) => keys.some((k) => cur[k]?.visible)
   const setGroup = (keys: string[], on: boolean) => {
     const next = { ...cur }
@@ -143,6 +157,16 @@ export function ViewerPanel({ payload, lesionType, compact }: { payload: Highlig
 
   return (
     <div className={`nl-viewer${compact ? ' is-compact' : ''}${full ? ' is-full' : ''}`} role={full ? 'dialog' : undefined} aria-modal={full ? true : undefined} aria-label={full ? t('viewer.title') : undefined}>
+      {lesionHyps.length > 1 && (
+        <div className={`nl-vlesions${full ? ' is-full' : ''}`} role="group" aria-label={ux('mf.title', l)}>
+          {lesionHyps.map((h: any, i: number) => (
+            <button key={h.id} type="button" className="nl-vlesion-chip" onClick={() => {
+              const ids = resolved.filter((r) => r.entry.hypothesis === h.id && (r.entry.role ?? 'lesion') === 'lesion').flatMap((r) => r.renderIds)
+              ref.current?.focusRegion(ids)
+            }}><span className="nl-mf-badge" aria-hidden="true">{i + 1}</span>{structureName(h, l) || hypothesisTitle(h, l)}</button>
+          ))}
+        </div>
+      )}
       {!full && caption && (
         <div className="nl-viewer-caption">
           <small>{captionTitle(l)}</small>
@@ -151,7 +175,8 @@ export function ViewerPanel({ payload, lesionType, compact }: { payload: Highlig
       )}
       <div className="nl-viewer-canvas">
         <Suspense fallback={<div className="nl-viewer-loading" role="status">…</div>}>
-          <Neuro3DViewer ref={ref} payload={effective} layers={cur} isolate={isolate} autoGhost gizmo={false} onViewChange={setView} onResolved={onResolved} />
+          <Neuro3DViewer ref={ref} payload={effective} layers={cur} isolate={isolate} autoGhost gizmo={false} onViewChange={setView} onResolved={onResolved}
+            explode={explode} clip={clip} onRegionSelected={setPick} />
         </Suspense>
         {full && (
           <button type="button" ref={closeBtnRef} className="nl-vbtn nl-vclose" {...tapProps(closeVisor)} aria-label={t('common.action.close')} title={t('common.action.close')}><X size={20} aria-hidden="true" /></button>
@@ -184,18 +209,34 @@ export function ViewerPanel({ payload, lesionType, compact }: { payload: Highlig
             </div>
             {GROUPS.filter((g) => g.keys.some(hasUrl)).map((g) => (
               <label key={g.id} className="nl-vswitch">
-                <span>{t(g.label)}</span>
+                <span>{g.v3 ? ux(g.label as UxKey, l) : t(g.label as Key)}</span>
                 <input type="checkbox" role="switch" checked={groupOn(g.keys)} onChange={(e) => setGroup(g.keys, e.target.checked)} />
               </label>
             ))}
             <div className="nl-vseg-wrap">
               <span className="nl-vseg-label" id="nl-vseg-label">{t('viewer.views')}</span>
-              <div className="nl-vseg" role="group" aria-labelledby="nl-vseg-label">
+              <div className="nl-vseg nl-vseg-views" role="group" aria-labelledby="nl-vseg-label">
                 {VIEWS.map((v) => (
-                  <button key={v.view} type="button" className={view === v.view ? 'is-on' : ''} aria-pressed={view === v.view} onClick={() => ref.current?.setView(v.view)}>{t(v.label)}</button>
+                  <button key={v.view} type="button" className={view === v.view ? 'is-on' : ''} aria-pressed={view === v.view} onClick={() => ref.current?.setView(v.view)}>{ux(v.label, l)}</button>
                 ))}
               </div>
             </div>
+            <label className="nl-vrange">
+              <span>{ux('v3.explode', l)}</span>
+              <input type="range" min={0} max={1} step={0.05} value={explode} onChange={(e) => setExplode(Number(e.target.value))} aria-valuetext={`${Math.round(explode * 100)} %`} />
+            </label>
+            <div className="nl-vseg-wrap">
+              <span className="nl-vseg-label" id="nl-vslice-label">{ux('v3.slice', l)}</span>
+              <div className="nl-vseg" role="group" aria-labelledby="nl-vslice-label">
+                {SLICES.map((a) => (
+                  <button key={a ?? 'none'} type="button" className={(clip?.axis ?? null) === a ? 'is-on' : ''} aria-pressed={(clip?.axis ?? null) === a}
+                    onClick={() => setClip(a ? { axis: a, pos: clip?.pos ?? 0.5 } : null)}>{ux(a ? (`v3.slice.${a}` as UxKey) : 'v3.slice.none', l)}</button>
+                ))}
+              </div>
+              {clip && <label className="nl-vrange"><span className="nl-sr">{ux('v3.slice.pos', l)}</span>
+                <input type="range" min={0.02} max={0.98} step={0.01} value={clip.pos} onChange={(e) => setClip({ ...clip, pos: Number(e.target.value) })} aria-label={ux('v3.slice.pos', l)} /></label>}
+            </div>
+            <StructureSearch viewer={ref} reg={reg} query={query} setQuery={setQuery} onPick={() => setPanel(false)} />
             <label className="nl-vswitch">
               <span>{t('viewer.isolateLesion')}</span>
               <input type="checkbox" role="switch" checked={isolate} onChange={(e) => setIsolate(e.target.checked)} />
@@ -203,7 +244,67 @@ export function ViewerPanel({ payload, lesionType, compact }: { payload: Highlig
           </div>
         )}
       </div>
+      {pick && <Inspector pick={pick} full={full} resolved={resolved} out={out} exam={exam} viewer={ref} onIsolate={() => setIsolate(true)} onClose={() => { setPick(null); ref.current?.selectIds([], false) }} />}
       {noModel && <p className="nl-notice nl-notice-info nl-viewer-note" role="status"><Info size={16} aria-hidden="true" />{t('viewer.noModel', { name: noModel.charAt(0).toLowerCase() + noModel.slice(1) })}</p>}
     </div>
+  )
+}
+
+/** v3 «Buscar estructura»: any structure with geometry, by its clinical name; a tap selects and centres it. */
+function StructureSearch({ viewer, reg, query, setQuery, onPick }: { viewer: React.RefObject<Neuro3DViewerHandle | null>; reg: Reg | null; query: string; setQuery: (q: string) => void; onPick: () => void }) {
+  const { l } = useT()
+  const names = useMemo(() => {
+    const ids = viewer.current?.getRenderable() ?? []
+    const seen = new Map<string, string>()
+    for (const id of ids) { const n = reg ? fullName(reg, id) : null; if (n && !seen.has(n)) seen.set(n, id) }
+    return [...seen].map(([name, id]) => ({ name, id }))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reg, query.length > 0])
+  const norm = (x: string) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  const hits = query.trim().length >= 2 ? names.filter((n) => norm(n.name).includes(norm(query.trim()))).slice(0, 8) : []
+  return (
+    <div className="nl-vfind">
+      <label className="nl-vfind-box"><Search size={16} aria-hidden="true" /><span className="nl-sr">{ux('v3.find', l)}</span>
+        <input type="search" value={query} placeholder={ux('v3.find.ph', l)} aria-label={ux('v3.find', l)} onChange={(e) => setQuery(e.target.value)} /></label>
+      {query.trim().length >= 2 && (hits.length ? (
+        <ul className="nl-vfind-list">{hits.map((h) => (
+          <li key={h.id}><button type="button" onClick={() => { viewer.current?.selectIds([h.id]); setQuery(''); onPick() }}>{h.name}</button></li>
+        ))}</ul>
+      ) : <p className="nl-small nl-muted">{ux('v3.find.none', l)}</p>)}
+    </div>
+  )
+}
+
+/** v3 inspector: what was tapped, its role in THIS result, the patient's findings it explains, and what a lesion there causes. */
+function Inspector({ pick, full, resolved, out, exam, viewer, onIsolate, onClose }: { pick: RegionPick; full: boolean; resolved: ResolvedEntry[]; out?: any; exam?: any;
+  viewer: React.RefObject<Neuro3DViewerHandle | null>; onIsolate: () => void; onClose: () => void }) {
+  const { t, l } = useT()
+  const unit = pick.unit ?? [pick.id]
+  const hits = resolved.filter((r) => r.renderIds.some((id) => unit.includes(id)))
+  const ORDER = ['lesion', 'candidate', 'pathway', 'territory', 'spared']
+  const best = hits.sort((a, b) => ORDER.indexOf(a.entry.role ?? 'lesion') - ORDER.indexOf(b.entry.role ?? 'lesion'))[0]
+  const role = best ? (best.requested.startsWith('terr.') ? 'territory' : best.entry.role ?? 'lesion') : 'none'
+  const h = best?.entry.hypothesis ? out?.hypotheses?.find((x: any) => x.id === best.entry.hypothesis) : null
+  const explains = h && (role === 'lesion' || role === 'candidate') ? [...new Set((h.explains ?? []).map((p: string) => findingText(p, getAt(exam, p), l)).filter(Boolean))] as string[] : []
+  const blurb = blurbOf(pick.id, l)
+  const path = pathwayOf(pick.id, viewer.current?.getRenderable() ?? [])
+  return (
+    <aside className={`nl-vinsp${full ? ' is-full' : ''}`} aria-label={pick.label ?? ''}>
+      <header className="nl-vinsp-head">
+        <div>
+          <h3>{pick.label}</h3>
+          <p className="nl-small nl-muted">{SYSTEM_ES[pick.layer ?? ''] ?? ''}{isSchematic(pick.id) && <span className="nl-vinsp-schem"> · {ux('v3.insp.schematic', l)}</span>}</p>
+        </div>
+        <button type="button" className="nl-vpanel-x" onClick={onClose} aria-label={t('common.action.close')}><X size={18} aria-hidden="true" /></button>
+      </header>
+      <p className={`nl-vinsp-role nl-role-tag-${role}`}>{ux(`v3.insp.role.${role}` as UxKey, l)}{h && <> · {hypothesisTitle(h, l)}</>}</p>
+      {explains.length > 0 && <div className="nl-small"><strong>{ux('v3.insp.explains', l)}:</strong> {explains.join('; ')}</div>}
+      {blurb && <p className="nl-small">{blurb}</p>}
+      <div className="nl-vinsp-actions">
+        <button type="button" className="nl-btn nl-btn-tertiary" onClick={() => viewer.current?.focusRegion(unit)}><Crosshair size={16} aria-hidden="true" />{ux('v3.insp.center', l)}</button>
+        {path && path.ids.length > 1 && <button type="button" className="nl-btn nl-btn-tertiary" onClick={() => viewer.current?.selectIds(path.ids, true, `${ux('v3.insp.pathway', l)}: ${(pick.label ?? '').replace(/^Vía completa: /, '')}`)}><Route size={16} aria-hidden="true" />{ux('v3.insp.pathway', l)}</button>}
+        <button type="button" className="nl-btn nl-btn-tertiary" onClick={onIsolate}><Focus size={16} aria-hidden="true" />{ux('v3.insp.isolate', l)}</button>
+      </div>
+    </aside>
   )
 }

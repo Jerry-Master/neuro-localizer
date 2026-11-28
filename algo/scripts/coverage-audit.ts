@@ -1,9 +1,12 @@
 import fs from "node:fs";
+// Atlas coverage audit: runs the engine on fixtures + the single/two-sign battery and resolves every highlighted id against a
+// renderable-id manifest. Usage: node scripts/coverage-audit.ts ../viewer3d/pipeline/renderable-ids.json
 import { localize } from "../src/index.ts";
 import { REGISTRY, load } from "../test/helpers.ts";
 import { oneSigns, twoSigns, exam } from "../test/battery.ts";
 const reg = JSON.parse(fs.readFileSync("../viewer3d/public/registry.json", "utf8"));
-const rend = new Set<string>(Object.values(JSON.parse(fs.readFileSync(process.argv[2], "utf8")) as string[][]).flat());
+const man = JSON.parse(fs.readFileSync(process.argv[2] ?? "../viewer3d/pipeline/renderable-ids.json", "utf8"));
+const rend = new Set<string>(man.ids ?? (Object.values(man) as string[][]).flat());
 const parent = new Map<string, string | null>(); const kids = new Map<string, string[]>();
 for (const [id, row] of Object.entries<any>(reg.regions)) { const [p, , m] = Array.isArray(row) ? row : [row.parent, row.name_es, row.members]; parent.set(id, p); if (p) (kids.get(p) ?? kids.set(p, []).get(p)!).push(id); for (const x of m ?? []) (kids.get(id) ?? kids.set(id, []).get(id)!).push(x); }
 const LEVELS = [...Array.from({ length: 8 }, (_, i) => `c${i + 1}`), ...Array.from({ length: 12 }, (_, i) => `t${i + 1}`), ...Array.from({ length: 5 }, (_, i) => `l${i + 1}`), ...Array.from({ length: 5 }, (_, i) => `s${i + 1}`), "co1"];

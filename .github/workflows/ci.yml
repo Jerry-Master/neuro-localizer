@@ -1,0 +1,69 @@
+name: CI (tests + e2e, no deploy)
+
+# Same gate as the Pages workflow (engine tests, vitest, typecheck, Playwright on iPhone 15 WebKit, Pixel 7, Desktop Chrome and
+# Desktop Safari) for pull requests and every branch except main, so nothing reaches main without the full suite green.
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            ui/package-lock.json
+            viewer3d/package-lock.json
+            algo/package-lock.json
+      - name: Install shared deps
+        run: |
+          (cd viewer3d && npm ci)
+          if [ -f algo/package-lock.json ]; then (cd algo && npm ci); fi
+      - name: Install UI deps and Playwright browsers
+        working-directory: ui
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium webkit
+      - name: Engine tests (algo, node:test — goldens, battery, multifocal, atlas coverage)
+        working-directory: algo
+        run: npm test
+      - name: Unit tests (vitest)
+        working-directory: ui
+        run: npm test
+      - name: Typecheck (app + e2e)
+        working-directory: ui
+        run: |
+          npm run typecheck
+          npm run typecheck:e2e
+      - name: E2E (build + preview + iPhone 15, Pixel 7, Desktop Chrome, Desktop Safari)
+        working-directory: ui
+        env:
+          CI: "1"
+        run: npm run e2e
+      - name: Upload E2E report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report
+          path: |
+            ui/e2e/build/report
+            ui/e2e/build/test-results
+            docs/screenshots-qa
+          retention-days: 14
+

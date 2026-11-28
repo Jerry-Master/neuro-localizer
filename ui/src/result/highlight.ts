@@ -56,5 +56,21 @@ export function mapHighlight(raw: HighlightPayload | null | undefined, hypothese
       else regions.push(entry)
     }
   }
-  return { ...raw, regions, spans: leftover }
+  return withZone({ ...raw, regions, spans: leftover }, hypotheses)
+}
+
+/** v3: a coarse main hypothesis without any atlas id (e.g. «peripheral nerve, plexus or root, left side») gets a
+ *  display-only compatible zone so the 3D view is never empty: the plexuses and roots of that side, role «candidate». */
+export function zoneFor(h: any): string[] {
+  const s = h?.side === 'L' ? 'l' : h?.side === 'R' ? 'r' : null
+  if (!s) return []
+  if (h.level === 'pns_unspecified') return [`pns.brachial.${s}.plexus`, `pns.lumbosacral.${s}.plexus`]
+  return []
+}
+function withZone(p: HighlightPayload, hypotheses?: any[]): HighlightPayload {
+  const h1 = hypotheses?.[0]
+  if (!h1 || p.regions.some((r) => (r.role ?? 'lesion') === 'lesion' && r.hypothesis === h1.id)) return p
+  const zone = zoneFor(h1)
+  if (!zone.length) return p
+  return { ...p, regions: [...p.regions, ...zone.map((atlas_id) => ({ atlas_id, role: 'candidate' as Role, hypothesis: h1.id, lesion_type: 'unspecified' as const }))] }
 }

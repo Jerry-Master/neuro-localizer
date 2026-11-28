@@ -292,3 +292,5 @@ p { margin: 0; }
 
 .nl-bar-indeterminate span { width: 40%; animation: nl-slide 1.2s var(--nl-ease) infinite; }
 @keyframes nl-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.nl-menu-pop .nl-menu-link { display: flex; align-items: center; padding: var(--nl-space-3); border-radius: var(--nl-radius-sm); min-height: 44px; color: var(--nl-text); text-decoration: none; }
+.nl-menu-pop .nl-menu-link:hover { background: var(--nl-surface-2); }

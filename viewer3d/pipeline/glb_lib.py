@@ -21,7 +21,7 @@ def write_glb(path, meshes, layer, source, color=(0.85, 0.82, 0.8, 1)):
         a = {"bufferView": len(views) - 1, "componentType": ctype, "count": int(arr.shape[0]), "type": typ}
         if minmax: a["min"] = arr.min(0).tolist(); a["max"] = arr.max(0).tolist()
         accs.append(a); return len(accs) - 1
-    gm, nodes = [], []
+    gm, nodes, extra_mats = [], [], []
     for m in meshes:
         attrs = {"POSITION": add(m["pos"], 34962, 5126, "VEC3", True), "NORMAL": add(m["nrm"], 34962, 5126, "VEC3")}
         extras = {"layer": layer, "region_sets": {}}
@@ -30,12 +30,15 @@ def write_glb(path, meshes, layer, source, color=(0.85, 0.82, 0.8, 1)):
             if name == "_REGION": extras["regions"] = ids
             else: extras["region_sets"][name.lower()] = ids
         i = add(m["tri"].astype(np.uint32).reshape(-1), 34963, 5125, "SCALAR")
-        gm.append({"name": m["name"], "primitives": [{"attributes": attrs, "indices": i, "material": 0}], "extras": extras})
+        mat = 0
+        if m.get("material"):                     # material propio (p.ej. silueta translúcida sin regiones)
+            extra_mats.append(m["material"]); mat = len(extra_mats)
+        gm.append({"name": m["name"], "primitives": [{"attributes": attrs, "indices": i, "material": mat}], "extras": extras})
         nodes.append({"name": m["name"], "mesh": len(gm) - 1})
     while len(bin_) % 4: bin_.append(0)
     g = {"asset": {"version": "2.0", "generator": "neuroloc viewer3d/pipeline", "extras": {"source": source, "layer": layer}},
          "scene": 0, "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes, "meshes": gm,
-         "materials": [{"name": layer, "pbrMetallicRoughness": {"baseColorFactor": list(color), "metallicFactor": 0, "roughnessFactor": 0.8}}],
+         "materials": [{"name": layer, "pbrMetallicRoughness": {"baseColorFactor": list(color), "metallicFactor": 0, "roughnessFactor": 0.8}}] + extra_mats,
          "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": len(bin_)}]}
     js = json.dumps(g, separators=(",", ":")).encode(); js += b" " * ((4 - len(js) % 4) % 4)
     with open(path, "wb") as fh:

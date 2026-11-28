@@ -1,0 +1,164 @@
+// «Cómo se ha llegado» (v3): the engine's reasoning for THIS exam as a layered graph a clinician can audit:
+// hallazgos → signos derivados → hipótesis (con su balance) → resultado. Tap a node to highlight its links and read why;
+// «¿Por qué no…?» lists the localization rules that nearly fired and the condition that failed.
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useT } from '../app/ctx'
+import type { Locale } from '../catalog/types'
+import { findingText, pointerLabel } from '../model/format'
+import { getAt } from '../model/pointer'
+import { hypothesisTitle, renderStep, structureName } from '../result/present'
+import { nodeText, templateText, type Node } from '../result/explain'
+import { LOCALIZE, runTrace } from '../engine/run'
+import { ux } from '../i18n/ux'
+
+type GNode = { id: string; col: 0 | 1 | 2 | 3; label: string; sub?: string; tone?: 'abn' | 'sign' | 'hyp' | 'hyp-main' | 'res' }
+type Edge = { from: string; to: string; kind: 'support' | 'explains' | 'against' }
+
+const pct = (x: number) => `${Math.round((x ?? 0) * 100)} %`
+const sideWord = (s: string | null, l: Locale) => (s === 'L' ? (l === 'es' ? 'izquierdo' : 'left') : s === 'R' ? (l === 'es' ? 'derecho' : 'right') : '')
+
+export function buildGraph(out: any, exam: any, l: Locale) {
+  const chain: any[] = out.reasoning_chain ?? []
+  const abn: string[] = chain.find((s) => s.stage === 'normalize')?.supporting_findings ?? []
+  const nodes: GNode[] = []; const edges: Edge[] = []
+  for (const p of abn) nodes.push({ id: `f:${p}`, col: 0, label: findingText(p, getAt(exam, p), l) || pointerLabel(p, l), tone: 'abn' })
+  const derive = chain.filter((s) => s.stage === 'derive')
+  for (const s of derive) {
+    const txt = renderStep(s, l, chain); if (!txt) continue
+    nodes.push({ id: `s:${s.id}`, col: 1, label: txt, tone: 'sign' })
+    for (const p of s.supporting_findings ?? []) if (abn.includes(p)) edges.push({ from: `f:${p}`, to: `s:${s.id}`, kind: 'support' })
+  }
+  const mf = out.multifocal?.lesions as string[] | undefined
+  for (const h of out.hypotheses ?? []) {
+    const main = mf ? mf.includes(h.id) : h.rank === 1
+    nodes.push({ id: `h:${h.id}`, col: 2, label: hypothesisTitle(h, l), sub: `${structureName(h, l)} · ${pct(h.confidence)}`, tone: main ? 'hyp-main' : 'hyp' })
+    const signSteps = new Set(h.reasoning_step_ids ?? [])
+    for (const s of derive) if (signSteps.has(s.id) && nodes.some((n) => n.id === `s:${s.id}`)) edges.push({ from: `s:${s.id}`, to: `h:${h.id}`, kind: 'support' })
+    for (const p of h.explains ?? []) if (abn.includes(p)) edges.push({ from: `f:${p}`, to: `h:${h.id}`, kind: 'explains' })
+    for (const p of h.contradicting ?? []) if (abn.includes(p) || getAt(exam, p) !== undefined) {
+      if (!nodes.some((n) => n.id === `f:${p}`)) nodes.push({ id: `f:${p}`, col: 0, label: findingText(p, getAt(exam, p), l) || pointerLabel(p, l) })
+      edges.push({ from: `f:${p}`, to: `h:${h.id}`, kind: 'against' })
+    }
+  }
+  const resLabel = mf ? ux('graph.res.multi', l).replace('{n}', String(mf.length)) : out.status === 'low_confidence' ? ux('graph.res.low', l) : ux('graph.res.main', l)
+  nodes.push({ id: 'r', col: 3, label: resLabel, sub: mf ? pct(out.multifocal.confidence) : out.summary?.confident ? `${out.summary.confident.label} · ${pct(out.summary.confident.probability)}` : undefined, tone: 'res' })
+  for (const h of out.hypotheses ?? []) if (mf ? mf.includes(h.id) : h.rank === 1) edges.push({ from: `h:${h.id}`, to: 'r', kind: 'support' })
+  return { nodes, edges }
+}
+
+function Breakdown({ h, l }: { h: any; l: Locale }) {
+  const b = h.score_breakdown ?? {}
+  const labels = (ps: string[] | undefined) => [...new Set((ps ?? []).map((p) => pointerLabel(p, l)).filter(Boolean))]
+  const prior = (h.prior ?? 0) >= 1 ? ux('graph.prior.high', l) : (h.prior ?? 0) <= -0.5 ? ux('graph.prior.low', l) : ux('graph.prior.mid', l)
+  const pro = (h.discriminators ?? []).filter((d: any) => d.weight > 0).map((d: any) => d.label)
+  const con = (h.discriminators ?? []).filter((d: any) => d.weight < 0).map((d: any) => d.label)
+  return (
+    <div className="nl-graph-detail">
+      <h4>{hypothesisTitle(h, l)}</h4>
+      <p className="nl-small nl-muted">{structureName(h, l)}</p>
+      <ul className="nl-graph-balance">
+        <li className="is-pro">{ux('graph.explains', l).replace('{n}', String(h.explains?.length ?? b.explained ?? 0))}{labels(h.explains).length > 0 && <>: {labels(h.explains).join(', ')}</>}</li>
+        {(h.unexplained?.length ?? 0) > 0 && <li className="is-neutral">{ux('graph.unexplained', l).replace('{n}', String(h.unexplained.length))}: {labels(h.unexplained).join(', ')}</li>}
+        {(h.contradicting?.length ?? 0) > 0 && <li className="is-con">{ux('graph.against', l).replace('{n}', String(h.contradicting.length))}: {labels(h.contradicting).join(', ')}</li>}
+        {(b.hard ?? 0) > 0 && <li className="is-con">{ux('graph.hard', l)}</li>}
+        {pro.length > 0 && <li className="is-pro">{ux('graph.disc.pro', l)}: {pro.join('; ')}</li>}
+        {con.length > 0 && <li className="is-con">{ux('graph.disc.con', l)}: {con.join('; ')}</li>}
+        <li className="is-neutral">{ux('graph.prior', l)}: {prior}</li>
+      </ul>
+      <p className="nl-small nl-muted">{ux('graph.formula', l)}</p>
+    </div>
+  )
+}
+
+/** Localization rules that did not fire, closest first, with the conditions that failed (non-coarse, ≤ 3 failures). */
+export function nearMisses(exam: any, out: any, l: Locale, max = 6) {
+  const fired = new Set((out.hypotheses ?? []).map((h: any) => h.rule_ids[0]))
+  const abn: string[] = (out.reasoning_chain ?? []).find((s: any) => s.stage === 'normalize')?.supporting_findings ?? []
+  const re = (g: string) => new RegExp('^' + g.split('/').slice(1).map((x) => (x === '**' ? '(?:/[^/]+)*' : x === '*' ? '/[^/]+' : '/' + x.replace(/[.+?^${}()|[\]\\]/g, '\\$&'))).join('') + '$')
+  // only rules that would explain something this patient has, on that side (a median-nerve rule is no «near miss» for a leg)
+  const relevant = (t: any) => {
+    const rule = LOCALIZE.find((r: any) => r.id === t.rule_id); if (!rule) return false
+    const S = t.side ?? 'L', O = S === 'L' ? 'R' : 'L'
+    return rule.hyp.explains.some((g: string) => !g.includes('{ROOT_MUSCLES}') && abn.some((p) => re(g.replaceAll('{S}', S).replaceAll('{O}', O)).test(p))) || (rule.root && abn.some((p) => p.startsWith('/motor/groups/') && p.endsWith(`/${S}`)))
+  }
+  const tr = runTrace(exam).filter((t: any) => !t.fired && !t.coarse && t.failed.length <= 3 && !fired.has(t.rule_id) && relevant(t))
+  const seen = new Set<string>(); const out2: { title: string; side: string; failed: string[] }[] = []
+  for (const t of tr.sort((a: any, b: any) => a.failed.length - b.failed.length || (a.rule_id < b.rule_id ? -1 : 1))) {
+    const rule = LOCALIZE.find((r: any) => r.id === t.rule_id); if (!rule) continue
+    const ls = rule.hyp.lesionSide; const S = t.side as string | null
+    const lesionSide = !S ? null : ls === 'ipsi' ? S : ls === 'contra' || ls === 'dominant' ? (S === 'L' ? 'R' : 'L') : null
+    const title = templateText(rule.hyp.structure[l], l, lesionSide)
+    const key = `${title}|${t.side}`; if (seen.has(key)) continue; seen.add(key)
+    out2.push({ title, side: sideWord(t.side, l), failed: (t.failed as Node[]).map((n) => nodeText(n, l)) })
+    if (out2.length >= max) break
+  }
+  return out2
+}
+
+export function DecisionGraph({ out, exam }: { out: any; exam: any }) {
+  const { l } = useT()
+  const g = useMemo(() => buildGraph(out, exam, l), [out, exam, l])
+  const misses = useMemo(() => nearMisses(exam, out, l), [exam, out, l])
+  const [sel, setSel] = useState<string | null>(() => { const m = g.nodes.find((n) => n.tone === 'hyp-main'); return m?.id ?? null })
+  const wrap = useRef<HTMLDivElement>(null)
+  const [paths, setPaths] = useState<{ d: string; kind: Edge['kind']; on: boolean }[]>([])
+  const linked = useMemo(() => {
+    if (!sel) return new Set<string>()
+    const s = new Set<string>([sel]); for (const e of g.edges) { if (e.from === sel) s.add(e.to); if (e.to === sel) s.add(e.from) }
+    return s
+  }, [sel, g.edges])
+  useLayoutEffect(() => {
+    const el = wrap.current; if (!el) return
+    const measure = () => {
+      const R = el.getBoundingClientRect(); const box = (id: string) => el.querySelector<HTMLElement>(`[data-gid="${CSS.escape(id)}"]`)?.getBoundingClientRect()
+      setPaths(g.edges.map((e) => {
+        const a = box(e.from), b = box(e.to); if (!a || !b) return null
+        const x1 = a.right - R.left + el.scrollLeft, y1 = a.top + a.height / 2 - R.top + el.scrollTop, x2 = b.left - R.left + el.scrollLeft, y2 = b.top + b.height / 2 - R.top + el.scrollTop
+        const dx = Math.max(24, (x2 - x1) / 2)
+        return { d: `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`, kind: e.kind, on: !sel || (e.from === sel || e.to === sel) }
+      }).filter(Boolean) as any)
+    }
+    measure(); const ro = new ResizeObserver(measure); ro.observe(el); return () => ro.disconnect()
+  }, [g, sel])
+  const hyp = sel?.startsWith('h:') ? (out.hypotheses ?? []).find((h: any) => `h:${h.id}` === sel) : null
+  const cols = [ux('graph.col.findings', l), ux('graph.col.signs', l), ux('graph.col.hyps', l), ux('graph.col.result', l)]
+  return (
+    <div className="nl-graph">
+      <p className="nl-small nl-muted">{ux('graph.help', l)}</p>
+      <div className="nl-graph-scroll" ref={wrap}>
+        <svg className="nl-graph-edges" aria-hidden="true">
+          {paths.map((p, i) => <path key={i} d={p.d} className={`nl-edge nl-edge-${p.kind}${p.on ? ' is-on' : ''}`} />)}
+        </svg>
+        {cols.map((title, c) => (
+          <div key={c} className="nl-graph-col">
+            <h4 className="nl-graph-col-title">{title}</h4>
+            {g.nodes.filter((n) => n.col === c).map((n) => (
+              <button key={n.id} type="button" data-gid={n.id} aria-pressed={sel === n.id}
+                className={`nl-gnode nl-gnode-${n.tone ?? 'plain'}${sel && !linked.has(n.id) ? ' is-dim' : ''}${sel === n.id ? ' is-sel' : ''}`}
+                onClick={() => setSel(sel === n.id ? null : n.id)}>
+                <span>{n.label}</span>{n.sub && <small>{n.sub}</small>}
+              </button>
+            ))}
+            {c === 1 && !g.nodes.some((n) => n.col === 1) && <p className="nl-small nl-muted">{ux('graph.noSigns', l)}</p>}
+          </div>
+        ))}
+      </div>
+      <ul className="nl-graph-legend nl-small">
+        <li><i className="nl-edge-key nl-edge-support" />{ux('graph.legend.support', l)}</li>
+        <li><i className="nl-edge-key nl-edge-explains" />{ux('graph.legend.explains', l)}</li>
+        <li><i className="nl-edge-key nl-edge-against" />{ux('graph.legend.against', l)}</li>
+      </ul>
+      {hyp && <Breakdown h={hyp} l={l} />}
+      <section className="nl-whynot">
+        <h4>{ux('graph.whynot', l)}</h4>
+        <p className="nl-small nl-muted">{ux('graph.whynot.help', l)}</p>
+        {misses.length === 0 ? <p className="nl-small">{ux('graph.whynot.none', l)}</p> : (
+          <ul>{misses.map((m, i) => (
+            <li key={i}><strong>{m.title}</strong>{m.side && <span className="nl-muted"> · {ux('graph.symptomSide', l)} {m.side}</span>}
+              <ul className="nl-whynot-fail">{m.failed.map((f, j) => <li key={j}>{f}</li>)}</ul></li>
+          ))}</ul>
+        )}
+      </section>
+    </div>
+  )
+}

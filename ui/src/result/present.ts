@@ -236,6 +236,8 @@ export interface Presented {
   low: boolean
   /** 0.2.2 status low_confidence. */
   lowStatus: boolean
+  /** v3: members of the multifocal explanation (main = lesions[0]) */
+  lesions?: any[]
   /** Sections to examine (EXAMINE_SECTION). */
   examine: string[]
   main?: any
@@ -245,6 +247,12 @@ export function present(out: any): Presented {
   const hyps: any[] = out?.hypotheses ?? []
   const lowStatus = out?.status === 'low_confidence'
   if (!hyps.length || out.status === 'insufficient_data') return { status: 'none', low: false, lowStatus: false, others: [], examine: examineSections(out) }
+  // v3 multifocal: the lesion set is shown together; «otras posibilidades» are only the remaining hypotheses
+  const ids: string[] = out.multifocal?.lesions ?? []
+  if (ids.length) {
+    const lesions = ids.map((id) => hyps.find((h) => h.id === id)).filter(Boolean)
+    return { status: 'ok', low: false, lowStatus: false, main: lesions[0], lesions, others: hyps.filter((h) => !ids.includes(h.id)), examine: examineSections(out) }
+  }
   return { status: 'ok', low: !lowStatus && (hyps[0].confidence ?? 1) < 0.5, lowStatus, main: hyps[0], others: hyps.slice(1), examine: examineSections(out) }
 }
 

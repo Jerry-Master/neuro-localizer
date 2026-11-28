@@ -61,6 +61,9 @@ if want territories; then step "3b. territorios profundos (Liu 2023)"; $PY "$PIP
 if want vessels; then step "3c. vasos (BodyParts3D)"; $PY "$PIPE/build_vessels.py"
   simp pipeline/out/vessels.raw.glb pipeline/out/vessels.high.simp.glb 0.21 0.02; meshopt pipeline/out/vessels.high.simp.glb public/assets/vessels.high.glb
   simp pipeline/out/vessels.raw.glb pipeline/out/vessels.low.simp.glb 0.07 0.05;  meshopt pipeline/out/vessels.low.simp.glb  public/assets/vessels.low.glb; fi
+if want deep; then step "3d. capa profunda: núcleos, cápsula, cerebelo, vía óptica (BodyParts3D + esquemas) — v3"; $PY "$PIPE/build_deep.py"
+  simp pipeline/out/deep.raw.glb pipeline/out/deep.high.simp.glb 0.6 0.005; meshopt pipeline/out/deep.high.simp.glb public/assets/deep.high.glb
+  simp pipeline/out/deep.raw.glb pipeline/out/deep.low.simp.glb 0.35 0.01;  meshopt pipeline/out/deep.low.simp.glb  public/assets/deep.low.glb; fi
 if [ "${SKIP_BS_SC:-0}" != 1 ]; then
   if want brainstem; then step "3d. tronco y pares craneales"; $PY "$PIPE/build_brainstem.py"
     for l in high low; do meshopt "pipeline/out/brainstem.$l.raw.glb" "public/assets/brainstem.$l.glb"; done; fi
@@ -68,6 +71,10 @@ if [ "${SKIP_BS_SC:-0}" != 1 ]; then
     for l in high low; do meshopt "pipeline/out/spinal.$l.raw.glb" "public/assets/spinal.$l.glb"; done; fi
 fi
 step "4. registry.json (derivado del registro canónico)"; $PY "$PIPE/build_registry.py"
+# v3: el esquema de SNP se apoya en la médula ya publicada (spinal.high.glb); después, manifiesto de IDs con geometría
+if want pns; then step "4b. esquema de raíces, plexos y nervios (sin datos crudos) — v3"; $PY "$PIPE/build_pns.py"
+  meshopt pipeline/out/pns.raw.glb public/assets/pns.glb; fi
+step "4c. manifiesto de IDs renderizables (lo lee algo/test/atlas-coverage.test.ts)"; node "$PIPE/renderable_ids.mjs"
 step "5. verificación de salidas (sha256 o tolerancia)"
 if [ -n "$ONLY" ]; then $PY "$PIPE/verify.py" outputs "--only=$ONLY"; else $PY "$PIPE/verify.py" outputs; fi
 if [ "$NII" = 1 ]; then

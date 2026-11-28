@@ -6,7 +6,8 @@ export interface LayerDef { key: string; name_es: string; domains: string[]; url
 export const LAYERS: LayerDef[] = [
   { key: 'cortex', name_es: 'Corteza', domains: ['ctx'], base: true,
     url: { high: assetUrl('assets/cortex.41k.glb'), low: assetUrl('assets/cortex.10k.glb') } },
-  { key: 'deep', name_es: 'Núcleos profundos / sustancia blanca / cerebelo', domains: ['sub', 'wm', 'cb'], url: null },
+  { key: 'deep', name_es: 'Núcleos profundos, cápsula interna, vía óptica y cerebelo', domains: ['sub', 'wm', 'cb'],   // pipeline/build_deep.py
+    url: { high: assetUrl('assets/deep.high.glb'), low: assetUrl('assets/deep.low.glb') } },
   { key: 'brainstem', name_es: 'Tronco y pares craneales', domains: ['bs', 'cn'],   // pipeline/build_brainstem.py
     url: { high: assetUrl('assets/brainstem.high.glb'), low: assetUrl('assets/brainstem.low.glb') } },
   { key: 'spinal', name_es: 'Médula espinal', domains: ['sc'],                    // pipeline/build_spinal.py
@@ -17,7 +18,9 @@ export const LAYERS: LayerDef[] = [
     url: { high: assetUrl('assets/territories_deep.glb'), low: assetUrl('assets/territories_deep.glb') } },
   { key: 'vessels', name_es: 'Vasos', domains: ['vasc'],                        // pipeline/build_vessels.py (BodyParts3D)
     url: { high: assetUrl('assets/vessels.high.glb'), low: assetUrl('assets/vessels.low.glb') } },
-  { key: 'pns', name_es: 'Nervios periféricos', domains: ['pns'], url: null },
+  // Esquema (no anatómico): raíces, cola de caballo, plexos y nervios de los miembros sobre una silueta (pipeline/build_pns.py)
+  { key: 'pns', name_es: 'Raíces, plexos y nervios periféricos (esquema)', domains: ['pns'],
+    url: { high: assetUrl('assets/pns.glb'), low: assetUrl('assets/pns.glb') } },
 ]
 export const layerForId = (id: string) => LAYERS.find(l => l.domains.includes(id.split('.')[0]))
 
@@ -35,7 +38,8 @@ export function layerDefaults(p: HighlightPayload | null | undefined): Record<st
   for (const l of LAYERS) {
     if (!l.url) continue
     const inCase = l.domains.some(d => doms.has(d))
-    const visible = l.key === 'territories' ? inCase : l.key === 'vessels' ? (!p || (deep ? doms.has('vasc') : inCase || doms.has('terr'))) : true
+    // pns (whole-body schematic): only when the case involves roots, plexus or nerves (or the user turns it on)
+    const visible = l.key === 'territories' || l.key === 'pns' ? inCase : l.key === 'vessels' ? (!p || (deep ? doms.has('vasc') : inCase || doms.has('terr'))) : true
     out[l.key] = { visible, opacity: l.key === 'territories' && deep ? 0.08 : 1 }
   }
   return out

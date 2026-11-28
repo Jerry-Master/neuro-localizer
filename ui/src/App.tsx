@@ -109,6 +109,7 @@ export function App() {
           <button type="button" className="nl-icon-btn" aria-label={t('app.menu')} aria-expanded={menu} onClick={() => setMenu((m) => !m)}><Ellipsis size={22} /></button>
           {menu && (
             <span className="nl-menu-pop nl-menu-right" role="menu">
+              <a role="menuitem" className="nl-menu-link" href="./revision.html">{ux('review.link', l)}</a>
               <button type="button" role="menuitem" onClick={() => { if (!nFindings || confirm(t('app.newExamConfirm'))) { dispatch({ type: 'reset' }); setConfirmDefaults(false); setResult(null); setMobileResult(false) } setMenu(false) }}>{t('app.newExam')}</button>
             </span>
           )}
@@ -179,7 +180,7 @@ export function App() {
                 </div>
               ) : (
                 <>
-                  <ViewerPanel payload={payload} lesionType={lesionType} />
+                  <ViewerPanel out={result} exam={sentExam} payload={payload} lesionType={lesionType} />
                   <div className="nl-side-scroll">{engineError && <p className="nl-notice nl-notice-warn" role="alert">{t('copy.error.engine')}</p>}{resultBlock}</div>
                   <div className="nl-side-foot">
                     <span className="nl-muted nl-small">{progressText}</span>
@@ -191,7 +192,7 @@ export function App() {
           </main>
         ) : mobileResult && result ? (
           <main className="nl-main-mobile nl-result-screen">
-            <ViewerPanel payload={payload} lesionType={lesionType} compact />
+            <ViewerPanel out={result} exam={sentExam} payload={payload} lesionType={lesionType} compact />
             {resultBlock}
           </main>
         ) : (

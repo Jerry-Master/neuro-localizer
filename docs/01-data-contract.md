@@ -1,4 +1,4 @@
-# 01 — NeuroLoc data contract · **v0.2.2** (`schema_version: "0.2.2"`)
+# 01 — NeuroLoc data contract · **v0.3.0** (output `schema_version: "0.3.0"`; exam input stays 0.2.2)
 Owner: NeuroAlgo. Non-clinical prototype.
 The machine-readable files are the source of truth. This doc covers conventions, scoring, the changelog and open questions. 0.x = unstable (semver).
 
@@ -87,6 +87,12 @@ New in 0.2.1: `LOC-SUB-002` (dominant striatocapsular), `LOC-CTX-003` (isolated 
 Near-miss tests (8, `engine.test.ts`): peroneal → L5 / sciatic / deep peroneal; ulnar elbow → Guyon; CTS → proximal median; radial → PIN; conus → cauda; conus + extensor plantars stays conus.
 
 ## 8. CHANGELOG
+### 0.3.0 — 2026-11-28 (additive, output only)
+- **`status: "multifocal"`** + **`multifocal`** `{lesions: ["h1","h2"(,"h3")], confidence, score, prior, explains, unexplained, unique}`: best combination of 2–3 fired hypotheses at distinct sites (rule + side) that together explain the findings; parsimony penalty 2 per extra lesion, extra lesions never add positive prior, a finding incompatible with one member but explained by another stops counting against the set; accepted only if it beats the best single hypothesis by ≥ 0.5 and every member explains ≥ 1 finding of its own. Members are h1..hk, all `compatibility: "most"`, each with `role: "lesion"` highlights (`algo/src/multifocal.ts`). 12 single-lesion goldens unchanged; 3 multi-lesion goldens in `algo/fixtures/multifocal/`.
+- **`summary`** `{confident, most_likely, ladder[]}`: certainty ladder — softmax weights of all fired hypotheses summed up system → system+side → level → level+side → region → structure; `confident` = most specific step ≥ 0.7 (`algo/src/summary.ts`).
+- New engine exports (not part of `localize` output): `nextExams(exam)` (simulated unexamined findings ranked by expected gain in localization specificity, `algo/src/next.ts`) and `traceRules(exam)` (truth value of every node of every localization rule, `algo/src/trace.ts`).
+- All of the above are **pending clinical review** (same status as the coarse rules).
+
 ### 0.2.2 — 2026-11-28 (additive)
 - **Safety net:** coarse fallback rules `LOC-CRS-*` (`algo/src/rules-coarse.ts`, pending MedBot): ≥1 abnormal finding ⇒ ≥1 hypothesis. Specific rules always outrank coarse; coarse-only cap 0.5, status `low_confidence`; ≤2 coarse appended (0.05) for findings no specific hypothesis explains. Output: `hypotheses[].compatibility` (most/also/less), `.specificity`, new levels/sublevels, `suggested_exams[].code` (`EXAMINE_SECTION`); warnings `UNEXPLAINED_FINDINGS`, `COARSE_LOCALIZATION_ONLY`, `NO_ABNORMAL_FINDINGS`, `CONUS_CAUDA_IMAGING`. `insufficient_data` only with zero abnormal findings.
 - **Input:** `meta.provenance` may be `default` (form pre-fill) = not examined (never normal/against/spared evidence). Exam + output schema 0.2.2. Battery test (all 1-sign + ≥24k 2-sign exams). Decisions: `docs/decisions.md`.

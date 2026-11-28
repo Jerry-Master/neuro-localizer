@@ -1,6 +1,6 @@
 // Thin wrapper over the NeuroAlgo engine (pure TS, algo/src/index.ts). The atlas registry is loaded lazily:
 // it only enables vertebral-level notes and the registry version.
-import { localize } from '../../../algo/src/index.ts'
+import { localize, nextExams, traceRules, LOCALIZE } from '../../../algo/src/index.ts'
 
 let registry: any
 export async function loadRegistry() {
@@ -13,3 +13,12 @@ export async function runEngine(exam: unknown): Promise<any> {
 export function runEngineSync(exam: unknown, reg?: any): any {
   return localize(exam as any, reg ? { registry: reg } : {})
 }
+
+// v3: next best exam (simulates unexamined findings; ~100–400 ms) and rule trace («why not X?»). Both are pure and
+// deterministic; the UI calls them after the result is on screen so the main result never waits for them.
+export async function runNextExams(exam: unknown): Promise<any[]> {
+  await new Promise((r) => setTimeout(r, 30))   // let the result paint first
+  return nextExams(exam as any, { registry: await loadRegistry() })
+}
+export function runTrace(exam: unknown): any[] { return traceRules(exam as any) }
+export { LOCALIZE }

@@ -13,7 +13,8 @@ export default defineConfig(({ mode }) => ({
     dedupe: ['react', 'react-dom', 'three', '@react-three/fiber', '@react-three/drei'],
   },
   server: { fs: { allow: ['..'] } },
-  build: { chunkSizeWarningLimit: 1500 },
+  // v3: second entry — the clinician rule-review page (revision.html)
+  build: { chunkSizeWarningLimit: 1500, rollupOptions: { input: { main: fileURLToPath(new URL('./index.html', import.meta.url)), revision: fileURLToPath(new URL('./revision.html', import.meta.url)) } } },
   test: {
     include: ['test/**/*.test.ts'],
     environment: 'node',

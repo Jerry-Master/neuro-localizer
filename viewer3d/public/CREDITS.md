@@ -65,3 +65,19 @@ PROTOTIPO — NO APTO PARA USO CLÍNICO. Atlas promedio poblacional; no represen
 
 ## Software
 three.js (MIT), @react-three/fiber y drei (MIT), React (MIT), glTF-Transform (MIT), meshoptimizer (MIT).
+
+## Capa profunda (assets/deep.high.glb y assets/deep.low.glb) — v3
+- **BodyParts3D 4.0**, © DBCLS, misma licencia y misma alineación afín (ICP BP3D → fsaverage) que los vasos. Elementos (árbol *is-a*):
+  tálamo FJ1782/FJ1827, caudado FJ1754/FJ1802, putamen FJ1776/FJ1823, pálido FJ1757/FJ1805, cápsula interna FJ1750/FJ1751,
+  cerebelo FJ1781/FJ1830, cuerpo geniculado lateral FJ1766/FJ1813, hipocampo FJ1759/FJ1807, amígdala FJ1753/FJ1829,
+  cuerpo calloso FJ1742, nervio óptico FJ1313+FJ1772 / FJ1364+FJ1819, quiasma FJ1771+FJ1818, cintillas FJ1773/FJ1820.
+- Modificaciones: cápsula interna dividida en brazo anterior / rodilla / brazo posterior (corte en el vértice medial de la «V» axial);
+  cerebelo dividido en hemisferios y vermis (±7 mm de la línea media); simplificación y compresión meshopt.
+- **Esquemas NeuroLoc** (no anatomía registrada; `fidelity: schematic`): radiación óptica (asa de Meyer y fibras parietales,
+  tubos entre el CGL y los labios de la cisura calcarina de Desikan), tracto olfatorio, corona radiada y núcleo dentado.
+  Pipeline: `viewer3d/pipeline/build_deep.py`.
+
+## Sistema nervioso periférico (assets/pns.glb) — v3
+- **Esquema NeuroLoc, no anatómico**: raíces C5–T1 y L1–S5 que salen de los segmentos de `spinal.high.glb`, cola de caballo
+  (porción intratecal bajo el cono), plexos braquial y lumbosacro, nervios de los miembros sobre proporciones corporales estándar
+  con sub-regiones de atrapamiento, y una silueta translúcida de contexto. Sin fuente externa. Pipeline: `viewer3d/pipeline/build_pns.py`.

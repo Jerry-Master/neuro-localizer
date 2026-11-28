@@ -6,6 +6,15 @@ Prototipo que localiza lesiones neurológicas a partir del examen neurológico (
 
 Demo: https://jerry-master.github.io/neuro-localizer/
 
+## v3 (rama `v3-production`): qué hay de nuevo
+
+Plan y medidas: `docs/05-production-plan.md`.
+
+- **Atlas completo**: núcleos profundos, cápsula interna (brazos y rodilla), cerebelo, vía óptica (nervio, quiasma, cintillas, radiación) y un esquema de raíces, cola de caballo, plexos y nervios periféricos. Todo ID que emite el motor tiene geometría (test `algo/test/atlas-coverage.test.ts`).
+- **Visor**: separar estructuras (vista explosionada), corte sagital/coronal/axial, 6 vistas + «Todo», buscador de estructuras, ficha clínica al tocar (papel en el resultado, hallazgos que explica, qué produce una lesión ahí, «vía completa»).
+- **Motor 0.3.0**: varias lesiones (búsqueda multifocal con parsimonia), escalera de certeza («qué es seguro y qué no»), siguiente exploración más útil (simulación de hallazgos no explorados), traza de reglas («¿por qué no…?»).
+- **Validación clínica**: «Cómo se ha llegado» (grafo hallazgos → signos → localizaciones → resultado) y la página `revision.html` con el árbol de decisión de cada regla, prueba con casos y veredicto exportable (JSON/CSV).
+
 ## Estructura
 
 - `docs/` — especificaciones, contratos de datos, registro de atlas y decisiones

@@ -45,3 +45,4 @@ Thumbs.db
 
 # Do not commit individual files larger than 50 MB
 atlas/
+ui/e2e/local.config.ts

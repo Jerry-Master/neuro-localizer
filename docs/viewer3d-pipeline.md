@@ -49,3 +49,9 @@ npm run perf       # medición FPS/carga -> pipeline/out/perf-results.json (ver 
 | `public/registry.json` | — | — | 131 KB | — |
 | JS del visor (bundle único) | — | — | 1.24 MB | 336 KB |
 Descarga inicial: corteza sola ≈1,3 MB (JS gz 336 KB + glb 974 KB) con LOD alto; caso con territorios +229 KB. Objetivo ≤2 MB ✓. Licencias: `viewer3d/public/CREDITS.md` y `docs/asset-sources.md`.
+
+## v3 — capas profunda y periférica
+
+- `pipeline/build_deep.py` (requiere `RAW_DIR` con `bp3d/` y la pial/Desikan fsaverage 10k): estructuras de BodyParts3D alineadas con el mismo ICP afín que los vasos; cápsula interna partida en brazos/rodilla, cerebelo en hemisferios/vermis; radiación óptica, tracto olfatorio, corona radiada y dentado como tubos/elipsoides esquemáticos anclados a referencias de Desikan. Salida: `public/assets/deep.{high,low}.glb`.
+- `pipeline/build_pns.py` (sin datos crudos): esquema de raíces, cola de caballo, plexos y nervios sobre la médula ya publicada (`glb_centroids.mjs` lee los centroides de `spinal.high.glb`). Salida: `public/assets/pns.glb` (malla `pns` con `_REGION` + malla `pns_body` translúcida sin regiones, que el visor trata como contexto no seleccionable).
+- `pipeline/renderable_ids.mjs` → `pipeline/renderable-ids.json`: manifiesto de IDs con geometría; `algo/test/atlas-coverage.test.ts` falla si el motor resalta algo que no se puede dibujar. Auditoría completa: `cd algo && node scripts/coverage-audit.ts`.
