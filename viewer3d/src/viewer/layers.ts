@@ -1,4 +1,5 @@
 import { assetUrl } from './assetUrl'
+import type { HighlightPayload, LayerUiState } from './types'
 /** Capas del visor. Para enchufar tronco/médula basta con poner su `url` (glb con atributo
  *  de vértice _REGION + mesh.extras.regions, igual que la corteza; ver docs/viewer3d-pipeline.md). */
 export interface LayerDef { key: string; name_es: string; domains: string[]; url: { high: string; low: string } | null; base?: boolean }
@@ -19,3 +20,23 @@ export const LAYERS: LayerDef[] = [
   { key: 'pns', name_es: 'Nervios periféricos', domains: ['pns'], url: null },
 ]
 export const layerForId = (id: string) => LAYERS.find(l => l.domains.includes(id.split('.')[0]))
+
+/** Lesión en tronco, médula o pares craneales (regiones o spans con dominio bs/sc/cn). */
+export const isDeepCase = (p: HighlightPayload | null | undefined) =>
+  [...(p?.regions ?? []), ...(p?.spans ?? [])].some(r => ['bs', 'sc', 'cn'].includes(r.atlas_id.split('.')[0]))
+
+/** Capas por defecto (diseño §8.2 + listón «modelo completo»): neuroeje siempre; vasos sin caso o si el caso los
+ *  implica; territorios solo si el caso los pide. Lesión en bs/sc/cn: arterias ocultas (taparían el bulbo o la médula)
+ *  y territorios translúcidos; la corteza la atenúa `autoGhost`. Solo capas con url. Regla única para ui/ y el visor suelto. */
+export function layerDefaults(p: HighlightPayload | null | undefined): Record<string, LayerUiState> {
+  const doms = new Set([...(p?.regions ?? []), ...(p?.spans ?? [])].map(r => r.atlas_id.split('.')[0]))
+  const deep = isDeepCase(p)
+  const out: Record<string, LayerUiState> = {}
+  for (const l of LAYERS) {
+    if (!l.url) continue
+    const inCase = l.domains.some(d => doms.has(d))
+    const visible = l.key === 'territories' ? inCase : l.key === 'vessels' ? (!p || (deep ? doms.has('vasc') : inCase || doms.has('terr'))) : true
+    out[l.key] = { visible, opacity: l.key === 'territories' && deep ? 0.08 : 1 }
+  }
+  return out
+}

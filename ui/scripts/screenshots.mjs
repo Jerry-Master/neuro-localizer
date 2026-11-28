@@ -113,10 +113,7 @@ if (MODE === 'live') {
       const bucket = { pageerror: [], consoleError: [], http: [] }
       attachLogs(page, bucket)
       await openExampleAndLocalize(page, fx.example, fx.menu)
-      // Open Estructuras so we can read which systems are on.
-      const structBtn = page.getByRole('button', { name: 'Estructuras' })
-      if (await structBtn.count()) await structBtn.first().click().catch(() => {})
-      await page.waitForTimeout(300)
+      // Do not open Estructuras: the live bug is that it can cover the viewer.
       const inspect = await inspectViewer(page)
       report[`${slug}-${name}`] = { logs: bucket, inspect: { ...inspect, meshInfo: undefined, meshSummary: summarizeMeshes(inspect.meshInfo) } }
       await page.screenshot({ path: `${OUT}live-${slug}-${name}.png` })

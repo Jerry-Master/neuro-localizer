@@ -1,31 +1,13 @@
 import { ChevronRight, Focus, House, Info, Layers, LocateFixed, X } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { HighlightPayload, LayerUiState, LesionType, Neuro3DViewerHandle, ResolvedEntry, ViewName } from '../../../viewer3d/src/viewer/types'
-import { LAYERS } from '../../../viewer3d/src/viewer/layers'
+import { LAYERS, layerDefaults } from '../../../viewer3d/src/viewer/layers'   // single default-layers rule (also for the standalone viewer)
 import { useT } from '../app/ctx'
 import { loadRegistry } from '../engine/run'
 import type { Key } from '../i18n/strings'
 import { captionMore, captionTitle, fullName, lesionCaption, type Reg } from '../result/caption'
 
 const Neuro3DViewer = lazy(() => import('../../../viewer3d/src/viewer/Neuro3DViewer').then((m) => ({ default: m.Neuro3DViewer })))
-
-// Same rule as viewer3d layerDefaults (kept here so the 3D bundle stays lazy-loaded).
-function layerDefaults(p: HighlightPayload | null): Record<string, LayerUiState> {
-  const doms = new Set([...(p?.regions ?? []), ...(p?.spans ?? [])].map((r) => r.atlas_id.split('.')[0]))
-  const out: Record<string, LayerUiState> = {}
-  for (const L of LAYERS) {
-    if (!L.url) continue
-    const inCase = L.domains.some((d) => doms.has(d))
-    // Brainstem/cord cases (e.g. Wallenberg): the arteries and an opaque territory would hide the lesion, so arteries
-    // stay off unless the case asks for them and the territory is drawn translucent.
-    const deep = ['bs', 'sc', 'cn'].some((d) => doms.has(d))
-    out[L.key] = {
-      visible: L.key === 'territories' ? inCase : L.key === 'vessels' ? (!p || inCase || (doms.has('terr') && !deep)) : true,
-      opacity: L.key === 'territories' && deep ? 0.22 : 1,
-    }
-  }
-  return out
-}
 
 const VIEWS: ViewName[] = ['left', 'right', 'superior', 'inferior', 'anterior', 'posterior', 'sagittal']
 const ROLES = ['lesion', 'candidate', 'pathway', 'spared'] as const
@@ -35,6 +17,8 @@ export function ViewerPanel({ payload, lesionType, compact }: { payload: Highlig
   const { t, l } = useT()
   const ref = useRef<Neuro3DViewerHandle>(null)
   const viewsRef = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const panelBtnRef = useRef<HTMLButtonElement>(null)
   const [layers, setLayers] = useState<Record<string, LayerUiState> | null>(null)
   const [panel, setPanel] = useState(false)
   const [isolate, setIsolate] = useState(false)
@@ -45,6 +29,15 @@ export function ViewerPanel({ payload, lesionType, compact }: { payload: Highlig
   const [atEnd, setAtEnd] = useState(false)
   const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches
 
+  // Structures panel: closed by default and for every new case; closes on Esc and on a pointerdown outside it.
+  useEffect(() => { setPanel(false); setLayers(null) }, [payload])
+  useEffect(() => {
+    if (!panel) return
+    const down = (e: PointerEvent) => { const t = e.target as Node; if (!panelRef.current?.contains(t) && !panelBtnRef.current?.contains(t)) setPanel(false) }
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { setPanel(false); panelBtnRef.current?.focus() } }
+    document.addEventListener('pointerdown', down); document.addEventListener('keydown', key)
+    return () => { document.removeEventListener('pointerdown', down); document.removeEventListener('keydown', key) }
+  }, [panel])
   useEffect(() => { loadRegistry().then((r) => setReg(r as Reg)) }, [])
   useEffect(() => { setHint(true); const id = window.setTimeout(() => setHint(false), HINT_MS); return () => window.clearTimeout(id) }, [payload])
   const onResolved = useCallback((r: ResolvedEntry[]) => setResolved(r), [])
@@ -93,13 +86,13 @@ export function ViewerPanel({ payload, lesionType, compact }: { payload: Highlig
           </ul>
         )}
         <div className="nl-viewer-tools" role="toolbar" aria-label={t('viewer.title')}>
-          <button type="button" className="nl-tool" aria-expanded={panel} onClick={() => setPanel((p) => !p)} title={t('viewer.structures')}><Layers size={20} aria-hidden="true" /><span>{t('viewer.structures')}</span></button>
+          <button type="button" ref={panelBtnRef} className="nl-tool" aria-expanded={panel} onClick={() => setPanel((p) => !p)} title={t('viewer.structures')}><Layers size={20} aria-hidden="true" /><span>{t('viewer.structures')}</span></button>
           <button type="button" className={`nl-tool${isolate ? ' is-on' : ''}`} aria-pressed={isolate} onClick={() => setIsolate((x) => !x)} title={t('viewer.isolate')}><Focus size={20} aria-hidden="true" /><span>{t('viewer.isolate')}</span></button>
           <button type="button" className="nl-tool" onClick={() => ref.current?.focusLesion()} title={t('viewer.center')} disabled={!effective}><LocateFixed size={20} aria-hidden="true" /><span className="nl-sr">{t('viewer.center')}</span></button>
           <button type="button" className="nl-tool" onClick={() => ref.current?.resetView()} title={t('viewer.reset')}><House size={20} aria-hidden="true" /><span className="nl-sr">{t('viewer.reset')}</span></button>
         </div>
         {panel && (
-          <div className="nl-structures" role="dialog" aria-label={t('viewer.structures')}>
+          <div className="nl-structures" ref={panelRef} role="dialog" aria-label={t('viewer.structures')}>
             <h3>{t('viewer.structures')}</h3>
             {LAYERS.filter((L) => L.url).map((L) => (
               <label key={L.key} className="nl-switch-row">

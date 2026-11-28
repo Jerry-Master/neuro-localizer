@@ -4,7 +4,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { AdaptiveDpr, CameraControls, GizmoHelper, PerformanceMonitor, useGLTF } from '@react-three/drei'
 import type { CameraControlsImpl } from '@react-three/drei'
 import * as THREE from 'three'
-import { LAYERS, type LayerDef } from './layers'
+import { LAYERS, layerDefaults, type LayerDef } from './layers'
 import { Registry, type RegistryJson } from './registry'
 import { lesionColor, ROLE_MIX, SYS_COLORS, territoryTint } from './styles'
 import { computeStats, cssVar, filteredIndex, makeRegionMaterial, type RegionMesh, type RegionSet } from './scene'
@@ -36,19 +36,7 @@ export interface Neuro3DViewerProps {
 }
 
 const ZERO: LayerUiState = { visible: false, opacity: 1 }
-/** Capas por defecto (diseño §8.2 + listón «modelo completo»): neuroeje siempre; vasos sin caso o si el caso los
- *  implica; territorios solo si el caso los pide; corteza translúcida la decide `autoGhost`. Solo capas con url. */
-export function layerDefaults(p: HighlightPayload | null | undefined): Record<string, LayerUiState> {
-  const doms = new Set([...(p?.regions ?? []), ...(p?.spans ?? [])].map(r => r.atlas_id.split('.')[0]))
-  const out: Record<string, LayerUiState> = {}
-  for (const l of LAYERS) {
-    if (!l.url) continue
-    const inCase = l.domains.some(d => doms.has(d))
-    const visible = l.key === 'territories' ? inCase : l.key === 'vessels' ? (!p || inCase || doms.has('terr')) : true
-    out[l.key] = { visible, opacity: 1 }
-  }
-  return out
-}
+export { layerDefaults }
 
 function pickLod(lod: Neuro3DViewerProps['lod']): 'high' | 'low' {
   if (lod && lod !== 'auto') return lod
@@ -192,6 +180,7 @@ function Appearance(props: {
   useLayoutEffect(() => {
     const dim = parseFloat(cssVar('--nl-viewer-dim', '0.12')) || 0.12
     const ghostCortex = autoGhost && info.hlOther > 0 && info.hlCortex === 0
+    const deepLesion = info.implicated.has('brainstem') || info.implicated.has('spinal')   // tronco/médula: corteza casi invisible (≤0,1)
     const isoActive = isolate && meshes.some(m => m.isolate)
     for (const m of meshes) {
       const ls = layers[m.layer] ?? ZERO
@@ -200,7 +189,7 @@ function Appearance(props: {
       let op = ls.opacity, rim = false
       if (hl.any && !info.implicated.has(m.layer)) { if (context === 'translucent') op *= 0.3; else if (context === 'outline') rim = true }
       // lesión profunda: corteza translúcida (cerebro «de cristal», solo la superficie más cercana); con vasos resaltados, semitransparente
-      if (m.layer === 'cortex' && autoGhost) op = Math.min(op, ghostCortex ? 0.16 : info.hlVasc > 0 ? 0.5 : 1)
+      if (m.layer === 'cortex' && autoGhost) op = Math.min(op, ghostCortex ? (deepLesion ? 0.08 : 0.16) : info.hlVasc > 0 ? 0.5 : 1)
       if (isoActive) { op = Math.min(op, dim); rim = rim || m.kind === 'region' }
       const mat = m.mesh.material as THREE.MeshStandardMaterial
       if (m.kind === 'shell') { mat.opacity = m.baseOpacity * Math.min(1, op * (rim ? 0.6 : 1)); mat.depthWrite = false; continue }
@@ -229,10 +218,10 @@ const VIEW_ANGLES: Record<Exclude<ViewName, 'sagittal' | 'neuraxis'>, [number, n
 }
 
 function Rig(props: {
-  meshes: RegionMesh[]; lesionIds: string[]; payloadKey: unknown; hintView?: string; navRef: RefObject<NavApi | null>
+  meshes: RegionMesh[]; lesionIds: string[]; lesionSide: 'l' | 'r' | null; payloadKey: unknown; hintView?: string; navRef: RefObject<NavApi | null>
   setHiddenHemi: (h: 'l' | 'r' | null) => void; onView: (v: ViewName | null) => void
 }) {
-  const { meshes, lesionIds, payloadKey, hintView, navRef, setHiddenHemi, onView } = props
+  const { meshes, lesionIds, lesionSide, payloadKey, hintView, navRef, setHiddenHemi, onView } = props
   const controls = useRef<CameraControlsImpl>(null)
   const camera = useThree(s => s.camera) as THREE.PerspectiveCamera
   const size = useThree(s => s.size)
@@ -276,9 +265,26 @@ function Rig(props: {
   }, [headSphere, lookFrom, setHiddenHemi, onView])
 
   const frameIds = useCallback((ids: string[], animate: boolean, isLesion: boolean) => {
+    const deep = ids.length > 0 && ids.every(id => /^(bs|cn|sc)\./.test(id))
+    // lesión profunda con lado conocido: encuadra solo ese lado (un ancestro de reserva puede traer estructuras de ambos)
+    if (deep && isLesion && lesionSide) {
+      const own = ids.filter(id => !id.includes(lesionSide === 'l' ? '.r.' : '.l.')); if (own.length) ids = own
+    }
     const { box, n } = boundsOfIds(ids)
     if (box.isEmpty()) { if (isLesion) home(animate); return }
     const s = box.getBoundingSphere(new THREE.Sphere()); const c = s.center
+    // lesión en tronco, pares craneales o médula: caja de las regiones con malla resuelta, margen ×1,4, distancia mínima,
+    // vista lateral del lado lesionado (tronco) u oblicua posterolateral (médula); sin ocultar hemisferios
+    if (deep) {
+      const spinal = ids.every(id => id.startsWith('sc.'))
+      const sx = lesionSide ? (lesionSide === 'r' ? 1 : -1) : c.x >= 0 ? 1 : -1
+      const dir = (spinal ? new THREE.Vector3(0.8 * sx, 0.15, 0.6) : new THREE.Vector3(sx, 0.1, 0)).normalize()
+      if (isLesion) { setHiddenHemi(null); onView(null) }
+      const r = Math.max(s.radius * 1.4, spinal ? 26 : 42)
+      const p = c.clone().addScaledVector(dir, fitDist(r))
+      controls.current?.setLookAt(p.x, p.y, p.z, c.x, c.y, c.z, animate)
+      return
+    }
     const r = Math.max(s.radius * 1.25, isLesion ? 30 : 18)          // distancia mínima: contexto anatómico alrededor
     let dir: THREE.Vector3; let hide: 'l' | 'r' | null = null
     if (n) {
@@ -297,13 +303,15 @@ function Rig(props: {
     }
     const p = c.clone().addScaledVector(dir, d)
     controls.current?.setLookAt(p.x, p.y, p.z, c.x, c.y, c.z, animate)
-  }, [boundsOfIds, home, fitDist, headSphere, setHiddenHemi, onView])
+  }, [boundsOfIds, home, fitDist, headSphere, setHiddenHemi, onView, lesionSide])
 
   const focusLesion = useCallback((animate: boolean) => {
     const ids = lesionIds.filter(id => meshes.some(m => m.stats.has(id)))
     if (!ids.length) return home(animate)
     frameIds(ids, animate, true)
-    const v = hintView as ViewName | undefined
+    if (ids.every(id => /^(bs|cn|sc)\./.test(id))) return          // lesión profunda: el encuadre ya fija la vista
+    const hv = hintView === 'lateral_l' ? 'left' : hintView === 'lateral_r' ? 'right' : hintView
+    const v = hv as ViewName | undefined
     if (v && v in VIEW_ANGLES) { const [az, pol] = VIEW_ANGLES[v as keyof typeof VIEW_ANGLES]; controls.current?.rotateTo(az, pol, animate); onView(v) }
   }, [lesionIds, meshes, frameIds, home, hintView, onView])
 
@@ -344,9 +352,15 @@ function Rig(props: {
   // encuadre automático al cargar el caso: solo regiones con rol de lesión; se cancela si el usuario mueve la cámara
   const lesionKey = lesionIds.filter(id => meshes.some(m => m.stats.has(id))).join('|')
   const homeKey = meshes.filter(m => m.layer === 'cortex' || m.layer === 'brainstem').length
-  useEffect(() => { interacted.current = false }, [payloadKey])
+  const framedLesion = useRef(false)
+  useEffect(() => { interacted.current = false; framedLesion.current = false }, [payloadKey])
   useEffect(() => {
-    if (!homeKey || interacted.current) return
+    if (!homeKey) return
+    // la primera vez que las mallas de la lesión están cargadas se reencuadra aunque el usuario haya tocado el visor
+    // mientras cargaba (un toque o un scroll en móvil no debe dejar la cámara lejos del bulbo o la médula)
+    const firstWithLesion = !!lesionKey && !framedLesion.current
+    if (interacted.current && !firstWithLesion) return
+    if (lesionKey) framedLesion.current = true
     focusLesion(!first.current && anim()); first.current = false
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [payloadKey, lesionKey, homeKey])
@@ -515,6 +529,11 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
 
   const hl = useMemo(() => buildHighlight(resolution), [resolution])
   const lesionIds = useMemo(() => [...new Set(resolution.filter(r => (r.entry.role ?? 'lesion') === 'lesion').flatMap(r => r.renderIds))], [resolution])
+  const lesionSide = useMemo<'l' | 'r' | null>(() => {
+    let l = 0, r = 0
+    for (const x of resolution) if ((x.entry.role ?? 'lesion') === 'lesion') { if (x.requested.includes('.l.')) l++; else if (x.requested.includes('.r.')) r++ }
+    return l === r ? null : l > r ? 'l' : 'r'
+  }, [resolution])
   const selectedIds = useMemo(() => new Set(selected && registry ? [selected.id] : []), [selected, registry])
 
   // etiqueta de la lesión principal (anclada al centro de sus regiones)
@@ -601,7 +620,7 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
           </LayerBoundary>)}
         <Appearance meshes={allMeshes} hl={hl} selectedIds={selectedIds} layers={layers} context={context} autoGhost={autoGhost} isolate={isolate} hiddenHemi={hiddenHemi} />
         <Picker meshes={allMeshes} onTap={onTap} onDouble={onDouble} onHover={onHover} />
-        <Rig meshes={allMeshes} lesionIds={lesionIds} payloadKey={payload} hintView={payload?.camera_hint?.view} navRef={navRef} setHiddenHemi={setHiddenHemi} onView={onView} />
+        <Rig meshes={allMeshes} lesionIds={lesionIds} lesionSide={lesionSide} payloadKey={payload} hintView={payload?.camera_hint?.view} navRef={navRef} setHiddenHemi={setHiddenHemi} onView={onView} />
         <LabelTracker anchors={[{ el: pinRef, point: selected && pinVisible ? selected.point : null }, { el: lesionRef, point: lesionAnchor && !(selected && pinVisible) ? lesionAnchor.point : null }]} />
         {baseReady && <Gizmo onFace={v => navRef.current?.setView(v)} />}
       </Canvas>
