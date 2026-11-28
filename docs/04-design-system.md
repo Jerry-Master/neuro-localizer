@@ -1,16 +1,16 @@
-# 04 — Sistema de diseño (NeuroDesign) · v0.1
+# 04 — Sistema de diseño (NeuroDesign) · v0.2
 
-Estado: base inicial + decisiones de VP (2026-11-28). Tokens en `ui/src/styles/tokens.css` (variables CSS `--nl-*`, claro/oscuro). Alineado con `docs/00-project-brief.md` (listón de la demo), `docs/03-ui-spec.md` (v0.3), `docs/decisions.md` (contrato 0.2.1, enum `side`) y `viewer3d/src/viewer/styles.ts`.
-Idioma de la demo: **solo español clínico**. Todo el copy vive en un diccionario i18n (estructura de claves en §11.3) para añadir EN más tarde sin tocar componentes. Limpieza de la demo actual: `docs/04b-demo-cleanup.md`.
+Estado: v0.2. Decisiones de VP (2026-11-28) + **terminología cerrada con MedBot** (2026-11-28). Tablas completas, plantillas T01–T18, colores de escala y umbrales ⚑: `docs/medical-review.md`, sección «04-design-system.md — terminología MedBot» (no se duplican aquí). **Pendiente de validación por neurólogo antes de uso con pacientes.** Tokens en `ui/src/styles/tokens.css`. Alineado con `docs/00-project-brief.md`, `docs/03-ui-spec.md` (v0.3), `docs/decisions.md` (contrato 0.2.1, enum `side`) y `viewer3d/src/viewer/styles.ts`.
+Idioma de la demo: **solo español clínico**. Todo el copy vive en un diccionario i18n (§11.3) para añadir EN más tarde sin tocar componentes. Limpieza de la demo: `docs/04b-demo-cleanup.md`.
 
 ## 1. Principios
 1. **Clínico.** Parece una herramienta de consulta, no un panel de desarrollo. Vocabulario y abreviaturas de neurología (D/I, MRC, ROT, ACM), nunca nombres de campos del JSON.
-2. **Limpio, sin ruido técnico.** Prohibido en pantalla: IDs de atlas (`ctx.l.precentral`), `fallback`, «capa no disponible», estados de API, JSON, nombres de roles/enums en inglés (`lesion`, `candidate`), botones de depuración, textos «prueba»/«ejemplo ilustrativo, sin validar por MedBot» (ver §11.4 para el aviso legítimo).
+2. **Limpio, sin ruido técnico.** Prohibido en pantalla: IDs de atlas (`ctx.l.precentral`), `fallback`, «capa no disponible», estados de API, JSON, nombres de roles/enums en inglés (`lesion`, `candidate`), botones de depuración, textos «prueba»/«ejemplo ilustrativo, sin validar por MedBot» (ver §10.1 para el aviso legítimo).
 3. **Omitido ≠ normal** (03 §1). El diseño distingue visualmente *no explorado*, *normal*, *alterado* y *sin confirmar*; nunca un valor por defecto que parezca «normal».
 4. **Nada entra al motor sin confirmar** (03 §1, §6). Lo que viene de voz/foto siempre se ve como «sin confirmar» hasta que el médico actúa.
 5. **Un dedo, una mano.** Pensado para móvil junto a la cama del paciente: objetivos ≥ 44 px, controles frecuentes al alcance del pulgar, lo poco frecuente plegado en «Más».
 6. **Accesible.** Contraste AA, nunca solo color (siempre icono + texto), paleta apta para daltonismo, foco visible, `prefers-reduced-motion`.
-7. **Honesto con la incertidumbre.** Hipótesis ordenadas con lenguaje graduado («más compatible», «posible»), sin porcentajes engañosos ni falsa precisión.
+7. **Honesto con la incertidumbre.** Hipótesis ordenadas con una sola raíz: «Más compatible / También compatible / Menos compatible» (peso relativo, no probabilidad ni diagnóstico). Sin porcentajes ni falsa precisión.
 
 ## 2. Tokens (`ui/src/styles/tokens.css`)
 Todos los componentes consumen `var(--nl-*)`; nada de hex sueltos en CSS/TSX. Tema: `prefers-color-scheme` por defecto; forzable con `<html data-theme="light|dark">`.
@@ -39,17 +39,19 @@ Semántica (claro / oscuro; valores exactos en el CSS):
 | Sistema | Token | Valor | Nota |
 |---|---|---|---|
 | Corteza | `--nl-sys-cortex` | #d8cdc4 | = `BASE_COLOR` del visor |
-| Núcleos profundos / sust. blanca / cerebelo | `--nl-sys-deep` | #bdb3ab | = `deepBase` |
-| Tronco | `--nl-sys-brainstem` | #c9b8a8 | |
-| Médula | `--nl-sys-spinal` | #e7e2d6 | |
-| Nervios (craneales y periféricos) | `--nl-sys-nerves` | #e6c36a | amarillo nervio |
-| Vasos: arterias / venas | `--nl-sys-vessels-art` #c0392b · `--nl-sys-vessels-ven` #3b6fb6 | | genérico apagado `--nl-sys-vessels` #a8524b (= `vascBase`) |
-| Territorios vasculares | `--nl-sys-territory` | #8fb7a8 | tinte translúcido |
-| Lesión | `--nl-lesion-*` | Okabe-Ito | color por **tipo** (abajo) |
+| Sustancia blanca | `--nl-sys-white` | #cfc6bb | |
+| Núcleos profundos | `--nl-sys-deep` | #bdb3ab | = `deepBase` del visor |
+| Cerebelo | `--nl-sys-cerebellum` | #c4b5a4 | |
+| Tronco del encéfalo | `--nl-sys-brainstem` | #c9b8a8 | |
+| Médula espinal | `--nl-sys-spinal` | #e7e2d6 | |
+| Pares craneales / raíces, plexos y nervios | `--nl-sys-nerves` | #e6c36a | amarillo nervio |
+| Arterias | `--nl-sys-vessels-art` | #c0392b | genérico apagado `--nl-sys-vessels` #a8524b (= `vascBase`). **No hay venas** en el atlas: no usar `--nl-sys-vessels-ven` en la UI. |
+| Territorios arteriales | `--nl-sys-territory` | #8fb7a8 | tinte translúcido |
+| Lesión (sin tipo indicado) | `--nl-lesion-default` | #c2185b | color único de resaltado; **no** reutiliza el de un tipo (MedBot §3.2) |
 
-**Tipo de lesión** (idéntico a `LESION_COLORS`): isquémica #0072B2 · hemorrágica #D55E00 · compresiva #E69F00 · neoplásica #CC79A7 · desmielinizante #009E73 · inflamatoria/infecciosa #F0E442 · degenerativa #56B4E9 · traumática #882255 · malformación vascular #AA4499 · no especificada gris.
-**Rol de la región** (mezcla con el color base, `ROLE_MIX`): lesión 100 % · vía implicada 70 % · candidata 55 % · respetada 25 %.
-Reglas del visor: el único color saturado en pantalla es el de la lesión; el resto del atlas va en tonos neutros del sistema. **Se elimina el tinte aleatorio por parcela** (`hashTint`, `Neuro3DViewer.tsx:37-40`), que compite con los colores de lesión.
+**Naturaleza de la lesión** (opcional, la indica el médico; no la infiere el motor). Tokens `--nl-lesion-*` (Okabe-Ito, con ajustes de contraste). Lista clínica (MedBot §3.2): Vascular isquémica #0072B2 · Vascular hemorrágica #D55E00 · Malformación vascular #AA4499 (grupo Vascular) · Tumoral #CC79A7 (antes «Neoplásica») · Desmielinizante #009E73 · Inflamatoria (no infecciosa) #A67C00 (el amarillo #F0E442 no contrastaba) · Infecciosa #8C4B12 (separada) · Traumática #882255 · Compresiva (extrínseca) #E69F00 · Degenerativa #56B4E9 · Metabólico-tóxica #1B7F6A · Hereditaria #332288. «No indicada» no tiene color de tipo: se usa `--nl-lesion-default` y **no hay leyenda**.
+**Rol de la región** (mezcla con el color base, `ROLE_MIX`; etiquetas en §8.5): localización más compatible 100 % · vía implicada 70 % · posible afectación 55 % · sin signos de afectación 25 %.
+Reglas del visor: el único color saturado en pantalla es el de la lesión; el resto del atlas va en tonos neutros del sistema. **Se elimina el tinte aleatorio por parcela** (`hashTint`, `Neuro3DViewer.tsx:37-40`), que compite con el color de lesión.
 
 ### 2.3 Espaciado, radios, sombras, tamaños
 - Espaciado base 4 px: `--nl-space-1…7` = 4, 8, 12, 16, 24, 32, 48.
@@ -61,50 +63,50 @@ Reglas del visor: el único color saturado en pantalla es el de la lesión; el r
 
 ## 3. Iconografía
 - Un único set de trazo (24 px, 1.75 px de trazo, esquinas redondeadas): recomendado **Lucide** (MIT). Nada de emojis como iconos de UI (03 usa 🎤📷✍ solo en los wireframes: sustituir por iconos `mic`, `camera`, `pencil-line`).
-- Origen del dato: `mic` (voz), `camera` (foto), `pencil-line` (manual). Estados: `circle-dashed` (no explorado), `check` (normal), `triangle-alert` (alterado), `circle-help` (sin confirmar), `info` (información).
-- Visor: `rotate-3d`, `layers`, `eye`/`eye-off`, `focus` (aislar), `ghost` (transparencia), `home` (restablecer vista), `locate-fixed` (centrar lesión).
-- Lateralidad: se usa texto **D / I**, no flechas.
+- Origen del dato: `mic` (voz), `camera` (foto), `pencil-line` (manual). Estados: `circle-dashed` (no explorado), `check` (normal), `triangle-alert` o `info` (ámbar), `octagon-alert` (rojo / marcado; distinto del ámbar por daltonismo), `circle-help` (sin confirmar), `info` (información), `arrow-left-right` (insignia de asimetría).
+- Visor: `rotate-3d`, `layers` (icono del botón **«Estructuras»**; la etiqueta visible nunca dice «Capas»), `eye`/`eye-off`, `focus` (aislar), `ghost` (transparencia), `home` (restablecer vista), `locate-fixed` (centrar en la localización).
+- Lateralidad: en chips y etiquetas 3D, texto **D / I** (no flechas). En frases, palabra completa (§6.3, §11.3).
 - Tamaños: 20 px en controles densos, 24 px por defecto; el área táctil sigue siendo 44 px.
 
 ## 4. Layout general
 ### 4.1 Móvil (< 720 px) — acordeón por sistemas
 ```
-┌───────────────────────┐ header 56: ← Examen · Paciente (opc.) · ⋯
+┌───────────────────────┐ header 56: ← Exploración · Paciente (opc.) · ⋯
 │ Origen: [Voz][Foto][Manual]  (solo al inicio)
 ├───────────────────────┤
-│ ▾ Estado mental y habla   3/6 │  ← acordeón por sistema,
-│   [campos del sistema]        │    contador «explorados/total»
-│ ▸ Pares craneales         0/12│    una sección abierta a la vez
-│ ▸ Motor                   8/10│    (las demás plegadas con contador)
-│ ▸ Reflejos                5/6 │
-│ ▸ Sensibilidad · Coordinación │
-│   · Marcha · Meníngeos        │
+│ ▾ Estado mental, lenguaje y habla  3/6 │  ← acordeón por sistema,
+│   [campos del sistema]                 │    contador «explorados/total»
+│ ▸ Pares craneales                  0/12│    una sección abierta a la vez
+│ ▸ Fuerza y tono (motor)            8/10│
+│ ▸ Reflejos                         5/6 │
+│ ▸ Sensibilidad · Coordinación      ·   │
+│   Marcha y equilibrio · Signos meníngeos│
 ├───────────────────────┤
-│ ▓▓▓▓▓░░ 24 de 58 ítems        │ barra fija (--nl-actionbar-h)
-│ [        Localizar        ]   │ botón fijo, siempre visible
+│ ▓▓▓▓▓░░ 24 de 58 explorados       │ barra fija (--nl-actionbar-h)
+│ [        Localizar            ]   │ botón fijo, siempre visible
 └───────────────────────┘
 ```
-- Contador de progreso por sección = ítems con valor (normal o alterado, confirmados) / ítems por defecto de la sección. Los «sin confirmar» cuentan aparte (insignia azul `circle-help` en la cabecera: «2 por confirmar»).
-- El botón fijo **«Localizar»** (primario, ancho completo, 48 px) está siempre visible sobre la safe-area. Si hay ítems sin confirmar: sigue activo pero abre «Revisar y confirmar» (§7) en vez de enviar; deshabilitado solo si no hay ningún hallazgo (texto de ayuda: «Añade al menos un hallazgo»).
-- **Resultado (móvil):** pantalla propia: visor arriba (`--nl-viewer-h-mobile`), debajo **hoja** arrastrable con 3 alturas (mínima: lesión + tipo; media: territorio + razonamiento resumido; completa: hipótesis alternativas). Botón «← Editar examen».
+- Contador de progreso por sección = hallazgos con valor (normal o alterado, confirmados) / hallazgos por defecto de la sección. Los «sin confirmar» cuentan aparte (insignia azul `circle-help` en la cabecera: «2 por confirmar»).
+- El botón fijo **«Localizar»** (primario, ancho completo, 48 px) está siempre visible sobre la safe-area. Si hay hallazgos sin confirmar: sigue activo pero abre «Revisar y confirmar» (§7) en vez de enviar; deshabilitado solo si no hay ningún hallazgo (texto de ayuda: «Añade al menos un hallazgo»).
+- **Resultado (móvil):** pantalla propia: visor arriba (`--nl-viewer-h-mobile`), debajo **hoja** arrastrable con 3 alturas (mínima: localización + territorio; media: razonamiento resumido + naturaleza si el médico la indicó; completa: hipótesis alternativas). Botón «← Editar exploración».
 
 ### 4.2 Escritorio (≥ 1100 px) — dos columnas + panel
 ```
 ┌──────────────────────────────────────────────────────────────┐ header 56
-│ Examen neurológico                         [Voz][Foto]  [Localizar] │
+│ Exploración neurológica                    [Voz][Foto]  [Localizar] │
 ├───────────────────────────────┬──────────────────────────────┤
 │  Columna A (formulario)       │  Panel derecho (420 px)      │
-│  Estado mental · Pares        │  ┌ Resultado ─────────────┐  │
-│  craneales · Motor …          │  │ Visor 3D (≈ 50 % alto) │  │
-│                               │  │ barra de capas/vistas  │  │
+│  Estado mental, lenguaje y    │  ┌ Resultado ─────────────┐  │
+│  habla · Pares craneales …    │  │ Visor 3D (≈ 50 % alto) │  │
+│                               │  │ Estructuras / vistas   │  │
 │  Columna B (formulario)       │  ├────────────────────────┤  │
-│  Reflejos · Sensibilidad ·    │  │ Lesión · tipo · territorio│ │
-│  Coordinación · Marcha …      │  │ Razonamiento           │  │
-│                               │  └────────────────────────┘  │
+│  Fuerza y tono · Reflejos ·   │  │ Localización · territorio│ │
+│  Sensibilidad · Coordinación  │  │ Razonamiento           │  │
+│  · Marcha y equilibrio …      │  └────────────────────────┘  │
 └───────────────────────────────┴──────────────────────────────┘
 ```
-- Formulario en **2 columnas** (A: cerebro y pares; B: motor, reflejos, sensibilidad, coordinación) con secciones siempre visibles (sin acordeón) y contador en el título de cada sección. Ancho máximo 1280 px.
-- **Panel derecho** (sticky): antes de localizar muestra el visor vacío con el atlas completo y la ayuda «Completa el examen y pulsa Localizar». Tras localizar muestra el resultado. Durante «Revisar y confirmar» el panel se sustituye por la lista de revisión (§7).
+- Formulario en **2 columnas** (A: estado mental, lenguaje y habla, pares craneales; B: fuerza y tono, reflejos, sensibilidad, coordinación, marcha) con secciones siempre visibles (sin acordeón) y contador en el título de cada sección. Ancho máximo 1280 px.
+- **Panel derecho** (sticky): antes de localizar muestra el visor vacío con el atlas completo y la ayuda «Completa la exploración y pulsa Localizar.» Tras localizar muestra el resultado. Durante «Revisar y confirmar» el panel se sustituye por la lista de revisión (§7).
 - Tablet (720–1099): formulario a una columna ancha + panel de resultado como hoja lateral plegable; el visor a pantalla completa en modo «Ver en 3D».
 - Visor a pantalla completa (todos los tamaños): botón `maximize`; los controles se mantienen y el panel de resultado pasa a hoja/cajón.
 
@@ -119,8 +121,8 @@ Reglas del visor: el único color saturado en pantalla es el de la lesión; el r
 | `MoreDisclosure` | «Más» plegable por sección | Controles poco frecuentes (03 §1) |
 | `ActionBar` | Barra fija inferior con progreso + «Localizar» | Móvil |
 | `ReviewSheet` / `ReviewPanel` | Revisar y confirmar | §7 |
-| `ResultCard` | Lesión, tipo, territorio, razonamiento | §9 |
-| `ViewerToolbar` / `LayerPanel` / `ViewPresets` | Controles del visor | §8 |
+| `ResultCard` | Localización, territorio compatible, naturaleza (si se indicó), razonamiento | §9 |
+| `ViewerToolbar` / `StructurePanel` / `ViewPresets` | Controles del visor (el panel se llama «Estructuras», no «Capas») | §8 |
 | `Toast` / `InlineNotice` | Mensajes | §10 |
 | `EmptyState` | Estados vacíos | §10 |
 Estados interactivos comunes: reposo, hover (solo puntero fino), pulsado, foco (anillo `--nl-focus` 3 px, offset 2), deshabilitado (opacidad .5 + `aria-disabled`), error (borde `--nl-state-abnormal-border` + mensaje).
@@ -132,23 +134,30 @@ Cada `FindingRow` está siempre en uno de **cuatro estados** (más un matiz de g
 |---|---|---|---|---|
 | **No explorado** | Neutro, gris, **contorno discontinuo**, fondo transparente | `--nl-state-unexplored-*` | `circle-dashed` · «No explorado» | No (campo omitido) |
 | **Normal** | Verde suave, borde continuo | `--nl-state-normal-*` | `check` · «Normal» | Sí (valor explícito) |
-| **Alterado** | Ámbar (leve/parcial) o rojo clínico (marcado/ausente), borde continuo más grueso (2 px) | `--nl-state-abnormal-mild-*` / `--nl-state-abnormal-*` | `triangle-alert` · valor («MRC 3», «Disminuido») | Sí |
+| **Alterado** | Ámbar (leve/parcial) o rojo clínico (marcado/ausente), borde continuo más grueso (2 px) | `--nl-state-abnormal-mild-*` / `--nl-state-abnormal-*` | Ámbar: `triangle-alert` (o `info` en ROT 1+/3+) · valor («MRC 4», «1+ · Disminuido»). Rojo: `octagon-alert` · valor («MRC 3»). Nunca solo «Alterado» en ROT ámbar. | Sí |
 | **Sin confirmar** | Azul, **borde discontinuo** + icono, fondo azul tenue | `--nl-state-unconfirmed-*` | `circle-help` · «Sin confirmar» + chip de origen (`mic`/`camera`/«atajo») | **No hasta confirmar** |
-- El ámbar/rojo expresa solo la **intensidad visual** de la desviación respecto a lo esperable; la asignación (p. ej. MRC 4 = ámbar, ≤ 3 = rojo; ROT 1+ = ámbar, 0 o 4+ = rojo) la valida MedBot (§12).
-- Un ítem «sin confirmar» conserva debajo su valor propuesto y, al tocarlo, se confirma o se edita (pasa a normal/alterado). Los atajos «Normal en todo el sistema» y «Todo 5» dejan los ítems en **sin confirmar** (03 §5).
+- El ámbar/rojo expresa solo la **intensidad visual** de la desviación respecto a lo esperable, no gravedad ni diagnóstico (rojo ≠ urgencia). Mapa de valores: §6.2 y tablas de `docs/medical-review.md` §1 (cerrado con MedBot; umbrales ⚑).
+- Un hallazgo «sin confirmar» conserva debajo su valor propuesto y, al tocarlo, se confirma o se edita (pasa a normal/alterado). Los atajos «Marcar el sistema como normal (por confirmar)» y «Fuerza 5 en todos los grupos visibles» dejan los hallazgos en **sin confirmar** (03 §5).
 - Fila: `[icono de estado] Etiqueta (peso 500) ········ [control]` + línea secundaria opcional (texto original / aviso) en `--nl-text-muted` 14 px. Menú de la fila (⋯): «Marcar como no explorado» (borra el valor).
 
 ### 6.2 Selectores segmentados
-**MRC (fuerza 0–5).** Fila de 6 segmentos `0 1 2 3 4 5` (≥ 44 × 44 px; en < 360 px de ancho se reparten el 100 %). Debajo, plegado en «Más», una segunda fila de subgrados `2+ 3- 3+ 4- 4+ 5-` (03 §5.3: se envía el string tal cual, **la UI no redondea**; MedBot desaconsejó `2+/3+`, pendiente §12). Un seleccionado = relleno del color del estado resultante (5 = normal verde; 4 = ámbar; ≤ 3 = rojo) con el número en blanco/oscuro según contraste. Tocar el seleccionado de nuevo lo devuelve a «No explorado». Etiqueta de ayuda al pulsar: «4 · movimiento contra resistencia moderada» (texto validado por MedBot).
+Tablas de color, textos de ayuda (≤ 60 car.) y notas ⚑: `docs/medical-review.md` §1. No se copian aquí.
+
+**MRC (fuerza 0–5).** Fila de 6 segmentos `0 1 2 3 4 5` (≥ 44 × 44 px; en < 360 px de ancho se reparten el 100 %). **Color:** solo el `5` es verde. `5-`, `4+`, `4` y `4-` en ámbar. Del `3+` al `0` (incluidos `3`, `3-`, `2+`, `2`, `1`) en rojo. Los **subgrados se aceptan** como valor crudo (03 §5.3: se envía el string tal cual, **la UI no redondea**). En «Más», un modificador **− / + solo donde existe**: base 2 → solo `+`; bases 3 y 4 → `−` y `+`; base 5 → solo `−`; bases 0 y 1 → ninguno. Así no se pueden generar `5+` ni `0±`/`1±` (el parser los rechaza). Fuera de escala (voz/OCR: «5+», «0±», «4-5») → fila ámbar «A revisar» y **sin valor** hasta que el médico elija. Un seleccionado = relleno del color del estado, con el número en blanco/oscuro según contraste. Tocar el seleccionado de nuevo lo devuelve a «No explorado». Ayuda al pulsar: la de la tabla MedBot §1.1 (p. ej. 4 → «Vence gravedad y resistencia moderada, pero débil»; 5- → «Casi normal: ligera debilidad»). Un MRC &lt; 5 es anormal por sí mismo: **no** lleva insignia de asimetría.
 Pares D/I: dos segmentados apilados con etiqueta de lado a la izquierda («D», «I»), en este orden fijo (D arriba, convención de la UI; el JSON usa L/R).
-**Reflejos (ROT 0–4+).** Segmentos `0 1+ 2+ 3+ 4+` (03 §5.4: strings `"0"|"1+"|"2+"|"3+"|"4+"`). `2+` marcado como «normal» (verde). Aviso al elegir 4+: línea «¿Clonus?» con acceso a `Más → Clonus` (no se activa solo). Un `+` suelto o «exaltados» procedentes de voz/foto no preseleccionan: el segmentado queda vacío con la nota ámbar «Elige 3+ o 4+» y el ítem en **sin confirmar**.
-**Plantar:** segmentado `Flexor | Extensor | Mudo | Equívoco | No obtenible` (en móvil, scroll horizontal con indicador o 2 filas; nunca recortar).
+
+**Reflejos (ROT 0–4+).** Segmentos `0 1+ 2+ 3+ 4+` (03 §5.4: strings `"0"|"1+"|"2+"|"3+"|"4+"`). **Color:** `2+` verde (normal). `1+` y `3+` ámbar, mostrando el valor («1+ · Disminuido», «3+ · Vivo») **en vez de «Alterado»**, porque pueden ser normales si son simétricos. `0`, `4+` y el **clonus sostenido** en rojo. Si el interruptor «Con reforzamiento» está activo, el `0` (y el `1+`) pasan a **ámbar** (no se afirma ausencia). Aviso al elegir 4+: línea «¿Clonus?» con acceso a `Más → Clonus` (el 4+ **no activa** el clonus; es un ítem aparte). Un `+` suelto o «exaltados» de voz/foto no preseleccionan: segmentado vacío, hallazgo **sin confirmar**, nota «“Exaltados”: indica el grado (3+ vivos o 4+ muy vivos).»
+**Insignia «Asimetría D/I»** (entre las dos filas del mismo reflejo, solo si ambos lados están explorados): aparece si la diferencia es **≥ 1 grado**. Tooltip: «Diferencia de ≥1 grado entre lados (D 3+ · I 2+). La asimetría suele informar más que el grado aislado.» Color neutro/ámbar, icono `arrow-left-right`. **Nunca en rojo** y **sin decir qué lado es el patológico**. Si 1+ o 3+ son simétricos: ámbar en ambos, sin insignia.
+
+**Plantar:** segmentado `Flexor | Extensor | Mudo | Equívoco | No obtenible` (en móvil, scroll horizontal con indicador o 2 filas; nunca recortar). Flexor = verde; extensor = rojo; **mudo, equívoco y no obtenible = neutro** (gris, icono `info`; no cuentan como normal ni como patológico). Ayuda de «Mudo»: «Sin respuesta». Clonus y Ashworth: tabla MedBot §1.3 (Ashworth se rotula siempre «Ashworth» para no confundir su `1+` con el de los ROT).
+
 **Otros enumerados** con ≤ 4 opciones (normal/disminuido/ausente, presente/ausente) usan el mismo componente; con más de 4, lista modal (hoja inferior en móvil).
 
 ### 6.3 Chips de lateralidad y otros
 - Chips compactos `D` · `I` · `Bilateral` (selección múltiple; `Bilateral` equivale a marcar D+I y se muestra activo cuando ambos lo están). Si el hallazgo admite línea media (p. ej. Weber), se añade el chip `Línea media` (`side.midline`). Altura 44 px (36 en escritorio), radio `pill`, texto 14/600. Seleccionado: borde y texto `--nl-primary`, fondo `color-mix(--nl-primary 14 %, surface)`.
-- El contrato (0.2.1) envía el lado como enum `side` ∈ `{L, R, bilateral, midline}`. **La UI nunca muestra el código** (`L`, `R`, `bilateral`, `midline`): siempre el texto localizado del diccionario (`side.*`, §11.3). En chips de formulario: `D` / `I` / `Bilateral` / `Línea media`. En frases y razonamiento: «derecho», «izquierdo», «bilateral», «en la línea media» (y las formas acordadas: «derecha», «izquierda»).
-- Lateralidad en dirección (desviación de la lengua, mirada…): chips con la **etiqueta del destino** «Hacia D» / «Hacia I» (`side.toward.R` / `side.toward.L`; 03 §1) para no confundir lado corporal con dirección.
+- El contrato (0.2.1) envía el lado como enum `side` ∈ `{L, R, bilateral, midline}`. **La UI nunca muestra el código.** En **frases** (razonamiento, títulos, avisos): palabra completa con concordancia («izquierdo/izquierda», «derecho/derecha», «bilateral», «ambos/ambas», «línea media»). Abreviaturas «der.»/«izq.» y «D»/«I» **solo** en chips y etiquetas 3D. Helpers `adj` / `np` / `en` / `del` / `lado` / `hacia`: tablas y 18 plantillas en `docs/medical-review.md` §2 (no se copian aquí).
+- **Ipsilateral / contralateral** los calcula la UI a partir de `side` (lado del hallazgo) y `lesion_side` (lado anatómico de la lesión): mismo lado → ipsilateral; distinto → contralateral. No hace falta otro parámetro. Formas invariables en género; con referente, «contralateral a la lesión»; sin referente, «del lado opuesto».
+- Lateralidad en dirección (desviación de la lengua, mirada…): chips con la **etiqueta del destino** «Hacia D» / «Hacia I» (`hacia(R)` / `hacia(L)`; 03 §1) para no confundir lado corporal con dirección. En frases: «hacia la izquierda», no «hacia I».
 - Chip de origen (solo lectura): `mic` Voz · `camera` Foto · `pencil-line` Manual · «Atajo».
 
 ### 6.4 Resto
@@ -159,15 +168,15 @@ Pares D/I: dos segmentados apilados con etiqueta de lado a la izquierda («D», 
 ## 7. Revisar y confirmar (tras voz o foto)
 Bloque obligatorio entre la extracción y el formulario final (03 §3 y §4). **Nada entra al motor hasta confirmarse.**
 - **Móvil:** *hoja inferior* (alturas 50 % / 92 %), sobre la pantalla del formulario, con fondo atenuado (`--nl-overlay`). **Escritorio:** *panel lateral* derecho de 420 px (sustituye al panel de resultado mientras dura la revisión).
-- Cabecera: título «Revisar y confirmar», subtítulo «N hallazgos extraídos · M por revisar», chip de origen.
-- **Lista de hallazgos extraídos**, todos en estado **«sin confirmar»** (azul, discontinuo, `circle-help`). Cada fila:
-  - Etiqueta clínica («Flexión de codo D») y valor propuesto, **editable inline** (el mismo segmentado/chip de §6, sin salir de la hoja).
-  - Si es ambiguo («exaltados», `+`): sin preselección y fila resaltada en ámbar «A revisar»; bloquea «Confirmar todo» (03 §6.2).
+- Cabecera: título «Revisar y confirmar», subtítulo «N hallazgos detectados · M por revisar» (plural i18n: «1 hallazgo detectado»), chip de origen. Cadenas restantes y etiquetas de grupos: `docs/medical-review.md` §4.1.
+- **Lista de hallazgos detectados**, todos en estado **«sin confirmar»** (azul, discontinuo, `circle-help`). Cada fila:
+  - Etiqueta clínica («Flexión del codo D»; en frases, «flexión del codo derecho») y valor propuesto, **editable inline** (el mismo segmentado/chip de §6, sin salir de la hoja).
+  - Si es ambiguo («exaltados», `+`): sin preselección y fila resaltada en ámbar «A revisar» + «Elige un valor para poder confirmar.»; bloquea «Confirmar todo» (03 §6.2).
   - Texto original de origen **plegado** bajo la fila («Ver texto original» → cita de la transcripción/OCR con el fragmento resaltado; para foto, miniatura recortada). Plegado por defecto para no ensuciar.
   - Acciones por fila: **«Confirmar»** (primario pequeño, `check`) y **«Descartar»** (terciario, `x`). Confirmar → pasa a *normal/alterado* y el hallazgo vuela a su sección del formulario (animación 200 ms). Descartar → fila tachada con «Deshacer» durante 5 s; el campo queda **no explorado**.
-- Pie fijo: **«Confirmar todo»** (primario; solo se activa si no quedan filas ambiguas; si las hay muestra «Revisa 2 hallazgos») y «Seguir en el formulario» (secundario: cierra la hoja dejando los ítems «sin confirmar» en el formulario).
+- Pie fijo: **«Confirmar todo»** (primario; solo se activa si no quedan filas ambiguas; si las hay, «Revisa 1 hallazgo / 2 hallazgos») y «Seguir en la exploración» (secundario: cierra la hoja dejando los hallazgos «sin confirmar» en la exploración).
 - Conflictos entre vías (03 §2): la fila muestra ambos valores como dos opciones obligatorias («Voz: 4 · Foto: 5») hasta elegir.
-- Después de confirmar queda la **confirmación final** del examen (03 §6: resumen por sistema + omitidos). «Localizar» siempre pasa por ahí; la hoja de este apartado no sustituye a esa comprobación.
+- Después de confirmar queda la **confirmación final** de la exploración (03 §6: resumen por sistema + omitidos). «Localizar» siempre pasa por ahí; la hoja de este apartado no sustituye a esa comprobación.
 
 ## 8. Navegación del visor 3D
 Objetivo: fluido e intuitivo para un médico, también táctil (brief, listón de la demo).
@@ -181,70 +190,89 @@ Objetivo: fluido e intuitivo para un médico, también táctil (brief, listón d
 | Centrar en la lesión | Doble toque | Doble clic / botón `locate-fixed` |
 | Restablecer vista | Botón `home` | Tecla `0` |
 Reglas: zoom con límites (no atravesar el modelo ni perderlo de vista); rotación con inercia suave (hoy `enableDamping={false}`, `Neuro3DViewer.tsx:192`); el gesto de página (scroll) no debe quedar atrapado: en móvil el visor deja pasar el scroll vertical con 1 dedo fuera del modo «Explorar» a pantalla completa (`touch-action: pan-y` en el contenedor hasta activar el visor). Una pista de gestos de 3 s al primer uso («Arrastra para rotar · pellizca para acercar»), descartable y recordada.
-### 8.2 Capas por sistema
-Panel «Capas» (botón `layers`; popover en escritorio, hoja en móvil) con interruptores `eye`:
-Corteza · Núcleos profundos y cerebelo · Tronco y pares craneales · Médula espinal · Vasos (arterias/venas) · Territorios vasculares · Nervios periféricos. Cada fila lleva muestra de color del sistema (§2.2) y control de opacidad (slider 0–100 en «Más»). Las capas sin malla **no se listan** (no «no disponible»). Por defecto: sistema de la lesión + corteza translúcida si la lesión es profunda.
+### 8.2 Estructuras
+Panel **«Estructuras»** (nunca «Capas»; botón con icono `layers`; popover en escritorio, hoja en móvil) con interruptores `eye`. Lista (escritorio; detalle y notas en MedBot §3.1):
+
+1. Corteza cerebral
+2. Sustancia blanca
+3. Núcleos profundos
+4. Cerebelo
+5. Tronco del encéfalo
+6. Pares craneales
+7. Médula espinal
+8. Raíces, plexos y nervios
+9. Arterias
+10. Territorios arteriales
+
+**No se mencionan venas** (el atlas solo tiene arterias). Cada fila lleva muestra de color del sistema (§2.2) y control de opacidad (slider 0–100 en «Más»). Las estructuras sin modelo 3D **no se listan** (ningún aviso de «no disponible»). Por defecto: sistema de la localización + corteza translúcida si es profunda. En móvil pueden plegarse en 6 interruptores (Corteza · Estructuras profundas · Tronco y pares · Médula · Raíces, plexos y nervios · Arterias y territorios); los nombres largos de la lista quedan para escritorio. Ayuda de territorios: «Patrones de localización; no indican la causa».
 ### 8.3 Aislar y transparencia
 - **Aislar** (`focus`): oculta el resto salvo la región tocada/lesión; segundo toque restaura.
 - **Contexto / transparencia** (`ghost`): control de 3 niveles (Sólido · Translúcido · Contorno) que atenúa los sistemas no implicados (`--nl-viewer-dim`).
 - Auto-transparencia de la corteza al resaltar estructuras profundas (tronco, núcleos, vasos), con interruptor para desactivarla.
 ### 8.4 Vistas predefinidas
-Barra de chips (`ViewPresets`): **Lateral izq. · Lateral der. · Superior · Inferior · Anterior · Posterior · Sagital medio · Corte axial** (los cortes son opcionales en v1). La vista inicial al mostrar un resultado es la sugerida por el motor (`camera_hint`). Transición de cámara 320 ms (`--nl-dur-slow`).
+Barra de chips (`ViewPresets`), grupo rotulado **«Vista»**: **Lateral izq. · Lateral der. · Superior · Inferior · Anterior · Posterior · Sagital medio · Corte axial** (los cortes son opcionales en v1). «Lateral izq./der.» es el lado **del paciente**. La vista inicial al mostrar un resultado es la sugerida por el motor (`camera_hint`). Transición de cámara 320 ms (`--nl-dur-slow`).
 ### 8.5 Etiquetas legibles en español
-- Siempre nombres de `registry.json` (`name_es`), jamás el ID. Si falta nombre: **no mostrar etiqueta** (hoy `registry.ts:22` devuelve el ID como fallback).
-- Chip de etiqueta: fondo `--nl-viewer-label-bg`, texto 13–14 px/500, radio `sm`, borde `--nl-viewer-label-border`, línea guía a la estructura; contraste AA sobre cualquier fondo. Lateralidad abreviada «der./izq.» como en el registro.
-- Máx. 3 etiquetas fijas simultáneas (lesión + 2); el resto bajo demanda. Orientación del paciente visible (cubo/brújula D–I, A–P, S–I) en una esquina.
-- Leyenda: solo tipos de lesión presentes, con nombre clínico («Isquémica») y rol en lenguaje de médico («Lesión», «Posible afectación», «Vía implicada», «Respetada»). Fin de «candidata (atenuado)».
+- Siempre un **nombre corto en español**, jamás el ID. Si no hay nombre corto: **no mostrar etiqueta** (hoy `registry.ts:22` devuelve el ID como fallback). El nombre completo va en el detalle del resultado, no en el visor.
+- Regla MedBot §3.4: **máximo 14 caracteres sin el lado**; el lado va como sufijo « izq.»/« der.» (≤ 5 más) o chip I/D. Glosario (no se copia entero): «C. motora» (nunca «M1», homógrafo del segmento M1 de la ACM) · «C. sensitiva» · «Bulbo lateral» (sin el epónimo Wallenberg) · «ACM», «Terr. ACM», etc. Lista completa en `docs/medical-review.md` §3.4. Correcciones pendientes del registro (Neuro3D): «Par craneal 5 (Trigémino)» → «Nervio trigémino (V)»; «Bulbo lateral (grupo Wallenberg)» → «Bulbo lateral»; «Precentral» → nombre largo en el detalle, corto «C. motora» en el visor.
+- Chip de etiqueta: fondo `--nl-viewer-label-bg`, texto 13–14 px/500, radio `sm`, borde `--nl-viewer-label-border`, línea guía a la estructura; contraste AA sobre cualquier fondo.
+- Máx. 3 etiquetas fijas simultáneas (localización + 2); el resto bajo demanda. Orientación del paciente visible (cubo/brújula **D–I, A–P, Sup.–Inf.**) en una esquina: «Sup.–Inf.», nunca «S–I», para que la «I» no se confunda con «izquierda».
+- Leyenda de **roles** (solo los presentes): «Localización más compatible» · «Posible afectación» (en alternativas: «Alternativa») · «Vía implicada» · «Sin signos de afectación» · «Territorio vascular compatible». Fin de «Lesión», «candidata (atenuado)» y «Respetada».
+- Leyenda de **tipos**: solo si el médico indicó una naturaleza. Sin tipo: **un solo color** (`--nl-lesion-default`) y **sin leyenda de tipos**. Nunca mostrar «No especificada» como tipo del motor.
 ### 8.6 Posición de controles
-- **Móvil:** barra flotante inferior del visor con 4 botones de 44 px (Capas · Vistas · Aislar · Restablecer); leyenda arriba a la izquierda, colapsable; orientación arriba a la derecha.
+- **Móvil:** barra flotante inferior del visor con 4 botones de 44 px (Estructuras · Vistas · Aislar · Restablecer); leyenda arriba a la izquierda, colapsable; orientación arriba a la derecha.
 - **Escritorio:** barra vertical a la izquierda del visor + vistas predefinidas en la parte inferior central.
 - Estados de carga: esqueleto del cerebro con texto «Preparando el atlas…» (no «Cargando atlas…» sin contexto); error de carga en §10.
 
 ## 9. Presentación del resultado
 Orden fijo (de lo más importante a lo secundario):
-1. **Título clínico**, 22 px/600: localización en una frase: «Lesión cortical frontoparietal izquierda» (no «ctx.l.precentral»).
-2. **Resumen en 3 datos** (`ResultCard`): **Localización** (estructura + lado) · **Tipo probable** (chip con color de lesión: «Isquémica») · **Territorio vascular** («ACM izquierda, división superior»).
-3. **Razonamiento en lenguaje clínico**: lista de 3–5 pasos numerados, cada uno una frase con hallazgo → inferencia («Hemiparesia braquiofacial derecha → afectación de la vía corticoespinal izquierda»). Los hallazgos citados enlazan a su ítem del formulario. Se re-renderiza desde `template_id`+`params` (contrato 0.2.1): si `params` trae `side`, se localiza con `side.*` y **nunca** se interpola el código crudo. Siglas ya aceptadas (ACM, ROT, MRC); sin `h1`, `score`, `rule_id`.
-4. **Otras posibilidades** (plegado): hipótesis alternativas con etiqueta graduada: «Más compatible», «Posible», «Menos probable». Nunca porcentajes crudos; si el motor da un score, se traduce a la escala. Cada una con «Qué no encaja» («No explica: …») en una línea.
-5. **Qué falta explorar** (opcional, plegado): hallazgos que afinarían la localización.
-6. **Pie de prototipo** al final del bloque de resultado (§10.1), no en la cabecera ni en una franja fija.
-Interacción: tocar una hipótesis cambia lo mostrado en el visor; tocar una estructura en el visor resalta los pasos del razonamiento que la mencionan.
-Estados: *sin resultado concluyente* («No se puede localizar con los hallazgos actuales. Añade o confirma más hallazgos.»), *resultado con baja confianza* (aviso ámbar «Pocos hallazgos: la localización es orientativa»).
+1. **Título clínico**, 22 px/600: localización en una frase, con lado en palabra completa: «Lesión cortical frontoparietal izquierda» (no «ctx.l.precentral», no «izq.»).
+2. **Resumen** (`ResultCard`): **Localización** (estructura + lado) · **Territorio vascular compatible** («arteria cerebral media izquierda, división superior»; en chips, «ACM»). **No hay «Tipo probable»**: el motor emite siempre `lesion_type = unspecified` y no infiere etiología. Si el médico indicó una naturaleza (campo opcional «Naturaleza de la lesión»; no altera el ranking ni el razonamiento), se muestra como chip de borde discontinuo rotulado **«Naturaleza de la lesión (indicada por ti)»**, con la lista de etiologías de §2.2 / MedBot §3.2. Sin tipo indicado: un solo color (`--nl-lesion-default`) y sin leyenda de tipos.
+3. **Razonamiento en lenguaje clínico**: lista de 3–5 frases (hallazgo → inferencia), **sin numerar y sin IDs** de paso (`nrm.side.001`, `rnk.pars.001`, `drv.*`, `loc.*`, `h1`, `fit`, `score`, `rule_id` no se muestran; si hace falta explicar el orden: «Las posibilidades se ordenan según los hallazgos que explican y los que contradicen; lo no explorado no cuenta.»). Ejemplo: «Hemiparesia braquiofacial derecha → compatible con afectación de la vía corticoespinal izquierda» (nunca «→ lesión de…» ni causalidad). Decir **«primera/segunda motoneurona»**, nunca UMN/LMN. Se re-renderiza desde `template_id`+`params` (contrato 0.2.1) con las **18 plantillas** de MedBot §2.4 (T01–T18; no se copian aquí): `side` / `lesion_side` / `face_side` / `body_side` se localizan con los helpers; ipsilateral/contralateral lo calcula la UI. «clonus», no «clono».
+4. **Otras posibilidades** (plegado): etiqueta graduada **«Más compatible / También compatible / Menos compatible»**, con ayuda (`info`): «Peso relativo entre las posibilidades mostradas. No es una probabilidad ni un diagnóstico.» Nunca porcentajes, «probable», «posible» suelto, ni «descartado/excluido». Umbrales ⚑ (criterio MedBot, sin validar): `docs/medical-review.md` §2.5. Cada hipótesis con «Qué no encaja» («No explica: …») o «Dato en contra» (T12b) en una línea.
+5. **Qué falta explorar** (opcional, plegado): «Para afinar la localización, explora: …» (T13).
+6. **Pie de prototipo** al final del bloque de resultado (§10.1), no en la cabecera ni en una franja fija, más la nota de validación neurológica.
+Interacción: tocar una hipótesis cambia lo mostrado en el visor; tocar una estructura en el visor resalta las frases del razonamiento que la mencionan.
+Estados: *sin resultado concluyente* y *resultado con baja confianza* (textos unificados en §10).
 
 ## 10. Reglas de copy (lenguaje de médico)
 - Español de España, tuteo profesional («Añade…»), frases cortas, voz activa, sin signos de exclamación, sin humor, sin jerga de software.
-- Usa términos de la práctica clínica: «Localizar», «Hallazgos», «Exploración», «No explorado», «Sin confirmar». Evita: «input», «payload», «parsear», «API», «capa», «fallback», «ID», «error 500».
-- Lateralidad: nunca el enum crudo. En prosa, «derecho»/«izquierdo»/«bilateral»/«en la línea media»; en etiquetas anatómicas, «der.»/«izq.»; en chips, D/I. Anatomía con nombre completo y acentos («Núcleo motor del trigémino (V) der.»).
+- Usa términos de la práctica clínica: «Localizar», «Hallazgos», «Exploración» (no «Examen» ni «formulario» en copy visible), «No explorado», «Sin confirmar». Evita: «input», «payload», «parsear», «API», «capa», «capas», «fallback», «ID», «ítems», «extraídos», «modelada», «error 500», «UMN/LMN», «clono».
+- Lateralidad: nunca el enum crudo. En prosa, palabra completa con concordancia; abreviaturas solo en chips y etiquetas 3D (§6.3). Anatomía con nombre completo y acentos en el detalle («Núcleo motor del trigémino (V) derecho»); en el visor, nombre corto ≤ 14 car. + « der.»/« izq.».
 - Un mensaje = qué pasa + qué puede hacer el médico. Nunca culpar al usuario ni mostrar causa técnica.
 ### Plantillas
 | Situación | Texto |
 |---|---|
 | Vacío: sin hallazgos | «Aún no hay hallazgos. Empieza por voz, foto o manualmente.» |
-| Vacío: sin resultado | «Completa el examen y pulsa Localizar.» |
+| Vacío: sin resultado | «Completa la exploración y pulsa Localizar.» |
 | Revisión pendiente | «Tienes 3 hallazgos por confirmar antes de localizar.» |
-| Ambiguo | «“Reflejos exaltados”: indica si son 3+ o 4+.» |
-| Sin localización | «Los hallazgos actuales no permiten localizar la lesión. Añade más datos de la exploración.» |
+| Ambiguo | «“Exaltados”: indica el grado (3+ vivos o 4+ muy vivos).» |
+| Sin localización | «Con los hallazgos actuales no se puede localizar la lesión. Añade o confirma más datos de la exploración.» |
 | Baja confianza | «Pocos hallazgos: la localización es orientativa.» |
-| Estructura sin modelo 3D | (no se muestra nada: se resalta la estructura contenedora y, si hace falta, «Se muestra la protuberancia; la estructura exacta no está modelada.» en el panel de resultado, no en el visor) |
+| Estructura sin modelo 3D | (no se muestra nada en el visor: se resalta la estructura contenedora y, si hace falta, en el panel de resultado: «Se resalta la protuberancia; la estructura exacta no aparece en el atlas 3D.») |
 | Atlas no carga | «No se ha podido cargar el atlas 3D. Comprueba la conexión e inténtalo de nuevo.» + [Reintentar] |
-| Sin conexión (si aplica) | «Sin conexión. Los datos del examen se conservan en este dispositivo.» |
-| Micrófono denegado | «No tenemos acceso al micrófono. Actívalo en los ajustes del navegador o rellena el examen manualmente.» |
+| Sin conexión (si aplica) | «Sin conexión. Los datos de la exploración se conservan en este dispositivo.» |
+| Micrófono denegado | «No se puede acceder al micrófono. Actívalo en los ajustes del navegador o rellena la exploración manualmente.» |
 | OCR baja confianza | «No se lee bien este texto. Revísalo o corrígelo antes de continuar.» |
 | Fallo del motor | «No se ha podido calcular la localización. Tus datos no se han perdido; inténtalo de nuevo.» |
 | Cargando | «Preparando el atlas…» · «Localizando…» |
 | Éxito discreto | «Hallazgo confirmado» (toast 2 s) |
-Estados de error: `InlineNotice` (icono + texto + acción) junto al elemento afectado; `Toast` solo para confirmaciones breves. Los detalles técnicos van a la consola de desarrollo, nunca a pantalla.
+| Ayuda de la escala | «Peso relativo entre las posibilidades mostradas. No es una probabilidad ni un diagnóstico.» |
+Estados de error: `InlineNotice` (icono + texto + acción) junto al elemento afectado; `Toast` solo para confirmaciones breves. Los detalles técnicos van a la consola de desarrollo, nunca a pantalla. Resto de avisos (contradicción, fase aguda, shock medular, dominancia, multifocal): `docs/medical-review.md` §4.2 y §5 (ocultar fugas del motor: `nrm.side.001`, `rnk.pars.001`, «recalculado por el motor…»).
 ### 10.1 Pie de prototipo (decisión VP, 2026-11-28)
 **Sin franja fija** (se elimina el banner rojo de la demo actual). El aviso va como **pie discreto al final del resultado** (`ResultCard`), en `--nl-text-muted`, 12 px, sin color de alarma ni mayúsculas sostenidas. Texto exacto, no parafrasear:
 
 > Herramienta de apoyo en fase de prototipo; no sustituye el juicio clínico
 
-Clave i18n: `result.disclaimer`. En pantallas sin resultado (formulario, revisión) el pie no se muestra.
+Debajo, en la misma tipografía, la nota:
+
+> Pendiente de validación por neurólogo antes de uso con pacientes.
+
+Claves i18n: `result.disclaimer`, `result.validationNote`. En pantallas sin resultado (formulario, revisión) el pie no se muestra.
 
 ## 11. Notas de implementación
 1. Importar `ui/src/styles/tokens.css` una vez en la raíz de la app; el visor (`viewer3d`) debe consumir los mismos tokens (copiar o compartir vía paquete) en lugar de `app.css`.
 2. `styles.ts` mantiene los colores en JS por necesidad (Three.js); un test sencillo puede comprobar que coinciden con los `--nl-lesion-*` y `--nl-sys-*`.
-3. i18n (decisión VP, 2026-11-28): la **demo va solo en español**, pero **todo el copy** (UI, plantillas del §10, tipos de lesión, capas, lados, pie de prototipo) vive en un diccionario. Así se puede añadir EN más tarde sin tocar componentes. No hay cadenas literales en el JSX. No concatenar fragmentos de frase; sí interpolar parámetros (`{count}`, `{name}`, `{side}` ya localizado).
+3. i18n (decisión VP, 2026-11-28): la **demo va solo en español**, pero **todo el copy** (UI, plantillas del §10, naturaleza de la lesión, estructuras del visor, lados, pie de prototipo) vive en un diccionario. Así se puede añadir EN más tarde sin tocar componentes. No hay cadenas literales en el JSX. No concatenar fragmentos de frase; sí interpolar parámetros (`{count}`, `{name}`, `{side}` ya localizado con helpers).
 4. Lo que la demo debe ocultar o cambiar está en `docs/04b-demo-cleanup.md`.
 
 ### 11.3 Diccionario i18n y estructura de claves
@@ -262,42 +290,34 @@ Claves en notación de puntos, agrupadas por dominio. El valor de `side` del con
 |---|---|---|
 | `common.action.*` | Acciones reutilizables | `localize` «Localizar» · `confirm` «Confirmar» · `discard` «Descartar» · `confirmAll` «Confirmar todo» · `retry` «Reintentar» |
 | `common.origin.*` | Origen del hallazgo | `voice` «Voz» · `photo` «Foto» · `form` «Manual» · `shortcut` «Atajo» |
-| `finding.state.*` | Estados de §6.1 | `unexplored` «No explorado» · `normal` «Normal» · `abnormal` «Alterado» · `unconfirmed` «Sin confirmar» |
-| `side.*` | Enum `side` ∈ `{L,R,bilateral,midline}` (contrato 0.2.1) | ver tabla siguiente |
-| `exam.section.*` | Títulos de sistema del formulario | `mental` · `cranial` · `motor` · `reflexes` · … |
-| `result.*` | Bloque de resultado | `disclaimer` (texto exacto del §10.1) · `location` · `type` · `territory` · `confidence.low` |
-| `lesion.type.*` | Tipo de lesión | `ischemic` «Isquémica» · … (pendiente MedBot, §12) |
-| `lesion.role.*` | Rol en el visor/leyenda | `lesion` «Lesión» · `candidate` «Posible afectación» · `pathway` «Vía implicada» · `spared` «Respetada» |
-| `viewer.layer.*` / `viewer.view.*` / `viewer.gesture.*` | Capas, vistas, pista de gestos | `layer.cortex` «Corteza» · `view.lateralL` «Lateral izq.» (nombres de capa, pendiente MedBot) |
+| `finding.state.*` | Estados de §6.1 | `unexplored` «No explorado» · `normal` «Normal» · `abnormal` (ROT ámbar: el valor, no «Alterado») · `unconfirmed` «Sin confirmar» |
+| `side.*` y helpers | Enum `side` ∈ `{L,R,bilateral,midline}` | ver tabla siguiente; formas `adj`/`np`/`en`/`del`/`lado`/`hacia` en MedBot §2.2–2.3 |
+| `exam.section.*` | Títulos de sistema | `mental` «Estado mental, lenguaje y habla» · `motor` «Fuerza y tono (motor)» · `meningeal` «Signos meníngeos» · … |
+| `result.*` | Bloque de resultado | `disclaimer` y `validationNote` (§10.1) · `location` · `territory` «Territorio vascular compatible» · `nature` «Naturaleza de la lesión (indicada por ti)» · `confidence.low` · `scaleHelp` |
+| `lesion.type.*` | Naturaleza (opcional) | `vascularIschemic` «Vascular isquémica» · `vascularHemorrhagic` · `vascularMalformation` · `tumoral` · `demyelinating` · `inflammatory` «Inflamatoria (no infecciosa)» · `infectious` «Infecciosa» · `traumatic` · `compressive` «Compresiva (extrínseca)» · `degenerative` · `metabolic` «Metabólico-tóxica» · `hereditary` «Hereditaria» · (`none` no se pinta) |
+| `lesion.role.*` | Rol en el visor/leyenda | `lesion` «Localización más compatible» · `candidate` «Posible afectación» · `pathway` «Vía implicada» · `spared` «Sin signos de afectación» · `territory` «Territorio vascular compatible» |
+| `viewer.structure.*` / `viewer.view.*` / `viewer.gesture.*` | Estructuras, vistas, gestos | `structure.cortex` «Corteza cerebral» · `structure.vessels` «Arterias» · `view.lateralL` «Lateral izq.» · cubo `axis.si` «Sup.–Inf.» (lista §8.2) |
 | `copy.empty.*` / `copy.error.*` / `copy.loading.*` / `copy.success.*` | Plantillas del §10 | `copy.empty.findings` · `copy.error.atlas` · `copy.loading.atlas` |
-| `reasoning.<template_id>` | Plantillas del razonamiento (re-render desde `template_id`+`params`) | el `{side}` de `params` se sustituye **después** de `t('side.'+value)`; redacción pendiente MedBot |
+| `reasoning.T01` … `reasoning.T18` | Plantillas del razonamiento | texto exacto en MedBot §2.4; `{side}` y afines se sustituyen **después** de los helpers; no mostrar el `template_id` |
 
-**Localización de `side`** (obligatoria; la UI no muestra `L`/`R`/`bilateral`/`midline`):
+**Localización de `side`** (obligatoria; la UI no muestra `L`/`R`/`bilateral`/`midline`). En frases, palabra completa; «izq.»/«der.» y D/I solo en chips y etiquetas 3D. Tabla breve (formas, contracciones, reserva «X (lado)» y 18 plantillas: MedBot §2.2–2.4):
 
-| Clave | es |
+| Clave / helper | es (ejemplo) |
 |---|---|
-| `side.L` | izquierdo |
-| `side.R` | derecho |
-| `side.bilateral` | bilateral |
-| `side.midline` | en la línea media |
-| `side.L.adj.m` / `side.L.adj.f` | izquierdo / izquierda |
-| `side.R.adj.m` / `side.R.adj.f` | derecho / derecha |
-| `side.L.short` / `side.R.short` | I / D (chips de formulario) |
-| `side.L.abbr` / `side.R.abbr` | izq. / der. (etiquetas anatómicas) |
-| `side.midline.short` | Línea media |
-| `side.toward.L` / `side.toward.R` | Hacia I / Hacia D |
+| `adj(L, m/f)` · `adj(R, m/f)` | izquierdo / izquierda · derecho / derecha |
+| `lado(L/R/bilateral/midline)` | lado izquierdo / lado derecho / ambos lados / línea media |
+| `side.bilateral` / `ambos` | bilateral · ambos / ambas (según el sustantivo) |
+| `side.midline` | en la línea media (solo sustantivos no pareados; si no, reserva «vermis (línea media)») |
+| `side.L.short` / `side.R.short` | I / D (chips) |
+| `side.L.abbr` / `side.R.abbr` | izq. / der. (etiquetas 3D) |
+| `hacia(L)` / `hacia(R)` | en frases: «hacia la izquierda»; en chips: «Hacia I» / «Hacia D» |
+| ipsilateral / contralateral | lo calcula la UI con `side` y `lesion_side` (invariable; «contralateral a la lesión») |
 
-Regla: `t('side.' + params.side)` o la variante (`adj`, `short`, `abbr`, `toward`) según el contexto. Si llega un valor desconocido, no se pinta el código: se omite el lado y se registra en consola de desarrollo.
+Regla: aplicar el helper adecuado (`adj`, `np`, `en`, `del`, `lado`, `hacia`) según el contexto. Si llega un valor desconocido, no se pinta el código: se omite el lado y se registra en consola de desarrollo.
 
-## 12. Terminología pendiente de MedBot
-Decisión VP (2026-11-28): NeuroDesign pasa esta lista a MedBot y **se cierra entre ambos** (no vuelve a VP). Hasta que MedBot valide, las cadenas de §10 y `lesion.*` / `viewer.layer.*` se publican como propuesta y se marcan en el diccionario con el comentario `_pending: medbot`. No se dan por definitivas en la UI de la demo.
+## 12. Terminología: cerrada con MedBot
+Cerrada el 2026-11-28. Fuente: `docs/medical-review.md`, sección «04-design-system.md — terminología MedBot» (tablas de escalas, helpers de lado, plantillas T01–T18, estructuras, etiologías, etiquetas 3D y copy de «Revisar y confirmar»). Este documento incorpora el veredicto; no duplica las tablas largas.
 
-Pendiente de validar:
-- Mapa gravedad-color para MRC y ROT (qué valores son ámbar y cuáles rojo).
-- Textos de ayuda de cada grado MRC y de la escala de reflejos.
-- Redacción de las plantillas del razonamiento (`reasoning.<template_id>`) y escala graduada de hipótesis («Más compatible / Posible / Menos probable»).
-- Nombres de capas, vistas y tipos de lesión en español clínico (p. ej. «Inflamatoria/infecciosa», «Malformación vascular»).
-- Nombres cortos para etiquetas flotantes del visor frente al nombre completo del registro.
-- Textos de cada hallazgo en «Revisar y confirmar».
-- Subgrados MRC `2+/3+` (03 §10; ver `docs/medical-review.md`).
-- Formas de `side.*` en contexto clínico (p. ej. si «en la línea media» es la forma preferida para Weber y para estructuras impares).
+**Umbrales de la escala de hipótesis ⚑ sin validar** (criterio MedBot §2.5, sobre el peso relativo `confidence`): *Más compatible* = hipótesis de rango 1 y cualquier otra a ≤ 0,10 de ella; *También compatible* = resto con peso ≥ 0,15; *Menos compatible* = peso &lt; 0,15. Si el motor cambia la normalización, se recalibran. Otras ⚑ (definición de subgrados MRC, 0 vs 1+ con reforzamiento, umbral de clonus, siglas PICA/AICA/SCA, etc.) están listadas en MedBot §6.
+
+**Pendiente de validación por neurólogo antes de uso con pacientes.** No hay citas bibliográficas (semiología de consenso). La nota visible del resultado está en §10.1.

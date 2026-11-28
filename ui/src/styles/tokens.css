@@ -1,8 +1,9 @@
 /* NeuroLoc — design tokens v0.1 (NeuroDesign). Fuente de verdad: docs/04-design-system.md
  * Solo variables: sin selectores de componentes. Prefijo --nl-.
  * Tema: claro por defecto; oscuro con prefers-color-scheme o forzado con <html data-theme="dark|light">.
- * Los colores por sistema anatómico y de tipo de lesión deben coincidir con
+ * Los colores por sistema y de naturaleza de la lesión deben coincidir con
  * viewer3d/src/viewer/styles.ts (Okabe-Ito, apto para daltonismo); si cambia uno, cambia el otro.
+ * --nl-lesion-default es el único color de resaltado cuando no hay tipo indicado.
  * Breakpoints (no se pueden usar var() en @media): móvil < 720px · tablet 720–1099px · escritorio ≥ 1100px. */
 
 :root {
@@ -123,22 +124,32 @@
   --nl-sys-spinal: #e7e2d6;      /* médula: marfil */
   --nl-sys-nerves: #e6c36a;      /* nervios (craneales y periféricos): amarillo nervio */
   --nl-sys-vessels-art: #c0392b; /* arterias */
-  --nl-sys-vessels-ven: #3b6fb6; /* venas / senos */
-  --nl-sys-vessels: #a8524b;     /* vasos genérico sin resaltar (apagado) */
-  --nl-sys-territory: #8fb7a8;   /* territorios vasculares (tinte translúcido) */
-  --nl-sys-lesion: #0072b2;      /* lesión: depende del tipo (abajo); este es el isquémico por defecto */
+  --nl-sys-vessels-ven: #3b6fb6; /* reservado; el atlas no tiene venas — no usar en la UI */
+  --nl-sys-vessels: #a8524b;     /* arterias sin resaltar (apagado) */
+  --nl-sys-territory: #8fb7a8;   /* territorios arteriales (tinte translúcido) */
+  --nl-sys-white: #cfc6bb;       /* sustancia blanca */
+  --nl-sys-cerebellum: #c4b5a4;  /* cerebelo */
+  --nl-lesion-default: #c2185b;  /* resaltado único cuando el médico no indica tipo; no reutiliza un tipo */
+  --nl-sys-lesion: #c2185b;      /* alias de --nl-lesion-default */
 
-  /* Tipo de lesión (Okabe-Ito). Sincronizado con LESION_COLORS de styles.ts */
-  --nl-lesion-ischemic: #0072b2;
-  --nl-lesion-hemorrhagic: #d55e00;
-  --nl-lesion-compressive: #e69f00;
-  --nl-lesion-neoplastic: #cc79a7;
+  /* Naturaleza de la lesión (opcional, indicada por el médico). Okabe-Ito + ajustes MedBot §3.2.
+   * Sincronizar con viewer3d/src/viewer/styles.ts cuando Neuro3D actualice LESION_COLORS. */
+  --nl-lesion-vascular-ischemic: #0072b2;
+  --nl-lesion-ischemic: #0072b2;              /* alias */
+  --nl-lesion-vascular-hemorrhagic: #d55e00;
+  --nl-lesion-hemorrhagic: #d55e00;           /* alias */
+  --nl-lesion-vascular-malformation: #aa4499;
+  --nl-lesion-tumoral: #cc79a7;
+  --nl-lesion-neoplastic: #cc79a7;            /* alias deprecated → tumoral */
   --nl-lesion-demyelinating: #009e73;
-  --nl-lesion-inflammatory: #f0e442;
+  --nl-lesion-inflammatory: #a67c00;          /* no infecciosa; #f0e442 no contrastaba sobre la corteza */
+  --nl-lesion-infectious: #8c4b12;            /* separada de inflamatoria */
+  --nl-lesion-compressive: #e69f00;           /* mecanismo extrínseco, no etiología */
   --nl-lesion-degenerative: #56b4e9;
   --nl-lesion-traumatic: #882255;
-  --nl-lesion-vascular-malformation: #aa4499;
-  --nl-lesion-unspecified: #6b7b8c;
+  --nl-lesion-metabolic: #1b7f6a;             /* metabólico-tóxica */
+  --nl-lesion-hereditary: #332288;
+  --nl-lesion-unspecified: #c2185b;           /* alias de --nl-lesion-default; no se pinta como tipo */
 
   /* Rol de la región en el resultado (mezcla con el color base; ver ROLE_MIX) */
   --nl-role-lesion-mix: 1;
@@ -198,8 +209,14 @@
     --nl-shadow-sheet: 0 -8px 28px rgba(0, 0, 0, 0.6);
 
     --nl-sys-vessels-art: #e0584a;
-    --nl-sys-vessels-ven: #6a9be0;
-    --nl-lesion-unspecified: #8a99ab;
+    /* vessels-ven: no usar en la UI */
+    --nl-lesion-default: #f06292;
+    --nl-sys-lesion: #f06292;
+    --nl-lesion-unspecified: #f06292;
+    --nl-lesion-inflammatory: #d4a017;
+    --nl-lesion-infectious: #e07a4a;
+    --nl-lesion-metabolic: #4ec9b0;
+    --nl-lesion-hereditary: #9b8cff;
   }
 }
 
@@ -252,8 +269,14 @@
   --nl-shadow-sheet: 0 -8px 28px rgba(0, 0, 0, 0.6);
 
   --nl-sys-vessels-art: #e0584a;
-  --nl-sys-vessels-ven: #6a9be0;
-  --nl-lesion-unspecified: #8a99ab;
+  /* vessels-ven: no usar en la UI */
+  --nl-lesion-default: #f06292;
+  --nl-sys-lesion: #f06292;
+  --nl-lesion-unspecified: #f06292;
+  --nl-lesion-inflammatory: #d4a017;
+  --nl-lesion-infectious: #e07a4a;
+  --nl-lesion-metabolic: #4ec9b0;
+  --nl-lesion-hereditary: #9b8cff;
 }
 
 @media (prefers-reduced-motion: reduce) {
