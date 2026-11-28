@@ -1,7 +1,10 @@
 import { layerForId } from './layers'
 import type { HighlightPayload, RegionEntry, ResolvedEntry } from './types'
 
-export interface RegistryJson { registry_version: string; regions: Record<string, [string | null, string, string[]?]> }
+/** Formato compacto (build_registry.py): id → [padre, name_es, members?]. Admite además `label_short` como mapa
+ *  de primer nivel ({id: corto}), como 4.º elemento del array o en la forma objeto {parent, name_es, label_short, members}. */
+type RegionRow = [string | null, string, (string[] | null)?, string?] | { parent?: string | null; name_es: string; label_short?: string; members?: string[] }
+export interface RegistryJson { registry_version: string; regions: Record<string, RegionRow>; label_short?: Record<string, string> }
 const LEVELS = [...Array.from({ length: 8 }, (_, i) => `c${i + 1}`), ...Array.from({ length: 12 }, (_, i) => `t${i + 1}`),
   ...Array.from({ length: 5 }, (_, i) => `l${i + 1}`), ...Array.from({ length: 5 }, (_, i) => `s${i + 1}`), 'co1']
 
@@ -9,17 +12,44 @@ export class Registry {
   version: string
   parent = new Map<string, string | null>()
   name = new Map<string, string>()
+  short = new Map<string, string>()
   children = new Map<string, string[]>()
   constructor(j: RegistryJson) {
     this.version = j.registry_version
     const kid = (p: string, c: string) => (this.children.get(p) ?? this.children.set(p, []).get(p)!).push(c)
-    for (const [id, [p, n, members]] of Object.entries(j.regions)) {
+    for (const [id, row] of Object.entries(j.regions)) {
+      const [p, n, members, ls] = Array.isArray(row) ? row : [row.parent ?? null, row.name_es, row.members, row.label_short]
       this.parent.set(id, p); this.name.set(id, n)
+      const sh = j.label_short?.[id] ?? ls
+      if (sh) this.short.set(id, sh)
       if (p) kid(p, id)
       for (const m of members ?? []) kid(id, m)   // grupos con members explícitos (p.ej. terr.vb.m.basilar)
     }
   }
-  label(id: string) { return this.name.get(id) ?? id }
+  /** Nombre en español (name_es); si falta, el del ancestro más cercano; nunca el ID (diseño §8.5). */
+  label(id: string): string | null {
+    let cur: string | null = id
+    for (let i = 0; cur && i < 12; i++) { const n = this.name.get(cur); if (n && n !== cur) return n; cur = this.parentOf(cur) }
+    return null
+  }
+  /** Etiqueta flotante del visor: `label_short` del registro (≤14 car. + lado, MedBot §3.4) si existe para el ID o su
+   *  ancestro más cercano con nombre; si no, el nombre actual sin paréntesis explicativos. */
+  shortLabel(id: string): string | null {
+    let cur: string | null = id
+    for (let i = 0; cur && i < 12; i++) {
+      const sh = this.short.get(cur)
+      if (sh) {
+        const lat = cur.split('.').slice(1, 3).find(x => x === 'l' || x === 'r')
+        const side = lat === 'l' ? 'izq.' : lat === 'r' ? 'der.' : ''
+        const lv = cur.startsWith('sc.') ? cur.split('.')[1].toUpperCase() : ''      // médula: el nivel forma parte de la etiqueta
+        const base = lv && /^[CTLS]\d|^CO/.test(lv) && !sh.toUpperCase().includes(lv) ? `${sh} ${lv === 'CO1' ? 'Co1' : lv}` : sh
+        return side && !/\b(izq|der)\.?$/.test(base) ? `${base} ${side}` : base
+      }
+      const n = this.name.get(cur); if (n && n !== cur) break
+      cur = this.parentOf(cur)
+    }
+    const n = this.label(id); return n ? n.replace(/\s*\([^)]*\)/g, '').replace(/\s{2,}/g, ' ').trim() : null
+  }
   /** Padre declarado; si el ID no está en el registro, se recorta el último segmento. */
   parentOf(id: string): string | null {
     if (this.parent.has(id)) return this.parent.get(id) ?? null

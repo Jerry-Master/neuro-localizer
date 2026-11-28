@@ -4,10 +4,15 @@ import { CASES, REGISTRY, ancestors, VIEWER_REGISTRY, EXPECTED_TOP, marginOK, lo
 
 import { TESTED_REGISTRY_VERSION, DEFAULT_REGISTRY_VERSION } from "../src/engine.ts";
 
-test("there are 10 fixtures, each with a reviewed expected top-1", () => {
-  assert.equal(CASES.length, 10);
+test("there are 12 fixtures, each with a reviewed expected top-1", () => {
+  assert.equal(CASES.length, 12);
   assert.deepEqual(Object.keys(EXPECTED_TOP).sort(), CASES);
 });
+test("foot_drop_l5_dermatome keeps L5 as a differential", () => {
+  const out = run("foot_drop_l5_dermatome");
+  assert.ok(out.hypotheses.some((h: any) => h.rule_ids.includes("LOC-RAD-051")));
+});
+
 test("registry pinned: tests run against TESTED_REGISTRY_VERSION (VP P3); fallback = pin", () => {
   assert.equal(REGISTRY.registry_version, TESTED_REGISTRY_VERSION);
   assert.equal(VIEWER_REGISTRY.registry_version, TESTED_REGISTRY_VERSION);

@@ -36,10 +36,10 @@ for (const p of Object.values<any>(REGISTRY.patterns)) {
     }
   }
 }
-/** Viewer's expanded ID set (viewer3d/public/registry.json, 1744 IDs at 0.4.1-draft): must agree with the draft. */
+/** Viewer's expanded ID set (viewer3d/public/registry.json, 1753 IDs at 0.4.2-draft): must agree with the draft. */
 export const VIEWER_REGISTRY = load("../viewer3d/public/registry.json");
 const viewerIds = new Set(Object.keys(VIEWER_REGISTRY.regions));
-/** Ancestors via `parent` only — never `fallback_to` (fallback_kind display_approx is not anatomical, registry 0.4.1). */
+/** Ancestors via `parent` only — never `fallback_to` (fallback_kind display_approx is not anatomical, registry 0.4.2). */
 const parentOf = new Map<string, string>(REGISTRY.regions.filter((r: any) => r.parent).map((r: any) => [r.id, r.parent]));
 export const ancestors = (id: string): string[] => { const out: string[] = []; for (let p = parentOf.get(id); p && !out.includes(p); p = parentOf.get(p)) out.push(p); return out; };
 export const atlasIdExists = (id: string) => ids.has(id) && viewerIds.has(id);
@@ -65,6 +65,7 @@ export { get };
 /** Clinically reviewed top-1 rule per golden case. */
 export const EXPECTED_TOP: Record<string, string> = {
   brown_sequard_right_t8: "LOC-SC-002", cauda_equina: "LOC-CE-001", common_peroneal_left: "LOC-PN-010", conus_medullaris: "LOC-SC-003",
+  foot_drop_l5_dermatome: "LOC-RAD-051", l4_radiculopathy: "LOC-RAD-041",
   l5_radiculopathy_left: "LOC-RAD-051", left_mca: "LOC-CTX-001", median_cts_right: "LOC-PN-020", radial_spiral_groove_right: "LOC-PN-040",
   ulnar_elbow_left: "LOC-PN-030", wallenberg_right: "LOC-BS-031",
 };

@@ -1,6 +1,6 @@
 {
   "schema_version": "0.2.1",
-  "registry_version": "0.4.1-draft",
+  "registry_version": "0.4.2-draft",
   "exam_id": "ex-008-radial-sg-r",
   "engine": {
     "version": "0.2.0",
@@ -60,7 +60,7 @@
       "level": "peripheral_nerve",
       "side": "R",
       "structure": {
-        "atlas_id": "pns.brachial.r.radial",
+        "atlas_id": "pns.brachial.r.radial.spiral_groove",
         "label": "N. radial derecho en el canal de torsión"
       },
       "syndrome": {
@@ -343,16 +343,21 @@
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.4.1-draft",
+    "registry_version": "0.4.2-draft",
     "case_id": "ex-008-radial-sg-r",
     "regions": [
       {
-        "atlas_id": "pns.brachial.r.radial",
+        "atlas_id": "pns.brachial.r.radial.spiral_groove",
         "role": "lesion",
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
         "label": "N. radial derecho en el canal de torsión"
+      },
+      {
+        "atlas_id": "pns.brachial.r.radial",
+        "role": "pathway",
+        "hypothesis": "h1"
       },
       {
         "atlas_id": "pns.brachial.r.posterior_interosseous",
@@ -370,7 +375,7 @@
       }
     ],
     "camera_hint": {
-      "focus": "pns.brachial.r.radial",
+      "focus": "pns.brachial.r.radial.spiral_groove",
       "view": "posterior"
     },
     "layers_hint": [

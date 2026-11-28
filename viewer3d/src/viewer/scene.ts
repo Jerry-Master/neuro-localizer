@@ -1,0 +1,68 @@
+import * as THREE from 'three'
+
+/** Conjunto de regiones de una malla: atributo de vértice (índice) + lista de atlas_id. */
+export interface RegionSet { name: string; attr: THREE.BufferAttribute; regions: string[] }
+/** Estadística local (espacio de la malla) de una región: caja, suma de normales, nº de vértices. */
+export interface RegionStats { box: THREE.Box3; nsum: THREE.Vector3; count: number }
+/** Malla de una capa. `region`: lleva _REGION (coloreable, seleccionable). `shell`: exterior translúcido de contexto. */
+export interface RegionMesh {
+  kind: 'region' | 'shell'
+  mesh: THREE.Mesh
+  layer: string
+  sets: RegionSet[]
+  regions: string[]
+  hemi?: 'l' | 'r'
+  baseOpacity: number
+  stats: Map<string, RegionStats>
+  isolate?: THREE.Mesh
+  /** Pase previo solo de profundidad (corteza translúcida): se ve solo la superficie más cercana, sin surcos superpuestos. */
+  prepass?: THREE.Mesh
+}
+
+/** Material con «contorno» (rim/fresnel) activable por uniforme: alpha *= silueta. Coste: 1 dot por fragmento. */
+export function makeRegionMaterial(side: THREE.Side) {
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.72, metalness: 0, side })
+  const uRim = { value: 0 }
+  mat.userData.uRim = uRim
+  mat.onBeforeCompile = sh => {
+    sh.uniforms.uRim = uRim
+    sh.fragmentShader = 'uniform float uRim;\n' + sh.fragmentShader.replace('#include <opaque_fragment>',
+      `float nlRim = 1.0 - abs(dot(normalize(normal), normalize(vViewPosition)));
+       diffuseColor.a *= mix(1.0, clamp(pow(nlRim, 2.2) * 1.8, 0.04, 1.0), uRim);
+       #include <opaque_fragment>`)
+  }
+  mat.customProgramCacheKey = () => 'nl-rim'
+  return mat
+}
+
+/** Una pasada por vértice: caja y normales por región para cada conjunto (para encuadrar y elegir dirección). */
+export function computeStats(m: RegionMesh) {
+  const pos = m.mesh.geometry.getAttribute('position') as THREE.BufferAttribute
+  const nor = m.mesh.geometry.getAttribute('normal') as THREE.BufferAttribute | undefined
+  const p = new THREE.Vector3(), n = new THREE.Vector3()
+  for (const st of m.sets) {
+    const loc: RegionStats[] = st.regions.map(() => ({ box: new THREE.Box3(), nsum: new THREE.Vector3(), count: 0 }))
+    for (let i = 0; i < pos.count; i++) {
+      const s = loc[st.attr.getX(i)]; if (!s) continue
+      p.fromBufferAttribute(pos, i); s.box.expandByPoint(p); s.count++
+      if (nor) { n.fromBufferAttribute(nor, i); s.nsum.add(n) }
+    }
+    st.regions.forEach((id, k) => { if (loc[k].count) m.stats.set(id, loc[k]) })
+  }
+}
+
+/** Índice con solo los triángulos cuyos 3 vértices pertenecen a `keep` (para «Aislar»). */
+export function filteredIndex(m: RegionMesh, keep: (vertex: number) => boolean): THREE.BufferAttribute | null {
+  const g = m.mesh.geometry; const idx = g.getIndex(); const n = idx ? idx.count : g.getAttribute('position').count
+  const out: number[] = []
+  for (let t = 0; t < n; t += 3) {
+    const a = idx ? idx.getX(t) : t, b = idx ? idx.getX(t + 1) : t + 1, c = idx ? idx.getX(t + 2) : t + 2
+    if (keep(a) && keep(b) && keep(c)) out.push(a, b, c)
+  }
+  if (!out.length) return null
+  return new THREE.BufferAttribute(g.getAttribute('position').count > 65535 ? new Uint32Array(out) : new Uint16Array(out), 1)
+}
+
+/** Lee una variable CSS (tokens --nl-*) del documento. */
+export const cssVar = (name: string, fallback: string) =>
+  (typeof document !== 'undefined' && getComputedStyle(document.documentElement).getPropertyValue(name).trim()) || fallback

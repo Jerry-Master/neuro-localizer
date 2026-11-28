@@ -62,9 +62,9 @@ The machine-readable files are the source of truth. This doc covers conventions,
 - **Warnings:** `MRC_SUBGRADE_NORMALIZED`, `ACUTE_PHASE_UMN_MAY_BE_FLACCID`, `SPINAL_SHOCK_POSSIBLE`, `SEGMENT_NOT_VERTEBRAL` (≈ vertebral body, ±1), `SENSORY_ATAXIA_NOT_EXCLUDED`, `ASSUMPTION_LEFT_LANGUAGE_DOMINANCE`, `CROSSED_APHASIA`, `NEGLECT_IN_DOMINANT_HEMISPHERE`, `MULTIFOCAL_OR_UNEXPLAINED` (≥3 unexplained → `inconsistent_findings`).
 
 ## 5. Coordination with Neuro3D
-- `registry_version` is Neuro3D's; output copies it from the registry given. **Pinned:** `TESTED_REGISTRY_VERSION = DEFAULT_REGISTRY_VERSION = "0.4.1-draft"` (VP P3: bump only explicitly with green tests). Tests assert the pin and check every emitted atlas ID against the draft (regions + `sc_*_pattern` expansion) **and** the viewer's 1744 expanded IDs. Ancestors: `parent` only, never `fallback_to` (`display_approx`); the engine emits no `fallback_atlas_id` (a test guards it).
+- `registry_version` is Neuro3D's; output copies it from the registry given. **Pinned:** `TESTED_REGISTRY_VERSION = DEFAULT_REGISTRY_VERSION = "0.4.2-draft"` (VP P3: bump only explicitly with green tests). Tests assert the pin and check every emitted atlas ID against the draft (regions + `sc_*_pattern` expansion) **and** the viewer's 1753 expanded IDs. Ancestors: `parent` only, never `fallback_to` (`display_approx`); the engine emits no `fallback_atlas_id` (a test guards it).
 - 0.4.x IDs used: FEF, optic radiation parietal/Meyer, VPL (spared), spinal trigeminal tract, `cn.7`/`cn.8.cochlear`, Onuf + sacral parasympathetic S2–S4, AIN/PIN, deep peroneal, `sc.conus`, cauda `l/r` groups. Unmeshed IDs fall back to the ancestor.
-- **Missing IDs (not invented; parent nerve used, site in label):** median at carpal tunnel, ulnar at cubital tunnel / Guyon, radial at spiral groove; a midline cauda equina parent (both `l`/`r` groups highlighted).
+- **0.4.2 site IDs now used:** `pns.brachial.{s}.median.carpal_tunnel`, `.ulnar.cubital_tunnel`, `.ulnar.guyon_canal`, `.radial.spiral_groove` (schematic; viewer highlights the parent nerve); `pns.m.cauda_equina` as the midline cauda parent (both `l`/`r` groups still highlighted).
 - 02 §3 extensions and highlight-by-rank: unchanged from 0.2.0 (`algo/README.md`).
 
 ## 6. Rules
@@ -89,7 +89,7 @@ Near-miss tests (8, `engine.test.ts`): peroneal → L5 / sciatic / deep peroneal
 ## 8. CHANGELOG
 ### 0.2.1 — 2026-11-28
 - **Contract:** shared `side` enum (VP P4); `meta.provenance` required (all fixtures); Ajv `strict:true` fixes; new optional input fields (§2); output discriminators, sublevel conus/cauda_equina, `polyradicular`.
-- **Registry pinned to 0.4.1-draft** (explicit bumps 0.3.0 → 0.4.0 → 0.4.1; 597 regions / 1744 IDs; no ID removed or renamed; `sub.{l,r}.subthalamus` parent of STN, `label_short`, `display_approx` fallbacks): engine default and tested version; new 0.4 IDs used (§5).
+- **Registry pinned to 0.4.2-draft** (explicit bumps 0.3.0 → 0.4.0 → 0.4.1 → 0.4.2; 606 regions / 1753 IDs; no ID removed or renamed): engine default and tested version; new site IDs used (§5).
 - **MedBot recheck (§01-v0.2.0 A–E) applied:** 24 approved; 21 corrections (UMN/LMN/MOT thresholds, dominance check, bulbar, CTX-001 variants, SUB-001 incompatibles, BS-031 alternative core, PN-012 no knee-flexion penalty, per-muscle spared-root soft + no-multi-nerve soft, log-odds priors, cap 0.95, ≥2 hypotheses); plexus S1 penalty removed; fixtures: case 1 SUB-002 h2, case 2 AICA kept, case 3 monoparesis, case 4 three nerves; T8 resolved (registry wins, ±1).
 - **Ranking discrimination:** RNK-DISC-001 + margin test + near-miss tests (§4, §7).
 - **New rules + 5 goldens** (§6, §7). **Terminology (VP/NeuroDesign/MedBot):** no IDs/scores in visible text, MedBot Spanish terms, localized nerve/aphasia names; tests.
@@ -110,7 +110,7 @@ Split from the 93 KB doc; MedBot §01-v0 A–C, abbreviations, 03-ui-spec §5/§
 - Epiconus syndrome (L4–S2 cord) as a third option between conus and cauda.
 
 ## 11. Open questions
-- **P3 (answered, VP):** pin the registry version the tests run against; bump only explicitly with green tests. Done: pinned 0.4.1-draft.
+- **P3 (answered, VP):** pin the registry version the tests run against; bump only explicitly with green tests. Done: pinned 0.4.2-draft.
 - **P4 (answered, VP, overrides the first answer):** sides go in params as enum codes; never free text (§2, §3).
 - MedBot: recheck the 16 `corrected_pending_recheck` rules, review the 27 pending rules, the discriminator weights ⚑ and priors ⚑ (`algo/RULES.md`) and the 10 goldens.
 - MedBot: case 5 peroneal weight 0.74 vs your 0.55–0.65 (L5 0.16 and sciatic 0.10 are in range). Lower the peroneal prior to ≈ +1.3, or accept?

@@ -1,0 +1,36 @@
+/* Visor 3D — solo tokens --nl-* (src/styles/tokens.css). */
+.n3d { position: relative; width: 100%; height: 100%; overflow: hidden; outline: none; touch-action: none;
+  background: linear-gradient(var(--nl-viewer-bg-top), var(--nl-viewer-bg-bottom)); font-family: var(--nl-font-sans); }
+.n3d:focus-visible { box-shadow: inset 0 0 0 3px var(--nl-focus); }
+.n3d canvas { touch-action: none; }
+.n3d-label { display: inline-block; max-width: min(260px, 70vw); padding: var(--nl-space-1) var(--nl-space-2); border-radius: var(--nl-radius-sm);
+  background: var(--nl-viewer-label-bg); color: var(--nl-viewer-label-fg); border: 1px solid var(--nl-viewer-label-border);
+  font-size: var(--nl-text-sm); font-weight: var(--nl-weight-medium); line-height: var(--nl-leading-tight); box-shadow: var(--nl-shadow-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.n3d-label small { font-size: var(--nl-text-xs); color: var(--nl-text-muted); }
+.n3d-hover { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; z-index: var(--nl-z-overlay); }
+/* Etiqueta anclada con línea guía: el ancla es el punto 3D; el chip queda 22 px por encima. */
+.n3d-anchor { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; z-index: var(--nl-z-overlay); }
+.n3d-anchor::before { content: ''; position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--nl-viewer-label-fg); box-shadow: 0 0 0 2px var(--nl-viewer-label-bg); }
+.n3d-anchor::after { content: ''; position: absolute; left: -0.5px; top: -22px; width: 1px; height: 19px; background: var(--nl-viewer-label-fg); opacity: .7; }
+.n3d-anchor .n3d-label { position: absolute; left: 0; bottom: 22px; transform: translateX(-50%); }
+.n3d-anchor:empty::before, .n3d-anchor:empty::after { display: none; }
+.n3d-anchor-lesion .n3d-label { border-color: var(--nl-border-strong); font-weight: var(--nl-weight-semibold); }
+.n3d-state { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--nl-space-3);
+  color: var(--nl-text-muted); font-size: var(--nl-text-md); pointer-events: none; }
+.n3d-skeleton { width: 160px; height: 120px; border-radius: 48% 52% 44% 46% / 55% 55% 45% 45%; background: var(--nl-surface-3);
+  animation: n3d-pulse 1.4s var(--nl-ease) infinite alternate; }
+@keyframes n3d-pulse { from { opacity: .45 } to { opacity: .9 } }
+@media (prefers-reduced-motion: reduce) { .n3d-skeleton { animation: none; } }
+.n3d-notice { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(360px, 88%); display: grid; gap: var(--nl-space-3);
+  padding: var(--nl-space-4); border-radius: var(--nl-radius-lg); background: var(--nl-danger-bg); color: var(--nl-danger-fg);
+  box-shadow: var(--nl-shadow-3); font-size: var(--nl-text-sm); z-index: var(--nl-z-overlay); }
+.n3d-notice p { margin: 0; }
+.n3d-notice button { min-height: var(--nl-hit); border-radius: var(--nl-radius-md); border: 0; background: var(--nl-primary); color: var(--nl-primary-contrast);
+  font: var(--nl-weight-semibold) var(--nl-text-md) var(--nl-font-sans); cursor: pointer; }
+.n3d-hint { position: absolute; left: 50%; bottom: var(--nl-space-3); transform: translateX(-50%); max-width: calc(100% - 24px); min-height: var(--nl-hit);
+  display: flex; align-items: center; gap: var(--nl-space-2); padding: var(--nl-space-2) var(--nl-space-3); border-radius: var(--nl-radius-pill);
+  border: 1px solid var(--nl-viewer-label-border); background: var(--nl-viewer-label-bg); color: var(--nl-viewer-label-fg);
+  font: var(--nl-weight-medium) var(--nl-text-sm) var(--nl-font-sans); box-shadow: var(--nl-shadow-2); cursor: pointer; z-index: var(--nl-z-overlay); text-align: left; }
+.n3d-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

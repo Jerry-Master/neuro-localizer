@@ -1,0 +1,51 @@
+{
+  "schema": "neuroloc.highlight/0.1",
+  "registry_version": "0.4.2-draft",
+  "case_id": "demo-brown-sequard-t8-der",
+  "regions": [
+    {
+      "atlas_id": "sc.t8.r.lateral_corticospinal",
+      "role": "pathway",
+      "hypothesis": "h1",
+      "order": 1
+    },
+    {
+      "atlas_id": "sc.t8.r.fasciculus_gracilis",
+      "role": "pathway",
+      "hypothesis": "h1",
+      "order": 2
+    },
+    {
+      "atlas_id": "sc.t8.r.lateral_spinothalamic",
+      "role": "pathway",
+      "hypothesis": "h1",
+      "order": 3
+    },
+    {
+      "atlas_id": "sc.t8.m.cord",
+      "role": "candidate",
+      "lesion_type": "unspecified",
+      "confidence": 0.05,
+      "hypothesis": "h2",
+      "label": "Médula T8 (transversa)"
+    }
+  ],
+  "spans": [
+    {
+      "atlas_id": "sc.r.hemicord",
+      "from": "t8",
+      "to": "t8",
+      "role": "lesion",
+      "lesion_type": "unspecified",
+      "hypothesis": "h1"
+    }
+  ],
+  "camera_hint": {
+    "focus": "sc.t8.m.cord",
+    "view": "posterior"
+  },
+  "layers_hint": [
+    "spinal_cord"
+  ],
+  "title": "Hemisección medular T8 derecha (Brown-Séquard; ejemplo ilustrativo)"
+}

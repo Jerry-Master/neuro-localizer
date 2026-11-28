@@ -1,0 +1,14 @@
+{
+  "schema": "neuroloc.highlight/0.1",
+  "registry_version": "0.4.0-draft",
+  "case_id": "demo-cortical-frontoparietal-izq",
+  "title": "Lesión cortical frontoparietal izquierda",
+  "regions": [
+    { "atlas_id": "ctx.l.precentral", "role": "lesion", "hypothesis": "h1" },
+    { "atlas_id": "ctx.l.postcentral", "role": "lesion", "hypothesis": "h1" },
+    { "atlas_id": "ctx.l.parsopercularis", "role": "candidate", "hypothesis": "h1" },
+    { "atlas_id": "ctx.l.supramarginal", "role": "candidate", "hypothesis": "h1" },
+    { "atlas_id": "terr.mca.l.territory", "role": "candidate", "hypothesis": "h1" }
+  ],
+  "camera_hint": { "focus": "ctx.l.precentral" }
+}

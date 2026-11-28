@@ -4,24 +4,33 @@
 
 ## Comandos (desde `viewer3d/`)
 ```
-npm install
-npm run assets     # descarga + conversión + meshopt (reproducible)
+npm ci
+RAW_DIR=../atlas npm run assets   # = bash pipeline/build_all.sh: fetch + sha256 + migraciones + capas + registry + verificación
+                                  # (RAW_DIR: carpeta de atlas, relativa a viewer3d/, admite ~ y espacios; por defecto pipeline/raw)
 npm run dev        # http://127.0.0.1:5173
 npm run build && npm run preview   # http://127.0.0.1:4173
 npm run shots      # capturas en screenshots-review/ (requiere preview en :4173)
 npm run perf       # medición FPS/carga -> pipeline/out/perf-results.json (ver docs/viewer3d-perf.md)
 ```
 
+**Reproducibilidad completa (versiones, URLs de cada atlas, sha256, pasos manuales, determinismo): `viewer3d/pipeline/README.md`.** Los atlas originales no van al repo.
+
 ## Pasos
-1. `pipeline/fetch_raw.sh`: descarga de TemplateFlow `tpl-fsaverage` las superficies pial (41k y 10k vért./hemi) y la anotación Desikan-Killiany (`label.gii`) → `pipeline/raw/`.
+1. `pipeline/fetch_raw.sh`: descarga de TemplateFlow `tpl-fsaverage` las superficies pial (41k y 10k vért./hemi) y la anotación Desikan-Killiany (`label.gii`) → `RAW_DIR` (por defecto `pipeline/raw/`), con verificación sha256 (`pipeline/raw.sha256`).
 2. `pipeline/build_cortex.py` (numpy + nibabel): lee la superficie y las etiquetas; RAS mm → Y-up de three.js `(x, z, -y)`; recalcula normales; escribe un GLB por densidad con **una primitiva por hemisferio** y el atributo de vértice **`_REGION` (uint16)**, que es el índice en `mesh.extras.regions` (lista de `atlas_id`). `unknown` y `corpuscallosum` (pared medial) → `ctx.<lat>.hemisphere`.
 3. `gltf-transform meshopt … --level medium`: EXT_meshopt_compression + KHR_mesh_quantization. Se conserva `_REGION`.
-4. **Territorios (Liu 2023)** — `pipeline/terr_lib.py` + `pipeline/terr_mapping.json`:
+4. **Territorios (Liu 2023)** — `pipeline/terr_lib.py` (el mapeo sale del registro canónico):
    - *Corticales* (ACA, ACM frontal/parietal/temporal/occipital/insular, ACP temporal/occipital): `build_cortex.py` añade a la malla de corteza el atributo `_TERR` (índice en `mesh.extras.region_sets._terr`). Muestreo del volumen a 1, 2 y 3 mm bajo la pial (voto mayoritario), solo etiquetas corticales del mismo hemisferio, relleno por vecino más cercano (EDT); fsaverage(MNI305)→MNI152 con la matriz de FreeSurfer. Afín del atlas (cabecera sin origen): `x=90-i, y=j-126, z=k-72`, verificado con centroides (impares = izq.).
    - *Profundos/infratentoriales* (lenticuloestriadas medial y lateral, coroidea ant.+talamoperforantes, coroidea post.+talamoperforantes, basilar, cerebelosa sup. e inf.): `build_territories_deep.py` → gaussiana σ 0,9 + marching cubes por etiqueta → 1 primitiva con `_REGION` → `gltf-transform simplify --ratio 0.15 --error 0.01` → meshopt.
-   - **Mapeo atlas → IDs** y IDs nuevos (`terr.mca.<lat>.{frontal,parietal,temporal,occipital,insular}`, `terr.pca.<lat>.{temporal,occipital}`, `terr.aca.<lat>.medial_lenticulostriate`, `terr.vb.<lat>.{territory,basilar,inferior_cerebellar}`) en `terr_mapping.json`. **No se ha tocado `docs/atlas-registry-draft.json`**: `build_registry.py` fusiona esos IDs, overrides de padre (SCA→`terr.vb.<lat>.territory`; PICA/AICA→`terr.vb.<lat>.inferior_cerebellar`) y `members` (`terr.vb.m.basilar` = basilar izq.+der.) solo en `public/registry.json`. Pendiente: que el dueño del registro los incorpore.
+   - **Mapeo atlas → IDs**: en el registro canónico (`docs/atlas-registry-draft.json` 0.3.0-draft), `sources: [{atlas: "liu_2023_arterial_territories", label, intensity, projection: "surface"|"volume"}]`. `terr_lib.py` lo lee al importar; `surface` → `_TERR` de la corteza, `volume` → isosuperficie. `terr_mapping.json` ya no existe. IDs nuevos y cambios de padre: ver `docs/registry-changelog.md` (0.3.0-draft).
    - Sin geometría en el atlas → fallback: `terr.mca.<lat>.superior_division`/`inferior_division` → `terr.mca.<lat>.territory`; `terr.aca.<lat>.medial_frontoparietal` → `terr.aca.<lat>.territory`; `terr.pica|aica.<lat>.main` → `terr.vb.<lat>.inferior_cerebellar`. Ventrículos (31/32) sin mapear.
-5. `pipeline/build_registry.py`: `docs/atlas-registry-draft.json` → `public/registry.json` (`id → [padre, nombre_es]`, con el patrón medular expandido, 1347 IDs). El visor lo usa para el fallback.
+5. `pipeline/build_registry.py`: `docs/atlas-registry-draft.json` → `public/registry.json` (`id → [padre, nombre_es, members?]`, `registry_version` del canónico, patrones `sc_tract_pattern` y `sc_midline_pattern` expandidos; 1572 IDs). **Sin parches**: cualquier cambio de IDs se hace en el registro canónico (con entrada en el changelog y, si es masivo, un script en `pipeline/migrations/`). El visor lo usa para el fallback.
+6. **Vasos (BodyParts3D 4.0)** — `pipeline/build_vessels.py` (descarga en `fetch_raw.sh` → `raw/bp3d/`, ~600 MB, en .gitignore):
+   - *Mapeo*: cada ID `vasc.*` lleva en el registro `sources: [{atlas: "bodyparts3d_4.0", fma, elements: [FJ…]}]`; el script solo lee eso. Lado izq. = elemento `FJ…M` (espejo BP3D); si BP3D no lo publica (M1 y lenticuloestriadas izq.), se refleja el derecho en x.
+   - *Alineación*: ICP afín de los hemisferios cerebrales BP3D (FMA61819/FMA67292, 38 elementos) a la pial fsaverage 10k (inicialización por cajas, 40 iteraciones, correspondencias pial→BP3D para ignorar la sustancia blanca interior). Error residual: media 2,6 mm, p95 5,0 mm. Ejes BP3D (+x izq., +y posterior, +z craneal) → RAS → Y-up.
+   - 171 k triángulos brutos → `simplify --ratio 0.21 --error 0.02` (≈36 k, LOD alto) y `--ratio 0.07 --error 0.05` (≈14 k, LOD bajo) → meshopt. Cada elemento es una componente conexa, así que `_REGION` no se mezcla al decimar.
+   - Granularidad que da BP3D: ACI y vertebral son un único elemento intracraneal (los segmentos C1–C7/V1–V4 hacen fallback a `*.group`); basilar un único tronco (`vasc.basilar.m.group`). Sin geometría: `aca.a3_distal`, `mca.m3_opercular`, `mca.superior_division`, radiculares y espinales posteriores (fallback o "sin geometría"). Fuera: oftálmica, carótida común/externa.
+   - Carga perezosa: la capa `vessels` solo se descarga si el payload trae `vasc.*`.
 
 ## Contrato de asset para enchufar capas nuevas (tronco, médula…)
 - Un GLB por capa (y por LOD: `high`/`low`), con mallas que llevan el atributo `_REGION` (uint16) + `mesh.extras.regions: string[]` (IDs del registro) y opcionalmente `extras.layer`.
@@ -35,6 +44,8 @@ npm run perf       # medición FPS/carga -> pipeline/out/perf-results.json (ver 
 | `public/assets/cortex.41k.glb` (por defecto; incluye `_TERR`) | 163 840 | 81 924 | 974 KB | — |
 | `public/assets/cortex.10k.glb` (LOD bajo: `?lod=low` o `deviceMemory < 4`) | 40 960 | 20 484 | 259 KB | — |
 | `public/assets/territories_deep.glb` (capa `territories`, se carga si el payload trae `terr.*`) | 40 984 | 20 520 | 229 KB | — |
-| `public/registry.json` | — | — | 105 KB | 10 KB |
+| `public/assets/vessels.high.glb` (capa `vessels`, se carga si el payload trae `vasc.*`) | 35 954 | 32 209 | 380 KB | — |
+| `public/assets/vessels.low.glb` (LOD bajo) | 13 730 | 18 850 | 215 KB | — |
+| `public/registry.json` | — | — | 131 KB | — |
 | JS del visor (bundle único) | — | — | 1.24 MB | 336 KB |
 Descarga inicial: corteza sola ≈1,3 MB (JS gz 336 KB + glb 974 KB) con LOD alto; caso con territorios +229 KB. Objetivo ≤2 MB ✓. Licencias: `viewer3d/public/CREDITS.md` y `docs/asset-sources.md`.

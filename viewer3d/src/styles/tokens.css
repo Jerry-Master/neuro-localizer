@@ -1,0 +1,285 @@
+/* COPIA de ui/src/styles/tokens.css (NeuroDesign, fuente de verdad). No editar aquí: volver a copiar si cambia. */
+/* NeuroLoc — design tokens v0.1 (NeuroDesign). Fuente de verdad: docs/04-design-system.md
+ * Solo variables: sin selectores de componentes. Prefijo --nl-.
+ * Tema: claro por defecto; oscuro con prefers-color-scheme o forzado con <html data-theme="dark|light">.
+ * Los colores por sistema y de naturaleza de la lesión deben coincidir con
+ * viewer3d/src/viewer/styles.ts (Okabe-Ito, apto para daltonismo); si cambia uno, cambia el otro.
+ * --nl-lesion-default es el único color de resaltado cuando no hay tipo indicado.
+ * Breakpoints (no se pueden usar var() en @media): móvil < 720px · tablet 720–1099px · escritorio ≥ 1100px. */
+
+:root {
+  /* ---------- Tipografía ---------- */
+  --nl-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --nl-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* solo para valores numéricos tabulares */
+  --nl-text-xs: 0.75rem;    /* 12 · etiquetas auxiliares, nunca texto clínico principal */
+  --nl-text-sm: 0.875rem;   /* 14 · texto secundario, chips */
+  --nl-text-md: 1rem;       /* 16 · cuerpo y campos (evita zoom de iOS en inputs) */
+  --nl-text-lg: 1.125rem;   /* 18 · títulos de sección */
+  --nl-text-xl: 1.375rem;   /* 22 · título del resultado */
+  --nl-text-2xl: 1.75rem;   /* 28 · cabecera de pantalla (escritorio) */
+  --nl-leading-tight: 1.25;
+  --nl-leading-normal: 1.5;
+  --nl-weight-regular: 400;
+  --nl-weight-medium: 500;
+  --nl-weight-semibold: 600;
+  --nl-weight-bold: 700;
+
+  /* ---------- Espaciado (base 4 px) ---------- */
+  --nl-space-0: 0;
+  --nl-space-1: 0.25rem;  /*  4 */
+  --nl-space-2: 0.5rem;   /*  8 */
+  --nl-space-3: 0.75rem;  /* 12 */
+  --nl-space-4: 1rem;     /* 16 */
+  --nl-space-5: 1.5rem;   /* 24 */
+  --nl-space-6: 2rem;     /* 32 */
+  --nl-space-7: 3rem;     /* 48 */
+
+  /* ---------- Radios ---------- */
+  --nl-radius-sm: 6px;    /* chips pequeños, tooltips */
+  --nl-radius-md: 10px;   /* campos, botones, filas */
+  --nl-radius-lg: 16px;   /* tarjetas, paneles */
+  --nl-radius-xl: 24px;   /* hoja inferior (esquinas superiores) */
+  --nl-radius-pill: 999px;
+
+  /* ---------- Tamaños táctiles y layout ---------- */
+  --nl-hit: 44px;               /* objetivo táctil mínimo */
+  --nl-hit-dense: 36px;         /* solo escritorio con puntero fino */
+  --nl-header-h: 56px;
+  --nl-actionbar-h: 72px;       /* barra fija inferior con «Localizar» (móvil) */
+  --nl-side-panel-w: 420px;     /* panel lateral resultado / revisar y confirmar (escritorio) */
+  --nl-content-max: 1280px;
+  --nl-viewer-h-mobile: 46dvh;  /* visor en la pantalla de resultado (móvil) */
+  --nl-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --nl-safe-top: env(safe-area-inset-top, 0px);
+
+  /* ---------- Movimiento y capas ---------- */
+  --nl-ease: cubic-bezier(0.2, 0, 0, 1);
+  --nl-dur-fast: 120ms;
+  --nl-dur: 200ms;
+  --nl-dur-slow: 320ms;
+  --nl-z-sticky: 10;
+  --nl-z-overlay: 20;   /* leyenda, controles del visor */
+  --nl-z-sheet: 30;     /* hoja inferior */
+  --nl-z-modal: 40;
+  --nl-z-toast: 50;
+
+  /* ---------- Color: tema claro ---------- */
+  color-scheme: light;
+  --nl-bg: #f4f6f9;
+  --nl-surface: #ffffff;
+  --nl-surface-2: #eaeef3;       /* campos, filas, fondo de segmentados */
+  --nl-surface-3: #dde3ea;
+  --nl-border: #d3dae3;
+  --nl-border-strong: #aab6c4;
+  --nl-text: #101c28;
+  --nl-text-muted: #4b5c6e;      /* contraste ≥ 4.5:1 sobre surface */
+  --nl-text-faint: #6b7b8c;      /* solo decorativo / placeholders */
+  --nl-primary: #0f6c80;         /* acción principal (teal clínico) */
+  --nl-primary-hover: #0b5a6b;
+  --nl-primary-contrast: #ffffff;
+  --nl-focus: #1d6fe0;           /* anillo de foco, 3 px */
+  --nl-overlay: rgba(16, 28, 40, 0.45);
+
+  /* Estados de hallazgo (formulario). Cada uno: fondo, borde, texto, icono. Nunca solo color: llevan icono + texto. */
+  --nl-state-unexplored-bg: transparent;
+  --nl-state-unexplored-border: #9aa7b6;   /* contorno discontinuo */
+  --nl-state-unexplored-fg: #5b6b7c;
+  --nl-state-normal-bg: #e4f4ea;
+  --nl-state-normal-border: #7cc597;
+  --nl-state-normal-fg: #14532d;
+  --nl-state-abnormal-mild-bg: #fdf0d3;    /* ámbar: alteración leve / parcial */
+  --nl-state-abnormal-mild-border: #e0a82e;
+  --nl-state-abnormal-mild-fg: #6b4400;
+  --nl-state-abnormal-bg: #fde4e1;         /* rojo clínico: alteración marcada / ausente */
+  --nl-state-abnormal-border: #e2685c;
+  --nl-state-abnormal-fg: #7f1d14;
+  --nl-state-unconfirmed-bg: #e3edfd;      /* azul + borde discontinuo + icono: pendiente de confirmar */
+  --nl-state-unconfirmed-border: #4c83e6;
+  --nl-state-unconfirmed-fg: #14388a;
+
+  /* Feedback general */
+  --nl-info-bg: #e3edfd;    --nl-info-fg: #14388a;
+  --nl-success-bg: #e4f4ea; --nl-success-fg: #14532d;
+  --nl-warning-bg: #fdf0d3; --nl-warning-fg: #6b4400;
+  --nl-danger-bg: #fde4e1;  --nl-danger-fg: #7f1d14;
+
+  /* Visor 3D: fondo y luz */
+  --nl-viewer-bg-top: #e9eef4;
+  --nl-viewer-bg-bottom: #cfd8e2;
+  --nl-viewer-label-bg: rgba(255, 255, 255, 0.92);
+  --nl-viewer-label-fg: #101c28;
+  --nl-viewer-label-border: #c3ccd7;
+  --nl-viewer-dim: 0.12;          /* opacidad de lo atenuado al aislar */
+
+  /* Sombras */
+  --nl-shadow-1: 0 1px 2px rgba(16, 28, 40, 0.08), 0 1px 1px rgba(16, 28, 40, 0.04);
+  --nl-shadow-2: 0 4px 12px rgba(16, 28, 40, 0.10), 0 1px 3px rgba(16, 28, 40, 0.06);
+  --nl-shadow-3: 0 12px 32px rgba(16, 28, 40, 0.16), 0 2px 6px rgba(16, 28, 40, 0.08);
+  --nl-shadow-sheet: 0 -8px 28px rgba(16, 28, 40, 0.18);
+
+  /* ---------- Colores por sistema anatómico (visor + leyenda + chips) ---------- */
+  /* Estado en reposo (sin resaltar). Mismos valores base que el visor. */
+  --nl-sys-cortex: #d8cdc4;      /* corteza: beige cálido (BASE_COLOR) */
+  --nl-sys-deep: #bdb3ab;        /* núcleos profundos / sustancia blanca / cerebelo */
+  --nl-sys-brainstem: #c9b8a8;   /* tronco: beige-arena algo más cálido */
+  --nl-sys-spinal: #e7e2d6;      /* médula: marfil */
+  --nl-sys-nerves: #e6c36a;      /* nervios (craneales y periféricos): amarillo nervio */
+  --nl-sys-vessels-art: #c0392b; /* arterias */
+  --nl-sys-vessels-ven: #3b6fb6; /* reservado; el atlas no tiene venas — no usar en la UI */
+  --nl-sys-vessels: #a8524b;     /* arterias sin resaltar (apagado) */
+  --nl-sys-territory: #8fb7a8;   /* territorios arteriales (tinte translúcido) */
+  --nl-sys-white: #cfc6bb;       /* sustancia blanca */
+  --nl-sys-cerebellum: #c4b5a4;  /* cerebelo */
+  --nl-lesion-default: #c2185b;  /* resaltado único cuando el médico no indica tipo; no reutiliza un tipo */
+  --nl-sys-lesion: #c2185b;      /* alias de --nl-lesion-default */
+
+  /* Naturaleza de la lesión (opcional, indicada por el médico). Okabe-Ito + ajustes MedBot §3.2.
+   * Sincronizar con viewer3d/src/viewer/styles.ts cuando Neuro3D actualice LESION_COLORS. */
+  --nl-lesion-vascular-ischemic: #0072b2;
+  --nl-lesion-ischemic: #0072b2;              /* alias */
+  --nl-lesion-vascular-hemorrhagic: #d55e00;
+  --nl-lesion-hemorrhagic: #d55e00;           /* alias */
+  --nl-lesion-vascular-malformation: #aa4499;
+  --nl-lesion-tumoral: #cc79a7;
+  --nl-lesion-neoplastic: #cc79a7;            /* alias deprecated → tumoral */
+  --nl-lesion-demyelinating: #009e73;
+  --nl-lesion-inflammatory: #a67c00;          /* no infecciosa; #f0e442 no contrastaba sobre la corteza */
+  --nl-lesion-infectious: #8c4b12;            /* separada de inflamatoria */
+  --nl-lesion-compressive: #e69f00;           /* mecanismo extrínseco, no etiología */
+  --nl-lesion-degenerative: #56b4e9;
+  --nl-lesion-traumatic: #882255;
+  --nl-lesion-metabolic: #1b7f6a;             /* metabólico-tóxica */
+  --nl-lesion-hereditary: #332288;
+  --nl-lesion-unspecified: #c2185b;           /* alias de --nl-lesion-default; no se pinta como tipo */
+
+  /* Rol de la región en el resultado (mezcla con el color base; ver ROLE_MIX) */
+  --nl-role-lesion-mix: 1;
+  --nl-role-pathway-mix: 0.7;
+  --nl-role-candidate-mix: 0.55;
+  --nl-role-spared-mix: 0.25;
+}
+
+/* ---------- Tema oscuro ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --nl-bg: #0c1118;
+    --nl-surface: #141b24;
+    --nl-surface-2: #1c2531;
+    --nl-surface-3: #263241;
+    --nl-border: #2a3646;
+    --nl-border-strong: #44566b;
+    --nl-text: #e9eef4;
+    --nl-text-muted: #a5b3c3;
+    --nl-text-faint: #7d8ca0;
+    --nl-primary: #4cc3dc;
+    --nl-primary-hover: #7ad5e8;
+    --nl-primary-contrast: #06222a;
+    --nl-focus: #7fb0ff;
+    --nl-overlay: rgba(0, 0, 0, 0.6);
+
+    --nl-state-unexplored-border: #5d6d80;
+    --nl-state-unexplored-fg: #93a2b4;
+    --nl-state-normal-bg: #123222;
+    --nl-state-normal-border: #2f8a57;
+    --nl-state-normal-fg: #9ee3b8;
+    --nl-state-abnormal-mild-bg: #3a2c0c;
+    --nl-state-abnormal-mild-border: #b88a1c;
+    --nl-state-abnormal-mild-fg: #f6d58a;
+    --nl-state-abnormal-bg: #3d1713;
+    --nl-state-abnormal-border: #c0493d;
+    --nl-state-abnormal-fg: #ffb4ab;
+    --nl-state-unconfirmed-bg: #14264a;
+    --nl-state-unconfirmed-border: #5b8df0;
+    --nl-state-unconfirmed-fg: #aac6ff;
+
+    --nl-info-bg: #14264a;    --nl-info-fg: #aac6ff;
+    --nl-success-bg: #123222; --nl-success-fg: #9ee3b8;
+    --nl-warning-bg: #3a2c0c; --nl-warning-fg: #f6d58a;
+    --nl-danger-bg: #3d1713;  --nl-danger-fg: #ffb4ab;
+
+    --nl-viewer-bg-top: #1b2330;
+    --nl-viewer-bg-bottom: #0e131a;
+    --nl-viewer-label-bg: rgba(12, 17, 24, 0.9);
+    --nl-viewer-label-fg: #e9eef4;
+    --nl-viewer-label-border: #2a3646;
+
+    --nl-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --nl-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.5);
+    --nl-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.6);
+    --nl-shadow-sheet: 0 -8px 28px rgba(0, 0, 0, 0.6);
+
+    --nl-sys-vessels-art: #e0584a;
+    /* vessels-ven: no usar en la UI */
+    --nl-lesion-default: #f06292;
+    --nl-sys-lesion: #f06292;
+    --nl-lesion-unspecified: #f06292;
+    --nl-lesion-inflammatory: #d4a017;
+    --nl-lesion-infectious: #e07a4a;
+    --nl-lesion-metabolic: #4ec9b0;
+    --nl-lesion-hereditary: #9b8cff;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --nl-bg: #0c1118;
+  --nl-surface: #141b24;
+  --nl-surface-2: #1c2531;
+  --nl-surface-3: #263241;
+  --nl-border: #2a3646;
+  --nl-border-strong: #44566b;
+  --nl-text: #e9eef4;
+  --nl-text-muted: #a5b3c3;
+  --nl-text-faint: #7d8ca0;
+  --nl-primary: #4cc3dc;
+  --nl-primary-hover: #7ad5e8;
+  --nl-primary-contrast: #06222a;
+  --nl-focus: #7fb0ff;
+  --nl-overlay: rgba(0, 0, 0, 0.6);
+
+  --nl-state-unexplored-border: #5d6d80;
+  --nl-state-unexplored-fg: #93a2b4;
+  --nl-state-normal-bg: #123222;
+  --nl-state-normal-border: #2f8a57;
+  --nl-state-normal-fg: #9ee3b8;
+  --nl-state-abnormal-mild-bg: #3a2c0c;
+  --nl-state-abnormal-mild-border: #b88a1c;
+  --nl-state-abnormal-mild-fg: #f6d58a;
+  --nl-state-abnormal-bg: #3d1713;
+  --nl-state-abnormal-border: #c0493d;
+  --nl-state-abnormal-fg: #ffb4ab;
+  --nl-state-unconfirmed-bg: #14264a;
+  --nl-state-unconfirmed-border: #5b8df0;
+  --nl-state-unconfirmed-fg: #aac6ff;
+
+  --nl-info-bg: #14264a;    --nl-info-fg: #aac6ff;
+  --nl-success-bg: #123222; --nl-success-fg: #9ee3b8;
+  --nl-warning-bg: #3a2c0c; --nl-warning-fg: #f6d58a;
+  --nl-danger-bg: #3d1713;  --nl-danger-fg: #ffb4ab;
+
+  --nl-viewer-bg-top: #1b2330;
+  --nl-viewer-bg-bottom: #0e131a;
+  --nl-viewer-label-bg: rgba(12, 17, 24, 0.9);
+  --nl-viewer-label-fg: #e9eef4;
+  --nl-viewer-label-border: #2a3646;
+
+  --nl-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --nl-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --nl-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.6);
+  --nl-shadow-sheet: 0 -8px 28px rgba(0, 0, 0, 0.6);
+
+  --nl-sys-vessels-art: #e0584a;
+  /* vessels-ven: no usar en la UI */
+  --nl-lesion-default: #f06292;
+  --nl-sys-lesion: #f06292;
+  --nl-lesion-unspecified: #f06292;
+  --nl-lesion-inflammatory: #d4a017;
+  --nl-lesion-infectious: #e07a4a;
+  --nl-lesion-metabolic: #4ec9b0;
+  --nl-lesion-hereditary: #9b8cff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --nl-dur-fast: 0ms; --nl-dur: 0ms; --nl-dur-slow: 0ms; }
+}

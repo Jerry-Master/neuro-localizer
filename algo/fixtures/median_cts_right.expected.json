@@ -1,6 +1,6 @@
 {
   "schema_version": "0.2.1",
-  "registry_version": "0.4.1-draft",
+  "registry_version": "0.4.2-draft",
   "exam_id": "ex-006-median-cts-r",
   "engine": {
     "version": "0.2.0",
@@ -49,7 +49,7 @@
       "level": "peripheral_nerve",
       "side": "R",
       "structure": {
-        "atlas_id": "pns.brachial.r.median",
+        "atlas_id": "pns.brachial.r.median.carpal_tunnel",
         "label": "N. mediano derecho en el túnel carpiano"
       },
       "syndrome": {
@@ -315,16 +315,21 @@
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.4.1-draft",
+    "registry_version": "0.4.2-draft",
     "case_id": "ex-006-median-cts-r",
     "regions": [
       {
-        "atlas_id": "pns.brachial.r.median",
+        "atlas_id": "pns.brachial.r.median.carpal_tunnel",
         "role": "lesion",
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
         "label": "N. mediano derecho en el túnel carpiano"
+      },
+      {
+        "atlas_id": "pns.brachial.r.median",
+        "role": "pathway",
+        "hypothesis": "h1"
       },
       {
         "atlas_id": "pns.brachial.r.anterior_interosseous",
@@ -341,7 +346,7 @@
       }
     ],
     "camera_hint": {
-      "focus": "pns.brachial.r.median",
+      "focus": "pns.brachial.r.median.carpal_tunnel",
       "view": "anterior"
     },
     "layers_hint": [

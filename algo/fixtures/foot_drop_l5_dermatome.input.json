@@ -1,0 +1,109 @@
+{
+  "schema_version": "0.2.1",
+  "meta": {
+    "exam_id": "ex-011-foot-drop-l5-derm-l",
+    "locale": "es",
+    "input_methods": [
+      "ocr",
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "provenance": {
+      "/motor": "ocr",
+      "/reflexes": "ocr",
+      "/sensory": "ocr",
+      "/gait": "form"
+    }
+  },
+  "motor": {
+    "groups": {
+      "hip_flexion": {
+        "R": "5",
+        "L": "5"
+      },
+      "hip_abduction": {
+        "R": "5",
+        "L": "5"
+      },
+      "knee_extension": {
+        "R": "5",
+        "L": "5"
+      },
+      "knee_flexion": {
+        "R": "5",
+        "L": "5"
+      },
+      "ankle_dorsiflexion": {
+        "R": "5",
+        "L": "3"
+      },
+      "hallux_extension": {
+        "R": "5",
+        "L": "3"
+      },
+      "ankle_inversion": {
+        "R": "5",
+        "L": "5"
+      },
+      "ankle_eversion": {
+        "R": "5",
+        "L": "5"
+      },
+      "ankle_plantarflexion": {
+        "R": "5",
+        "L": "5"
+      }
+    },
+    "tone": {
+      "lower_limb": {
+        "R": "normal",
+        "L": "normal"
+      }
+    }
+  },
+  "reflexes": {
+    "deep_tendon": {
+      "patellar": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "medial_hamstring": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "achilles": {
+        "R": "2+",
+        "L": "2+"
+      }
+    },
+    "plantar": {
+      "R": {
+        "response": "flexor"
+      },
+      "L": {
+        "response": "flexor"
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "pain_temp": "abnormal",
+      "light_touch": "abnormal"
+    },
+    "regions": {
+      "pain_temp": {
+        "L5": {
+          "R": "normal",
+          "L": "hypo"
+        }
+      }
+    }
+  },
+  "gait": {
+    "pattern": "steppage",
+    "heel_walk": {
+      "R": "normal",
+      "L": "unable"
+    }
+  }
+}

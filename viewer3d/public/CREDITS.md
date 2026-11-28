@@ -23,7 +23,45 @@ PROTOTIPO — NO APTO PARA USO CLÍNICO. Atlas promedio poblacional; no represen
   distribuyen aquí (proyección por vértice sobre fsaverage e isosuperficies) se comparten bajo la misma licencia.
 - Modificaciones: proyección a la superficie pial de fsaverage (muestreo a 1–3 mm de profundidad, relleno por vecino
   más cercano, transformación MNI305→MNI152 de FreeSurfer), marching cubes de los territorios profundos, decimación
-  y compresión meshopt; etiquetas renombradas a IDs NeuroLoc (`viewer3d/pipeline/terr_mapping.json`).
+  y compresión meshopt; etiquetas renombradas a IDs NeuroLoc (mapeo en `docs/atlas-registry-draft.json`, `sources[atlas=liu_2023_arterial_territories]`).
+
+## Vasos (assets/vessels.high.glb y assets/vessels.low.glb)
+- **BodyParts3D 4.0**, © The Database Center for Life Science (DBCLS), CC BY-SA 2.1 Japan según las cabeceras de los OBJ (CC BY 4.0 según el aviso actual de NBDC)
+  (https://creativecommons.org/licenses/by-sa/2.1/jp/). https://lifesciencedb.jp/bp3d/ ·
+  https://dbarchive.biosciencedbc.jp/data/bodyparts3d/
+- Modificaciones: selección de elementos arteriales por concepto FMA, reflejo izq./der. donde BP3D solo publica un
+  lado, alineación afín (ICP) de los hemisferios BP3D a la pial de fsaverage, ejes a Y-up, etiquetas -> `_REGION` con
+  IDs NeuroLoc, decimación y compresión meshopt. Se comparten bajo la misma licencia.
+
+## Tronco del encéfalo y pares craneales (assets/brainstem.high.glb, assets/brainstem.low.glb)
+- **Allen Human Reference Atlas 3D 2020** (version_1, `annotation.nii.gz` + ontología Structure graph 16), © Allen Institute
+  for Brain Science, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ding S-L et al. (2016) J Comp Neurol
+  524:3127. https://download.alleninstitute.org/informatics-archive/allen_human_reference_atlas_3d_2020/version_1/
+  Usado para: pedúnculo cerebral, núcleo rojo, sustancia negra, pedúnculos cerebelosos, pretectum y el cerebelo de contexto.
+- **Harvard Ascending Arousal Network (AAN) Atlas v2.0**, Edlow BL et al. (2024), CC0 1.0
+  (https://creativecommons.org/publicdomain/zero/1.0/). Dryad doi:10.5061/dryad.zw3r228d2 (copia usada: canlab
+  Neuroimaging_Pattern_Masks, commit 961d0033). Usado para: sustancia gris periacueductal y formación reticular.
+- **HCP-YA (HCP842) Tractography Atlas**, Yeh F-C (2018/2022), Nat Commun 13:4933; NIfTI en Zenodo record 3627772,
+  CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); datos de origen Human Connectome Project (WU-Minn,
+  términos de uso de HCP). Usado para: haces corticoespinal, lemnisco medial, espinotalámico y FLM.
+- **Z-Anatomy** (basado en BodyParts3D), CC BY-SA 4.0, https://github.com/Z-Anatomy/Models-of-human-anatomy;
+  **BodyParts3D**, © DBCLS, CC BY-SA 2.1 Japan (https://creativecommons.org/licenses/by-sa/2.1/jp/), https://lifesciencedb.jp/bp3d/.
+  Mallas ajustadas a espacio MNI por **Open Neuroanatomy Atlas** (https://openneuroatlas.net/brainstem/, ficheros
+  verificados por sha256 en `pipeline/ona.sha256`). Usado para: superficie exterior del tronco, pirámides, olivas,
+  colículos, núcleos de pares craneales (III, IV, Edinger-Westphal, VI, VII motor, vestibulares, cocleares, ambiguo,
+  XII, solitario) y raíces de los pares III–XII.
+- Modificaciones: reflejo izq./der. (Allen), recorte al tronco, remallado (marching cubes), suavizado gaussiano y de
+  Taubin, atenuación de los extremos cortados, MNI152 -> fsaverage (MNI305), etiquetas -> `_REGION` con IDs NeuroLoc,
+  decimación y compresión meshopt. Las partes derivadas de obras CC BY-SA se comparten bajo la misma licencia.
+
+## Médula espinal (assets/spinal.high.glb, assets/spinal.low.glb)
+- **PAM50** template (release r20250730), De Leener B et al. (2018) NeuroImage 165:170, Spinal Cord Toolbox, licencia MIT
+  (https://github.com/spinalcordtoolbox/PAM50). Usado para: cordón, sustancia gris (astas), haces y niveles C1–S5.
+- **HRA CCF v1.2, 3D Reference Object `VH_M_Spinal_Cord.glb`**, HuBMAP / Human Reference Atlas (K. Browne, H. Schlehlein,
+  NIAID; K. Börner), CC BY 4.0, https://github.com/hubmapconsortium/ccf-releases (commit b036a91a). Usado solo para la
+  línea central (curvaturas cervical/torácica y cono medular) a la que se deforma PAM50.
+- Modificaciones: deformación de PAM50 a lo largo de la línea central del HRA, unión con el bulbo de Z-Anatomy,
+  suavizado de Taubin, etiquetas -> `_REGION` con IDs NeuroLoc, decimación y compresión meshopt.
 
 ## Software
 three.js (MIT), @react-three/fiber y drei (MIT), React (MIT), glTF-Transform (MIT), meshoptimizer (MIT).

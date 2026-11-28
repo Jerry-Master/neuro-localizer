@@ -23,9 +23,16 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
-          cache-dependency-path: ui/package-lock.json
+          cache-dependency-path: |
+            ui/package-lock.json
+            viewer3d/package-lock.json
+            algo/package-lock.json
+      - name: Install shared deps
+        run: |
+          (cd viewer3d && npm ci)
+          if [ -f algo/package-lock.json ]; then (cd algo && npm ci); fi
       - name: Install and build UI
         working-directory: ui
         run: |

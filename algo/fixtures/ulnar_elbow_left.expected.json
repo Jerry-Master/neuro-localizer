@@ -1,6 +1,6 @@
 {
   "schema_version": "0.2.1",
-  "registry_version": "0.4.1-draft",
+  "registry_version": "0.4.2-draft",
   "exam_id": "ex-007-ulnar-elbow-l",
   "engine": {
     "version": "0.2.0",
@@ -49,7 +49,7 @@
       "level": "peripheral_nerve",
       "side": "L",
       "structure": {
-        "atlas_id": "pns.brachial.l.ulnar",
+        "atlas_id": "pns.brachial.l.ulnar.cubital_tunnel",
         "label": "N. cubital izquierdo en el codo"
       },
       "syndrome": {
@@ -320,16 +320,21 @@
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.4.1-draft",
+    "registry_version": "0.4.2-draft",
     "case_id": "ex-007-ulnar-elbow-l",
     "regions": [
       {
-        "atlas_id": "pns.brachial.l.ulnar",
+        "atlas_id": "pns.brachial.l.ulnar.cubital_tunnel",
         "role": "lesion",
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
         "label": "N. cubital izquierdo en el codo"
+      },
+      {
+        "atlas_id": "pns.brachial.l.ulnar",
+        "role": "pathway",
+        "hypothesis": "h1"
       },
       {
         "atlas_id": "pns.brachial.l.root_c8",
@@ -341,7 +346,7 @@
       }
     ],
     "camera_hint": {
-      "focus": "pns.brachial.l.ulnar",
+      "focus": "pns.brachial.l.ulnar.cubital_tunnel",
       "view": "anterior"
     },
     "layers_hint": [

@@ -1,0 +1,12 @@
+{
+  "schema": "neuroloc.highlight/0.1",
+  "registry_version": "0.3.0-draft",
+  "case_id": "demo-alineacion-tronco-medula",
+  "title": "Revisión de alineación: corteza + tronco + médula cervical (no es un caso clínico)",
+  "regions": [
+    { "atlas_id": "bs.medulla.l.inferior_olivary_nucleus", "role": "candidate", "lesion_type": "unspecified" },
+    { "atlas_id": "bs.medulla.r.inferior_olivary_nucleus", "role": "candidate", "lesion_type": "unspecified" },
+    { "atlas_id": "sc.c1.m.cord", "role": "lesion", "lesion_type": "unspecified" },
+    { "atlas_id": "sc.c2.m.cord", "role": "candidate", "lesion_type": "unspecified" }
+  ]
+}

@@ -12,10 +12,10 @@ import { APHASIA_NAME, NERVE_NAME, SIDE_F, SIDE_LADO, SIDE_WORD, TOWARD, T, W, r
 export const SCHEMA_VERSION = "0.2.1";
 export const ENGINE_VERSION = "0.2.0";
 export const RULESET_VERSION = "0.2.1";
-/** Fallback when no registry is passed (= pinned version; explicit bump to 0.4.1-draft). */
-export const DEFAULT_REGISTRY_VERSION = "0.4.1-draft";
+/** Fallback when no registry is passed (= pinned version; explicit bump to 0.4.2-draft). */
+export const DEFAULT_REGISTRY_VERSION = "0.4.2-draft";
 /** Registry version the test suite is pinned to. Bump only with an explicit change and green tests (VP P3). */
-export const TESTED_REGISTRY_VERSION = "0.4.1-draft";
+export const TESTED_REGISTRY_VERSION = "0.4.2-draft";
 export interface Options { registry?: { registry_version: string; regions: any[] }; }
 
 /** Normalized side code shared across the contract (01 §2). */

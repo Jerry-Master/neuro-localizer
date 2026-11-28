@@ -1,6 +1,6 @@
 {
   "schema_version": "0.2.1",
-  "registry_version": "0.4.1-draft",
+  "registry_version": "0.4.2-draft",
   "exam_id": "ex-002-wallenberg-r",
   "engine": {
     "version": "0.2.0",
@@ -494,7 +494,7 @@
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.4.1-draft",
+    "registry_version": "0.4.2-draft",
     "case_id": "ex-002-wallenberg-r",
     "regions": [
       {

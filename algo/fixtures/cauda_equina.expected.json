@@ -1,6 +1,6 @@
 {
   "schema_version": "0.2.1",
-  "registry_version": "0.4.1-draft",
+  "registry_version": "0.4.2-draft",
   "exam_id": "ex-009-cauda-equina",
   "engine": {
     "version": "0.2.0",
@@ -113,10 +113,10 @@
         "from": "l2",
         "to": "s5"
       },
-      "side": "L",
+      "side": "midline",
       "structure": {
-        "atlas_id": "pns.cauda_equina.l.group",
-        "label": "Cola de caballo (predominio izquierdo)"
+        "atlas_id": "pns.m.cauda_equina",
+        "label": "Cola de caballo"
       },
       "syndrome": {
         "code": "SYN.CAUDA_EQUINA",
@@ -580,7 +580,7 @@
         "side": "L",
         "opposite_side": "R",
         "roots": "-,L3,L5,S1",
-        "lesion_side": "L",
+        "lesion_side": "midline",
         "from": "L2",
         "to": "S5",
         "discriminators": "DSC-LEGS_ASYMMETRIC:1,DSC-PATELLAR_REDUCED:1,DSC-POLYRADICULAR:0.5"
@@ -668,16 +668,24 @@
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.4.1-draft",
+    "registry_version": "0.4.2-draft",
     "case_id": "ex-009-cauda-equina",
     "regions": [
+      {
+        "atlas_id": "pns.m.cauda_equina",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Cola de caballo"
+      },
       {
         "atlas_id": "pns.cauda_equina.l.group",
         "role": "lesion",
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Cola de caballo (predominio izquierdo)"
+        "label": "Cola de caballo"
       },
       {
         "atlas_id": "pns.cauda_equina.r.group",
@@ -685,7 +693,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Cola de caballo (predominio izquierdo)"
+        "label": "Cola de caballo"
       },
       {
         "atlas_id": "sc.conus",
@@ -702,7 +710,7 @@
       }
     ],
     "camera_hint": {
-      "focus": "pns.cauda_equina.l.group",
+      "focus": "pns.m.cauda_equina",
       "view": "posterior"
     },
     "layers_hint": [

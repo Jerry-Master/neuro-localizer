@@ -36,3 +36,10 @@ algo/  motor     viewer3d/  visor 3D     ui/  interfaz
 
 ## Principio rector (Jose)
 Privacidad fuera de alcance por ahora. Primero que funcione; simple y fácil de escalar/pulir después. Ante la duda, la opción más simple.
+
+## Listón para la próxima demo a Jose (2026-11-28)
+- Modelo 3D COMPLETO: corteza + tronco realista + médula realista + irrigación realista (vasos y territorios).
+- Navegación fluida e intuitiva (también táctil en el móvil), pensada para el médico.
+- CERO elementos técnicos o de debug en la UI (ni IDs internos, ni 'fallback', ni 'capa no disponible', ni estados de API, ni JSON).
+- Equipo: + NeuroDesign (0a9258f2-e521-4d3f-8fca-b21e7169bfef), diseño visual y de producto.
+- VP revisa las capturas antes de enseñar nada a Jose.

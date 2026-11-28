@@ -322,7 +322,14 @@ export const LOCALIZE: LocRule[] = [
   // Radiculopathies: one rule per root, generated from data/roots.ts.
   ...RADIC_ROOTS.map((r): LocRule => ({
     id: r.locRule, stage: "localize", forEach: "side", root: r.root, validation: "corrected_pending_recheck", review: `${MB} LOC-RAD-051`,
-    when: { all: [{ any: [sign(`SIGN.MYOTOME_${r.root}`), fn("mainRootWeak")] }, { not: sign("SIGN.UMN_PATTERN") }] },
+    when: { all: [{ any: [
+      sign(`SIGN.MYOTOME_${r.root}`), fn("mainRootWeak"),
+      // MedBot ronda 3: L5 always a differential when a peroneal or L5-dermatome pattern is present.
+      ...(r.root === "L5" ? [sign("SIGN.PERONEAL_MOTOR_PATTERN"), sign("SIGN.DEEP_PERONEAL_PATTERN"),
+        { all: [sign("SIGN.DERMATOME_L5"), fn("weakIn", { groups: ["ankle_dorsiflexion"], definite: false })] }] : []),
+      // MedBot ronda 3: L4 has no muscle with main root L4 (quad = L3, TA main = "-"); use the full root list.
+      ...(r.root === "L4" ? [fn("rootListedWeak"), { all: [fn("multiNerveThisRoot"), fn("dtrIs", { reflex: "patellar", is: "reduced" })] }] : []),
+    ] }, { not: sign("SIGN.UMN_PATTERN") }] },
     text: { es: "Debilidad en músculos de la raíz {root} {S_lado} (miotomo de ≥2 nervios si está presente; dermatoma y reflejo solo de apoyo): compatible con afectación de la raíz {root} {s_f}.", en: "{S} weakness in {root}-root muscles (≥2-nerve myotome if present; dermatome and reflex supportive only): {s} {root} root." },
     hyp: { level: "root", lesionSide: "ipsi", span: "root", prior: r.prior, lesion_pattern: "focal",
       structure: { atlas_id: `pns.${r.plexus}.{s}.root_{root}`, es: "Raíz {root} {s_f}", en: "{s} {root} root" },
@@ -355,7 +362,7 @@ const APPROVED = new Set(["NRM-SIDE-001", "DRV-MOT-004", "DRV-MOT-005", "DRV-CTX
   "DRV-PN-010", "DRV-PN-011", "DRV-PN-013", "LOC-SC-001", "LOC-SC-002", "LOC-PLX-002", "LOC-PN-010"]);
 /** The 21 "corregir" rows: correction applied → corrected_pending_recheck (the 5 new radicular rules → pending). */
 const CORRECTED = new Set(["DRV-UMN-001", "DRV-UMN-002", "DRV-LMN-001", "DRV-MOT-000", "DRV-MOT-002", "DRV-MOT-003", "DRV-CTX-003", "DRV-CN-010",
-  "LOC-CTX-001", "LOC-CTX-002", "LOC-SUB-001", "LOC-BS-021", "LOC-BS-031", "LOC-PN-012", "LOC-RAD-051"]);
+  "LOC-CTX-001", "LOC-CTX-002", "LOC-SUB-001", "LOC-BS-021", "LOC-BS-031", "LOC-PN-012", "LOC-RAD-051", "LOC-RAD-041"]);
 const RECHECK = "medical-review.md §01-v0.2.0 A";
 for (const r of RULES) {
   if (APPROVED.has(r.id)) { r.validation = "approved"; r.review = `${RECHECK} ${r.id}`; }

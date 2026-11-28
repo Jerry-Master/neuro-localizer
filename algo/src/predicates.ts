@@ -308,6 +308,19 @@ const mainRootWeak = (ctx: Ctx): Res => {
   const ex = examined(ctx, own, s), w = weakList(ctx, own, s), wd = weakList(ctx, own, s, true);
   return wd.length && w.length * 2 >= ex.length ? yes(w.map((g) => P(g, s))) : NO;
 };
+/** Weak muscles whose full root list includes X: ≥2 muscles of ≥2 nerves (MedBot ronda 3 LOC-RAD-041). */
+const rootListedWeak = (ctx: Ctx): Res => {
+  const s = ctx.S!, x = ctx.root!;
+  const own = MUSCLES.filter((mm) => mm.roots.includes(x)).map((mm) => mm.id);
+  const w = weakList(ctx, own, s, false, 4);
+  return w.length >= 2 && nerveSet(w).size >= 2 ? yes(w.map((g) => P(g, s))) : NO;
+};
+/** MULTI_NERVE_SAME_ROOT whose shared roots include X. */
+const multiNerveThisRoot = (ctx: Ctx): Res => {
+  const r = multiNerve(ctx, {});
+  const roots = String(r.params?.roots ?? "").split(",").filter(Boolean);
+  return r.ok && roots.includes(ctx.root!) ? r : NO;
+};
 /** Muscles with main root X examined and normal (expected finding absent → soft contradiction). */
 const mainRootSpared = (ctx: Ctx): Res => {
   const s = ctx.S!, x = ctx.root!;
@@ -508,7 +521,7 @@ const moreAffected = (ctx: Ctx, a: any): Res => {
 export const PREDICATES: Record<string, (ctx: Ctx, args: any) => Res> = {
   umn, noUmn, lmn, noPyramidal, hemiparesis, monoLeg, aphasia, gaze, gazeRel, neglect, horner, bulbar,
   ataxia, midlineAtaxia, level, dissocStt, dissocDc, crossed, sameSideHemi, hemicord, myotome, dermatome,
-  multiNerve, mainRootWeak, mainRootSpared, rootReflexNormal, peroneal, deepPeroneal, territoryLoss,
+  multiNerve, mainRootWeak, rootListedWeak, multiNerveThisRoot, mainRootSpared, rootReflexNormal, peroneal, deepPeroneal, territoryLoss,
   legNormal, weakIn, flaccid, mus, musBetter, dtrIs, sensIs, sensoryDeficit, legSymmetry, saddle, sphincter,
   polyradicular, dominantIs, anyVal, sacralLevel, moreAffected,
 };

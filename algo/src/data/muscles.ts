@@ -44,6 +44,7 @@ export const MUSCLES: readonly MuscleDef[] = [
   m("hip_adduction", "adductors", "L2", "L4", "L3", "obturator", "leg", false),
   m("knee_extension", "quadriceps", "L2", "L4", "L3", "femoral", "leg", false),
   m("knee_flexion", "hamstrings", "L5", "S2", "S1", "sciatic", "leg", false),
+    // roots L4–L5; no single main root (MedBot ronda 3 LOC-RAD-041)
   m("ankle_dorsiflexion", "tibialis anterior", "L4", "L5", "-", "common_peroneal", "leg", true, "deep_peroneal"),
   m("ankle_plantarflexion", "gastrocnemius-soleus", "S1", "S2", "S1", "tibial", "leg", true),
   m("ankle_inversion", "tibialis posterior (foot plantarflexed)", "L4", "L5", "L5", "tibial", "leg", true),
