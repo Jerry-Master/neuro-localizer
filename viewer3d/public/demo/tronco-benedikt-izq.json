@@ -1,0 +1,15 @@
+{
+  "schema": "neuroloc.highlight/0.1",
+  "registry_version": "0.3.0-draft",
+  "case_id": "demo-tronco-benedikt-izq",
+  "title": "Tronco: lesión mesencefálica paramediana izq. (tipo Benedikt; ejemplo ilustrativo, sin validar por MedBot)",
+  "regions": [
+    { "atlas_id": "bs.midbrain.l.red_nucleus", "role": "lesion", "lesion_type": "ischemic", "confidence": 0.8, "hypothesis": "h1",
+      "label": "Núcleo rojo izq. (temblor/ataxia der.)" },
+    { "atlas_id": "bs.midbrain.l.substantia_nigra", "role": "candidate", "lesion_type": "ischemic", "confidence": 0.4, "hypothesis": "h1" },
+    { "atlas_id": "bs.midbrain.l.corticospinal_tract", "role": "spared", "lesion_type": "ischemic", "hypothesis": "h1",
+      "label": "Pedúnculo cerebral izq. (respetado: sin hemiparesia)" },
+    { "atlas_id": "bs.midbrain.l.medial_lemniscus", "role": "pathway", "lesion_type": "ischemic", "hypothesis": "h1" }
+  ],
+  "camera_hint": { "focus": "bs.midbrain.l.red_nucleus" }
+}

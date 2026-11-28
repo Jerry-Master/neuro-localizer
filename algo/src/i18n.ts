@@ -5,7 +5,7 @@ export const SIDE_WORD: Record<Locale, Record<string, string>> = {
   en: { L: "left", R: "right", l: "left", r: "right", m: "midline", bilateral: "bilateral" },
 };
 export const render = (tpl: string, params: Record<string, string | number>): string =>
-  tpl.replace(/\{([A-Za-z_]+)\}/g, (m, k) => (k in params ? String(params[k]) : m));
+  tpl.replace(/\{([A-Za-z_]+)\}/g, (m, k) => (k in params ? String(params[k]) : m)).replace(/(?<!\.)\.\.(?!\.)/g, ".");
 export const T: Record<string, Record<Locale, string>> = {
   "nrm.side.001": {
     es: "Normalización: {n_abnormal} hallazgos anormales (pares craneales: {n_head}; cuerpo izq.: {n_L}; cuerpo der.: {n_R}; sin lado: {n_global}). Cara y cuerpo se agrupan por separado; no explorado = omitido.",

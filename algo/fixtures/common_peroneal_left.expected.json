@@ -271,7 +271,7 @@
         "S": "izq.",
         "O": "der."
       },
-      "text": "Dorsiflexión, extensión del hallux y eversión débiles con inversión (pie en flexión plantar) ≥1 grado mejor y flexión plantar normal: patrón peroneo izq..",
+      "text": "Dorsiflexión, extensión del hallux y eversión débiles con inversión (pie en flexión plantar) ≥1 grado mejor y flexión plantar normal: patrón peroneo izq.",
       "supporting_findings": [
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/hallux_extension/L",
@@ -294,9 +294,9 @@
       "params": {
         "S": "izq.",
         "O": "der.",
-        "nerves": "n.superficial_peroneal,n.deep_peroneal"
+        "nerves": "n. superficial peroneal, n. deep peroneal"
       },
-      "text": "Alteración sensitiva izq. limitada a territorio(s) nervioso(s): n.superficial_peroneal,n.deep_peroneal.",
+      "text": "Alteración sensitiva izq. limitada a territorio(s) nervioso(s): n. superficial peroneal, n. deep peroneal.",
       "supporting_findings": [
         "/sensory/regions/light_touch/n.superficial_peroneal/L",
         "/sensory/regions/light_touch/n.deep_peroneal/L",
@@ -348,9 +348,10 @@
         "to": "l5",
         "FROM": "L5",
         "TO": "L5",
-        "root": "L5"
+        "root": "L5",
+        "range": "L5"
       },
-      "text": "Debilidad en músculos de raíz L5 izq. (miotomo de ≥2 nervios si presente; dermatoma y reflejo solo de apoyo): raíz L5 izq..",
+      "text": "Debilidad en músculos de raíz L5 izq. (miotomo de ≥2 nervios si presente; dermatoma y reflejo solo de apoyo): raíz L5 izq.",
       "supporting_findings": [
         "/motor/groups/ankle_eversion/L",
         "/motor/groups/hallux_extension/L"

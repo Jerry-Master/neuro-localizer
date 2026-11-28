@@ -125,10 +125,13 @@ export const LOCALIZE: LocRule[] = [
       suggest: [{ pointer: "/sensory/cortical", es: "Grafestesia/estereognosia: extensión parietal (división inferior).", en: "Graphesthesia/stereognosis: parietal extension (inferior division)." },
         { pointer: "/cranial_nerves/II/visual_fields", es: "Campo visual: hemianopsia indicaría extensión posterior.", en: "Visual fields: hemianopia would indicate posterior extension." }] },
     variants: [{ when: { val: "/mental_status/language/aphasia_type", in: MCA_FLUENT }, set: {
-      structure: { atlas_id: "ctx.{s}.lobe_temporal", es: "Corteza temporoparietal perisilviana {s} (Wernicke/supramarginal)", en: "{s} temporoparietal perisylvian cortex (Wernicke/supramarginal)" },
+      structure: { atlas_id: "ctx.{s}.lobe_temporal", es: "Corteza temporal perisilviana {s} (Wernicke: STG posterior; supramarginal si conducción)", en: "{s} perisylvian temporal cortex (Wernicke: posterior STG; supramarginal if conduction)" },
       syndrome: { code: "SYN.DOMINANT_TEMPOROPARIETAL_PERISYLVIAN", es: "Síndrome temporoparietal perisilviano dominante", en: "Dominant temporoparietal perisylvian syndrome" },
       territory: vt("terr.mca.{s}.inferior_division", "ACM {s}, división inferior", "{s} MCA, inferior division"),
-      highlight: [{ atlas_id: "ctx.{s}.superiortemporal", role: "lesion" }, { atlas_id: "ctx.{s}.supramarginal", role: "lesion" }, { atlas_id: "terr.mca.{s}.inferior_division", role: "territory" }, ...CST_PATH(1)],
+      // MedBot registry round 2 §4: Wernicke = posterior STG/planum (grp_wernicke) ± bankssts; supramarginal only for conduction aphasia.
+      highlight: [{ atlas_id: "ctx.{s}.grp_wernicke", role: "lesion" }, { atlas_id: "ctx.{s}.bankssts", role: "lesion" },
+        { atlas_id: "ctx.{s}.supramarginal", role: "lesion", when: { val: "/mental_status/language/aphasia_type", in: ["conduction"] } },
+        { atlas_id: "terr.mca.{s}.inferior_division", role: "territory" }, ...CST_PATH(1)],
       camera: { focus: "ctx.{s}.lobe_temporal", view: "lateral_{s}" } } }] },
 
   { id: "LOC-CTX-002", stage: "localize", forEach: "side", validation: "pending", review: `${MB} LOC-CTX-001(c)`,
@@ -193,9 +196,9 @@ export const LOCALIZE: LocRule[] = [
 
   { id: "LOC-SC-002", stage: "localize", forEach: "side", validation: "corrected_pending_recheck", review: `${MB} LOC-SC-002`,
     when: { atLeast: 2, of: [sign("SIGN.UMN_PATTERN"), { fn: "level", args: { modalities: ["vibration", "proprioception"], side: "S" } }, { fn: "level", args: { modalities: ["pain_temp"], side: "O" } }] },
-    text: { es: "UMN y cordones posteriores {S} con espinotalámico {O}: hemisección medular {s}; segmento {from}–{to} = intersección de niveles (±1).", en: "{S} UMN and posterior columns with {O} spinothalamic loss: {s} cord hemisection; segment {from}–{to} = intersection of levels (±1)." },
+    text: { es: "UMN y cordones posteriores {S} con espinotalámico {O}: hemisección medular {s}; segmento {range} = intersección de niveles (±1).", en: "{S} UMN and posterior columns with {O} spinothalamic loss: {s} cord hemisection; segment {range} = intersection of levels (±1)." },
     hyp: { level: "spinal_cord", lesionSide: "ipsi", span: "hemicord", prior: 0, lesion_pattern: "hemisection",
-      structure: { atlas_id: "sc.{from}.{s}.hemicord", es: "Hemimédula {s} {FROM}–{TO}", en: "{s} hemicord {FROM}–{TO}" },
+      structure: { atlas_id: "sc.{from}.{s}.hemicord", es: "Hemimédula {s} {range}", en: "{s} hemicord {range}" },
       syndrome: { code: "SYN.BROWN_SEQUARD", es: "Síndrome de Brown-Séquard (hemisección medular)", en: "Brown-Séquard syndrome (cord hemisection)" }, territory: null,
       explains: ["/motor/**/{S}", "/reflexes/**/{S}", "/sensory/**", "/coordination/*/{S}", "/gait/**"],
       contradicts: [],
@@ -206,9 +209,9 @@ export const LOCALIZE: LocRule[] = [
 
   { id: "LOC-SC-001", stage: "localize", forEach: "none", validation: "corrected_pending_recheck", review: `${MB} LOC-SC-001`,
     when: { all: [fn("level"), { any: [sign("SIGN.UMN_PATTERN", "any"), { all: [fn("weakIn", { side: "L", limb: "leg" }), fn("weakIn", { side: "R", limb: "leg" })] }] }] },
-    text: { es: "Nivel sensitivo + paresia/UMN de miembros inferiores: médula transversa {FROM}–{TO} (1–2 segmentos por encima del nivel termoalgésico).", en: "Sensory level + lower-limb weakness/UMN: transverse cord {FROM}–{TO} (1–2 segments above the pain/temperature level)." },
+    text: { es: "Nivel sensitivo + paresia/UMN de miembros inferiores: médula transversa {range} (1–2 segmentos por encima del nivel termoalgésico).", en: "Sensory level + lower-limb weakness/UMN: transverse cord {range} (1–2 segments above the pain/temperature level)." },
     hyp: { level: "spinal_cord", lesionSide: "bilateral", span: "transverse", prior: 0, lesion_pattern: "transverse",
-      structure: { atlas_id: "sc.{from}.m.cord", es: "Médula {FROM}–{TO} (transversa)", en: "Cord {FROM}–{TO} (transverse)" }, syndrome: null, territory: null,
+      structure: { atlas_id: "sc.{from}.m.cord", es: "Médula {range} (transversa)", en: "Cord {range} (transverse)" }, syndrome: null, territory: null,
       explains: ["/motor/**", "/reflexes/**", "/sensory/**", "/coordination/**", "/gait/**"],
       contradicts: [{ when: fn("legNormal", { side: "L" }), kind: "soft" }, { when: fn("legNormal", { side: "R" }), kind: "soft" },
         { when: { all: [fn("level", { modalities: ["pain_temp"], side: "L" }), { not: fn("level", { modalities: ["pain_temp"], side: "R" }) }] }, kind: "soft" },

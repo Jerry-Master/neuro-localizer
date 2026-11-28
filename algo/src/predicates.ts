@@ -338,7 +338,7 @@ const territoryLoss = (ctx: Ctx, a: any): Res => {
     if (v !== "normal") { if (r.startsWith("n.")) abn.push(`/sensory/regions/${mod}/${r}/${s}`); else derm = true; }
     else if (r.startsWith("n.")) ctrl.push(`/sensory/regions/${mod}/${r}/${s}`);
   }
-  return abn.length && !derm ? yes([...abn, ...ctrl], { nerves: [...new Set(abn.map((p) => p.split("/")[4]))].join(",") }) : NO;
+  return abn.length && !derm ? yes([...abn, ...ctrl], { nerves: [...new Set(abn.map((p) => p.split("/")[4]))].map((n) => n.replace(/^n\./, "n. ").replaceAll("_", " ")).join(", ") }) : NO;
 };
 
 /** Leg examined and normal (strength all 5, plantar not extensor). */

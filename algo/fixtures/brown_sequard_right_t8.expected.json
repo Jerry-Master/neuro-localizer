@@ -82,7 +82,7 @@
       "side": "r",
       "structure": {
         "atlas_id": "sc.t8.r.hemicord",
-        "label": "Hemimédula der. T8–T8"
+        "label": "Hemimédula der. T8"
       },
       "syndrome": {
         "code": "SYN.BROWN_SEQUARD",
@@ -100,7 +100,7 @@
         "incompatible": 0,
         "soft": 0
       },
-      "confidence": 0.97,
+      "confidence": 0.82,
       "explains": [
         "/motor/groups/hip_flexion/R",
         "/motor/groups/knee_extension/R",
@@ -144,22 +144,22 @@
       "side": "bilateral",
       "structure": {
         "atlas_id": "sc.t8.m.cord",
-        "label": "Médula T8–T8 (transversa)"
+        "label": "Médula T8 (transversa)"
       },
       "syndrome": null,
       "vascular_territory": null,
       "lesion_pattern": "transverse",
       "lesion_type": "unspecified",
-      "score": 13.5,
+      "score": 15.5,
       "prior": 0,
       "score_breakdown": {
-        "explained": 15,
+        "explained": 17,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
         "soft": 3
       },
-      "confidence": 0.03,
+      "confidence": 0.18,
       "explains": [
         "/motor/groups/hip_flexion/R",
         "/motor/groups/knee_extension/R",
@@ -174,6 +174,8 @@
         "/sensory/overall/pain_temp",
         "/sensory/overall/vibration",
         "/sensory/overall/proprioception",
+        "/sensory/level/pain_temp/L",
+        "/sensory/level/vibration/R",
         "/sensory/level/proprioception/R",
         "/gait/pattern"
       ],
@@ -184,9 +186,7 @@
         "/motor/groups/knee_flexion/L",
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/ankle_plantarflexion/L",
-        "/reflexes/plantar/L",
-        "/sensory/level/pain_temp/L",
-        "/sensory/level/vibration/R"
+        "/reflexes/plantar/L"
       ],
       "reasoning_step_ids": [
         "S1",
@@ -368,9 +368,10 @@
         "from": "t8",
         "to": "t8",
         "FROM": "T8",
-        "TO": "T8"
+        "TO": "T8",
+        "range": "T8"
       },
-      "text": "UMN y cordones posteriores der. con espinotalámico izq.: hemisección medular der.; segmento t8–t8 = intersección de niveles (±1).",
+      "text": "UMN y cordones posteriores der. con espinotalámico izq.: hemisección medular der.; segmento T8 = intersección de niveles (±1).",
       "supporting_findings": [
         "/reflexes/plantar/R",
         "/motor/tone/lower_limb/R",
@@ -400,9 +401,10 @@
         "from": "t8",
         "to": "t8",
         "FROM": "T8",
-        "TO": "T8"
+        "TO": "T8",
+        "range": "T8"
       },
-      "text": "Nivel sensitivo + paresia/UMN de miembros inferiores: médula transversa T8–T8 (1–2 segmentos por encima del nivel termoalgésico).",
+      "text": "Nivel sensitivo + paresia/UMN de miembros inferiores: médula transversa T8 (1–2 segmentos por encima del nivel termoalgésico).",
       "supporting_findings": [
         "/sensory/level/pain_temp/L",
         "/sensory/level/vibration/R",
@@ -425,18 +427,16 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "h1 LOC-SC-002 fit 17 (17/17) → 0.97; h2 LOC-SC-001 fit 13.5 (15/17) → 0.03"
+        "ranking": "h1 LOC-SC-002 fit 17 (17/17) → 0.82; h2 LOC-SC-001 fit 15.5 (17/17) → 0.18"
       },
-      "text": "Ranking por ajuste (explicados − sin explicar − contradicciones; no explorado = 0); prior de frecuencia y parsimonia solo desempatan: h1 LOC-SC-002 fit 17 (17/17) → 0.97; h2 LOC-SC-001 fit 13.5 (15/17) → 0.03.",
+      "text": "Ranking por ajuste (explicados − sin explicar − contradicciones; no explorado = 0); prior de frecuencia y parsimonia solo desempatan: h1 LOC-SC-002 fit 17 (17/17) → 0.82; h2 LOC-SC-001 fit 15.5 (17/17) → 0.18.",
       "supporting_findings": [
         "/motor/groups/hip_flexion/L",
         "/motor/groups/knee_extension/L",
         "/motor/groups/knee_flexion/L",
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/ankle_plantarflexion/L",
-        "/reflexes/plantar/L",
-        "/sensory/level/pain_temp/L",
-        "/sensory/level/vibration/R"
+        "/reflexes/plantar/L"
       ],
       "rule_ids": [
         "RNK-PARS-001"
@@ -474,9 +474,9 @@
         "atlas_id": "sc.t8.m.cord",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.03,
+        "confidence": 0.18,
         "hypothesis": "h2",
-        "label": "Médula T8–T8 (transversa)"
+        "label": "Médula T8 (transversa)"
       }
     ],
     "spans": [

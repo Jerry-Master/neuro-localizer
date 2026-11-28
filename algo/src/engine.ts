@@ -149,7 +149,8 @@ export const localize = (exam: any, options: Options = {}): any => {
       for (const c of tpl.contradicts) {
         const e = evalCond(c.when, ctx);
         if (!e.ok) continue;
-        const cites = uniq(e.cites).filter((p) => norm.facts.has(p));
+        // incompatible = abnormal findings the hypothesis cannot produce; soft/hard = expected finding examined and normal.
+        const cites = uniq(e.cites).filter((p) => norm.facts.has(p) && (c.kind === "incompatible" ? abnormalSet.has(p) : !abnormalSet.has(p)));
         contra.push(...cites);
         if (c.kind === "incompatible") bd.incompatible += Math.max(1, cites.filter((p) => abnormalSet.has(p)).length);
         else bd[c.kind] += 1;
@@ -194,7 +195,7 @@ export const localize = (exam: any, options: Options = {}): any => {
     const rootP: Params = h.root ? { root: h.root.toLowerCase(), ROOT: h.root } : {};
     const rootL: Params = h.root ? { root: h.root } : {};
     const l = h.lesion === "bilateral" ? "m" : h.lesion;
-    return { atlas: { s: l, o: l === "l" ? "r" : l === "r" ? "l" : "m", ...sp, ...rootP }, label: { s: sw[h.lesion], ...sp, ...rootL } };
+    return { atlas: { s: l, o: l === "l" ? "r" : l === "r" ? "l" : "m", ...sp, ...rootP }, label: { s: sw[h.lesion], ...sp, ...rootL, ...(h.span ? { range: h.span.from === h.span.to ? h.span.from : `${h.span.from}–${h.span.to}` } : {}) } };
   };
   const locSteps = kept.map(({ h }) => {
     const { label } = tplParams(h);

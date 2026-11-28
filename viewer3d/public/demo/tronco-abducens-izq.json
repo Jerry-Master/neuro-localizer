@@ -1,0 +1,12 @@
+{
+  "schema": "neuroloc.highlight/0.1",
+  "registry_version": "0.3.0-draft",
+  "case_id": "demo-tronco-abducens-izq",
+  "title": "Tronco: núcleo del VI izq. (sin malla propia → fallback a protuberancia; ejemplo ilustrativo)",
+  "regions": [
+    { "atlas_id": "bs.pons.l.abducens_nucleus", "role": "lesion", "lesion_type": "demyelinating", "confidence": 0.7, "hypothesis": "h1",
+      "label": "Núcleo abducens izq. → se resalta bs.pons.m.gross (descendientes con malla)" },
+    { "atlas_id": "bs.pons.l.medial_longitudinal_fasciculus", "role": "lesion", "lesion_type": "demyelinating", "confidence": 0.6, "hypothesis": "h1" }
+  ],
+  "camera_hint": { "focus": "bs.pons.l.abducens_nucleus" }
+}

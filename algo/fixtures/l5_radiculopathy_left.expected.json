@@ -93,7 +93,7 @@
         "incompatible": 0,
         "soft": 0
       },
-      "confidence": 0.99,
+      "confidence": 0.64,
       "explains": [
         "/motor/groups/hip_abduction/L",
         "/motor/groups/knee_flexion/L",
@@ -134,19 +134,23 @@
       "vascular_territory": null,
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 7.5,
+      "score": 11.5,
       "prior": 0,
       "score_breakdown": {
-        "explained": 8,
+        "explained": 12,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
         "soft": 1
       },
-      "confidence": 0.01,
+      "confidence": 0.35,
       "explains": [
+        "/motor/groups/hip_abduction/L",
         "/motor/groups/knee_flexion/L",
         "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/hallux_extension/L",
+        "/motor/groups/ankle_inversion/L",
+        "/motor/groups/ankle_eversion/L",
         "/reflexes/deep_tendon/medial_hamstring/L",
         "/sensory/overall/pain_temp",
         "/sensory/overall/light_touch",
@@ -156,10 +160,6 @@
       ],
       "unexplained": [],
       "contradicting": [
-        "/motor/groups/hip_abduction/L",
-        "/motor/groups/ankle_inversion/L",
-        "/motor/groups/ankle_eversion/L",
-        "/motor/groups/hallux_extension/L",
         "/motor/groups/ankle_plantarflexion/L"
       ],
       "reasoning_step_ids": [
@@ -241,7 +241,7 @@
         "affected": 4,
         "controls": 1
       },
-      "text": "Debilidad en 4 músculos de nervios distintos con raíz principal L5 y músculos de raíces vecinas ≥1 grado mejores (1 control(es) normales): miotomo L5 izq..",
+      "text": "Debilidad en 4 músculos de nervios distintos con raíz principal L5 y músculos de raíces vecinas ≥1 grado mejores (1 control(es) normales): miotomo L5 izq.",
       "supporting_findings": [
         "/motor/groups/hip_abduction/L",
         "/motor/groups/ankle_inversion/L",
@@ -319,9 +319,10 @@
         "from": "l5",
         "to": "l5",
         "FROM": "L5",
-        "TO": "L5"
+        "TO": "L5",
+        "range": "L5"
       },
-      "text": "Debilidad en músculos de raíz L5 izq. (miotomo de ≥2 nervios si presente; dermatoma y reflejo solo de apoyo): raíz L5 izq..",
+      "text": "Debilidad en músculos de raíz L5 izq. (miotomo de ≥2 nervios si presente; dermatoma y reflejo solo de apoyo): raíz L5 izq.",
       "supporting_findings": [
         "/motor/groups/hip_abduction/L",
         "/motor/groups/ankle_inversion/L",
@@ -368,14 +369,10 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "h1 LOC-RAD-051 fit 12 (12/12, prior +1) → 0.99; h2 LOC-PLX-002 fit 7.5 (8/12) → 0.01"
+        "ranking": "h1 LOC-RAD-051 fit 12 (12/12, prior +1) → 0.64; h2 LOC-PLX-002 fit 11.5 (12/12) → 0.35"
       },
-      "text": "Ranking por ajuste (explicados − sin explicar − contradicciones; no explorado = 0); prior de frecuencia y parsimonia solo desempatan: h1 LOC-RAD-051 fit 12 (12/12, prior +1) → 0.99; h2 LOC-PLX-002 fit 7.5 (8/12) → 0.01.",
+      "text": "Ranking por ajuste (explicados − sin explicar − contradicciones; no explorado = 0); prior de frecuencia y parsimonia solo desempatan: h1 LOC-RAD-051 fit 12 (12/12, prior +1) → 0.64; h2 LOC-PLX-002 fit 11.5 (12/12) → 0.35.",
       "supporting_findings": [
-        "/motor/groups/hip_abduction/L",
-        "/motor/groups/ankle_inversion/L",
-        "/motor/groups/ankle_eversion/L",
-        "/motor/groups/hallux_extension/L",
         "/motor/groups/ankle_plantarflexion/L"
       ],
       "rule_ids": [
@@ -396,7 +393,7 @@
         "atlas_id": "pns.lumbosacral.l.root_l5",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.99,
+        "confidence": 0.64,
         "hypothesis": "h1",
         "label": "Raíz L5 izq."
       },
@@ -404,7 +401,7 @@
         "atlas_id": "pns.lumbosacral.l.plexus",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.01,
+        "confidence": 0.35,
         "hypothesis": "h2",
         "label": "Plexo lumbosacro izq. (tronco lumbosacro)"
       }

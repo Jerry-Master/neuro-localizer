@@ -1,0 +1,16 @@
+{
+  "schema": "neuroloc.highlight/0.1",
+  "registry_version": "0.3.0-draft",
+  "case_id": "demo-medula-c5-der",
+  "title": "Médula: hemisección C5 derecha (Brown-Séquard; ejemplo ilustrativo, sin validar por MedBot)",
+  "regions": [
+    { "atlas_id": "sc.c5.r.hemicord", "role": "lesion", "lesion_type": "compressive", "confidence": 0.7, "hypothesis": "h1",
+      "lesion_pattern": "hemisection", "label": "Hemimédula C5 der." },
+    { "atlas_id": "sc.c6.r.hemicord", "role": "candidate", "lesion_type": "compressive", "confidence": 0.3, "hypothesis": "h1" }
+  ],
+  "spans": [
+    { "atlas_id": "sc.r.lateral_corticospinal", "from": "c6", "to": "s5", "role": "pathway", "lesion_type": "compressive", "hypothesis": "h1",
+      "label": "Corticoespinal lateral der. por debajo de la lesión" }
+  ],
+  "camera_hint": { "focus": "sc.c5.r.hemicord" }
+}
