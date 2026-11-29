@@ -122,9 +122,9 @@ interface AppearanceInfo { implicated: Set<string>; hlCortex: number; hlOther: n
 
 function Appearance(props: {
   meshes: RegionMesh[]; hl: Highlight; selectedIds: Set<string>; layers: Record<string, LayerUiState>; context: ContextMode
-  autoGhost: boolean; isolate: boolean; hiddenHemi: 'l' | 'r' | null; posKey?: number
+  autoGhost: boolean; isolate: boolean; hiddenHemi: 'l' | 'r' | null; posKey?: number; effRef: { current: Record<string, number> }
 }) {
-  const { meshes, hl, selectedIds, layers, context, autoGhost, isolate, hiddenHemi, posKey } = props
+  const { meshes, hl, selectedIds, layers, context, autoGhost, isolate, hiddenHemi, posKey, effRef } = props
   const invalidate = useThree(s => s.invalidate)
   const terrOn = !!layers.territories?.visible
 
@@ -164,10 +164,10 @@ function Appearance(props: {
   }, [meshes, hl, selectedIds, terrOn])
 
   // 2) aislar: malla superpuesta con solo los triángulos del foco (comparte atributos, sin copiar vértices)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const focus = selectedIds.size ? selectedIds : new Set([...hl.strength].filter(([, s]) => s > ROLE_MIX.spared).map(([id]) => id))
     for (const m of meshes) {
-      if (m.isolate) { m.mesh.remove(m.isolate); m.isolate.geometry.dispose(); m.isolate = undefined }
+      if (m.isolate) { const og = m.isolate.geometry; m.mesh.remove(m.isolate); for (const k of Object.keys(og.attributes)) og.deleteAttribute(k); og.dispose(); m.isolate = undefined }   // los atributos son compartidos con la malla base: no liberarlos
       if (!isolate || m.kind !== 'region' || !focus.size) continue
       const keepK = m.sets.map(st => st.regions.map(id => focus.has(id)))
       if (!keepK.some(a => a.some(Boolean))) continue
@@ -184,7 +184,7 @@ function Appearance(props: {
 
   // 3) visibilidad / opacidad / contorno (barato: solo uniformes y flags)
   useLayoutEffect(() => {
-    const dim = parseFloat(cssVar('--nl-viewer-dim', '0.12')) || 0.12
+    const dim = 0.1
     const ghostCortex = autoGhost && info.hlOther > 0 && info.hlCortex === 0
     const deepLesion = info.implicated.has('brainstem') || info.implicated.has('spinal')   // tronco/médula: corteza casi invisible (≤0,1)
     const isoActive = isolate && meshes.some(m => m.isolate)
@@ -195,10 +195,11 @@ function Appearance(props: {
       let op = ls.opacity, rim = false
       if (hl.any && !info.implicated.has(m.layer)) { if (context === 'translucent') op *= 0.3; else if (context === 'outline') rim = true }
       // lesión profunda: corteza translúcida (cerebro «de cristal», solo la superficie más cercana); con vasos resaltados, semitransparente
-      if (m.layer === 'cortex' && autoGhost) op = Math.min(op, ghostCortex ? (deepLesion ? 0.08 : 0.16) : info.hlVasc > 0 ? 0.5 : 1)
+      if (m.layer === 'cortex' && autoGhost && !ls.manual) op = Math.min(op, ghostCortex ? (deepLesion ? 0.08 : 0.16) : info.hlVasc > 0 ? 0.5 : 1)
       // v3: the cerebellum and deep nuclei would hide a brainstem or cord lesion: translucent unless they are implicated
-      if (m.layer === 'deep' && autoGhost && deepLesion && !info.implicated.has('deep')) op = Math.min(op, 0.14)
-      if (isoActive) { op = Math.min(op, dim); rim = rim || m.kind === 'region' }
+      if (m.layer === 'deep' && autoGhost && !ls.manual && deepLesion && !info.implicated.has('deep')) op = Math.min(op, 0.14)
+      effRef.current[m.layer] = op
+      if (isoActive) { op = op * dim; rim = rim || m.kind === 'region' }
       const mat = m.mesh.material as THREE.MeshStandardMaterial
       if (m.kind === 'shell') { mat.opacity = m.baseOpacity * Math.min(1, op * (rim ? 0.6 : 1)); mat.depthWrite = false; continue }
       const transparent = op < 0.999 || rim
@@ -552,14 +553,17 @@ function Picker(props: { gizmo: boolean; meshes: RegionMesh[]; clipRef: RefObjec
 }
 
 /** Coloca las etiquetas ancladas en cada frame renderizado (escritura directa al DOM: sin re-render de React). */
-function LabelTracker({ anchors }: { anchors: { el: RefObject<HTMLDivElement | null>; point: THREE.Vector3 | null }[] }) {
+function LabelTracker({ anchors }: { anchors: { el: RefObject<HTMLDivElement | null>; point: THREE.Vector3 | null; follow?: THREE.Object3D; base?: THREE.Vector3 }[] }) {
   const camera = useThree(s => s.camera), size = useThree(s => s.size)
   const v = useMemo(() => new THREE.Vector3(), [])
+  const w = useMemo(() => new THREE.Vector3(), [])
   useFrame(() => {
     for (const a of anchors) {
       const el = a.el.current; if (!el) continue
       if (!a.point) { el.style.visibility = 'hidden'; continue }
-      v.copy(a.point).project(camera)
+      v.copy(a.point)
+      if (a.follow && a.base) { a.follow.updateWorldMatrix(true, false); a.follow.getWorldPosition(w); v.add(w).sub(a.base) }
+      v.project(camera)
       const ok = v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05
       el.style.visibility = ok ? 'visible' : 'hidden'
       el.style.transform = `translate(${((v.x + 1) / 2) * size.width}px, ${((1 - v.y) / 2) * size.height}px)`
@@ -608,7 +612,8 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
   const [layerMeshes, setLayerMeshes] = useState<Record<string, RegionMesh[]>>({})
   const [failed, setFailed] = useState<string[]>([])
   const [attempt, setAttempt] = useState(0)
-  const [selected, setSelected] = useState<{ id: string; point: THREE.Vector3; touch: boolean; unit?: string[] } | null>(null)
+  const [selected, setSelected] = useState<{ id: string; point: THREE.Vector3; touch: boolean; unit?: string[]; follow?: THREE.Object3D; base?: THREE.Vector3 } | null>(null)
+  const effRef = useRef<Record<string, number>>({})
   const [statsVersion, setStatsVersion] = useState(0)
   const clipRef = useRef<THREE.Plane | null>(null)
   const onMoved = useCallback(() => setStatsVersion(v => v + 1), [])
@@ -677,11 +682,21 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
 
   const pickInfo = useCallback((h: Hit, unit: string[]): RegionPick => ({ id: h.id, label: registry?.label(h.id) ?? null, territory: h.terr,
     territoryLabel: h.terr ? registry?.label(h.terr) ?? null : null, unit, layer: allMeshes.find(m => m.regions.includes(h.id))?.layer }), [registry, allMeshes])
+  const followOf = useCallback((id: string) => { const m = allMeshes.find(x => x.regions.includes(id)); if (!m) return {}; m.mesh.updateWorldMatrix(true, false); return { follow: m.mesh as THREE.Object3D, base: m.mesh.getWorldPosition(new THREE.Vector3()) } }, [allMeshes])
+  useEffect(() => {
+    if (!statsVersion) return
+    setSelected(sel => {
+      if (!sel) return sel
+      const box = new THREE.Box3()
+      for (const m of allMeshes) for (const id of sel.unit ?? [sel.id]) { const st = m.stats.get(id); if (st) { m.mesh.updateWorldMatrix(true, false); box.union(st.box.clone().applyMatrix4(m.mesh.matrixWorld)) } }
+      return box.isEmpty() ? sel : { ...sel, point: box.getCenter(new THREE.Vector3()), follow: undefined, base: undefined }
+    })
+  }, [statsVersion, allMeshes])
   const onTap = useCallback((h: Hit | null, touch: boolean) => {
     if (!h || !registry?.label(h.id)) { setSelected(null); onRegionSelected?.(null); return }
     const unit = functionalUnit(h.id, renderable)
-    setSelected({ id: h.id, point: h.point, touch, unit }); setPinVisible(true); onRegionSelected?.(pickInfo(h, unit))
-  }, [registry, onRegionSelected, pickInfo, renderable])
+    setSelected({ id: h.id, point: h.point, touch, unit, ...followOf(h.id) }); setPinVisible(true); onRegionSelected?.(pickInfo(h, unit))
+  }, [registry, onRegionSelected, pickInfo, renderable, followOf])
   const onDouble = useCallback((h: Hit | null) => {
     if (h && registry) navRef.current?.focusIds(registry.renderables(h.id, renderable).length ? registry.renderables(h.id, renderable) : [h.id])
     else navRef.current?.focusLesion()
@@ -710,13 +725,14 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
     resetView: () => navRef.current?.reset(),
     focusLesion: () => navRef.current?.focusLesion(),
     focusRegion: id => { if (registry) navRef.current?.focusIds((Array.isArray(id) ? id : [id]).flatMap(x => registry.renderables(x, renderable))) },
+    getLayerOpacity: (layer) => effRef.current[layer] ?? 1,
     selectIds: (ids, focus = true, label) => {
       if (!registry || !ids.length) { setSelected(null); onRegionSelected?.(null); return }
       const unit = [...new Set(ids.flatMap(x => registry.renderables(x, renderable)))]
       if (!unit.length) return
       const box = new THREE.Box3()
       for (const m of allMeshes) for (const id of unit) { const st = m.stats.get(id); if (st) { m.mesh.updateWorldMatrix(true, false); box.union(st.box.clone().applyMatrix4(m.mesh.matrixWorld)) } }
-      setSelected({ id: unit[0], point: box.isEmpty() ? new THREE.Vector3() : box.getCenter(new THREE.Vector3()), touch: false, unit }); setPinVisible(true)
+      setSelected({ id: unit[0], point: box.isEmpty() ? new THREE.Vector3() : box.getCenter(new THREE.Vector3()), touch: false, unit, ...followOf(unit[0]) }); setPinVisible(true)
       onRegionSelected?.({ id: label ? ids[ids.length - 1] : unit[0], label: label ?? registry.label(ids[0]) ?? registry.label(unit[0]), unit, layer: allMeshes.find(m => m.regions.includes(unit[0]))?.layer })
       if (focus) navRef.current?.focusIds(unit)
     },
@@ -758,12 +774,12 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
           <LayerBoundary key={`${def.key}:${attempt}`} onError={() => setFailed(f => f.includes(def.key) ? f : [...f, def.key])}>
             <Suspense fallback={null}><Layer def={def} lod={lod} onLoaded={onLoaded} /></Suspense>
           </LayerBoundary>)}
-        <Appearance meshes={allMeshes} hl={hl} selectedIds={selectedIds} layers={layers} context={context} autoGhost={autoGhost} isolate={isolate} hiddenHemi={hiddenHemi} posKey={statsVersion} />
+        <Appearance meshes={allMeshes} hl={hl} selectedIds={selectedIds} layers={layers} context={context} autoGhost={autoGhost} isolate={isolate} hiddenHemi={hiddenHemi} posKey={statsVersion} effRef={effRef} />
         <Exploder meshes={allMeshes} explode={explode} onMoved={onMoved} />
         <Clipper meshes={allMeshes} clip={clip} planeRef={clipRef} />
         <Picker gizmo={gizmo} meshes={allMeshes} clipRef={clipRef} onTap={onTap} onDouble={onDouble} onHover={onHover} />
         <Rig meshes={allMeshes} lesionIds={lesionIds} lesionSide={lesionSide} payloadKey={payload} hintView={payload?.camera_hint?.view} navRef={navRef} setHiddenHemi={setHiddenHemi} onView={onView} />
-        <LabelTracker anchors={[{ el: pinRef, point: selected && pinVisible ? selected.point : null }, { el: lesionRef, point: lesionAnchor && !(selected && pinVisible) ? lesionAnchor.point : null }]} />
+        <LabelTracker anchors={[{ el: pinRef, point: selected && pinVisible ? selected.point : null, follow: selected?.follow, base: selected?.base }, { el: lesionRef, point: lesionAnchor && !(selected && pinVisible) ? lesionAnchor.point : null }]} />
         {gizmo && baseReady && <Gizmo onFace={v => navRef.current?.setView(v)} />}
       </Canvas>
 

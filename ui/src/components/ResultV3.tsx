@@ -58,13 +58,13 @@ export function Ladder({ out }: { out: any }) {
                 <span className="nl-ladder-label">{st.label.charAt(0).toUpperCase() + st.label.slice(1)}</span>
                 <span className="nl-ladder-pct">{pct(st.probability)}</span>
               </div>
-              <div className="nl-ladder-bar" aria-hidden="true"><i style={{ width: pct(st.probability) }} /></div>
+              <div className="nl-ladder-bar" aria-hidden="true"><i style={{ width: `${Math.round((st.probability ?? 0) * 100)}%` }} /></div>
               {(sure || likely) && <span className={`nl-ladder-tag${sure ? ' is-sure' : ''}`}>{sure ? ux('ladder.confident', l) : ux('ladder.likely', l)}</span>}
             </li>
           )
         })}
       </ol>
-      <p className="nl-small nl-muted">{ux('ladder.help', l)}</p>
+      <p className="nl-legend-row"><span><i className="nl-sw nl-sw-or" />{l === 'es' ? 'localización propuesta' : 'proposed localization'}</span></p>
     </section>
   )
 }
@@ -76,7 +76,7 @@ function outcomeValue(ptr: string, v: unknown, l: 'es' | 'en') {
   return hit ? valueText(hit.ref.field, raw as any, l) : String(raw ?? '')
 }
 
-export function NextExams({ exam, out, onExamine }: { exam: any; out: any; onExamine?: (section: string, ptr?: string) => void }) {
+export function NextExams({ exam, out, onExamine, bare }: { exam: any; out: any; onExamine?: (section: string, ptr?: string) => void; bare?: boolean }) {
   const { l } = useT()
   const [items, setItems] = useState<any[] | null>(null)
   useEffect(() => {
@@ -89,9 +89,9 @@ export function NextExams({ exam, out, onExamine }: { exam: any; out: any; onExa
   const outLabel = (o: any) => (o?.top ? `${hypothesisTitle(o.top, l)} — ${o.confident ?? structureName({ structure: { label: o.top.label } }, l)}` : ux('next.same', l))
   return (
     <section className="nl-next" aria-labelledby="nl-next-title">
-      <h3 id="nl-next-title"><Microscope size={18} aria-hidden="true" />{ux('next.title', l)}</h3>
+      {!bare && <h3 id="nl-next-title"><Microscope size={18} aria-hidden="true" />{ux('next.title', l)}</h3>}
       {!items ? <p className="nl-small nl-muted" role="status">{ux('next.loading', l)}</p> : <>
-        <p className="nl-small nl-muted">{ux('next.help', l)}</p>
+        {!bare && <p className="nl-small nl-muted">{ux('next.help', l)}</p>}
         <ul>
           {items.map((x) => {
             const hit = lookupLeaf(x.pointer)

@@ -28,7 +28,7 @@ test('varias lesiones: dos localizaciones en sitios distintos, una ficha por les
 
 test('cómo se ha llegado: grafo hallazgos → signos → localizaciones → resultado, con detalle y «¿por qué no?»', async ({ page }) => {
   await openCase(page, 'wallenberg_right')
-  await page.locator('.nl-graph-open').tap()
+  await page.getByRole('button', { name: 'Grafo de síntomas' }).tap()      // Cota: opens as a sheet from the result
   const g = page.locator('.nl-graph')
   await expect(g).toBeVisible()
   await expect(g.locator('.nl-graph-col')).toHaveCount(4)
@@ -63,7 +63,14 @@ test('visor 3D: buscar una estructura, ficha clínica, separar estructuras y cor
   await openCase(page, 'common_peroneal_left')
   await ampliar(page).tap()
   await expect(page.locator('.nl-viewer.is-full')).toBeVisible()
-  await page.locator('.nl-viewer.is-full .nl-vctl button[aria-label="Estructuras"]').tap()
+  // Cerrar must be reachable: nothing (e.g. the icon rail) may cover it, and it keeps a ≥ 44 px target
+  const closeHit = await page.locator('.nl-viewer.is-full .nl-vclose').evaluate((el) => {
+    const r = el.getBoundingClientRect(); const t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)
+    return { top: !!t && el.contains(t), min: Math.min(r.width, r.height) }
+  })
+  expect(closeHit.top, 'Cerrar covered by another control').toBe(true)
+  expect(closeHit.min).toBeGreaterThanOrEqual(44)
+  await page.locator('.nl-viewer.is-full .nl-vctl button[aria-label="Buscar estructura"]').tap()   // Cota: icon rail, one tab per tool
   const panel = page.locator('.nl-vpanel')
   await expect(panel).toBeVisible()
   await panel.locator('.nl-vfind input').fill('peroneo común')
@@ -74,7 +81,8 @@ test('visor 3D: buscar una estructura, ficha clínica, separar estructuras y cor
   await expect(insp).toContainText('Esquema')
   expect(await technicalLeaks(page)).toEqual([])
   await shot(page, 'v3-04-ficha')
-  await page.locator('.nl-viewer.is-full .nl-vctl button[aria-label="Estructuras"]').tap()
+  await page.locator('.nl-viewer.is-full .nl-vctl button[aria-label="Corte"]').tap()
+  await expect(panel).toBeVisible()
   await panel.locator('.nl-vrange input').first().fill('0.6')
   await panel.locator('.nl-vseg button', { hasText: 'Axial' }).tap()
   await expect(panel.locator('.nl-vseg button', { hasText: 'Axial' })).toHaveAttribute('aria-pressed', 'true')

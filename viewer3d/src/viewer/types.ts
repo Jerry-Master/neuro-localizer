@@ -51,6 +51,8 @@ export interface Neuro3DViewerHandle {
   focusRegion: (atlasId: string | string[]) => void
   /** v3: select a set of structures from outside (structure tree, «whole pathway») — same as a tap, without the tap. */
   selectIds: (ids: string[], focus?: boolean, label?: string) => void
+  /** Opacidad efectiva (automática o manual) de una capa, sin el atenuado de «Aislar». */
+  getLayerOpacity: (layer: string) => number
   /** v3: every region id that currently has geometry (loaded layers). */
   getRenderable: () => string[]
 }
@@ -58,5 +60,5 @@ export interface Neuro3DViewerHandle {
 export interface ClipState { axis: 'sagittal' | 'coronal' | 'axial'; pos: number }
 export type ViewName = 'left' | 'right' | 'superior' | 'inferior' | 'anterior' | 'posterior' | 'sagittal' | 'neuraxis'
 /** Estado de capas controlado desde fuera (panel de capas). */
-export interface LayerUiState { visible: boolean; opacity: number }
+export interface LayerUiState { visible: boolean; opacity: number; manual?: boolean }
 export type ContextMode = 'solid' | 'translucent' | 'outline'

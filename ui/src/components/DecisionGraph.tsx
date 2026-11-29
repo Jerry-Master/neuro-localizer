@@ -65,7 +65,6 @@ function Breakdown({ h, l }: { h: any; l: Locale }) {
         {con.length > 0 && <li className="is-con">{ux('graph.disc.con', l)}: {con.join('; ')}</li>}
         <li className="is-neutral">{ux('graph.prior', l)}: {prior}</li>
       </ul>
-      <p className="nl-small nl-muted">{ux('graph.formula', l)}</p>
     </div>
   )
 }
@@ -82,14 +81,14 @@ export function nearMisses(exam: any, out: any, l: Locale, max = 6) {
     return rule.hyp.explains.some((g: string) => !g.includes('{ROOT_MUSCLES}') && abn.some((p) => re(g.replaceAll('{S}', S).replaceAll('{O}', O)).test(p))) || (rule.root && abn.some((p) => p.startsWith('/motor/groups/') && p.endsWith(`/${S}`)))
   }
   const tr = runTrace(exam).filter((t: any) => !t.fired && !t.coarse && t.failed.length <= 3 && !fired.has(t.rule_id) && relevant(t))
-  const seen = new Set<string>(); const out2: { title: string; side: string; failed: string[] }[] = []
+  const seen = new Set<string>(); const out2: { title: string; side: string; failed: { text: string; kind: 'missing' | 'extra' }[] }[] = []
   for (const t of tr.sort((a: any, b: any) => a.failed.length - b.failed.length || (a.rule_id < b.rule_id ? -1 : 1))) {
     const rule = LOCALIZE.find((r: any) => r.id === t.rule_id); if (!rule) continue
     const ls = rule.hyp.lesionSide; const S = t.side as string | null
     const lesionSide = !S ? null : ls === 'ipsi' ? S : ls === 'contra' || ls === 'dominant' ? (S === 'L' ? 'R' : 'L') : null
     const title = templateText(rule.hyp.structure[l], l, lesionSide)
     const key = `${title}|${t.side}`; if (seen.has(key)) continue; seen.add(key)
-    out2.push({ title, side: sideWord(t.side, l), failed: (t.failed as Node[]).map((n) => nodeText(n, l)) })
+    out2.push({ title, side: sideWord(t.side, l), failed: (t.failed as any[]).map((n) => ({ text: nodeText(n as Node, l), kind: n.ok ? ('extra' as const) : ('missing' as const) })) })
     if (out2.length >= max) break
   }
   return out2
@@ -124,7 +123,6 @@ export function DecisionGraph({ out, exam }: { out: any; exam: any }) {
   const cols = [ux('graph.col.findings', l), ux('graph.col.signs', l), ux('graph.col.hyps', l), ux('graph.col.result', l)]
   return (
     <div className="nl-graph">
-      <p className="nl-small nl-muted">{ux('graph.help', l)}</p>
       <div className="nl-graph-scroll" ref={wrap}>
         <svg className="nl-graph-edges" aria-hidden="true">
           {paths.map((p, i) => <path key={i} d={p.d} className={`nl-edge nl-edge-${p.kind}${p.on ? ' is-on' : ''}`} />)}
@@ -144,6 +142,8 @@ export function DecisionGraph({ out, exam }: { out: any; exam: any }) {
         ))}
       </div>
       <ul className="nl-graph-legend nl-small">
+        <li><i className="nl-node-key nl-key-abn" />{l === 'es' ? 'Hallazgo alterado' : 'Abnormal finding'}</li>
+        <li><i className="nl-node-key nl-key-sign" />{l === 'es' ? 'Signo derivado' : 'Derived sign'}</li>
         <li><i className="nl-edge-key nl-edge-support" />{ux('graph.legend.support', l)}</li>
         <li><i className="nl-edge-key nl-edge-explains" />{ux('graph.legend.explains', l)}</li>
         <li><i className="nl-edge-key nl-edge-against" />{ux('graph.legend.against', l)}</li>
@@ -151,11 +151,11 @@ export function DecisionGraph({ out, exam }: { out: any; exam: any }) {
       {hyp && <Breakdown h={hyp} l={l} />}
       <section className="nl-whynot">
         <h4>{ux('graph.whynot', l)}</h4>
-        <p className="nl-small nl-muted">{ux('graph.whynot.help', l)}</p>
+        <p className="nl-fail-legend"><span className="nl-fail-missing"><b>{l === 'es' ? 'Falta' : 'Missing'}</b> {l === 'es' ? 'no está y haría falta' : 'absent but needed'}</span><span className="nl-fail-extra"><b>{l === 'es' ? 'Sobra' : 'Extra'}</b> {l === 'es' ? 'está y no encajaría' : 'present but would not fit'}</span></p>
         {misses.length === 0 ? <p className="nl-small">{ux('graph.whynot.none', l)}</p> : (
           <ul>{misses.map((m, i) => (
             <li key={i}><strong>{m.title}</strong>{m.side && <span className="nl-muted"> · {ux('graph.symptomSide', l)} {m.side}</span>}
-              <ul className="nl-whynot-fail">{m.failed.map((f, j) => <li key={j}>{f}</li>)}</ul></li>
+              <ul className="nl-whynot-fail">{m.failed.map((f, j) => <li key={j} className={`nl-fail nl-fail-${f.kind}`}><b>{f.kind === 'missing' ? (l === 'es' ? 'Falta' : 'Missing') : (l === 'es' ? 'Sobra' : 'Extra')}</b> {f.text}</li>)}</ul></li>
           ))}</ul>
         )}
       </section>

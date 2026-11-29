@@ -71,15 +71,20 @@ export async function shot(page: Page, name: string) {
 export async function openApp(page: Page, hash = '') {
   await page.goto(`./${hash}`, { waitUntil: 'networkidle' })
   await expect(page.locator('.nl-app')).toBeVisible()
-  await expect(page.locator('section[data-section]').first()).toBeVisible()
+  await expect(page.locator('[data-section-tile]').first()).toBeVisible()   // Cota: the form opens on the 3×3 grid of section tiles
 }
 
 export const section = (page: Page, id: string) => page.locator(`section[data-section="${id}"]`)
 export const sectionToggle = (page: Page, id: string) => section(page, id).locator('.nl-section-toggle')
 
 export async function openSection(page: Page, id: string) {
+  // One section at a time (Cota): from another open section go back to the grid first, then tap the tile.
+  if (!(await sectionToggle(page, id).isVisible())) {
+    const tile = page.locator(`[data-section-tile="${id}"]`)
+    if (!(await tile.isVisible())) await page.locator('section[data-section] .nl-section-toggle').first().tap()
+    await tile.tap()
+  }
   const t = sectionToggle(page, id)
-  if ((await t.getAttribute('aria-expanded')) !== 'true') await t.tap()
   await expect(t).toHaveAttribute('aria-expanded', 'true')
 }
 
@@ -89,8 +94,11 @@ export async function markElbowFlexion(page: Page, grade: number) {
   const row = page.locator('[data-ptr="/motor/groups/elbow_flexion/{S}"]')
   await row.scrollIntoViewIfNeeded()
   // once D and I differ the row shows both sides (D first): always act on the right side's control
+  // Cota: binary ✓/✗ first; «Alterado» reveals the MRC grades
+  const alterado = row.locator('.nl-side').first().getByRole('button', { name: 'Alterado' })
+  if (await alterado.count()) await alterado.tap()
   await row.locator('.nl-side').first().locator('.nl-seg-btn', { hasText: new RegExp(`^${grade}$`) }).tap()
-  await expect(row.locator('.nl-badge')).toContainText(`MRC ${grade}`)
+  await expect(row.locator('.nl-side').first().locator('.nl-seg-btn.is-on')).toHaveText(String(grade))
 }
 
 /** Open every folded block of the result screen (re-query each time: the list shrinks as folds open). */
@@ -311,7 +319,7 @@ export async function technicalLeaks(page: Page): Promise<string[]> {
 
 /** Open every section, one after another (accordion), calling `fn` with each one open. */
 export async function eachSection(page: Page, fn: (id: string) => Promise<void>) {
-  const ids = await page.locator('section[data-section]').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.section!))
+  const ids = await page.locator('[data-section-tile]').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.sectionTile!))
   for (const id of ids) { await openSection(page, id); await fn(id) }
   return ids
 }

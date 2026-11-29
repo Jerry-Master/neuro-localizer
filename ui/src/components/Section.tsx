@@ -1,4 +1,4 @@
-import { Check, ChevronDown, CircleDashed, CircleHelp, OctagonAlert, Plus, Sparkles } from 'lucide-react'
+import { Check, ChevronDown, CircleDashed, CircleHelp, OctagonAlert, Plus, Sparkles, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { isSided, leafPtr, leavesOf, MODALITIES, MODALITY_LABELS } from '../catalog/catalog'
 import type { Field, Group, Section } from '../catalog/types'
@@ -34,7 +34,7 @@ export function sectionStats(sec: Section, entries: Record<string, any>, openMor
 }
 
 function RegionsGroup({ g }: { g: Group }) {
-  const { state, l } = useApp()
+  const { state, dispatch, l } = useApp()
   const { t } = useT()
   const [added, setAdded] = useState<string[]>([])
   const [mod, setMod] = useState<string>(MODALITIES[0])
@@ -45,7 +45,13 @@ function RegionsGroup({ g }: { g: Group }) {
   return (
     <div className="nl-regions">
       {rows.length === 0 && <p className="nl-muted nl-small">{t('section.regions.none')}</p>}
-      {rows.map((fl) => <FieldRow key={fl.ptr} fl={fl} />)}
+      {rows.map((fl) => (
+        <div key={fl.ptr} className="nl-region-row">
+          <FieldRow fl={fl} />
+          <button type="button" className="nl-icon-btn nl-region-x" aria-label={l === 'es' ? 'Quitar' : 'Remove'}
+            onClick={() => { leavesOf(fl).forEach((pp) => dispatch({ type: 'clear', ptr: pp })); setAdded((a) => a.filter((x) => x !== fl.ptr)) }}><X size={20} aria-hidden="true" /></button>
+        </div>
+      ))}
       <div className="nl-regions-add">
         {byMod && (
           <div className="nl-chips" role="radiogroup" aria-label={t('section.regions.add')}>
@@ -131,7 +137,6 @@ export function SectionView({ sec, open, onToggle }: { sec: Section; open: boole
             {!byDefault && sec.shortcut && (
               <button type="button" className="nl-btn nl-btn-tertiary nl-shortcut" onClick={shortcut}><Sparkles size={16} aria-hidden="true" />{sec.shortcut[l]}</button>
             )}
-            {byDefault && sum.status !== 'unexplored' && <span className="nl-muted nl-small nl-sec-note">{ux('sec.defaultNote', l)}</span>}
           </div>
           {sec.groups.filter((g) => !g.more).map((g) => (
             <div key={g.id}>

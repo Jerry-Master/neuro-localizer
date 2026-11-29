@@ -17,6 +17,7 @@ import { NATURES, ResultCard } from './components/Result'
 import { mapHighlight } from './result/highlight'
 import { ReviewBody, ReviewFooter, reviewCounts } from './components/Review'
 import { SectionView } from './components/Section'
+import { MiniMap, SectionGrid } from './components/SectionGrid'
 import { Sheet } from './components/Sheet'
 import { ViewerPanel } from './components/Viewer'
 
@@ -47,11 +48,13 @@ export function App() {
   const [toastMsg, setToastMsg] = useState<string | null>(null)
   const [menu, setMenu] = useState(false)
   const [mobileResult, setMobileResult] = useState(false)
+  const [resView, setResView] = useState(false) // desktop: result on its own screen (viewer left, result right)
   const desktop = useDesktop()
   const toastT = useRef<number | undefined>(undefined)
   const t = (k: Parameters<typeof tr>[0], p?: Record<string, string | number>) => tr(k, l, p)
 
   useEffect(() => { document.documentElement.lang = l }, [l])
+  useEffect(() => { try { const th = localStorage.getItem('nl-theme'); if (th) document.documentElement.dataset.theme = th } catch { /* ignore */ } }, [])
   const toast = useCallback((m: string) => { setToastMsg(m); window.clearTimeout(toastT.current); toastT.current = window.setTimeout(() => setToastMsg(null), 2000) }, [])
   const toggleMore = useCallback((id: string, on?: boolean) => setOpenMore((s) => {
     const n = new Set(s); const want = on ?? !n.has(id); if (want) n.add(id); else n.delete(id); return n
@@ -86,7 +89,7 @@ export function App() {
     try {
       const out = await runEngine(exam)
       setResult(out); setSentExam(exam); setPanel(null); setNature('')
-      if (!desktop) setMobileResult(true)
+      if (desktop) setResView(true); else setMobileResult(true)
     } catch (e) { console.error('[NeuroUI] motor', e); setEngineError(true) } finally { setBusy(false) }
   }
 
@@ -96,8 +99,8 @@ export function App() {
 
   const header = (
     <header className="nl-header">
-      {!desktop && mobileResult
-        ? <button type="button" className="nl-btn nl-btn-tertiary" onClick={() => setMobileResult(false)}><ChevronLeft size={20} aria-hidden="true" />{t('common.action.edit')}</button>
+      {(desktop ? resView : mobileResult)
+        ? <button type="button" className="nl-btn nl-btn-tertiary" onClick={() => { setMobileResult(false); setResView(false) }}><ChevronLeft size={20} aria-hidden="true" />{t('common.action.edit')}</button>
         : <div className="nl-brand"><span className="nl-brand-title">{t('app.title')}</span><span className="nl-brand-sub">{t('app.subtitle')}</span></div>}
       <div className="nl-header-actions">
         {desktop && <>
@@ -108,8 +111,9 @@ export function App() {
           <button type="button" className="nl-icon-btn" aria-label={t('app.menu')} aria-expanded={menu} onClick={() => setMenu((m) => !m)}><Ellipsis size={22} /></button>
           {menu && (
             <span className="nl-menu-pop nl-menu-right" role="menu">
+              <button type="button" role="menuitem" onClick={() => { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('nl-theme', r.dataset.theme) } catch { /* ignore */ } setMenu(false) }}>{l === 'es' ? 'Tema claro / oscuro' : 'Light / dark theme'}</button>
               <a role="menuitem" className="nl-menu-link" href="./revision.html">{ux('review.link', l)}</a>
-              <button type="button" role="menuitem" onClick={() => { if (!nFindings || confirm(t('app.newExamConfirm'))) { dispatch({ type: 'reset' }); setConfirmDefaults(false); setResult(null); setMobileResult(false) } setMenu(false) }}>{t('app.newExam')}</button>
+              <button type="button" role="menuitem" onClick={() => { if (!nFindings || confirm(t('app.newExamConfirm'))) { dispatch({ type: 'reset' }); setConfirmDefaults(false); setResult(null); setMobileResult(false); setResView(false) } setMenu(false) }}>{t('app.newExam')}</button>
             </span>
           )}
         </span>
@@ -133,15 +137,18 @@ export function App() {
           <ListChecks size={20} aria-hidden="true" />{trn('actionbar.pending', toReview, l)}<span className="nl-review-banner-cta">{t('actionbar.review')}</span>
         </button>
       )}
-      <div className="nl-sections">
-        {SECTIONS.map((s) => <SectionView key={s.id} sec={s} open={open === s.id} onToggle={() => setOpen(open === s.id ? '' : s.id)} />)}
-      </div>
+      {open === '' ? <SectionGrid onOpen={setOpen} /> : (
+        <div className="nl-sections">
+          <MiniMap current={open} onOpen={setOpen} />
+          {SECTIONS.filter((s) => s.id === open).map((s) => <SectionView key={s.id} sec={s} open onToggle={() => setOpen('')} />)}
+        </div>
+      )}
     </div>
   )
 
   const resultBlock = result ? <ResultCard out={result} nature={nature} setNature={setNature} exam={sentExam} onExamine={(id, ptr) => {
     // Open that section in the form (mobile: back from the result screen), at the field when there is one.
-    setMobileResult(false); setOpen(id)
+    setMobileResult(false); setResView(false); setOpen(id)
     window.setTimeout(() => {
       const sec = document.querySelector(`section[data-section="${id}"]`)
       const row = ptr ? sec?.querySelector(`[data-ptr="${ptr}"]`) : null
@@ -166,7 +173,14 @@ export function App() {
     <Ctx.Provider value={ctx}>
       <div className={`nl-app${desktop ? ' is-desktop' : ' is-mobile'}`}>
         {header}
-        {desktop ? (
+        {desktop && resView && result ? (
+          <main className="nl-main nl-main-result">
+            <section className="nl-col-viewer"><ViewerPanel out={result} exam={sentExam} payload={payload} lesionType={lesionType} /></section>
+            <aside className="nl-col-side nl-col-result" aria-label={t('result.heading')}>
+              <div className="nl-side-scroll">{engineError && <p className="nl-notice nl-notice-warn" role="alert">{t('copy.error.engine')}</p>}{resultBlock}</div>
+            </aside>
+          </main>
+        ) : desktop ? (
           <main className="nl-main">
             <div className="nl-col-form">{form}</div>
             <aside className="nl-col-side" aria-label={t('result.heading')}>
@@ -218,7 +232,7 @@ export function App() {
                 <li key={e.id}>
                   <button type="button" className="nl-example" data-example={e.id} onClick={async () => {
                     if (nAbnormal > 0 && !confirm(ux('examples.replace', l))) return
-                    dispatch({ type: 'load', exam: await e.load() }); setResult(null); setMobileResult(false); setOpen(''); setPanel(null)
+                    dispatch({ type: 'load', exam: await e.load() }); setResult(null); setMobileResult(false); setResView(false); setOpen(''); setPanel(null)
                   }}>
                     <BookOpen size={20} aria-hidden="true" /><span>{e.name![l]}</span>
                   </button>
