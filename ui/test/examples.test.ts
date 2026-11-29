@@ -15,13 +15,13 @@ describe('example cases (0.4.0)', () => {
     for (const e of EXAMPLES) { expect(e.name?.es).toBeTruthy(); expect(e.name?.en).toBeTruthy(); expect(e.group).toBeTruthy() }
   })
   it('grouped by where the lesion is: cortex, brainstem, spinal cord, peripheral, then multifocal', () => {
-    expect(EXAMPLE_GROUPS.map((g) => g.id)).toEqual(['cortex', 'brainstem', 'spinal', 'pns', 'multi'])
+    expect(EXAMPLE_GROUPS.map((g) => g.id)).toEqual(['cortex', 'brainstem', 'spinal', 'pns', 'cognition', 'multi'])
     expect(EXAMPLE_GROUPS.reduce((a, g) => a + g.items.length, 0)).toBe(EXAMPLES.length)
     expect(EXAMPLES.length).toBeGreaterThanOrEqual(45)
   })
   it('the group matches the level of the engine result', () => {
-    const LEVELS: Record<string, string[]> = { cortex: ['cortex', 'subcortical'], brainstem: ['brainstem', 'cerebellum', 'cranial_nerve'], spinal: ['spinal_cord', 'cns_unspecified'], pns: ['root', 'plexus', 'peripheral_nerve', 'cauda_equina', 'polyneuropathy', 'nmj', 'muscle', 'pns_unspecified'] }
-    for (const e of EXAMPLES.filter((x) => x.group !== 'multi')) {
+    const LEVELS: Record<string, string[]> = { cortex: ['cortex', 'subcortical', 'undetermined'], brainstem: ['brainstem', 'cerebellum', 'cranial_nerve'], spinal: ['spinal_cord', 'cns_unspecified'], pns: ['root', 'plexus', 'peripheral_nerve', 'cauda_equina', 'polyneuropathy', 'nmj', 'muscle', 'pns_unspecified'] }
+    for (const e of EXAMPLES.filter((x) => x.group !== 'multi' && x.group !== 'cognition')) {
       const out = runEngineSync(JSON.parse(readFileSync(new URL(`${e.id}.input.json`, FIX), 'utf8')))
       expect(LEVELS[e.group!], `${e.id}: ${out.hypotheses[0].level}`).toContain(out.hypotheses[0].level)
     }

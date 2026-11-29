@@ -136,7 +136,7 @@ export function reducer(state: ExamState, a: Action): ExamState {
 export function shortcutPatches(sectionId: string, includeMore: Set<string>, mrcOnly = false): Patch[] {
   return FIELDS.filter(({ section, group, field }) =>
     section.id === sectionId && (!group.more || includeMore.has(group.id)) && group.kind !== 'regions'
-    && field.normal !== undefined && field.control !== 'hidden' && (!mrcOnly || field.control === 'mrc'))
+    && field.normal !== undefined && !field.child && field.control !== 'hidden' && (!mrcOnly || field.control === 'mrc'))
     .flatMap(({ field }) => (isSided(field) ? [leafPtr(field, 'R'), leafPtr(field, 'L')] : [field.ptr]).map((ptr) => ({ ptr, v: field.normal as Value })))
 }
 

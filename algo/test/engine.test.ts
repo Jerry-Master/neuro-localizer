@@ -6,7 +6,7 @@ import { DISCRIMINATORS } from "../src/discriminators.ts";
 import { mrc, isWeak } from "../src/normalize.ts";
 import { load, validateOut, errs, REGISTRY } from "./helpers.ts";
 
-const ID = /^(NRM|DRV|LOC|RNK)-[A-Z0-9]+-[0-9]{3}$/;
+const ID = /^((NRM|DRV|LOC|RNK)-[A-Z0-9]+-[0-9]{3}|COG-[A-Z]+-[A-Z]+(-[A-Z]+)?)$/;
 test("rule IDs: format, unique, validation status + review reference", () => {
   const ids = RULES.map((r: any) => r.id);
   assert.equal(new Set(ids).size, ids.length);

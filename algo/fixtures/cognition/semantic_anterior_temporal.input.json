@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "ex-semantic-anterior-temporal",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "handedness": "right",
+    "provenance": {
+      "/mental_status": "form"
+    }
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "memory": {
+      "overall": "impaired",
+      "short_term": "intact",
+      "semantic": "severe"
+    },
+    "language": {
+      "aphasia_type": "none"
+    }
+  }
+}

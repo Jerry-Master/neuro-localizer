@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "ex-amnesic-medial-temporal",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "handedness": "right",
+    "provenance": {
+      "/mental_status": "form"
+    }
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "attention": {
+      "overall": "intact"
+    },
+    "memory": {
+      "overall": "impaired",
+      "immediate": "intact",
+      "short_term": "severe",
+      "long_term": "severe",
+      "recognition": "no_improvement"
+    },
+    "language": {
+      "aphasia_type": "none"
+    }
+  }
+}

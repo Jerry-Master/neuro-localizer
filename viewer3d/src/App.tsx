@@ -71,7 +71,7 @@ export function App() {
     if (!caseFile) { setPayload(null); setLayerUi(layerDefaults(null)); return }
     fetch(assetUrl(caseFile)).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() })
       .then((p: HighlightPayload) => { setPayload(p); setLayerUi(layerDefaults(p)) })
-      .catch(e => { console.error('[NeuroLoc] caso', e); setCaseError(true) })
+      .catch(e => { console.error('[neurospot] caso', e); setCaseError(true) })
   }, [caseFile, caseAttempt])
   const onResolved = useCallback((r: ResolvedEntry[]) => setRes(r), [])
   const onPick = useCallback((p: RegionPick | null) => setPick(p), [])
@@ -164,7 +164,7 @@ export function App() {
   return (
     <div className="app">
       <header className="hdr">
-        <div className="brand">NeuroLoc <span>Resultado</span></div>
+        <div className="brand">neurospot <span>Resultado</span></div>
         <label className="case"><span className="n3d-sr">Caso de ejemplo</span>
           <select value={caseFile} onChange={e => setCaseFile(e.target.value)} aria-label="Caso de ejemplo">
             {CASES.map(c => <option key={c.file} value={c.file}>{c.name}</option>)}

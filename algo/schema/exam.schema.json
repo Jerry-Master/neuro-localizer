@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://neuroloc.app/schemas/exam/0.2.2",
-  "title": "NeuroLoc structured neurological exam v0.2.0",
+  "$id": "https://neuroloc.app/schemas/exam/0.3.0",
+  "title": "NeuroLoc structured neurological exam v0.3.0",
   "type": "object",
   "required": [
     "schema_version",
@@ -10,7 +10,7 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "0.2.2"
+      "const": "0.3.0"
     },
     "meta": {
       "type": "object",
@@ -122,7 +122,162 @@
           }
         },
         "attention": {
-          "$ref": "#/$defs/intact"
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "overall": {
+              "$ref": "#/$defs/intact"
+            },
+            "alertness": {
+              "$ref": "#/$defs/severity"
+            },
+            "focused": {
+              "$ref": "#/$defs/severity"
+            },
+            "sustained": {
+              "$ref": "#/$defs/severity"
+            },
+            "selective": {
+              "$ref": "#/$defs/severity"
+            },
+            "alternating": {
+              "$ref": "#/$defs/severity"
+            },
+            "divided": {
+              "$ref": "#/$defs/severity"
+            }
+          }
+        },
+        "memory": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "overall": {
+              "$ref": "#/$defs/intact"
+            },
+            "immediate": {
+              "$ref": "#/$defs/severity"
+            },
+            "working": {
+              "$ref": "#/$defs/severity"
+            },
+            "short_term": {
+              "$ref": "#/$defs/severity"
+            },
+            "long_term": {
+              "$ref": "#/$defs/severity"
+            },
+            "semantic": {
+              "$ref": "#/$defs/severity"
+            },
+            "procedural": {
+              "$ref": "#/$defs/severity"
+            },
+            "recognition": {
+              "enum": [
+                "improves",
+                "no_improvement"
+              ]
+            },
+            "material": {
+              "enum": [
+                "verbal",
+                "visual",
+                "both"
+              ]
+            }
+          }
+        },
+        "executive": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "overall": {
+              "$ref": "#/$defs/intact"
+            },
+            "planning": {
+              "$ref": "#/$defs/severity"
+            },
+            "abstraction": {
+              "$ref": "#/$defs/severity"
+            },
+            "judgment": {
+              "$ref": "#/$defs/severity"
+            },
+            "phonemic_fluency": {
+              "$ref": "#/$defs/severity"
+            },
+            "inhibition": {
+              "$ref": "#/$defs/severity"
+            },
+            "flexibility": {
+              "$ref": "#/$defs/severity"
+            },
+            "abulia": {
+              "$ref": "#/$defs/presence"
+            }
+          }
+        },
+        "praxis": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "overall": {
+              "$ref": "#/$defs/presence"
+            },
+            "ideomotor": {
+              "$ref": "#/$defs/presence"
+            },
+            "ideational": {
+              "$ref": "#/$defs/presence"
+            },
+            "constructional": {
+              "$ref": "#/$defs/presence"
+            },
+            "dressing": {
+              "$ref": "#/$defs/presence"
+            },
+            "buccofacial": {
+              "$ref": "#/$defs/presence"
+            },
+            "ideomotor_limbs": {
+              "enum": [
+                "both",
+                "left_only",
+                "right_only"
+              ]
+            }
+          }
+        },
+        "visuospatial": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "overall": {
+              "$ref": "#/$defs/intact"
+            },
+            "perception": {
+              "$ref": "#/$defs/severity"
+            },
+            "topographic": {
+              "$ref": "#/$defs/severity"
+            },
+            "object_agnosia": {
+              "$ref": "#/$defs/presence"
+            },
+            "prosopagnosia": {
+              "$ref": "#/$defs/presence"
+            },
+            "simultanagnosia": {
+              "$ref": "#/$defs/presence"
+            },
+            "optic_ataxia": {
+              "$ref": "#/$defs/presence"
+            },
+            "ocular_apraxia": {
+              "$ref": "#/$defs/presence"
+            }
+          }
         },
         "language": {
           "type": "object",
@@ -208,9 +363,6 @@
           "additionalProperties": false,
           "properties": {
             "anosognosia": {
-              "$ref": "#/$defs/presence"
-            },
-            "apraxia": {
               "$ref": "#/$defs/presence"
             },
             "gerstmann": {
@@ -1830,6 +1982,14 @@
       "enum": [
         "absent",
         "present"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "intact",
+        "mild",
+        "moderate",
+        "severe"
       ]
     },
     "intact": {

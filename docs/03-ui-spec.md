@@ -64,8 +64,16 @@ Cada ítem: valor | **Omitido** (por defecto, no se serializa) | origen (🎤�
 Atajos: "Normal en todo el sistema" **expande valores explícitos** solo en los ítems **visibles** (MRC `"5"`, ROT `"2+"`, plantar `{response:"flexor"}`, tono `"normal"`) y los deja **sin confirmar**. **"Todo 5"** igual. **No hay "Copiar D→I"**.
 
 ### 5.1 Estado mental y habla
-Por defecto: consciencia `alert|drowsy|stupor|coma`; orientación persona/lugar/tiempo (`oriented|disoriented`); atención; lenguaje (fluencia, comprensión, repetición, denominación, `aphasia_type`); disartria `absent|present` (`speech.dysarthria`, ya no bajo `mental_status`).
-**Más:** GCS 3–15; orientación `situation` y `count` 0–4 (x4); lectura/escritura; `dominant_hemisphere` `L|R|bilateral|unknown`; `meta.handedness`; neglect (`side` requerido si se abre el bloque) + modalidades; signos corticales (anosognosia, apraxia, Gerstmann); `speech.dysarthria_type`, `apraxia_of_speech`; `meta.nihss` 0–42 (resumen, no localiza).
+Por defecto: consciencia `alert|drowsy|stupor|coma`; orientación persona/lugar/tiempo (`oriented|disoriented`); lenguaje (fluencia, comprensión, repetición, denominación, `aphasia_type`); disartria `absent|present` (`speech.dysarthria`, ya no bajo `mental_status`).
+**Más:** GCS 3–15; orientación `situation` y `count` 0–4 (x4); lectura/escritura; `dominant_hemisphere` `L|R|bilateral|unknown`; `meta.handedness`; neglect (`side` requerido si se abre el bloque) + modalidades; signos corticales (anosognosia, Gerstmann); `speech.dysarthria_type`, `apraxia_of_speech`; `meta.nihss` 0–42 (resumen, no localiza).
+
+**Sección «Cognición»** (aparte de estado mental, «No explorado» por defecto, con atajo «Todo normal en este apartado» que rellena solo el padre). Escala `severity` `intact|mild|moderate|severe` (Intacta / Leve / Moderada / Grave): ✓ Normal, ✗ Alterado y después las tres gravedades. Patrón por dominio: **padre binario `overall` (`intact|impaired`; la gravedad solo se gradúa en las hijas) + desglose opcional**; las hijas van sangradas y solo se ven si el padre está alterado o alguna hija ya tiene valor (`visibleIf`, `child: true`).
+- Atención (niveles de Sohlberg-Mateer): `attention/{overall,alertness,focused,sustained,selective,alternating,divided}`.
+- Memoria: `memory/{overall,immediate,working,short_term,long_term,semantic,procedural}` y descriptores `recognition` (`improves|no_improvement`) y `material` (`verbal|visual|both`), neutrales.
+- Funciones ejecutivas: `executive/{overall,planning,abstraction,judgment,phonemic_fluency,inhibition,flexibility}` y `abulia` (`absent|present`).
+- Praxias: `praxis/{overall,ideomotor,ideational,constructional,dressing,buccofacial}` (`absent|present`) y `ideomotor_limbs` (`both|left_only|right_only`, visible si `ideomotor` = present).
+- Visuoespacial: `visuospatial/{overall,perception,topographic}` (gravedad) y `object_agnosia`, `prosopagnosia`, `simultanagnosia`, `optic_ataxia`, `ocular_apraxia` (`absent|present`).
+Ayuda por ítem en `FIELD_HELP` (`ui/src/catalog/help.ts`). `cortical_signs/apraxia` ya no existe; «apraxia» a secas no se dicta. Resultado: `lesion_pattern: "network"` se muestra como «red distribuida»; los nodos `candidate` y el `lesion` se pintan juntos. Ejemplos en el grupo «Cognición» (`algo/fixtures/cognition/`).
 
 ### 5.2 Pares craneales
 Por defecto, hallazgos específicos (no "normal/alterado" genérico):
@@ -260,10 +268,10 @@ Fuente de verdad: `algo/schema/exam.schema.json`. Rutas = JSON Pointer sobre el 
 | Consciencia | `/mental_status/consciousness` | `alert\|drowsy\|stupor\|coma` |
 | Glasgow | `/mental_status/gcs` | 3–15 |
 | Orientación | `/mental_status/orientation/{person,place,time,situation,count}` | `oriented\|disoriented`; `count` 0–4 |
-| Atención | `/mental_status/attention` | `intact\|impaired` |
+| Atención | `/mental_status/attention/*` | objeto; cada hoja `intact\|mild\|moderate\|severe` (resto de cognición: §5.1) |
 | Lenguaje | `/mental_status/language/*` | incluye `dominant_hemisphere` y `aphasia_type` (§5.1) |
 | Neglect | `/mental_status/neglect` | `side` requerido si existe el objeto |
-| Corticales | `/mental_status/cortical_signs/{anosognosia,apraxia,gerstmann}` | `absent\|present` (estereognosia/grafestesia van en `sensory.cortical`) |
+| Corticales | `/mental_status/cortical_signs/{anosognosia,gerstmann}` | `absent\|present` (estereognosia/grafestesia van en `sensory.cortical`) |
 | Disartria | `/speech/dysarthria` | `absent\|present` |
 | Tipo / apraxia del habla | `/speech/{dysarthria_type,apraxia_of_speech}` | ver schema |
 

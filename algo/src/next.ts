@@ -96,7 +96,7 @@ export function nextExams(examIn: any, options: NextOptions = {}): NextExam[] {
     const r = LOCALIZE.find((x) => x.id === h.rule_ids[0]);
     if (r?.forEach !== "side" || (h.side !== "L" && h.side !== "R")) return ["L", "R"];
     const ls = r.hyp.lesionSide;
-    return ls === "ipsi" ? [h.side] : ls === "contra" || ls === "dominant" ? [h.side === "L" ? "R" : "L"] : ["L", "R"];
+    return ls === "ipsi" ? [h.side] : ls === "contra" || ls === "dominant" || ls === "nondominant" ? [h.side === "L" ? "R" : "L"] : ["L", "R"];
   };
   for (const h of base.hypotheses) {
     const { strong, weak } = relevant(h, boundSides(h));

@@ -1,4 +1,4 @@
-# NeuroLoc · viewer3d (prototipo, no apto para uso clínico)
+# neurospot · viewer3d (prototipo, no apto para uso clínico)
 Vite + React + TS + @react-three/fiber + drei. Componente `<Neuro3DViewer>` en `src/viewer/`. Diseño: `docs/04-design-system.md` (tokens copiados en `src/styles/tokens.css` desde `ui/src/styles/tokens.css`).
 
 ```

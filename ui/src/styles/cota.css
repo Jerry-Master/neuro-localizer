@@ -1,4 +1,4 @@
-/* NeuroLoc · sistema D «Cota». Se carga el último: sobrescribe tokens y formas sin tocar los componentes.
+/* neurospot · sistema D «Cota». Se carga el último: sobrescribe tokens y formas sin tocar los componentes.
  * Azul = normal/activo · naranja = alterado/lesión · sin marcos · radio 0 · esquinas cortadas solo en acciones. */
 :root {
   --nl-font-sans: "Barlow Semi Condensed", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -49,6 +49,11 @@
   --nl-warning-bg: #3b2412; --nl-warning-fg: #ffc39a; --nl-danger-bg: #3b2412; --nl-danger-fg: #ffc39a;
   --nl-viewer-bg-top: #141b25; --nl-viewer-bg-bottom: #0b1017; --nl-shadow-3: 0 8px 24px rgba(0,0,0,.6);
 }
+
+/* ---- logotipo neurospot ---- */
+.ns-logo { display: block; align-self: flex-start; width: auto; aspect-ratio: 231.7 / 75.1; height: 48px; max-width: 100%; color: #1F6FB2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ns-logo { color: #8CC4F2; } }
+:root[data-theme="dark"] .ns-logo { color: #8CC4F2; }
 
 /* ---- base ---- */
 html, body { font-family: var(--nl-font-sans); }

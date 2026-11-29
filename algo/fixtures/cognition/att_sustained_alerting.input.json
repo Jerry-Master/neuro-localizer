@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "ex-att-sustained-alerting",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "handedness": "right",
+    "provenance": {
+      "/mental_status": "form"
+    }
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "attention": {
+      "overall": "impaired",
+      "alertness": "mild",
+      "focused": "moderate",
+      "sustained": "severe",
+      "selective": "intact"
+    }
+  }
+}

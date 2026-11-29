@@ -1,0 +1,311 @@
+{
+  "schema_version": "0.4.0",
+  "registry_version": "0.4.3-draft",
+  "exam_id": "ex-att-sustained-alerting",
+  "engine": {
+    "version": "0.4.0",
+    "ruleset_version": "0.5.0"
+  },
+  "status": "low_confidence",
+  "derived_signs": [],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "cortex",
+      "sublevel": "alerting_network",
+      "side": "bilateral",
+      "structure": {
+        "atlas_id": "bs.midbrain.l.reticular_formation",
+        "label": "red de alerta (mantenimiento; lateralizada a la derecha): formación reticular, locus coeruleus, tálamo y frontoparietal derecho"
+      },
+      "compatibility": "most",
+      "specificity": "coarse",
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "network",
+      "lesion_type": "unspecified",
+      "score": 3.5,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 3.5,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.5,
+      "explains": [
+        "/mental_status/attention/overall",
+        "/mental_status/attention/alertness",
+        "/mental_status/attention/focused",
+        "/mental_status/attention/sustained"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "rule_ids": [
+        "COG-ATT-ALERT",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "undetermined",
+      "side": "bilateral",
+      "structure": {
+        "label": "afectación cerebral difusa o bihemisférica (no localiza una lesión focal)"
+      },
+      "compatibility": "also",
+      "specificity": "coarse",
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "diffuse",
+      "lesion_type": "unspecified",
+      "score": 3.5,
+      "prior": -0.8,
+      "score_breakdown": {
+        "explained": 3.5,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.23,
+      "explains": [
+        "/mental_status/attention/overall",
+        "/mental_status/attention/alertness",
+        "/mental_status/attention/focused",
+        "/mental_status/attention/sustained"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "rule_ids": [
+        "LOC-CRS-042",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 4,
+        "n_head": 0,
+        "n_L": 0,
+        "n_R": 0,
+        "n_global": 4
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/mental_status/attention/overall",
+        "/mental_status/attention/alertness",
+        "/mental_status/attention/focused",
+        "/mental_status/attention/sustained"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "localize",
+      "template_id": "cog.att.alert",
+      "params": {
+        "lesion_side": "bilateral"
+      },
+      "text": "Patrón de atención → red de alerta (mantenimiento; lateralizada a la derecha): formación reticular, locus coeruleus, tálamo y frontoparietal derecho.",
+      "supporting_findings": [
+        "/mental_status/attention/alertness",
+        "/mental_status/attention/focused",
+        "/mental_status/attention/sustained"
+      ],
+      "rule_ids": [
+        "COG-ATT-ALERT"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S3",
+      "stage": "localize",
+      "template_id": "loc.crs.042",
+      "params": {
+        "lesion_side": "bilateral"
+      },
+      "text": "Hallazgo poco específico (estado mental, liberación frontal o signos meníngeos) → nivel más concreto que permite la exploración: afectación cerebral difusa o bihemisférica (no localiza una lesión focal).",
+      "supporting_findings": [
+        "/mental_status/attention/overall",
+        "/mental_status/attention/alertness",
+        "/mental_status/attention/focused",
+        "/mental_status/attention/sustained"
+      ],
+      "rule_ids": [
+        "LOC-CRS-042"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S4",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "COG-ATT-ALERT:3.5:0:0.5,LOC-CRS-042:3.5:-0.8:0.23"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S2",
+        "S3"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.3-draft",
+    "case_id": "ex-att-sustained-alerting",
+    "regions": [
+      {
+        "atlas_id": "bs.midbrain.l.reticular_formation",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "red de alerta (mantenimiento; lateralizada a la derecha): formación reticular, locus coeruleus, tálamo y frontoparietal derecho"
+      },
+      {
+        "atlas_id": "bs.midbrain.r.reticular_formation",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "red de alerta (mantenimiento; lateralizada a la derecha): formación reticular, locus coeruleus, tálamo y frontoparietal derecho"
+      },
+      {
+        "atlas_id": "bs.pons.l.reticular_formation",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "red de alerta (mantenimiento; lateralizada a la derecha): formación reticular, locus coeruleus, tálamo y frontoparietal derecho"
+      },
+      {
+        "atlas_id": "bs.pons.r.reticular_formation",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "red de alerta (mantenimiento; lateralizada a la derecha): formación reticular, locus coeruleus, tálamo y frontoparietal derecho"
+      },
+      {
+        "atlas_id": "bs.pons.l.locus_coeruleus",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "red de alerta (mantenimiento; lateralizada a la derecha): formación reticular, locus coeruleus, tálamo y frontoparietal derecho"
+      },
+      {
+        "atlas_id": "bs.pons.r.locus_coeruleus",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "red de alerta (mantenimiento; lateralizada a la derecha): formación reticular, locus coeruleus, tálamo y frontoparietal derecho"
+      },
+      {
+        "atlas_id": "sub.l.thalamus",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "red de alerta (mantenimiento; lateralizada a la derecha): formación reticular, locus coeruleus, tálamo y frontoparietal derecho"
+      },
+      {
+        "atlas_id": "sub.r.thalamus",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "red de alerta (mantenimiento; lateralizada a la derecha): formación reticular, locus coeruleus, tálamo y frontoparietal derecho"
+      },
+      {
+        "atlas_id": "ctx.r.rostralmiddlefrontal",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "red de alerta (mantenimiento; lateralizada a la derecha): formación reticular, locus coeruleus, tálamo y frontoparietal derecho"
+      },
+      {
+        "atlas_id": "ctx.r.inferiorparietal",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "red de alerta (mantenimiento; lateralizada a la derecha): formación reticular, locus coeruleus, tálamo y frontoparietal derecho"
+      }
+    ],
+    "camera_hint": {
+      "focus": "bs.midbrain.l.reticular_formation",
+      "view": "auto"
+    },
+    "layers_hint": []
+  },
+  "suggested_exams": [],
+  "warnings": [
+    {
+      "code": "COARSE_LOCALIZATION_ONLY",
+      "text": "Hallazgos poco específicos: solo se puede localizar de forma aproximada; la incertidumbre es alta.",
+      "pointers": [
+        "/mental_status/attention/overall",
+        "/mental_status/attention/alertness",
+        "/mental_status/attention/focused",
+        "/mental_status/attention/sustained"
+      ]
+    }
+  ],
+  "unknown_mass": 0.27,
+  "summary": {
+    "confident": null,
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.68
+      },
+      {
+        "scope": "level",
+        "code": "cortex",
+        "label": "corteza cerebral",
+        "probability": 0.68
+      },
+      {
+        "scope": "side",
+        "code": "cortex.bilateral",
+        "label": "corteza cerebral bilateral",
+        "probability": 0.68
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "ex-memory-retrieval-frontosubcortical",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "handedness": "right",
+    "provenance": {
+      "/mental_status": "form"
+    }
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "memory": {
+      "overall": "impaired",
+      "immediate": "intact",
+      "short_term": "moderate",
+      "long_term": "mild",
+      "recognition": "improves"
+    },
+    "language": {
+      "aphasia_type": "none"
+    }
+  }
+}

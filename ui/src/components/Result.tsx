@@ -122,10 +122,7 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
         </>
       ) : p.undetermined ? <UndeterminedHead out={out} /> : <CotaHead h={h} out={out} />}
       {p.undetermined && (
-        <section className="nl-next-lead" aria-label={ux('undetermined.next', l)}>
-          <h3 className="nl-lbl">{ux('undetermined.next', l)}</h3>
-          <NextExams exam={exam} out={out} onExamine={onExamine} bare />
-        </section>
+        <NextExams exam={exam} out={out} onExamine={onExamine} bare lead={ux('undetermined.next', l)} />
       )}
       <Ladder out={out} />
       {!multi && <Doubts out={out} others={p.undetermined ? [h, ...p.others] : p.others} exam={exam} onExamine={onExamine} title={p.undetermined ? ux('undetermined.closest', l) : undefined} />}

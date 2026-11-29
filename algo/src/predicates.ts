@@ -506,6 +506,13 @@ export const dominantHemisphere = (exam: any): { side: Side; assumed: boolean } 
 };
 /** Is the hemisphere on `side` (S|O relative to the bound body side) the language-dominant one? */
 const dominantIs = (ctx: Ctx, a: any): Res => dominantHemisphere(ctx.exam).side === side(ctx, a?.side) ? yes([]) : NO;
+/** COG-PRX-CALLOSAL: ideomotor apraxia confined to the non-dominant hand (left_only if the left hemisphere is dominant, right_only otherwise), no ideational apraxia. */
+const callosalApraxia = (ctx: Ctx): Res => {
+  const ms = ctx.exam?.mental_status?.praxis;
+  if (ms?.ideomotor !== "present" || ms?.ideational === "present") return NO;
+  const want = dominantHemisphere(ctx.exam).side === "L" ? "left_only" : "right_only";
+  return ms.ideomotor_limbs === want ? yes(["/mental_status/praxis/ideomotor"]) : NO;
+};
 /** Any of the listed values at pointers ({S}/{O} substituted). */
 const anyVal = (ctx: Ctx, a: any): Res => {
   const c = (a.pointers as string[]).map((p) => p.replaceAll("{S}", ctx.S ?? "").replaceAll("{O}", ctx.S ? opp(ctx.S) : "")).filter((p) => (a.in as unknown[]).includes(get(ctx.exam, p)));
@@ -661,5 +668,5 @@ export const PREDICATES: Record<string, (ctx: Ctx, args: any) => Res> = {
   ataxia, midlineAtaxia, level, dissocStt, dissocDc, crossed, sameSideHemi, hemicord, myotome, dermatome,
   multiNerve, mainRootWeak, rootListedWeak, multiNerveThisRoot, mainRootSpared, rootReflexNormal, peroneal, deepPeroneal, territoryLoss,
   legNormal, weakIn, flaccid, mus, musBetter, dtrIs, sensIs, sensoryDeficit, legSymmetry, saddle, sphincter,
-  polyradicular, dominantIs, anyVal, sacralLevel, moreAffected, abn, patternSpan,
+  polyradicular, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
 };

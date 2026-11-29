@@ -10,6 +10,9 @@ export const VALUE_LABELS: Record<string, Txt> = {
   weak: t('Débil', 'Weak'),
   intact: t('Conservada', 'Intact'),
   impaired: t('Alterada', 'Impaired'),
+  mild: t('Leve', 'Mild'),
+  moderate: t('Moderada', 'Moderate'),
+  severe: t('Grave', 'Severe'),
   oriented: t('Orientado', 'Oriented'),
   disoriented: t('Desorientado', 'Disoriented'),
   none: t('No', 'None'),
@@ -46,7 +49,15 @@ export const VALUE_LABELS: Record<string, Txt> = {
   R: t('Der.', 'Right'),
   bilateral: t('Bilateral', 'Bilateral'),
   unknown: t('Desconocido', 'Unknown'),
+  verbal: t('Verbal', 'Verbal'),
+  visual: t('Visual', 'Visual'),
+  both: t('Ambos', 'Both'),
+  improves: t('Mejora', 'Improves'), no_improvement: t('No mejora', 'No improvement'), left_only: t('Solo izquierda', 'Left only'), right_only: t('Solo derecha', 'Right only'),
 }
+
+/** Severity scale shared by the neuropsychology items (schema $defs.severity). */
+export const SEVERITY = ['intact', 'mild', 'moderate', 'severe'] as const
+export const SEVERITY_LABELS: Record<string, Txt> = { intact: t('Intacta', 'Intact'), mild: t('Leve', 'Mild'), moderate: t('Moderada', 'Moderate'), severe: t('Grave', 'Severe') }
 
 export const SIDE_SHORT: Record<'L' | 'R', Txt> = { R: t('D', 'R'), L: t('I', 'L') }
 export const SIDE_WORD: Record<'L' | 'R', Txt> = { R: t('(lado derecho)', '(right side)'), L: t('(lado izquierdo)', '(left side)') }

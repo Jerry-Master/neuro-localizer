@@ -6,6 +6,7 @@ import { RADIC_ROOTS } from "./data/roots.ts";
 
 import { PNS_DERIVE, PNS_RULES } from "./rules-pns.ts";
 import { COARSE_RULES } from "./rules-coarse.ts";
+import { COGNITION_RULES } from "./rules-cognition.ts";
 import { SYNDROME_RULES } from "./rules-syndromes.ts";
 import { CALIBRATION } from "./calibration.ts";
 import { MB, fn, sign, type Cond, type Text, type Validation, type DeriveRule, type HL, type HypTemplate, type LocRule, type Rule } from "./dsl.ts";
@@ -377,7 +378,7 @@ export const RANK_RULE = { id: "RNK-PARS-001", discId: "RNK-DISC-001", validatio
   temperature: CALIBRATION.temperature, nullKey: CALIBRATION.nullKey, abstainBelow: CALIBRATION.abstainBelow };
 export const DISC_RULE = { id: "RNK-DISC-001", validation: "pending" as Validation, review: "VP request (round 3); weights ⚑ for MedBot" };
 export const NRM_RULE = { id: "NRM-SIDE-001", validation: "corrected_pending_recheck" as Validation, review: `${MB} NRM-SIDE-001` };
-LOCALIZE.push(...COARSE_RULES);
+LOCALIZE.push(...COARSE_RULES, ...COGNITION_RULES);
 export const RULES: Rule[] = [...DERIVE, ...LOCALIZE];
 
 // ---- medical_validation after MedBot recheck of 0.2.0 (medical-review.md "01-data-contract.md v0.2.0 — recheck MedBot").
