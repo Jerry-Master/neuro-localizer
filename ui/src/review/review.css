@@ -132,3 +132,5 @@
 .rv-scroll > * { flex-shrink: 0; }
 .rv-verdict { position: static; padding: 12px 32px 20px; box-shadow: 0 -1px 0 var(--nl-surface-3); }
 @media (max-width: 1099px) { .rv-detail { overflow: visible !important; } .rv-scroll { overflow: visible; padding: 16px; } .rv-verdict { position: sticky; bottom: 0; padding: 10px 16px 14px; } }
+.rv-row { flex-shrink: 0; } .rv-rows { gap: 6px; padding-bottom: 8px; } .rv-row { padding: 14px 16px; gap: 16px; } .rv-rowmain { gap: 8px; } .rv-rowmeta { gap: 10px; }
+.rv-fold { flex-shrink: 0; padding-top: 20px; } .rv-list .rv-rows > * { flex-shrink: 0; }

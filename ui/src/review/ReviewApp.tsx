@@ -184,9 +184,9 @@ export function ReviewApp() {
     ? <LevelMap stats={statsByGroup} active={gkey} onPick={openGroup} firedBy={firedByGroup} viewer={viewer} />
     : (
       <section className="rv-fam">
-        <div className="rv-pad"><span className="rv-lbl">{tab === 'sig' ? 'Familia de signos' : 'Primera regla que los usa'}</span>
-          <h2 className="rv-h2">{items.filter((i) => i.kind === tab).length} reglas</h2>
-          <p className="rv-mono rv-mu rv-small">{tab === 'sig' ? 'no localizan por sí solas: producen los signos que usan las reglas de localización' : 'condiciones que suman o restan puntos dentro de una regla de localización'}</p></div>
+        <div className="rv-pad"><span className="rv-lbl">{tab === 'sig' ? 'Familia de signos' : 'Nivel de la localización que los usa'}</span>
+          <h2 className="rv-h2">{items.filter((i) => i.kind === tab).length} {tab === 'sig' ? 'signos' : 'discriminadores'}</h2>
+          <p className="rv-mono rv-mu rv-small">{tab === 'sig' ? 'signos que el médico marca o el sistema deduce; alimentan las reglas de localización' : 'hallazgos que suman o restan puntos a una localización'}</p></div>
         <div className="rv-famlist">
           {groups.map((g) => { const s = statsByGroup[g.key]; return (
             <button key={g.key} type="button" className={`rv-famrow${g.key === gkey ? ' is-on' : ''}`} aria-pressed={g.key === gkey} onClick={() => openGroup(g.key)}>
@@ -202,7 +202,7 @@ export function ReviewApp() {
       <div className="rv-pad">
         <span className="rv-lbl">{needle ? 'Búsqueda' : tab === 'sig' ? 'Familia' : 'Nivel'}</span>
         <h2 className="rv-h1">{needle ? `${visible.length} resultados` : group ? groupTitle(tab, group.key) : ''}</h2>
-        {!needle && group && <p className="rv-mono rv-mu rv-small">{group.items.filter((i) => !i.coarse).length} reglas{group.items.some((i) => i.coarse) ? ` + ${group.items.filter((i) => i.coarse).length} aproximadas` : ''} · {reviewed(statsByGroup[group.key])} de {group.items.length} revisadas</p>}
+        {!needle && group && <p className="rv-mono rv-mu rv-small">{group.items.filter((i) => !i.coarse).length} {group.items.filter((i) => !i.coarse).length === 1 ? 'regla' : 'reglas'}{group.items.some((i) => i.coarse) ? ` + ${group.items.filter((i) => i.coarse).length} aproximadas` : ''} · {reviewed(statsByGroup[group.key])} de {group.items.length} revisadas</p>}
       </div>
       <div className="rv-pad rv-searchwrap">
         <label className="rv-search"><Search size={16} aria-hidden="true" /><input ref={searchRef} type="search" placeholder="Buscar regla, estructura o código" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar regla" /><kbd>/</kbd></label>
@@ -210,7 +210,7 @@ export function ReviewApp() {
       <div className="rv-pad rv-chips">
         <button type="button" className={`rv-tg${fPend ? ' is-on' : ''}`} aria-pressed={fPend} onClick={() => setFPend(!fPend)}>Pendientes<span className="rv-mono">{pool.filter((i) => !rev[i.id]?.verdict).length}</span></button>
         <button type="button" className={`rv-tg${fObj ? ' is-on' : ''}`} aria-pressed={fObj} onClick={() => setFObj(!fObj)}>Objeciones<span className="rv-mono">{pool.filter((i) => rev[i.id]?.verdict === 'objection').length}</span></button>
-        {traces && <button type="button" className={`rv-tg${fFired ? ' is-on' : ''}`} aria-pressed={fFired} onClick={() => setFFired(!fFired)}>Se activa con el caso<span className="rv-mono">{pool.filter((i) => isFired(i.id)).length}</span></button>}
+        {traces && <button type="button" className={`rv-tg${fFired ? ' is-on' : ''}`} aria-pressed={fFired} onClick={() => setFFired(!fFired)}>{tab === 'loc' ? 'Se activa con el caso' : 'Presentes en el caso'}<span className="rv-mono">{pool.filter((i) => isFired(i.id)).length}</span></button>}
       </div>
       <div className="rv-rows" role="list">
         {main.map((i) => <Row key={i.id} i={i} on={i.id === item?.id} v={rev[i.id]?.verdict} fired={isFired(i.id)} onPick={() => { setSel(i.id); setPane('detail') }} showGroup={needle ? groupTitle(i.kind, i.group) : ''} />)}
@@ -262,8 +262,8 @@ function Row({ i, on, v, fired, onPick, showGroup }: { i: Item; on: boolean; v?:
     <button type="button" role="listitem" className={`rv-row${on ? ' is-on' : ''}`} aria-current={on} onClick={onPick}>
       <Sq v={v} />
       <span className="rv-rowmain"><b>{i.title}</b>
-        <span className="rv-rowmeta"><span className="rv-mono rv-mu">{i.id}</span><span className={`rv-chip rv-st-${i.status}`}>{i.kind === 'dis' ? 'Condición' : STATUS_ES[i.status]}</span>{showGroup && <span className="rv-mu rv-small">{showGroup}</span>}</span></span>
-      {fired && <span className="rv-fired"><i />SE ACTIVA</span>}
+        <span className="rv-rowmeta"><span className="rv-mono rv-mu">{i.id}</span>{showGroup && <span className="rv-mu rv-small">{showGroup}</span>}</span></span>
+      {fired && <span className="rv-fired"><i />{i.kind === 'loc' ? 'SE ACTIVA' : 'PRESENTE'}</span>}
     </button>
   )
 }
@@ -276,6 +276,10 @@ function Detail({ item, rev, traces, exName, names, onJump, onBack, onPick, onCo
   const shown = traces?.find((t) => t.fired) ?? traces?.[0]
   const fired = traces?.filter((t) => t.fired).map((t) => t.side) ?? []
   const tree: Node = shown ? shown.tree : condToNode(r.when)
+  const norm = (x: string) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').split(' ').filter((w) => w.length > 2).sort().join(' ')
+  // Signs and discriminators are what the doctor enters or the system deduces; a lone condition that only restates the title is noise.
+  const tt = nodeText(tree, l), A = norm(tt).split(' ').filter(Boolean), B = norm(item.title).split(' ').filter(Boolean)
+  const showTree = item.kind === 'loc' || !!tree.children?.length || (A.length > 0 && !(A.every((w) => B.includes(w)) || B.every((w) => A.includes(w))))
   const [paren, ...rest] = item.title.split(/\s(?=\()/)
   const sub = rest.join(' ')
   const sideTxt = fired[0] && fired[0] !== null ? ` · ${r.forEach === 'side' || item.kind !== 'loc' ? 'lado' : 'síntomas'} ${SIDE_ES[fired[0] as string] ?? ''}` : ''
@@ -299,20 +303,16 @@ function Detail({ item, rev, traces, exName, names, onJump, onBack, onPick, onCo
     quote = templateText(r.text.es, l)
   } else if (item.kind === 'sig') {
     const u = signUsers(item.code ?? '')
-    blocks = (
-      <div className="rv-produce"><span className="rv-sq is-n"><Route size={16} strokeWidth={2.4} aria-hidden="true" /></span>
-        <div><span className="rv-lbl">Produce el signo</span><p><b>{signLabel(item.code ?? '', l)}</b> <span className="rv-mono rv-mu">{item.code}</span></p><p className="rv-mu rv-small">No localiza por sí solo: lo usan las reglas de abajo.</p></div></div>
-    )
     used = (
-      <div><span className="rv-lbl">La usan · {u.loc.length + u.sig.length} {u.loc.length + u.sig.length === 1 ? 'regla' : 'reglas'}</span>
+      <div><span className="rv-lbl">Para qué sirve · lo usan {u.loc.length + u.sig.length} {u.loc.length + u.sig.length === 1 ? 'regla' : 'reglas'}</span>
         <div className="rv-users">{[...u.loc, ...u.sig].map((x) => <UserRow key={x.id} item={x} extra={x.kind === 'loc' ? groupTitle('loc', x.group) : 'signo'} onJump={onJump} />)}{!u.loc.length && !u.sig.length && <p className="rv-mu rv-small">Ninguna regla la usa todavía.</p>}</div></div>
     )
     quote = templateText(r.text.es, l)
   } else {
     const u = discriminatorUsers(item.id)
     used = (
-      <div><span className="rv-lbl">La usan · {u.length} {u.length === 1 ? 'regla' : 'reglas'}</span>
-        <div className="rv-users">{u.map(({ item: x, weight }) => <UserRow key={x.id} item={x} extra={`${weight > 0 ? '+' : ''}${weight} a su puntuación`} onJump={onJump} />)}{!u.length && <p className="rv-mu rv-small">Ninguna regla la usa todavía.</p>}</div></div>
+      <div><span className="rv-lbl">Efecto en {u.length} {u.length === 1 ? 'localización' : 'localizaciones'}</span>
+        <div className="rv-users">{[...u].sort((a, b) => b.weight - a.weight).map(({ item: x, weight }) => <UserRow key={x.id} item={x} extra={weight > 0 ? `suma ${weight} puntos` : `resta ${-weight} puntos`} onJump={onJump} />)}{!u.length && <p className="rv-mu rv-small">Ninguna regla la usa todavía.</p>}</div></div>
     )
   }
 
@@ -322,16 +322,16 @@ function Detail({ item, rev, traces, exName, names, onJump, onBack, onPick, onCo
       <button type="button" className="rv-mback" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />Volver a la lista</button>
       <div className="rv-dmeta">
         <span className="rv-chip">{item.kind === 'loc' ? LEVEL_ES[r.hyp.level] ?? '' : item.kind === 'sig' ? 'Signo derivado' : 'Discriminador'}</span>
-        {item.kind !== 'dis' && <span className={`rv-chip rv-st-${item.status}`}>{STATUS_LONG[item.status]}</span>}
+        {item.kind === 'loc' && <span className="rv-chip" title="Estado de la regla en el motor, no es tu revisión">Motor: {STATUS_ES[item.status].toLowerCase()}</span>}
         <span className="rv-mono rv-mu">{item.id}</span><span className="rv-flex" />
-        {traces && <span className={`rv-chip ${fired.length ? 'rv-fired-chip' : ''}`}>{fired.length ? <><i />Se activa{sideTxt}</> : `No se activa con ${exName ?? 'el caso'}`}</span>}
+        {traces && <span className={`rv-chip ${fired.length ? 'rv-fired-chip' : ''}`}>{fired.length ? <><i />{item.kind === 'loc' ? 'Se activa' : 'Presente'}{sideTxt}</> : `${item.kind === 'loc' ? 'No se activa' : 'Ausente'} con ${exName ?? 'el caso'}`}</span>}
       </div>
       <h1 className="rv-h1 rv-dtitle">{paren}{sub && <span className="rv-mu"> {sub}</span>}</h1>
-      <div className="rv-treewrap">
-        <div className="rv-treehead"><span className="rv-lbl rv-ink">Se activa si…</span>{traces && <span className="rv-mono rv-mu">con {exName ?? 'el caso'}</span>}</div>
+      {showTree && <div className="rv-treewrap">
+        <div className="rv-treehead"><span className="rv-lbl rv-ink">{item.kind === 'loc' ? 'Se activa si…' : item.kind === 'sig' ? (tree.children?.length ? 'Lo deduce el sistema de' : 'Lo marca el médico al registrar') : 'Se cumple cuando'}</span>{traces && <span className="rv-mono rv-mu">con {exName ?? 'el caso'}</span>}</div>
         <Tree n={tree} traced={!!shown} onJump={onJump} />
         {r.forEach === 'side' && item.kind === 'loc' && <p className="rv-mu rv-small">Se evalúa por separado para cada lado; «del lado estudiado» es ese lado.</p>}
-      </div>
+      </div>}
       {blocks}{used}
       {quote && <details className="rv-quote"><summary>Texto que ve el médico</summary><p>{quote}</p></details>}
       </div>
