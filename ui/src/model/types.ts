@@ -23,7 +23,7 @@ export interface Pending {
 export interface ExamState {
   entries: Record<string, Entry>
   pending: Pending[]
-  /** Fragments of dictated / photographed text that produced nothing (shown, non-blocking). */
+  /** Fragments of dictated text that produced nothing (shown, non-blocking). */
   unparsed: { src: Source; text: string }[]
   /** Original texts, kept folded in the review panel. */
   sources: { src: Source; text: string }[]

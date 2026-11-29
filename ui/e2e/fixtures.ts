@@ -108,7 +108,7 @@ export const progress = (page: Page) => page.locator('.nl-actionbar-info, .nl-si
 /** Where the result card lives: the mobile result screen or the desktop side column. */
 export const resultRoot = (page: Page) => page.locator('.nl-result-screen, .nl-col-side .nl-side-scroll')
 export const resultCard = (page: Page) => resultRoot(page).locator('.nl-result')
-/** «Dictar», «Foto de notas», «Casos de ejemplo»: input bar on phones, header buttons on desktop. */
+/** «Dictar», «Casos de ejemplo»: input bar on phones, header buttons on desktop. */
 export const inputBtn = (page: Page, name: string) => page.locator('.nl-input-btn, .nl-header-actions .nl-btn').filter({ hasText: name })
 export const sheetClose = (page: Page) => page.locator('.nl-sheet-head [aria-label="Cerrar"]')
 

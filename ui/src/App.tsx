@@ -1,4 +1,4 @@
-import { BookOpen, Camera, ChevronLeft, Ellipsis, ListChecks, Mic } from 'lucide-react'
+import { BookOpen, ChevronLeft, Ellipsis, ListChecks, Mic } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { SECTIONS } from './catalog/catalog'
 import type { Locale } from './catalog/types'
@@ -11,7 +11,7 @@ import { abnormalCount, initialState } from './model/defaults'
 import { ux, uxn } from './i18n/ux'
 import { validateExam } from './model/validate'
 import { runEngine } from './engine/run'
-import { PhotoCapture, VoiceCapture } from './components/Capture'
+import { VoiceCapture } from './components/Capture'
 import { FinalCheck } from './components/FinalCheck'
 import { NATURES, ResultCard } from './components/Result'
 import { mapHighlight } from './result/highlight'
@@ -20,7 +20,7 @@ import { SectionView } from './components/Section'
 import { Sheet } from './components/Sheet'
 import { ViewerPanel } from './components/Viewer'
 
-type Panel = null | 'voice' | 'photo' | 'review' | 'final' | 'examples'
+type Panel = null | 'voice' | 'review' | 'final' | 'examples'
 const useDesktop = () => {
   const q = '(min-width: 1100px)'
   const [d, setD] = useState(() => typeof matchMedia !== 'undefined' && matchMedia(q).matches)
@@ -103,7 +103,6 @@ export function App() {
         {desktop && <>
           <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('examples')}><BookOpen size={18} aria-hidden="true" />{ux('examples.button', l)}</button>
           <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('voice')}><Mic size={18} aria-hidden="true" />{t('input.voice')}</button>
-          <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('photo')}><Camera size={18} aria-hidden="true" />{t('input.photo')}</button>
         </>}
         <span className="nl-menu">
           <button type="button" className="nl-icon-btn" aria-label={t('app.menu')} aria-expanded={menu} onClick={() => setMenu((m) => !m)}><Ellipsis size={22} /></button>
@@ -121,7 +120,6 @@ export function App() {
   const inputBar = (
     <div className="nl-inputs" role="group" aria-label={t('input.title')}>
       <button type="button" className="nl-input-btn" onClick={() => setPanel('voice')}><Mic size={22} aria-hidden="true" />{t('input.voice')}</button>
-      <button type="button" className="nl-input-btn" onClick={() => setPanel('photo')}><Camera size={22} aria-hidden="true" />{t('input.photo')}</button>
       <button type="button" className="nl-input-btn" onClick={() => setPanel('examples')}><BookOpen size={22} aria-hidden="true" />{ux('examples.button', l)}</button>
     </div>
   )
@@ -227,11 +225,6 @@ export function App() {
                 </li>
               ))}
             </ul>
-          </Sheet>
-        )}
-        {panel === 'photo' && (
-          <Sheet title={t('photo.title')} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
-            <PhotoCapture onDone={() => setPanel('review')} />
           </Sheet>
         )}
         {panel === 'final' && (

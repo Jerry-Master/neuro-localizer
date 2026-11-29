@@ -99,7 +99,7 @@ export function abnormalItems(entries: Record<string, Entry>, sectionId?: string
   return out.sort((a, b) => (order.get(a.fl)! - order.get(b.fl)!) || (a.side === 'R' ? -1 : 1))
 }
 
-/** Abnormal findings the doctor (or voice / photo) marked; derived default summaries do not count. */
+/** Abnormal findings the doctor (or voice) marked; derived default summaries do not count. */
 export const abnormalCount = (entries: Record<string, Entry>) => abnormalItems(entries).filter((x) => x.src !== 'default').length
 
 // ---------- one-line clinical summary ----------

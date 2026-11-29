@@ -1,21 +1,31 @@
-// Deterministic extraction of exam findings from free text (dictation or OCR).
+// Deterministic extraction of exam findings from free text (dictation or typed notes).
 // Dictionary + rules only (docs/abbreviations-draft.json v0.2, docs/medical-review.md §A–§C). No LLM, no guessing:
 //  - everything extracted is proposed as "sin confirmar";
 //  - level-A ambiguities are never auto-resolved; level-B context rules only ORDER the options (never preselect);
 //  - missing side / grade / scope → a question for the doctor.
 import dict from '../../../docs/abbreviations-draft.json'
-import { DTR_DEFAULT, LOWER_DEFAULT, MRC, MUSCLES, UPPER_DEFAULT } from '../catalog/catalog'
+import { DTR_DEFAULT, LOWER_DEFAULT, lookupLeaf, MRC, MUSCLES, UPPER_DEFAULT } from '../catalog/catalog'
 import type { Txt, Value } from '../catalog/types'
 import { t } from '../catalog/values'
-import { findingText } from '../model/format'
+import { findingText, valueState } from '../model/format'
 import type { Patch, Pending, PendingOption } from '../model/types'
 import { segments, stripAccents, type Seg } from './normalize'
+import { ALERT, catalogRule, probe, specialRules } from './catalogRules'
+import { correctText, type Correction } from './correct'
+import { deniesClause, negatedBefore } from './negation'
+import { splitDictation } from './split'
 
 export type Side = 'L' | 'R'
 export type SideInfo = { sides?: Side[]; limb?: 'upper' | 'lower'; ambiguousMII?: boolean }
 export interface Finding extends Patch { raw: string }
 export type Question = Omit<Pending, 'id' | 'src'>
-export interface ParseOutput { findings: Finding[]; pending: Question[]; unparsed: string[] }
+export interface ParseOutput {
+  findings: Finding[]; pending: Question[]; unparsed: string[]
+  /** Words rewritten by the tolerant spelling layer, shown to the doctor. */
+  corrections?: Correction[]
+  /** Clauses the rules could not turn into anything selectable: candidates for the language model. */
+  unresolved?: string[]
+}
 
 // ---------- dictionary notes for "a revisar" ----------
 type DictEntry = { abbr: string; expansion?: string; alt_expansion?: string[] }
@@ -165,8 +175,10 @@ const pupils: Rule = (s, si, o) => {
     }
     hit = true
   }
-  if (/\bmidriasis\b|\bmydria/.test(s.low)) { o.sided((sd) => [{ ptr: `/cranial_nerves/pupils/size/${sd}`, v: 'mydriatic' }], si, s.raw, t('Midriasis', 'Mydriasis')); hit = true }
-  if (/\bmiosis\b|\bmiotic/.test(s.low)) { o.sided((sd) => [{ ptr: `/cranial_nerves/pupils/size/${sd}`, v: 'miotic' }], si, s.raw, t('Miosis', 'Miosis')); hit = true }
+  const deniedPupil = negatedBefore(s.low, /\b(midriasis|miosis|mydria\w*|miotic\w*)/)
+  if (deniedPupil) { o.ask(s.raw, t('Alteración pupilar negada: revisa el tamaño en el formulario', 'Pupil abnormality denied: check the size in the form'), []); hit = true }
+  if (!deniedPupil && (/\bmidriasis\b|\bmydria/.test(s.low) || (/\bpupila/.test(s.low) && /(?<!no )\bdilatada/.test(s.low)))) { o.sided((sd) => [{ ptr: `/cranial_nerves/pupils/size/${sd}`, v: 'mydriatic' }], si, s.raw, t('Midriasis', 'Mydriasis')); hit = true }
+  if (!deniedPupil && /\bmiosis\b|\bmiotic/.test(s.low)) { o.sided((sd) => [{ ptr: `/cranial_nerves/pupils/size/${sd}`, v: 'miotic' }], si, s.raw, t('Miosis', 'Miosis')); hit = true }
   if (/\barreactiva|\bno reactiva|\bnonreactive|\bfixed pupil/.test(s.low)) { o.sided((sd) => [{ ptr: `/cranial_nerves/pupils/light_reaction/${sd}`, v: 'nonreactive' }], si, s.raw, t('Pupila arreactiva', 'Non-reactive pupil')); hit = true }
   if (/\bptosis\b/.test(s.low)) {
     if (NEG.test(s.low)) o.sided((sd) => [{ ptr: `/cranial_nerves/eyelids/ptosis/${sd}`, v: 'none' }], si.sides ? si : { sides: ['R', 'L'] }, s.raw, t('Ptosis', 'Ptosis'))
@@ -195,7 +207,7 @@ const eom: Rule = (s, si, o) => {
       o.add('/cranial_nerves/eom/nystagmus/present', 'present', s.raw)
       if (/horizontal(?![- ]?rotatori)/.test(s.low)) o.add('/cranial_nerves/eom/nystagmus/type', 'horizontal', s.raw)
       else if (/rotatori|torsional/.test(s.low) && /horizontal/.test(s.low)) o.add('/cranial_nerves/eom/nystagmus/type', 'horizontal_torsional', s.raw)
-      const fp = s.low.match(/fase rapida (hacia (la )?)?(derecha|izquierda)|beating (right|left)/)
+      const fp = s.low.match(/fase rapida ((hacia |a )(la )?)?(derecha|izquierda)|beating (right|left)/)
       if (fp) o.add('/cranial_nerves/eom/nystagmus/fast_phase', /derecha|right/.test(fp[0]) ? 'R' : 'L', s.raw)
     }
     hit = true
@@ -207,7 +219,10 @@ const eom: Rule = (s, si, o) => {
   }
   const dev = s.low.match(/desviacion (oculocefalica|conjugada)( de la mirada)?( hacia (la )?)?(derecha|izquierda)|gaze deviation (to the )?(right|left)/)
   if (dev) { o.add('/cranial_nerves/eom/gaze_deviation', /derecha|right/.test(dev[0]) ? 'R' : 'L', s.raw); hit = true }
-  if (/\bino\b|internuclear/.test(s.low)) {
+  if (/\bino\b|internuclear/.test(s.low) && (/\bausente\b/.test(s.low) || negatedBefore(s.low, /\b(ino\b|oftalmoplejia|internuclear)/))) {
+    o.sided((sd) => [{ ptr: `/cranial_nerves/eom/ino/${sd}`, v: 'absent' }], si.sides ? si : { sides: ['R', 'L'] }, s.raw, t('Oftalmoplejía internuclear ausente', 'No INO'))
+    hit = true
+  } else if (/\bino\b|internuclear/.test(s.low)) {
     o.ask(s.raw, t('Oftalmoplejía internuclear: ¿qué ojo no aduce?', 'Internuclear ophthalmoplegia: which eye fails to adduct?'),
       SIDE_OPTS.map((so) => ({ label: so.label, patch: so.sides.map((sd) => ({ ptr: `/cranial_nerves/eom/ino/${sd}`, v: 'present' })) })))
     hit = true
@@ -249,6 +264,7 @@ const facial: Rule = (s, si, o) => {
   const central = /\bpfc\b|(paralisis|paresia) facial central|central facial/.test(s.low)
   const periph = /\bpfp\b|(paralisis|paresia) facial periferica|peripheral facial|bell/.test(s.low)
   if (!central && !periph) return false
+  if (negatedBefore(s.low, /\b(pfc|pfp|paralisis|paresia|central facial|peripheral facial|bell)/)) { o.ask(s.raw, t('Parálisis facial negada: revisa el apartado VII', 'Facial palsy denied: check section VII'), []); return true }
   const sides = si.sides ?? undefined
   const mk = (sd: Side, kind: 'central' | 'periph'): Patch[] => kind === 'central'
     ? [{ ptr: `/cranial_nerves/VII/lower_face/${sd}`, v: 'weak' }, { ptr: `/cranial_nerves/VII/forehead/${sd}`, v: 'normal' }, { ptr: `/cranial_nerves/VII/eye_closure/${sd}`, v: 'normal' }]
@@ -267,6 +283,7 @@ const fields: Rule = (s, si, o) => {
   if (/\b(campos visuales|campimetria|cv por confrontacion|visual fields|vfftc)\b/.test(s.low) && NORMALWORD.test(s.low) && !hemi && !quad) {
     o.add('/cranial_nerves/II/visual_fields/pattern', 'full', s.raw); return true
   }
+  if ((hemi || quad) && negatedBefore(s.low, /\b(hemianop|cuadrantanop|quadrantanop|homonymous|superior|inferior)/)) { o.ask(s.raw, t('Defecto campimétrico negado: confirma los campos visuales', 'Field defect denied: confirm the visual fields'), [{ label: t('Campos normales', 'Full fields'), patch: [{ ptr: '/cranial_nerves/II/visual_fields/pattern', v: 'full' }] }]); return true }
   if (hemi || quad) {
     const pattern = hemi ? 'homonymous_hemianopia' : /superior/.test(quad![0]) ? 'homonymous_superior_quadrantanopia' : 'homonymous_inferior_quadrantanopia'
     const hf = si.sides?.length === 1 ? si.sides[0] : undefined
@@ -303,6 +320,7 @@ const strength: Rule = (s, si, o) => {
   const plegia = /\b(hemi|para|tetra|cuadri|mono)?(plejia|pleji\w*|plegia)\b/.test(low)
   const paresis = /\b(hemi|para|tetra|cuadri|mono)?(paresia|paresis)\b|\bhmp\b|\bfaciobraquiocrural\b/.test(low)
   if (!topic && !plegia && !paresis) return false
+  if ((plegia || paresis) && negatedBefore(low, /\b\w*(plejia|plegia|paresia|paresis)\b/)) { o.ask(s.raw, t('Paresia negada: no se registra ningún grado automáticamente', 'Weakness denied: no grade is recorded automatically'), []); return true }
   if (RANGE_STRENGTH.test(low) && topic) { o.ask(s.raw, t('Fuerza expresada como rango: indica el grado en el formulario', 'Strength given as a range: record the grade in the form'), []); return true }
   const g = mrcGrade(low)
   const muscles = MUSCLE_LEX.filter(([re]) => re.test(low)).map(([, id]) => id)
@@ -360,6 +378,7 @@ function dtrGrade(low: string): { v?: string; ask?: Txt; choices?: string[] } | 
   }
   const np = low.match(/\b([0-4])\s*\+/)
   if (np) return { v: np[1] === '0' ? '0' : `${np[1]}+` }
+  if (/\bmuy (viv[oa]s?|exaltad[oa]s?)\b|\bvery brisk\b/.test(low)) return { v: '4+' }
   if (/\b(exaltad[oa]s?|hiperreflexi\w*|hiperactiv[oa]s?|aumentad[oa]s?|policineticos|polocineticos|hyperreflexi\w*|hyperactive|increased)\b/.test(low)) return { ask: t('«Exaltados»: indica si son 3+ o 4+', '“Brisk/exaggerated”: choose 3+ or 4+'), choices: ['3+', '4+'] }
   if (/\b(abolid[oa]s?|ausentes?|arreflexi\w*|areflexi\w*|absent)\b/.test(low)) return { v: '0' }
   if (/\b(hipoactiv[oa]s?|disminuid[oa]s?|hiporreflexi\w*|hyporeflexi\w*|diminished|reduced)\b/.test(low)) return { v: '1+' }
@@ -378,6 +397,8 @@ const reflexes: Rule = (s, si, o) => {
   if (/\brmp\b/.test(low) && !named.length && !/\+|vivos|abolid/.test(low)) { o.ask(s.raw, t('«RMP»: abreviatura ambigua', '“RMP”: ambiguous abbreviation'), [], meanings('RMP')); return true }
   if (/\brmt\b/.test(low)) { o.ask(s.raw, t('«RMT»: abreviatura no confirmada', '“RMT”: unconfirmed abbreviation'), [], meanings('RMT')); return true }
   if (si.ambiguousMII) { o.ask(s.raw, t('«MII»: ¿miembro inferior izquierdo o ambos miembros inferiores?', '“MII”: left lower limb or both lower limbs?'), [], meanings('MII')); return true }
+  // Reflexes listed under «Más» (and the superficial / frontal ones) belong to the catalog layer.
+  if (!named.length && /\b(flexor de los dedos|aductor|isquiotibial medial|tibial posterior|cremasteric\w*|anal|abdominal\w*|cutaneoabdominal\w*|bulbocavernoso|prension|palmomentonian\w*|hociqueo|succion|glabelar|corneal|nauseoso|fotomotor|consensual|acomodacion)\b/.test(low)) return false
   const g = dtrGrade(low)
   if (!g) return false
   if (jaw && !named.length) {
@@ -416,14 +437,17 @@ const plantar: Rule = (s, si, o) => {
   if (!rcp && !plantarWord && !bab) return false
   const ptrs = (sd: Side) => `/reflexes/plantar/${sd}/response`
   let value: string | undefined; let ask: { q: Txt; vals: { v: string; inferred?: boolean }[] } | undefined
-  if (/\bflexor(es)?\b|\ben flexion\b|\bdowngoing\b/.test(low)) value = 'flexor'
+  if (/\b(no|sin)\s+(es\s+|son\s+|respuesta\s+)?(extensor|flexor|upgoing|downgoing)/.test(low)) ask = { q: t('Respuesta plantar negada: elige la respuesta observada', 'Negated plantar response: choose what was observed'), vals: [{ v: 'flexor' }, { v: 'extensor' }, { v: 'mute' }] }
+  else if (/\bflexor(es)?\b|\ben flexion\b|\bdowngoing\b/.test(low)) value = 'flexor'
   else if (/\bextensor(es)?\b|\ben extension\b|\bupgoing\b/.test(low)) value = 'extensor'
   else if (/\bindiferentes?\b/.test(low)) ask = { q: t('Plantar «indiferente»: ¿mudo o equívoco?', 'Plantar “indifferent”: mute or equivocal?'), vals: [{ v: 'mute' }, { v: 'equivocal' }] }
   else if (/\b(mud[oa]s?|mute|sin respuesta)\b/.test(low)) value = 'mute'
   else if (/\bno (obtenible|valorable|explorable)\b|\bnot obtainable\b/.test(low)) value = 'not_obtainable'
+  else if (/\bequivoc[oa]s?\b/.test(low) && !bab) value = 'equivocal'
   else if (bab) {
     if (/±|\bdudos[oa]\b|\bequivoc/.test(low)) ask = { q: t('Babinski dudoso: elige la respuesta', 'Equivocal Babinski: choose the response'), vals: [{ v: 'equivocal' }, { v: 'mute' }] }
     else if (/\b(negativ[oa]|ausente)\b|\(-\)|babinsk[iy]\s*-|bab\s*-/.test(low)) ask = { q: t('«Babinski negativo» = no extensor: ¿flexor o mudo?', '“Negative Babinski” = not extensor: flexor or mute?'), vals: [{ v: 'flexor', inferred: true }, { v: 'mute' }] }
+    else if (negatedBefore(low, /\b(signo de )?(babinsk[iy]|bab)\b/) || /\bno\s+(es\s+)?(positiv|presente)/.test(low)) ask = { q: t('«Sin Babinski» = no extensor: ¿flexor o mudo?', '“No Babinski” = not extensor: flexor or mute?'), vals: [{ v: 'flexor', inferred: true }, { v: 'mute' }] }
     else value = 'extensor'
   } else if (rcp && /(?:^|\s)[+-](?:\s|$)|\([+-]\)/.test(low)) {
     ask = { q: t('«RCP +/−» sin flexor/extensor: elige la respuesta plantar', '“RCP +/−” without flexor/extensor: choose the plantar response'), vals: [{ v: 'flexor' }, { v: 'extensor' }, { v: 'mute' }, { v: 'equivocal' }] }
@@ -478,6 +502,7 @@ const clonus: Rule = (s, si, o) => {
 
 const romberg: Rule = (s, _si, o) => {
   if (!/\bromberg\b/.test(s.low)) return false
+  if (/\bno se (mantiene|tiene) (en pie|de pie)\b|\bunable to stand\b/.test(s.low)) { o.add('/gait/romberg/result', 'unable_to_stand', s.raw); return true }
   if (/±|\bsensibilizad\w*|\bdudoso\b/.test(s.low)) { o.ask(s.raw, t('Romberg dudoso o sensibilizado: elige el resultado', 'Equivocal Romberg: choose the result'), (['negative', 'positive'] as const).map((v) => ({ patch: [{ ptr: '/gait/romberg/result', v }] }))); return true }
   const pos = /\bromberg\s*(\+|\(\+\)|positiv\w*|presente)/.test(s.low) || (POS.test(s.low) && !NEG.test(s.low))
   const neg = /\bromberg\s*(-|\(-\)|negativ\w*|ausente)/.test(s.low) || NEG.test(s.low)
@@ -547,7 +572,8 @@ const gait: Rule = (s, si, o) => {
       [/\bapraxi\w*|\bmagnetic\w*/, 'apraxic_frontal'],
     ]
     const found = map.find(([re]) => re.test(low))
-    if (found) o.add('/gait/pattern', found[1], s.raw)
+    if (found && negatedBefore(low.replace(/^.*?\b(marcha|deambulacion|gait)\b/, ''), found[0]) && found[1] !== 'unable') o.ask(s.raw, t('Patrón de marcha negado: elige el patrón observado', 'Gait pattern denied: choose what was observed'), [{ patch: [{ ptr: '/gait/pattern', v: 'normal' }] }])
+    else if (found) o.add('/gait/pattern', found[1], s.raw)
     else if (/\batax\w*/.test(low)) o.ask(s.raw, t('Marcha atáxica: ¿cerebelosa o sensitiva?', 'Ataxic gait: cerebellar or sensory?'), (['cerebellar_ataxic', 'sensory_ataxic'] as const).map((v) => ({ patch: [{ ptr: '/gait/pattern', v }] })))
     else if (/\bespastic\w*|\bspastic\b/.test(low)) o.ask(s.raw, t('Marcha espástica: elige el patrón', 'Spastic gait: choose the pattern'), (['spastic_paraparetic', 'spastic_scissoring', 'hemiparetic'] as const).map((v) => ({ patch: [{ ptr: '/gait/pattern', v }] })))
     else if (NORMALWORD.test(low)) o.add('/gait/pattern', 'normal', s.raw)
@@ -604,8 +630,9 @@ const speech: Rule = (s, _si, o) => {
     [/transcortical mixta|mixed transcortical/, 'mixed_transcortical'],
   ]
   const a = aph.find(([re]) => re.test(low))
-  if (a) { o.add('/mental_status/language/aphasia_type', a[1], s.raw); hit = true }
-  else if (/\b(sin afasia|no afasia|no aphasia|lenguaje (normal|conservado|sin alteraciones))\b/.test(low)) { o.add('/mental_status/language/aphasia_type', 'none', s.raw); hit = true }
+  if (a && negatedBefore(low, a[0])) { o.ask(s.raw, t('Afasia negada: confirma el lenguaje', 'Aphasia denied: confirm language'), [{ patch: [{ ptr: '/mental_status/language/aphasia_type', v: 'none' }] }]); hit = true }
+  else if (a) { o.add('/mental_status/language/aphasia_type', a[1], s.raw); hit = true }
+  else if (negatedBefore(low, /\b(afasi|aphasi)/) || /\b(sin afasia|no afasia|no aphasia|lenguaje (normal|conservado|sin alteraciones))\b/.test(low)) { o.add('/mental_status/language/aphasia_type', 'none', s.raw); hit = true }
   else if (/\bafasi\w*|\baphasi\w*/.test(low)) { o.ask(s.raw, t('Afasia: indica el tipo y las funciones en el formulario', 'Aphasia: record the type and functions in the form'), []); hit = true }
   return hit
 }
@@ -613,6 +640,10 @@ const speech: Rule = (s, _si, o) => {
 const DERM = /\b([CTLSD])\s?(\d{1,2})\b/g
 const sensory: Rule = (s, si, o) => {
   const low = s.low
+  if (negatedBefore(low, /\b(hemihipoestesi|hemianestesi|hipoestesi|anestesi|parestesi|hiperestesi|nivel sensitivo|alteracion(es)? (de la )?sensibilidad|deficit sensitivo)/)) {
+    o.ask(s.raw, t('Alteración sensitiva negada: revisa el apartado de sensibilidad', 'Sensory change denied: check the sensation section'), [])
+    return true
+  }
   if (/\bhemihipoestesi\w*|\bhemianestesi\w*|\bhemihypo?esthesi\w*/.test(low)) {
     const value = /anestesi/.test(low) ? 'anesthesia' : 'hypo'
     const sides = si.sides?.length === 1 ? si.sides[0] : undefined
@@ -692,11 +723,94 @@ const RULES: Rule[] = [orientation, gcs, nihss, pupils, eom, cranialGlobal, faci
 // Topic words used to decide whether a comma-separated piece starts a new clause or continues the previous one.
 const TOPIC = /\b(fuerza|fza|balance|mrc|strength|power|rots?|dtrs?|reflej\w*|reflex\w*|rcp|plantar\w*|babinsk\w*|hoffman+|chaddock|clon\w*|romberg|dedo|talon|dismetri\w*|marcha|gait|tandem|rigidez|kernig|brudzinsk\w*|disartri\w*|afasi\w*|sensibilidad|hipoestesi\w*|nivel|pupilas|picnr|perrla|moe|eomi|nista\w*|ptosis|pares|ppcc|pc|glasgow|gcs|nihss|o&a|a&o|coc|facial|pfc|pfp|campos|hemianop\w*|hh[di]?|diplopi\w*|ino|fo|av)\b|\b[0-5][+-]?\/5\b/
 
+const touched = (o: Out) => [...o.findings.map((f) => f.ptr), ...o.pending.flatMap((q) => q.options.flatMap((x) => x.patch.map((p) => p.ptr)))]
+const template = (ptr: string) => ptr.replace(/\/(L|R)(?=\/|$)/, '/{S}')
+const merge = (into: Out, from: Out) => { into.findings.push(...from.findings); into.pending.push(...from.pending) }
+
+/** Order: catalog-only fields → clinical shorthand rules → catalog fallback → ambiguous abbreviations. */
+/** Safety net for every rule: a denied clause can never write an abnormal value on its own. */
+function guardDenial(seg: Seg, out: Out) {
+  if (!deniesClause(seg.low)) return
+  const denied: Finding[] = []
+  out.findings = out.findings.filter((f) => {
+    const fl = lookupLeaf(f.ptr)?.ref.field
+    const state = fl ? valueState(fl, f.v) : undefined
+    if (state !== 'mild' && state !== 'severe') return true
+    denied.push(f); return false
+  })
+  if (!denied.length) return
+  const normals = denied.flatMap((f) => { const n = lookupLeaf(f.ptr)?.ref.field.normal; return n === undefined ? [] : [{ ptr: f.ptr, v: n }] })
+  out.ask(seg.raw, t('Frase negada: confirma qué quieres registrar', 'Negated sentence: confirm what to record'), [
+    ...(normals.length === denied.length ? [{ patch: normals }] : []),
+    { patch: denied.map((f) => ({ ptr: f.ptr, v: f.v })) },
+  ])
+}
+
+function parseClause(clause: Seg, o: Out): boolean {
+  const own = new Out()
+  const hit = parseWithAlert(clause, own)
+  guardDenial(clause, own)
+  merge(o, own)
+  return hit
+}
+function parseWithAlert(seg: Seg, o: Out): boolean {
+  const alert = ALERT.test(seg.low) && !/\bno (esta )?(alerta|consciente|vigil)/.test(seg.low)
+  if (alert) o.add('/mental_status/consciousness', 'alert', seg.raw)
+  return parseRest(seg, o) || alert
+}
+function parseRest(seg: Seg, o: Out): boolean {
+  const special = new Out()
+  if (specialRules(seg.raw, seg.low, special)) { merge(o, special); return true }
+  const si = sideInfo(seg)
+  const hand = new Out()
+  let handHit = false
+  for (const r of RULES) handHit = r(seg, si, hand) || handHit
+  const cat = new Out()
+  const guess = probe(seg.low)
+  const catHit = !!guess && catalogRule(seg.raw, seg.low, cat)
+  if (catHit) {
+    const selectable = touched(hand)
+    // The catalog wins when the shorthand rules found nothing selectable, or when the clause names (with two or more
+    // words) a form field that they did not touch at all («reflejo corneal» is not a tendon reflex).
+    if (!handHit || !selectable.length || (guess!.words >= 2 && !selectable.some((p) => template(p) === guess!.ptr))) { merge(o, cat); return true }
+  }
+  if (handHit) { merge(o, hand); return true }
+  if (ambiguous(seg, si, o)) return true
+  return false
+}
+
 /** Parses free text into proposed findings and questions. Pure and deterministic. */
+const readingOf = (raw: string) => {
+  const o = new Out()
+  const fold = stripAccents(raw)
+  const hit = parseClause({ raw, fold, low: fold.toLowerCase() }, o)
+  return { hit, key: JSON.stringify([o.findings.map((f) => [f.ptr, f.v]), o.pending.map((q) => q.options.map((x) => x.patch))]), empty: !o.findings.length && !o.pending.length }
+}
+
+/** Words after the last thing the rules understood. Nothing said may vanish: such a tail is listed as unread. */
+export function unreadTail(raw: string): string | null {
+  const words = raw.split(/\s+/).filter(Boolean)
+  if (words.length < 6) return null
+  const whole = readingOf(raw)
+  if (whole.empty) return null
+  for (let n = 2; n <= words.length - 4; n++) {
+    if (readingOf(words.slice(0, n).join(' ')).key !== whole.key) continue
+    // Skip the words that still belong to the read part (sides, values, units) before judging the rest.
+    let from = n
+    while (from < words.length && TAIL_FILLER.test(stripAccents(words[from]).toLowerCase().replace(/[.,;:]/g, ''))) from++
+    const tail = words.slice(from)
+    return tail.length >= 4 && tail.filter((w) => w.length > 3).length >= 2 && readingOf(tail.join(' ')).empty ? tail.join(' ') : null
+  }
+  return null
+}
+const TAIL_FILLER = /^(?:y|e|o|de|del|en|el|la|los|las|a|al|con|derech[oa]s?|izquierd[oa]s?|bilateral(?:es|mente)?|lado|ambos|ambas|normal(?:es)?|presentes?|ausentes?|positiv[oa]s?|negativ[oa]s?)$/
+
 export function parseText(text: string): ParseOutput {
   const o = new Out()
   const unparsed: string[] = []
-  for (const sentence of segments(text)) {
+  const unresolved: string[] = []
+  const fixed = correctText(text)
+  for (const sentence of segments(fixed.text)) {
     // Commas: a piece without its own topic continues the previous one ("bíceps, tríceps y deltoides derechos 4/5").
     const pieces: string[] = []
     for (const piece of sentence.raw.split(/,(?!\s*\d\s*\/)/)) {
@@ -704,17 +818,20 @@ export function parseText(text: string): ParseOutput {
       if (pieces.length && !TOPIC.test(low)) pieces[pieces.length - 1] += ',' + piece
       else pieces.push(piece.trim())
     }
-    for (const raw of pieces) {
+    for (const raw of pieces.flatMap(splitDictation)) {
       const fold = stripAccents(raw)
       const seg: Seg = { raw: raw.trim(), fold, low: fold.toLowerCase() }
       if (!seg.raw) continue
-      const si = sideInfo(seg)
-      let hit = false
-      for (const r of RULES) hit = r(seg, si, o) || hit
-      if (!hit) hit = ambiguous(seg, si, o)
-      if (!hit && /[a-z]{3,}/i.test(seg.raw)) unparsed.push(seg.raw)
+      const hit = parseClause(seg, o)
+      if (!hit && /[a-z]{3,}/i.test(seg.raw)) { unparsed.push(seg.raw); unresolved.push(seg.raw) }
+      else {
+        const tail = unreadTail(seg.raw)
+        // A tail of a denied sentence is shown but not sent to the model: on its own it would lose the «no».
+        if (tail) { unparsed.push(tail); if (!deniesClause(seg.low)) unresolved.push(tail) }
+      }
     }
   }
+  for (const q of o.pending) if (!q.options.length && !unresolved.includes(q.raw)) unresolved.push(q.raw)
   // De-duplicate identical findings (same pointer, same value).
   const seen = new Set<string>()
   const findings = o.findings.filter((f) => { const k = `${f.ptr}=${JSON.stringify(f.v)}`; if (seen.has(k)) return false; seen.add(k); return true })
@@ -726,5 +843,5 @@ export function parseText(text: string): ParseOutput {
     if (fs.length === 1) out.push(fs[0])
     else o.ask(fs.map((f) => f.raw).join(' / '), t('El texto da dos valores distintos: elige uno', 'The text gives two different values: choose one'), fs.map((f) => ({ patch: [{ ptr, v: f.v }] })))
   }
-  return { findings: out, pending: o.pending, unparsed }
+  return { findings: out, pending: o.pending, unparsed, corrections: fixed.corrections, unresolved }
 }

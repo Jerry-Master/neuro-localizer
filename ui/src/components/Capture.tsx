@@ -1,8 +1,7 @@
-import { Camera, Mic, Square } from 'lucide-react'
+import { Mic, Square } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useApp, useT } from '../app/ctx'
 import { parseText } from '../parse/parser'
-import { defaultOcr, OCR_LOW_CONFIDENCE, type OcrProvider } from '../providers/ocr'
 import { defaultStt, type SttProvider, type SttSession } from '../providers/stt'
 import type { Source } from '../model/types'
 
@@ -55,64 +54,6 @@ export function VoiceCapture({ onDone, stt = defaultStt, initialText = '' }: { o
       </label>
       <button type="button" className="nl-btn nl-btn-primary nl-block" disabled={!text.trim() || listening}
         onClick={() => { imp('voice', text); onDone() }}>{t('voice.process')}</button>
-    </div>
-  )
-}
-
-export function PhotoCapture({ onDone, ocr = defaultOcr }: { onDone: () => void; ocr?: OcrProvider }) {
-  const { l } = useApp()
-  const { t } = useT()
-  const imp = useImport()
-  const [busy, setBusy] = useState(false)
-  const [progress, setProgress] = useState(0)
-  const [text, setText] = useState('')
-  const [low, setLow] = useState(false)
-  const [failed, setFailed] = useState(false)
-  const [preview, setPreview] = useState<string | null>(null)
-  const [reader, setReader] = useState<'preparing' | 'ready' | 'failed'>(ocr.prepare ? 'preparing' : 'ready')
-  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview) }, [preview])
-  // Warm up the text reader in the background as soon as «Foto de notas» opens.
-  useEffect(() => {
-    let alive = true
-    ocr.prepare?.(l).then(() => alive && setReader('ready'), (e) => { console.error('[NeuroUI] OCR prepare', e); if (alive) setReader('failed') })
-    return () => { alive = false }
-  }, [ocr, l])
-  const onFile = async (f: File | undefined) => {
-    if (!f) return
-    setFailed(false); setLow(false); setBusy(true); setProgress(0)
-    setPreview(URL.createObjectURL(f))
-    try {
-      const r = await ocr.recognize(f, l, setProgress)
-      setText(r.text.trim()); setLow(r.confidence < OCR_LOW_CONFIDENCE)
-    } catch (e) {
-      console.error('[NeuroUI] OCR', e); setFailed(true)
-    } finally { setBusy(false) }
-  }
-  return (
-    <div className="nl-capture">
-      <p className="nl-muted">{t('photo.help')}</p>
-      <label className="nl-btn nl-btn-secondary nl-block nl-file">
-        <Camera size={20} aria-hidden="true" />{t('photo.take')}
-        <input type="file" accept="image/*" capture="environment" onChange={(e) => onFile(e.target.files?.[0])} />
-      </label>
-      {reader === 'preparing' && <p className="nl-progress" role="status"><span>{t('photo.preparing')}</span><span className="nl-bar nl-bar-indeterminate"><span /></span></p>}
-      {preview && <img className="nl-preview" src={preview} alt="" />}
-      {busy && (
-        <div className="nl-progress" role="status">
-          <span>{t('photo.reading')}</span>
-          <span className="nl-bar"><span style={{ width: `${Math.round(progress * 100)}%` }} /></span>
-        </div>
-      )}
-      {failed && <p className="nl-notice nl-notice-warn" role="alert">{t('photo.failed')}</p>}
-      {low && !busy && <p className="nl-notice nl-notice-warn" role="status">{t('photo.lowConfidence')}</p>}
-      {(text || (!busy && preview)) && (
-        <label className="nl-field">
-          <span className="nl-field-label">{t('photo.text')}</span>
-          <textarea className="nl-textarea" rows={6} value={text} onChange={(e) => setText(e.target.value)} />
-        </label>
-      )}
-      <button type="button" className="nl-btn nl-btn-primary nl-block" disabled={!text.trim() || busy}
-        onClick={() => { imp('ocr', text); onDone() }}>{t('photo.process')}</button>
     </div>
   )
 }

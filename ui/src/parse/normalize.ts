@@ -4,9 +4,11 @@
 const NUM_ES: Record<string, string> = { cero: '0', uno: '1', una: '1', dos: '2', tres: '3', cuatro: '4', cinco: '5' }
 const NUM_EN: Record<string, string> = { zero: '0', one: '1', two: '2', three: '3', four: '4', five: '5' }
 
+const NUM_BIG: Record<string, string> = { seis: '6', siete: '7', ocho: '8', nueve: '9', diez: '10', once: '11', doce: '12', trece: '13', catorce: '14', quince: '15' }
+
 export const stripAccents = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
-/** Normalizes OCR/dictation text into a canonical clinical shorthand, keeping case. */
+/** Normalizes dictation text into a canonical clinical shorthand, keeping case. */
 export function canonical(input: string): string {
   let s = input.normalize('NFC')
   s = s.replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[×✕]/g, 'x').replace(/[“”«»]/g, '"').replace(/\u00a0/g, ' ')
@@ -19,6 +21,16 @@ export function canonical(input: string): string {
   s = s.replace(/\b([0-5])\s+(m[aá]s|plus)\b/gi, '$1+').replace(/\b([0-5])\s+(menos|minus)\b/gi, '$1-')
   s = s.replace(/\b([0-5])([+-]?)\s*(sobre|de|out of)\s*5\b/gi, '$1$2/5')
   s = s.replace(/\b([1-4])\s*cruz(es)?\b/gi, (_m, n) => '+'.repeat(Number(n)))
+  s = s.replace(/\bN\.\s*(?=[a-záéíóú]{4,})/gi, 'nervio ')
+  // Spoken forms: «cuatro de cinco», «dos sobre cuatro», «Glasgow quince», «nivel de diez».
+  s = s.replace(/\b([0-5])([+-]?)\s*(?:sobre|de|out of)\s*cinco\b/gi, '$1$2/5')
+  s = s.replace(/\b([0-4])\s*(?:sobre|de|out of)\s*(?:4|cuatro)\b/gi, '$1/4')
+  s = s.replace(/\b(glasgow|gcs|nihss)(\s+(?:de\s+)?)(seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince)\b/gi, (_m, a, b, n) => `${a}${b}${NUM_BIG[n.toLowerCase()]}`)
+  // Spoken spinal segments: «C seis», «te diez», «ele cinco», «ese uno».
+  s = s.replace(/\b(ce|te|ele|ese|C|T|L|S)\s+(\d{1,2}|seis|siete|ocho|nueve|diez|once|doce)\b(?=.*)/g, (m, p, n) => {
+    const letter = ({ ce: 'C', te: 'T', ele: 'L', ese: 'S' } as Record<string, string>)[p] ?? p
+    return `${letter}${NUM_BIG[String(n).toLowerCase()] ?? n}`
+  })
   s = s.replace(/\bTh\s?(\d{1,2})\b/g, 'T$1')
   s = s.replace(/[ \t]+/g, ' ')
   return s

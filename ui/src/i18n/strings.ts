@@ -62,7 +62,6 @@ export const STRINGS = {
 
   'input.title': e('¿Cómo quieres anotar la exploración?', 'How do you want to record the examination?'),
   'input.voice': e('Dictar', 'Dictate'),
-  'input.photo': e('Foto de notas', 'Photo of notes'),
   'input.manual': e('Rellenar a mano', 'Fill in manually'),
 
   'voice.title': e('Dictar la exploración', 'Dictate the examination'),
@@ -75,16 +74,6 @@ export const STRINGS = {
   'voice.denied': e('No se puede acceder al micrófono. Actívalo en los ajustes del navegador o rellena la exploración manualmente.', 'The microphone cannot be accessed. Enable it in the browser settings or fill in the examination manually.'),
   'voice.process': e('Revisar lo dictado', 'Review dictation'),
 
-  'photo.title': e('Foto de las notas', 'Photo of the notes'),
-  'photo.help': e('Haz una foto nítida de la hoja, con buena luz. El texto se lee en este dispositivo; la imagen no sale de él.', 'Take a sharp photo of the sheet in good light. The text is read on this device; the image does not leave it.'),
-  'photo.take': e('Hacer foto o elegir imagen', 'Take photo or choose image'),
-  'photo.preparing': e('Preparando lector de texto…', 'Preparing text reader…'),
-  'photo.ready': e('Lector de texto listo', 'Text reader ready'),
-  'photo.reading': e('Leyendo el texto de la foto…', 'Reading the text in the photo…'),
-  'photo.text': e('Texto leído (puedes corregirlo)', 'Text read (you can correct it)'),
-  'photo.lowConfidence': e('No se lee bien este texto. Revísalo o corrígelo antes de continuar.', 'This text is hard to read. Check or correct it before continuing.'),
-  'photo.failed': e('No se ha podido leer la foto. Prueba con otra imagen o rellena la exploración manualmente.', 'The photo could not be read. Try another image or fill in the examination manually.'),
-  'photo.process': e('Revisar el texto', 'Review the text'),
 
   'review.title': e('Revisar y confirmar', 'Review and confirm'),
   'review.subtitle.one': e('1 pendiente de confirmar', '1 pending confirmation'),
@@ -120,7 +109,7 @@ export const STRINGS = {
   'final.unconfirmed': e('{name}: sin confirmar', '{name}: unconfirmed'),
   'final.question': e('Pregunta pendiente: {name}', 'Pending question: {name}'),
 
-  'copy.empty.findings': e('Aún no hay hallazgos. Empieza por voz, foto o manualmente.', 'No findings yet. Start by voice, photo or manually.'),
+  'copy.empty.findings': e('Aún no hay hallazgos. Empieza por voz o manualmente.', 'No findings yet. Start by voice or manually.'),
   'copy.empty.result': e('Completa la exploración y pulsa Localizar.', 'Complete the examination and press Localize.'),
   'copy.loading.localize': e('Localizando…', 'Localizing…'),
   'copy.error.engine': e('No se ha podido calcular la localización. Tus datos no se han perdido; inténtalo de nuevo.', 'The localization could not be calculated. Your data has not been lost; try again.'),
