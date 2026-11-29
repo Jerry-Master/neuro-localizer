@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, Download, FlaskConical } from 'lucide-react'
 import { DERIVE, DISCRIMINATORS, LOCALIZE, RULESET_VERSION, ENGINE_VERSION, RANK_RULE } from '../../../algo/src/index.ts'
-import { EXAMPLES } from '../app/examples'
+import { EXAMPLES, EXAMPLE_GROUPS } from '../app/examples'
 import { condToNode, globLabel, nodeText, templateText, type Node } from '../result/explain'
 import { loadRegistry, runTrace } from '../engine/run'
 import type { Locale } from '../catalog/types'
@@ -119,7 +119,7 @@ export function ReviewApp() {
         <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Estado"><option value="">Cualquier estado</option>{Object.entries(STATUS_ES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
         <label className="rv-check"><input type="checkbox" checked={showCoarse} onChange={(e) => setShowCoarse(e.target.checked)} />Incluir reglas aproximadas</label>
         <label className="rv-case"><FlaskConical size={16} aria-hidden="true" />Probar con un caso:
-          <select value={caseId} onChange={(e) => setCaseId(e.target.value)} aria-label="Caso de ejemplo"><option value="">— ninguno —</option>{EXAMPLES.map((e) => <option key={e.id} value={e.id}>{e.name?.es}</option>)}</select></label>
+          <select value={caseId} onChange={(e) => setCaseId(e.target.value)} aria-label="Caso de ejemplo"><option value="">— ninguno —</option>{EXAMPLE_GROUPS.map((g) => <optgroup key={g.id} label={g.es}>{g.items.map((e) => <option key={e.id} value={e.id}>{e.name?.es}</option>)}</optgroup>)}</select></label>
       </div>
       <main className="rv-list-wrap">
         <p className="rv-count">{rules.length} reglas{trace ? ` · ${rules.filter((r) => trace.some((t: any) => t.rule_id === r.id && t.fired)).length} se activan con el caso` : ''}</p>

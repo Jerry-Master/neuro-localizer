@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.3.0",
+  "schema_version": "0.4.0",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-cervical-myelopathy",
   "engine": {
-    "version": "0.3.0",
-    "ruleset_version": "0.3.0"
+    "version": "0.4.0",
+    "ruleset_version": "0.4.0"
   },
   "status": "localized",
   "derived_signs": [
@@ -105,10 +105,10 @@
           "findings": [
             "/sensory/overall/light_touch",
             "/sensory/overall/vibration",
-            "/sensory/regions/light_touch/C6/R",
             "/sensory/regions/light_touch/C6/L",
-            "/sensory/regions/light_touch/C7/R",
-            "/sensory/regions/light_touch/C7/L"
+            "/sensory/regions/light_touch/C6/R",
+            "/sensory/regions/light_touch/C7/L",
+            "/sensory/regions/light_touch/C7/R"
           ]
         }
       ],
@@ -410,10 +410,10 @@
         "/motor/groups/thumb_abduction/L",
         "/sensory/overall/light_touch",
         "/sensory/overall/vibration",
-        "/sensory/regions/light_touch/C6/R",
         "/sensory/regions/light_touch/C6/L",
-        "/sensory/regions/light_touch/C7/R",
-        "/sensory/regions/light_touch/C7/L"
+        "/sensory/regions/light_touch/C6/R",
+        "/sensory/regions/light_touch/C7/L",
+        "/sensory/regions/light_touch/C7/R"
       ],
       "rule_ids": [
         "LOC-SC-004"

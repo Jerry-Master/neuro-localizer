@@ -1,4 +1,4 @@
-// NeuroLoc ruleset 0.2.0 — declarative data. Each rule: id, stage, iteration, condition tree
+// NeuroLoc ruleset 0.4.0 — declarative data. Each rule: id, stage, iteration, condition tree
 // (all/any/atLeast/not over value checks, derived signs and named predicates from
 // predicates.ts), output template and bilingual text template.
 // medical_validation per docs/medical-review.md ("01-data-contract v0 — revisión MedBot").

@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.3.0",
+  "schema_version": "0.4.0",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-myasthenia-gravis",
   "engine": {
-    "version": "0.3.0",
-    "ruleset_version": "0.3.0"
+    "version": "0.4.0",
+    "ruleset_version": "0.4.0"
   },
   "status": "localized",
   "derived_signs": [
@@ -115,9 +115,9 @@
           "weight": -2,
           "label": "fatigabilidad objetiva",
           "findings": [
-            "/fatigability/ptosis/L",
             "/fatigability/diplopia",
-            "/fatigability/limb"
+            "/fatigability/limb",
+            "/fatigability/ptosis/L"
           ]
         }
       ],
@@ -133,9 +133,9 @@
         "/cranial_nerves/eom/diplopia"
       ],
       "contradicting": [
-        "/fatigability/ptosis/L",
         "/fatigability/diplopia",
-        "/fatigability/limb"
+        "/fatigability/limb",
+        "/fatigability/ptosis/L"
       ],
       "reasoning_step_ids": [
         "S1",
@@ -259,9 +259,9 @@
         "/motor/groups/finger_abduction/R",
         "/motor/groups/ankle_dorsiflexion/R",
         "/motor/groups/ankle_plantarflexion/R",
-        "/fatigability/ptosis/L",
         "/fatigability/diplopia",
-        "/fatigability/limb"
+        "/fatigability/limb",
+        "/fatigability/ptosis/L"
       ],
       "rule_ids": [
         "LOC-MUS-001"
@@ -277,9 +277,9 @@
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [
-        "/fatigability/ptosis/L",
         "/fatigability/diplopia",
-        "/fatigability/limb"
+        "/fatigability/limb",
+        "/fatigability/ptosis/L"
       ],
       "rule_ids": [
         "RNK-PARS-001",

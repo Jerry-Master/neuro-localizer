@@ -42,23 +42,43 @@ export function CotaHead({ h, out }: { h: any; out: any }) {
   )
 }
 
-/** «En duda»: the other hypotheses with their percentage; one opens with for / against and what to examine. */
-export function Doubts({ out, others, exam, onExamine }: { out: any; others: any[]; exam: any; onExamine?: (s: string, p?: string) => void }) {
+/** 0.4.0 «no lo sé»: the engine abstains. Say so plainly, then what is known (most specific confident ladder step). */
+export function UndeterminedHead({ out }: { out: any }) {
+  const { l } = useT()
+  const known = out.summary?.confident
+  return (
+    <div className="nl-result-head nl-undetermined" data-status="undetermined">
+      <h2 id="res-title" className="nl-result-title">{ux('undetermined.title', l)}</h2>
+      <p className="nl-result-loc">{ux('undetermined.lead', l)}</p>
+      {known && <p className="nl-small"><b>{ux('undetermined.known', l)}:</b> {known.label} ({Math.round(known.probability * 100)} %)</p>}
+    </div>
+  )
+}
+
+/** «En duda»: the other hypotheses with their percentage; one opens with for / against and what to examine.
+ *  0.4.0: the unmodelled share («otra localización») is listed too, so the percentages add up honestly. */
+export function Doubts({ out, others, exam, onExamine, title }: { out: any; others: any[]; exam: any; onExamine?: (s: string, p?: string) => void; title?: string }) {
   const { l } = useT()
   const [open, setOpen] = useState<string>('')
   const o = others.find((x) => x.id === open)
-  if (!others.length) return null
+  const unknown = typeof out?.unknown_mass === 'number' ? Math.round(out.unknown_mass * 100) : 0
+  if (!others.length && unknown < 5) return null
   const pro = o ? discriminators(o, l).pro : []
   const con = o ? [...new Set([...discriminators(o, l).con, ...against(o, l).split(', ').filter(Boolean)])] : []
   return (
     <section className="nl-doubts" aria-label={l === 'es' ? 'En duda' : 'In doubt'}>
-      <h3 className="nl-lbl">{l === 'es' ? 'En duda' : 'In doubt'}</h3>
+      <h3 className="nl-lbl">{title ?? (l === 'es' ? 'En duda' : 'In doubt')}</h3>
       <div className="nl-doubt-btns" role="group">
         {others.slice(0, 4).map((x) => (
           <button key={x.id} type="button" className={`nl-doubt${open === x.id ? ' is-on' : ''}`} aria-expanded={open === x.id} onClick={() => setOpen(open === x.id ? '' : x.id)}>
             <span>{hypothesisTitle(x, l)}</span><b>{pctText(x)}</b>
           </button>
         ))}
+        {unknown >= 5 && (
+          <span className="nl-doubt nl-doubt-unknown" data-unknown title={ux('unknown.help', l)}>
+            <span>{ux('unknown.label', l)}</span><b>{unknown}</b>
+          </span>
+        )}
       </div>
       {o && (
         <div className="nl-doubt-body">

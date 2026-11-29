@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.3.0",
+  "schema_version": "0.4.0",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-als",
   "engine": {
-    "version": "0.3.0",
-    "ruleset_version": "0.3.0"
+    "version": "0.4.0",
+    "ruleset_version": "0.4.0"
   },
   "status": "localized",
   "derived_signs": [
@@ -90,8 +90,8 @@
           "weight": 1,
           "label": "atrofia o fasciculaciones linguales (segunda motoneurona bulbar)",
           "findings": [
-            "/cranial_nerves/XII/atrophy/R",
             "/cranial_nerves/XII/atrophy/L",
+            "/cranial_nerves/XII/atrophy/R",
             "/cranial_nerves/XII/fasciculations"
           ]
         }
@@ -183,8 +183,8 @@
           "weight": -3,
           "label": "atrofia o fasciculaciones linguales (segunda motoneurona bulbar)",
           "findings": [
-            "/cranial_nerves/XII/atrophy/R",
             "/cranial_nerves/XII/atrophy/L",
+            "/cranial_nerves/XII/atrophy/R",
             "/cranial_nerves/XII/fasciculations"
           ]
         }
@@ -446,8 +446,8 @@
         "/motor/groups/shoulder_abduction/L",
         "/motor/groups/finger_abduction/L",
         "/motor/groups/thumb_abduction/L",
-        "/cranial_nerves/XII/atrophy/R",
         "/cranial_nerves/XII/atrophy/L",
+        "/cranial_nerves/XII/atrophy/R",
         "/cranial_nerves/XII/fasciculations"
       ],
       "rule_ids": [

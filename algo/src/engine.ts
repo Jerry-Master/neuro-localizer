@@ -12,9 +12,9 @@ import { findMultifocal, type MfHyp } from "./multifocal.ts";
 import { ladder } from "./summary.ts";
 import { APHASIA_NAME, NERVE_NAME, SIDE_F, SIDE_LADO, SIDE_WORD, TOWARD, T, W, render, type Locale } from "./i18n.ts";
 
-export const SCHEMA_VERSION = "0.3.0";
-export const ENGINE_VERSION = "0.3.0";
-export const RULESET_VERSION = "0.3.0";
+export const SCHEMA_VERSION = "0.4.0";
+export const ENGINE_VERSION = "0.4.0";
+export const RULESET_VERSION = "0.4.0";
 /** Coarse fallback (0.2.2): confidence cap when only coarse hypotheses exist, and fixed weight of a coarse hypothesis appended after specific ones. */
 export const COARSE_CAP = 0.5;
 export const COARSE_APPENDED = 0.05;
@@ -223,7 +223,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
         if (!def) throw new Error(`Unknown discriminator ${d.id}`);
         const e = evalCond(def.when, ctx);
         if (!e.ok) continue;
-        const findings = uniq(e.cites).filter((p) => norm.facts.has(p));
+        const findings = uniq(e.cites).filter((p) => norm.facts.has(p)).sort(); // sorted: independent of key order in the exam
         discs.push({ id: d.id, weight: d.weight, label: def[locale], findings });
         bd.discriminators += d.weight;
         // never strips findings the hypothesis itself explains (they stay explained).

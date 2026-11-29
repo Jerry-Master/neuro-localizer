@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.3.0",
+  "schema_version": "0.4.0",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-006-median-cts-r",
   "engine": {
-    "version": "0.3.0",
-    "ruleset_version": "0.3.0"
+    "version": "0.4.0",
+    "ruleset_version": "0.4.0"
   },
   "status": "localized",
   "derived_signs": [
@@ -124,9 +124,9 @@
           "weight": -1.5,
           "label": "músculos del mediano en antebrazo conservados",
           "findings": [
-            "/motor/groups/thumb_flexion/R",
             "/motor/groups/finger_flexion_median/R",
             "/motor/groups/forearm_pronation/R",
+            "/motor/groups/thumb_flexion/R",
             "/motor/groups/wrist_flexion/R"
           ]
         },
@@ -285,9 +285,9 @@
       "supporting_findings": [
         "/motor/groups/thumb_abduction/R",
         "/motor/groups/finger_abduction/R",
-        "/motor/groups/thumb_flexion/R",
         "/motor/groups/finger_flexion_median/R",
         "/motor/groups/forearm_pronation/R",
+        "/motor/groups/thumb_flexion/R",
         "/motor/groups/wrist_flexion/R",
         "/sensory/regions/pain_temp/n.median_palmar_cutaneous/R"
       ],

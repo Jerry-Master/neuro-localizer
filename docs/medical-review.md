@@ -906,3 +906,38 @@ Revisado: `algo/RULES.md` (67 reglas: 24 approved · 16 corrected_pending_rechec
 - Aceptable con condiciones. Los valores por defecto llevan provenance `default` y el motor no los usa como evidencia discriminante ni para descartar hipótesis (cuentan como no explorado) mientras el médico no confirme la sección con un toque antes de calcular.
 - Arrancan siempre en «No explorado»: fondo de ojo, campos visuales, plantar/Babinski, clonus, propiocepción y vibración, nivel sensitivo, silla de montar/esfínteres, Romberg y marcha, reflejos no rutinarios (abdominales, liberación frontal).
 - Si un «normal» por defecto contradice un hallazgo alterado, se avisa; no se resuelve en silencio. En el resumen por sección, lo confirmado se distingue a la vista de lo que viene por defecto.
+
+
+## algo 0.4.0 — reglas de síndromes frecuentes, calibración y «no lo sé» · 2026-11-29 · PENDIENTE DE REVISIÓN CLÍNICA HUMANA
+
+Todo lo de esta sección lo ha redactado el equipo de desarrollo con ayuda de IA. Nada está revisado por un neurólogo. Cada regla lleva `validation: "pending"`.
+
+### 1. Reglas nuevas (`algo/src/rules-syndromes.ts`)
+| Regla | Localización | Puntos a revisar |
+|---|---|---|
+| LOC-SUB-003 | Tálamo VPL/VPM | hemihipoestesia pura con cara y sin debilidad; ¿exigir cara? |
+| LOC-SUB-005 | Región talamocapsular (sensitivomotor) | contradicción dura de LOC-SUB-001 ante déficit sensitivo homolateral |
+| LOC-SUB-004 | Vía nigroestriada | prior 1; rigidez + marcha parkinsoniana sin piramidalismo |
+| LOC-CTX-004 | Corteza occipital (ACP) | variantes de cuadrantanopsia (Meyer / parietal); alexia sin agrafia |
+| LOC-CTX-005 | Corteza frontal medial (ACA) | paresia crural > braquial + liberación frontal |
+| LOC-BS-011 / 022 / 023 | Weber, OIN, Millard-Gubler | lado de la lesión; OIN sin hemiparesia |
+| LOC-BS-024 | Síndrome vestibular agudo central | cualquier signo central del HINTS; nivel tronco/cerebelo sin lado |
+| LOC-CB-001 | Hemisferio cerebeloso | impulso cefálico normal como discriminador |
+| LOC-CN-003 / 006 / 007 / 008 | III, VI, VII periférico, VIII vestibular | III con o sin pupila; Bell prior 1,5; HINTS central = contradicción dura |
+| LOC-SC-004…007 | Mielopatía cervical, medular anterior, centromedular, cordones posterolaterales | tramos (spans) y su nivel |
+| LOC-MN-001 | Motoneurona superior + inferior (ELA) | ≥ 2 regiones; nivel «SNC sin especificar» |
+| LOC-PNP-001 / 002 | Polineuropatía distal, polirradiculoneuropatía aguda | arreflexia y simetría |
+| LOC-NMJ-001 | Unión neuromuscular | fatigabilidad; reflejos y sensibilidad normales |
+| LOC-MUS-001 | Músculo | proximal simétrica, reflejos conservados |
+| LOC-PN-050 | Femorocutáneo lateral | sensitivo puro |
+
+Cambios en reglas existentes: LOC-SC-001 explica esfínteres y penaliza cordones posteriores respetados; LOC-CTX-003 explica campos visuales y tiene variantes fluente/no fluente; la regla comodín LOC-CRS-099 ya no gana probabilidad por explicar todo.
+
+### 2. Casos
+30 casos golden nuevos (`algo/fixtures/`), elegidos por frecuencia en consultas de neurología en España, agrupados en la app por localización. 8 casos «no lo sé» (`algo/fixtures/undetermined/`) en los que lo correcto es abstenerse. Todos son sintéticos y deben revisarse caso a caso.
+
+### 3. Calibración
+Probabilidades de mundo abierto: el sistema reserva una parte de la probabilidad para «otra localización / no modelada» y dice «No puedo localizar con seguridad» cuando esa parte domina. Las constantes se ajustaron en un banco sintético construido a partir de las mismas reglas, así que solo mide la coherencia interna. Antes de cualquier uso clínico hace falta validar con casos reales adjudicados.
+
+### 4. Visor 3D: «Vía completa»
+Vías revisables en `viewer3d/src/viewer/anatomy.ts` (`pathwayOf`): corticoespinal (el anterior desciende sin cruzar), cordones posteriores–lemnisco medial, espinotalámica, visual por hemisferio, mirada horizontal (VI → FLM contralateral → III contralateral), trigeminal, rubroespinal, vestibuloespinal y nervios periféricos. Faltan estructuras en el atlas: locus coeruleus, núcleo y tracto espinal del V, vía simpática, PPRF, núcleos grácil/cuneiforme, decusaciones, VPL/VPM.

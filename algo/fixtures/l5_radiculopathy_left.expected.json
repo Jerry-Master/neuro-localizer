@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.3.0",
+  "schema_version": "0.4.0",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-004-l5-radic-l",
   "engine": {
-    "version": "0.3.0",
-    "ruleset_version": "0.3.0"
+    "version": "0.4.0",
+    "ruleset_version": "0.4.0"
   },
   "status": "localized",
   "derived_signs": [
@@ -117,8 +117,8 @@
           "weight": 0.5,
           "label": "hipoestesia en dermatoma L5 (cara lateral de pierna incluida)",
           "findings": [
-            "/sensory/regions/pain_temp/L5/L",
-            "/sensory/regions/light_touch/L5/L"
+            "/sensory/regions/light_touch/L5/L",
+            "/sensory/regions/pain_temp/L5/L"
           ]
         }
       ],
@@ -198,8 +198,8 @@
           "weight": 0.5,
           "label": "hipoestesia en dermatoma L5 (cara lateral de pierna incluida)",
           "findings": [
-            "/sensory/regions/pain_temp/L5/L",
-            "/sensory/regions/light_touch/L5/L"
+            "/sensory/regions/light_touch/L5/L",
+            "/sensory/regions/pain_temp/L5/L"
           ]
         }
       ],
@@ -385,8 +385,8 @@
         "/motor/groups/ankle_eversion/L",
         "/motor/groups/hallux_extension/L",
         "/motor/groups/ankle_plantarflexion/L",
-        "/sensory/regions/pain_temp/L5/L",
-        "/sensory/regions/light_touch/L5/L"
+        "/sensory/regions/light_touch/L5/L",
+        "/sensory/regions/pain_temp/L5/L"
       ],
       "rule_ids": [
         "LOC-RAD-051"
@@ -415,8 +415,8 @@
         "/motor/groups/ankle_inversion/L",
         "/motor/groups/ankle_eversion/L",
         "/motor/groups/hallux_extension/L",
-        "/sensory/regions/pain_temp/L5/L",
-        "/sensory/regions/light_touch/L5/L"
+        "/sensory/regions/light_touch/L5/L",
+        "/sensory/regions/pain_temp/L5/L"
       ],
       "rule_ids": [
         "LOC-PLX-002"

@@ -150,6 +150,12 @@ html, body { font-family: var(--nl-font-sans); }
 .nl-doubt-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .nl-doubt { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; padding: 0 14px; border: 0; background: var(--nl-surface-2); font-weight: 600; clip-path: var(--nl-cut); text-align: left; }
 .nl-doubt b { color: var(--nl-state-abnormal-fg); font-variant-numeric: tabular-nums; }
+/* 0.4.0 unmodelled share: informative, not clickable; dashed and muted so it never reads as a candidate location */
+.nl-doubt-unknown { background: transparent; outline: 1px dashed var(--nl-border-strong); outline-offset: -1px; clip-path: none; font-weight: 500; color: var(--nl-text-muted); cursor: help; }
+.nl-doubt-unknown b { color: var(--nl-text-muted); }
+/* 0.4.0 «no lo sé» head and the next-exam block that leads it */
+.nl-undetermined .nl-result-title { color: var(--nl-warning-fg); }
+.nl-next-lead { margin-top: var(--nl-space-3); padding: var(--nl-space-3); background: var(--nl-warning-bg); }
 .nl-doubt.is-on { background: var(--nl-orange-tint); }
 .nl-doubt-body { margin-top: 6px; padding: 14px 16px; background: var(--nl-orange-tint); display: grid; gap: 10px; }
 .nl-doubt-body .nl-pbar i { background: var(--nl-accent); }
