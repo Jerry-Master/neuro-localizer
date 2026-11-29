@@ -8,11 +8,13 @@ import { examineSections, isCoarse, present, scaleOf, unexplainedPhrases } from 
 const run = (st = initialState()) => { const exam = serialize(st, { locale: 'es' }); return { exam, out: runEngineSync(exam) } }
 
 describe('result view, contract 0.2.2', () => {
-  it('low_confidence (Babinski alone): status flag, coarse hypothesis, engine buckets', () => {
+  it('undetermined (Babinski alone, 0.4.0 open world): «no lo sé», coarse hypothesis, engine buckets', () => {
     const { out } = run(reducer(initialState(), { type: 'set', ptr: '/reflexes/plantar/R/response', v: 'extensor' }))
-    expect(out.status).toBe('low_confidence')
+    expect(out.status).toBe('undetermined')
+    expect(out.unknown_mass).toBeGreaterThan(out.hypotheses[0].confidence)
     const p = present(out)
-    expect(p).toMatchObject({ status: 'ok', lowStatus: true, low: false })
+    expect(p).toMatchObject({ status: 'ok', lowStatus: false, low: false, undetermined: true })
+    expect(p.unknown).toBe(out.unknown_mass)
     expect(isCoarse(p.main)).toBe(true)
     expect(scaleOf(p.main, out.hypotheses)).toBe(p.main.compatibility)
   })

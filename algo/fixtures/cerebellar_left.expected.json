@@ -1,0 +1,424 @@
+{
+  "schema_version": "0.4.0",
+  "registry_version": "0.4.2-draft",
+  "exam_id": "ex-cerebellar-left",
+  "engine": {
+    "version": "0.4.0",
+    "ruleset_version": "0.4.0"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.NO_PYRAMIDAL_SIGNS",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/reflexes/plantar/R"
+      ],
+      "rule_id": "DRV-MOT-000"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.APPENDICULAR_ATAXIA",
+      "body_side": "L",
+      "supporting_findings": [
+        "/coordination/finger_nose/L",
+        "/coordination/heel_shin/L",
+        "/coordination/rapid_alternating/L",
+        "/motor/groups/shoulder_abduction/L",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception"
+      ],
+      "rule_id": "DRV-CRB-001"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "cerebellum",
+      "side": "L",
+      "structure": {
+        "atlas_id": "cb.l.hemisphere",
+        "label": "Hemisferio cerebeloso izquierdo"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.CEREBELLAR_HEMISPHERE",
+        "label": "Síndrome cerebeloso hemisférico"
+      },
+      "vascular_territory": {
+        "atlas_id": "terr.pica.l.main",
+        "label": "PICA o ACS (lado izquierdo) — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 8,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 7,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 1
+      },
+      "discriminators": [
+        {
+          "id": "DSC-HIT_NORMAL",
+          "weight": 0.5,
+          "label": "impulso cefálico normal con vértigo/nistagmo (en el síndrome vestibular agudo, signo central)",
+          "findings": [
+            "/cranial_nerves/VIII/head_impulse/L"
+          ]
+        },
+        {
+          "id": "DSC-NYST_CENTRAL",
+          "weight": 0.5,
+          "label": "nistagmo de características centrales (vertical, evocado por la mirada o que cambia de dirección)",
+          "findings": [
+            "/cranial_nerves/eom/nystagmus"
+          ]
+        }
+      ],
+      "confidence": 0.79,
+      "explains": [
+        "/speech/dysarthria",
+        "/cranial_nerves/eom/nystagmus",
+        "/coordination/finger_nose/L",
+        "/coordination/heel_shin/L",
+        "/coordination/rapid_alternating/L",
+        "/gait/pattern",
+        "/gait/lateropulsion"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "rule_ids": [
+        "LOC-CB-001",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "brainstem",
+      "sublevel": "unspecified",
+      "side": "midline",
+      "structure": {
+        "atlas_id": "bs.pons.m.gross",
+        "label": "Tronco del encéfalo o cerebelo (vías vestibulares centrales)"
+      },
+      "compatibility": "also",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.CENTRAL_AVS",
+        "label": "Síndrome vestibular agudo central"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 7,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 7,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.21,
+      "explains": [
+        "/speech/dysarthria",
+        "/cranial_nerves/eom/nystagmus",
+        "/coordination/finger_nose/L",
+        "/coordination/heel_shin/L",
+        "/coordination/rapid_alternating/L",
+        "/gait/pattern",
+        "/gait/lateropulsion"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S5",
+        "S6"
+      ],
+      "rule_ids": [
+        "LOC-BS-024",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 7,
+        "n_head": 1,
+        "n_L": 3,
+        "n_R": 0,
+        "n_global": 3
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/speech/dysarthria",
+        "/cranial_nerves/eom/nystagmus",
+        "/coordination/finger_nose/L",
+        "/coordination/heel_shin/L",
+        "/coordination/rapid_alternating/L",
+        "/gait/pattern",
+        "/gait/lateropulsion"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.mot.000",
+      "params": {},
+      "text": "Fuerza normal en los cuatro miembros y plantares no extensores: sin signos de afectación piramidal (no prueba que la vía esté indemne).",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/reflexes/plantar/R"
+      ],
+      "rule_ids": [
+        "DRV-MOT-000"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.crb.001",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "sensory_checked": 1
+      },
+      "text": "Ataxia apendicular izquierda (≥2 pruebas) con fuerza ≥4 y propiocepción/vibración no alteradas (excluye ataxia sensitiva): cerebelo/pedúnculo ipsilateral.",
+      "supporting_findings": [
+        "/coordination/finger_nose/L",
+        "/coordination/heel_shin/L",
+        "/coordination/rapid_alternating/L",
+        "/motor/groups/shoulder_abduction/L",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception"
+      ],
+      "rule_ids": [
+        "DRV-CRB-001"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "localize",
+      "template_id": "loc.cb.001",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "sensory_checked": 1,
+        "lesion_side": "L",
+        "discriminators": "DSC-HIT_NORMAL:0.5,DSC-NYST_CENTRAL:0.5"
+      },
+      "text": "Ataxia apendicular izquierda con fuerza y sensibilidad profunda conservadas: hemisferio cerebeloso izquierdo o sus pedúnculos (lesión del mismo lado). A favor: impulso cefálico normal con vértigo/nistagmo (en el síndrome vestibular agudo, signo central); nistagmo de características centrales (vertical, evocado por la mirada o que cambia de dirección).",
+      "supporting_findings": [
+        "/coordination/finger_nose/L",
+        "/coordination/heel_shin/L",
+        "/coordination/rapid_alternating/L",
+        "/motor/groups/shoulder_abduction/L",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/cranial_nerves/VIII/head_impulse/L",
+        "/cranial_nerves/eom/nystagmus"
+      ],
+      "rule_ids": [
+        "LOC-CB-001"
+      ],
+      "supporting_steps": [
+        "S3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "localize",
+      "template_id": "loc.bs.024",
+      "params": {
+        "lesion_side": "midline"
+      },
+      "text": "Síndrome vestibular agudo con algún signo central en el HINTS (desviación oblicua, nistagmo vertical, evocado por la mirada o que cambia de dirección): tronco del encéfalo o cerebelo (circulación posterior) hasta demostrar lo contrario.",
+      "supporting_findings": [
+        "/cranial_nerves/eom/nystagmus"
+      ],
+      "rule_ids": [
+        "LOC-BS-024"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S6",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-CB-001:8:0:0.79,LOC-BS-024:7:0:0.21"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ],
+      "supporting_steps": [
+        "S4",
+        "S5"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.2-draft",
+    "case_id": "ex-cerebellar-left",
+    "regions": [
+      {
+        "atlas_id": "cb.l.hemisphere",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.79,
+        "hypothesis": "h1",
+        "label": "Hemisferio cerebeloso izquierdo"
+      },
+      {
+        "atlas_id": "cb.l.dentate_nucleus",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.79,
+        "hypothesis": "h1",
+        "label": "Hemisferio cerebeloso izquierdo"
+      },
+      {
+        "atlas_id": "bs.midbrain.l.superior_cerebellar_peduncle",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 1
+      },
+      {
+        "atlas_id": "bs.pons.l.middle_cerebellar_peduncle",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 2
+      },
+      {
+        "atlas_id": "bs.medulla.l.inferior_cerebellar_peduncle",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 3
+      },
+      {
+        "atlas_id": "terr.pica.l.main",
+        "role": "territory",
+        "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "bs.pons.l.vestibular_nuclei",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.21,
+        "hypothesis": "h2",
+        "label": "Tronco del encéfalo o cerebelo (vías vestibulares centrales)"
+      },
+      {
+        "atlas_id": "bs.pons.r.vestibular_nuclei",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.21,
+        "hypothesis": "h2",
+        "label": "Tronco del encéfalo o cerebelo (vías vestibulares centrales)"
+      },
+      {
+        "atlas_id": "cb.m.vermis",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.21,
+        "hypothesis": "h2",
+        "label": "Tronco del encéfalo o cerebelo (vías vestibulares centrales)"
+      }
+    ],
+    "camera_hint": {
+      "focus": "cb.l.hemisphere",
+      "view": "posterior"
+    },
+    "layers_hint": [
+      "subcortical",
+      "brainstem"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": [],
+  "unknown_mass": 0,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Hemisferio cerebeloso izquierdo",
+      "probability": 0.79
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.99
+      },
+      {
+        "scope": "system_side",
+        "code": "cns.L",
+        "label": "sistema nervioso central, lado izquierdo",
+        "probability": 0.79
+      },
+      {
+        "scope": "level",
+        "code": "cerebellum",
+        "label": "cerebelo",
+        "probability": 0.79
+      },
+      {
+        "scope": "side",
+        "code": "cerebellum.L",
+        "label": "cerebelo izquierdo",
+        "probability": 0.79
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Hemisferio cerebeloso izquierdo",
+        "probability": 0.79
+      }
+    ]
+  }
+}

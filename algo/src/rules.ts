@@ -1,4 +1,4 @@
-// NeuroLoc ruleset 0.2.0 — declarative data. Each rule: id, stage, iteration, condition tree
+// NeuroLoc ruleset 0.4.0 — declarative data. Each rule: id, stage, iteration, condition tree
 // (all/any/atLeast/not over value checks, derived signs and named predicates from
 // predicates.ts), output template and bilingual text template.
 // medical_validation per docs/medical-review.md ("01-data-contract v0 — revisión MedBot").
@@ -6,6 +6,8 @@ import { RADIC_ROOTS } from "./data/roots.ts";
 
 import { PNS_DERIVE, PNS_RULES } from "./rules-pns.ts";
 import { COARSE_RULES } from "./rules-coarse.ts";
+import { SYNDROME_RULES } from "./rules-syndromes.ts";
+import { CALIBRATION } from "./calibration.ts";
 import { MB, fn, sign, type Cond, type Text, type Validation, type DeriveRule, type HL, type HypTemplate, type LocRule, type Rule } from "./dsl.ts";
 export type { Cond, Text, Validation, DeriveRule, HL, HypTemplate, LocRule, Rule, DiscRef, Discriminator } from "./dsl.ts";
 
@@ -163,7 +165,8 @@ export const LOCALIZE: LocRule[] = [
       explains: HEMI_EXPLAINS,
       // MedBot recheck: pure motor also excludes contralateral sensory deficit, hemianopia and brainstem signs; ARM_GT_LEG = soft.
       contradicts: [{ when: sign("SIGN.APHASIA", "any"), kind: "incompatible" }, { when: fn("gazeRel", { rel: "away" }), kind: "incompatible" }, { when: sign("SIGN.NEGLECT"), kind: "incompatible" },
-        { when: fn("sensoryDeficit", { side: "S" }), kind: "incompatible" },
+        // 0.4.0: a sensory deficit on the weak side rules out a PURE motor syndrome (hard; sensorimotor = LOC-SUB-005).
+        { when: fn("sensoryDeficit", { side: "S" }), kind: "hard" },
         { when: { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_hemianopia", "homonymous_superior_quadrantanopia", "homonymous_inferior_quadrantanopia"] }, kind: "incompatible" },
         { when: sign("SIGN.HORNER", "any"), kind: "incompatible" }, { when: sign("SIGN.BULBAR_LMN_IX_X", "any"), kind: "incompatible" }, { when: sign("SIGN.APPENDICULAR_ATAXIA", "any"), kind: "incompatible" },
         { when: fn("anyVal", { pointers: ["/cranial_nerves/VII/forehead/L", "/cranial_nerves/VII/forehead/R"], in: ["weak"] }), kind: "incompatible" },
@@ -196,11 +199,20 @@ export const LOCALIZE: LocRule[] = [
       structure: { atlas_id: "ctx.{s}.hemisphere", es: "Corteza perisilviana {s_f} (hemisferio dominante)", en: "{s} perisylvian cortex (dominant hemisphere)" },
       syndrome: { code: "SYN.ISOLATED_APHASIA", es: "Afasia aislada", en: "Isolated aphasia" },
       territory: vt("terr.mca.{s}.territory", "ACM {s_f}", "{s} MCA"),
-      explains: ["/mental_status/**", "/speech/*"], contradicts: [],
+      // 0.4.0: a dominant temporal lesion (Meyer loop) also explains a contralateral superior quadrantanopia / hemianopia.
+      explains: ["/mental_status/**", "/speech/*", "/cranial_nerves/II/visual_fields"], contradicts: [],
       highlight: [{ atlas_id: "ctx.{s}.grp_broca", role: "lesion", when: { not: { val: "/mental_status/language/aphasia_type", in: MCA_FLUENT } } },
         { atlas_id: "ctx.{s}.grp_wernicke", role: "lesion", when: { not: { val: "/mental_status/language/aphasia_type", in: MCA_NONFLUENT } } },
-        { atlas_id: "terr.mca.{s}.territory", role: "territory" }],
-      camera: { focus: "ctx.{s}.hemisphere", view: "lateral_{s}" }, layers: ["cortex", "vessels"] } },
+        { atlas_id: "terr.mca.{s}.territory", role: "territory" }, { atlas_id: "wm.{s}.optic_radiation_meyer", role: "lesion", when: { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_superior_quadrantanopia", "homonymous_hemianopia"] } }],
+      camera: { focus: "ctx.{s}.hemisphere", view: "lateral_{s}" }, layers: ["cortex", "vessels"] },
+    variants: [{ when: { val: "/mental_status/language/aphasia_type", in: MCA_FLUENT }, set: {
+      structure: { atlas_id: "ctx.{s}.lobe_temporal", es: "Corteza temporal perisilviana {s_f} (área de Wernicke; hemisferio dominante)", en: "{s} perisylvian temporal cortex (Wernicke's area; dominant hemisphere)" },
+      territory: vt("terr.mca.{s}.inferior_division", "ACM {s_f}, división inferior", "{s} MCA, inferior division"),
+      camera: { focus: "ctx.{s}.lobe_temporal", view: "lateral_{s}" } } },
+      { when: { val: "/mental_status/language/aphasia_type", in: MCA_NONFLUENT }, set: {
+      structure: { atlas_id: "ctx.{s}.lobe_frontal", es: "Corteza frontal perisilviana {s_f} (área de Broca; hemisferio dominante)", en: "{s} perisylvian frontal cortex (Broca's area; dominant hemisphere)" },
+      territory: vt("terr.mca.{s}.superior_division", "ACM {s_f}, división superior", "{s} MCA, superior division"),
+      camera: { focus: "ctx.{s}.lobe_frontal", view: "lateral_{s}" } } }] },
 
   { id: "LOC-BS-031", stage: "localize", forEach: "side", validation: "corrected_pending_recheck", review: `${MB} LOC-BS-031`,
     when: { all: [
@@ -257,11 +269,11 @@ export const LOCALIZE: LocRule[] = [
     text: { es: "Nivel sensitivo y paresia o signos de primera motoneurona en miembros inferiores: médula transversa {range} (1–2 segmentos por encima del nivel termoalgésico).", en: "Sensory level + lower-limb weakness/UMN: transverse cord {range} (1–2 segments above the pain/temperature level)." },
     hyp: { level: "spinal_cord", lesionSide: "bilateral", span: "transverse", prior: 0, lesion_pattern: "transverse",
       structure: { atlas_id: "sc.{from}.m.cord", es: "Médula {range} (transversa)", en: "Cord {range} (transverse)" }, syndrome: null, territory: null,
-      explains: ["/motor/**", "/reflexes/**", "/sensory/**", "/coordination/**", "/gait/**"],
+      explains: ["/motor/**", "/reflexes/**", "/sensory/**", "/coordination/**", "/gait/**", "/sphincters/*"],
       contradicts: [{ when: fn("legNormal", { side: "L" }), kind: "soft" }, { when: fn("legNormal", { side: "R" }), kind: "soft" },
         { when: { all: [fn("level", { modalities: ["pain_temp"], side: "L" }), { not: fn("level", { modalities: ["pain_temp"], side: "R" }) }] }, kind: "soft" },
         { when: { all: [fn("level", { modalities: ["vibration"], side: "R" }), { not: fn("level", { modalities: ["vibration"], side: "L" }) }] }, kind: "soft" }],
-      discriminators: [{ id: "DSC-SACRAL_LEVEL", weight: -3 }, { id: "DSC-LEG_AREFLEXIA", weight: -1 }, { id: "DSC-POLYRADICULAR", weight: -1 }, { id: "DSC-LEGS_ASYMMETRIC", weight: -0.5 }, { id: "DSC-LMN_BILATERAL_NO_UMN", weight: -1.5 }],
+      discriminators: [{ id: "DSC-SACRAL_LEVEL", weight: -3 }, { id: "DSC-LEG_AREFLEXIA", weight: -1 }, { id: "DSC-POLYRADICULAR", weight: -1 }, { id: "DSC-LEGS_ASYMMETRIC", weight: -0.5 }, { id: "DSC-LMN_BILATERAL_NO_UMN", weight: -1.5 }, { id: "DSC-DC_SPARED", weight: -1 }],
       highlight: [{ atlas_id: "sc.{from}.m.cord", role: "lesion" }],
       camera: { focus: "sc.{from}.m.cord", view: "posterior" }, layers: ["spinal_cord"] } },
 
@@ -320,6 +332,7 @@ export const LOCALIZE: LocRule[] = [
       camera: { focus: "pns.lumbosacral.{s}.deep_peroneal", view: "lateral_{s}" }, layers: ["peripheral_nerves"] } },
 
   ...PNS_RULES,
+  ...SYNDROME_RULES,
 
   // Radiculopathies: one rule per root, generated from data/roots.ts.
   ...RADIC_ROOTS.map((r): LocRule => ({
@@ -353,7 +366,12 @@ export const LOCALIZE: LocRule[] = [
 
 export const RANK_RULE = { id: "RNK-PARS-001", discId: "RNK-DISC-001", validation: "corrected_pending_recheck" as Validation, review: "medical-review.md §01-v0.2.0 A RNK-PARS-001",
   // prior: log-odds weight 1 (MedBot recheck, ⚑ order of magnitude); confidence = relative weight capped at 0.95.
-  weights: { explained: 1, unexplained: 1, hard: 3, incompatible: 1, soft: 0.5, prior: 1 }, maxConfidence: 0.95 };
+  weights: { explained: 1, unexplained: 1, hard: 3, incompatible: 1, soft: 0.5, prior: 1 }, maxConfidence: 0.95,
+  // 0.4.0 open world (calibrated on the synthetic bench, test/calibration.ts; ⚑ pending clinical validation):
+  // confidence_i = exp(key_i/T) / (Σ_j exp(key_j/T) + exp(nullKey/T)). The null term is «a localization the rules do not
+  // model / not enough evidence»: its share is `unknown_mass`. Status `undetermined` when the top hypothesis is below
+  // abstainBelow or does not beat the null.
+  temperature: CALIBRATION.temperature, nullKey: CALIBRATION.nullKey, abstainBelow: CALIBRATION.abstainBelow };
 export const DISC_RULE = { id: "RNK-DISC-001", validation: "pending" as Validation, review: "VP request (round 3); weights ⚑ for MedBot" };
 export const NRM_RULE = { id: "NRM-SIDE-001", validation: "corrected_pending_recheck" as Validation, review: `${MB} NRM-SIDE-001` };
 LOCALIZE.push(...COARSE_RULES);

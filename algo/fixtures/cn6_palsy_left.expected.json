@@ -1,0 +1,222 @@
+{
+  "schema_version": "0.4.0",
+  "registry_version": "0.4.2-draft",
+  "exam_id": "ex-cn6-palsy-left",
+  "engine": {
+    "version": "0.4.0",
+    "ruleset_version": "0.4.0"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.NO_PYRAMIDAL_SIGNS",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/reflexes/plantar/R"
+      ],
+      "rule_id": "DRV-MOT-000"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "cranial_nerve",
+      "side": "L",
+      "structure": {
+        "atlas_id": "cn.6.l.nerve",
+        "label": "Nervio abducens (VI) izquierdo"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.CN6_PALSY",
+        "label": "Paresia del VI par"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 2,
+      "prior": 0.5,
+      "score_breakdown": {
+        "explained": 2,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.66,
+      "explains": [
+        "/cranial_nerves/eom/diplopia",
+        "/cranial_nerves/eom/cn6_palsy/L"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "rule_ids": [
+        "LOC-CN-006",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 2,
+        "n_head": 2,
+        "n_L": 0,
+        "n_R": 0,
+        "n_global": 0
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/cranial_nerves/eom/diplopia",
+        "/cranial_nerves/eom/cn6_palsy/L"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.mot.000",
+      "params": {},
+      "text": "Fuerza normal en los cuatro miembros y plantares no extensores: sin signos de afectación piramidal (no prueba que la vía esté indemne).",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/reflexes/plantar/R"
+      ],
+      "rule_ids": [
+        "DRV-MOT-000"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "localize",
+      "template_id": "loc.cn.006",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "lesion_side": "L"
+      },
+      "text": "Paresia del VI par del lado izquierdo (abducción limitada, diplopía horizontal peor de lejos): nervio abducens izquierdo. Bilateral o con papiledema: considerar hipertensión intracraneal (falso signo localizador).",
+      "supporting_findings": [
+        "/cranial_nerves/eom/cn6_palsy/L"
+      ],
+      "rule_ids": [
+        "LOC-CN-006"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S4",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-CN-006:2:0.5:0.66"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S3"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.2-draft",
+    "case_id": "ex-cn6-palsy-left",
+    "regions": [
+      {
+        "atlas_id": "cn.6.l.nerve",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.66,
+        "hypothesis": "h1",
+        "label": "Nervio abducens (VI) izquierdo"
+      },
+      {
+        "atlas_id": "bs.pons.l.abducens_nucleus",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 1
+      }
+    ],
+    "camera_hint": {
+      "focus": "cn.6.l.nerve",
+      "view": "anterior"
+    },
+    "layers_hint": [
+      "brainstem"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": [],
+  "unknown_mass": 0.34,
+  "summary": {
+    "confident": null,
+    "most_likely": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Nervio abducens (VI) izquierdo",
+      "probability": 0.66
+    },
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "pns",
+        "label": "sistema nervioso periférico",
+        "probability": 0.66
+      },
+      {
+        "scope": "system_side",
+        "code": "pns.L",
+        "label": "sistema nervioso periférico, lado izquierdo",
+        "probability": 0.66
+      },
+      {
+        "scope": "level",
+        "code": "cranial_nerve",
+        "label": "par craneal",
+        "probability": 0.66
+      },
+      {
+        "scope": "side",
+        "code": "cranial_nerve.L",
+        "label": "par craneal izquierdo",
+        "probability": 0.66
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Nervio abducens (VI) izquierdo",
+        "probability": 0.66
+      }
+    ]
+  }
+}

@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.3.0",
+  "schema_version": "0.4.0",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-010-conus",
   "engine": {
-    "version": "0.3.0",
-    "ruleset_version": "0.3.0"
+    "version": "0.4.0",
+    "ruleset_version": "0.4.0"
   },
   "status": "localized",
   "derived_signs": [
@@ -151,10 +151,10 @@
           "weight": 1,
           "label": "afectación de piernas simétrica",
           "findings": [
-            "/motor/groups/hip_extension/L",
-            "/motor/groups/hip_extension/R",
             "/motor/groups/ankle_plantarflexion/L",
-            "/motor/groups/ankle_plantarflexion/R"
+            "/motor/groups/ankle_plantarflexion/R",
+            "/motor/groups/hip_extension/L",
+            "/motor/groups/hip_extension/R"
           ]
         },
         {
@@ -162,9 +162,9 @@
           "weight": 0.5,
           "label": "rotulianos normales con aquíleo disminuido (patrón sacro/epicono: no separa cono de cola baja)",
           "findings": [
+            "/reflexes/deep_tendon/achilles/L",
             "/reflexes/deep_tendon/patellar/L",
-            "/reflexes/deep_tendon/patellar/R",
-            "/reflexes/deep_tendon/achilles/L"
+            "/reflexes/deep_tendon/patellar/R"
           ]
         },
         {
@@ -172,18 +172,18 @@
           "weight": 0.5,
           "label": "disfunción esfinteriana/reflejos sacros abolidos",
           "findings": [
-            "/sphincters/anal_tone",
-            "/sphincters/voluntary_anal_contraction",
-            "/sphincters/bladder",
-            "/sphincters/bowel",
             "/reflexes/superficial/anal/L",
             "/reflexes/superficial/anal/R",
             "/reflexes/superficial/bulbocavernosus/L",
-            "/reflexes/superficial/bulbocavernosus/R"
+            "/reflexes/superficial/bulbocavernosus/R",
+            "/sphincters/anal_tone",
+            "/sphincters/bladder",
+            "/sphincters/bowel",
+            "/sphincters/voluntary_anal_contraction"
           ]
         }
       ],
-      "confidence": 0.88,
+      "confidence": 0.93,
       "explains": [
         "/motor/groups/ankle_plantarflexion/L",
         "/motor/groups/ankle_plantarflexion/R",
@@ -261,14 +261,14 @@
           "weight": -0.5,
           "label": "afectación de piernas simétrica",
           "findings": [
-            "/motor/groups/hip_extension/L",
-            "/motor/groups/hip_extension/R",
             "/motor/groups/ankle_plantarflexion/L",
-            "/motor/groups/ankle_plantarflexion/R"
+            "/motor/groups/ankle_plantarflexion/R",
+            "/motor/groups/hip_extension/L",
+            "/motor/groups/hip_extension/R"
           ]
         }
       ],
-      "confidence": 0.12,
+      "confidence": 0.06,
       "explains": [
         "/motor/groups/ankle_plantarflexion/L",
         "/motor/groups/ankle_plantarflexion/R",
@@ -569,13 +569,13 @@
         "/reflexes/superficial/anal/R",
         "/reflexes/superficial/bulbocavernosus/L",
         "/reflexes/superficial/bulbocavernosus/R",
-        "/motor/groups/hip_extension/L",
-        "/motor/groups/hip_extension/R",
         "/motor/groups/ankle_plantarflexion/L",
         "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/hip_extension/L",
+        "/motor/groups/hip_extension/R",
+        "/reflexes/deep_tendon/achilles/L",
         "/reflexes/deep_tendon/patellar/L",
-        "/reflexes/deep_tendon/patellar/R",
-        "/reflexes/deep_tendon/achilles/L"
+        "/reflexes/deep_tendon/patellar/R"
       ],
       "rule_ids": [
         "LOC-SC-003"
@@ -605,8 +605,8 @@
         "/sensory/regions/pain_temp/S5/R",
         "/motor/groups/hip_extension/L",
         "/motor/groups/ankle_plantarflexion/L",
-        "/motor/groups/hip_extension/R",
-        "/motor/groups/ankle_plantarflexion/R"
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/hip_extension/R"
       ],
       "rule_ids": [
         "LOC-CE-001"
@@ -618,7 +618,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-SC-003:25:0:0.88,LOC-CE-001:22.5:0.5:0.12"
+        "ranking": "LOC-SC-003:25:0:0.93,LOC-CE-001:22.5:0.5:0.06"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
@@ -641,7 +641,7 @@
         "atlas_id": "sc.conus",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.88,
+        "confidence": 0.93,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -649,7 +649,7 @@
         "atlas_id": "sc.s2.l.onuf",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.88,
+        "confidence": 0.93,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -657,7 +657,7 @@
         "atlas_id": "sc.s2.l.sacral_parasympathetic",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.88,
+        "confidence": 0.93,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -665,7 +665,7 @@
         "atlas_id": "sc.s2.r.onuf",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.88,
+        "confidence": 0.93,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -673,7 +673,7 @@
         "atlas_id": "sc.s2.r.sacral_parasympathetic",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.88,
+        "confidence": 0.93,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -681,7 +681,7 @@
         "atlas_id": "sc.s3.l.onuf",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.88,
+        "confidence": 0.93,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -689,7 +689,7 @@
         "atlas_id": "sc.s3.l.sacral_parasympathetic",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.88,
+        "confidence": 0.93,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -697,7 +697,7 @@
         "atlas_id": "sc.s3.r.onuf",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.88,
+        "confidence": 0.93,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -705,7 +705,7 @@
         "atlas_id": "sc.s3.r.sacral_parasympathetic",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.88,
+        "confidence": 0.93,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -713,7 +713,7 @@
         "atlas_id": "sc.s4.l.onuf",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.88,
+        "confidence": 0.93,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -721,7 +721,7 @@
         "atlas_id": "sc.s4.l.sacral_parasympathetic",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.88,
+        "confidence": 0.93,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -729,7 +729,7 @@
         "atlas_id": "sc.s4.r.onuf",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.88,
+        "confidence": 0.93,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -737,7 +737,7 @@
         "atlas_id": "sc.s4.r.sacral_parasympathetic",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.88,
+        "confidence": 0.93,
         "hypothesis": "h1",
         "label": "Cono medular (S2–Co1)"
       },
@@ -745,7 +745,7 @@
         "atlas_id": "pns.m.cauda_equina",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.12,
+        "confidence": 0.06,
         "hypothesis": "h2",
         "label": "Cola de caballo"
       },
@@ -753,7 +753,7 @@
         "atlas_id": "pns.cauda_equina.l.group",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.12,
+        "confidence": 0.06,
         "hypothesis": "h2",
         "label": "Cola de caballo"
       },
@@ -761,7 +761,7 @@
         "atlas_id": "pns.cauda_equina.r.group",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.12,
+        "confidence": 0.06,
         "hypothesis": "h2",
         "label": "Cola de caballo"
       }
@@ -798,12 +798,13 @@
       ]
     }
   ],
+  "unknown_mass": 0.01,
   "summary": {
     "confident": {
       "scope": "structure",
       "code": "structure",
       "label": "Cono medular (S2–Co1)",
-      "probability": 0.88
+      "probability": 0.93
     },
     "most_likely": null,
     "ladder": [
@@ -811,31 +812,31 @@
         "scope": "system",
         "code": "cns",
         "label": "sistema nervioso central",
-        "probability": 0.88
+        "probability": 0.94
       },
       {
         "scope": "level",
         "code": "spinal_cord",
         "label": "médula espinal",
-        "probability": 0.88
+        "probability": 0.94
       },
       {
         "scope": "side",
         "code": "spinal_cord.midline",
         "label": "médula espinal línea media",
-        "probability": 0.88
+        "probability": 0.93
       },
       {
         "scope": "region",
         "code": "spinal_cord.midline.S",
         "label": "médula espinal sacra línea media",
-        "probability": 0.88
+        "probability": 0.93
       },
       {
         "scope": "structure",
         "code": "structure",
         "label": "Cono medular (S2–Co1)",
-        "probability": 0.88
+        "probability": 0.93
       }
     ]
   }

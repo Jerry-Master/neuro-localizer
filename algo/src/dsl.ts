@@ -20,7 +20,7 @@ export interface HypTemplate {
   structure: { atlas_id: string } & Text; syndrome: ({ code: string } & Text) | null;
   territory: ({ atlas_id: string } & Text) | null; lesion_pattern: string; prior: number;
   explains: string[]; contradicts: { when: Cond; kind: "hard" | "incompatible" | "soft"; perFinding?: boolean }[];
-  highlight: HL[]; spans?: { tract: string; side: "s" | "o"; role: "lesion" | "pathway"; whole?: boolean }[];
+  highlight: HL[]; spans?: { tract: string; side: "s" | "o" | "l" | "r"; role: "lesion" | "pathway"; whole?: boolean }[];
   camera: { focus: string; view: string }; layers: string[];
   suggest?: ({ pointer: string } & Text)[];
   discriminators?: DiscRef[];

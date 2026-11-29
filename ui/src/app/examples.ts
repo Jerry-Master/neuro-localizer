@@ -1,22 +1,72 @@
-// Example cases (algo/fixtures), named in clinical language. Loaded into the form as confirmed findings.
+// Example cases (algo/fixtures), named in clinical language and grouped by where the lesion is. Loaded into the form as
+// confirmed findings. 0.4.0: 45 cases, chosen by how often they are seen in neurology clinics in Spain.
 const files = { ...import.meta.glob('../../../algo/fixtures/*.input.json', { import: 'default' }), ...import.meta.glob('../../../algo/fixtures/multifocal/*.input.json', { import: 'default' }) }
-const NAMES: Record<string, { es: string; en: string }> = {
-  left_mca: { es: 'Afasia y hemiparesia derecha', en: 'Aphasia and right hemiparesis' },
-  wallenberg_right: { es: 'Síndrome cruzado con Horner derecho', en: 'Crossed syndrome with right Horner' },
-  brown_sequard_right_t8: { es: 'Hemisección medular con nivel torácico', en: 'Hemicord syndrome with thoracic level' },
-  common_peroneal_left: { es: 'Pie caído izquierdo', en: 'Left foot drop' },
-  l5_radiculopathy_left: { es: 'Debilidad L5 izquierda', en: 'Left L5 weakness' },
-  cauda_equina: { es: 'Debilidad de piernas con silla de montar', en: 'Leg weakness with saddle anaesthesia' },
-  conus_medullaris: { es: 'Silla de montar y esfínteres', en: 'Saddle and sphincters' },
-  median_cts_right: { es: 'Parestesias de la mano derecha (mediano)', en: 'Right hand paraesthesia (median)' },
-  radial_spiral_groove_right: { es: 'Caída de la muñeca derecha', en: 'Right wrist drop' },
-  ulnar_elbow_left: { es: 'Debilidad de la mano izquierda (cubital)', en: 'Left hand weakness (ulnar)' },
-  // v3: two lesions at distinct sites (multifocal search)
-  wallenberg_right__peroneal_left: { es: 'Síndrome cruzado y pie caído contralateral (dos lesiones)', en: 'Crossed syndrome plus contralateral foot drop (two lesions)' },
-  median_right__ulnar_left: { es: 'Mano derecha (mediano) y mano izquierda (cubital) (dos lesiones)', en: 'Right median and left ulnar hands (two lesions)' },
-  left_mca__peroneal_left: { es: 'Afasia con hemiparesia derecha y pie caído izquierdo (dos lesiones)', en: 'Aphasia with right hemiparesis plus left foot drop (two lesions)' },
+
+export type ExampleGroup = 'cortex' | 'brainstem' | 'spinal' | 'pns' | 'multi'
+export const GROUPS: { id: ExampleGroup; es: string; en: string }[] = [
+  { id: 'cortex', es: 'Corteza y hemisferios cerebrales', en: 'Cortex and cerebral hemispheres' },
+  { id: 'brainstem', es: 'Tronco del encéfalo, cerebelo y pares craneales', en: 'Brainstem, cerebellum and cranial nerves' },
+  { id: 'spinal', es: 'Médula espinal', en: 'Spinal cord' },
+  { id: 'pns', es: 'Sistema nervioso periférico', en: 'Peripheral nervous system' },
+  { id: 'multi', es: 'Varias lesiones', en: 'More than one lesion' },
+]
+type Name = { es: string; en: string; group: ExampleGroup }
+const n = (group: ExampleGroup, es: string, en: string): Name => ({ es, en, group })
+const NAMES: Record<string, Name> = {
+  // ---- cortex and hemispheres
+  left_mca: n('cortex', 'Afasia y hemiparesia derecha', 'Aphasia and right hemiparesis'),
+  mca_global_aphasia: n('cortex', 'Afasia global con hemiplejia derecha', 'Global aphasia with right hemiplegia'),
+  right_mca_neglect: n('cortex', 'Heminegligencia y hemiparesia izquierda', 'Neglect and left hemiparesis'),
+  wernicke_left_temporal: n('cortex', 'Afasia fluente con defecto del campo superior derecho', 'Fluent aphasia with right upper field defect'),
+  broca_isolated: n('cortex', 'Afasia no fluente sin debilidad', 'Non-fluent aphasia without weakness'),
+  pca_hemianopia_right: n('cortex', 'Hemianopsia derecha y alexia sin agrafia', 'Right hemianopia and alexia without agraphia'),
+  aca_left_crural: n('cortex', 'Debilidad de la pierna derecha con reflejo de prensión', 'Right leg weakness with grasp reflex'),
+  lacunar_pure_motor_right: n('cortex', 'Hemiparesia derecha motora pura', 'Pure motor right hemiparesis'),
+  thalamic_pure_sensory_left: n('cortex', 'Hipoestesia de cara y hemicuerpo izquierdos', 'Left face and body numbness'),
+  parkinsonism_right: n('cortex', 'Rigidez derecha y marcha a pasos cortos', 'Right-sided rigidity and shuffling gait'),
+  // ---- brainstem, cerebellum, cranial nerves
+  wallenberg_right: n('brainstem', 'Síndrome cruzado con Horner derecho', 'Crossed syndrome with right Horner'),
+  aica_right: n('brainstem', 'Parálisis facial, hipoacusia y ataxia derechas', 'Right facial palsy, hearing loss and ataxia'),
+  weber_left: n('brainstem', 'Ptosis y midriasis izquierdas con hemiparesia derecha', 'Left ptosis and mydriasis with right hemiparesis'),
+  millard_gubler_left: n('brainstem', 'Diplopía y parálisis facial izquierdas con hemiparesia derecha', 'Left diplopia and facial palsy with right hemiparesis'),
+  ino_right: n('brainstem', 'Diplopía horizontal con aducción derecha limitada', 'Horizontal diplopia with impaired right adduction'),
+  cerebellar_left: n('brainstem', 'Torpeza de los miembros izquierdos y nistagmo', 'Left limb clumsiness and nystagmus'),
+  vestibular_neuritis_right: n('brainstem', 'Vértigo agudo con impulso cefálico patológico', 'Acute vertigo with abnormal head impulse'),
+  bell_palsy_right: n('brainstem', 'Parálisis facial derecha que incluye la frente', 'Right facial palsy including the forehead'),
+  cn6_palsy_left: n('brainstem', 'Diplopía horizontal al mirar a la izquierda', 'Horizontal diplopia on left gaze'),
+  cn3_pupil_right: n('brainstem', 'Ptosis derecha con pupila dilatada', 'Right ptosis with a dilated pupil'),
+  // ---- spinal cord
+  cervical_myelopathy: n('spinal', 'Torpeza de manos y marcha espástica', 'Clumsy hands and spastic gait'),
+  transverse_myelitis_t6: n('spinal', 'Paraparesia con nivel sensitivo y retención urinaria', 'Paraparesis with a sensory level and urinary retention'),
+  brown_sequard_right_t8: n('spinal', 'Hemisección medular con nivel torácico', 'Hemicord syndrome with thoracic level'),
+  anterior_cord_t10: n('spinal', 'Paraplejia con tacto y vibración conservados', 'Paraplegia with touch and vibration preserved'),
+  central_cord: n('spinal', 'Brazos más débiles que piernas e hipoestesia en capa', 'Arms weaker than legs and cape sensory loss'),
+  subacute_combined_degeneration: n('spinal', 'Romberg positivo con plantares extensores', 'Positive Romberg with extensor plantars'),
+  als: n('spinal', 'Atrofia y fasciculaciones con reflejos vivos', 'Atrophy and fasciculations with brisk reflexes'),
+  conus_medullaris: n('spinal', 'Silla de montar y esfínteres', 'Saddle and sphincters'),
+  // ---- peripheral nervous system
+  median_cts_right: n('pns', 'Parestesias de la mano derecha (mediano)', 'Right hand paraesthesia (median)'),
+  ulnar_elbow_left: n('pns', 'Debilidad de la mano izquierda (cubital)', 'Left hand weakness (ulnar)'),
+  radial_spiral_groove_right: n('pns', 'Caída de la muñeca derecha', 'Right wrist drop'),
+  common_peroneal_left: n('pns', 'Pie caído izquierdo', 'Left foot drop'),
+  foot_drop_l5_dermatome: n('pns', 'Pie caído izquierdo con hipoestesia en la pierna', 'Left foot drop with leg numbness'),
+  l5_radiculopathy_left: n('pns', 'Debilidad L5 izquierda', 'Left L5 weakness'),
+  l4_radiculopathy: n('pns', 'Debilidad del cuádriceps izquierdo con rotuliano abolido', 'Left quadriceps weakness with absent knee jerk'),
+  s1_radiculopathy_left: n('pns', 'Ciática izquierda con aquíleo abolido', 'Left sciatica with absent ankle jerk'),
+  c6_radiculopathy_right: n('pns', 'Dolor cervical con debilidad del brazo derecho', 'Neck pain with right arm weakness'),
+  cauda_equina: n('pns', 'Debilidad de piernas con silla de montar', 'Leg weakness with saddle anaesthesia'),
+  meralgia_paresthetica_left: n('pns', 'Hormigueo en la cara externa del muslo izquierdo', 'Tingling on the outer left thigh'),
+  diabetic_polyneuropathy: n('pns', 'Hipoestesia en calcetín y aquíleos abolidos', 'Stocking sensory loss and absent ankle jerks'),
+  guillain_barre: n('pns', 'Debilidad ascendente con arreflexia', 'Ascending weakness with areflexia'),
+  myasthenia_gravis: n('pns', 'Ptosis y diplopía que empeoran con el esfuerzo', 'Ptosis and diplopia worse with effort'),
+  // ---- more than one lesion (multifocal search)
+  wallenberg_right__peroneal_left: n('multi', 'Síndrome cruzado y pie caído contralateral', 'Crossed syndrome plus contralateral foot drop'),
+  median_right__ulnar_left: n('multi', 'Mano derecha (mediano) y mano izquierda (cubital)', 'Right median and left ulnar hands'),
+  left_mca__peroneal_left: n('multi', 'Afasia con hemiparesia derecha y pie caído izquierdo', 'Aphasia with right hemiparesis plus left foot drop'),
 }
+const ORDER = Object.keys(NAMES)
 export const EXAMPLES = Object.keys(files).map((path) => {
   const id = path.split('/').pop()!.replace('.input.json', '')
-  return { id, name: NAMES[id] ?? null, load: files[path] as () => Promise<unknown> }
-}).filter((x) => x.name)
+  return { id, name: NAMES[id] ?? null, group: NAMES[id]?.group, load: files[path] as () => Promise<unknown> }
+}).filter((x) => x.name).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id))
+export const EXAMPLE_GROUPS = GROUPS.map((g) => ({ ...g, items: EXAMPLES.filter((e) => e.group === g.id) })).filter((g) => g.items.length)

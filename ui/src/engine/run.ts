@@ -1,6 +1,6 @@
 // Thin wrapper over the NeuroAlgo engine (pure TS, algo/src/index.ts). The atlas registry is loaded lazily:
 // it only enables vertebral-level notes and the registry version.
-import { localize, nextExams, traceRules, LOCALIZE } from '../../../algo/src/index.ts'
+import { localize, nextExams, traceRules, traceCond, deriveSigns, LOCALIZE } from '../../../algo/src/index.ts'
 
 let registry: any
 export async function loadRegistry() {
@@ -21,4 +21,10 @@ export async function runNextExams(exam: unknown): Promise<any[]> {
   return nextExams(exam as any, { registry: await loadRegistry() })
 }
 export function runTrace(exam: unknown): any[] { return traceRules(exam as any) }
+/** Evaluates one bare condition (derived-sign rule or discriminator) against an exam, once per body side. */
+export function traceCondFor(exam: unknown, cond: any, forEach: string): { side: string | null; tree: any }[] {
+  const { base } = deriveSigns(exam as any)
+  const sides: (string | undefined)[] = forEach === 'side' || forEach === 'side_root' ? ['L', 'R'] : [undefined]
+  return sides.map((S) => ({ side: S ?? null, tree: traceCond(cond, { ...base, S } as any) }))
+}
 export { LOCALIZE }

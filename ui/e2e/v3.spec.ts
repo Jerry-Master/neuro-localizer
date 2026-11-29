@@ -93,21 +93,32 @@ test('visor 3D: buscar una estructura, ficha clínica, separar estructuras y cor
   await expect(resultCard(page)).toBeVisible()
 })
 
-test('revisión clínica de las reglas: árbol de cada regla, prueba con un caso y veredicto guardado', async ({ page }) => {
+test('revisión clínica de las reglas: tres familias, prueba con un caso, árbol con ✓/✗ y veredicto guardado', async ({ page }) => {
   await page.goto('./revision.html', { waitUntil: 'networkidle' })
-  await expect(page.locator('.rv-card').first()).toBeVisible()
-  expect(await page.locator('.rv-card').count()).toBeGreaterThan(20)
-  await page.locator('.rv-check input').check()
-  expect(await page.locator('.rv-card').count()).toBeGreaterThan(50)
+  // three families (localization · derived signs · discriminators), each with its own count
+  await expect(page.locator('.rv-tabs .rv-tg')).toHaveCount(3)
   await page.locator('.rv-case select').selectOption('wallenberg_right')
-  await expect(page.locator('.rv-card.is-fired').first()).toBeVisible()
-  const card = page.locator('.rv-card.is-fired').first()
-  await card.locator('.rv-node.is-true').first().scrollIntoViewIfNeeded()
-  await card.locator('.rv-verdict', { hasText: 'Conforme' }).tap()
-  await card.locator('textarea').fill('ok e2e')
-  const id = await card.getAttribute('id')
-  await page.reload({ waitUntil: 'networkidle' })
-  await expect(page.locator(`[id="${id}"] .rv-verdict.is-on`)).toHaveText('Conforme')
+  await expect(page.locator('.rv-tabfire').first()).toBeVisible()
+  // the level map marks how many rules fire with the case; open that level (phones: map → list → detail)
+  await page.locator('.rv-lv').filter({ has: page.locator('.rv-badge') }).first().tap()
+  const fired = page.locator('.rv-row').filter({ has: page.locator('.rv-fired') }).first()
+  await expect(fired).toBeVisible()
+  const title = (await fired.locator('.rv-rowmain b').textContent())!
+  await fired.tap()
+  const detail = page.locator('.rv-detail').filter({ has: page.locator('.rv-verdict') })
+  await expect(detail.locator('.rv-fired-chip')).toBeVisible()
+  await expect(detail.locator('.rv-tree')).toBeVisible()
+  await detail.locator('.rv-vbtn', { hasText: 'Conforme' }).tap()
+  await detail.locator('textarea').fill('ok e2e')
   await expect(page.locator('.rv-progress b')).toHaveText('1')
   await shot(page, 'v3-05-revision')
+  // the verdict is kept in this browser
+  await page.reload({ waitUntil: 'networkidle' })
+  await expect(page.locator('.rv-progress b')).toHaveText('1')
+  if (!(await page.locator('.rv-row', { hasText: title }).first().isVisible())) {
+    await page.locator('.rv-case select').selectOption('wallenberg_right')
+    await page.locator('.rv-lv').filter({ has: page.locator('.rv-badge') }).first().tap()
+  }
+  await page.locator('.rv-row', { hasText: title }).first().tap()
+  await expect(page.locator('.rv-vbtn.is-on')).toContainText('Conforme')
 })

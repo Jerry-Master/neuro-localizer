@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.3.0",
+  "schema_version": "0.4.0",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-009-cauda-equina",
   "engine": {
-    "version": "0.3.0",
-    "ruleset_version": "0.3.0"
+    "version": "0.4.0",
+    "ruleset_version": "0.4.0"
   },
   "status": "localized",
   "derived_signs": [
@@ -134,18 +134,18 @@
           "weight": 1,
           "label": "afectación de piernas asimétrica (radicular)",
           "findings": [
-            "/motor/groups/hip_abduction/L",
-            "/motor/groups/hip_abduction/R",
-            "/motor/groups/knee_extension/L",
-            "/motor/groups/knee_extension/R",
-            "/motor/groups/knee_flexion/L",
-            "/motor/groups/knee_flexion/R",
             "/motor/groups/ankle_dorsiflexion/L",
             "/motor/groups/ankle_dorsiflexion/R",
             "/motor/groups/ankle_plantarflexion/L",
             "/motor/groups/ankle_plantarflexion/R",
             "/motor/groups/hallux_extension/L",
-            "/motor/groups/hallux_extension/R"
+            "/motor/groups/hallux_extension/R",
+            "/motor/groups/hip_abduction/L",
+            "/motor/groups/hip_abduction/R",
+            "/motor/groups/knee_extension/L",
+            "/motor/groups/knee_extension/R",
+            "/motor/groups/knee_flexion/L",
+            "/motor/groups/knee_flexion/R"
           ]
         },
         {
@@ -161,13 +161,13 @@
           "weight": 0.5,
           "label": "debilidad de segunda motoneurona en miotomas no contiguos (polirradicular)",
           "findings": [
-            "/motor/groups/hip_abduction/L",
-            "/motor/groups/knee_extension/L",
-            "/motor/groups/knee_flexion/L",
             "/motor/groups/ankle_dorsiflexion/L",
             "/motor/groups/ankle_plantarflexion/L",
             "/motor/groups/hallux_extension/L",
-            "/motor/groups/hallux_extension/R"
+            "/motor/groups/hallux_extension/R",
+            "/motor/groups/hip_abduction/L",
+            "/motor/groups/knee_extension/L",
+            "/motor/groups/knee_flexion/L"
           ]
         }
       ],
@@ -236,11 +236,11 @@
       "vascular_territory": null,
       "lesion_pattern": "transverse",
       "lesion_type": "unspecified",
-      "score": 17.5,
+      "score": 23.5,
       "prior": 0,
       "score_breakdown": {
-        "explained": 26,
-        "unexplained": 3,
+        "explained": 29,
+        "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
         "soft": 0,
@@ -262,8 +262,8 @@
           "weight": -1,
           "label": "arreflexia o hiporreflexia de la pierna (segunda motoneurona; también posible en el shock medular)",
           "findings": [
-            "/reflexes/deep_tendon/patellar/L",
-            "/reflexes/deep_tendon/achilles/L"
+            "/reflexes/deep_tendon/achilles/L",
+            "/reflexes/deep_tendon/patellar/L"
           ]
         },
         {
@@ -271,13 +271,13 @@
           "weight": -1,
           "label": "debilidad de segunda motoneurona en miotomas no contiguos (polirradicular)",
           "findings": [
-            "/motor/groups/hip_abduction/L",
-            "/motor/groups/knee_extension/L",
-            "/motor/groups/knee_flexion/L",
             "/motor/groups/ankle_dorsiflexion/L",
             "/motor/groups/ankle_plantarflexion/L",
             "/motor/groups/hallux_extension/L",
-            "/motor/groups/hallux_extension/R"
+            "/motor/groups/hallux_extension/R",
+            "/motor/groups/hip_abduction/L",
+            "/motor/groups/knee_extension/L",
+            "/motor/groups/knee_flexion/L"
           ]
         },
         {
@@ -285,18 +285,18 @@
           "weight": -0.5,
           "label": "afectación de piernas asimétrica (radicular)",
           "findings": [
-            "/motor/groups/hip_abduction/L",
-            "/motor/groups/hip_abduction/R",
-            "/motor/groups/knee_extension/L",
-            "/motor/groups/knee_extension/R",
-            "/motor/groups/knee_flexion/L",
-            "/motor/groups/knee_flexion/R",
             "/motor/groups/ankle_dorsiflexion/L",
             "/motor/groups/ankle_dorsiflexion/R",
             "/motor/groups/ankle_plantarflexion/L",
             "/motor/groups/ankle_plantarflexion/R",
             "/motor/groups/hallux_extension/L",
-            "/motor/groups/hallux_extension/R"
+            "/motor/groups/hallux_extension/R",
+            "/motor/groups/hip_abduction/L",
+            "/motor/groups/hip_abduction/R",
+            "/motor/groups/knee_extension/L",
+            "/motor/groups/knee_extension/R",
+            "/motor/groups/knee_flexion/L",
+            "/motor/groups/knee_flexion/R"
           ]
         }
       ],
@@ -328,13 +328,12 @@
         "/sensory/regions/pain_temp/S3/L",
         "/sensory/regions/pain_temp/S3/R",
         "/sensory/regions/pain_temp/S4/L",
-        "/sensory/regions/pain_temp/S4/R"
-      ],
-      "unexplained": [
+        "/sensory/regions/pain_temp/S4/R",
         "/sphincters/anal_tone",
         "/sphincters/voluntary_anal_contraction",
         "/sphincters/bladder"
       ],
+      "unexplained": [],
       "contradicting": [],
       "reasoning_step_ids": [
         "S1",
@@ -575,11 +574,11 @@
         "/motor/groups/ankle_plantarflexion/L",
         "/motor/groups/hallux_extension/L",
         "/motor/groups/hallux_extension/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
         "/motor/groups/hip_abduction/R",
         "/motor/groups/knee_extension/R",
         "/motor/groups/knee_flexion/R",
-        "/motor/groups/ankle_dorsiflexion/R",
-        "/motor/groups/ankle_plantarflexion/R",
         "/reflexes/deep_tendon/patellar/L"
       ],
       "rule_ids": [
@@ -610,13 +609,13 @@
         "/motor/groups/ankle_plantarflexion/L",
         "/motor/groups/hallux_extension/L",
         "/motor/groups/hallux_extension/R",
-        "/reflexes/deep_tendon/patellar/L",
         "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/deep_tendon/patellar/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
         "/motor/groups/hip_abduction/R",
         "/motor/groups/knee_extension/R",
-        "/motor/groups/knee_flexion/R",
-        "/motor/groups/ankle_dorsiflexion/R",
-        "/motor/groups/ankle_plantarflexion/R"
+        "/motor/groups/knee_flexion/R"
       ],
       "rule_ids": [
         "LOC-SC-001"
@@ -628,7 +627,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-CE-001:31.5:0.5:0.95,LOC-SC-001:17.5:0:0"
+        "ranking": "LOC-CE-001:31.5:0.5:0.95,LOC-SC-001:23.5:0:0"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
@@ -715,6 +714,7 @@
       ]
     }
   ],
+  "unknown_mass": 0.05,
   "summary": {
     "confident": {
       "scope": "structure",

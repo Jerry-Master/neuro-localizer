@@ -1,0 +1,695 @@
+{
+  "schema_version": "0.4.0",
+  "registry_version": "0.4.2-draft",
+  "exam_id": "ex-cervical-myelopathy",
+  "engine": {
+    "version": "0.4.0",
+    "ruleset_version": "0.4.0"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.UMN_PATTERN",
+      "body_side": "L",
+      "supporting_findings": [
+        "/reflexes/plantar/L"
+      ],
+      "rule_id": "DRV-UMN-001"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.UMN_PATTERN",
+      "body_side": "R",
+      "supporting_findings": [
+        "/reflexes/plantar/R"
+      ],
+      "rule_id": "DRV-UMN-001"
+    },
+    {
+      "id": "D3",
+      "code": "SIGN.HEMIPARESIS_EQUAL",
+      "body_side": "L",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/thumb_abduction/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L"
+      ],
+      "rule_id": "DRV-MOT-005"
+    },
+    {
+      "id": "D4",
+      "code": "SIGN.HEMIPARESIS_EQUAL",
+      "body_side": "R",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/thumb_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R"
+      ],
+      "rule_id": "DRV-MOT-005"
+    },
+    {
+      "id": "D5",
+      "code": "SIGN.DISSOCIATED_POSTERIOR_COLUMN",
+      "supporting_findings": [
+        "/sensory/overall/vibration",
+        "/sensory/overall/pain_temp"
+      ],
+      "rule_id": "DRV-SEN-007"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "spinal_cord",
+      "span": {
+        "from": "c4",
+        "to": "c6"
+      },
+      "side": "bilateral",
+      "structure": {
+        "atlas_id": "sc.c4.m.cord",
+        "label": "Médula cervical C4–C6 (mielopatía)"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.CERVICAL_MYELOPATHY",
+        "label": "Mielopatía cervical"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "transverse",
+      "lesion_type": "unspecified",
+      "score": 27,
+      "prior": 0.5,
+      "score_breakdown": {
+        "explained": 26,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 1
+      },
+      "discriminators": [
+        {
+          "id": "DSC-SENSORY_ANY",
+          "weight": 1,
+          "label": "alteración sensitiva objetiva",
+          "findings": [
+            "/sensory/overall/light_touch",
+            "/sensory/overall/vibration",
+            "/sensory/regions/light_touch/C6/L",
+            "/sensory/regions/light_touch/C6/R",
+            "/sensory/regions/light_touch/C7/L",
+            "/sensory/regions/light_touch/C7/R"
+          ]
+        }
+      ],
+      "confidence": 0.88,
+      "explains": [
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/thumb_abduction/R",
+        "/motor/groups/thumb_abduction/L",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/biceps/L",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/triceps/L",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/plantar/L",
+        "/reflexes/pyramidal_signs/hoffmann/R",
+        "/reflexes/pyramidal_signs/hoffmann/L",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/vibration",
+        "/sensory/regions/light_touch/C6/R",
+        "/sensory/regions/light_touch/C6/L",
+        "/sensory/regions/light_touch/C7/R",
+        "/sensory/regions/light_touch/C7/L",
+        "/gait/pattern",
+        "/gait/tandem"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S7",
+        "S9"
+      ],
+      "rule_ids": [
+        "LOC-SC-004",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "spinal_cord",
+      "span": {
+        "from": "c2",
+        "to": "t10"
+      },
+      "side": "bilateral",
+      "structure": {
+        "atlas_id": "sc.c2.m.cord",
+        "label": "Cordones posteriores y laterales de la médula (cervicodorsal)"
+      },
+      "compatibility": "less",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.SUBACUTE_COMBINED",
+        "label": "Síndrome cordonal posterior y lateral (degeneración combinada)"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "posterior_cord",
+      "lesion_type": "unspecified",
+      "score": 26,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 26,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.12,
+      "explains": [
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/thumb_abduction/R",
+        "/motor/groups/thumb_abduction/L",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/biceps/L",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/triceps/L",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/plantar/L",
+        "/reflexes/pyramidal_signs/hoffmann/R",
+        "/reflexes/pyramidal_signs/hoffmann/L",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/vibration",
+        "/sensory/regions/light_touch/C6/R",
+        "/sensory/regions/light_touch/C6/L",
+        "/sensory/regions/light_touch/C7/R",
+        "/sensory/regions/light_touch/C7/L",
+        "/gait/pattern",
+        "/gait/tandem"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S6",
+        "S8",
+        "S9"
+      ],
+      "rule_ids": [
+        "LOC-SC-007",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 26,
+        "n_head": 0,
+        "n_L": 11,
+        "n_R": 11,
+        "n_global": 4
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/thumb_abduction/R",
+        "/motor/groups/thumb_abduction/L",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/biceps/L",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/triceps/L",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/plantar/L",
+        "/reflexes/pyramidal_signs/hoffmann/R",
+        "/reflexes/pyramidal_signs/hoffmann/L",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/vibration",
+        "/sensory/regions/light_touch/C6/R",
+        "/sensory/regions/light_touch/C6/L",
+        "/sensory/regions/light_touch/C7/R",
+        "/sensory/regions/light_touch/C7/L",
+        "/gait/pattern",
+        "/gait/tandem"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.umn.001",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "n_strong": 1,
+        "n_support": 0
+      },
+      "text": "Debilidad del lado izquierdo con signos de primera motoneurona: compatible con afectación de la vía corticoespinal.",
+      "supporting_findings": [
+        "/reflexes/plantar/L"
+      ],
+      "rule_ids": [
+        "DRV-UMN-001"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.umn.001",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "n_strong": 1,
+        "n_support": 0
+      },
+      "text": "Debilidad del lado derecho con signos de primera motoneurona: compatible con afectación de la vía corticoespinal.",
+      "supporting_findings": [
+        "/reflexes/plantar/R"
+      ],
+      "rule_ids": [
+        "DRV-UMN-001"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "derive",
+      "template_id": "drv.mot.005",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "face": false,
+        "arm_mean": 4.5,
+        "leg_mean": 5
+      },
+      "text": "Hemiparesia izquierda proporcionada: brazo y pierna afectados de forma parecida (fuerza distal media: brazo 4.5, pierna 5).",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/thumb_abduction/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L"
+      ],
+      "rule_ids": [
+        "DRV-MOT-005"
+      ],
+      "derived_sign_ids": [
+        "D3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "derive",
+      "template_id": "drv.mot.005",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "face": false,
+        "arm_mean": 4.5,
+        "leg_mean": 5
+      },
+      "text": "Hemiparesia derecha proporcionada: brazo y pierna afectados de forma parecida (fuerza distal media: brazo 4.5, pierna 5).",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/thumb_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R"
+      ],
+      "rule_ids": [
+        "DRV-MOT-005"
+      ],
+      "derived_sign_ids": [
+        "D4"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "derive",
+      "template_id": "drv.sen.007",
+      "params": {},
+      "text": "Vibración/posición alteradas con dolor/temperatura normales: disociación de cordones posteriores.",
+      "supporting_findings": [
+        "/sensory/overall/vibration",
+        "/sensory/overall/pain_temp"
+      ],
+      "rule_ids": [
+        "DRV-SEN-007"
+      ],
+      "derived_sign_ids": [
+        "D5"
+      ]
+    },
+    {
+      "id": "S7",
+      "stage": "localize",
+      "template_id": "loc.sc.004",
+      "params": {
+        "lesion_side": "bilateral",
+        "from": "C4",
+        "to": "C6",
+        "discriminators": "DSC-SENSORY_ANY:1"
+      },
+      "text": "Signos de primera motoneurona en ambas piernas con afectación de los brazos (debilidad, Hoffmann, hipoestesia en manos o reflejos invertidos): médula cervical (mielopatía); el nivel lo marcan los segmentos con signos de segunda motoneurona. A favor: alteración sensitiva objetiva.",
+      "supporting_findings": [
+        "/reflexes/plantar/L",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/thumb_abduction/L",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/vibration",
+        "/sensory/regions/light_touch/C6/L",
+        "/sensory/regions/light_touch/C6/R",
+        "/sensory/regions/light_touch/C7/L",
+        "/sensory/regions/light_touch/C7/R"
+      ],
+      "rule_ids": [
+        "LOC-SC-004"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S8",
+      "stage": "localize",
+      "template_id": "loc.sc.007",
+      "params": {
+        "lesion_side": "bilateral",
+        "from": "C2",
+        "to": "T10"
+      },
+      "text": "Vibración/posición alteradas (Romberg) con signos piramidales en ambas piernas y termoalgesia conservada: cordones posteriores y laterales de la médula (patrón de degeneración combinada subaguda: déficit de B12/cobre).",
+      "supporting_findings": [
+        "/sensory/overall/vibration",
+        "/sensory/overall/pain_temp",
+        "/reflexes/plantar/L",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R"
+      ],
+      "rule_ids": [
+        "LOC-SC-007"
+      ],
+      "supporting_steps": [
+        "S6"
+      ]
+    },
+    {
+      "id": "S9",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-SC-004:27:0.5:0.88,LOC-SC-007:26:0:0.12"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ],
+      "supporting_steps": [
+        "S7",
+        "S8"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.2-draft",
+    "case_id": "ex-cervical-myelopathy",
+    "regions": [
+      {
+        "atlas_id": "sc.c4.m.cord",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.88,
+        "hypothesis": "h1",
+        "label": "Médula cervical C4–C6 (mielopatía)"
+      },
+      {
+        "atlas_id": "sc.c4.l.lateral_corticospinal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.88,
+        "hypothesis": "h1",
+        "label": "Médula cervical C4–C6 (mielopatía)"
+      },
+      {
+        "atlas_id": "sc.c4.r.lateral_corticospinal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.88,
+        "hypothesis": "h1",
+        "label": "Médula cervical C4–C6 (mielopatía)"
+      },
+      {
+        "atlas_id": "sc.c4.l.fasciculus_cuneatus",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.88,
+        "hypothesis": "h1",
+        "label": "Médula cervical C4–C6 (mielopatía)"
+      },
+      {
+        "atlas_id": "sc.c4.r.fasciculus_cuneatus",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.88,
+        "hypothesis": "h1",
+        "label": "Médula cervical C4–C6 (mielopatía)"
+      },
+      {
+        "atlas_id": "sc.c4.l.ventral_horn",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.88,
+        "hypothesis": "h1",
+        "label": "Médula cervical C4–C6 (mielopatía)"
+      },
+      {
+        "atlas_id": "sc.c4.r.ventral_horn",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.88,
+        "hypothesis": "h1",
+        "label": "Médula cervical C4–C6 (mielopatía)"
+      },
+      {
+        "atlas_id": "sc.c2.l.fasciculus_gracilis",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.12,
+        "hypothesis": "h2",
+        "label": "Cordones posteriores y laterales de la médula (cervicodorsal)"
+      },
+      {
+        "atlas_id": "sc.c2.r.fasciculus_gracilis",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.12,
+        "hypothesis": "h2",
+        "label": "Cordones posteriores y laterales de la médula (cervicodorsal)"
+      },
+      {
+        "atlas_id": "sc.c2.l.fasciculus_cuneatus",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.12,
+        "hypothesis": "h2",
+        "label": "Cordones posteriores y laterales de la médula (cervicodorsal)"
+      },
+      {
+        "atlas_id": "sc.c2.r.fasciculus_cuneatus",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.12,
+        "hypothesis": "h2",
+        "label": "Cordones posteriores y laterales de la médula (cervicodorsal)"
+      },
+      {
+        "atlas_id": "sc.c2.l.lateral_corticospinal",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.12,
+        "hypothesis": "h2",
+        "label": "Cordones posteriores y laterales de la médula (cervicodorsal)"
+      },
+      {
+        "atlas_id": "sc.c2.r.lateral_corticospinal",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.12,
+        "hypothesis": "h2",
+        "label": "Cordones posteriores y laterales de la médula (cervicodorsal)"
+      }
+    ],
+    "spans": [
+      {
+        "atlas_id": "sc.l.lateral_corticospinal",
+        "from": "c1",
+        "to": "s5",
+        "role": "pathway",
+        "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "sc.r.lateral_corticospinal",
+        "from": "c1",
+        "to": "s5",
+        "role": "pathway",
+        "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "sc.l.fasciculus_gracilis",
+        "from": "c1",
+        "to": "s5",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "hypothesis": "h2"
+      },
+      {
+        "atlas_id": "sc.r.fasciculus_gracilis",
+        "from": "c1",
+        "to": "s5",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "hypothesis": "h2"
+      },
+      {
+        "atlas_id": "sc.l.lateral_corticospinal",
+        "from": "c1",
+        "to": "s5",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "hypothesis": "h2"
+      },
+      {
+        "atlas_id": "sc.r.lateral_corticospinal",
+        "from": "c1",
+        "to": "s5",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "hypothesis": "h2"
+      }
+    ],
+    "camera_hint": {
+      "focus": "sc.c4.m.cord",
+      "view": "posterior"
+    },
+    "layers_hint": [
+      "spinal_cord"
+    ]
+  },
+  "suggested_exams": [
+    {
+      "pointer": "/cranial_nerves/XII",
+      "reason": "Lengua (atrofia/fasciculaciones) y reflejo maseterino: si están alterados, pensar en enfermedad de motoneurona, no en mielopatía."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "SEGMENT_NOT_VERTEBRAL",
+      "text": "Segmento medular C4–C6 ≠ nivel vertebral: ≈ cuerpo vertebral C4–C6, ±1 nivel (variable entre individuos; no confundir con la apófisis espinosa)."
+    }
+  ],
+  "unknown_mass": 0,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Médula cervical C4–C6 (mielopatía)",
+      "probability": 0.88
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.99
+      },
+      {
+        "scope": "system_side",
+        "code": "cns.R",
+        "label": "sistema nervioso central, lado derecho",
+        "probability": 0
+      },
+      {
+        "scope": "level",
+        "code": "spinal_cord",
+        "label": "médula espinal",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "spinal_cord.bilateral",
+        "label": "médula espinal bilateral",
+        "probability": 0.99
+      },
+      {
+        "scope": "region",
+        "code": "spinal_cord.bilateral.C",
+        "label": "médula espinal cervical bilateral",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Médula cervical C4–C6 (mielopatía)",
+        "probability": 0.88
+      }
+    ]
+  }
+}

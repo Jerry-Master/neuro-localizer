@@ -50,7 +50,13 @@ export interface Neuro3DViewerHandle {
   focusLesion: () => void
   focusRegion: (atlasId: string | string[]) => void
   /** v3: select a set of structures from outside (structure tree, «whole pathway») — same as a tap, without the tap. */
-  selectIds: (ids: string[], focus?: boolean, label?: string) => void
+  /** Selecciona (y opcionalmente encuadra) una unidad. Con `path`, los ids están en el orden de la vía: se dibuja una línea
+   *  que la recorre estación a estación y la selección se completa sola cuando se cargan las capas que faltaban (0.4.0). */
+  selectIds: (ids: string[], focus?: boolean, label?: string, opts?: { path?: boolean; line?: boolean }) => void
+  /** Nombre (registro del visor) de un id, o null. */
+  getLabel: (id: string) => string | null
+  /** Recorrido de la vía seleccionada: encuadra la estación i (pathStations) y ancla la etiqueta en ella. */
+  focusPathStation: (i: number) => void
   /** Opacidad efectiva (automática o manual) de una capa, sin el atenuado de «Aislar». */
   getLayerOpacity: (layer: string) => number
   /** v3: every region id that currently has geometry (loaded layers). */

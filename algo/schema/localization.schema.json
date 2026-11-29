@@ -17,7 +17,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.3.0"
+      "const": "0.4.0"
     },
     "registry_version": {
       "$ref": "#/$defs/semver"
@@ -49,8 +49,10 @@
         "no_rule_matched",
         "inconsistent_findings",
         "low_confidence",
-        "multifocal"
-      ]
+        "multifocal",
+        "undetermined"
+      ],
+      "description": "0.4.0: undetermined = «no lo sé» (top hypothesis below abstainBelow or not above the unmodelled alternative)."
     },
     "derived_signs": {
       "type": "array",
@@ -606,6 +608,12 @@
           }
         }
       }
+    },
+    "unknown_mass": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "0.4.0 open world: share of the confidence that goes to localizations the rules do not model / not enough evidence («no lo sé»). Calibrated on a synthetic bench; PENDING clinical validation."
     },
     "warnings": {
       "type": "array",

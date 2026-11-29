@@ -84,7 +84,7 @@ export function predicateText(fn: string, a: Record<string, any>, l: Locale): st
     case 'anyVal': return es ? `alguno alterado: ${listOf((a.pointers ?? []).map((p: string) => globLabel(p, l)), l)}` : `any abnormal: ${listOf((a.pointers ?? []).map((p: string) => globLabel(p, l)), l)}`
     case 'abn': return es ? `algún hallazgo alterado en: ${listOf([...new Set((a.items ?? []).map((i: any) => globLabel(i.g, l)))] as string[], l)}` : `any abnormal finding in: ${listOf([...new Set((a.items ?? []).map((i: any) => globLabel(i.g, l)))] as string[], l)}`
     case 'dtrIs': { const r = a.reflexes ?? [a.reflex]; const is = a.is === 'reduced' ? (es ? 'disminuido o abolido' : 'reduced or absent') : a.is === 'increased' ? (es ? 'exaltado' : 'brisk') : (es ? 'normal' : 'normal')
-      return es ? `reflejo ${listOf(r.map((x: string) => pointerLabel(`/reflexes/deep_tendon/${x}/L`, l).replace(/\s+(I|izquierdo)$/, '')), l)} ${is}` : `${listOf(r, l)} reflex ${is}` }
+      return es ? `reflejo ${listOf(r.map((x: string) => pointerLabel(`/reflexes/deep_tendon/${x}/L`, l).replace(/\s+(I|izquierdo)$/, '')), l)} ${is}${a.side ? ` (${sideTxt(a.side, l, 'S')})` : ''}` : `${listOf(r, l)} reflex ${is}` }
     case 'saddle': return es ? 'hipoestesia en silla de montar' : 'saddle sensory loss'
     case 'sphincter': return es ? 'disfunción de esfínteres o reflejos sacros abolidos' : 'sphincter dysfunction or absent sacral reflexes'
     case 'polyradicular': return es ? 'debilidad de segunda motoneurona en miotomas no contiguos' : 'LMN weakness in non-contiguous myotomes'
@@ -94,9 +94,9 @@ export function predicateText(fn: string, a: Record<string, any>, l: Locale): st
     case 'multiNerveThisRoot': return es ? 'debilidad en músculos de nervios distintos que comparten esta raíz' : 'weakness in muscles of different nerves sharing this root'
     case 'mainRootSpared': return es ? 'músculos de esta raíz conservados' : 'muscles of this root spared'
     case 'rootReflexNormal': return es ? 'reflejo de esta raíz normal' : 'reflex of this root normal'
-    case 'umn': return es ? 'debilidad con signos de primera motoneurona' : 'weakness with UMN signs'
+    case 'umn': return es ? `debilidad con signos de primera motoneurona${a.side ? ` (${sideTxt(a.side, l, 'S')})` : ''}` : 'weakness with UMN signs'
     case 'noUmn': return es ? 'debilidad sin signos de primera motoneurona' : 'weakness without UMN signs'
-    case 'lmn': return es ? 'debilidad con signos de segunda motoneurona' : 'weakness with LMN signs'
+    case 'lmn': return es ? `debilidad con signos de segunda motoneurona${a.side ? ` (${sideTxt(a.side, l, 'S')})` : ''}` : 'weakness with LMN signs'
     case 'noPyramidal': return es ? 'fuerza normal y plantares no extensores' : 'normal strength and non-extensor plantars'
     case 'hemiparesis': return es ? `hemiparesia${a.mode === 'arm_gt_leg' ? ' de predominio braquial' : a.mode === 'leg_gt_arm' ? ' de predominio crural' : a.mode === 'equal' ? ' proporcionada' : ''}` : 'hemiparesis'
     case 'monoLeg': return es ? 'monoparesia crural' : 'leg monoparesis'
@@ -120,14 +120,35 @@ export function predicateText(fn: string, a: Record<string, any>, l: Locale): st
     case 'territoryLoss': return es ? 'alteración sensitiva en el territorio de un nervio' : 'sensory loss in a nerve territory'
     case 'legNormal': return es ? 'pierna normal' : 'normal leg'
     case 'flaccid': return es ? 'flacidez y arreflexia' : 'flaccidity and areflexia'
-    case 'mus': return es ? `fuerza en ${listOf((a.groups ?? [a.group]).filter(Boolean).map((g: string) => muscleLabel(g, l)), l)}` : 'muscle strength'
-    case 'musBetter': return es ? 'unos músculos mejor conservados que otros' : 'some muscles better preserved'
-    case 'sensIs': return es ? 'sensibilidad alterada en la zona indicada' : 'sensation abnormal in the area'
+    case 'mus': {
+      const gs = (a.groups ?? [a.group]).filter(Boolean).map((g: string) => muscleLabel(g, l)), what = listOf(gs, l)
+      const st = a.is === 'weak' ? (es ? 'debilidad' : 'weakness') : a.is === 'normal' ? (es ? 'fuerza normal' : 'normal strength') : (es ? 'fuerza' : 'strength')
+      const n = a.min ? (es ? ` (al menos ${a.min} de ${gs.length})` : ` (at least ${a.min} of ${gs.length})`) : ''
+      return `${st} ${es ? 'en' : 'in'} ${what}${n}`
+    }
+    case 'musBetter': { const lab = (g: string) => muscleLabel(g, l)
+      return es ? `${lab(a.group)} mejor conservado que ${listOf((a.than ?? []).map(lab), l)}` : `${lab(a.group)} better preserved than ${listOf((a.than ?? []).map(lab), l)}` }
+    case 'sensIs': {
+      const reg = (x: string) => /^n\./.test(x) ? `${es ? 'nervio' : 'nerve'} ${x.slice(2).replace(/_/g, ' ')}` : `${es ? 'dermatoma' : 'dermatome'} ${x}`
+      const where = (a.regions ?? []).length ? listOf((a.regions as string[]).map(reg), l) : ''
+      const st = a.is === 'normal' ? (es ? 'sensibilidad normal' : 'normal sensation') : (es ? 'sensibilidad alterada' : 'abnormal sensation')
+      return where ? `${st} ${es ? 'en' : 'in'} ${where}` : st
+    }
     case 'sensoryDeficit': return es ? 'déficit sensitivo' : 'sensory deficit'
     case 'legSymmetry': return es ? 'afectación simétrica de las piernas' : 'symmetric leg involvement'
     case 'dominantIs': return es ? 'hemisferio dominante del lado indicado' : 'dominant hemisphere on the given side'
     case 'sacralLevel': return es ? 'nivel sensitivo sacro' : 'sacral sensory level'
     case 'patternSpan': return es ? 'patrón sensitivo suspendido' : 'suspended sensory pattern'
+    // 0.4.0 syndrome predicates (algo/src/predicates.ts)
+    case 'bilatUmn': { const w = a.limbs === 'legs' ? (es ? ' en las piernas' : ' in the legs') : a.limbs === 'arms' ? (es ? ' en los brazos' : ' in the arms') : ''
+      return es ? `signos de primera motoneurona en ambos lados${w}` : `upper motor neuron signs on both sides${w}` }
+    case 'armsGtLegs': return es ? 'brazos más débiles que piernas (distal)' : 'arms weaker than legs (distally)'
+    case 'centralSpan': return es ? 'tramo medular del patrón suspendido (por defecto C5–T1)' : 'cord span of the suspended pattern (default C5–T1)'
+    case 'areflexia': return es ? `reflejos disminuidos o abolidos en ambos lados (al menos ${a.min ?? 4})` : `reduced or absent reflexes on both sides (at least ${a.min ?? 4})`
+    case 'proximalSym': return es ? 'debilidad proximal simétrica' : 'symmetric proximal weakness'
+    case 'distalSensoryBilateral': return es ? 'hipoestesia distal en ambas piernas (calcetín o guante)' : 'distal sensory loss in both legs (stocking or glove)'
+    case 'rigidity': return es ? `rigidez${a.side ? ` (${sideTxt(a.side, l, 'S')})` : ''}` : 'rigidity'
+    case 'alsPattern': return es ? 'signos de segunda motoneurona en ≥ 2 regiones con signos de primera motoneurona' : 'lower motor neuron signs in ≥ 2 regions with upper motor neuron signs'
     default: return es ? 'criterio clínico' : 'clinical criterion'
   }
 }

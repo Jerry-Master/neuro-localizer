@@ -12,9 +12,9 @@ import { findMultifocal, type MfHyp } from "./multifocal.ts";
 import { ladder } from "./summary.ts";
 import { APHASIA_NAME, NERVE_NAME, SIDE_F, SIDE_LADO, SIDE_WORD, TOWARD, T, W, render, type Locale } from "./i18n.ts";
 
-export const SCHEMA_VERSION = "0.3.0";
-export const ENGINE_VERSION = "0.3.0";
-export const RULESET_VERSION = "0.3.0";
+export const SCHEMA_VERSION = "0.4.0";
+export const ENGINE_VERSION = "0.4.0";
+export const RULESET_VERSION = "0.4.0";
 /** Coarse fallback (0.2.2): confidence cap when only coarse hypotheses exist, and fixed weight of a coarse hypothesis appended after specific ones. */
 export const COARSE_CAP = 0.5;
 export const COARSE_APPENDED = 0.05;
@@ -223,7 +223,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
         if (!def) throw new Error(`Unknown discriminator ${d.id}`);
         const e = evalCond(def.when, ctx);
         if (!e.ok) continue;
-        const findings = uniq(e.cites).filter((p) => norm.facts.has(p));
+        const findings = uniq(e.cites).filter((p) => norm.facts.has(p)).sort(); // sorted: independent of key order in the exam
         discs.push({ id: d.id, weight: d.weight, label: def[locale], findings });
         bd.discriminators += d.weight;
         // never strips findings the hypothesis itself explains (they stay explained).
@@ -248,14 +248,23 @@ export const localize = (examIn: any, options: Options = {}): any => {
   // 0.2.2: specific rules always outrank coarse fallback rules (rules-coarse.ts). Coarse hypotheses are ranked on their own
   // (cap COARSE_CAP) only when no specific rule fired; otherwise up to 2 are appended (weight COARSE_APPENDED) for
   // abnormal findings that no kept specific hypothesis explains.
-  const key = (h: Hyp) => h.fit + RANK_RULE.weights.prior * h.prior;
+  // 0.4.0: the catch-all «nervous system, level not determinable» explains every finding by construction; it carries no
+  // localizing evidence, so its key is its prior only (it never outranks the unmodelled alternative).
+  const key = (h: Hyp) => (h.rule.id === CATCH_ALL ? 0 : h.fit) + RANK_RULE.weights.prior * h.prior;
   const sortH = (xs: Hyp[]) => xs.sort((a, b) => key(b) - key(a) || a.order - b.order || (a.S ?? "").localeCompare(b.S ?? ""));
+  // 0.4.0 open world: a null term (key = nullKey) competes in the denominator; temperature T scales every key.
+  const TEMP = RANK_RULE.temperature, NULL_KEY = RANK_RULE.nullKey;
+  let unknown = 1;
   const rankSet = (xs: Hyp[], cap: number, minC: number) => {
     sortH(xs);
-    const ws = xs.map((h) => Math.exp(key(h) - (xs.length ? key(xs[0]) : 0)));
-    const total = ws.reduce((x, y) => x + y, 0);
-    return xs.map((h, i) => ({ h, c: Math.min(cap, h.tpl.cap ?? 1, r2(ws[i] / total)), coarse: !!h.rule.coarse }))
-      .filter((x, i) => i < 2 || x.c >= minC).slice(0, 4);
+    const k0 = Math.max(xs.length ? key(xs[0]) : NULL_KEY, NULL_KEY);
+    const ws = xs.map((h) => Math.exp((key(h) - k0) / TEMP));
+    const wNull = Math.exp((NULL_KEY - k0) / TEMP);
+    const total = ws.reduce((x, y) => x + y, 0) + wNull;
+    const ranked = xs.map((h, i) => ({ h, c: Math.min(cap, h.tpl.cap ?? 1, r2(ws[i] / total)), coarse: !!h.rule.coarse }));
+    // what the capped/listed hypotheses do not claim is reported as unknown too (the 0.95 cap = never more than 95 % sure)
+    unknown = Math.max(r2(wNull / total), r2(1 - ranked.reduce((a, x) => a + x.c, 0)));
+    return ranked.filter((x, i) => i < 2 || x.c >= minC).slice(0, 4);
   };
   const specific = hyps.filter((h) => !h.rule.coarse), coarseH = hyps.filter((h) => h.rule.coarse);
   let kept: { h: Hyp; c: number; coarse: boolean }[];
@@ -277,8 +286,10 @@ export const localize = (examIn: any, options: Options = {}): any => {
       soft: h.breakdown.soft, incClauses: h.incClauses, discs: h.disc, site: `${h.rule.id}:${h.S ?? "-"}` }));
     mf = findMultifocal(cands, abnormalPtrs, key(kept[0].h), wt, RANK_RULE.weights);
     if (mf) {
-      const ws = [Math.exp(mf.key - mf.key), ...specific.map((h) => Math.exp(key(h) - mf!.key))];
-      mfConf = Math.min(RANK_RULE.maxConfidence, r2(ws[0] / ws.reduce((a, b) => a + b, 0)));
+      const k0 = Math.max(mf.key, NULL_KEY);
+      const ws = [Math.exp((mf.key - k0) / TEMP), ...specific.map((h) => Math.exp((key(h) - k0) / TEMP))], wNull = Math.exp((NULL_KEY - k0) / TEMP);
+      const tot = ws.reduce((a, b) => a + b, 0) + wNull;
+      mfConf = Math.min(RANK_RULE.maxConfidence, r2(ws[0] / tot)); unknown = r2(wNull / tot);
       const members = mf.members.map((i) => hyps[i]);
       const rest = kept.filter((k) => !members.includes(k.h)).map((k) => ({ ...k, c: r2(k.c * (1 - mfConf)) }));
       kept = [...members.map((h) => ({ h, c: mfConf, coarse: false })), ...rest].slice(0, Math.max(4, members.length + 2));
@@ -349,7 +360,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
     for (const spn of h.tpl.spans ?? []) {
       const role = i === 0 ? spn.role : spn.role === "lesion" ? (i < nLesions ? "lesion" : "candidate") : null;
       if (!role) continue;
-      const lat = spn.side === "s" ? atlas.s : atlas.o;
+      const lat = spn.side === "l" || spn.side === "r" ? spn.side : spn.side === "s" ? atlas.s : atlas.o;
       spans.push({ atlas_id: `sc.${lat}.${spn.tract}`, from: spn.whole ? "c1" : atlas.from, to: spn.whole ? "s5" : atlas.to, role,
         ...(role !== "pathway" ? { lesion_type: "unspecified" } : {}), hypothesis: id });
     }
@@ -395,6 +406,8 @@ export const localize = (examIn: any, options: Options = {}): any => {
   const sac = signs.filter((x) => x.code === "SIGN.SADDLE_SENSORY_LOSS" || x.code === "SIGN.SPHINCTER_DYSFUNCTION");
   if (sac.length) warn("CONUS_CAUDA_IMAGING", {}, uniq(sac.flatMap((x) => x.cites)));
   let status = norm.abnormal.length === 0 ? "insufficient_data" : kept.length === 0 ? "no_rule_matched" : specific.length ? "localized" : "low_confidence";
+  // 0.4.0 «no lo sé»: the best hypothesis is weak in absolute terms or does not beat the unmodelled alternative.
+  const abstain = kept.length > 0 && (c1 < RANK_RULE.abstainBelow || unknown >= c1);
   if (mf) {
     status = "multifocal";
     warn("MULTIFOCAL_LESIONS", { n: mf.members.length }, mf.explains);
@@ -403,6 +416,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
   else if (top && top.unexplained.length) warn("UNEXPLAINED_FINDINGS", { n: top.unexplained.length }, top.unexplained);
   if (top && !specific.length) warn("COARSE_LOCALIZATION_ONLY", {}, top.explains);
   if (!norm.abnormal.length) warn("NO_ABNORMAL_FINDINGS");
+  if (abstain && !mf) { status = "undetermined"; warn("UNDETERMINED", { p: Math.round(c1 * 100), u: Math.round(unknown * 100) }); }
 
   // ---- suggested exams (h1 only; pointers not present in input)
   const suggested: any[] = (top?.tpl.suggest ?? []).filter((x) => get(exam, x.pointer) === undefined).map((x) => ({ pointer: x.pointer, reason: x[locale] }));
@@ -415,8 +429,9 @@ export const localize = (examIn: any, options: Options = {}): any => {
   let summary: any = null;
   if (pool.length) {
     const k0 = Math.max(...pool.map(key));
+    const kk = Math.max(k0, NULL_KEY);
     summary = ladder(pool.map((h) => ({ level: h.tpl.level, sublevel: h.tpl.sublevel, side: h.lesion, span: h.span, coarse: !!h.rule.coarse,
-      structure: render(h.tpl.structure[locale], tplParams(h).label), weight: Math.exp(key(h) - k0) })), locale);
+      structure: render(h.tpl.structure[locale], tplParams(h).label), weight: Math.exp((key(h) - kk) / TEMP) })), locale, Math.exp((NULL_KEY - kk) / TEMP));
     if (mf) summary.lesions = mf.members.length;
   }
   const registry_version = options.registry?.registry_version ?? DEFAULT_REGISTRY_VERSION;
@@ -429,7 +444,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
     hypotheses, reasoning_chain: chain,
     highlight: { schema: "neuroloc.highlight/0.1", registry_version, case_id: exam?.meta?.exam_id ?? "unknown", regions,
       ...(spans.length ? { spans } : {}), ...(camera ? { camera_hint: camera } : {}), ...(h1 ? { layers_hint: h1.h.tpl.layers } : {}) },
-    suggested_exams: suggested, warnings,
+    suggested_exams: suggested, warnings, ...(kept.length ? { unknown_mass: unknown } : {}),
     ...(mf ? { multifocal: { lesions: mf.members.map((_, i) => `h${i + 1}`), confidence: mfConf, score: mf.fit, prior: mf.prior,
       explains: mf.explains, unexplained: mf.unexplained, unique: mf.unique } } : {}),
     ...(summary ? { summary } : {}),

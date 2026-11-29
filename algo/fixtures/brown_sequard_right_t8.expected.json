@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.3.0",
+  "schema_version": "0.4.0",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-003-brown-sequard-r-t8",
   "engine": {
-    "version": "0.3.0",
-    "ruleset_version": "0.3.0"
+    "version": "0.4.0",
+    "ruleset_version": "0.4.0"
   },
   "status": "localized",
   "derived_signs": [
@@ -161,8 +161,8 @@
           "weight": -1,
           "label": "arreflexia o hiporreflexia de la pierna (segunda motoneurona; también posible en el shock medular)",
           "findings": [
-            "/reflexes/deep_tendon/patellar/L",
-            "/reflexes/deep_tendon/achilles/L"
+            "/reflexes/deep_tendon/achilles/L",
+            "/reflexes/deep_tendon/patellar/L"
           ]
         },
         {
@@ -170,20 +170,20 @@
           "weight": -0.5,
           "label": "afectación de piernas asimétrica (radicular)",
           "findings": [
+            "/motor/groups/ankle_dorsiflexion/L",
+            "/motor/groups/ankle_dorsiflexion/R",
+            "/motor/groups/ankle_plantarflexion/L",
+            "/motor/groups/ankle_plantarflexion/R",
             "/motor/groups/hip_flexion/L",
             "/motor/groups/hip_flexion/R",
             "/motor/groups/knee_extension/L",
             "/motor/groups/knee_extension/R",
             "/motor/groups/knee_flexion/L",
-            "/motor/groups/knee_flexion/R",
-            "/motor/groups/ankle_dorsiflexion/L",
-            "/motor/groups/ankle_dorsiflexion/R",
-            "/motor/groups/ankle_plantarflexion/L",
-            "/motor/groups/ankle_plantarflexion/R"
+            "/motor/groups/knee_flexion/R"
           ]
         }
       ],
-      "confidence": 0.05,
+      "confidence": 0.02,
       "explains": [
         "/motor/groups/hip_flexion/R",
         "/motor/groups/knee_extension/R",
@@ -410,18 +410,18 @@
         "/reflexes/clonus/ankle/R",
         "/reflexes/deep_tendon/patellar/R",
         "/reflexes/deep_tendon/achilles/R",
-        "/reflexes/deep_tendon/patellar/L",
         "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/deep_tendon/patellar/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
         "/motor/groups/hip_flexion/L",
         "/motor/groups/hip_flexion/R",
         "/motor/groups/knee_extension/L",
         "/motor/groups/knee_extension/R",
         "/motor/groups/knee_flexion/L",
-        "/motor/groups/knee_flexion/R",
-        "/motor/groups/ankle_dorsiflexion/L",
-        "/motor/groups/ankle_dorsiflexion/R",
-        "/motor/groups/ankle_plantarflexion/L",
-        "/motor/groups/ankle_plantarflexion/R"
+        "/motor/groups/knee_flexion/R"
       ],
       "rule_ids": [
         "LOC-SC-001"
@@ -435,7 +435,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-SC-002:17:0:0.95,LOC-SC-001:14:0:0.05"
+        "ranking": "LOC-SC-002:17:0:0.95,LOC-SC-001:14:0:0.02"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [
@@ -483,7 +483,7 @@
         "atlas_id": "sc.t8.m.cord",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.05,
+        "confidence": 0.02,
         "hypothesis": "h2",
         "label": "Médula T8 (transversa)"
       }
@@ -518,12 +518,13 @@
       "text": "Segmento medular T8 ≠ nivel vertebral: ≈ cuerpo vertebral T5–T6, ±1 nivel (variable entre individuos; no confundir con la apófisis espinosa)."
     }
   ],
+  "unknown_mass": 0.03,
   "summary": {
     "confident": {
       "scope": "structure",
       "code": "structure",
       "label": "Hemimédula derecha T8",
-      "probability": 0.95
+      "probability": 0.98
     },
     "most_likely": null,
     "ladder": [
@@ -537,7 +538,7 @@
         "scope": "system_side",
         "code": "cns.R",
         "label": "sistema nervioso central, lado derecho",
-        "probability": 0.95
+        "probability": 0.98
       },
       {
         "scope": "level",
@@ -549,19 +550,19 @@
         "scope": "side",
         "code": "spinal_cord.R",
         "label": "médula espinal derecha",
-        "probability": 0.95
+        "probability": 0.98
       },
       {
         "scope": "region",
         "code": "spinal_cord.R.T",
         "label": "médula espinal torácica derecha",
-        "probability": 0.95
+        "probability": 0.98
       },
       {
         "scope": "structure",
         "code": "structure",
         "label": "Hemimédula derecha T8",
-        "probability": 0.95
+        "probability": 0.98
       }
     ]
   }

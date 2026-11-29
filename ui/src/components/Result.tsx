@@ -7,8 +7,8 @@ import type { Key } from '../i18n/strings'
 import { against, discriminators, hypothesisTitle, isCoarse, notices, present, reasoningSplit, scaleOf, structureName, suggestions, territoryName, unexplainedPhrases } from '../result/present'
 import { SECTIONS } from '../catalog/catalog'
 import { ux } from '../i18n/ux'
-import { Ladder, Multifocal } from './ResultV3'
-import { Cadena, CotaHead, Doubts, MatrixToggle, Questions } from './ResultCota'
+import { Ladder, Multifocal, NextExams } from './ResultV3'
+import { Cadena, CotaHead, Doubts, MatrixToggle, Questions, UndeterminedHead } from './ResultCota'
 
 // Optional, entered by the doctor; never inferred by the engine and never changes the ranking.
 export const NATURES: { id: string; es: string; en: string; viewer: LesionType }[] = [
@@ -120,10 +120,16 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
           <div className="nl-result-head"><h2 id="res-title" className="nl-result-title">{ux('graph.res.multi', l, { n: p.lesions?.length ?? 0 })}</h2></div>
           <Multifocal out={out} lesions={p.lesions ?? []} exam={exam} />
         </>
-      ) : <CotaHead h={h} out={out} />}
+      ) : p.undetermined ? <UndeterminedHead out={out} /> : <CotaHead h={h} out={out} />}
+      {p.undetermined && (
+        <section className="nl-next-lead" aria-label={ux('undetermined.next', l)}>
+          <h3 className="nl-lbl">{ux('undetermined.next', l)}</h3>
+          <NextExams exam={exam} out={out} onExamine={onExamine} bare />
+        </section>
+      )}
       <Ladder out={out} />
-      {!multi && <Doubts out={out} others={p.others} exam={exam} onExamine={onExamine} />}
-      {!multi && <Questions h={h} others={p.others} out={out} />}
+      {!multi && <Doubts out={out} others={p.undetermined ? [h, ...p.others] : p.others} exam={exam} onExamine={onExamine} title={p.undetermined ? ux('undetermined.closest', l) : undefined} />}
+      {!multi && !p.undetermined && <Questions h={h} others={p.others} out={out} />}
       <div className="nl-result-actions">
         {!multi && <MatrixToggle hyps={[h, ...p.others]} />}
         <Cadena out={out} exam={exam} extra={extra} h={h} />

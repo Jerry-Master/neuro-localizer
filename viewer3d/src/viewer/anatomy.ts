@@ -52,32 +52,71 @@ export function functionalUnit(id: string, all: Iterable<string>): string[] {
   return [id]
 }
 
-export type PathwayKey = 'corticospinal' | 'dcml' | 'spinothalamic' | 'visual' | 'nerve'
+export type PathwayKey = 'corticospinal' | 'dcml' | 'spinothalamic' | 'visual' | 'nerve' | 'gaze' | 'trigeminal' | 'rubrospinal' | 'vestibulospinal'
 const opp = (s: string) => (s === 'l' ? 'r' : 'l')
-/** «Show the whole pathway»: every renderable structure along the pathway the selected structure belongs to. */
-export function pathwayOf(id: string, all: Iterable<string>): { key: PathwayKey; side: string; ids: string[] } | null {
+/** «Show the whole pathway»: every renderable structure along the pathway the selected structure belongs to, in the order
+ *  the signal travels (0.4.0: the viewer draws a line through them in this order; see pathStations). */
+export function pathwayOf(id: string, all: Iterable<string>): { key: PathwayKey; side: string; ids: string[]; line?: false } | null {
   const ids = [...all]; const pick = (re: RegExp) => ids.filter((x) => re.test(x))
   let m: RegExpMatchArray | null
-  // corticospinal: precentral + corona radiata + posterior limb + brainstem CST (same side) → decussation → lateral CST in the opposite cord
-  if ((m = id.match(/^(?:ctx\.(l|r)\.(?:precentral|paracentral)|wm\.(l|r)\.(?:corona_radiata|internal_capsule_posterior_limb)|bs\.[a-z]+\.(l|r)\.(?:corticospinal_tract|cerebral_peduncle)|sc\.[a-z0-9]+\.(l|r)\.(?:lateral|anterior)_corticospinal)$/))) {
-    const raw = m[1] ?? m[2] ?? m[3] ?? m[4]; const s = m[4] ? opp(raw) : raw   // cortex side
+  // corticospinal: precentral + corona radiata + posterior limb + brainstem CST (same side) → pyramidal decussation →
+  // lateral CST in the opposite cord; the anterior CST (≈10 %) descends uncrossed, on the cortex side.
+  if ((m = id.match(/^(?:ctx\.(l|r)\.(?:precentral|paracentral)|wm\.(l|r)\.(?:corona_radiata|internal_capsule_posterior_limb)|bs\.[a-z]+\.(l|r)\.(?:corticospinal_tract|cerebral_peduncle)|sc\.[a-z0-9]+\.(l|r)\.lateral_corticospinal|sc\.[a-z0-9]+\.(l|r)\.anterior_corticospinal)$/))) {
+    const s = m[4] ? opp(m[4]) : (m[1] ?? m[2] ?? m[3] ?? m[5])!   // cortex side
+    const cord = m[5] ? pick(new RegExp(`^sc\\.[a-z0-9]+\\.${s}\\.anterior_corticospinal$`)) : pick(new RegExp(`^sc\\.[a-z0-9]+\\.${opp(s)}\\.lateral_corticospinal$`))
     return { key: 'corticospinal', side: s, ids: [...pick(new RegExp(`^ctx\\.${s}\\.precentral$`)), ...pick(new RegExp(`^wm\\.${s}\\.(corona_radiata|internal_capsule_posterior_limb)$`)),
-      ...pick(new RegExp(`^bs\\.[a-z]+\\.${s}\\.(corticospinal_tract|cerebral_peduncle)$`)), ...pick(/^bs\.medulla\.m\.pyramidal_decussation$/),
-      ...pick(new RegExp(`^sc\\.[a-z0-9]+\\.${opp(s)}\\.lateral_corticospinal$`))] }
+      ...pick(new RegExp(`^bs\\.midbrain\\.${s}\\.(corticospinal_tract|cerebral_peduncle)$`)), ...pick(new RegExp(`^bs\\.pons\\.${s}\\.corticospinal_tract$`)), ...pick(new RegExp(`^bs\\.medulla\\.${s}\\.corticospinal_tract$`)),
+      ...(m[5] ? [] : pick(/^bs\.medulla\.m\.pyramidal_decussation$/)), ...cord] }
   }
-  // dorsal column – medial lemniscus: gracile/cuneate (same side as body) → medial lemniscus (crossed) → VPL → postcentral
-  if ((m = id.match(/^(?:sc\.[a-z0-9]+\.(l|r)\.fasciculus_(?:gracilis|cuneatus)|bs\.[a-z]+\.(l|r)\.medial_lemniscus|ctx\.(l|r)\.postcentral|sub\.(l|r)\.vpl)$/))) {
-    const body = m[1] ?? (m[2] ?? m[3] ?? m[4] ? opp((m[2] ?? m[3] ?? m[4])!) : 'l'); const s = opp(body)
-    return { key: 'dcml', side: s, ids: [...pick(new RegExp(`^sc\\.[a-z0-9]+\\.${body}\\.fasciculus_(gracilis|cuneatus)$`)), ...pick(new RegExp(`^bs\\.medulla\\.${body}\\.(gracile|cuneate)_nucleus$`)),
-      ...pick(new RegExp(`^bs\\.[a-z]+\\.${s}\\.medial_lemniscus$`)), ...pick(new RegExp(`^sub\\.${s}\\.(vpl|thalamus)$`)), ...pick(new RegExp(`^ctx\\.${s}\\.postcentral$`))] }
+  // dorsal column – medial lemniscus: fasciculi (same side as the body) → gracile/cuneate nuclei → decussation → medial
+  // lemniscus (opposite side) → VPL → postcentral gyrus
+  if ((m = id.match(/^(?:sc\.[a-z0-9]+\.(l|r)\.fasciculus_(?:gracilis|cuneatus)|bs\.medulla\.(l|r)\.nucleus_(?:gracilis|cuneatus)|bs\.[a-z]+\.(l|r)\.medial_lemniscus|ctx\.(l|r)\.postcentral|sub\.(l|r)\.vpl)$/))) {
+    const body = m[1] ?? m[2] ?? opp((m[3] ?? m[4] ?? m[5])!); const s = opp(body)
+    return { key: 'dcml', side: s, ids: [...pick(new RegExp(`^sc\\.[a-z0-9]+\\.${body}\\.fasciculus_(gracilis|cuneatus)$`)), ...pick(new RegExp(`^bs\\.medulla\\.${body}\\.nucleus_(gracilis|cuneatus)$`)),
+      ...pick(/^bs\.medulla\.m\.lemniscal_decussation$/),
+      ...pick(new RegExp(`^bs\\.medulla\\.${s}\\.medial_lemniscus$`)), ...pick(new RegExp(`^bs\\.pons\\.${s}\\.medial_lemniscus$`)), ...pick(new RegExp(`^bs\\.midbrain\\.${s}\\.medial_lemniscus$`)),
+      ...(pick(new RegExp(`^sub\\.${s}\\.vpl$`)).length ? pick(new RegExp(`^sub\\.${s}\\.vpl$`)) : pick(new RegExp(`^sub\\.${s}\\.thalamus$`))), ...pick(new RegExp(`^ctx\\.${s}\\.postcentral$`))] }
   }
+  // spinothalamic: crosses within 1–2 segments of entry, so the tract in the cord is already on the side of the cortex
   if ((m = id.match(/^(?:sc\.[a-z0-9]+\.(l|r)\.lateral_spinothalamic|bs\.[a-z]+\.(l|r)\.spinothalamic_tract)$/))) {
-    const s = m[1] ?? m[2]!; const cortex = m[1] ? s : s   // the tract ascends on the side opposite the body
-    return { key: 'spinothalamic', side: cortex, ids: [...pick(new RegExp(`^sc\\.[a-z0-9]+\\.${s}\\.lateral_spinothalamic$`)), ...pick(new RegExp(`^bs\\.[a-z]+\\.${s}\\.spinothalamic_tract$`)),
-      ...pick(new RegExp(`^sub\\.${s}\\.(vpl|thalamus)$`)), ...pick(new RegExp(`^ctx\\.${s}\\.postcentral$`))] }
+    const s = (m[1] ?? m[2])!
+    return { key: 'spinothalamic', side: s, ids: [...pick(new RegExp(`^sc\\.[a-z0-9]+\\.${s}\\.lateral_spinothalamic$`)),
+      ...pick(new RegExp(`^bs\\.medulla\\.${s}\\.spinothalamic_tract$`)), ...pick(new RegExp(`^bs\\.pons\\.${s}\\.spinothalamic_tract$`)), ...pick(new RegExp(`^bs\\.midbrain\\.${s}\\.spinothalamic_tract$`)),
+      ...(pick(new RegExp(`^sub\\.${s}\\.vpl$`)).length ? pick(new RegExp(`^sub\\.${s}\\.vpl$`)) : pick(new RegExp(`^sub\\.${s}\\.thalamus$`))), ...pick(new RegExp(`^ctx\\.${s}\\.postcentral$`))] }
+  }
+  // horizontal gaze toward side X: PPRF X → abducens nucleus X (+ VI nerve) → internuclear axons cross → MLF of the other side
+  // ascends → oculomotor nucleus (medial rectus) of the other side (+ III nerve). A lesion of the MLF gives an INO.
+  if ((m = id.match(/^(?:bs\.pons\.(l|r)\.(?:abducens_nucleus|pprf)|cn\.6\.(l|r)\.nerve|bs\.[a-z]+\.(l|r)\.medial_longitudinal_fasciculus)$/))) {
+    const x = m[1] ?? m[2] ?? opp(m[3]!); const o = opp(x)
+    return { key: 'gaze', side: x, ids: [...pick(new RegExp(`^bs\\.pons\\.${x}\\.pprf$`)), ...pick(new RegExp(`^cn\\.6\\.${x}\\.nerve$`)), ...pick(new RegExp(`^bs\\.pons\\.${x}\\.abducens_nucleus$`)),
+      ...pick(new RegExp(`^bs\\.medulla\\.${o}\\.medial_longitudinal_fasciculus$`)), ...pick(new RegExp(`^bs\\.pons\\.${o}\\.medial_longitudinal_fasciculus$`)), ...pick(new RegExp(`^bs\\.midbrain\\.${o}\\.medial_longitudinal_fasciculus$`)),
+      ...pick(new RegExp(`^bs\\.midbrain\\.${o}\\.oculomotor_nucleus$`)), ...pick(new RegExp(`^cn\\.3\\.${o}\\.nerve$`))] }
+  }
+  // trigeminal sensation of one side of the face: V nerve → trigeminal nuclei (same side) → crosses → trigeminothalamic
+  // fibres → VPM (opposite thalamus) → face area of the opposite postcentral gyrus
+  if ((m = id.match(/^(?:cn\.5\.(l|r)\.nerve|bs\.[a-z]+\.(l|r)\.(?:spinal_trigeminal_(?:nucleus|tract)|trigeminal_(?:principal|motor)_nucleus)|sub\.(l|r)\.vpm)$/))) {
+    const face = m[1] ?? m[2] ?? opp(m[3]!); const s = opp(face)
+    return { key: 'trigeminal', side: s, ids: [...pick(new RegExp(`^cn\\.5\\.${face}\\.nerve$`)), ...pick(new RegExp(`^bs\\.pons\\.${face}\\.trigeminal_principal_nucleus$`)),
+      ...pick(new RegExp(`^bs\\.(pons|medulla)\\.${face}\\.spinal_trigeminal_(nucleus|tract)$`)),
+      ...(pick(new RegExp(`^sub\\.${s}\\.vpm$`)).length ? pick(new RegExp(`^sub\\.${s}\\.vpm$`)) : pick(new RegExp(`^sub\\.${s}\\.thalamus$`))), ...pick(new RegExp(`^ctx\\.${s}\\.postcentral$`))] }
+  }
+  // rubrospinal: red nucleus → crosses in the midbrain (ventral tegmental decussation) → opposite lateral column of the cord
+  if ((m = id.match(/^(?:bs\.midbrain\.(l|r)\.red_nucleus|sc\.[a-z0-9]+\.(l|r)\.rubrospinal)$/))) {
+    const s = m[1] ?? opp(m[2]!)
+    return { key: 'rubrospinal', side: s, ids: [...pick(new RegExp(`^bs\\.midbrain\\.${s}\\.red_nucleus$`)), ...pick(new RegExp(`^sc\\.[a-z0-9]+\\.${opp(s)}\\.rubrospinal$`))] }
+  }
+  // lateral vestibulospinal: vestibular nuclei → uncrossed → anterior column of the cord on the same side
+  if ((m = id.match(/^(?:bs\.pons\.(l|r)\.vestibular_nuclei|sc\.[a-z0-9]+\.(l|r)\.vestibulospinal|cn\.8\.(l|r)\.nerve)$/))) {
+    const s = (m[1] ?? m[2] ?? m[3])!
+    return { key: 'vestibulospinal', side: s, ids: [...pick(new RegExp(`^cn\\.8\\.${s}\\.nerve$`)), ...pick(new RegExp(`^bs\\.pons\\.${s}\\.vestibular_nuclei$`)), ...pick(new RegExp(`^sc\\.[a-z0-9]+\\.${s}\\.vestibulospinal$`))] }
   }
   if (/^(cn\.2\.|wm\.(l|r)\.optic_|sub\.(l|r)\.lateral_geniculate|ctx\.(l|r)\.pericalcarine)/.test(id)) {
-    return { key: 'visual', side: 'm', ids: pick(/^(cn\.2\.|wm\.(l|r)\.optic_(tract|radiation_meyer|radiation_parietal)$|sub\.(l|r)\.lateral_geniculate$|ctx\.(l|r)\.pericalcarine$)/) }
+    // one hemisphere (a tract, LGN, radiation or cortex was chosen): both optic nerves → chiasm → that side's retrochiasmal
+    // pathway (the opposite visual hemifield). The nerves or the chiasm themselves feed both sides: no single line.
+    const s = id.match(/^(?:wm|sub|ctx)\.(l|r)\./)?.[1]
+    const S = s ?? '(l|r)'
+    const order = [/^cn\.2\.(l|r)\.nerve$/, /^cn\.2\.m\.chiasm$/, new RegExp(`^wm\\.${S}\\.optic_tract$`), new RegExp(`^sub\\.${S}\\.lateral_geniculate$`), new RegExp(`^wm\\.${S}\\.optic_radiation_(meyer|parietal)$`), new RegExp(`^ctx\\.${S}\\.pericalcarine$`)]
+    return { key: 'visual', side: s ?? 'm', ids: order.flatMap(pick), ...(s ? {} : { line: false as const }) }
   }
   // peripheral nerve: roots → trunks → cords → nerve (brachial), roots → plexus → nerve (lumbosacral)
   if ((m = id.match(/^pns\.(brachial|lumbosacral)\.(l|r)\.([a-z_]+)/))) {
@@ -97,6 +136,23 @@ export function pathwayOf(id: string, all: Iterable<string>): { key: PathwayKey;
     if (chain) return { key: 'nerve', side: s, ids: P(chain) }
   }
   return null
+}
+
+/** Stations of a pathway, in travel order (0.4.0): consecutive pieces of one tract (cord segments, brainstem levels) form one
+ *  station; they are drawn point by point along the tract, other stations by their centre. Used for the drawn line and the
+ *  station-by-station tour. */
+export function pathStations(ids: string[]): { key: string; ids: string[]; series: boolean }[] {
+  const keyOf = (id: string) => id.replace(/^sc\.[a-z0-9]+\.([lr])\.fasciculus_(gracilis|cuneatus)$/, 'sc.*.$1.dorsal_columns').replace(/^sc\.[a-z0-9]+\./, 'sc.*.')
+    .replace(/^cn\.2\.[lr]\.nerve$/, 'cn.2.nerves').replace(/^wm\.([lr])\.optic_radiation_(meyer|parietal)$/, 'wm.$1.optic_radiation').replace(/^bs\.(?:midbrain|pons|medulla)\.([lr])\.(corticospinal_tract|medial_lemniscus|spinothalamic_tract|medial_longitudinal_fasciculus)$/, 'bs.*.$1.$2')
+    .replace(/^pns\.(brachial|lumbosacral)\.([lr])\.root_.+$/, 'pns.$1.$2.roots').replace(/^pns\.(brachial|lumbosacral)\.([lr])\.(upper|middle|lower)_trunk$/, 'pns.$1.$2.trunks')
+    .replace(/^pns\.(brachial|lumbosacral)\.([lr])\.(lateral|medial|posterior)_cord$/, 'pns.$1.$2.cords').replace(/^(pns\.[a-z]+\.[lr]\.[a-z_]+)\..+$/, '$1')
+  const out: { key: string; ids: string[]; series: boolean }[] = []
+  for (const id of ids) {
+    const k = keyOf(id); const last = out[out.length - 1]
+    if (last && last.key === k) last.ids.push(id); else out.push({ key: k, ids: [id], series: false })
+  }
+  for (const st of out) st.series = st.ids.length > 1 && /^(sc|bs)\.\*\./.test(st.key)
+  return out
 }
 
 type L = { es: string; en: string }

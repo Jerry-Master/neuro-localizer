@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { mapHighlight, zoneFor } from '../src/result/highlight'
 import { present } from '../src/result/present'
 import { globLabel, nodeText, predicateText, signLabel, templateText } from '../src/result/explain'
-import { blurbOf, explodeGroup, functionalUnit, isSchematic, pathwayOf } from '../../viewer3d/src/viewer/anatomy'
+import { blurbOf, explodeGroup, functionalUnit, isSchematic, pathStations, pathwayOf } from '../../viewer3d/src/viewer/anatomy'
+import RENDERABLE from '../../viewer3d/pipeline/renderable-ids.json'
 import { buildGraph } from '../src/components/DecisionGraph'
 import { localize } from '../../algo/src/index.ts'
 import reg from '../../docs/atlas-registry-draft.json'
@@ -70,6 +71,28 @@ describe('3D anatomy helpers', () => {
     expect(pathwayOf('sc.t8.l.lateral_corticospinal', all)!.side).toBe('r')
     expect(pathwayOf('pns.brachial.l.median', all)!.ids).toEqual(expect.arrayContaining(['pns.brachial.l.root_c6', 'pns.brachial.l.lateral_cord', 'pns.brachial.l.median']))
     expect(pathwayOf('cn.2.m.chiasm', all)!.key).toBe('visual')
+  })
+  it('0.4.0 pathways on the full atlas: anatomical sides, travel order and stations', () => {
+    const ids = (RENDERABLE as { ids: string[] }).ids
+    // anterior corticospinal descends uncrossed: same side as the cortex, no decussation
+    const ant = pathwayOf('sc.t8.l.anterior_corticospinal', ids)!
+    expect(ant.side).toBe('l'); expect(ant.ids).toContain('ctx.l.precentral'); expect(ant.ids.some((x) => /\.r\./.test(x))).toBe(false)
+    // lateral CST: cortex → capsule → brainstem (rostral to caudal) → opposite cord
+    const cst = pathwayOf('ctx.r.precentral', ids)!
+    expect(pathStations(cst.ids).map((s) => s.key)).toEqual(['ctx.r.precentral', 'wm.r.corona_radiata', 'wm.r.internal_capsule_posterior_limb', 'bs.*.r.corticospinal_tract', 'sc.*.l.lateral_corticospinal'])
+    expect(cst.ids.filter((x) => x.startsWith('bs.'))).toEqual(['bs.midbrain.r.corticospinal_tract', 'bs.pons.r.corticospinal_tract', 'bs.medulla.r.corticospinal_tract'])
+    // dorsal columns: one series of both fasciculi (same side as the body), then crossed lemniscus → thalamus → cortex
+    const dc = pathwayOf('sc.c5.l.fasciculus_gracilis', ids)!
+    expect(dc.side).toBe('r'); expect(pathStations(dc.ids).map((s) => s.key)).toEqual(['sc.*.l.dorsal_columns', 'bs.*.r.medial_lemniscus', 'sub.r.thalamus', 'ctx.r.postcentral'])
+    // spinothalamic already crossed in the cord
+    expect(pathwayOf('sc.t2.r.lateral_spinothalamic', ids)!.ids).toContain('ctx.r.postcentral')
+    // horizontal gaze: VI nucleus → opposite MLF → opposite III nucleus (an MLF lesion = INO)
+    const gz = pathwayOf('bs.pons.r.medial_longitudinal_fasciculus', ids)!
+    expect(gz.key).toBe('gaze'); expect(gz.ids).toEqual(expect.arrayContaining(['bs.pons.l.abducens_nucleus', 'bs.midbrain.r.oculomotor_nucleus']))
+    // visual: one hemisphere draws a line; the chiasm (both sides) does not
+    expect(pathwayOf('wm.l.optic_tract', ids)!.ids.some((x) => /^(wm|sub|ctx)\.r\./.test(x))).toBe(false)
+    expect(pathwayOf('cn.2.m.chiasm', ids)!.line).toBe(false)
+    expect(pathwayOf('bs.midbrain.l.red_nucleus', ids)!.ids).toContain('sc.c5.r.rubrospinal')
   })
   it('schematic flags, explode groups and clinical blurbs', () => {
     expect(isSchematic('pns.brachial.l.median')).toBe(true)

@@ -107,6 +107,7 @@
   --nl-viewer-bg-bottom: #cfd8e2;
   --nl-viewer-label-bg: rgba(255, 255, 255, 0.92);
   --nl-viewer-label-fg: #101c28;
+  --nl-viewer-select: #0e8a9c;   /* selección y vía completa en el visor 3D */
   --nl-viewer-label-border: #c3ccd7;
   --nl-viewer-dim: 0.12;          /* opacidad de lo atenuado al aislar */
 
@@ -201,6 +202,7 @@
     --nl-viewer-bg-bottom: #0e131a;
     --nl-viewer-label-bg: rgba(12, 17, 24, 0.9);
     --nl-viewer-label-fg: #e9eef4;
+    --nl-viewer-select: #3cc6d8;
     --nl-viewer-label-border: #2a3646;
 
     --nl-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
@@ -261,6 +263,7 @@
   --nl-viewer-bg-bottom: #0e131a;
   --nl-viewer-label-bg: rgba(12, 17, 24, 0.9);
   --nl-viewer-label-fg: #e9eef4;
+  --nl-viewer-select: #3cc6d8;
   --nl-viewer-label-border: #2a3646;
 
   --nl-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);

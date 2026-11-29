@@ -562,7 +562,101 @@ const patternSpan = (ctx: Ctx): Res => {
   return yes(["/sensory/patterns/suspended"], { span_from: a, span_to: b });
 };
 
+// ---------------------------------------------------------------- 0.4.0 syndromes (rules-syndromes.ts, all pending clinical review)
+const PROXIMAL = ["neck_flexion", "shoulder_abduction", "shoulder_initial_abduction", "elbow_flexion", "hip_flexion", "hip_extension", "hip_abduction", "knee_extension"];
+const DISTAL = [...ARM_DISTAL, ...LEG_DISTAL];
+/** UMN evidence on one side, regardless of weakness: extensor plantar, sustained clonus, spasticity, Hoffmann, DTR ≥3+ (legs) or 4+. */
+const umnEvidence = (ctx: Ctx, s: Side, limbs: "legs" | "arms" | "any" = "any"): string[] => {
+  const c: string[] = [];
+  if (limbs !== "arms" && plantar(ctx, s) === "extensor") c.push(`/reflexes/plantar/${s}`);
+  for (const k of ["ankle", "patellar"]) if (limbs !== "arms" && (get(ctx.exam, `/reflexes/clonus/${k}/${s}`) as any)?.state === "sustained") c.push(`/reflexes/clonus/${k}/${s}`);
+  for (const l of limbs === "legs" ? ["lower_limb"] : limbs === "arms" ? ["upper_limb"] : ["upper_limb", "lower_limb"]) if (get(ctx.exam, `/motor/tone/${l}/${s}`) === "spastic") c.push(`/motor/tone/${l}/${s}`);
+  if (limbs !== "legs" && get(ctx.exam, `/reflexes/pyramidal_signs/hoffmann/${s}`) === "present") c.push(`/reflexes/pyramidal_signs/hoffmann/${s}`);
+  const dtrs = limbs === "legs" ? LEG_DTR : limbs === "arms" ? ARM_DTR : [...ARM_DTR, ...LEG_DTR];
+  for (const r of dtrs) if (dtrRank(get(ctx.exam, `/reflexes/deep_tendon/${r}/${s}`)) >= 3) c.push(`/reflexes/deep_tendon/${r}/${s}`);
+  return c;
+};
+/** Bilateral UMN evidence (both sides; `limbs` restricts where). Symmetric hyperreflexia ALONE (no plantar/clonus/spasticity/Hoffmann) is not enough. */
+const bilatUmn = (ctx: Ctx, a: any): Res => {
+  const L = umnEvidence(ctx, "L", a?.limbs), R = umnEvidence(ctx, "R", a?.limbs);
+  const strong = (xs: string[]) => xs.some((p) => !p.startsWith("/reflexes/deep_tendon/"));
+  if (!L.length || !R.length || !(strong(L) || strong(R))) return NO;
+  return yes([...L, ...R]);
+};
+/** Both arms definitely weak and clearly weaker than the legs (distal means, ≥1 grade): central cord pattern. */
+const armsGtLegs = (ctx: Ctx): Res => {
+  const c: string[] = [];
+  for (const s of ["L", "R"] as Side[]) {
+    const ea = examined(ctx, ARM_DISTAL, s), el = examined(ctx, LEG_DISTAL, s);
+    if (!ea.length || !el.length || !weakList(ctx, ARM, s, true).length) return NO;
+    const ma = mean(ea.map((g) => mrcAt(ctx, g, s)!.base)), ml = mean(el.map((g) => mrcAt(ctx, g, s)!.base));
+    if (ma > ml - 1) return NO;
+    c.push(...ea.map((g) => P(g, s)), ...el.map((g) => P(g, s)));
+  }
+  return yes(c);
+};
+/** Span of a central cord lesion: suspended pattern if given, else C5–T1 (cervical enlargement). Always holds. */
+const centralSpan = (ctx: Ctx): Res => {
+  const r = patternSpan(ctx);
+  return r.ok ? r : yes([], { span_from: "C5", span_to: "T1" });
+};
+/** Generalized hypo/areflexia: ≥`min` (default 4) reliable reflexes reduced (0 or 1+), on both sides. */
+const areflexia = (ctx: Ctx, a: any): Res => {
+  const c: string[] = [];
+  for (const s of ["L", "R"] as Side[]) for (const r of [...ARM_DTR, ...LEG_DTR]) {
+    if (DTR[r].lowReliability) continue;
+    const v = dtrRank(get(ctx.exam, `/reflexes/deep_tendon/${r}/${s}`));
+    if (v >= 0 && v <= 1) c.push(`/reflexes/deep_tendon/${r}/${s}`);
+  }
+  const sides = new Set(c.map((p) => p.slice(-1)));
+  return c.length >= (a?.min ?? 4) && sides.size === 2 ? yes(c) : NO;
+};
+/** Symmetric proximal weakness (both sides) with distal muscles normal or ≥1 grade better: myopathic/proximal pattern. */
+const proximalSym = (ctx: Ctx): Res => {
+  const c: string[] = [];
+  for (const s of ["L", "R"] as Side[]) {
+    const wp = weakList(ctx, PROXIMAL, s, true);
+    if (!wp.length) return NO;
+    const pm = Math.min(...wp.map((g) => mrcAt(ctx, g, s)!.base));
+    const dist = examined(ctx, DISTAL, s);
+    if (dist.length && mean(dist.map((g) => mrcAt(ctx, g, s)!.base)) < pm + 1) return NO;
+    c.push(...wp.map((g) => P(g, s)), ...dist.map((g) => P(g, s)));
+  }
+  return yes(c);
+};
+const DISTAL_LEG_SENS = ["n.sural", "n.superficial_peroneal", "n.deep_peroneal", "n.tibial_plantar", "L5", "S1"];
+/** Length-dependent sensory loss: stocking/stocking-glove pattern, or distal leg territories abnormal on BOTH sides. */
+const distalSensoryBilateral = (ctx: Ctx): Res => {
+  const pats = ["stocking", "stocking_glove"].filter((k) => get(ctx.exam, `/sensory/patterns/${k}`)).map((k) => `/sensory/patterns/${k}`);
+  if (pats.length) return yes(pats);
+  const L = sensIs(ctx, { regions: DISTAL_LEG_SENS, is: "abnormal", side: "L" }), R = sensIs(ctx, { regions: DISTAL_LEG_SENS, is: "abnormal", side: "R" });
+  return L.ok && R.ok ? yes([...L.cites, ...R.cites]) : NO;
+};
+/** Rigidity (lead-pipe or cogwheel) on side S. */
+const rigidity = (ctx: Ctx, a: any): Res => {
+  const s = side(ctx, a?.side);
+  const c = ["upper_limb", "lower_limb"].map((l) => `/motor/tone/${l}/${s}`).filter((p) => ["rigid_leadpipe", "rigid_cogwheel"].includes(String(get(ctx.exam, p))));
+  return c.length ? yes(c) : NO;
+};
+/** Motor neuron disease pattern: LMN signs (atrophy/fasciculations) in ≥2 of {bulbar, arms, legs} and UMN evidence somewhere
+ * (brisk jaw jerk, spastic dysarthria, UMN signs in a limb). Sensory findings are scored by the rule, not here. */
+const alsPattern = (ctx: Ctx): Res => {
+  const lmnR = new Map<string, string[]>();
+  const add = (k: string, p: string) => lmnR.set(k, [...(lmnR.get(k) ?? []), p]);
+  for (const k of ["atrophy", "fasciculations"]) for (const g of Object.keys(ctx.exam?.motor?.[k] ?? {})) for (const s of ["L", "R"])
+    if (ctx.exam.motor[k][g]?.[s] === "present") add(MUSCLE.get(g)?.limb === "leg" ? "legs" : MUSCLE.get(g)?.limb === "arm" ? "arms" : "neck", `/motor/${k}/${g}/${s}`);
+  for (const p of ["/cranial_nerves/XII/fasciculations", "/cranial_nerves/XII/atrophy/L", "/cranial_nerves/XII/atrophy/R"]) if (get(ctx.exam, p) === "present") add("bulbar", p);
+  const regions = [...lmnR.keys()].filter((k) => k !== "neck");
+  if (regions.length < 2) return NO;
+  const umnC = [...umnEvidence(ctx, "L"), ...umnEvidence(ctx, "R")];
+  if (dtrRank(get(ctx.exam, "/reflexes/jaw_jerk")) >= 3) umnC.push("/reflexes/jaw_jerk");
+  if (get(ctx.exam, "/speech/dysarthria_type") === "spastic" || get(ctx.exam, "/speech/dysarthria_type") === "mixed") umnC.push("/speech/dysarthria");
+  if (!umnC.length) return NO;
+  return yes([...[...lmnR.values()].flat(), ...umnC], { regions: regions.join(",") });
+};
+
 export const PREDICATES: Record<string, (ctx: Ctx, args: any) => Res> = {
+  bilatUmn, armsGtLegs, centralSpan, areflexia, proximalSym, distalSensoryBilateral, rigidity, alsPattern,
   umn, noUmn, lmn, noPyramidal, hemiparesis, monoLeg, aphasia, gaze, gazeRel, neglect, horner, bulbar,
   ataxia, midlineAtaxia, level, dissocStt, dissocDc, crossed, sameSideHemi, hemicord, myotome, dermatome,
   multiNerve, mainRootWeak, rootListedWeak, multiNerveThisRoot, mainRootSpared, rootReflexNormal, peroneal, deepPeroneal, territoryLoss,

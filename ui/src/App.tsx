@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'r
 import { SECTIONS } from './catalog/catalog'
 import type { Locale } from './catalog/types'
 import { Ctx, type AppCtx } from './app/ctx'
-import { EXAMPLES } from './app/examples'
+import { EXAMPLES, EXAMPLE_GROUPS } from './app/examples'
 import { tr, trn } from './i18n/strings'
 import { blockers, serialize } from './model/exam'
 import { reducer } from './model/store'
@@ -227,18 +227,23 @@ export function App() {
         )}
         {panel === 'examples' && (
           <Sheet title={ux('examples.title', l)} subtitle={ux('examples.subtitle', l)} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
-            <ul className="nl-examples">
-              {EXAMPLES.map((e) => (
-                <li key={e.id}>
-                  <button type="button" className="nl-example" data-example={e.id} onClick={async () => {
-                    if (nAbnormal > 0 && !confirm(ux('examples.replace', l))) return
-                    dispatch({ type: 'load', exam: await e.load() }); setResult(null); setMobileResult(false); setResView(false); setOpen(''); setPanel(null)
-                  }}>
-                    <BookOpen size={20} aria-hidden="true" /><span>{e.name![l]}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            {EXAMPLE_GROUPS.map((g) => (
+              <section key={g.id} className="nl-example-group" aria-labelledby={`exg-${g.id}`}>
+                <h3 id={`exg-${g.id}`} className="nl-example-group-title">{g[l]} <span className="nl-example-count">{g.items.length}</span></h3>
+                <ul className="nl-examples">
+                  {g.items.map((e) => (
+                    <li key={e.id}>
+                      <button type="button" className="nl-example" data-example={e.id} onClick={async () => {
+                        if (nAbnormal > 0 && !confirm(ux('examples.replace', l))) return
+                        dispatch({ type: 'load', exam: await e.load() }); setResult(null); setMobileResult(false); setResView(false); setOpen(''); setPanel(null)
+                      }}>
+                        <BookOpen size={20} aria-hidden="true" /><span>{e.name![l]}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
           </Sheet>
         )}
         {panel === 'final' && (

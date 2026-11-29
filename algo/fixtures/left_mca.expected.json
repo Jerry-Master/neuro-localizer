@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.3.0",
+  "schema_version": "0.4.0",
   "registry_version": "0.4.2-draft",
   "exam_id": "ex-001-lmca",
   "engine": {
-    "version": "0.3.0",
-    "ruleset_version": "0.3.0"
+    "version": "0.4.0",
+    "ruleset_version": "0.4.0"
   },
   "status": "localized",
   "derived_signs": [
@@ -168,7 +168,7 @@
           ]
         }
       ],
-      "confidence": 0.05,
+      "confidence": 0.02,
       "explains": [
         "/mental_status/language/fluency",
         "/mental_status/language/repetition",
@@ -415,7 +415,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-CTX-001:21.5:0:0.95,LOC-SUB-002:19.5:-1:0.05"
+        "ranking": "LOC-CTX-001:21.5:0:0.95,LOC-SUB-002:19.5:-1:0.02"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [
@@ -521,7 +521,7 @@
         "atlas_id": "sub.l.putamen",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.05,
+        "confidence": 0.02,
         "hypothesis": "h2",
         "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
       },
@@ -529,7 +529,7 @@
         "atlas_id": "sub.l.caudate",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.05,
+        "confidence": 0.02,
         "hypothesis": "h2",
         "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
       },
@@ -537,7 +537,7 @@
         "atlas_id": "wm.l.internal_capsule_anterior_limb",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.05,
+        "confidence": 0.02,
         "hypothesis": "h2",
         "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
       },
@@ -545,7 +545,7 @@
         "atlas_id": "wm.l.internal_capsule_posterior_limb",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.05,
+        "confidence": 0.02,
         "hypothesis": "h2",
         "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
       },
@@ -558,7 +558,7 @@
         "atlas_id": "ctx.l.grp_fef",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.05,
+        "confidence": 0.02,
         "hypothesis": "h2",
         "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
       }
@@ -588,12 +588,13 @@
     }
   ],
   "warnings": [],
+  "unknown_mass": 0.03,
   "summary": {
     "confident": {
       "scope": "structure",
       "code": "structure",
       "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)",
-      "probability": 0.95
+      "probability": 0.98
     },
     "most_likely": null,
     "ladder": [
@@ -613,19 +614,19 @@
         "scope": "level",
         "code": "cortex",
         "label": "corteza cerebral",
-        "probability": 0.95
+        "probability": 0.98
       },
       {
         "scope": "side",
         "code": "cortex.L",
         "label": "corteza cerebral izquierda",
-        "probability": 0.95
+        "probability": 0.98
       },
       {
         "scope": "structure",
         "code": "structure",
         "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)",
-        "probability": 0.95
+        "probability": 0.98
       }
     ]
   }

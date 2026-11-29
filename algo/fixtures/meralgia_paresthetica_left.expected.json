@@ -1,0 +1,249 @@
+{
+  "schema_version": "0.4.0",
+  "registry_version": "0.4.2-draft",
+  "exam_id": "ex-meralgia-paresthetica-left",
+  "engine": {
+    "version": "0.4.0",
+    "ruleset_version": "0.4.0"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.NO_PYRAMIDAL_SIGNS",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/reflexes/plantar/R"
+      ],
+      "rule_id": "DRV-MOT-000"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.NERVE_TERRITORY_SENSORY_LOSS",
+      "body_side": "L",
+      "supporting_findings": [
+        "/sensory/regions/light_touch/n.lateral_femoral_cutaneous/L",
+        "/sensory/regions/light_touch/n.femoral_saphenous/L"
+      ],
+      "rule_id": "DRV-PN-011"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "peripheral_nerve",
+      "side": "L",
+      "structure": {
+        "atlas_id": "pns.lumbosacral.l.lateral_femoral_cutaneous",
+        "label": "N. femorocutáneo lateral izquierdo (bajo el ligamento inguinal)"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.MERALGIA",
+        "label": "Meralgia parestésica"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 3,
+      "prior": 1,
+      "score_breakdown": {
+        "explained": 3,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.94,
+      "explains": [
+        "/sensory/overall/light_touch",
+        "/sensory/regions/light_touch/n.lateral_femoral_cutaneous/L",
+        "/sensory/positive/n.lateral_femoral_cutaneous/L"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S4",
+        "S5"
+      ],
+      "rule_ids": [
+        "LOC-PN-050",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 3,
+        "n_head": 0,
+        "n_L": 2,
+        "n_R": 0,
+        "n_global": 1
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/sensory/overall/light_touch",
+        "/sensory/regions/light_touch/n.lateral_femoral_cutaneous/L",
+        "/sensory/positive/n.lateral_femoral_cutaneous/L"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.mot.000",
+      "params": {},
+      "text": "Fuerza normal en los cuatro miembros y plantares no extensores: sin signos de afectación piramidal (no prueba que la vía esté indemne).",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/reflexes/plantar/R"
+      ],
+      "rule_ids": [
+        "DRV-MOT-000"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.pn.011",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "nerves": "n.lateral_femoral_cutaneous"
+      },
+      "text": "Alteración sensitiva izquierda limitada a territorio(s) nervioso(s): nervio femorocutáneo.",
+      "supporting_findings": [
+        "/sensory/regions/light_touch/n.lateral_femoral_cutaneous/L",
+        "/sensory/regions/light_touch/n.femoral_saphenous/L"
+      ],
+      "rule_ids": [
+        "DRV-PN-011"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "localize",
+      "template_id": "loc.pn.050",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "lesion_side": "L"
+      },
+      "text": "Alteración sensitiva pura en la cara anterolateral del muslo del lado izquierdo sin debilidad ni cambios de reflejos: nervio femorocutáneo lateral izquierdo (meralgia parestésica).",
+      "supporting_findings": [
+        "/sensory/regions/light_touch/n.lateral_femoral_cutaneous/L"
+      ],
+      "rule_ids": [
+        "LOC-PN-050"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S5",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-PN-050:3:1:0.94"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S4"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.2-draft",
+    "case_id": "ex-meralgia-paresthetica-left",
+    "regions": [
+      {
+        "atlas_id": "pns.lumbosacral.l.lateral_femoral_cutaneous",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.94,
+        "hypothesis": "h1",
+        "label": "N. femorocutáneo lateral izquierdo (bajo el ligamento inguinal)"
+      }
+    ],
+    "camera_hint": {
+      "focus": "pns.lumbosacral.l.lateral_femoral_cutaneous",
+      "view": "anterior"
+    },
+    "layers_hint": [
+      "peripheral_nerves"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": [],
+  "unknown_mass": 0.06,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "N. femorocutáneo lateral izquierdo (bajo el ligamento inguinal)",
+      "probability": 0.94
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "pns",
+        "label": "sistema nervioso periférico",
+        "probability": 0.94
+      },
+      {
+        "scope": "system_side",
+        "code": "pns.L",
+        "label": "sistema nervioso periférico, lado izquierdo",
+        "probability": 0.94
+      },
+      {
+        "scope": "level",
+        "code": "peripheral_nerve",
+        "label": "nervio periférico",
+        "probability": 0.94
+      },
+      {
+        "scope": "side",
+        "code": "peripheral_nerve.L",
+        "label": "nervio periférico izquierdo",
+        "probability": 0.94
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "N. femorocutáneo lateral izquierdo (bajo el ligamento inguinal)",
+        "probability": 0.94
+      }
+    ]
+  }
+}

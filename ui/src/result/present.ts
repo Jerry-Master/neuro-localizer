@@ -186,7 +186,10 @@ export function lateralitySentence(h: any, chain: any[], l: Locale): string | nu
 function reasoningParts(h: any, out: any, l: Locale) {
   const chain: any[] = out.reasoning_chain ?? []
   // Derived signs describe this patient's findings (shared by all hypotheses); localize steps are summarized below.
-  const derive = chain.filter((s) => s.stage === 'derive').map((s) => renderStep(s, l, chain)).filter((x): x is string => !!x)
+  let derive = chain.filter((s) => s.stage === 'derive').map((s) => renderStep(s, l, chain)).filter((x): x is string => !!x)
+  // 0.4.0: syndrome rules built on predicates (polyneuropathy, myasthenia…) derive no named sign; then the rule's own
+  // localize step for this hypothesis is the finding-level explanation.
+  if (!derive.length) derive = chain.filter((s) => s.stage === 'localize' && (h?.reasoning_step_ids ?? []).includes(s.id)).map((s) => renderStep(s, l, chain)).filter((x): x is string => !!x)
   const nm = structureName(h, l)
   const closing = [tr('result.compatible', l, { name: /^[A-ZÁÉÍÓÚ][a-záéíóúñ]/.test(nm) ? nm[0].toLowerCase() + nm.slice(1) : nm })]
   const lat = lateralitySentence(h, chain, l)
@@ -219,6 +222,7 @@ const WARN: Record<string, { es: string; en: string }> = {
   SEGMENT_NOT_VERTEBRAL: { es: 'El segmento medular no coincide con el nivel vertebral (±1 nivel, variable entre personas).', en: 'The cord segment does not match the vertebral level (±1 level, variable between people).' },
   SENSORY_ATAXIA_NOT_EXCLUDED: { es: 'Ataxia con propiocepción y vibración no exploradas: no se descarta una ataxia sensitiva.', en: 'Ataxia with proprioception and vibration not examined: sensory ataxia is not excluded.' },
   MULTIFOCAL_OR_UNEXPLAINED: { es: 'La posibilidad principal deja {n} hallazgos sin explicar: valora una afectación multifocal o difusa.', en: 'The leading possibility leaves {n} findings unexplained: consider multifocal or diffuse involvement.' },
+  // UNDETERMINED is shown by the result head itself (UndeterminedHead), not repeated as a notice
   NEGLECT_IN_DOMINANT_HEMISPHERE: { es: 'Negligencia con el hemisferio contralateral dominante para el lenguaje: posible, aunque infrecuente.', en: 'Neglect with a language-dominant contralateral hemisphere: possible but uncommon.' },
 }
 export function notices(out: any, l: Locale): string[] {
@@ -236,6 +240,10 @@ export interface Presented {
   low: boolean
   /** 0.2.2 status low_confidence. */
   lowStatus: boolean
+  /** 0.4.0 status undetermined: the engine abstains («no lo sé»); hypotheses are only the closest candidates. */
+  undetermined: boolean
+  /** 0.4.0 share of probability left to a location the rules do not model (0 when absent). */
+  unknown: number
   /** v3: members of the multifocal explanation (main = lesions[0]) */
   lesions?: any[]
   /** Sections to examine (EXAMINE_SECTION). */
@@ -246,14 +254,17 @@ export interface Presented {
 export function present(out: any): Presented {
   const hyps: any[] = out?.hypotheses ?? []
   const lowStatus = out?.status === 'low_confidence'
-  if (!hyps.length || out.status === 'insufficient_data') return { status: 'none', low: false, lowStatus: false, others: [], examine: examineSections(out) }
+  const undetermined = out?.status === 'undetermined'
+  const unknown = typeof out?.unknown_mass === 'number' ? out.unknown_mass : 0
+  const base = { undetermined, unknown }
+  if (!hyps.length || out.status === 'insufficient_data') return { status: 'none', low: false, lowStatus: false, ...base, undetermined: false, others: [], examine: examineSections(out) }
   // v3 multifocal: the lesion set is shown together; «otras posibilidades» are only the remaining hypotheses
   const ids: string[] = out.multifocal?.lesions ?? []
   if (ids.length) {
     const lesions = ids.map((id) => hyps.find((h) => h.id === id)).filter(Boolean)
-    return { status: 'ok', low: false, lowStatus: false, main: lesions[0], lesions, others: hyps.filter((h) => !ids.includes(h.id)), examine: examineSections(out) }
+    return { status: 'ok', low: false, lowStatus: false, ...base, main: lesions[0], lesions, others: hyps.filter((h) => !ids.includes(h.id)), examine: examineSections(out) }
   }
-  return { status: 'ok', low: !lowStatus && (hyps[0].confidence ?? 1) < 0.5, lowStatus, main: hyps[0], others: hyps.slice(1), examine: examineSections(out) }
+  return { status: 'ok', low: !lowStatus && !undetermined && (hyps[0].confidence ?? 1) < 0.5, lowStatus, ...base, main: hyps[0], others: hyps.slice(1), examine: examineSections(out) }
 }
 
 /** 0.2.2 coarse fallback hypotheses are shown softly as «Localización aproximada». */

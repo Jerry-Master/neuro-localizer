@@ -1,0 +1,331 @@
+{
+  "schema_version": "0.4.0",
+  "registry_version": "0.4.2-draft",
+  "exam_id": "ex-subacute-combined-degeneration",
+  "engine": {
+    "version": "0.4.0",
+    "ruleset_version": "0.4.0"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.DISSOCIATED_POSTERIOR_COLUMN",
+      "supporting_findings": [
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/overall/pain_temp"
+      ],
+      "rule_id": "DRV-SEN-007"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "spinal_cord",
+      "span": {
+        "from": "c2",
+        "to": "t10"
+      },
+      "side": "bilateral",
+      "structure": {
+        "atlas_id": "sc.c2.m.cord",
+        "label": "Cordones posteriores y laterales de la médula (cervicodorsal)"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.SUBACUTE_COMBINED",
+        "label": "Síndrome cordonal posterior y lateral (degeneración combinada)"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "posterior_cord",
+      "lesion_type": "unspecified",
+      "score": 10.5,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 10,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0.5
+      },
+      "discriminators": [
+        {
+          "id": "DSC-ROMBERG",
+          "weight": 0.5,
+          "label": "Romberg positivo (ataxia sensitiva)",
+          "findings": [
+            "/gait/romberg"
+          ]
+        }
+      ],
+      "confidence": 0.95,
+      "explains": [
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/plantar/L",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/gait/pattern",
+        "/gait/romberg"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "rule_ids": [
+        "LOC-SC-007",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 10,
+        "n_head": 0,
+        "n_L": 3,
+        "n_R": 3,
+        "n_global": 4
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/plantar/L",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/gait/pattern",
+        "/gait/romberg"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.sen.007",
+      "params": {},
+      "text": "Vibración/posición alteradas con dolor/temperatura normales: disociación de cordones posteriores.",
+      "supporting_findings": [
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/overall/pain_temp"
+      ],
+      "rule_ids": [
+        "DRV-SEN-007"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "localize",
+      "template_id": "loc.sc.007",
+      "params": {
+        "lesion_side": "bilateral",
+        "from": "C2",
+        "to": "T10",
+        "discriminators": "DSC-ROMBERG:0.5"
+      },
+      "text": "Vibración/posición alteradas (Romberg) con signos piramidales en ambas piernas y termoalgesia conservada: cordones posteriores y laterales de la médula (patrón de degeneración combinada subaguda: déficit de B12/cobre). A favor: Romberg positivo (ataxia sensitiva).",
+      "supporting_findings": [
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/overall/pain_temp",
+        "/reflexes/plantar/L",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/plantar/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/gait/romberg"
+      ],
+      "rule_ids": [
+        "LOC-SC-007"
+      ],
+      "supporting_steps": [
+        "S2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-SC-007:10.5:0:0.95"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ],
+      "supporting_steps": [
+        "S3"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.2-draft",
+    "case_id": "ex-subacute-combined-degeneration",
+    "regions": [
+      {
+        "atlas_id": "sc.c2.l.fasciculus_gracilis",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Cordones posteriores y laterales de la médula (cervicodorsal)"
+      },
+      {
+        "atlas_id": "sc.c2.r.fasciculus_gracilis",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Cordones posteriores y laterales de la médula (cervicodorsal)"
+      },
+      {
+        "atlas_id": "sc.c2.l.fasciculus_cuneatus",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Cordones posteriores y laterales de la médula (cervicodorsal)"
+      },
+      {
+        "atlas_id": "sc.c2.r.fasciculus_cuneatus",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Cordones posteriores y laterales de la médula (cervicodorsal)"
+      },
+      {
+        "atlas_id": "sc.c2.l.lateral_corticospinal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Cordones posteriores y laterales de la médula (cervicodorsal)"
+      },
+      {
+        "atlas_id": "sc.c2.r.lateral_corticospinal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Cordones posteriores y laterales de la médula (cervicodorsal)"
+      }
+    ],
+    "spans": [
+      {
+        "atlas_id": "sc.l.fasciculus_gracilis",
+        "from": "c1",
+        "to": "s5",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "sc.r.fasciculus_gracilis",
+        "from": "c1",
+        "to": "s5",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "sc.l.lateral_corticospinal",
+        "from": "c1",
+        "to": "s5",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "sc.r.lateral_corticospinal",
+        "from": "c1",
+        "to": "s5",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "hypothesis": "h1"
+      }
+    ],
+    "camera_hint": {
+      "focus": "sc.c2.m.cord",
+      "view": "posterior"
+    },
+    "layers_hint": [
+      "spinal_cord"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": [
+    {
+      "code": "SEGMENT_NOT_VERTEBRAL",
+      "text": "Segmento medular C2–T10 ≠ nivel vertebral: ≈ cuerpo vertebral C2–T8, ±1 nivel (variable entre individuos; no confundir con la apófisis espinosa)."
+    }
+  ],
+  "unknown_mass": 0.05,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Cordones posteriores y laterales de la médula (cervicodorsal)",
+      "probability": 0.99
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "spinal_cord",
+        "label": "médula espinal",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "spinal_cord.bilateral",
+        "label": "médula espinal bilateral",
+        "probability": 0.99
+      },
+      {
+        "scope": "region",
+        "code": "spinal_cord.bilateral.C",
+        "label": "médula espinal cervical bilateral",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Cordones posteriores y laterales de la médula (cervicodorsal)",
+        "probability": 0.99
+      }
+    ]
+  }
+}
