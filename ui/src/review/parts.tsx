@@ -57,7 +57,7 @@ export function LevelMap({ stats, active, onPick, firedBy, viewer }: { stats: Re
           return (
             <button key={p.key} type="button" className={`rv-lv${active === p.key ? ' is-on' : ''}`} aria-pressed={active === p.key}
               aria-label={label(p.title ?? p.label, s, firedBy[p.key] ? ` · ${firedBy[p.key]} se activan con el caso` : '')} onClick={() => onPick(p.key)}>
-              <span className="rv-lv-name">{p.label}{firedBy[p.key] ? <i className="rv-fdot" /> : null}</span>
+              <span className="rv-lv-name">{p.label}</span>{firedBy[p.key] ? <span className="rv-badge" title={`${firedBy[p.key]} se activan con el caso`}>{firedBy[p.key]}</span> : null}
               <span className="rv-mono rv-lv-n">{reviewed(s)}/{s.total}{s.a ? <span className="rv-ko"> · {s.a}✗</span> : null}</span>
               <SegBar s={s} h={5} />
             </button>

@@ -145,3 +145,6 @@
 .rv-tabfire { position: absolute; top: -7px; right: -6px; min-width: 20px; height: 20px; padding: 0 6px; justify-content: center; background: var(--nl-accent); color: var(--nl-accent-contrast); border-radius: 10px; font-size: 11px; box-shadow: 0 0 0 2px var(--nl-surface); clip-path: none; }
 .rv-tabfire i { display: none; } .rv-tg.is-on .rv-tabfire { color: var(--nl-accent-contrast); }
 .rv-tabs .rv-tg { clip-path: none; }
+.rv-lv { position: relative; } .rv-lv { clip-path: none; border-radius: 0; }
+.rv-badge { position: absolute; top: -7px; right: -6px; min-width: 20px; height: 20px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; background: var(--nl-accent); color: var(--nl-accent-contrast); border-radius: 10px; font: 700 11px "JetBrains Mono", monospace; box-shadow: 0 0 0 2px var(--nl-surface); z-index: 1; }
+.rv-levels { padding-top: 8px; }

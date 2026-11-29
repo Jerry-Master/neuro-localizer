@@ -128,7 +128,12 @@ export function predicateText(fn: string, a: Record<string, any>, l: Locale): st
     }
     case 'musBetter': { const lab = (g: string) => muscleLabel(g, l)
       return es ? `${lab(a.group)} mejor conservado que ${listOf((a.than ?? []).map(lab), l)}` : `${lab(a.group)} better preserved than ${listOf((a.than ?? []).map(lab), l)}` }
-    case 'sensIs': return es ? 'sensibilidad alterada en la zona indicada' : 'sensation abnormal in the area'
+    case 'sensIs': {
+      const reg = (x: string) => /^n\./.test(x) ? `${es ? 'nervio' : 'nerve'} ${x.slice(2).replace(/_/g, ' ')}` : `${es ? 'dermatoma' : 'dermatome'} ${x}`
+      const where = (a.regions ?? []).length ? listOf((a.regions as string[]).map(reg), l) : ''
+      const st = a.is === 'normal' ? (es ? 'sensibilidad normal' : 'normal sensation') : (es ? 'sensibilidad alterada' : 'abnormal sensation')
+      return where ? `${st} ${es ? 'en' : 'in'} ${where}` : st
+    }
     case 'sensoryDeficit': return es ? 'déficit sensitivo' : 'sensory deficit'
     case 'legSymmetry': return es ? 'afectación simétrica de las piernas' : 'symmetric leg involvement'
     case 'dominantIs': return es ? 'hemisferio dominante del lado indicado' : 'dominant hemisphere on the given side'
