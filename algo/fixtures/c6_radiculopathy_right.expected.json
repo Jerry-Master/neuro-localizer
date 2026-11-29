@@ -1,0 +1,581 @@
+{
+  "schema_version": "0.3.0",
+  "registry_version": "0.4.2-draft",
+  "exam_id": "ex-c6-radiculopathy-right",
+  "engine": {
+    "version": "0.3.0",
+    "ruleset_version": "0.3.0"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.NO_UMN_SIGNS",
+      "body_side": "R",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/motor/groups/elbow_flexion_brachioradialis/R",
+        "/motor/groups/forearm_pronation/R",
+        "/motor/groups/wrist_extension/R"
+      ],
+      "rule_id": "DRV-UMN-002"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.LMN_PATTERN",
+      "body_side": "R",
+      "supporting_findings": [
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/brachioradialis/R"
+      ],
+      "rule_id": "DRV-LMN-001"
+    },
+    {
+      "id": "D3",
+      "code": "SIGN.DISSOCIATED_SENSORY_LOSS",
+      "supporting_findings": [
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/overall/light_touch"
+      ],
+      "rule_id": "DRV-SEN-004"
+    },
+    {
+      "id": "D4",
+      "code": "SIGN.MYOTOME_C6",
+      "body_side": "R",
+      "supporting_findings": [
+        "/motor/groups/elbow_flexion_brachioradialis/R",
+        "/motor/groups/forearm_pronation/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_extension/R"
+      ],
+      "rule_id": "DRV-RAD-005"
+    },
+    {
+      "id": "D5",
+      "code": "SIGN.DERMATOME_C6",
+      "body_side": "R",
+      "supporting_findings": [
+        "/sensory/regions/light_touch/C6/R",
+        "/sensory/regions/pain_temp/C6/R",
+        "/sensory/regions/light_touch/C5/R",
+        "/sensory/regions/light_touch/C7/R"
+      ],
+      "rule_id": "DRV-RAD-006"
+    },
+    {
+      "id": "D6",
+      "code": "SIGN.MULTI_NERVE_SAME_ROOT",
+      "body_side": "R",
+      "supporting_findings": [
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_flexion_brachioradialis/R",
+        "/motor/groups/forearm_pronation/R",
+        "/motor/groups/wrist_extension/R"
+      ],
+      "rule_id": "DRV-RAD-007"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "root",
+      "span": {
+        "from": "c6",
+        "to": "c6"
+      },
+      "side": "R",
+      "structure": {
+        "atlas_id": "pns.brachial.r.root_c6",
+        "label": "Raíz C6 derecha"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.RADICULOPATHY_C6",
+        "label": "Afectación de la raíz C6"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 8.5,
+      "prior": 1.5,
+      "score_breakdown": {
+        "explained": 9.5,
+        "unexplained": 1,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.95,
+      "explains": [
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/elbow_flexion_brachioradialis/R",
+        "/motor/groups/forearm_pronation/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/brachioradialis/R",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/regions/light_touch/C6/R",
+        "/sensory/regions/pain_temp/C6/R"
+      ],
+      "unexplained": [
+        "/sensory/positive/C6/R"
+      ],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S5",
+        "S8",
+        "S11"
+      ],
+      "rule_ids": [
+        "LOC-RAD-016",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "pns_unspecified",
+      "side": "R",
+      "structure": {
+        "label": "nervio periférico o raíz del lado derecho (o vía sensitiva central)"
+      },
+      "compatibility": "less",
+      "specificity": "coarse",
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": -0.5,
+      "prior": -0.3,
+      "score_breakdown": {
+        "explained": 5,
+        "unexplained": 5.5,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.05,
+      "explains": [
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/regions/light_touch/C6/R",
+        "/sensory/regions/pain_temp/C6/R",
+        "/sensory/positive/C6/R"
+      ],
+      "unexplained": [
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/elbow_flexion_brachioradialis/R",
+        "/motor/groups/forearm_pronation/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/brachioradialis/R"
+      ],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S9",
+        "S11"
+      ],
+      "rule_ids": [
+        "LOC-CRS-010",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h3",
+      "rank": 3,
+      "level": "undetermined",
+      "side": "bilateral",
+      "structure": {
+        "label": "médula espinal, cola de caballo o nervios periféricos (nivel no determinable)"
+      },
+      "compatibility": "less",
+      "specificity": "coarse",
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": -0.5,
+      "prior": -1,
+      "score_breakdown": {
+        "explained": 5,
+        "unexplained": 5.5,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.05,
+      "explains": [
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/regions/light_touch/C6/R",
+        "/sensory/regions/pain_temp/C6/R",
+        "/sensory/positive/C6/R"
+      ],
+      "unexplained": [
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/elbow_flexion_brachioradialis/R",
+        "/motor/groups/forearm_pronation/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/brachioradialis/R"
+      ],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S10",
+        "S11"
+      ],
+      "rule_ids": [
+        "LOC-CRS-012",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 11,
+        "n_head": 0,
+        "n_L": 0,
+        "n_R": 9,
+        "n_global": 2
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/elbow_flexion_brachioradialis/R",
+        "/motor/groups/forearm_pronation/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/brachioradialis/R",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/regions/light_touch/C6/R",
+        "/sensory/regions/pain_temp/C6/R",
+        "/sensory/positive/C6/R"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.umn.002",
+      "params": {
+        "side": "R",
+        "opposite_side": "L"
+      },
+      "text": "Debilidad del lado derecho sin signos de primera motoneurona (plantar flexor): por sí sola no permite localizar.",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/motor/groups/elbow_flexion_brachioradialis/R",
+        "/motor/groups/forearm_pronation/R",
+        "/motor/groups/wrist_extension/R"
+      ],
+      "rule_ids": [
+        "DRV-UMN-002"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.lmn.001",
+      "params": {
+        "side": "R",
+        "opposite_side": "L"
+      },
+      "text": "Debilidad del lado derecho clara con signos de segunda motoneurona (arreflexia o reflejo menor que el del otro lado, atrofia o fasciculaciones; la hipotonía solo apoya).",
+      "supporting_findings": [
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/brachioradialis/R"
+      ],
+      "rule_ids": [
+        "DRV-LMN-001"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "derive",
+      "template_id": "drv.sen.004",
+      "params": {},
+      "text": "Hipoestesia termoalgésica con vibración y posición normales: disociación espinotalámica (el tacto conservado no la descarta).",
+      "supporting_findings": [
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/overall/light_touch"
+      ],
+      "rule_ids": [
+        "DRV-SEN-004"
+      ],
+      "derived_sign_ids": [
+        "D3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "derive",
+      "template_id": "drv.rad.005",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "root": "C6",
+        "affected": 3,
+        "controls": 2
+      },
+      "text": "Debilidad en 3 músculos de nervios distintos con raíz principal C6 y músculos de raíces vecinas mejor conservados: compatible con miotomo C6 derecho.",
+      "supporting_findings": [
+        "/motor/groups/elbow_flexion_brachioradialis/R",
+        "/motor/groups/forearm_pronation/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_extension/R"
+      ],
+      "rule_ids": [
+        "DRV-RAD-005"
+      ],
+      "derived_sign_ids": [
+        "D4"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "derive",
+      "template_id": "drv.rad.006",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "root": "C6"
+      },
+      "text": "Alteración sensitiva limitada al dermatoma C6 derecho (mapas solapados; zonas autónomas como referencia).",
+      "supporting_findings": [
+        "/sensory/regions/light_touch/C6/R",
+        "/sensory/regions/pain_temp/C6/R",
+        "/sensory/regions/light_touch/C5/R",
+        "/sensory/regions/light_touch/C7/R"
+      ],
+      "rule_ids": [
+        "DRV-RAD-006"
+      ],
+      "derived_sign_ids": [
+        "D5"
+      ]
+    },
+    {
+      "id": "S7",
+      "stage": "derive",
+      "template_id": "drv.rad.007",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "roots": "C6",
+        "nerves": 3
+      },
+      "text": "Músculos débiles de 3 nervios distintos con raíz común (C6): compatible con raíz o plexo/tronco.",
+      "supporting_findings": [
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_flexion_brachioradialis/R",
+        "/motor/groups/forearm_pronation/R",
+        "/motor/groups/wrist_extension/R"
+      ],
+      "rule_ids": [
+        "DRV-RAD-007"
+      ],
+      "derived_sign_ids": [
+        "D6"
+      ]
+    },
+    {
+      "id": "S8",
+      "stage": "localize",
+      "template_id": "loc.rad.016",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "root": "C6",
+        "affected": 3,
+        "controls": 2,
+        "lesion_side": "R",
+        "from": "C6",
+        "to": "C6"
+      },
+      "text": "Debilidad en músculos de la raíz C6 del lado derecho (miotomo de ≥2 nervios si está presente; dermatoma y reflejo solo de apoyo): compatible con afectación de la raíz C6 derecha.",
+      "supporting_findings": [
+        "/motor/groups/elbow_flexion_brachioradialis/R",
+        "/motor/groups/forearm_pronation/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_extension/R"
+      ],
+      "rule_ids": [
+        "LOC-RAD-016"
+      ],
+      "supporting_steps": [
+        "S5"
+      ]
+    },
+    {
+      "id": "S9",
+      "stage": "localize",
+      "template_id": "loc.crs.010",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "lesion_side": "R"
+      },
+      "text": "Hallazgo poco específico (alteración sensitiva) → nivel más concreto que permite la exploración: nervio periférico o raíz del lado derecho (o vía sensitiva central).",
+      "supporting_findings": [
+        "/sensory/regions/light_touch/C6/R",
+        "/sensory/regions/pain_temp/C6/R",
+        "/sensory/positive/C6/R"
+      ],
+      "rule_ids": [
+        "LOC-CRS-010"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S10",
+      "stage": "localize",
+      "template_id": "loc.crs.012",
+      "params": {
+        "lesion_side": "bilateral"
+      },
+      "text": "Hallazgo poco específico (alteración sensitiva o esfinteriana sin lado) → nivel más concreto que permite la exploración: médula espinal, cola de caballo o nervios periféricos (nivel no determinable).",
+      "supporting_findings": [
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/regions/light_touch/C6/R",
+        "/sensory/regions/pain_temp/C6/R",
+        "/sensory/positive/C6/R"
+      ],
+      "rule_ids": [
+        "LOC-CRS-012"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S11",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-RAD-016:8.5:1.5:0.95,LOC-CRS-010:-0.5:-0.3:0.05,LOC-CRS-012:-0.5:-1:0.05"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S8",
+        "S9",
+        "S10"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.2-draft",
+    "case_id": "ex-c6-radiculopathy-right",
+    "regions": [
+      {
+        "atlas_id": "pns.brachial.r.root_c6",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Raíz C6 derecha"
+      }
+    ],
+    "camera_hint": {
+      "focus": "pns.brachial.r.root_c6",
+      "view": "posterior"
+    },
+    "layers_hint": [
+      "peripheral_nerves"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": [
+    {
+      "code": "UNEXPLAINED_FINDINGS",
+      "text": "La posibilidad principal deja 1 hallazgo(s) sin explicar (se listan como «sin explicar»).",
+      "pointers": [
+        "/sensory/positive/C6/R"
+      ]
+    }
+  ],
+  "unknown_mass": 0.05,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Raíz C6 derecha",
+      "probability": 0.99
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "pns",
+        "label": "sistema nervioso periférico",
+        "probability": 0.99
+      },
+      {
+        "scope": "system_side",
+        "code": "pns.R",
+        "label": "sistema nervioso periférico, lado derecho",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "root",
+        "label": "raíz nerviosa",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "root.R",
+        "label": "raíz nerviosa derecha",
+        "probability": 0.99
+      },
+      {
+        "scope": "region",
+        "code": "root.R.C",
+        "label": "raíz nerviosa cervical derecha",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Raíz C6 derecha",
+        "probability": 0.99
+      }
+    ]
+  }
+}

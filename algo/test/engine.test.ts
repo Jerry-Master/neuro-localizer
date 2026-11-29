@@ -144,3 +144,53 @@ test("dominance check: left neglect with known right language dominance warns NE
   assert.ok(has(a)); assert.ok(!has(b));
   assert.ok(validateOut(a), errs(validateOut));
 });
+
+// ---- 0.4.0 near-miss tests for the new confusable pairs (pending clinical review)
+test("near-miss: Bell's palsy with forehead spared → not a peripheral VII (central face)", () => {
+  const ex = fx("bell_palsy_right");
+  ex.cranial_nerves.VII.forehead.R = "normal";
+  assert.notEqual(top(ex), "LOC-CN-007");
+});
+test("near-miss: vestibular neuritis + skew deviation (central HINTS) → no longer vestibular nerve", () => {
+  const ex = fx("vestibular_neuritis_right");
+  ex.cranial_nerves.eom.skew_deviation = "present";
+  assert.notEqual(top(ex), "LOC-CN-008");
+});
+test("near-miss: cerebellar case with an abnormal head impulse on that side and no limb ataxia → vestibular nerve", () => {
+  const ex = fx("cerebellar_left");
+  ex.coordination = { finger_nose: { R: "normal", L: "normal" }, heel_shin: { R: "normal", L: "normal" } };
+  ex.cranial_nerves.VIII.head_impulse.L = "abnormal";
+  ex.cranial_nerves.eom.nystagmus = { present: "present", type: "horizontal", fast_phase: "R" };
+  assert.equal(top(ex), "LOC-CN-008");
+});
+test("near-miss: ALS case with hand numbness and no tongue signs → cervical myelopathy", () => {
+  const ex = fx("als");
+  delete ex.cranial_nerves.XII; delete ex.reflexes.jaw_jerk; ex.speech = { dysarthria: "absent" };
+  ex.motor.fasciculations = {}; ex.motor.atrophy = { finger_abduction: { R: "present", L: "present" } };
+  ex.reflexes.plantar.L = { response: "extensor" };
+  ex.sensory = { overall: { light_touch: "abnormal", pain_temp: "normal", vibration: "abnormal", proprioception: "normal" }, regions: { light_touch: { C7: { R: "hypo", L: "hypo" } } } };
+  assert.equal(top(ex), "LOC-SC-004");
+});
+test("near-miss: Guillain-Barré pattern with a thoracic sensory level → cord, not polyradiculoneuropathy", () => {
+  const ex = fx("guillain_barre");
+  ex.sensory = { overall: { pain_temp: "abnormal" }, level: { pain_temp: { L: "T10", R: "T10" } } };
+  assert.notEqual(top(ex), "LOC-PNP-002");
+});
+test("near-miss: myasthenia pattern with a dilated pupil and a CN III palsy → third nerve", () => {
+  const ex = fx("myasthenia_gravis");
+  delete ex.fatigability;
+  ex.cranial_nerves.eom.cn3_palsy = { L: "complete", R: "none" }; ex.cranial_nerves.pupils.size.L = "mydriatic";
+  assert.equal(top(ex), "LOC-CN-003");
+});
+test("near-miss: transverse myelitis with vibration and position preserved → anterior cord", () => {
+  const ex = fx("transverse_myelitis_t6");
+  Object.assign(ex.sensory.overall, { vibration: "normal", proprioception: "normal", light_touch: "normal" });
+  delete ex.sensory.level.light_touch;
+  assert.equal(top(ex), "LOC-SC-005");
+});
+test("near-miss: pure motor lacunar case + homolateral hemisensory loss with face → not pure motor", () => {
+  const ex = fx("lacunar_pure_motor_right");
+  ex.sensory.patterns = { hemibody: { side: "R", modalities: ["pain_temp", "light_touch"], value: "hypo", includes_face: true } };
+  ex.sensory.overall.pain_temp = "abnormal";
+  assert.notEqual(top(ex), "LOC-SUB-001");
+});

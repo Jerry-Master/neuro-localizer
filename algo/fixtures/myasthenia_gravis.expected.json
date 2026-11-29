@@ -1,0 +1,350 @@
+{
+  "schema_version": "0.3.0",
+  "registry_version": "0.4.2-draft",
+  "exam_id": "ex-myasthenia-gravis",
+  "engine": {
+    "version": "0.3.0",
+    "ruleset_version": "0.3.0"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.NO_UMN_SIGNS",
+      "body_side": "L",
+      "supporting_findings": [
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/L"
+      ],
+      "rule_id": "DRV-UMN-002"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.NO_UMN_SIGNS",
+      "body_side": "R",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/motor/groups/shoulder_abduction/R"
+      ],
+      "rule_id": "DRV-UMN-002"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "nmj",
+      "side": "bilateral",
+      "structure": {
+        "label": "Unión neuromuscular (de forma difusa)"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.MYASTHENIC",
+        "label": "Síndrome miasténico"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "diffuse",
+      "lesion_type": "unspecified",
+      "score": 9,
+      "prior": 1,
+      "score_breakdown": {
+        "explained": 9,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.95,
+      "explains": [
+        "/cranial_nerves/eyelids/ptosis/L",
+        "/cranial_nerves/eom/diplopia",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/neck_flexion/R",
+        "/motor/groups/neck_flexion/L",
+        "/fatigability/ptosis/L",
+        "/fatigability/diplopia",
+        "/fatigability/limb"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "rule_ids": [
+        "LOC-NMJ-001",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "muscle",
+      "side": "bilateral",
+      "structure": {
+        "label": "Músculo (de forma difusa, de predominio proximal)"
+      },
+      "compatibility": "less",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.MYOPATHY",
+        "label": "Síndrome miopático"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "diffuse",
+      "lesion_type": "unspecified",
+      "score": 0,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 4,
+        "unexplained": 2,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": -2
+      },
+      "discriminators": [
+        {
+          "id": "DSC-FATIGABLE",
+          "weight": -2,
+          "label": "fatigabilidad objetiva",
+          "findings": [
+            "/fatigability/ptosis/L",
+            "/fatigability/diplopia",
+            "/fatigability/limb"
+          ]
+        }
+      ],
+      "confidence": 0,
+      "explains": [
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/neck_flexion/R",
+        "/motor/groups/neck_flexion/L"
+      ],
+      "unexplained": [
+        "/cranial_nerves/eyelids/ptosis/L",
+        "/cranial_nerves/eom/diplopia"
+      ],
+      "contradicting": [
+        "/fatigability/ptosis/L",
+        "/fatigability/diplopia",
+        "/fatigability/limb"
+      ],
+      "reasoning_step_ids": [
+        "S1",
+        "S5",
+        "S6"
+      ],
+      "rule_ids": [
+        "LOC-MUS-001",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 9,
+        "n_head": 2,
+        "n_L": 3,
+        "n_R": 2,
+        "n_global": 2
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/cranial_nerves/eyelids/ptosis/L",
+        "/cranial_nerves/eom/diplopia",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/neck_flexion/R",
+        "/motor/groups/neck_flexion/L",
+        "/fatigability/ptosis/L",
+        "/fatigability/diplopia",
+        "/fatigability/limb"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.umn.002",
+      "params": {
+        "side": "L",
+        "opposite_side": "R"
+      },
+      "text": "Debilidad del lado izquierdo sin signos de primera motoneurona (plantar flexor): por sí sola no permite localizar.",
+      "supporting_findings": [
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/L"
+      ],
+      "rule_ids": [
+        "DRV-UMN-002"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.umn.002",
+      "params": {
+        "side": "R",
+        "opposite_side": "L"
+      },
+      "text": "Debilidad del lado derecho sin signos de primera motoneurona (plantar flexor): por sí sola no permite localizar.",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/motor/groups/shoulder_abduction/R"
+      ],
+      "rule_ids": [
+        "DRV-UMN-002"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "localize",
+      "template_id": "loc.nmj.001",
+      "params": {
+        "lesion_side": "bilateral"
+      },
+      "text": "Debilidad fatigable (ptosis, diplopía, bulbar o de miembros) con pupilas, sensibilidad y reflejos normales: unión neuromuscular (patrón de miastenia gravis).",
+      "supporting_findings": [
+        "/fatigability/ptosis/L",
+        "/fatigability/diplopia",
+        "/fatigability/limb"
+      ],
+      "rule_ids": [
+        "LOC-NMJ-001"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S5",
+      "stage": "localize",
+      "template_id": "loc.mus.001",
+      "params": {
+        "lesion_side": "bilateral",
+        "discriminators": "DSC-FATIGABLE:-2"
+      },
+      "text": "Debilidad proximal y simétrica de cinturas con reflejos y sensibilidad conservados: músculo (patrón miopático). En contra: fatigabilidad objetiva.",
+      "supporting_findings": [
+        "/motor/groups/neck_flexion/L",
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/neck_flexion/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/fatigability/ptosis/L",
+        "/fatigability/diplopia",
+        "/fatigability/limb"
+      ],
+      "rule_ids": [
+        "LOC-MUS-001"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S6",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-NMJ-001:9:1:0.95,LOC-MUS-001:0:0:0"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [
+        "/fatigability/ptosis/L",
+        "/fatigability/diplopia",
+        "/fatigability/limb"
+      ],
+      "rule_ids": [
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ],
+      "supporting_steps": [
+        "S4",
+        "S5"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.2-draft",
+    "case_id": "ex-myasthenia-gravis",
+    "regions": [],
+    "layers_hint": []
+  },
+  "suggested_exams": [
+    {
+      "pointer": "/cranial_nerves/IX_X",
+      "reason": "Función bulbar y respiratoria: la crisis miasténica es una urgencia."
+    }
+  ],
+  "warnings": [],
+  "unknown_mass": 0.05,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Unión neuromuscular (de forma difusa)",
+      "probability": 0.99
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "pns",
+        "label": "sistema nervioso periférico",
+        "probability": 0.99
+      },
+      {
+        "scope": "system_side",
+        "code": "pns.L",
+        "label": "sistema nervioso periférico, lado izquierdo",
+        "probability": 0
+      },
+      {
+        "scope": "level",
+        "code": "nmj",
+        "label": "unión neuromuscular",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "nmj.bilateral",
+        "label": "unión neuromuscular bilateral",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Unión neuromuscular (de forma difusa)",
+        "probability": 0.99
+      }
+    ]
+  }
+}

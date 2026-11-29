@@ -82,7 +82,7 @@
         "discriminators": 0
       },
       "discriminators": [],
-      "confidence": 0.82,
+      "confidence": 0.88,
       "explains": [
         "/motor/groups/knee_extension/L",
         "/motor/groups/ankle_dorsiflexion/L",
@@ -112,7 +112,7 @@
         "atlas_id": "pns.lumbosacral.l.plexus",
         "label": "Plexo lumbosacro izquierdo (tronco lumbosacro)"
       },
-      "compatibility": "also",
+      "compatibility": "less",
       "specificity": "specific",
       "syndrome": null,
       "vascular_territory": null,
@@ -129,7 +129,7 @@
         "discriminators": 0
       },
       "discriminators": [],
-      "confidence": 0.18,
+      "confidence": 0.12,
       "explains": [
         "/motor/groups/knee_extension/L",
         "/motor/groups/ankle_dorsiflexion/L",
@@ -309,7 +309,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-RAD-041:5.5:1.5:0.82,LOC-PLX-002:6:-0.5:0.18"
+        "ranking": "LOC-RAD-041:5.5:1.5:0.88,LOC-PLX-002:6:-0.5:0.12"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
@@ -331,7 +331,7 @@
         "atlas_id": "pns.lumbosacral.l.root_l4",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.82,
+        "confidence": 0.88,
         "hypothesis": "h1",
         "label": "Raíz L4 izquierda"
       },
@@ -339,7 +339,7 @@
         "atlas_id": "pns.lumbosacral.l.plexus",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.18,
+        "confidence": 0.12,
         "hypothesis": "h2",
         "label": "Plexo lumbosacro izquierdo (tronco lumbosacro)"
       }
@@ -354,12 +354,13 @@
   },
   "suggested_exams": [],
   "warnings": [],
+  "unknown_mass": 0,
   "summary": {
     "confident": {
       "scope": "structure",
       "code": "structure",
       "label": "Raíz L4 izquierda",
-      "probability": 0.82
+      "probability": 0.88
     },
     "most_likely": null,
     "ladder": [
@@ -379,25 +380,25 @@
         "scope": "level",
         "code": "root",
         "label": "raíz nerviosa",
-        "probability": 0.82
+        "probability": 0.88
       },
       {
         "scope": "side",
         "code": "root.L",
         "label": "raíz nerviosa izquierda",
-        "probability": 0.82
+        "probability": 0.88
       },
       {
         "scope": "region",
         "code": "root.L.L",
         "label": "raíz nerviosa lumbar izquierda",
-        "probability": 0.82
+        "probability": 0.88
       },
       {
         "scope": "structure",
         "code": "structure",
         "label": "Raíz L4 izquierda",
-        "probability": 0.82
+        "probability": 0.88
       }
     ]
   }

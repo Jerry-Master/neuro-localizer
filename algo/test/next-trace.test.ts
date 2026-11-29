@@ -19,7 +19,9 @@ test("nextExams: an isolated weak left dorsiflexion gets complementary, unexamin
     assert.ok(x.gain >= 0.15);
     assert.ok(LEAVES.some((l) => l.p === x.pointer));
   }
-  assert.ok(xs.some((x) => x.pointer === "/reflexes/plantar/L"), "the plantar response separates central from peripheral");
+  // 0.4.0: with the open-world term a single weak muscle is «no lo sé»; the best next findings are those that turn it into a
+  // specific peripheral pattern (peroneal vs L5: eversion, hallux, inversion, L5 dermatome, hip abduction).
+  assert.ok(xs.some((x) => /ankle_eversion|hallux_extension|ankle_inversion|hip_abduction|\/L5\//.test(x.pointer)), "peroneal vs L5 discriminating finding");
   assert.deepEqual(nextExams(e, { registry: REGISTRY }), xs, "deterministic");
 });
 test("nextExams: nothing to suggest when the structure is already certain", () => {

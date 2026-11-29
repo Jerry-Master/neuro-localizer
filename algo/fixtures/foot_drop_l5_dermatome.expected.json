@@ -99,7 +99,7 @@
           ]
         }
       ],
-      "confidence": 0.55,
+      "confidence": 0.65,
       "explains": [
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/hallux_extension/L",
@@ -169,7 +169,7 @@
           ]
         }
       ],
-      "confidence": 0.2,
+      "confidence": 0.17,
       "explains": [
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/hallux_extension/L",
@@ -227,7 +227,7 @@
           ]
         }
       ],
-      "confidence": 0.12,
+      "confidence": 0.09,
       "explains": [
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/hallux_extension/L",
@@ -288,7 +288,7 @@
           ]
         }
       ],
-      "confidence": 0.12,
+      "confidence": 0.09,
       "explains": [
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/hallux_extension/L",
@@ -503,7 +503,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-RAD-051:6.5:1.5:0.55,LOC-PN-010:5:2:0.2,LOC-PN-012:6.5:0:0.12,LOC-PN-011:5.5:1:0.12"
+        "ranking": "LOC-RAD-051:6.5:1.5:0.65,LOC-PN-010:5:2:0.17,LOC-PN-012:6.5:0:0.09,LOC-PN-011:5.5:1:0.09"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [
@@ -530,7 +530,7 @@
         "atlas_id": "pns.lumbosacral.l.root_l5",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.55,
+        "confidence": 0.65,
         "hypothesis": "h1",
         "label": "Raíz L5 izquierda"
       },
@@ -538,7 +538,7 @@
         "atlas_id": "pns.lumbosacral.l.common_peroneal",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.2,
+        "confidence": 0.17,
         "hypothesis": "h2",
         "label": "N. peroneo común izquierdo (región más frecuente: cabeza del peroné)"
       },
@@ -546,7 +546,7 @@
         "atlas_id": "pns.lumbosacral.l.sciatic",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.12,
+        "confidence": 0.09,
         "hypothesis": "h3",
         "label": "N. ciático izquierdo, división peronea"
       },
@@ -554,7 +554,7 @@
         "atlas_id": "pns.lumbosacral.l.deep_peroneal",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.12,
+        "confidence": 0.09,
         "hypothesis": "h4",
         "label": "N. peroneo profundo izquierdo"
       }
@@ -578,6 +578,7 @@
     }
   ],
   "warnings": [],
+  "unknown_mass": 0,
   "summary": {
     "confident": {
       "scope": "system_side",
@@ -589,7 +590,7 @@
       "scope": "structure",
       "code": "structure",
       "label": "Raíz L5 izquierda",
-      "probability": 0.55
+      "probability": 0.65
     },
     "ladder": [
       {
@@ -608,25 +609,25 @@
         "scope": "level",
         "code": "root",
         "label": "raíz nerviosa",
-        "probability": 0.55
+        "probability": 0.65
       },
       {
         "scope": "side",
         "code": "root.L",
         "label": "raíz nerviosa izquierda",
-        "probability": 0.55
+        "probability": 0.65
       },
       {
         "scope": "region",
         "code": "root.L.L",
         "label": "raíz nerviosa lumbar izquierda",
-        "probability": 0.55
+        "probability": 0.65
       },
       {
         "scope": "structure",
         "code": "structure",
         "label": "Raíz L5 izquierda",
-        "probability": 0.55
+        "probability": 0.65
       }
     ]
   }

@@ -1,7 +1,8 @@
 // Next best exam (0.3.0, PENDING clinical review). For the hypotheses that still compete (and specific rules that nearly
 // fired), simulate each relevant finding that was NOT examined (one normal value, one or two abnormal values from
 // data/leaves.ts), re-run the engine and rank the findings by the expected gain in localization specificity:
-//   U(result) = depth of the confident ladder step (system 1 … structure 4) + weight of the top specific structure
+//   U(result) = depth of the confident ladder step (system 1 … structure 4) + expected depth of the ladder chain (0.4.0)
+//               + weight of the top specific structure
 //   gain = Σ_o w(o)·U(o) − U(now),  w(normal) = ½, abnormal values share ½ (no likelihood model: symmetric on purpose)
 // A suggestion must change the conclusion for at least one outcome. Each says what the engine would conclude if the finding
 // is normal and if it is abnormal. Deterministic.
@@ -24,7 +25,11 @@ export const utility = (o: any): number => {
   if (o.multifocal) return 4 + o.multifocal.confidence;
   const top = (o.hypotheses ?? []).find((h: any) => h.specificity !== "coarse");
   const d = dist(o); const p = top ? d.get(`${top.rule_ids[0]}:${top.side}`) ?? 0 : 0;
-  return (DEPTH[o.summary?.confident?.scope] ?? 0) + p;
+  // 0.4.0: with the open-world null term the ladder rarely crosses the 0.7 threshold on sparse exams, so the threshold
+  // depth alone is flat; add the expected depth of the best ladder chain (Σ depth increment × step probability).
+  let prev = 0, expDepth = 0;
+  for (const st of o.summary?.ladder ?? []) { const dd = DEPTH[st.scope] ?? prev; if (dd > prev) { expDepth += (dd - prev) * st.probability; prev = dd; } }
+  return (DEPTH[o.summary?.confident?.scope] ?? 0) + expDepth + p;
 };
 /** Distribution over ranked locations from the ranking key (score + prior), not the capped confidence: coarse-only results
  *  are all capped at 0.5 and would hide any change. Appended coarse fallbacks do not compete with specific hypotheses. */

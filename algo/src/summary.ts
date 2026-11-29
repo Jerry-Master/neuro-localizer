@@ -34,8 +34,9 @@ const sysOf = (lv: string) => (CNS.has(lv) ? "cns" : PNS.has(lv) ? "pns" : null)
 const regionOf = (h: LadderHyp) => (h.level === "root" || h.level === "spinal_cord") && h.span ? h.span.from.toUpperCase()[0] : null;
 const sideWord = (lv: string, s: string, l: Locale) => (MASC.has(lv) ? SIDE_M : SIDE)[s]?.[l] ?? "";
 
-export function ladder(hs: LadderHyp[], l: Locale) {
-  const total = hs.reduce((a, h) => a + h.weight, 0) || 1;
+/** nullWeight (0.4.0): weight of the unmodelled alternative («no lo sé»); it never adds to any step, so every step is ≤ 1 − unknown. */
+export function ladder(hs: LadderHyp[], l: Locale, nullWeight = 0) {
+  const total = hs.reduce((a, h) => a + h.weight, 0) + nullWeight || 1;
   const acc = new Map<string, Step>();
   const add = (key: string, st: Omit<Step, "probability">, w: number) => {
     const cur = acc.get(key) ?? { ...st, probability: 0 };

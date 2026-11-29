@@ -618,6 +618,7 @@
     }
   ],
   "warnings": [],
+  "unknown_mass": 0.05,
   "summary": {
     "confident": {
       "scope": "structure",

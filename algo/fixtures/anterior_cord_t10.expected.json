@@ -1,0 +1,581 @@
+{
+  "schema_version": "0.3.0",
+  "registry_version": "0.4.2-draft",
+  "exam_id": "ex-anterior-cord-t10",
+  "engine": {
+    "version": "0.3.0",
+    "ruleset_version": "0.3.0"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.UMN_PATTERN",
+      "body_side": "L",
+      "supporting_findings": [
+        "/reflexes/plantar/L"
+      ],
+      "rule_id": "DRV-UMN-001"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.UMN_PATTERN",
+      "body_side": "R",
+      "supporting_findings": [
+        "/reflexes/plantar/R"
+      ],
+      "rule_id": "DRV-UMN-001"
+    },
+    {
+      "id": "D3",
+      "code": "SIGN.SENSORY_LEVEL",
+      "supporting_findings": [
+        "/sensory/level/pain_temp/L",
+        "/sensory/level/pain_temp/R"
+      ],
+      "rule_id": "DRV-SEN-001"
+    },
+    {
+      "id": "D4",
+      "code": "SIGN.DISSOCIATED_SENSORY_LOSS",
+      "supporting_findings": [
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/overall/light_touch"
+      ],
+      "rule_id": "DRV-SEN-004"
+    },
+    {
+      "id": "D5",
+      "code": "SIGN.SPHINCTER_DYSFUNCTION",
+      "supporting_findings": [
+        "/sphincters/bladder"
+      ],
+      "rule_id": "DRV-SAC-002"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "spinal_cord",
+      "span": {
+        "from": "t8",
+        "to": "t9"
+      },
+      "side": "bilateral",
+      "structure": {
+        "atlas_id": "sc.t8.m.cord",
+        "label": "Médula anterior T8–T9"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.ANTERIOR_CORD",
+        "label": "Síndrome medular anterior"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "anterior_cord",
+      "lesion_type": "unspecified",
+      "score": 22,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 21,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 1
+      },
+      "discriminators": [
+        {
+          "id": "DSC-DC_SPARED",
+          "weight": 1,
+          "label": "vibración y posición conservadas (cordones posteriores respetados)",
+          "findings": [
+            "/sensory/overall/vibration",
+            "/sensory/overall/proprioception"
+          ]
+        }
+      ],
+      "confidence": 0.93,
+      "explains": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/plantar/L",
+        "/sensory/overall/pain_temp",
+        "/sensory/level/pain_temp/R",
+        "/sensory/level/pain_temp/L",
+        "/gait/pattern",
+        "/sphincters/bladder"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S5",
+        "S7",
+        "S9"
+      ],
+      "rule_ids": [
+        "LOC-SC-005",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "spinal_cord",
+      "span": {
+        "from": "t8",
+        "to": "t9"
+      },
+      "side": "bilateral",
+      "structure": {
+        "atlas_id": "sc.t8.m.cord",
+        "label": "Médula T8–T9 (transversa)"
+      },
+      "compatibility": "less",
+      "specificity": "specific",
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "transverse",
+      "lesion_type": "unspecified",
+      "score": 20,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 21,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": -1
+      },
+      "discriminators": [
+        {
+          "id": "DSC-DC_SPARED",
+          "weight": -1,
+          "label": "vibración y posición conservadas (cordones posteriores respetados)",
+          "findings": [
+            "/sensory/overall/vibration",
+            "/sensory/overall/proprioception"
+          ]
+        }
+      ],
+      "confidence": 0.06,
+      "explains": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/plantar/L",
+        "/sensory/overall/pain_temp",
+        "/sensory/level/pain_temp/R",
+        "/sensory/level/pain_temp/L",
+        "/gait/pattern",
+        "/sphincters/bladder"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S2",
+        "S8",
+        "S9"
+      ],
+      "rule_ids": [
+        "LOC-SC-001",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 21,
+        "n_head": 0,
+        "n_L": 9,
+        "n_R": 9,
+        "n_global": 3
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/plantar/L",
+        "/sensory/overall/pain_temp",
+        "/sensory/level/pain_temp/R",
+        "/sensory/level/pain_temp/L",
+        "/gait/pattern",
+        "/sphincters/bladder"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.umn.001",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "n_strong": 1,
+        "n_support": 0
+      },
+      "text": "Debilidad del lado izquierdo con signos de primera motoneurona: compatible con afectación de la vía corticoespinal.",
+      "supporting_findings": [
+        "/reflexes/plantar/L"
+      ],
+      "rule_ids": [
+        "DRV-UMN-001"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.umn.001",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "n_strong": 1,
+        "n_support": 0
+      },
+      "text": "Debilidad del lado derecho con signos de primera motoneurona: compatible con afectación de la vía corticoespinal.",
+      "supporting_findings": [
+        "/reflexes/plantar/R"
+      ],
+      "rule_ids": [
+        "DRV-UMN-001"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "derive",
+      "template_id": "drv.sen.001",
+      "params": {
+        "level": "T10"
+      },
+      "text": "Nivel sensitivo en T10 (primer segmento alterado, con los inferiores también alterados).",
+      "supporting_findings": [
+        "/sensory/level/pain_temp/L",
+        "/sensory/level/pain_temp/R"
+      ],
+      "rule_ids": [
+        "DRV-SEN-001"
+      ],
+      "derived_sign_ids": [
+        "D3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "derive",
+      "template_id": "drv.sen.004",
+      "params": {},
+      "text": "Hipoestesia termoalgésica con vibración y posición normales: disociación espinotalámica (el tacto conservado no la descarta).",
+      "supporting_findings": [
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/overall/light_touch"
+      ],
+      "rule_ids": [
+        "DRV-SEN-004"
+      ],
+      "derived_sign_ids": [
+        "D4"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "derive",
+      "template_id": "drv.sac.002",
+      "params": {},
+      "text": "Disfunción esfinteriana o reflejos sacros (anal/bulbocavernoso) abolidos.",
+      "supporting_findings": [
+        "/sphincters/bladder"
+      ],
+      "rule_ids": [
+        "DRV-SAC-002"
+      ],
+      "derived_sign_ids": [
+        "D5"
+      ]
+    },
+    {
+      "id": "S7",
+      "stage": "localize",
+      "template_id": "loc.sc.005",
+      "params": {
+        "level": "T10",
+        "lesion_side": "bilateral",
+        "from": "T8",
+        "to": "T9",
+        "discriminators": "DSC-DC_SPARED:1"
+      },
+      "text": "Paraparesia con nivel termoalgésico y vibración/posición conservadas: síndrome medular anterior T8–T9 (dos tercios anteriores: vía corticoespinal, espinotalámica y astas anteriores). A favor: vibración y posición conservadas (cordones posteriores respetados).",
+      "supporting_findings": [
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/overall/light_touch",
+        "/sensory/level/pain_temp/L",
+        "/sensory/level/pain_temp/R"
+      ],
+      "rule_ids": [
+        "LOC-SC-005"
+      ],
+      "supporting_steps": [
+        "S5"
+      ]
+    },
+    {
+      "id": "S8",
+      "stage": "localize",
+      "template_id": "loc.sc.001",
+      "params": {
+        "level": "T10",
+        "n_strong": 1,
+        "n_support": 0,
+        "lesion_side": "bilateral",
+        "from": "T8",
+        "to": "T9",
+        "discriminators": "DSC-DC_SPARED:-1"
+      },
+      "text": "Nivel sensitivo y paresia o signos de primera motoneurona en miembros inferiores: médula transversa T8–T9 (1–2 segmentos por encima del nivel termoalgésico). En contra: vibración y posición conservadas (cordones posteriores respetados).",
+      "supporting_findings": [
+        "/sensory/level/pain_temp/L",
+        "/sensory/level/pain_temp/R",
+        "/reflexes/plantar/L",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception"
+      ],
+      "rule_ids": [
+        "LOC-SC-001"
+      ],
+      "supporting_steps": [
+        "S2"
+      ]
+    },
+    {
+      "id": "S9",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-SC-005:22:0:0.93,LOC-SC-001:20:0:0.06"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ],
+      "supporting_steps": [
+        "S7",
+        "S8"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.2-draft",
+    "case_id": "ex-anterior-cord-t10",
+    "regions": [
+      {
+        "atlas_id": "sc.t8.l.lateral_corticospinal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.93,
+        "hypothesis": "h1",
+        "label": "Médula anterior T8–T9"
+      },
+      {
+        "atlas_id": "sc.t8.r.lateral_corticospinal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.93,
+        "hypothesis": "h1",
+        "label": "Médula anterior T8–T9"
+      },
+      {
+        "atlas_id": "sc.t8.l.lateral_spinothalamic",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.93,
+        "hypothesis": "h1",
+        "label": "Médula anterior T8–T9"
+      },
+      {
+        "atlas_id": "sc.t8.r.lateral_spinothalamic",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.93,
+        "hypothesis": "h1",
+        "label": "Médula anterior T8–T9"
+      },
+      {
+        "atlas_id": "sc.t8.l.ventral_horn",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.93,
+        "hypothesis": "h1",
+        "label": "Médula anterior T8–T9"
+      },
+      {
+        "atlas_id": "sc.t8.r.ventral_horn",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.93,
+        "hypothesis": "h1",
+        "label": "Médula anterior T8–T9"
+      },
+      {
+        "atlas_id": "sc.t8.l.fasciculus_gracilis",
+        "role": "spared",
+        "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "sc.t8.r.fasciculus_gracilis",
+        "role": "spared",
+        "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "sc.t8.m.cord",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.06,
+        "hypothesis": "h2",
+        "label": "Médula T8–T9 (transversa)"
+      }
+    ],
+    "camera_hint": {
+      "focus": "sc.t8.m.cord",
+      "view": "anterior"
+    },
+    "layers_hint": [
+      "spinal_cord"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": [
+    {
+      "code": "SEGMENT_NOT_VERTEBRAL",
+      "text": "Segmento medular T8–T9 ≠ nivel vertebral: ≈ cuerpo vertebral T5–T7, ±1 nivel (variable entre individuos; no confundir con la apófisis espinosa)."
+    },
+    {
+      "code": "CONUS_CAUDA_IMAGING",
+      "text": "Silla de montar o alteración esfinteriana: la exploración no separa con fiabilidad cono, epicono y cola de caballo; requiere imagen urgente de la columna lumbar y el cono.",
+      "pointers": [
+        "/sphincters/bladder"
+      ]
+    }
+  ],
+  "unknown_mass": 0.01,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Médula anterior T8–T9",
+      "probability": 0.93
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.99
+      },
+      {
+        "scope": "system_side",
+        "code": "cns.L",
+        "label": "sistema nervioso central, lado izquierdo",
+        "probability": 0
+      },
+      {
+        "scope": "level",
+        "code": "spinal_cord",
+        "label": "médula espinal",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "spinal_cord.bilateral",
+        "label": "médula espinal bilateral",
+        "probability": 0.99
+      },
+      {
+        "scope": "region",
+        "code": "spinal_cord.bilateral.T",
+        "label": "médula espinal torácica bilateral",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Médula anterior T8–T9",
+        "probability": 0.93
+      }
+    ]
+  }
+}

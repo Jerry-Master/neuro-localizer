@@ -1,0 +1,547 @@
+{
+  "schema_version": "0.3.0",
+  "registry_version": "0.4.2-draft",
+  "exam_id": "ex-aica-right",
+  "engine": {
+    "version": "0.3.0",
+    "ruleset_version": "0.3.0"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.NO_PYRAMIDAL_SIGNS",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/reflexes/plantar/R"
+      ],
+      "rule_id": "DRV-MOT-000"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.APPENDICULAR_ATAXIA",
+      "body_side": "R",
+      "supporting_findings": [
+        "/coordination/finger_nose/R",
+        "/coordination/heel_shin/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception"
+      ],
+      "rule_id": "DRV-CRB-001"
+    },
+    {
+      "id": "D3",
+      "code": "SIGN.DISSOCIATED_SENSORY_LOSS",
+      "supporting_findings": [
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/overall/light_touch"
+      ],
+      "rule_id": "DRV-SEN-004"
+    },
+    {
+      "id": "D4",
+      "code": "SIGN.CROSSED_SENSORY_FACE_BODY",
+      "body_side": "L",
+      "supporting_findings": [
+        "/cranial_nerves/V/sensation/pain_temp/V1/R",
+        "/cranial_nerves/V/sensation/pain_temp/V2/R",
+        "/cranial_nerves/V/sensation/pain_temp/V3/R",
+        "/sensory/patterns/hemibody"
+      ],
+      "rule_id": "DRV-SEN-005"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "brainstem",
+      "sublevel": "pons",
+      "side": "R",
+      "structure": {
+        "atlas_id": "bs.pons.r.middle_cerebellar_peduncle",
+        "label": "Protuberancia lateral inferior (lado derecho)"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.LATERAL_INFERIOR_PONTINE",
+        "label": "Síndrome pontino lateral inferior (AICA)"
+      },
+      "vascular_territory": {
+        "atlas_id": "terr.aica.r.main",
+        "label": "AICA (lado derecho) — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 13,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 13,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.95,
+      "explains": [
+        "/cranial_nerves/eom/nystagmus",
+        "/cranial_nerves/VII/forehead/R",
+        "/cranial_nerves/VII/eye_closure/R",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/VIII/hearing/R",
+        "/cranial_nerves/V/sensation/pain_temp/V1/R",
+        "/cranial_nerves/V/sensation/pain_temp/V2/R",
+        "/cranial_nerves/V/sensation/pain_temp/V3/R",
+        "/sensory/overall/pain_temp",
+        "/sensory/patterns/hemibody",
+        "/coordination/finger_nose/R",
+        "/coordination/heel_shin/R",
+        "/gait/pattern"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S3",
+        "S6",
+        "S8"
+      ],
+      "rule_ids": [
+        "LOC-BS-021",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "brainstem",
+      "sublevel": "medulla",
+      "side": "R",
+      "structure": {
+        "atlas_id": "bs.medulla.r.lateral_group",
+        "label": "Bulbo lateral derecho"
+      },
+      "compatibility": "less",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.LATERAL_MEDULLARY",
+        "label": "Síndrome bulbar lateral (Wallenberg)"
+      },
+      "vascular_territory": {
+        "atlas_id": "terr.pica.r.main",
+        "label": "Arteria vertebral (V4)/PICA (lado derecho) — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 5,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 9,
+        "unexplained": 4,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0,
+      "explains": [
+        "/cranial_nerves/eom/nystagmus",
+        "/cranial_nerves/V/sensation/pain_temp/V1/R",
+        "/cranial_nerves/V/sensation/pain_temp/V2/R",
+        "/cranial_nerves/V/sensation/pain_temp/V3/R",
+        "/sensory/overall/pain_temp",
+        "/sensory/patterns/hemibody",
+        "/coordination/finger_nose/R",
+        "/coordination/heel_shin/R",
+        "/gait/pattern"
+      ],
+      "unexplained": [
+        "/cranial_nerves/VII/forehead/R",
+        "/cranial_nerves/VII/eye_closure/R",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/VIII/hearing/R"
+      ],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S5",
+        "S3",
+        "S7",
+        "S8"
+      ],
+      "rule_ids": [
+        "LOC-BS-031",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 13,
+        "n_head": 8,
+        "n_L": 0,
+        "n_R": 2,
+        "n_global": 3
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/cranial_nerves/eom/nystagmus",
+        "/cranial_nerves/VII/forehead/R",
+        "/cranial_nerves/VII/eye_closure/R",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/VIII/hearing/R",
+        "/cranial_nerves/V/sensation/pain_temp/V1/R",
+        "/cranial_nerves/V/sensation/pain_temp/V2/R",
+        "/cranial_nerves/V/sensation/pain_temp/V3/R",
+        "/sensory/overall/pain_temp",
+        "/sensory/patterns/hemibody",
+        "/coordination/finger_nose/R",
+        "/coordination/heel_shin/R",
+        "/gait/pattern"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.mot.000",
+      "params": {},
+      "text": "Fuerza normal en los cuatro miembros y plantares no extensores: sin signos de afectación piramidal (no prueba que la vía esté indemne).",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/reflexes/plantar/R"
+      ],
+      "rule_ids": [
+        "DRV-MOT-000"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.crb.001",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "sensory_checked": 1
+      },
+      "text": "Ataxia apendicular derecha (≥2 pruebas) con fuerza ≥4 y propiocepción/vibración no alteradas (excluye ataxia sensitiva): cerebelo/pedúnculo ipsilateral.",
+      "supporting_findings": [
+        "/coordination/finger_nose/R",
+        "/coordination/heel_shin/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception"
+      ],
+      "rule_ids": [
+        "DRV-CRB-001"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "derive",
+      "template_id": "drv.sen.004",
+      "params": {},
+      "text": "Hipoestesia termoalgésica con vibración y posición normales: disociación espinotalámica (el tacto conservado no la descarta).",
+      "supporting_findings": [
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/overall/light_touch"
+      ],
+      "rule_ids": [
+        "DRV-SEN-004"
+      ],
+      "derived_sign_ids": [
+        "D3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "derive",
+      "template_id": "drv.sen.005",
+      "params": {
+        "side": "R",
+        "opposite_side": "L"
+      },
+      "text": "Hipoestesia termoalgésica de la cara derecha y del hemicuerpo izquierdo: patrón cruzado (núcleo/tracto espinal del V derecho + espinotalámico ya cruzado).",
+      "supporting_findings": [
+        "/cranial_nerves/V/sensation/pain_temp/V1/R",
+        "/cranial_nerves/V/sensation/pain_temp/V2/R",
+        "/cranial_nerves/V/sensation/pain_temp/V3/R",
+        "/sensory/patterns/hemibody"
+      ],
+      "rule_ids": [
+        "DRV-SEN-005"
+      ],
+      "derived_sign_ids": [
+        "D4"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "localize",
+      "template_id": "loc.bs.021",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "sensory_checked": 1,
+        "lesion_side": "R"
+      },
+      "text": "Alternativa: protuberancia lateral inferior (lado derecho) (AICA). Requiere VII periférico (incluye frente) y/o hipoacusia derecha; si VII/VIII son normales solo queda como alternativa poco probable, no discriminable de Wallenberg cuando VII/VIII/IX–X no se exploran.",
+      "supporting_findings": [
+        "/cranial_nerves/VII/forehead/R",
+        "/coordination/finger_nose/R",
+        "/coordination/heel_shin/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception"
+      ],
+      "rule_ids": [
+        "LOC-BS-021"
+      ],
+      "supporting_steps": [
+        "S3"
+      ]
+    },
+    {
+      "id": "S7",
+      "stage": "localize",
+      "template_id": "loc.bs.031",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "sensory_checked": 1,
+        "lesion_side": "R"
+      },
+      "text": "Hipoestesia termoalgésica de la cara derecha y del hemicuerpo izquierdo, con Horner, IX–X, ataxia y/o nistagmo/lateropulsión del lado derecho, sin paresia: compatible con síndrome bulbar lateral derecho (Wallenberg).",
+      "supporting_findings": [
+        "/cranial_nerves/V/sensation/pain_temp/V1/R",
+        "/cranial_nerves/V/sensation/pain_temp/V2/R",
+        "/cranial_nerves/V/sensation/pain_temp/V3/R",
+        "/sensory/patterns/hemibody",
+        "/coordination/finger_nose/R",
+        "/coordination/heel_shin/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/cranial_nerves/eom/nystagmus"
+      ],
+      "rule_ids": [
+        "LOC-BS-031"
+      ],
+      "supporting_steps": [
+        "S5",
+        "S3"
+      ]
+    },
+    {
+      "id": "S8",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-BS-021:13:0:0.95,LOC-BS-031:5:0:0"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S6",
+        "S7"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.2-draft",
+    "case_id": "ex-aica-right",
+    "regions": [
+      {
+        "atlas_id": "bs.pons.r.middle_cerebellar_peduncle",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Protuberancia lateral inferior (lado derecho)"
+      },
+      {
+        "atlas_id": "bs.pons.r.facial_motor_nucleus",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Protuberancia lateral inferior (lado derecho)"
+      },
+      {
+        "atlas_id": "terr.aica.r.main",
+        "role": "territory",
+        "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "cn.7.r.nerve",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Protuberancia lateral inferior (lado derecho)"
+      },
+      {
+        "atlas_id": "cn.8.r.cochlear",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Protuberancia lateral inferior (lado derecho)"
+      },
+      {
+        "atlas_id": "bs.pons.r.vestibular_nuclei",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Protuberancia lateral inferior (lado derecho)"
+      },
+      {
+        "atlas_id": "bs.medulla.r.spinal_trigeminal_nucleus",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Bulbo lateral derecho"
+      },
+      {
+        "atlas_id": "bs.medulla.r.spinothalamic_tract",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Bulbo lateral derecho"
+      },
+      {
+        "atlas_id": "bs.medulla.r.nucleus_ambiguus",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Bulbo lateral derecho"
+      },
+      {
+        "atlas_id": "bs.medulla.r.inferior_cerebellar_peduncle",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Bulbo lateral derecho"
+      },
+      {
+        "atlas_id": "bs.medulla.r.descending_sympathetic",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Bulbo lateral derecho"
+      },
+      {
+        "atlas_id": "bs.medulla.r.vestibular_nuclei",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Bulbo lateral derecho"
+      },
+      {
+        "atlas_id": "terr.pica.r.main",
+        "role": "territory",
+        "hypothesis": "h2"
+      },
+      {
+        "atlas_id": "bs.medulla.r.spinal_trigeminal_tract",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Bulbo lateral derecho"
+      }
+    ],
+    "camera_hint": {
+      "focus": "bs.pons.m.gross",
+      "view": "lateral_r"
+    },
+    "layers_hint": [
+      "brainstem",
+      "vessels"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": [],
+  "unknown_mass": 0.05,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Protuberancia lateral inferior (lado derecho)",
+      "probability": 0.99
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.99
+      },
+      {
+        "scope": "system_side",
+        "code": "cns.R",
+        "label": "sistema nervioso central, lado derecho",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "brainstem",
+        "label": "tronco del encéfalo",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "brainstem.R",
+        "label": "tronco del encéfalo derecho",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Protuberancia lateral inferior (lado derecho)",
+        "probability": 0.99
+      }
+    ]
+  }
+}

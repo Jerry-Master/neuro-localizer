@@ -1,0 +1,220 @@
+{
+  "schema_version": "0.3.0",
+  "registry_version": "0.4.2-draft",
+  "exam_id": "ex-diabetic-polyneuropathy",
+  "engine": {
+    "version": "0.3.0",
+    "ruleset_version": "0.3.0"
+  },
+  "status": "localized",
+  "derived_signs": [],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "peripheral_nerve",
+      "side": "bilateral",
+      "structure": {
+        "label": "Nervios periféricos, de forma difusa y dependiente de longitud (los más largos primero)"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.LENGTH_DEPENDENT_PNP",
+        "label": "Afectación de nervios periféricos dependiente de longitud (patrón polineuropático)"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "length_dependent",
+      "lesion_type": "unspecified",
+      "score": 7,
+      "prior": 1.5,
+      "score_breakdown": {
+        "explained": 7,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.95,
+      "explains": [
+        "/motor/groups/hallux_extension/R",
+        "/motor/groups/hallux_extension/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/deep_tendon/achilles/L",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/vibration",
+        "/sensory/patterns/stocking"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "rule_ids": [
+        "LOC-PNP-001",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 8,
+        "n_head": 0,
+        "n_L": 2,
+        "n_R": 2,
+        "n_global": 4
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/motor/groups/hallux_extension/R",
+        "/motor/groups/hallux_extension/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/deep_tendon/achilles/L",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/vibration",
+        "/sensory/patterns/stocking"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "localize",
+      "template_id": "loc.pnp.001",
+      "params": {
+        "lesion_side": "bilateral"
+      },
+      "text": "Hipoestesia distal y simétrica en calcetín (± guante) con aquíleos disminuidos: afectación difusa de los nervios periféricos, sensitivo-motora y dependiente de longitud (patrón polineuropático).",
+      "supporting_findings": [
+        "/sensory/patterns/stocking"
+      ],
+      "rule_ids": [
+        "LOC-PNP-001"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S3",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-PNP-001:7:1.5:0.95"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S2"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.2-draft",
+    "case_id": "ex-diabetic-polyneuropathy",
+    "regions": [
+      {
+        "atlas_id": "pns.lumbosacral.l.sural",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Nervios periféricos, de forma difusa y dependiente de longitud (los más largos primero)"
+      },
+      {
+        "atlas_id": "pns.lumbosacral.r.sural",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Nervios periféricos, de forma difusa y dependiente de longitud (los más largos primero)"
+      },
+      {
+        "atlas_id": "pns.lumbosacral.l.tibial",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Nervios periféricos, de forma difusa y dependiente de longitud (los más largos primero)"
+      },
+      {
+        "atlas_id": "pns.lumbosacral.r.tibial",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Nervios periféricos, de forma difusa y dependiente de longitud (los más largos primero)"
+      },
+      {
+        "atlas_id": "pns.lumbosacral.l.superficial_peroneal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Nervios periféricos, de forma difusa y dependiente de longitud (los más largos primero)"
+      },
+      {
+        "atlas_id": "pns.lumbosacral.r.superficial_peroneal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Nervios periféricos, de forma difusa y dependiente de longitud (los más largos primero)"
+      }
+    ],
+    "layers_hint": [
+      "peripheral_nerves"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": [],
+  "unknown_mass": 0.05,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Nervios periféricos, de forma difusa y dependiente de longitud (los más largos primero)",
+      "probability": 0.99
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "pns",
+        "label": "sistema nervioso periférico",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "peripheral_nerve",
+        "label": "nervio periférico",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "peripheral_nerve.bilateral",
+        "label": "nervio periférico bilateral",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Nervios periféricos, de forma difusa y dependiente de longitud (los más largos primero)",
+        "probability": 0.99
+      }
+    ]
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "schema_version": "0.3.0",
+  "registry_version": "0.4.2-draft",
+  "exam_id": "ex-lacunar-pure-motor-right",
+  "engine": {
+    "version": "0.3.0",
+    "ruleset_version": "0.3.0"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.UMN_PATTERN",
+      "body_side": "R",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R"
+      ],
+      "rule_id": "DRV-UMN-001"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.HEMIPARESIS_EQUAL",
+      "body_side": "R",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/VII/forehead/R"
+      ],
+      "rule_id": "DRV-MOT-005"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "subcortical",
+      "side": "L",
+      "structure": {
+        "atlas_id": "wm.l.internal_capsule_posterior_limb",
+        "label": "Tracto corticoespinal izquierdo (p. ej. brazo posterior de la cápsula interna)"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.PURE_MOTOR_HEMIPARESIS",
+        "label": "Hemiparesia motora pura"
+      },
+      "vascular_territory": {
+        "atlas_id": "terr.mca.l.lenticulostriate",
+        "label": "Perforantes lenticuloestriadas (lado izquierdo) (pequeño vaso) — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 19,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 19,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.95,
+      "explains": [
+        "/speech/dysarthria",
+        "/cranial_nerves/VII/lower_face/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/plantar/R",
+        "/gait/pattern"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "rule_ids": [
+        "LOC-SUB-001",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 19,
+        "n_head": 1,
+        "n_L": 0,
+        "n_R": 16,
+        "n_global": 2
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/speech/dysarthria",
+        "/cranial_nerves/VII/lower_face/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/plantar/R",
+        "/gait/pattern"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.umn.001",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "n_strong": 1,
+        "n_support": 1
+      },
+      "text": "Debilidad del lado derecho con signos de primera motoneurona: compatible con afectación de la vía corticoespinal.",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R"
+      ],
+      "rule_ids": [
+        "DRV-UMN-001"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.mot.005",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "face": true,
+        "arm_mean": 3,
+        "leg_mean": 3.5
+      },
+      "text": "Hemiparesia derecha proporcionada: brazo y pierna afectados de forma parecida (fuerza distal media: brazo 3, pierna 3.5).",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/VII/forehead/R"
+      ],
+      "rule_ids": [
+        "DRV-MOT-005"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "localize",
+      "template_id": "loc.sub.001",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "n_strong": 1,
+        "n_support": 1,
+        "face": true,
+        "arm_mean": 3,
+        "leg_mean": 3.5,
+        "lesion_side": "L"
+      },
+      "text": "Hemiparesia motora pura derecha: tracto corticoespinal izquierdo entre corona radiata y pirámide (cápsula interna, base protuberancial, pedúnculo o pirámide).",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/VII/forehead/R"
+      ],
+      "rule_ids": [
+        "LOC-SUB-001"
+      ],
+      "supporting_steps": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-SUB-001:19:0:0.95"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S4"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.2-draft",
+    "case_id": "ex-lacunar-pure-motor-right",
+    "regions": [
+      {
+        "atlas_id": "wm.l.internal_capsule_posterior_limb",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Tracto corticoespinal izquierdo (p. ej. brazo posterior de la cápsula interna)"
+      },
+      {
+        "atlas_id": "wm.l.corona_radiata",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Tracto corticoespinal izquierdo (p. ej. brazo posterior de la cápsula interna)"
+      },
+      {
+        "atlas_id": "bs.pons.l.corticospinal_tract",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Tracto corticoespinal izquierdo (p. ej. brazo posterior de la cápsula interna)"
+      },
+      {
+        "atlas_id": "terr.mca.l.lenticulostriate",
+        "role": "territory",
+        "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "sub.l.vpl",
+        "role": "spared",
+        "hypothesis": "h1"
+      }
+    ],
+    "camera_hint": {
+      "focus": "wm.l.internal_capsule_posterior_limb",
+      "view": "superior"
+    },
+    "layers_hint": [
+      "subcortical",
+      "brainstem"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": [],
+  "unknown_mass": 0.05,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Tracto corticoespinal izquierdo (p. ej. brazo posterior de la cápsula interna)",
+      "probability": 0.99
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.99
+      },
+      {
+        "scope": "system_side",
+        "code": "cns.L",
+        "label": "sistema nervioso central, lado izquierdo",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "subcortical",
+        "label": "región subcortical",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "subcortical.L",
+        "label": "región subcortical izquierda",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Tracto corticoespinal izquierdo (p. ej. brazo posterior de la cápsula interna)",
+        "probability": 0.99
+      }
+    ]
+  }
+}

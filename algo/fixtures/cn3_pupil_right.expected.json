@@ -1,0 +1,234 @@
+{
+  "schema_version": "0.3.0",
+  "registry_version": "0.4.2-draft",
+  "exam_id": "ex-cn3-pupil-right",
+  "engine": {
+    "version": "0.3.0",
+    "ruleset_version": "0.3.0"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.NO_PYRAMIDAL_SIGNS",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/reflexes/plantar/R"
+      ],
+      "rule_id": "DRV-MOT-000"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "cranial_nerve",
+      "side": "R",
+      "structure": {
+        "atlas_id": "cn.3.r.nerve",
+        "label": "Nervio oculomotor (III) derecho con afectación pupilar (fibras pupilomotoras superficiales: patrón compresivo)"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.CN3_PALSY_PUPIL",
+        "label": "Paresia del III par con afectación pupilar"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 5,
+      "prior": 0.5,
+      "score_breakdown": {
+        "explained": 5,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.95,
+      "explains": [
+        "/cranial_nerves/pupils/size/R",
+        "/cranial_nerves/pupils/light_reaction/R",
+        "/cranial_nerves/eyelids/ptosis/R",
+        "/cranial_nerves/eom/diplopia",
+        "/cranial_nerves/eom/cn3_palsy/R"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "rule_ids": [
+        "LOC-CN-003",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 5,
+        "n_head": 5,
+        "n_L": 0,
+        "n_R": 0,
+        "n_global": 0
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/cranial_nerves/pupils/size/R",
+        "/cranial_nerves/pupils/light_reaction/R",
+        "/cranial_nerves/eyelids/ptosis/R",
+        "/cranial_nerves/eom/diplopia",
+        "/cranial_nerves/eom/cn3_palsy/R"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.mot.000",
+      "params": {},
+      "text": "Fuerza normal en los cuatro miembros y plantares no extensores: sin signos de afectación piramidal (no prueba que la vía esté indemne).",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/reflexes/plantar/R"
+      ],
+      "rule_ids": [
+        "DRV-MOT-000"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "localize",
+      "template_id": "loc.cn.003",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "lesion_side": "R"
+      },
+      "text": "Paresia del III par del lado derecho aislada: nervio oculomotor derecho (en su trayecto o en el seno cavernoso). Con pupila afectada, la compresión (aneurisma de comunicante posterior) obliga a neuroimagen vascular urgente.",
+      "supporting_findings": [
+        "/cranial_nerves/eom/cn3_palsy/R"
+      ],
+      "rule_ids": [
+        "LOC-CN-003"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S4",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-CN-003:5:0.5:0.95"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S3"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.2-draft",
+    "case_id": "ex-cn3-pupil-right",
+    "regions": [
+      {
+        "atlas_id": "cn.3.r.nerve",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Nervio oculomotor (III) derecho con afectación pupilar (fibras pupilomotoras superficiales: patrón compresivo)"
+      },
+      {
+        "atlas_id": "bs.midbrain.r.oculomotor_nucleus",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 1
+      },
+      {
+        "atlas_id": "bs.midbrain.r.edinger_westphal_nucleus",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 2
+      }
+    ],
+    "camera_hint": {
+      "focus": "cn.3.r.nerve",
+      "view": "anterior"
+    },
+    "layers_hint": [
+      "brainstem"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": [],
+  "unknown_mass": 0.05,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Nervio oculomotor (III) derecho con afectación pupilar (fibras pupilomotoras superficiales: patrón compresivo)",
+      "probability": 0.99
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "pns",
+        "label": "sistema nervioso periférico",
+        "probability": 0.99
+      },
+      {
+        "scope": "system_side",
+        "code": "pns.R",
+        "label": "sistema nervioso periférico, lado derecho",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "cranial_nerve",
+        "label": "par craneal",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "cranial_nerve.R",
+        "label": "par craneal derecho",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Nervio oculomotor (III) derecho con afectación pupilar (fibras pupilomotoras superficiales: patrón compresivo)",
+        "probability": 0.99
+      }
+    ]
+  }
+}

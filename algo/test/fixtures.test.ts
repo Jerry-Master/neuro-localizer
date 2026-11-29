@@ -4,8 +4,8 @@ import { CASES, REGISTRY, ancestors, VIEWER_REGISTRY, EXPECTED_TOP, marginOK, lo
 
 import { TESTED_REGISTRY_VERSION, DEFAULT_REGISTRY_VERSION } from "../src/engine.ts";
 
-test("there are 12 fixtures, each with a reviewed expected top-1", () => {
-  assert.equal(CASES.length, 12);
+test("there are 42 fixtures, each with a reviewed expected top-1", () => {
+  assert.equal(CASES.length, 42);
   assert.deepEqual(Object.keys(EXPECTED_TOP).sort(), CASES);
 });
 test("foot_drop_l5_dermatome keeps L5 as a differential", () => {
@@ -64,8 +64,8 @@ for (const name of CASES) {
     });
     await t.test(`top-1 is ${EXPECTED_TOP[name]}`, () => assert.equal(out.hypotheses[0].rule_ids[0], EXPECTED_TOP[name]));
     await t.test("margin: top1 ≥ 0.5 and ≥ 2× top2 (01 §6.1)", () => assert.ok(marginOK(out), JSON.stringify(out.hypotheses.map((h: any) => h.confidence))));
-    await t.test("≥ 2 hypotheses kept (RNK-PARS-001); confidence ≤ 0.95", () => {
-      assert.ok(out.hypotheses.length >= 2);
+    await t.test("≥ 2 alternatives kept (RNK-PARS-001: a second hypothesis or, 0.4.0, the unmodelled «no lo sé» mass); confidence ≤ 0.95", () => {
+      assert.ok(out.hypotheses.length >= 2 || out.unknown_mass > 0, JSON.stringify(out.hypotheses.length));
       for (const h of out.hypotheses) assert.ok(h.confidence <= 0.95);
     });
     await t.test("discriminators are visible in score_breakdown and the reasoning chain", () => {

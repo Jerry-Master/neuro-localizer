@@ -236,11 +236,11 @@
       "vascular_territory": null,
       "lesion_pattern": "transverse",
       "lesion_type": "unspecified",
-      "score": 17.5,
+      "score": 23.5,
       "prior": 0,
       "score_breakdown": {
-        "explained": 26,
-        "unexplained": 3,
+        "explained": 29,
+        "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
         "soft": 0,
@@ -328,13 +328,12 @@
         "/sensory/regions/pain_temp/S3/L",
         "/sensory/regions/pain_temp/S3/R",
         "/sensory/regions/pain_temp/S4/L",
-        "/sensory/regions/pain_temp/S4/R"
-      ],
-      "unexplained": [
+        "/sensory/regions/pain_temp/S4/R",
         "/sphincters/anal_tone",
         "/sphincters/voluntary_anal_contraction",
         "/sphincters/bladder"
       ],
+      "unexplained": [],
       "contradicting": [],
       "reasoning_step_ids": [
         "S1",
@@ -628,7 +627,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-CE-001:31.5:0.5:0.95,LOC-SC-001:17.5:0:0"
+        "ranking": "LOC-CE-001:31.5:0.5:0.95,LOC-SC-001:23.5:0:0"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
@@ -715,6 +714,7 @@
       ]
     }
   ],
+  "unknown_mass": 0.05,
   "summary": {
     "confident": {
       "scope": "structure",

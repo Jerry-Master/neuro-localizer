@@ -1,0 +1,321 @@
+{
+  "schema_version": "0.3.0",
+  "registry_version": "0.4.2-draft",
+  "exam_id": "ex-thalamic-pure-sensory-left",
+  "engine": {
+    "version": "0.3.0",
+    "ruleset_version": "0.3.0"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.NO_PYRAMIDAL_SIGNS",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/reflexes/plantar/R"
+      ],
+      "rule_id": "DRV-MOT-000"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.DISSOCIATED_SENSORY_LOSS",
+      "supporting_findings": [
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/overall/light_touch"
+      ],
+      "rule_id": "DRV-SEN-004"
+    },
+    {
+      "id": "D3",
+      "code": "SIGN.HEMISENSORY_FACE_BODY_SAME_SIDE",
+      "body_side": "L",
+      "supporting_findings": [
+        "/sensory/patterns/hemibody"
+      ],
+      "rule_id": "DRV-SEN-008"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "subcortical",
+      "side": "R",
+      "structure": {
+        "atlas_id": "sub.r.vpl",
+        "label": "Tálamo derecho, núcleo ventral posterior (VPL/VPM)"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.PURE_SENSORY_THALAMIC",
+        "label": "Síndrome sensitivo puro (talámico)"
+      },
+      "vascular_territory": {
+        "atlas_id": "terr.pca.r.thalamoperforating",
+        "label": "ACP derecha, ramas talámicas (pequeño vaso) — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 6,
+      "prior": 0.5,
+      "score_breakdown": {
+        "explained": 6,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.95,
+      "explains": [
+        "/cranial_nerves/V/sensation/pain_temp/V1/L",
+        "/cranial_nerves/V/sensation/pain_temp/V2/L",
+        "/cranial_nerves/V/sensation/pain_temp/V3/L",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/patterns/hemibody"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "rule_ids": [
+        "LOC-SUB-003",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 6,
+        "n_head": 3,
+        "n_L": 0,
+        "n_R": 0,
+        "n_global": 3
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/cranial_nerves/V/sensation/pain_temp/V1/L",
+        "/cranial_nerves/V/sensation/pain_temp/V2/L",
+        "/cranial_nerves/V/sensation/pain_temp/V3/L",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/patterns/hemibody"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.mot.000",
+      "params": {},
+      "text": "Fuerza normal en los cuatro miembros y plantares no extensores: sin signos de afectación piramidal (no prueba que la vía esté indemne).",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/reflexes/plantar/R"
+      ],
+      "rule_ids": [
+        "DRV-MOT-000"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.sen.004",
+      "params": {},
+      "text": "Hipoestesia termoalgésica con vibración y posición normales: disociación espinotalámica (el tacto conservado no la descarta).",
+      "supporting_findings": [
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/overall/light_touch"
+      ],
+      "rule_ids": [
+        "DRV-SEN-004"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "derive",
+      "template_id": "drv.sen.008",
+      "params": {
+        "side": "L",
+        "opposite_side": "R"
+      },
+      "text": "Hemihipoestesia izquierda de cara y cuerpo: por encima del cruce trigeminotalámico (protuberancia alta → corteza).",
+      "supporting_findings": [
+        "/sensory/patterns/hemibody"
+      ],
+      "rule_ids": [
+        "DRV-SEN-008"
+      ],
+      "derived_sign_ids": [
+        "D3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "localize",
+      "template_id": "loc.sub.003",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "lesion_side": "R"
+      },
+      "text": "Hemihipoestesia izquierda de cara, brazo y pierna sin debilidad: núcleo ventral posterior del tálamo derecho (VPL/VPM; síndrome sensitivo puro).",
+      "supporting_findings": [
+        "/sensory/patterns/hemibody"
+      ],
+      "rule_ids": [
+        "LOC-SUB-003"
+      ],
+      "supporting_steps": [
+        "S4"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-SUB-003:6:0.5:0.95"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S5"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.2-draft",
+    "case_id": "ex-thalamic-pure-sensory-left",
+    "regions": [
+      {
+        "atlas_id": "sub.r.vpl",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Tálamo derecho, núcleo ventral posterior (VPL/VPM)"
+      },
+      {
+        "atlas_id": "sub.r.vpm",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Tálamo derecho, núcleo ventral posterior (VPL/VPM)"
+      },
+      {
+        "atlas_id": "sub.r.thalamus",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Tálamo derecho, núcleo ventral posterior (VPL/VPM)"
+      },
+      {
+        "atlas_id": "bs.midbrain.r.medial_lemniscus",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 1
+      },
+      {
+        "atlas_id": "bs.midbrain.r.spinothalamic_tract",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 2
+      },
+      {
+        "atlas_id": "terr.pca.r.thalamoperforating",
+        "role": "territory",
+        "hypothesis": "h1"
+      }
+    ],
+    "camera_hint": {
+      "focus": "sub.r.thalamus",
+      "view": "superior"
+    },
+    "layers_hint": [
+      "subcortical"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": [],
+  "unknown_mass": 0.05,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Tálamo derecho, núcleo ventral posterior (VPL/VPM)",
+      "probability": 0.99
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.99
+      },
+      {
+        "scope": "system_side",
+        "code": "cns.R",
+        "label": "sistema nervioso central, lado derecho",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "subcortical",
+        "label": "región subcortical",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "subcortical.R",
+        "label": "región subcortical derecha",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Tálamo derecho, núcleo ventral posterior (VPL/VPM)",
+        "probability": 0.99
+      }
+    ]
+  }
+}

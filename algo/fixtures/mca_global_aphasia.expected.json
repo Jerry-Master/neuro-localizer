@@ -1,0 +1,860 @@
+{
+  "schema_version": "0.3.0",
+  "registry_version": "0.4.2-draft",
+  "exam_id": "ex-mca-global-aphasia",
+  "engine": {
+    "version": "0.3.0",
+    "ruleset_version": "0.3.0"
+  },
+  "status": "localized",
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.UMN_PATTERN",
+      "body_side": "R",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R"
+      ],
+      "rule_id": "DRV-UMN-001"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.HEMIPARESIS_ARM_GT_LEG",
+      "body_side": "R",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/VII/forehead/R"
+      ],
+      "rule_id": "DRV-MOT-002"
+    },
+    {
+      "id": "D3",
+      "code": "SIGN.APHASIA",
+      "supporting_findings": [
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/repetition"
+      ],
+      "rule_id": "DRV-CTX-001"
+    },
+    {
+      "id": "D4",
+      "code": "SIGN.CONJUGATE_GAZE_DEVIATION",
+      "supporting_findings": [
+        "/cranial_nerves/eom/gaze_deviation"
+      ],
+      "rule_id": "DRV-CTX-002"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "cortex",
+      "side": "L",
+      "structure": {
+        "atlas_id": "ctx.l.hemisphere",
+        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.DOMINANT_PERISYLVIAN",
+        "label": "Síndrome perisilviano dominante extenso"
+      },
+      "vascular_territory": {
+        "atlas_id": "terr.mca.l.territory",
+        "label": "ACM izquierda — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 23,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 24,
+        "unexplained": 1,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.95,
+      "explains": [
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/naming",
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/repetition",
+        "/cranial_nerves/eom/gaze_deviation",
+        "/cranial_nerves/VII/lower_face/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/plantar/R",
+        "/gait/pattern"
+      ],
+      "unexplained": [
+        "/cranial_nerves/II/visual_fields"
+      ],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S4",
+        "S3",
+        "S6",
+        "S10"
+      ],
+      "rule_ids": [
+        "LOC-CTX-001",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "subcortical",
+      "side": "L",
+      "structure": {
+        "atlas_id": "sub.l.putamen",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+      },
+      "compatibility": "less",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.DOMINANT_STRIATOCAPSULAR",
+        "label": "Afasia subcortical estriatocapsular"
+      },
+      "vascular_territory": {
+        "atlas_id": "terr.mca.l.lenticulostriate",
+        "label": "Perforantes lenticuloestriadas (lado izquierdo) — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 21.5,
+      "prior": -1,
+      "score_breakdown": {
+        "explained": 24,
+        "unexplained": 1,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 1,
+        "discriminators": -1
+      },
+      "discriminators": [
+        {
+          "id": "DSC-CORTICAL_SIGNS",
+          "weight": -1,
+          "label": "signos corticales (desviación de la mirada, campo visual, negligencia)",
+          "findings": [
+            "/cranial_nerves/eom/gaze_deviation"
+          ]
+        }
+      ],
+      "confidence": 0.03,
+      "explains": [
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/naming",
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/repetition",
+        "/cranial_nerves/eom/gaze_deviation",
+        "/cranial_nerves/VII/lower_face/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/plantar/R",
+        "/gait/pattern"
+      ],
+      "unexplained": [
+        "/cranial_nerves/II/visual_fields"
+      ],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S4",
+        "S3",
+        "S7",
+        "S10"
+      ],
+      "rule_ids": [
+        "LOC-SUB-002",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ]
+    },
+    {
+      "id": "h3",
+      "rank": 3,
+      "level": "brainstem",
+      "sublevel": "unspecified",
+      "side": "midline",
+      "structure": {
+        "atlas_id": "bs.pons.m.gross",
+        "label": "tronco del encéfalo o pares craneales (lado no determinable)"
+      },
+      "compatibility": "less",
+      "specificity": "coarse",
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": -21,
+      "prior": -0.8,
+      "score_breakdown": {
+        "explained": 2,
+        "unexplained": 23,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.05,
+      "explains": [
+        "/cranial_nerves/II/visual_fields",
+        "/cranial_nerves/eom/gaze_deviation"
+      ],
+      "unexplained": [
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/naming",
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/repetition",
+        "/cranial_nerves/VII/lower_face/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/plantar/R",
+        "/gait/pattern"
+      ],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S8",
+        "S10"
+      ],
+      "rule_ids": [
+        "LOC-CRS-028",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h4",
+      "rank": 4,
+      "level": "visual_pathway",
+      "sublevel": "retrochiasmal",
+      "side": "L",
+      "structure": {
+        "atlas_id": "wm.l.optic_radiation",
+        "label": "vía visual retroquiasmática izquierda"
+      },
+      "compatibility": "less",
+      "specificity": "coarse",
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": -23,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 1,
+        "unexplained": 24,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.05,
+      "explains": [
+        "/cranial_nerves/II/visual_fields"
+      ],
+      "unexplained": [
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/naming",
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/repetition",
+        "/cranial_nerves/eom/gaze_deviation",
+        "/cranial_nerves/VII/lower_face/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/plantar/R",
+        "/gait/pattern"
+      ],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S9",
+        "S10"
+      ],
+      "rule_ids": [
+        "LOC-CRS-022",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 25,
+        "n_head": 3,
+        "n_L": 0,
+        "n_R": 16,
+        "n_global": 6
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/naming",
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/repetition",
+        "/cranial_nerves/II/visual_fields",
+        "/cranial_nerves/eom/gaze_deviation",
+        "/cranial_nerves/VII/lower_face/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/plantar/R",
+        "/gait/pattern"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.umn.001",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "n_strong": 1,
+        "n_support": 1
+      },
+      "text": "Debilidad del lado derecho con signos de primera motoneurona: compatible con afectación de la vía corticoespinal.",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R"
+      ],
+      "rule_ids": [
+        "DRV-UMN-001"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.mot.002",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "face": true,
+        "arm_mean": 0,
+        "leg_mean": 3.5
+      },
+      "text": "Hemiparesia derecha de predominio braquial: el brazo está más afectado que la pierna (fuerza distal media: brazo 0, pierna 3.5); cara inferior afectada: sí.",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/VII/forehead/R"
+      ],
+      "rule_ids": [
+        "DRV-MOT-002"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "derive",
+      "template_id": "drv.ctx.001",
+      "params": {
+        "type": "global"
+      },
+      "text": "Afasia global: hemisferio dominante para el lenguaje (cortical o perisilviano/subcortical).",
+      "supporting_findings": [
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/repetition"
+      ],
+      "rule_ids": [
+        "DRV-CTX-001"
+      ],
+      "derived_sign_ids": [
+        "D3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "derive",
+      "template_id": "drv.ctx.002",
+      "params": {
+        "toward": "L"
+      },
+      "text": "Desviación conjugada de la mirada hacia la izquierda; su atribución (hemisferio vs tronco) depende del lado de la hemiparesia.",
+      "supporting_findings": [
+        "/cranial_nerves/eom/gaze_deviation"
+      ],
+      "rule_ids": [
+        "DRV-CTX-002"
+      ],
+      "derived_sign_ids": [
+        "D4"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "localize",
+      "template_id": "loc.ctx.001",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "type": "global",
+        "face": true,
+        "arm_mean": 0,
+        "leg_mean": 3.5,
+        "lesion_side": "L"
+      },
+      "text": "Afasia + hemiparesia derecha: corteza/sustancia blanca perisilviana del hemisferio dominante contralateral (izquierdo).",
+      "supporting_findings": [
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/repetition",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/VII/forehead/R"
+      ],
+      "rule_ids": [
+        "LOC-CTX-001"
+      ],
+      "supporting_steps": [
+        "S4",
+        "S3"
+      ]
+    },
+    {
+      "id": "S7",
+      "stage": "localize",
+      "template_id": "loc.sub.002",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "type": "global",
+        "face": true,
+        "arm_mean": 0,
+        "leg_mean": 3.5,
+        "lesion_side": "L",
+        "discriminators": "DSC-CORTICAL_SIGNS:-1"
+      },
+      "text": "Afasia + hemiparesia derecha sin signos corticales obligados: alternativa subcortical estriatocapsular del hemisferio dominante (izquierdo). En contra: signos corticales (desviación de la mirada, campo visual, negligencia).",
+      "supporting_findings": [
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/repetition",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/VII/forehead/R",
+        "/cranial_nerves/eom/gaze_deviation"
+      ],
+      "rule_ids": [
+        "LOC-SUB-002"
+      ],
+      "supporting_steps": [
+        "S4",
+        "S3"
+      ]
+    },
+    {
+      "id": "S8",
+      "stage": "localize",
+      "template_id": "loc.crs.028",
+      "params": {
+        "lesion_side": "midline"
+      },
+      "text": "Hallazgo poco específico (pares craneales u oculomotricidad sin lado) → nivel más concreto que permite la exploración: tronco del encéfalo o pares craneales (lado no determinable).",
+      "supporting_findings": [
+        "/cranial_nerves/II/visual_fields",
+        "/cranial_nerves/eom/gaze_deviation"
+      ],
+      "rule_ids": [
+        "LOC-CRS-028"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S9",
+      "stage": "localize",
+      "template_id": "loc.crs.022",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "lesion_side": "L"
+      },
+      "text": "Hallazgo poco específico (defecto homónimo del campo visual) → nivel más concreto que permite la exploración: vía visual retroquiasmática izquierda.",
+      "supporting_findings": [
+        "/cranial_nerves/II/visual_fields"
+      ],
+      "rule_ids": [
+        "LOC-CRS-022"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S10",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-CTX-001:23:0:0.95,LOC-SUB-002:21.5:-1:0.03,LOC-CRS-028:-21:-0.8:0.05,LOC-CRS-022:-23:0:0.05"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ],
+      "supporting_steps": [
+        "S6",
+        "S7",
+        "S8",
+        "S9"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.2-draft",
+    "case_id": "ex-mca-global-aphasia",
+    "regions": [
+      {
+        "atlas_id": "ctx.l.grp_broca",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)"
+      },
+      {
+        "atlas_id": "ctx.l.grp_wernicke",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)"
+      },
+      {
+        "atlas_id": "ctx.l.precentral",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)"
+      },
+      {
+        "atlas_id": "ctx.l.insula",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)"
+      },
+      {
+        "atlas_id": "terr.mca.l.territory",
+        "role": "territory",
+        "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "wm.l.corona_radiata",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 1
+      },
+      {
+        "atlas_id": "wm.l.internal_capsule_posterior_limb",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 2
+      },
+      {
+        "atlas_id": "bs.midbrain.l.corticospinal_tract",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 3
+      },
+      {
+        "atlas_id": "bs.pons.l.corticospinal_tract",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 4
+      },
+      {
+        "atlas_id": "bs.medulla.l.corticospinal_tract",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 5
+      },
+      {
+        "atlas_id": "bs.medulla.m.pyramidal_decussation",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 6
+      },
+      {
+        "atlas_id": "ctx.l.grp_fef",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)"
+      },
+      {
+        "atlas_id": "wm.l.optic_radiation_parietal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)"
+      },
+      {
+        "atlas_id": "sub.l.putamen",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.03,
+        "hypothesis": "h2",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+      },
+      {
+        "atlas_id": "sub.l.caudate",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.03,
+        "hypothesis": "h2",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+      },
+      {
+        "atlas_id": "wm.l.internal_capsule_anterior_limb",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.03,
+        "hypothesis": "h2",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+      },
+      {
+        "atlas_id": "wm.l.internal_capsule_posterior_limb",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.03,
+        "hypothesis": "h2",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+      },
+      {
+        "atlas_id": "terr.mca.l.lenticulostriate",
+        "role": "territory",
+        "hypothesis": "h2"
+      },
+      {
+        "atlas_id": "ctx.l.grp_fef",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.03,
+        "hypothesis": "h2",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+      },
+      {
+        "atlas_id": "wm.l.optic_radiation_parietal",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.03,
+        "hypothesis": "h2",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+      },
+      {
+        "atlas_id": "bs.pons.m.gross",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.05,
+        "hypothesis": "h3",
+        "label": "tronco del encéfalo o pares craneales (lado no determinable)"
+      },
+      {
+        "atlas_id": "wm.l.optic_radiation",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.05,
+        "hypothesis": "h4",
+        "label": "vía visual retroquiasmática izquierda"
+      }
+    ],
+    "spans": [
+      {
+        "atlas_id": "sc.r.lateral_corticospinal",
+        "from": "c1",
+        "to": "s5",
+        "role": "pathway",
+        "hypothesis": "h1"
+      }
+    ],
+    "camera_hint": {
+      "focus": "ctx.l.hemisphere",
+      "view": "lateral_l"
+    },
+    "layers_hint": [
+      "cortex",
+      "vessels"
+    ]
+  },
+  "suggested_exams": [
+    {
+      "pointer": "/sensory/cortical",
+      "reason": "Grafestesia/estereognosia: extensión parietal (división inferior)."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "UNEXPLAINED_FINDINGS",
+      "text": "La posibilidad principal deja 1 hallazgo(s) sin explicar (se listan como «sin explicar»).",
+      "pointers": [
+        "/cranial_nerves/II/visual_fields"
+      ]
+    }
+  ],
+  "unknown_mass": 0.02,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)",
+      "probability": 0.97
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.99
+      },
+      {
+        "scope": "system_side",
+        "code": "cns.L",
+        "label": "sistema nervioso central, lado izquierdo",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "cortex",
+        "label": "corteza cerebral",
+        "probability": 0.97
+      },
+      {
+        "scope": "side",
+        "code": "cortex.L",
+        "label": "corteza cerebral izquierda",
+        "probability": 0.97
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)",
+        "probability": 0.97
+      }
+    ]
+  }
+}
