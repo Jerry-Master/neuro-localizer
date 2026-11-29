@@ -1,11 +1,10 @@
 name: CI (tests + e2e, no deploy)
 
 # Same gate as the Pages workflow (engine tests, vitest, typecheck, Playwright on iPhone 15 WebKit, Pixel 7, and Desktop Chrome)
-# for pull requests and every branch except main, so nothing reaches main without the full suite green.
+# for pull requests (required status check on main, with "up to date" enforced), so nothing reaches main
+# without the full suite green. Only pull_request: a branch push with an open PR used to run it twice.
 on:
   pull_request:
-  push:
-    branches-ignore: [main]
   workflow_dispatch:
 
 permissions:

@@ -53,61 +53,10 @@ jobs:
         with:
           path: ui/dist
 
-  # Test gate: vitest + the Playwright suite (iPhone 15 WebKit, Pixel 7, Desktop Chrome) must pass
-  # before deploy (deploy needs [build, e2e]; no retries, so an intermittent failure also blocks).
-  e2e:
-    runs-on: ubuntu-latest
-    timeout-minutes: 75
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: |
-            ui/package-lock.json
-            viewer3d/package-lock.json
-            algo/package-lock.json
-      - name: Install shared deps
-        run: |
-          (cd viewer3d && npm ci)
-          if [ -f algo/package-lock.json ]; then (cd algo && npm ci); fi
-      - name: Install UI deps and Playwright browsers
-        working-directory: ui
-        run: |
-          npm ci
-          npx playwright install --with-deps chromium webkit
-      - name: Engine tests (algo, node:test — goldens, battery, multifocal, atlas coverage)
-        working-directory: algo
-        run: npm test
-      - name: Unit tests (vitest)
-        working-directory: ui
-        run: npm test
-      - name: Typecheck (app + e2e)
-        working-directory: ui
-        run: |
-          npm run typecheck
-          npm run typecheck:e2e
-      - name: E2E (build + preview + iPhone 15, Pixel 7, Desktop Chrome)
-        working-directory: ui
-        env:
-          CI: "1"
-        run: npm run e2e
-      - name: Upload E2E report
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: e2e-report
-          path: |
-            ui/e2e/build/report
-            ui/e2e/build/test-results
-            docs/screenshots-qa
-          retention-days: 14
-
   deploy:
-    needs: [build, e2e]
+    # No test re-run here: main only receives PRs whose CI (tests + e2e) passed on a branch
+    # up to date with main (branch protection), so the merged commit is the tested one.
+    needs: [build]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
