@@ -46,31 +46,25 @@ function Neuraxis() {
   )
 }
 
-export function LevelMap({ stats, active, onPick, firedBy }: { stats: Record<string, Stats>; active: string; onPick: (k: string) => void; firedBy: Record<string, number> }) {
+export function LevelMap({ stats, active, onPick, firedBy, viewer }: { stats: Record<string, Stats>; active: string; onPick: (k: string) => void; firedBy: Record<string, number>; viewer: React.ReactNode }) {
   const label = (title: string, s?: Stats, extra = '') => `${title}: ${s ? reviewed(s) : 0} de ${s?.total ?? 0} revisadas${extra}`
   return (
     <div className="rv-map">
-      <span className="rv-lbl rv-map-title">Nivel anatómico</span>
-      <Neuraxis />
-      {MAP_PINS.filter((p) => stats[p.key]?.total).map((p) => {
-        const s = stats[p.key]
-        return (
-          <button key={p.key} type="button" className={`rv-pin${active === p.key ? ' is-on' : ''}${firedBy[p.key] ? ' is-fired' : ''}`} style={{ left: p.x, top: p.y }}
-            aria-pressed={active === p.key} aria-label={label(p.title, s, firedBy[p.key] ? ` · ${firedBy[p.key]} se activan con el caso` : '')} onClick={() => onPick(p.key)}>
-            <b>{p.label}</b><SegBar s={s} h={5} /><span className="rv-mono">{reviewed(s)}/{s.total}{s.a ? <span className="rv-ko"> · {s.a}✗</span> : null}</span>
-          </button>
-        )
-      })}
-      <div className="rv-map-foot">
-        <div className="rv-chips">
-          {MAP_CHIPS.filter((c) => stats[c.key]?.total).map((c) => (
-            <button key={c.key} type="button" className={`rv-tg${active === c.key ? ' is-on' : ''}`} aria-pressed={active === c.key} onClick={() => onPick(c.key)}>
-              {c.label}<span className="rv-mono">{reviewed(stats[c.key])}/{stats[c.key].total}</span>
+      <div className="rv-3d">{viewer}</div>
+      <div className="rv-levels" role="group" aria-label="Nivel anatómico">
+        {[...MAP_PINS, ...MAP_CHIPS].filter((p) => stats[p.key]?.total).map((p: any) => {
+          const s = stats[p.key]
+          return (
+            <button key={p.key} type="button" className={`rv-lv${active === p.key ? ' is-on' : ''}`} aria-pressed={active === p.key}
+              aria-label={label(p.title ?? p.label, s, firedBy[p.key] ? ` · ${firedBy[p.key]} se activan con el caso` : '')} onClick={() => onPick(p.key)}>
+              <span className="rv-lv-name">{p.label}{firedBy[p.key] ? <i className="rv-fdot" /> : null}</span>
+              <span className="rv-mono rv-lv-n">{reviewed(s)}/{s.total}{s.a ? <span className="rv-ko"> · {s.a}✗</span> : null}</span>
+              <SegBar s={s} h={5} />
             </button>
-          ))}
-        </div>
-        <Legend />
+          )
+        })}
       </div>
+      <div className="rv-map-foot"><Legend /></div>
     </div>
   )
 }

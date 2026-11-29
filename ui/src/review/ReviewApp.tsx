@@ -14,6 +14,9 @@ import {
   type Group, type Item, type Review, type Stats, type Tab, type Verdict,
 } from './model'
 import { Legend, LevelMap, Sq, SegBar } from './parts'
+import { ViewerPanel } from '../components/Viewer'
+import { Ctx } from '../app/ctx'
+import { mapHighlight } from '../result/highlight'
 
 const l: Locale = 'es'
 const load = (): Review => { try { return JSON.parse(localStorage.getItem(REVIEW_KEY) ?? '{}') } catch { return {} } }
@@ -165,9 +168,20 @@ export function ReviewApp() {
 
   const exName = EXAMPLES.find((e) => e.id === caseId)?.name?.es
 
+  // 3D: the same viewer as the app, painted with the selected rule (side = the one that fires with the case, else left)
+  const payload = useMemo(() => {
+    if (!item || item.kind !== 'loc') return null
+    const sd = (traces?.get(item.id)?.find((t) => t.fired)?.side ?? 'L') === 'R' ? 'r' : 'l'
+    const sub = (a: string) => a.replace(/\{s\}/g, sd).replace(/\{o\}/g, sd === 'l' ? 'r' : 'l').replace(/\{root\}/g, String(item.rule.root ?? 'c5').toLowerCase())
+    const regions = (item.rule.hyp.highlight ?? []).filter((h: any) => !h.when && !/[{]/.test(sub(h.atlas_id))).map((h: any) => ({ atlas_id: sub(h.atlas_id), role: h.role ?? 'lesion', hypothesis: item.id }))
+    return mapHighlight({ regions, spans: [] } as any, [{ id: item.id, structure: { label: item.title } }])
+  }, [item?.id, traces]) // eslint-disable-line react-hooks/exhaustive-deps
+  const viewerCtx = useMemo(() => ({ l, state: {} as any, dispatch: () => {}, toast: () => {}, openMore: new Set<string>(), toggleMore: () => {} }), [])
+  const viewer = <Ctx.Provider value={viewerCtx}><ViewerPanel payload={payload} compact /></Ctx.Provider>
+
   // ---------- columns ----------
   const nav = tab === 'loc'
-    ? <LevelMap stats={statsByGroup} active={gkey} onPick={openGroup} firedBy={firedByGroup} />
+    ? <LevelMap stats={statsByGroup} active={gkey} onPick={openGroup} firedBy={firedByGroup} viewer={viewer} />
     : (
       <section className="rv-fam">
         <div className="rv-pad"><span className="rv-lbl">{tab === 'sig' ? 'Familia de signos' : 'Primera regla que los usa'}</span>
@@ -304,6 +318,7 @@ function Detail({ item, rev, traces, exName, names, onJump, onBack, onPick, onCo
 
   return (
     <main className="rv-detail">
+      <div className="rv-scroll">
       <button type="button" className="rv-mback" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />Volver a la lista</button>
       <div className="rv-dmeta">
         <span className="rv-chip">{item.kind === 'loc' ? LEVEL_ES[r.hyp.level] ?? '' : item.kind === 'sig' ? 'Signo derivado' : 'Discriminador'}</span>
@@ -319,7 +334,7 @@ function Detail({ item, rev, traces, exName, names, onJump, onBack, onPick, onCo
       </div>
       {blocks}{used}
       {quote && <details className="rv-quote"><summary>Texto que ve el médico</summary><p>{quote}</p></details>}
-      <div className="rv-flex" />
+      </div>
       <Verdicts v={rev?.verdict} onPick={onPick} comment={rev?.comment ?? ''} onComment={onComment} />
     </main>
   )
