@@ -17,7 +17,10 @@ test('vía completa: aislada, trazada y con recorrido estación a estación', as
   await expect(page.locator('.nl-viewer.is-full')).toBeVisible()
   await page.locator('.nl-viewer.is-full .nl-vctl button[aria-label="Buscar estructura"]').tap()
   const panel = page.locator('.nl-vpanel')
-  await panel.locator('.nl-vfind input').fill('motora primaria')
+  // Software WebGL can starve the main thread on CI for well over the default 15 s: wait for the panel explicitly.
+  const find = panel.locator('.nl-vfind input')
+  await expect(find).toBeVisible({ timeout: 60_000 })
+  await find.fill('motora primaria', { timeout: 30_000 })
   await panel.locator('.nl-vfind-list button').first().tap()
   const insp = page.locator('.nl-vinsp')
   await expect(insp).toBeVisible()
