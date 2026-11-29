@@ -355,7 +355,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
     const structureLabel = L(h.tpl.structure[locale]);
     for (const hl of h.tpl.highlight) {
       if (!hl.atlas_id || (hl.when && !evalCond(hl.when, h.ctx).ok)) continue;
-      const role = i === 0 ? hl.role : i < nLesions && hl.role === "lesion" ? "lesion" : hl.role === "lesion" ? "candidate" : hl.role === "territory" ? "territory" : null;
+      const role = i === 0 ? hl.role : i < nLesions && hl.role === "lesion" ? "lesion" : hl.role === "lesion" || hl.role === "candidate" ? "candidate" : hl.role === "territory" ? "territory" : null;
       if (!role) continue;
       const isLes = role === "lesion" || role === "candidate";
       regions.push({ atlas_id: A(hl.atlas_id), role, ...(isLes ? { lesion_type: "unspecified", confidence: c } : {}), hypothesis: id,

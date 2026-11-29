@@ -18,9 +18,11 @@
       "side": "L"
     },
     "praxis": {
+      "overall": "present",
       "dressing": "present"
     },
     "visuospatial": {
+      "overall": "impaired",
       "perception": "moderate",
       "topographic": "mild"
     },

@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "ex-abulia-medial-frontal",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "handedness": "right",
+    "provenance": {
+      "/mental_status": "form"
+    }
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "executive": {
+      "overall": "impaired",
+      "planning": "intact",
+      "abulia": "present"
+    }
+  }
+}

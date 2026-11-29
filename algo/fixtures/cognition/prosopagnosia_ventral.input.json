@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "ex-prosopagnosia-ventral",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "handedness": "right",
+    "provenance": {
+      "/mental_status": "form"
+    }
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "visuospatial": {
+      "overall": "impaired",
+      "prosopagnosia": "present",
+      "object_agnosia": "present",
+      "perception": "intact"
+    }
+  }
+}

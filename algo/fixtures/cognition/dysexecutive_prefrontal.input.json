@@ -14,14 +14,18 @@
   },
   "mental_status": {
     "consciousness": "alert",
-    "attention": "intact",
+    "attention": {
+      "overall": "intact"
+    },
     "memory": {
+      "overall": "intact",
       "short_term": "intact"
     },
     "executive": {
+      "overall": "impaired",
       "planning": "moderate",
       "abstraction": "moderate",
-      "inhibition": "severe",
+      "flexibility": "moderate",
       "phonemic_fluency": "moderate",
       "abulia": "absent"
     }

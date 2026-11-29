@@ -49,6 +49,10 @@ export const VALUE_LABELS: Record<string, Txt> = {
   R: t('Der.', 'Right'),
   bilateral: t('Bilateral', 'Bilateral'),
   unknown: t('Desconocido', 'Unknown'),
+  verbal: t('Verbal', 'Verbal'),
+  visual: t('Visual', 'Visual'),
+  both: t('Ambos', 'Both'),
+  improves: t('Mejora', 'Improves'), no_improvement: t('No mejora', 'No improvement'), left_only: t('Solo izquierda', 'Left only'), right_only: t('Solo derecha', 'Right only'),
 }
 
 /** Severity scale shared by the neuropsychology items (schema $defs.severity). */

@@ -24,6 +24,10 @@ export interface Field {
   neutral?: readonly Value[]
   /** Abnormal values shown in clinical red (others in amber). */
   severe?: readonly Value[]
+  /** Render all options at once (normal included), skipping the ✓/✗ first step. */
+  direct?: boolean
+  /** Breakdown row of a domain: indented under its parent. */
+  child?: boolean
   /** Infrequent: shown under "Más". */
   more?: boolean
   /** Option values are directions ("Hacia D"), not body sides. */

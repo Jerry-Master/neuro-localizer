@@ -36,7 +36,7 @@
       "discriminators": [],
       "confidence": 0.08,
       "explains": [
-        "/mental_status/attention"
+        "/mental_status/attention/overall"
       ],
       "unexplained": [],
       "contradicting": [],
@@ -77,7 +77,7 @@
       "discriminators": [],
       "confidence": 0,
       "explains": [
-        "/mental_status/attention"
+        "/mental_status/attention/overall"
       ],
       "unexplained": [],
       "contradicting": [],
@@ -106,7 +106,7 @@
       },
       "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
       "supporting_findings": [
-        "/mental_status/attention"
+        "/mental_status/attention/overall"
       ],
       "rule_ids": [
         "NRM-SIDE-001"
@@ -121,7 +121,7 @@
       },
       "text": "Hallazgo poco específico (estado mental, liberación frontal o signos meníngeos) → nivel más concreto que permite la exploración: afectación cerebral difusa o bihemisférica (no localiza una lesión focal).",
       "supporting_findings": [
-        "/mental_status/attention"
+        "/mental_status/attention/overall"
       ],
       "rule_ids": [
         "LOC-CRS-042"
@@ -137,7 +137,7 @@
       },
       "text": "Hallazgo poco específico (hallazgo aislado) → nivel más concreto que permite la exploración: sistema nervioso, nivel no determinable con esta exploración.",
       "supporting_findings": [
-        "/mental_status/attention"
+        "/mental_status/attention/overall"
       ],
       "rule_ids": [
         "LOC-CRS-099"
@@ -175,7 +175,7 @@
       "code": "COARSE_LOCALIZATION_ONLY",
       "text": "Hallazgos poco específicos: solo se puede localizar de forma aproximada; la incertidumbre es alta.",
       "pointers": [
-        "/mental_status/attention"
+        "/mental_status/attention/overall"
       ]
     },
     {

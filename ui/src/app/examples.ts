@@ -1,13 +1,14 @@
 // Example cases (algo/fixtures), named in clinical language and grouped by where the lesion is. Loaded into the form as
 // confirmed findings. 0.4.0: 45 cases, chosen by how often they are seen in neurology clinics in Spain.
-const files = { ...import.meta.glob('../../../algo/fixtures/*.input.json', { import: 'default' }), ...import.meta.glob('../../../algo/fixtures/multifocal/*.input.json', { import: 'default' }) }
+const files = { ...import.meta.glob('../../../algo/fixtures/*.input.json', { import: 'default' }), ...import.meta.glob('../../../algo/fixtures/multifocal/*.input.json', { import: 'default' }), ...import.meta.glob('../../../algo/fixtures/cognition/*.input.json', { import: 'default' }) }
 
-export type ExampleGroup = 'cortex' | 'brainstem' | 'spinal' | 'pns' | 'multi'
+export type ExampleGroup = 'cortex' | 'brainstem' | 'spinal' | 'pns' | 'cognition' | 'multi'
 export const GROUPS: { id: ExampleGroup; es: string; en: string }[] = [
   { id: 'cortex', es: 'Corteza y hemisferios cerebrales', en: 'Cortex and cerebral hemispheres' },
   { id: 'brainstem', es: 'Tronco del encéfalo, cerebelo y pares craneales', en: 'Brainstem, cerebellum and cranial nerves' },
   { id: 'spinal', es: 'Médula espinal', en: 'Spinal cord' },
   { id: 'pns', es: 'Sistema nervioso periférico', en: 'Peripheral nervous system' },
+  { id: 'cognition', es: 'Cognición: atención, memoria, praxias y visuoespacial', en: 'Cognition: attention, memory, praxis and visuospatial' },
   { id: 'multi', es: 'Varias lesiones', en: 'More than one lesion' },
 ]
 type Name = { es: string; en: string; group: ExampleGroup }
@@ -15,10 +16,6 @@ const n = (group: ExampleGroup, es: string, en: string): Name => ({ es, en, grou
 const NAMES: Record<string, Name> = {
   // ---- cortex and hemispheres
   left_mca: n('cortex', 'Afasia y hemiparesia derecha', 'Aphasia and right hemiparesis'),
-  amnesic_medial_temporal: n('cortex', 'Pérdida de memoria a corto y largo plazo', 'Short- and long-term memory loss'),
-  dysexecutive_prefrontal: n('cortex', 'Síndrome disejecutivo prefrontal', 'Prefrontal dysexecutive syndrome'),
-  right_parietal_neglect_dressing: n('cortex', 'Negligencia izquierda con apraxia del vestir', 'Left neglect with dressing apraxia'),
-  attention_isolated: n('cortex', 'Déficit de atención aislado', 'Isolated attention deficit'),
   mca_global_aphasia: n('cortex', 'Afasia global con hemiplejia derecha', 'Global aphasia with right hemiplegia'),
   right_mca_neglect: n('cortex', 'Heminegligencia y hemiparesia izquierda', 'Neglect and left hemiparesis'),
   wernicke_left_temporal: n('cortex', 'Afasia fluente con defecto del campo superior derecho', 'Fluent aphasia with right upper field defect'),
@@ -63,6 +60,23 @@ const NAMES: Record<string, Name> = {
   diabetic_polyneuropathy: n('pns', 'Hipoestesia en calcetín y aquíleos abolidos', 'Stocking sensory loss and absent ankle jerks'),
   guillain_barre: n('pns', 'Debilidad ascendente con arreflexia', 'Ascending weakness with areflexia'),
   myasthenia_gravis: n('pns', 'Ptosis y diplopía que empeoran con el esfuerzo', 'Ptosis and diplopia worse with effort'),
+  // ---- cognition
+  attention_isolated: n('cognition', 'Déficit de atención global aislado', 'Isolated global attention deficit'),
+  att_sustained_alerting: n('cognition', 'Atención sostenida alterada (red de alerta)', 'Impaired sustained attention (alerting network)'),
+  att_selective_orienting: n('cognition', 'Atención selectiva alterada (red de orientación)', 'Impaired selective attention (orienting network)'),
+  att_divided_executive: n('cognition', 'Atención alternante y dividida alterada (control ejecutivo)', 'Impaired alternating and divided attention (executive control)'),
+  amnesic_medial_temporal: n('cognition', 'Amnesia que no mejora con claves (temporal medial)', 'Amnesia not improving with cues (medial temporal)'),
+  memory_retrieval_frontosubcortical: n('cognition', 'Fallo de recuperación que mejora con claves', 'Retrieval deficit improving with cues'),
+  verbal_memory_left_mtl: n('cognition', 'Amnesia verbal (temporal medial izquierdo)', 'Verbal amnesia (left medial temporal)'),
+  semantic_anterior_temporal: n('cognition', 'Pérdida de memoria semántica (temporal anterior)', 'Semantic memory loss (anterior temporal)'),
+  dysexecutive_prefrontal: n('cognition', 'Síndrome disejecutivo prefrontal dorsolateral', 'Dorsolateral prefrontal dysexecutive syndrome'),
+  orbitofrontal_disinhibition: n('cognition', 'Desinhibición y mal juicio (orbitofrontal)', 'Disinhibition and poor judgment (orbitofrontal)'),
+  abulia_medial_frontal: n('cognition', 'Abulia (frontal medial)', 'Abulia (medial frontal)'),
+  callosal_left_hand_apraxia: n('cognition', 'Apraxia de la mano izquierda en diestro (calloso)', 'Left-hand apraxia in a right-hander (callosal)'),
+  ideomotor_dominant_parietal: n('cognition', 'Apraxia ideomotora de ambas manos (parietal dominante)', 'Bilateral ideomotor apraxia (dominant parietal)'),
+  balint_bilateral_parietooccipital: n('cognition', 'Síndrome de Bálint (parietooccipital bilateral)', 'Bálint syndrome (bilateral parieto-occipital)'),
+  prosopagnosia_ventral: n('cognition', 'Prosopagnosia y agnosia de objetos (vía ventral)', 'Prosopagnosia and object agnosia (ventral pathway)'),
+  right_parietal_neglect_dressing: n('cognition', 'Negligencia izquierda con apraxia del vestir', 'Left neglect with dressing apraxia'),
   // ---- more than one lesion (multifocal search)
   wallenberg_right__peroneal_left: n('multi', 'Síndrome cruzado y pie caído contralateral', 'Crossed syndrome plus contralateral foot drop'),
   median_right__ulnar_left: n('multi', 'Mano derecha (mediano) y mano izquierda (cubital)', 'Right median and left ulnar hands'),

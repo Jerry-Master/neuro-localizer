@@ -163,7 +163,7 @@ export function LeafControl(props: { fl: Field; ptr: string; also?: string[]; co
   const isNormal = binary && v !== undefined && String(v) === String(fl.normal)
   const isAlt = binary && v !== undefined && !isNormal
   useEffect(() => { if (isNormal) setAlt(false) }, [isNormal])
-  if (!binary) return <LeafControlInner {...props} />
+  if (!binary || fl.direct) return <LeafControlInner {...props} />
   const clear = () => targets.forEach((p) => dispatch({ type: 'clear', ptr: p }))
   const pickNormal = () => { if (isNormal) { clear(); return } targets.forEach((p) => dispatch({ type: 'set', ptr: p, v: fl.normal as Value })); setAlt(false) }
   const altOpts = fl.control === 'bool' ? [!(String(fl.normal) === 'true')] : ['seg', 'select', 'segment'].includes(fl.control) ? (fl.options ?? []).filter((o) => String(o) !== String(fl.normal)) : null
@@ -238,7 +238,7 @@ export function FieldRow({ fl }: { fl: Field }) {
   const asym = ptrs.length === 2 ? dtrAsymmetry(fl, state.entries[ptrs[0]]?.v, state.entries[ptrs[1]]?.v) : null
 
   return (
-    <div className={`nl-row nl-row-${agg}${dense ? ' nl-row-dense' : ''}`} data-ptr={fl.ptr}>
+    <div className={`nl-row nl-row-${agg}${dense ? ' nl-row-dense' : ''}${fl.child ? ' nl-row-child' : ''}`} data-ptr={fl.ptr}>
       <div className="nl-row-head">
         <span className="nl-row-label" title={FIELD_HELP[fl.ptr]?.[l]}>{fl.label[l]}</span>
         <span className="nl-row-meta">

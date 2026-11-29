@@ -13,22 +13,22 @@
       "id": "h1",
       "rank": 1,
       "level": "cortex",
-      "sublevel": "prefrontal",
+      "sublevel": "dorsolateral_prefrontal",
       "side": "bilateral",
       "structure": {
         "atlas_id": "ctx.l.rostralmiddlefrontal",
-        "label": "corteza prefrontal (dorsolateral u orbitofrontal)"
+        "label": "circuito prefrontal dorsolateral (planificación, abstracción, flexibilidad, fluidez fonémica)"
       },
       "compatibility": "most",
       "specificity": "coarse",
       "syndrome": null,
       "vascular_territory": null,
-      "lesion_pattern": "focal",
+      "lesion_pattern": "network",
       "lesion_type": "unspecified",
-      "score": 4,
+      "score": 5,
       "prior": 0,
       "score_breakdown": {
-        "explained": 4,
+        "explained": 5,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
@@ -38,9 +38,10 @@
       "discriminators": [],
       "confidence": 0.5,
       "explains": [
+        "/mental_status/executive/overall",
         "/mental_status/executive/planning",
         "/mental_status/executive/abstraction",
-        "/mental_status/executive/inhibition",
+        "/mental_status/executive/flexibility",
         "/mental_status/executive/phonemic_fluency"
       ],
       "unexplained": [],
@@ -51,7 +52,7 @@
         "S4"
       ],
       "rule_ids": [
-        "LOC-CRS-044",
+        "COG-EXE-DLPFC",
         "RNK-PARS-001"
       ]
     },
@@ -69,10 +70,10 @@
       "vascular_territory": null,
       "lesion_pattern": "diffuse",
       "lesion_type": "unspecified",
-      "score": 4,
+      "score": 5,
       "prior": -0.8,
       "score_breakdown": {
-        "explained": 4,
+        "explained": 5,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
@@ -80,11 +81,12 @@
         "discriminators": 0
       },
       "discriminators": [],
-      "confidence": 0.24,
+      "confidence": 0.25,
       "explains": [
+        "/mental_status/executive/overall",
         "/mental_status/executive/planning",
         "/mental_status/executive/abstraction",
-        "/mental_status/executive/inhibition",
+        "/mental_status/executive/flexibility",
         "/mental_status/executive/phonemic_fluency"
       ],
       "unexplained": [],
@@ -106,17 +108,18 @@
       "stage": "normalize",
       "template_id": "nrm.side.001",
       "params": {
-        "n_abnormal": 4,
+        "n_abnormal": 5,
         "n_head": 0,
         "n_L": 0,
         "n_R": 0,
-        "n_global": 4
+        "n_global": 5
       },
       "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
       "supporting_findings": [
+        "/mental_status/executive/overall",
         "/mental_status/executive/planning",
         "/mental_status/executive/abstraction",
-        "/mental_status/executive/inhibition",
+        "/mental_status/executive/flexibility",
         "/mental_status/executive/phonemic_fluency"
       ],
       "rule_ids": [
@@ -126,19 +129,19 @@
     {
       "id": "S2",
       "stage": "localize",
-      "template_id": "loc.crs.044",
+      "template_id": "cog.exe.dlpfc",
       "params": {
         "lesion_side": "bilateral"
       },
-      "text": "Hallazgo poco específico (funciones ejecutivas) → nivel más concreto que permite la exploración: corteza prefrontal (dorsolateral u orbitofrontal).",
+      "text": "Patrón de funciones ejecutivas → circuito prefrontal dorsolateral (planificación, abstracción, flexibilidad, fluidez fonémica).",
       "supporting_findings": [
         "/mental_status/executive/planning",
         "/mental_status/executive/abstraction",
-        "/mental_status/executive/inhibition",
+        "/mental_status/executive/flexibility",
         "/mental_status/executive/phonemic_fluency"
       ],
       "rule_ids": [
-        "LOC-CRS-044"
+        "COG-EXE-DLPFC"
       ],
       "supporting_steps": []
     },
@@ -151,9 +154,10 @@
       },
       "text": "Hallazgo poco específico (estado mental, liberación frontal o signos meníngeos) → nivel más concreto que permite la exploración: afectación cerebral difusa o bihemisférica (no localiza una lesión focal).",
       "supporting_findings": [
+        "/mental_status/executive/overall",
         "/mental_status/executive/planning",
         "/mental_status/executive/abstraction",
-        "/mental_status/executive/inhibition",
+        "/mental_status/executive/flexibility",
         "/mental_status/executive/phonemic_fluency"
       ],
       "rule_ids": [
@@ -166,7 +170,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-CRS-044:4:0:0.5,LOC-CRS-042:4:-0.8:0.24"
+        "ranking": "COG-EXE-DLPFC:5:0:0.5,LOC-CRS-042:5:-0.8:0.25"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
@@ -190,7 +194,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.5,
         "hypothesis": "h1",
-        "label": "corteza prefrontal (dorsolateral u orbitofrontal)"
+        "label": "circuito prefrontal dorsolateral (planificación, abstracción, flexibilidad, fluidez fonémica)"
       },
       {
         "atlas_id": "ctx.r.rostralmiddlefrontal",
@@ -198,23 +202,39 @@
         "lesion_type": "unspecified",
         "confidence": 0.5,
         "hypothesis": "h1",
-        "label": "corteza prefrontal (dorsolateral u orbitofrontal)"
+        "label": "circuito prefrontal dorsolateral (planificación, abstracción, flexibilidad, fluidez fonémica)"
       },
       {
-        "atlas_id": "ctx.l.lateralorbitofrontal",
+        "atlas_id": "ctx.l.caudalmiddlefrontal",
         "role": "lesion",
         "lesion_type": "unspecified",
         "confidence": 0.5,
         "hypothesis": "h1",
-        "label": "corteza prefrontal (dorsolateral u orbitofrontal)"
+        "label": "circuito prefrontal dorsolateral (planificación, abstracción, flexibilidad, fluidez fonémica)"
       },
       {
-        "atlas_id": "ctx.r.lateralorbitofrontal",
+        "atlas_id": "ctx.r.caudalmiddlefrontal",
         "role": "lesion",
         "lesion_type": "unspecified",
         "confidence": 0.5,
         "hypothesis": "h1",
-        "label": "corteza prefrontal (dorsolateral u orbitofrontal)"
+        "label": "circuito prefrontal dorsolateral (planificación, abstracción, flexibilidad, fluidez fonémica)"
+      },
+      {
+        "atlas_id": "sub.l.caudate",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "circuito prefrontal dorsolateral (planificación, abstracción, flexibilidad, fluidez fonémica)"
+      },
+      {
+        "atlas_id": "sub.r.caudate",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "circuito prefrontal dorsolateral (planificación, abstracción, flexibilidad, fluidez fonémica)"
       }
     ],
     "camera_hint": {
@@ -229,20 +249,21 @@
       "code": "COARSE_LOCALIZATION_ONLY",
       "text": "Hallazgos poco específicos: solo se puede localizar de forma aproximada; la incertidumbre es alta.",
       "pointers": [
+        "/mental_status/executive/overall",
         "/mental_status/executive/planning",
         "/mental_status/executive/abstraction",
-        "/mental_status/executive/inhibition",
+        "/mental_status/executive/flexibility",
         "/mental_status/executive/phonemic_fluency"
       ]
     }
   ],
-  "unknown_mass": 0.26,
+  "unknown_mass": 0.25,
   "summary": {
     "confident": {
       "scope": "side",
       "code": "cortex.bilateral",
       "label": "corteza cerebral bilateral",
-      "probability": 0.71
+      "probability": 0.73
     },
     "most_likely": null,
     "ladder": [
@@ -250,19 +271,19 @@
         "scope": "system",
         "code": "cns",
         "label": "sistema nervioso central",
-        "probability": 0.71
+        "probability": 0.73
       },
       {
         "scope": "level",
         "code": "cortex",
         "label": "corteza cerebral",
-        "probability": 0.71
+        "probability": 0.73
       },
       {
         "scope": "side",
         "code": "cortex.bilateral",
         "label": "corteza cerebral bilateral",
-        "probability": 0.71
+        "probability": 0.73
       }
     ]
   }

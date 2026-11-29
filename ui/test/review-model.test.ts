@@ -4,7 +4,7 @@ import { allItems, nextPending, signUsers } from '../src/review/model'
 describe('review model', () => {
   const items = allItems()
   it('counts per family (0.4.0: 24 syndrome rules, 16 discriminators added)', () => {
-    expect(items.filter((i) => i.kind === 'loc').length).toBe(87)
+    expect(items.filter((i) => i.kind === 'loc').length).toBe(104)
     expect(items.filter((i) => i.kind === 'sig').length).toBe(35)
     expect(items.filter((i) => i.kind === 'dis').length).toBe(63)
   })

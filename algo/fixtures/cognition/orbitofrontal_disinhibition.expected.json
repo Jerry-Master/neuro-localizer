@@ -1,0 +1,273 @@
+{
+  "schema_version": "0.4.0",
+  "registry_version": "0.4.3-draft",
+  "exam_id": "ex-orbitofrontal-disinhibition",
+  "engine": {
+    "version": "0.4.0",
+    "ruleset_version": "0.5.0"
+  },
+  "status": "low_confidence",
+  "derived_signs": [],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "cortex",
+      "sublevel": "orbitofrontal",
+      "side": "bilateral",
+      "structure": {
+        "atlas_id": "ctx.l.lateralorbitofrontal",
+        "label": "circuito orbitofrontal (juicio, inhibición)"
+      },
+      "compatibility": "most",
+      "specificity": "coarse",
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "network",
+      "lesion_type": "unspecified",
+      "score": 3,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 3,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.5,
+      "explains": [
+        "/mental_status/executive/overall",
+        "/mental_status/executive/judgment",
+        "/mental_status/executive/inhibition"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "rule_ids": [
+        "COG-EXE-OFC",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "undetermined",
+      "side": "bilateral",
+      "structure": {
+        "label": "afectación cerebral difusa o bihemisférica (no localiza una lesión focal)"
+      },
+      "compatibility": "also",
+      "specificity": "coarse",
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "diffuse",
+      "lesion_type": "unspecified",
+      "score": 3,
+      "prior": -0.8,
+      "score_breakdown": {
+        "explained": 3,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.21,
+      "explains": [
+        "/mental_status/executive/overall",
+        "/mental_status/executive/judgment",
+        "/mental_status/executive/inhibition"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "rule_ids": [
+        "LOC-CRS-042",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 3,
+        "n_head": 0,
+        "n_L": 0,
+        "n_R": 0,
+        "n_global": 3
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/mental_status/executive/overall",
+        "/mental_status/executive/judgment",
+        "/mental_status/executive/inhibition"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "localize",
+      "template_id": "cog.exe.ofc",
+      "params": {
+        "lesion_side": "bilateral"
+      },
+      "text": "Patrón de funciones ejecutivas → circuito orbitofrontal (juicio, inhibición).",
+      "supporting_findings": [
+        "/mental_status/executive/judgment",
+        "/mental_status/executive/inhibition"
+      ],
+      "rule_ids": [
+        "COG-EXE-OFC"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S3",
+      "stage": "localize",
+      "template_id": "loc.crs.042",
+      "params": {
+        "lesion_side": "bilateral"
+      },
+      "text": "Hallazgo poco específico (estado mental, liberación frontal o signos meníngeos) → nivel más concreto que permite la exploración: afectación cerebral difusa o bihemisférica (no localiza una lesión focal).",
+      "supporting_findings": [
+        "/mental_status/executive/overall",
+        "/mental_status/executive/judgment",
+        "/mental_status/executive/inhibition"
+      ],
+      "rule_ids": [
+        "LOC-CRS-042"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S4",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "COG-EXE-OFC:3:0:0.5,LOC-CRS-042:3:-0.8:0.21"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S2",
+        "S3"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.3-draft",
+    "case_id": "ex-orbitofrontal-disinhibition",
+    "regions": [
+      {
+        "atlas_id": "ctx.l.lateralorbitofrontal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "circuito orbitofrontal (juicio, inhibición)"
+      },
+      {
+        "atlas_id": "ctx.r.lateralorbitofrontal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "circuito orbitofrontal (juicio, inhibición)"
+      },
+      {
+        "atlas_id": "ctx.l.medialorbitofrontal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "circuito orbitofrontal (juicio, inhibición)"
+      },
+      {
+        "atlas_id": "ctx.r.medialorbitofrontal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "circuito orbitofrontal (juicio, inhibición)"
+      },
+      {
+        "atlas_id": "sub.l.caudate",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "circuito orbitofrontal (juicio, inhibición)"
+      },
+      {
+        "atlas_id": "sub.r.caudate",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "circuito orbitofrontal (juicio, inhibición)"
+      }
+    ],
+    "camera_hint": {
+      "focus": "ctx.l.lateralorbitofrontal",
+      "view": "auto"
+    },
+    "layers_hint": []
+  },
+  "suggested_exams": [],
+  "warnings": [
+    {
+      "code": "COARSE_LOCALIZATION_ONLY",
+      "text": "Hallazgos poco específicos: solo se puede localizar de forma aproximada; la incertidumbre es alta.",
+      "pointers": [
+        "/mental_status/executive/overall",
+        "/mental_status/executive/judgment",
+        "/mental_status/executive/inhibition"
+      ]
+    }
+  ],
+  "unknown_mass": 0.29,
+  "summary": {
+    "confident": null,
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.62
+      },
+      {
+        "scope": "level",
+        "code": "cortex",
+        "label": "corteza cerebral",
+        "probability": 0.62
+      },
+      {
+        "scope": "side",
+        "code": "cortex.bilateral",
+        "label": "corteza cerebral bilateral",
+        "probability": 0.62
+      }
+    ]
+  }
+}

@@ -122,48 +122,161 @@
           }
         },
         "attention": {
-          "$ref": "#/$defs/severity"
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "overall": {
+              "$ref": "#/$defs/intact"
+            },
+            "alertness": {
+              "$ref": "#/$defs/severity"
+            },
+            "focused": {
+              "$ref": "#/$defs/severity"
+            },
+            "sustained": {
+              "$ref": "#/$defs/severity"
+            },
+            "selective": {
+              "$ref": "#/$defs/severity"
+            },
+            "alternating": {
+              "$ref": "#/$defs/severity"
+            },
+            "divided": {
+              "$ref": "#/$defs/severity"
+            }
+          }
         },
         "memory": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "immediate": { "$ref": "#/$defs/severity" },
-            "short_term": { "$ref": "#/$defs/severity" },
-            "long_term": { "$ref": "#/$defs/severity" }
+            "overall": {
+              "$ref": "#/$defs/intact"
+            },
+            "immediate": {
+              "$ref": "#/$defs/severity"
+            },
+            "working": {
+              "$ref": "#/$defs/severity"
+            },
+            "short_term": {
+              "$ref": "#/$defs/severity"
+            },
+            "long_term": {
+              "$ref": "#/$defs/severity"
+            },
+            "semantic": {
+              "$ref": "#/$defs/severity"
+            },
+            "procedural": {
+              "$ref": "#/$defs/severity"
+            },
+            "recognition": {
+              "enum": [
+                "improves",
+                "no_improvement"
+              ]
+            },
+            "material": {
+              "enum": [
+                "verbal",
+                "visual",
+                "both"
+              ]
+            }
           }
         },
         "executive": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "planning": { "$ref": "#/$defs/severity" },
-            "abstraction": { "$ref": "#/$defs/severity" },
-            "judgment": { "$ref": "#/$defs/severity" },
-            "phonemic_fluency": { "$ref": "#/$defs/severity" },
-            "inhibition": { "$ref": "#/$defs/severity" },
-            "flexibility": { "$ref": "#/$defs/severity" },
-            "abulia": { "$ref": "#/$defs/presence" }
+            "overall": {
+              "$ref": "#/$defs/intact"
+            },
+            "planning": {
+              "$ref": "#/$defs/severity"
+            },
+            "abstraction": {
+              "$ref": "#/$defs/severity"
+            },
+            "judgment": {
+              "$ref": "#/$defs/severity"
+            },
+            "phonemic_fluency": {
+              "$ref": "#/$defs/severity"
+            },
+            "inhibition": {
+              "$ref": "#/$defs/severity"
+            },
+            "flexibility": {
+              "$ref": "#/$defs/severity"
+            },
+            "abulia": {
+              "$ref": "#/$defs/presence"
+            }
           }
         },
         "praxis": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "ideomotor": { "$ref": "#/$defs/presence" },
-            "ideational": { "$ref": "#/$defs/presence" },
-            "constructional": { "$ref": "#/$defs/presence" },
-            "dressing": { "$ref": "#/$defs/presence" },
-            "buccofacial": { "$ref": "#/$defs/presence" }
+            "overall": {
+              "$ref": "#/$defs/presence"
+            },
+            "ideomotor": {
+              "$ref": "#/$defs/presence"
+            },
+            "ideational": {
+              "$ref": "#/$defs/presence"
+            },
+            "constructional": {
+              "$ref": "#/$defs/presence"
+            },
+            "dressing": {
+              "$ref": "#/$defs/presence"
+            },
+            "buccofacial": {
+              "$ref": "#/$defs/presence"
+            },
+            "ideomotor_limbs": {
+              "enum": [
+                "both",
+                "left_only",
+                "right_only"
+              ]
+            }
           }
         },
         "visuospatial": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "perception": { "$ref": "#/$defs/severity" },
-            "topographic": { "$ref": "#/$defs/severity" },
-            "simultanagnosia": { "$ref": "#/$defs/presence" }
+            "overall": {
+              "$ref": "#/$defs/intact"
+            },
+            "perception": {
+              "$ref": "#/$defs/severity"
+            },
+            "topographic": {
+              "$ref": "#/$defs/severity"
+            },
+            "object_agnosia": {
+              "$ref": "#/$defs/presence"
+            },
+            "prosopagnosia": {
+              "$ref": "#/$defs/presence"
+            },
+            "simultanagnosia": {
+              "$ref": "#/$defs/presence"
+            },
+            "optic_ataxia": {
+              "$ref": "#/$defs/presence"
+            },
+            "ocular_apraxia": {
+              "$ref": "#/$defs/presence"
+            }
           }
         },
         "language": {

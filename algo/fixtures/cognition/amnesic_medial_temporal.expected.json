@@ -6,7 +6,7 @@
     "version": "0.4.0",
     "ruleset_version": "0.5.0"
   },
-  "status": "undetermined",
+  "status": "low_confidence",
   "derived_signs": [],
   "hypotheses": [
     {
@@ -17,18 +17,18 @@
       "side": "bilateral",
       "structure": {
         "atlas_id": "sub.l.hippocampus",
-        "label": "lóbulo temporal medial o circuito de Papez (hipocampo, tálamo)"
+        "label": "lóbulo temporal medial bilateral y circuito de Papez (hipocampo, parahipocampo, entorrinal, tálamo)"
       },
       "compatibility": "most",
       "specificity": "coarse",
       "syndrome": null,
       "vascular_territory": null,
-      "lesion_pattern": "focal",
+      "lesion_pattern": "network",
       "lesion_type": "unspecified",
-      "score": 2,
+      "score": 3,
       "prior": 0,
       "score_breakdown": {
-        "explained": 2,
+        "explained": 3,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
@@ -36,8 +36,9 @@
         "discriminators": 0
       },
       "discriminators": [],
-      "confidence": 0.43,
+      "confidence": 0.5,
       "explains": [
+        "/mental_status/memory/overall",
         "/mental_status/memory/short_term",
         "/mental_status/memory/long_term"
       ],
@@ -49,7 +50,7 @@
         "S4"
       ],
       "rule_ids": [
-        "LOC-CRS-043",
+        "COG-MEM-MTL",
         "RNK-PARS-001"
       ]
     },
@@ -67,10 +68,10 @@
       "vascular_territory": null,
       "lesion_pattern": "diffuse",
       "lesion_type": "unspecified",
-      "score": 2,
+      "score": 3,
       "prior": -0.8,
       "score_breakdown": {
-        "explained": 2,
+        "explained": 3,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
@@ -78,8 +79,9 @@
         "discriminators": 0
       },
       "discriminators": [],
-      "confidence": 0.15,
+      "confidence": 0.21,
       "explains": [
+        "/mental_status/memory/overall",
         "/mental_status/memory/short_term",
         "/mental_status/memory/long_term"
       ],
@@ -102,14 +104,15 @@
       "stage": "normalize",
       "template_id": "nrm.side.001",
       "params": {
-        "n_abnormal": 2,
+        "n_abnormal": 3,
         "n_head": 0,
         "n_L": 0,
         "n_R": 0,
-        "n_global": 2
+        "n_global": 3
       },
       "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
       "supporting_findings": [
+        "/mental_status/memory/overall",
         "/mental_status/memory/short_term",
         "/mental_status/memory/long_term"
       ],
@@ -120,17 +123,17 @@
     {
       "id": "S2",
       "stage": "localize",
-      "template_id": "loc.crs.043",
+      "template_id": "cog.mem.mtl",
       "params": {
         "lesion_side": "bilateral"
       },
-      "text": "Hallazgo poco específico (memoria a corto o largo plazo) → nivel más concreto que permite la exploración: lóbulo temporal medial o circuito de Papez (hipocampo, tálamo).",
+      "text": "Patrón de memoria → lóbulo temporal medial bilateral y circuito de Papez (hipocampo, parahipocampo, entorrinal, tálamo).",
       "supporting_findings": [
         "/mental_status/memory/short_term",
         "/mental_status/memory/long_term"
       ],
       "rule_ids": [
-        "LOC-CRS-043"
+        "COG-MEM-MTL"
       ],
       "supporting_steps": []
     },
@@ -143,6 +146,7 @@
       },
       "text": "Hallazgo poco específico (estado mental, liberación frontal o signos meníngeos) → nivel más concreto que permite la exploración: afectación cerebral difusa o bihemisférica (no localiza una lesión focal).",
       "supporting_findings": [
+        "/mental_status/memory/overall",
         "/mental_status/memory/short_term",
         "/mental_status/memory/long_term"
       ],
@@ -156,7 +160,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-CRS-043:2:0:0.43,LOC-CRS-042:2:-0.8:0.15"
+        "ranking": "COG-MEM-MTL:3:0:0.5,LOC-CRS-042:3:-0.8:0.21"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
@@ -178,33 +182,65 @@
         "atlas_id": "sub.l.hippocampus",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.43,
+        "confidence": 0.5,
         "hypothesis": "h1",
-        "label": "lóbulo temporal medial o circuito de Papez (hipocampo, tálamo)"
+        "label": "lóbulo temporal medial bilateral y circuito de Papez (hipocampo, parahipocampo, entorrinal, tálamo)"
       },
       {
         "atlas_id": "sub.r.hippocampus",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.43,
+        "confidence": 0.5,
         "hypothesis": "h1",
-        "label": "lóbulo temporal medial o circuito de Papez (hipocampo, tálamo)"
+        "label": "lóbulo temporal medial bilateral y circuito de Papez (hipocampo, parahipocampo, entorrinal, tálamo)"
+      },
+      {
+        "atlas_id": "ctx.l.parahippocampal",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "lóbulo temporal medial bilateral y circuito de Papez (hipocampo, parahipocampo, entorrinal, tálamo)"
+      },
+      {
+        "atlas_id": "ctx.r.parahippocampal",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "lóbulo temporal medial bilateral y circuito de Papez (hipocampo, parahipocampo, entorrinal, tálamo)"
+      },
+      {
+        "atlas_id": "ctx.l.entorhinal",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "lóbulo temporal medial bilateral y circuito de Papez (hipocampo, parahipocampo, entorrinal, tálamo)"
+      },
+      {
+        "atlas_id": "ctx.r.entorhinal",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "lóbulo temporal medial bilateral y circuito de Papez (hipocampo, parahipocampo, entorrinal, tálamo)"
       },
       {
         "atlas_id": "sub.l.thalamus",
-        "role": "lesion",
+        "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.43,
+        "confidence": 0.5,
         "hypothesis": "h1",
-        "label": "lóbulo temporal medial o circuito de Papez (hipocampo, tálamo)"
+        "label": "lóbulo temporal medial bilateral y circuito de Papez (hipocampo, parahipocampo, entorrinal, tálamo)"
       },
       {
         "atlas_id": "sub.r.thalamus",
-        "role": "lesion",
+        "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.43,
+        "confidence": 0.5,
         "hypothesis": "h1",
-        "label": "lóbulo temporal medial o circuito de Papez (hipocampo, tálamo)"
+        "label": "lóbulo temporal medial bilateral y circuito de Papez (hipocampo, parahipocampo, entorrinal, tálamo)"
       }
     ],
     "camera_hint": {
@@ -219,16 +255,13 @@
       "code": "COARSE_LOCALIZATION_ONLY",
       "text": "Hallazgos poco específicos: solo se puede localizar de forma aproximada; la incertidumbre es alta.",
       "pointers": [
+        "/mental_status/memory/overall",
         "/mental_status/memory/short_term",
         "/mental_status/memory/long_term"
       ]
-    },
-    {
-      "code": "UNDETERMINED",
-      "text": "No lo sé: con estos hallazgos ninguna localización es claramente más probable (la mejor alcanza 43 %; 43 % corresponde a localizaciones no modeladas o a falta de datos). Conviene completar la exploración."
     }
   ],
-  "unknown_mass": 0.43,
+  "unknown_mass": 0.29,
   "summary": {
     "confident": null,
     "most_likely": null,
@@ -237,19 +270,19 @@
         "scope": "system",
         "code": "cns",
         "label": "sistema nervioso central",
-        "probability": 0.43
+        "probability": 0.62
       },
       {
         "scope": "level",
         "code": "cortex",
         "label": "corteza cerebral",
-        "probability": 0.43
+        "probability": 0.62
       },
       {
         "scope": "side",
         "code": "cortex.bilateral",
         "label": "corteza cerebral bilateral",
-        "probability": 0.43
+        "probability": 0.62
       }
     ]
   }

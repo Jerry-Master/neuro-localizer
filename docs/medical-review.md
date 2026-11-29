@@ -947,25 +947,63 @@ Vías revisables en `viewer3d/src/viewer/anatomy.ts` (`pathwayOf`): corticoespin
 
 Todo lo de esta sección lo ha redactado el equipo de desarrollo con ayuda de IA. Ninguna regla está revisada. Cada regla lleva `validation: "pending"` y confianza máxima 0,5.
 
-### 1. Ítems nuevos (escala única normal / leve / moderada / grave)
-- Atención (antes solo normal/alterada), memoria inmediata, a corto y a largo plazo.
-- Funciones ejecutivas: planificación, abstracción, juicio, fluencia fonética, inhibición (go/no-go), flexibilidad (secuencias de Luria); abulia/apatía (presente/ausente).
-- Praxias: ideomotora, ideatoria, constructiva, del vestir, bucofacial (presente/ausente). Desaparece la fila única «apraxia».
-- Visuoespacial: percepción/juicio visuoespacial, orientación topográfica (gravedad); simultanagnosia (presente/ausente).
+Modelos de referencia: Sohlberg & Mateer 1987/2001 (niveles de atención); Posner & Petersen 1990 y Petersen & Posner 2012 (redes de alerta, orientación y control ejecutivo); Corbetta & Shulman 2002 (sistemas dorsal y ventral de atención); Baddeley 2000 (memoria de trabajo y búfer episódico).
+
+### 1. Estructura: dominio = padre binario + desglose opcional
+Cada dominio tiene una hoja `overall` (normal / leve / moderada / grave; presente/ausente en praxias). Quien no quiera detallar rellena solo el padre. Las hijas aparecen sangradas si el padre está alterado. Solo el padre alterado → regla de dominio genérica (la menos específica). Hijas alteradas → regla de red o subsistema. Toda regla de un dominio explica también `overall`.
+- Atención: alerta, focalizada, sostenida, selectiva, alternante, dividida.
+- Memoria: inmediata, de trabajo, corto plazo (recuerdo diferido), largo plazo (remota), semántica, procedimental; descriptores «con claves mejora / no mejora» y «material verbal / visual / ambos».
+- Ejecutivas: planificación, abstracción, juicio, fluencia fonémica, inhibición, flexibilidad; abulia.
+- Praxias: ideomotora (con descriptor de extremidades), ideatoria, constructiva, del vestir, bucofacial.
+- Visuoespacial: percepción, topográfica, agnosia de objetos, prosopagnosia, simultanagnosia, ataxia óptica, apraxia ocular.
 - Puntos a revisar: ¿bastan cuatro grados?; ¿«leve» como evidencia débil (peso 0,5, igual que MRC 4+/5−) es razonable?; ¿qué prueba de cabecera define cada grado?
 
-### 2. Reglas gruesas nuevas (`algo/src/rules-coarse.ts`)
-| Regla | Hallazgos | Localización | Lado | Puntos a revisar |
-|---|---|---|---|---|
-| LOC-CRS-043 | memoria a corto o largo plazo | lóbulo temporal medial / circuito de Papez (hipocampo, tálamo) | bilateral | ¿exigir déficit bilateral?; ¿diencéfalo (Korsakoff) o fórnix? |
-| LOC-CRS-044 | ejecutivas (salvo abulia) | corteza prefrontal dorsolateral u orbitofrontal | bilateral | ¿separar dorsolateral de orbitofrontal?; los déficits ejecutivos también aparecen en lesiones subcorticales |
-| LOC-CRS-045 | abulia / apatía | frontal medial / cíngulo anterior | bilateral | ¿incluir estriado o globo pálido? |
-| LOC-CRS-046 | visuoespacial, apraxia del vestir | parietal no dominante | no dominante | el lado se deduce del hemisferio dominante para el lenguaje (zurdos) |
-| LOC-CRS-047 | apraxia bucofacial | opérculo frontal / ínsula | dominante | ¿lateralidad real?; puede asociarse a afasia de Broca |
-| LOC-CRS-048 | apraxia constructiva | parietal | bilateral | cualquier hemisferio; más grave si es el derecho |
+### 2. Reglas de dominio genéricas (`algo/src/rules-coarse.ts`)
+| Regla | Hallazgos | Localización | Lado |
+|---|---|---|---|
+| LOC-CRS-040 | lenguaje, `praxis/overall` | hemisferio dominante | dominante |
+| LOC-CRS-042 | atención o memoria inmediata sola, o cualquier estado mental | afectación difusa o confusional (correcto en delirium) | bilateral |
+| LOC-CRS-043 | `memory/overall` solo (prior -0,3) | lóbulo temporal medial / Papez | bilateral |
+| LOC-CRS-044 | `executive/overall` solo | prefrontal | bilateral |
+| LOC-CRS-045 | abulia | frontal medial / cíngulo anterior | bilateral |
+| LOC-CRS-046 | `visuospatial/overall`, percepción, apraxia del vestir | parietal no dominante | no dominante |
+| LOC-CRS-047 | apraxia bucofacial | opérculo frontal / ínsula | dominante |
+| LOC-CRS-048 | apraxia constructiva | parietal | bilateral |
 
-`LOC-CRS-040` usa ahora apraxia ideomotora e ideatoria (hemisferio dominante). Atención y memoria inmediata no localizan: siguen en `LOC-CRS-042` (difuso), lo que se considera clínicamente correcto; a revisar.
+### 3. Reglas de red y subsistema (`algo/src/rules-cognition.ts`)
+Todas con `lesion_pattern: "network"`; la estructura principal se marca `lesion` y el resto de nodos `candidate`.
+| Regla | Condición | Red o estructura | Lado |
+|---|---|---|---|
+| COG-ATT-ALERT | alerta, focalizada o sostenida | red de alerta: formación reticular mesencéfalo+puente, locus coeruleus, tálamo, frontal medio e inferiorparietal derechos | bilateral (lateralizada a la derecha) |
+| COG-ATT-ORIENT | selectiva | red de orientación: parietal superior, FEF, supramarginal derecho, colículo superior, pulvinar | bilateral |
+| COG-ATT-EXEC | alternante o dividida | control ejecutivo: cíngulo anterior, prefrontal, caudado | bilateral |
+| COG-MEM-MTL | corto/largo plazo; reconocimiento no mejora; material ambos/vacío | hipocampo, parahipocampo, entorrinal, tálamo (Papez) | bilateral |
+| COG-MEM-MTL-VERBAL / -VISUAL | igual, material verbal / visual | lóbulo temporal medial dominante / no dominante | dominante / no dominante |
+| COG-MEM-RETR | corto/largo plazo y reconocimiento mejora | circuito frontal-subcortical: prefrontal, caudado, tálamo | bilateral |
+| COG-MEM-WORK | de trabajo (explica también inmediata) | prefrontal dorsolateral | bilateral |
+| COG-MEM-SEM | semántica | polo temporal y temporal inferior | bilateral (izquierdo predominante) |
+| COG-MEM-PROC | procedimental | caudado, putamen, cerebelo | bilateral |
+| COG-EXE-DLPFC | planificación, abstracción, flexibilidad, fluencia fonémica | prefrontal dorsolateral + caudado | bilateral |
+| COG-EXE-OFC | juicio, inhibición | orbitofrontal + caudado | bilateral |
+| COG-PRX-LIMB | ideomotora o ideatoria (salvo patrón calloso) | supramarginal, parietal inferior, premotor dominantes | dominante |
+| COG-PRX-CALLOSAL | ideomotora solo en la mano no dominante, sin ideatoria | cuerpo calloso | línea media |
+| COG-VIS-TOPO | topográfica | parahipocampo, retroesplenial, precúneo | no dominante |
+| COG-VIS-VENTRAL | agnosia de objetos, prosopagnosia | fusiforme, lingual, occipital lateral | bilateral |
+| COG-VIS-BALINT | simultanagnosia, ataxia óptica, apraxia ocular | parietal superior, precúneo, occipital lateral | bilateral |
 
-### 3. Casos
-4 casos sintéticos en `algo/fixtures/cognition/` (amnésico, disejecutivo, parietal derecho, atención aislada). Revisar caso a caso.
+### 4. Dudas abiertas para neuropsicología
+- Alerta: ¿lateralizar de verdad a la derecha (hoy solo los nodos corticales son derechos y el lado es bilateral)? ¿Separar alerta tónica (tronco, tálamo) de sostenida (frontoparietal derecho)?
+- Atención focalizada: ¿pertenece a la alerta o es un nivel previo sin red propia?
+- Orientación: ¿el sistema dorsal es bilateral y la unión temporoparietal solo derecha? ¿Pulvinar y colículo superior son demasiado finos para esta herramienta?
+- Alternante y dividida: ¿van las dos con el cíngulo anterior o conviene separarlas (alternante prefrontal dorsolateral, dividida cingulo-frontal)?
+- Memoria MTL: ¿exigir déficit bilateral?; ¿incluir diencéfalo (Korsakoff) y fórnix? ¿Basta «reconocimiento mejora» para pasar al circuito frontal-subcortical? ¿La memoria verbal/visual lateraliza igual en zurdos?
+- Memoria de trabajo: ¿mantener solo prefrontal dorsolateral, sin parietal posterior?
+- Semántica: ¿lado izquierdo predominante pero con regla bilateral es aceptable?
+- Procedimental: ¿cerebelo y estriado juntos en una sola regla?
+- Ejecutivas: ¿planificación y flexibilidad son solo dorsolaterales? ¿El caudado como nodo candidato es razonable?
+- Praxias: ¿«solo mano izquierda» en diestro basta para calosa, o hay que excluir lesión del hemisferio dominante y exigir además comprensión conservada? ¿Premotor (caudal middle frontal) como candidato?
+- Visuoespacial: ¿topográfica no dominante (retroesplenial/parahipocampo) o bilateral? Prosopagnosia: ¿lateralizar al fusiforme derecho? Bálint: ¿marcar parieto-occipital superior solo?
+
+### 5. Casos
+16 casos sintéticos en `algo/fixtures/cognition/` (uno por regla de red más abulia, atención aislada y parietal derecho con negligencia y vestido). Revisar caso a caso.
 

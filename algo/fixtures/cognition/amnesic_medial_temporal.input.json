@@ -14,11 +14,15 @@
   },
   "mental_status": {
     "consciousness": "alert",
-    "attention": "intact",
+    "attention": {
+      "overall": "intact"
+    },
     "memory": {
+      "overall": "impaired",
       "immediate": "intact",
       "short_term": "severe",
-      "long_term": "severe"
+      "long_term": "severe",
+      "recognition": "no_improvement"
     },
     "language": {
       "aphasia_type": "none"

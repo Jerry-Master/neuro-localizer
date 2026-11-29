@@ -14,6 +14,8 @@
   },
   "mental_status": {
     "consciousness": "alert",
-    "attention": "severe"
+    "attention": {
+      "overall": "impaired"
+    }
   }
 }
