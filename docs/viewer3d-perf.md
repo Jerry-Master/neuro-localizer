@@ -23,7 +23,7 @@ Segunda pasada (17:10 hora de Madrid, UTC+1), con la capa de vasos y las capas d
 | **Combinada: corteza + territorios + vasos + tronco + médula, LOD bajo** | 1038 | 8,2 | 5,5 | 1,65 | 118 | 143 145 | 8 | 2375 |
 | ACM, LOD alto, **DPR 1** (control de coste de relleno) | 1022 | 8,5 | 6,0 | 1,08 | 114 | 204 824 | 3 | 2517 |
 
-Uso: `node pipeline/perf.mjs http://127.0.0.1:4173/neuro-localizer/` (el build de producción usa la base de GitHub Pages `/neuro-localizer/`). El caso «Combinada» usa `public/demo/perf-combinada.json` (solo para medir, no es un caso clínico).
+Uso: `node pipeline/perf.mjs http://127.0.0.1:4173/` (el build de producción usa la base `/` del dominio https://neurospot.es/). El caso «Combinada» usa `public/demo/perf-combinada.json` (solo para medir, no es un caso clínico).
 
 ## Lectura
 - **CPU:** el envío de un frame cuesta unos 1 ms incluso con la CPU 4x más lenta (p95 menor de 3 ms). Con 2–3 draw calls y sin bucle continuo (`frameloop="demand"`), la CPU no limita: cabe de sobra en 16,6 ms (60 FPS).

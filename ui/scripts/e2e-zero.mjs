@@ -1,8 +1,8 @@
 // E2E (production preview, 390×844): 0 abnormal findings → «Pendiente de explorar»; a tap opens that section.
-// Usage: BASE=http://localhost:4182/neuro-localizer/ node scripts/e2e-zero.mjs  (also writes ux-result-insufficient.png)
+// Usage: BASE=http://localhost:4182/ node scripts/e2e-zero.mjs  (also writes ux-result-insufficient.png)
 import fs from 'node:fs'
 import { chromium } from 'playwright-core'
-const BASE = (process.env.BASE ?? 'http://127.0.0.1:4174/neuro-localizer/').replace(/\/?$/, '/')
+const BASE = (process.env.BASE ?? 'http://127.0.0.1:4174/').replace(/\/?$/, '/')
 const OUT = new URL('../../docs/screenshots-ui/', import.meta.url).pathname
 const exe = process.env.CHROME ?? ['/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => fs.existsSync(p))
 const browser = await chromium.launch({ executablePath: exe, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })

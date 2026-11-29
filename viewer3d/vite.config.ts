@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-export default defineConfig(({ mode }) => ({
+// Relative base: one build serves https://neurospot.es/ and https://jerry-master.github.io/neuro-localizer/. BASE_PATH overrides it.
+export default defineConfig(() => ({
   plugins: [react()],
-  base: mode === 'production' ? '/neuro-localizer/' : '/',
+  base: process.env.BASE_PATH ?? './',
 }))

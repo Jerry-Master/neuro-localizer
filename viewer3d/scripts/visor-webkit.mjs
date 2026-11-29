@@ -1,7 +1,7 @@
 // Prueba en WebKit (iPhone 15, táctil) de la salida de #/visor: tap en Cerrar, Reducir, Recentrar y botón atrás.
 // Uso: (cd ../ui && npm run build && npx vite preview --port 4182 &)  node scripts/visor-webkit.mjs [baseUrl]
 import { webkit, devices } from '../../ui/node_modules/playwright-core/index.mjs'
-const base = process.argv[2] ?? 'http://localhost:4182/neuro-localizer/'
+const base = process.argv[2] ?? 'http://localhost:4182/'
 const out = new URL('../screenshots-review/', import.meta.url).pathname
 const browser = await webkit.launch()
 let fails = 0

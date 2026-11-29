@@ -2,7 +2,7 @@
 // Uso: (cd ../ui && npm run build && npx vite preview --port 4182 &)  node scripts/visor-shots.mjs [baseUrl]
 import { chromium } from 'playwright-core'
 import fs from 'node:fs'
-const base = process.argv[2] ?? 'http://localhost:4182/neuro-localizer/'
+const base = process.argv[2] ?? 'http://localhost:4182/'
 const out = new URL('../screenshots-review/', import.meta.url).pathname
 const exe = process.env.CHROME ?? ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(p => fs.existsSync(p))
 const browser = await chromium.launch({ executablePath: exe, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })

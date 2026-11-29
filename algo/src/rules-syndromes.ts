@@ -63,7 +63,7 @@ export const SYNDROME_RULES: LocRule[] = [
       explains: ["/motor/tone/**", "/gait/**", "/speech/*", "/coordination/rapid_alternating/*", "/reflexes/frontal_release/glabellar", "/cranial_nerves/eom/vertical_gaze_palsy"],
       contradicts: [{ when: fn("weakIn", { side: "S" }), kind: "incompatible" }, { when: fn("sensoryDeficit", { side: "S" }), kind: "incompatible" }],
       highlight: [{ atlas_id: "bs.midbrain.{s}.substantia_nigra", role: "lesion" }, { atlas_id: "sub.{s}.putamen", role: "lesion" }, { atlas_id: "sub.{s}.caudate", role: "pathway", order: 1 },
-        { atlas_id: "sub.{s}.globus_pallidus", role: "pathway", order: 2 }],
+        { atlas_id: "sub.{s}.globus_pallidus", role: "pathway", order: 2 }, { atlas_id: "sub.{s}.subthalamic_nucleus", role: "pathway", order: 3 }],
       camera: { focus: "sub.{s}.putamen", view: "superior" }, layers: ["subcortical", "brainstem"],
       suggest: [{ pointer: "/cranial_nerves/eom/vertical_gaze_palsy", es: "Mirada vertical: su paresia orienta a parkinsonismo atípico (PSP).", en: "Vertical gaze: palsy points to atypical parkinsonism (PSP)." }] }),
 

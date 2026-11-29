@@ -1,5 +1,5 @@
 // Capturas de revisión (Chromium headless, WebGL por SwiftShader). Requiere `npm run preview` en :4173.
-// Uso: node pipeline/screenshots.mjs [baseUrl]  (por defecto http://127.0.0.1:4173/neuro-localizer/; CHROME=ruta para forzar el navegador)
+// Uso: node pipeline/screenshots.mjs [baseUrl]  (por defecto http://127.0.0.1:4173/; CHROME=ruta para forzar el navegador)
 import { launch, DEFAULT_BASE, withDebug } from './browser.mjs'
 import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'

@@ -79,11 +79,11 @@ describe('3D anatomy helpers', () => {
     expect(ant.side).toBe('l'); expect(ant.ids).toContain('ctx.l.precentral'); expect(ant.ids.some((x) => /\.r\./.test(x))).toBe(false)
     // lateral CST: cortex → capsule → brainstem (rostral to caudal) → opposite cord
     const cst = pathwayOf('ctx.r.precentral', ids)!
-    expect(pathStations(cst.ids).map((s) => s.key)).toEqual(['ctx.r.precentral', 'wm.r.corona_radiata', 'wm.r.internal_capsule_posterior_limb', 'bs.*.r.corticospinal_tract', 'sc.*.l.lateral_corticospinal'])
-    expect(cst.ids.filter((x) => x.startsWith('bs.'))).toEqual(['bs.midbrain.r.corticospinal_tract', 'bs.pons.r.corticospinal_tract', 'bs.medulla.r.corticospinal_tract'])
+    expect(pathStations(cst.ids).map((s) => s.key)).toEqual(['ctx.r.precentral', 'wm.r.corona_radiata', 'wm.r.internal_capsule_posterior_limb', 'bs.*.r.corticospinal_tract', 'bs.medulla.m.pyramidal_decussation', 'sc.*.l.lateral_corticospinal'])
+    expect(cst.ids.filter((x) => x.startsWith('bs.'))).toEqual(['bs.midbrain.r.corticospinal_tract', 'bs.pons.r.corticospinal_tract', 'bs.medulla.r.corticospinal_tract', 'bs.medulla.m.pyramidal_decussation'])
     // dorsal columns: one series of both fasciculi (same side as the body), then crossed lemniscus → thalamus → cortex
     const dc = pathwayOf('sc.c5.l.fasciculus_gracilis', ids)!
-    expect(dc.side).toBe('r'); expect(pathStations(dc.ids).map((s) => s.key)).toEqual(['sc.*.l.dorsal_columns', 'bs.*.r.medial_lemniscus', 'sub.r.thalamus', 'ctx.r.postcentral'])
+    expect(dc.side).toBe('r'); expect(pathStations(dc.ids).map((s) => s.key)).toEqual(['sc.*.l.dorsal_columns', 'bs.medulla.l.dorsal_column_nuclei', 'bs.medulla.m.medial_lemniscus_decussation', 'bs.*.r.medial_lemniscus', 'sub.r.vpl', 'ctx.r.postcentral'])
     // spinothalamic already crossed in the cord
     expect(pathwayOf('sc.t2.r.lateral_spinothalamic', ids)!.ids).toContain('ctx.r.postcentral')
     // horizontal gaze: VI nucleus → opposite MLF → opposite III nucleus (an MLF lesion = INO)
@@ -93,6 +93,14 @@ describe('3D anatomy helpers', () => {
     expect(pathwayOf('wm.l.optic_tract', ids)!.ids.some((x) => /^(wm|sub|ctx)\.r\./.test(x))).toBe(false)
     expect(pathwayOf('cn.2.m.chiasm', ids)!.line).toBe(false)
     expect(pathwayOf('bs.midbrain.l.red_nucleus', ids)!.ids).toContain('sc.c5.r.rubrospinal')
+    // 0.4.3 geometry: trigeminal (spinal tract/nucleus of the face side → crossed ventral trigeminothalamic → VPM),
+    // oculosympathetic (uncrossed, down to the IML at T1–T2) and corticobulbar (genu → brainstem)
+    const tg = pathwayOf('bs.medulla.l.spinal_trigeminal_nucleus', ids)!
+    expect(tg.side).toBe('r'); expect(pathStations(tg.ids).map((s) => s.key)).toEqual(['cn.5.l.nerve', 'bs.pons.l.trigeminal_principal_sensory_nucleus', 'bs.*.l.spinal_trigeminal_tract', 'bs.medulla.l.spinal_trigeminal_nucleus', 'bs.*.r.ventral_trigeminothalamic_tract', 'sub.r.vpm', 'ctx.r.postcentral'])
+    const sy = pathwayOf('bs.medulla.r.descending_sympathetic', ids)!
+    expect(sy.key).toBe('sympathetic'); expect(sy.ids).toEqual(['bs.midbrain.r.descending_sympathetic', 'bs.pons.r.descending_sympathetic', 'bs.medulla.r.descending_sympathetic', 'sc.t1.r.intermediolateral_column', 'sc.t2.r.intermediolateral_column'])
+    expect(pathwayOf('bs.pons.l.corticobulbar_tract', ids)!.ids).toEqual(['ctx.l.precentral', 'wm.l.internal_capsule_genu', 'bs.midbrain.l.corticobulbar_tract', 'bs.pons.l.corticobulbar_tract', 'bs.medulla.l.corticobulbar_tract'])
+    for (const id of ['bs.pons.l.locus_coeruleus', 'sub.r.subthalamic_nucleus', 'sub.l.medial_geniculate', 'bs.medulla.m.area_postrema', 'sc.t3.l.intermediolateral_column']) expect(ids).toContain(id)
   })
   it('schematic flags, explode groups and clinical blurbs', () => {
     expect(isSchematic('pns.brachial.l.median')).toBe(true)

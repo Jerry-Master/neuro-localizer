@@ -1,6 +1,6 @@
 {
   "schema_version": "0.4.0",
-  "registry_version": "0.4.2-draft",
+  "registry_version": "0.4.3-draft",
   "exam_id": "ex-parkinsonism-right",
   "engine": {
     "version": "0.4.0",
@@ -156,7 +156,7 @@
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.4.2-draft",
+    "registry_version": "0.4.3-draft",
     "case_id": "ex-parkinsonism-right",
     "regions": [
       {
@@ -186,6 +186,12 @@
         "role": "pathway",
         "hypothesis": "h1",
         "order": 2
+      },
+      {
+        "atlas_id": "sub.l.subthalamic_nucleus",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 3
       }
     ],
     "camera_hint": {

@@ -6,7 +6,7 @@ Prototipo que localiza lesiones neurológicas a partir del examen neurológico (
 
 © 2026 José Pérez Cano. Licencia [PolyForm Strict 1.0.0](LICENSE.md): solo uso no comercial, sin redistribución ni modificaciones. Cualquier uso comercial requiere una licencia de pago. Ver [`NOTICE.md`](NOTICE.md).
 
-Demo: https://jerry-master.github.io/neuro-localizer/
+Demo: https://neurospot.es/ (también https://jerry-master.github.io/neuro-localizer/ mientras se propaga el DNS)
 
 ## v3 (rama `v3-production`): qué hay de nuevo
 
@@ -62,7 +62,7 @@ Detalles en `docs/viewer3d-pipeline.md`. Fuentes y licencias en `docs/asset-sour
 
 ## Publicación
 
-El repositorio es https://github.com/Jerry-Master/neuro-localizer (rama `main`). Un push a `main` lanza GitHub Actions, construye el visor y lo publica en GitHub Pages: https://jerry-master.github.io/neuro-localizer/
+El repositorio es https://github.com/Jerry-Master/neuro-localizer (rama `main`). Un push a `main` lanza GitHub Actions, construye el visor y lo publica en GitHub Pages con el dominio propio https://neurospot.es/ (CNAME en el artefacto; el dominio se configura en Settings → Pages)
 
 ## Licencia
 

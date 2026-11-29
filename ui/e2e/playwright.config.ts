@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 // E2E user-journey suite (real taps on emulated phones, mouse on desktop) against `vite preview` of a production build
-// (base /neuro-localizer/). One command does everything (build + server + 3 projects): `npm run e2e` (see e2e/README.md).
+// (base /, as on https://neurospot.es/). One command does everything (build + server + 3 projects): `npm run e2e` (see e2e/README.md).
 //   Only one project:  npm run e2e -- --project=webkit-iphone15
 // Local Linux boxes missing WebKit system libs: point PW_WEBKIT_LD_LIBRARY_PATH at a dir with them (CI uses --with-deps).
 // Chromium: no forced GL flags. Headless Chromium already falls back to software WebGL without a GPU, and forcing
@@ -36,7 +36,7 @@ export default defineConfig({
     ['json', { outputFile: REPORT_DIR + '/results.json' }],
   ],
   use: {
-    baseURL: `http://127.0.0.1:${PORT}/neuro-localizer/`,
+    baseURL: `http://127.0.0.1:${PORT}/`,
     locale: 'es-ES',
     timezoneId: 'Europe/Madrid',
     actionTimeout: 15_000,
@@ -45,7 +45,7 @@ export default defineConfig({
   webServer: {
     command: `${BUILD}npx vite preview --host 127.0.0.1 --port ${PORT} --strictPort --bypass-lock --outDir ${OUTDIR}`,
     cwd: '..',
-    url: `http://127.0.0.1:${PORT}/neuro-localizer/`,
+    url: `http://127.0.0.1:${PORT}/`,
     // Never reuse a server already on the port: it may serve another checkout/build (parallel QA runs share the box).
     reuseExistingServer: false,
     timeout: 180_000,   // includes the build

@@ -9,8 +9,15 @@ Esquemáticas (fidelity: schematic en el registro; tubos entre referencias anat�
   - radiación óptica (asa de Meyer + fibras parietales): CGL -> labios inferior/superior de la cisura calcarina (Desikan)
   - tracto olfatorio: bajo el giro recto (orbitofrontal medial de Desikan)
   - corona radiada: techo de la cápsula interna -> precentral;  núcleo dentado: elipsoide en el hemisferio cerebeloso
+Registro 0.4.3: el ICP afín BP3D -> fsaverage encaja la superficie cortical pero dejaba las estructuras profundas
+~15–20 mm bajas respecto a MNI (tálamo z −11 en vez de +6; cerebelo −56 en vez de −34). Se añade un segundo afín
+(ICP simétrico por estructura) contra las etiquetas del Allen Human Reference Atlas 2020 (ICBM 2009b -> MNI305, el mismo
+espacio que el tronco): tálamo, caudado, putamen, pálido, cuerpo calloso y cerebelo. Error medio residual ≈1.4–4.8 mm.
+Núcleos talámicos y subtálamo de Allen (atlas): VPL, VPM, geniculado medial, núcleo subtalámico (hemisferio izq. reflejado).
 -> out/deep.raw.glb (_REGION). Uso: RAW_DIR=../atlas python3 pipeline/build_deep.py"""
 import json, pathlib, numpy as np, nibabel as nb
+from scipy import ndimage as ndi
+from scipy.spatial import cKDTree
 from glb_lib import normals, write_glb
 from paths import raw_dir, OUT
 from build_vessels import obj, bp_to_ras, align
@@ -26,6 +33,62 @@ EL = {  # region -> BodyParts3D element files (isa tree)
 }
 CAPSULE = {"l": "FJ1750", "r": "FJ1751"}
 CEREBELLUM = {"l": "FJ1781", "r": "FJ1830"}   # BP3D +x = izquierda: FJ1781 está a la izquierda
+
+ALLEN_PAIRS = [("THM", {"l": ["FJ1782"], "r": ["FJ1827"]}), ("Ca", {"l": ["FJ1754"], "r": ["FJ1802"]}),
+               ("Pu", {"l": ["FJ1776"], "r": ["FJ1823"]}), ("GP", {"l": ["FJ1757"], "r": ["FJ1805"]}),
+               ("cc", {"m": ["FJ1742"]}), ("CB", {"l": ["FJ1781"], "r": ["FJ1830"]})]
+ALLEN_NUCLEI = {"VPL": "sub.{s}.vpl", "VPM": "sub.{s}.vpm", "MG": "sub.{s}.medial_geniculate", "STH": "sub.{s}.subthalamic_nucleus"}
+# FreeSurfer: MNI305 -> MNI152 (su inversa lleva Allen/ICBM al espacio de la corteza), como en build_brainstem.py
+M152_305 = np.linalg.inv(np.array([[1.0022, 0.0071, -0.0177, 0.0528], [-0.0146, 0.9990, 0.0027, -1.5519],
+                                   [0.0129, 0.0094, 1.0027, -1.2012], [0, 0, 0, 1]]))
+
+class Allen:
+    def __init__(self):
+        im = nb.load(RAW / "bs_sc" / "allen_annotation.nii.gz"); self.a = im.affine; self.d = np.asarray(im.dataobj)
+        self.S = json.load(open(RAW / "bs_sc" / "allen_structures.json"))["msg"]; self.st = {s["acronym"]: s["id"] for s in self.S}
+    def mask(self, acr, tree=True):
+        sid = self.st[acr]
+        return np.isin(self.d, [s["id"] for s in self.S if f"/{sid}/" in s["structure_id_path"]]) if tree else self.d == sid
+    def to305(self, ijk):
+        x = (self.a[:3, :3] @ np.asarray(ijk, float).T).T + self.a[:3, 3]
+        return (M152_305 @ np.c_[x, np.ones(len(x))].T).T[:, :3]
+
+def refine_to_allen(A, al):
+    """Afín R (RAS fsaverage -> RAS MNI305 de Allen) por ICP simétrico estructura a estructura. Devuelve R @ A."""
+    src, dst = [], []
+    for acr, sides in ALLEN_PAIRS:
+        m = al.mask(acr); b = np.argwhere(m & ~ndi.binary_erosion(m))[::3]; x = al.to305(b); both = {"l": x, "r": x * [-1, 1, 1]}
+        for s, els in sides.items():
+            q = np.concatenate([ras(e, A)[0] for e in els])[::2]; t = np.vstack([both["l"], both["r"]]) if s == "m" else both[s]
+            if acr == "CB": q, t = q[::4], t[::6]
+            src.append(q); dst.append(t)
+    R = np.eye(4)
+    for _ in range(30):
+        P, Q = [], []
+        for q, t in zip(src, dst):
+            p = q @ R[:3, :3].T + R[:3, 3]
+            _, j = cKDTree(t).query(p); P.append(q); Q.append(t[j])
+            _, k = cKDTree(p).query(t); P.append(q[k]); Q.append(t)
+        M, *_ = np.linalg.lstsq(np.c_[np.vstack(P), np.ones(sum(len(p) for p in P))], np.vstack(Q), rcond=None); R[:3, :] = M.T
+    err = [cKDTree(t).query(q @ R[:3, :3].T + R[:3, 3])[0].mean() for q, t in zip(src, dst)]
+    print("afín profundas -> Allen: error medio por estructura (mm)", np.round(err, 1))
+    return R @ A
+
+def allen_nuclei(al):
+    """VPL/VPM/CGM/subtalámico de Allen (hemisferio izq. etiquetado; el der. por espejo x -> -x). RAS MNI305."""
+    from skimage import measure
+    import trimesh
+    out = []
+    for acr, tpl in ALLEN_NUCLEI.items():
+        m = al.mask(acr, tree=False).astype(np.float32)
+        idx = np.argwhere(m > 0); lo = np.maximum(idx.min(0) - 4, 0); hi = idx.max(0) + 5
+        sub = ndi.gaussian_filter(np.pad(m[lo[0]:hi[0], lo[1]:hi[1], lo[2]:hi[2]], 3), 1.2)
+        v, f, _, _ = measure.marching_cubes(sub, 0.5); v = al.to305(v - 3 + lo)
+        if np.linalg.det(al.a[:3, :3]) < 0: f = f[:, ::-1]
+        tm = trimesh.Trimesh(v, f, process=True); trimesh.smoothing.filter_taubin(tm, lamb=0.5, nu=-0.53, iterations=15)
+        v, f = np.asarray(tm.vertices), np.asarray(tm.faces)
+        out.append((tpl.format(s="l"), v, f)); out.append((tpl.format(s="r"), v * [-1, 1, 1], f[:, ::-1]))
+    return out
 
 def ras(e, A):
     v, f, _ = obj(e)
@@ -87,6 +150,9 @@ def cortex_landmarks():
 
 if __name__ == "__main__":
     A = align()
+    al = Allen() if (RAW / "bs_sc" / "allen_annotation.nii.gz").exists() else None
+    if al: A = refine_to_allen(A, al)
+    else: print("AVISO: sin Allen (RAW/bs_sc): capa profunda solo con el ICP cortical (estructuras ~15 mm bajas)")
     parts = []                                  # (region id, verts RAS, faces)
     for rid, els in EL.items():
         for e in els: parts.append((rid, *ras(e, A)))
@@ -138,6 +204,7 @@ if __name__ == "__main__":
         top = centroid[f"capsule_top.{lat}"]
         V, F = tube([top, top + (pin - top) * 0.5 + [sx * 3, 0, 0], pin], [5, 6, 4]); parts.append((f"wm.{lat}.corona_radiata", V, F))
 
+    if al: parts += allen_nuclei(al)
     ids, P, N, T, R, off = [], [], [], [], [], 0
     yup = lambda a: np.stack([a[:, 0], a[:, 2], -a[:, 1]], 1).astype(np.float32)
     for rid, q, f in parts:
@@ -147,6 +214,6 @@ if __name__ == "__main__":
         if rid not in ids: ids.append(rid)
         P.append(v); N.append(normals(v, ff)); T.append(ff + off); R.append(np.full(len(v), ids.index(rid), np.uint16)); off += len(v)
     m = dict(name="deep", pos=np.concatenate(P), nrm=np.concatenate(N), tri=np.concatenate(T).astype(np.uint32), region_attrs={"_REGION": (np.concatenate(R), ids)})
-    write_glb(OUT / "deep.raw.glb", [m], "deep", "BodyParts3D 4.0 (DBCLS), ICP afín a fsaverage + esquemas NeuroLoc (radiación óptica, tracto olfatorio, corona radiada, dentado)", color=(0.8, 0.72, 0.6, 1))
+    write_glb(OUT / "deep.raw.glb", [m], "deep", "BodyParts3D 4.0 (DBCLS), ICP afín a fsaverage + afín a Allen HRA 2020 (subcortical); VPL/VPM/CGM/STN de Allen HRA 2020 (CC BY 4.0) + esquemas NeuroLoc (radiación óptica, tracto olfatorio, corona radiada, dentado)", color=(0.8, 0.72, 0.6, 1))
     json.dump(sorted(ids), open(OUT / "deep.ids.json", "w"), indent=1)
     print("deep tris:", len(m["tri"]), "verts:", len(m["pos"]), "ids:", len(ids))

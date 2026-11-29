@@ -5,6 +5,17 @@ El registro máquina-legible es `docs/atlas-registry-draft.json`.
 
 ---
 
+## 0.4.3-draft — 2026-11-29 (Europe/Madrid)
+
+Autor: Neuro3D (NeuroLoc 0.4.0). Pedido: geometría para las estructuras del tronco que usan las reglas y vías del visor. Script idempotente: `viewer3d/pipeline/migrations/registry_0_4_3.py`. Copia previa: `docs/_backup/atlas-registry-draft.0.4.2-draft.pre-0.4.3.json`. Ningún ID previo se borra ni se renombra. **Pendiente de revisión clínica humana** (posiciones esquemáticas aproximadas).
+
+- `registry_version`: `0.4.2-draft` → **`0.4.3-draft`**. Regiones enumeradas: 606 → **616** (+10). `public/registry.json`: 1763 IDs.
+- **Nuevos:** `bs.pons.{l,r}.locus_coeruleus`, `bs.medulla.{l,r}.dorsal_motor_nucleus_vagus`, `sub.{l,r}.medial_geniculate`, `bs.medulla.m.area_postrema`, `bs.{midbrain,pons,medulla}.m.raphe_nuclei`.
+- **Con malla de atlas (fidelity atlas):** `sub.{l,r}.vpl`, `sub.{l,r}.vpm`, `sub.{l,r}.subthalamic_nucleus`, `sub.{l,r}.medial_geniculate` (Allen HRA 3D 2020); `bs.{pons,medulla}.{l,r}.spinal_trigeminal_tract` (parte intraaxial de la raíz del V de Z-Anatomy/ONA); `bs.medulla.{l,r}.dorsal_motor_nucleus_vagus` (Z-Anatomy). Se quita su `fallback_to`.
+- **Con malla esquemática anclada** (`viewer3d/pipeline/bs_schematic.py`): locus coeruleus, PPRF, riMLF, FLM bulbar, núcleos espinal/sensitivo principal/motor del V, grácil y cuneiforme, simpática descendente, corticobulbar y trigeminotalámico ventral (3 niveles), fascículos III/VI/VII/XII (tubo por el trayecto intraaxial de Z-Anatomy), decusaciones piramidal y del lemnisco, rafe y área postrema.
+- **Patrón medular:** `intermediolateral_column` (T1–L2) con malla = mitad lateral de la zona intermedia de PAM50.
+- **Capa profunda:** segundo afín (ICP por estructura) de BodyParts3D contra Allen HRA (tálamo, caudado, putamen, pálido, cuerpo calloso, cerebelo): antes quedaba ~15–20 mm baja respecto al tronco y MNI.
+
 ## 0.4.2-draft — 2026-11-28 (Europe/Madrid)
 
 Autor: Neuro3D. Pedido: unificar siglas vasculares en español en textos visibles, e IDs de atrapamiento + padre medial de la cola (NeuroAlgo). Script idempotente: `viewer3d/pipeline/migrations/registry_0_4_2.py` (rutas vía `pipeline/paths.py`). Copia previa: `docs/_backup/atlas-registry-draft.0.4.1-draft.pre-0.4.2.json`. No se hace commit. Ningún ID previo se borra ni se renombra.

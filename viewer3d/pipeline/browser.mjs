@@ -14,4 +14,4 @@ export async function launch() {
 }
 // window.__n3d / __n3dLoaded solo existen con ?debug=1 (o en DEV): añade debug=1 a la URL
 export const withDebug = (base, q) => base + (q ? q + '&debug=1' : '?debug=1')
-export const DEFAULT_BASE = 'http://127.0.0.1:4173/neuro-localizer/'   // `npm run build && npm run preview` (base de GitHub Pages)
+export const DEFAULT_BASE = 'http://127.0.0.1:4173/'   // `npm run build && npm run preview` (base /, como en https://neurospot.es/)

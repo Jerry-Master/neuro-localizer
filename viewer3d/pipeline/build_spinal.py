@@ -38,7 +38,8 @@ TRACTS = [  # (clave del registro, índices PAM50 izq., der., peso)
     ("reticulospinal", [10, 16, 20, 26], [11, 17, 21, 27], 1.1),   # lateral + ventrolateral + ventral + medial
     ("lateral_spinothalamic", [12], [13], 1),                         # "spinal lemniscus" (espinotalámico + espinorreticular)
     ("vestibulospinal", [18], [19], 0.7), ("anterior_corticospinal", [22], [23], 0.7),
-    ("ventral_horn", [30], [31], 1.4), ("dorsal_horn", [34], [35], 1.4)]
+    ("ventral_horn", [30], [31], 1.4), ("dorsal_horn", [34], [35], 1.4),
+    ("intermediolateral_column", [32], [33], 0.5)]                    # 0.4.3: mitad lateral de la zona intermedia (asta lateral, esquema)
 ZF = 0.25           # submuestreo en z de PAM50 (0.5 -> 2 mm) antes de mallar
 PAM_C = np.array([0.0, -45.9])   # centro de la sección de PAM50 (x, y RAS)
 
@@ -151,6 +152,15 @@ def build(budget, cmap, k_slice):
             vol = None
             for i in idxs:
                 d, a = load(PAM / "atlas" / f"PAM50_atlas_{i:02d}.nii.gz"); vol = d if vol is None else np.maximum(vol, d)
+            if key == "intermediolateral_column":
+                # asta lateral (IML) ≈ tercio lateral de la zona intermedia de cada lado, corte a corte
+                vol = np.asarray(vol, np.float32).copy(); xs = a[0, 0] * np.arange(vol.shape[0]) + a[0, 3]
+                ax = np.abs(xs - PAM_C[0])
+                for z in range(vol.shape[2]):
+                    sl = vol[:, :, z]; wx = sl.sum(1)
+                    if wx.sum() <= 0: continue
+                    cut = np.quantile(np.repeat(ax, np.maximum(np.rint(wx * 10).astype(int), 0)), 0.6)
+                    sl[ax < cut, :] = 0
             r = iso(*zdown(vol, a), sigma=0.6, level=0.4)
             if r is None: continue
             v, f = largest_parts(*r, keep_frac=0.01); v, f = decimate(v, f, max(200, int(w * unit * k_slice))); n = 0

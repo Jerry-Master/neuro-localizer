@@ -3,7 +3,7 @@ Vite + React + TS + @react-three/fiber + drei. Componente `<Neuro3DViewer>` en `
 
 ```
 npm install && npm run dev            # http://127.0.0.1:5173
-npm run build && npm run preview      # http://127.0.0.1:4173/neuro-localizer/  (?case=demo/…json, ?lod=low, ?theme=dark)
+npm run build && npm run preview      # http://127.0.0.1:4173/  (?case=demo/…json, ?lod=low, ?theme=dark)
 node scripts/ui-shots.mjs [baseUrl]   # capturas ui-* en screenshots-review/ + control de texto técnico y objetivos táctiles
 ```
 Vista normal sin nada técnico. **`?debug=1`**: selector con todos los JSON, botones de API, estados de resolución con IDs (ok/fallback/capa no disponible), créditos, IDs en etiquetas, y los ganchos `window.__n3d` / `window.__n3dLoaded` (también en `npm run dev`). Los scripts de `pipeline/` que usan esos ganchos contra el build deben añadir `&debug=1` (o `?debug=1`) a la URL.

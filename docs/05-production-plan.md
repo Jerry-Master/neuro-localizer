@@ -70,3 +70,21 @@ Localization schema **0.3.0** (additive over 0.2.2): `multifocal`, `summary`, st
 - Prospective evaluation on real, adjudicated cases (sensitivity / top-k accuracy per level).
 - Replace schematic PNS geometry with a registered anatomical source.
 - Regulatory path (EU MDR software as a medical device, likely class IIa; IEC 62304, ISO 14971 risk file), audit log, authentication, data protection review.
+
+## 5. Release 0.4.0 (first deployment, 2026-11-29) — status and what is left
+
+**Published at** https://neurospot.es/ (GitHub Pages, custom domain). The build uses a relative base (`./`, routing is hash-based), so the same artifact also works at https://jerry-master.github.io/neuro-localizer/ while DNS propagates. Note: once the custom domain is set in *Settings → Pages*, GitHub redirects the `github.io` address to it; to keep the old address alive until DNS has propagated, remove the domain there temporarily (the code needs no change either way). `BASE_PATH=/x/` forces an absolute base if ever needed.
+
+**Done in 0.4.0**
+- Engine: open-world softmax with a «no lo sé» term, status `undetermined`, `unknown_mass`; synthetic calibration bench (T 0.75, null key 2; ECE 0.056, Brier 0.078). New rules and 30 new example cases (45 visible, grouped: cortex · brainstem · cord · PNS · multifocal).
+- UI: grouped examples, «No puedo localizar con seguridad» state, review window (Cota) merged.
+- Viewer: «Vía completa» isolated, traced and toured station by station; pathways corticospinal, corticobulbar, dorsal column, spinothalamic, trigeminal, horizontal gaze, oculosympathetic, rubrospinal, vestibulospinal, visual, peripheral nerves.
+- Atlas (registry 0.4.3-draft, see `docs/registry-changelog.md`): VPL/VPM/subthalamic/medial geniculate from Allen; spinal trigeminal tract from Z-Anatomy; anchored schematics for locus coeruleus, PPRF, riMLF, medullary MLF, trigeminal nuclei, gracile/cuneate, descending sympathetic, corticobulbar, ventral trigeminothalamic, cranial nerve fascicles, decussations, raphe, area postrema; IML column (T1–L2). Deep layer re-registered to Allen (it sat ~15–20 mm low).
+
+**Left for a next session (known, not blocking the demo)**
+- Clinical review of all new rules, priors, calibration and the schematic structure positions (`docs/medical-review.md`, «PENDIENTE DE REVISIÓN CLÍNICA HUMANA»). Calibration is synthetic, not clinical.
+- Vessel layer (`build_vessels.py`) is still aligned only to the cortical surface: deep arteries near the brainstem (basilar, vertebral) may be offset like the deep layer was; apply a depth-weighted version of the Allen refinement.
+- Registry ids still without geometry: pontine nuclei, SCP and trochlear decussations, descending sympathetic in the cord (C1–T1), anterior spinothalamic, dorsal spinocerebellar, sacral parasympathetic/Onuf S3–S4. They fall back to their parent.
+- Z-Anatomy/ONA brainstem nuclei are narrower than MNI (e.g. olive at x≈7 mm): schematics anchored to them inherit this.
+- Viewer polish: a schematic/atlas badge per structure from the registry `fidelity` instead of the regex in `anatomy.ts:isSchematic`; station names for multi-piece stations.
+- E2E: the whole-neuraxis WebGL tests are slow on CI software rendering (`test.slow()` in `pathway.spec.ts` and the review test); consider a lighter LOD in CI.

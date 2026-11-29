@@ -34,7 +34,9 @@ export const FIXED_GROUPS = new Set(['pns', 'vasc', 'terr'])
 
 /** Structures drawn as schematic geometry (no registered anatomical source). */
 export const isSchematic = (id: string) =>
-  id.startsWith('pns.') || /optic_radiation|corona_radiata|dentate_nucleus/.test(id) || id.startsWith('cn.1.') || /^sub\.[lr]\.(vpl|vpm|subthalamic)/.test(id)
+  id.startsWith('pns.') || /optic_radiation|corona_radiata|dentate_nucleus/.test(id) || id.startsWith('cn.1.') ||
+  /^bs\.[a-z]+\.[lrm]\.(locus_coeruleus|pprf|rimlf|spinal_trigeminal_nucleus|trigeminal_(principal_sensory|motor)_nucleus|nucleus_(gracilis|cuneatus)|descending_sympathetic|corticobulbar_tract|ventral_trigeminothalamic_tract|pyramidal_decussation|medial_lemniscus_decussation|area_postrema|raphe_nuclei|cn(3|6|7|12)_fascicle)$/.test(id) ||
+  /^bs\.medulla\.[lr]\.medial_longitudinal_fasciculus$/.test(id) || /^sc\.[a-z0-9]+\.[lr]\.intermediolateral_column$/.test(id)
 
 const LEVELS = [...'12345678'].map((n) => `c${n}`).concat([...Array(12)].map((_, i) => `t${i + 1}`), [...'12345'].map((n) => `l${n}`), [...'12345'].map((n) => `s${n}`), ['co1'])
 
@@ -52,7 +54,7 @@ export function functionalUnit(id: string, all: Iterable<string>): string[] {
   return [id]
 }
 
-export type PathwayKey = 'corticospinal' | 'dcml' | 'spinothalamic' | 'visual' | 'nerve' | 'gaze' | 'trigeminal' | 'rubrospinal' | 'vestibulospinal'
+export type PathwayKey = 'corticospinal' | 'corticobulbar' | 'dcml' | 'spinothalamic' | 'visual' | 'nerve' | 'gaze' | 'trigeminal' | 'rubrospinal' | 'vestibulospinal' | 'sympathetic'
 const opp = (s: string) => (s === 'l' ? 'r' : 'l')
 /** «Show the whole pathway»: every renderable structure along the pathway the selected structure belongs to, in the order
  *  the signal travels (0.4.0: the viewer draws a line through them in this order; see pathStations). */
@@ -73,7 +75,7 @@ export function pathwayOf(id: string, all: Iterable<string>): { key: PathwayKey;
   if ((m = id.match(/^(?:sc\.[a-z0-9]+\.(l|r)\.fasciculus_(?:gracilis|cuneatus)|bs\.medulla\.(l|r)\.nucleus_(?:gracilis|cuneatus)|bs\.[a-z]+\.(l|r)\.medial_lemniscus|ctx\.(l|r)\.postcentral|sub\.(l|r)\.vpl)$/))) {
     const body = m[1] ?? m[2] ?? opp((m[3] ?? m[4] ?? m[5])!); const s = opp(body)
     return { key: 'dcml', side: s, ids: [...pick(new RegExp(`^sc\\.[a-z0-9]+\\.${body}\\.fasciculus_(gracilis|cuneatus)$`)), ...pick(new RegExp(`^bs\\.medulla\\.${body}\\.nucleus_(gracilis|cuneatus)$`)),
-      ...pick(/^bs\.medulla\.m\.lemniscal_decussation$/),
+      ...pick(/^bs\.medulla\.m\.medial_lemniscus_decussation$/),
       ...pick(new RegExp(`^bs\\.medulla\\.${s}\\.medial_lemniscus$`)), ...pick(new RegExp(`^bs\\.pons\\.${s}\\.medial_lemniscus$`)), ...pick(new RegExp(`^bs\\.midbrain\\.${s}\\.medial_lemniscus$`)),
       ...(pick(new RegExp(`^sub\\.${s}\\.vpl$`)).length ? pick(new RegExp(`^sub\\.${s}\\.vpl$`)) : pick(new RegExp(`^sub\\.${s}\\.thalamus$`))), ...pick(new RegExp(`^ctx\\.${s}\\.postcentral$`))] }
   }
@@ -94,11 +96,26 @@ export function pathwayOf(id: string, all: Iterable<string>): { key: PathwayKey;
   }
   // trigeminal sensation of one side of the face: V nerve → trigeminal nuclei (same side) → crosses → trigeminothalamic
   // fibres → VPM (opposite thalamus) → face area of the opposite postcentral gyrus
-  if ((m = id.match(/^(?:cn\.5\.(l|r)\.nerve|bs\.[a-z]+\.(l|r)\.(?:spinal_trigeminal_(?:nucleus|tract)|trigeminal_(?:principal|motor)_nucleus)|sub\.(l|r)\.vpm)$/))) {
-    const face = m[1] ?? m[2] ?? opp(m[3]!); const s = opp(face)
-    return { key: 'trigeminal', side: s, ids: [...pick(new RegExp(`^cn\\.5\\.${face}\\.nerve$`)), ...pick(new RegExp(`^bs\\.pons\\.${face}\\.trigeminal_principal_nucleus$`)),
-      ...pick(new RegExp(`^bs\\.(pons|medulla)\\.${face}\\.spinal_trigeminal_(nucleus|tract)$`)),
+  if ((m = id.match(/^(?:cn\.5\.(l|r)\.nerve|bs\.[a-z]+\.(l|r)\.(?:spinal_trigeminal_(?:nucleus|tract)|trigeminal_(?:principal_sensory|motor)_nucleus)|sub\.(l|r)\.vpm|bs\.[a-z]+\.(l|r)\.ventral_trigeminothalamic_tract)$/))) {
+    const face = m[1] ?? m[2] ?? opp((m[3] ?? m[4])!); const s = opp(face)
+    return { key: 'trigeminal', side: s, ids: [...pick(new RegExp(`^cn\\.5\\.${face}\\.nerve$`)), ...pick(new RegExp(`^bs\\.pons\\.${face}\\.trigeminal_principal_sensory_nucleus$`)),
+      ...pick(new RegExp(`^bs\\.pons\\.${face}\\.spinal_trigeminal_tract$`)), ...pick(new RegExp(`^bs\\.medulla\\.${face}\\.spinal_trigeminal_tract$`)), ...pick(new RegExp(`^bs\\.medulla\\.${face}\\.spinal_trigeminal_nucleus$`)),
+      ...['medulla', 'pons', 'midbrain'].flatMap((l) => pick(new RegExp(`^bs\\.${l}\\.${s}\\.ventral_trigeminothalamic_tract$`))),
       ...(pick(new RegExp(`^sub\\.${s}\\.vpm$`)).length ? pick(new RegExp(`^sub\\.${s}\\.vpm$`)) : pick(new RegExp(`^sub\\.${s}\\.thalamus$`))), ...pick(new RegExp(`^ctx\\.${s}\\.postcentral$`))] }
+  }
+  // corticobulbar: face/bulbar area of the precentral gyrus → genu of the internal capsule → corticobulbar fibres down the
+  // brainstem to the motor nuclei (mostly bilateral, except the lower face and often XII: contralateral)
+  if ((m = id.match(/^(?:bs\.[a-z]+\.(l|r)\.corticobulbar_tract|wm\.(l|r)\.internal_capsule_genu)$/))) {
+    const s = (m[1] ?? m[2])!
+    return { key: 'corticobulbar', side: s, ids: [...pick(new RegExp(`^ctx\\.${s}\\.precentral$`)), ...pick(new RegExp(`^wm\\.${s}\\.internal_capsule_genu$`)),
+      ...['midbrain', 'pons', 'medulla'].flatMap((l) => pick(new RegExp(`^bs\\.${l}\\.${s}\\.corticobulbar_tract$`)))] }
+  }
+  // oculosympathetic (first neuron): hypothalamus → descending sympathetic fibres, uncrossed, through the lateral brainstem →
+  // intermediolateral column C8–T2 (ciliospinal centre). A lesion anywhere along it gives an ipsilateral Horner syndrome.
+  if ((m = id.match(/^(?:bs\.[a-z]+\.(l|r)\.descending_sympathetic|sc\.[a-z0-9]+\.(l|r)\.intermediolateral_column)$/))) {
+    const s = (m[1] ?? m[2])!
+    return { key: 'sympathetic', side: s, ids: [...['midbrain', 'pons', 'medulla'].flatMap((l) => pick(new RegExp(`^bs\\.${l}\\.${s}\\.descending_sympathetic$`))),
+      ...pick(new RegExp(`^sc\\.(t1|t2)\\.${s}\\.intermediolateral_column$`))] }
   }
   // rubrospinal: red nucleus → crosses in the midbrain (ventral tegmental decussation) → opposite lateral column of the cord
   if ((m = id.match(/^(?:bs\.midbrain\.(l|r)\.red_nucleus|sc\.[a-z0-9]+\.(l|r)\.rubrospinal)$/))) {
@@ -143,7 +160,7 @@ export function pathwayOf(id: string, all: Iterable<string>): { key: PathwayKey;
  *  station-by-station tour. */
 export function pathStations(ids: string[]): { key: string; ids: string[]; series: boolean }[] {
   const keyOf = (id: string) => id.replace(/^sc\.[a-z0-9]+\.([lr])\.fasciculus_(gracilis|cuneatus)$/, 'sc.*.$1.dorsal_columns').replace(/^sc\.[a-z0-9]+\./, 'sc.*.')
-    .replace(/^cn\.2\.[lr]\.nerve$/, 'cn.2.nerves').replace(/^wm\.([lr])\.optic_radiation_(meyer|parietal)$/, 'wm.$1.optic_radiation').replace(/^bs\.(?:midbrain|pons|medulla)\.([lr])\.(corticospinal_tract|medial_lemniscus|spinothalamic_tract|medial_longitudinal_fasciculus)$/, 'bs.*.$1.$2')
+    .replace(/^cn\.2\.[lr]\.nerve$/, 'cn.2.nerves').replace(/^bs\.medulla\.([lr])\.nucleus_(gracilis|cuneatus)$/, 'bs.medulla.$1.dorsal_column_nuclei').replace(/^wm\.([lr])\.optic_radiation_(meyer|parietal)$/, 'wm.$1.optic_radiation').replace(/^bs\.(?:midbrain|pons|medulla)\.([lr])\.(corticospinal_tract|medial_lemniscus|spinothalamic_tract|medial_longitudinal_fasciculus|corticobulbar_tract|descending_sympathetic|ventral_trigeminothalamic_tract|spinal_trigeminal_tract)$/, 'bs.*.$1.$2')
     .replace(/^pns\.(brachial|lumbosacral)\.([lr])\.root_.+$/, 'pns.$1.$2.roots').replace(/^pns\.(brachial|lumbosacral)\.([lr])\.(upper|middle|lower)_trunk$/, 'pns.$1.$2.trunks')
     .replace(/^pns\.(brachial|lumbosacral)\.([lr])\.(lateral|medial|posterior)_cord$/, 'pns.$1.$2.cords').replace(/^(pns\.[a-z]+\.[lr]\.[a-z_]+)\..+$/, '$1')
   const out: { key: string; ids: string[]; series: boolean }[] = []
@@ -165,6 +182,9 @@ const BLURBS: [RegExp, L][] = [
   [/^ctx\.[lr]\.(pericalcarine|cuneus|lingual)$/, { es: 'Corteza visual. Lesión: hemianopsia homónima contralateral (a menudo con respeto macular).', en: 'Visual cortex. Lesion: contralateral homonymous hemianopia (often macular sparing).' }],
   [/^ctx\.[lr]\.(inferiorparietal|superiorparietal)$/, { es: 'Corteza parietal asociativa. Lesión: heminegligencia (no dominante), apraxia o agnosia.', en: 'Parietal association cortex. Lesion: neglect (non-dominant), apraxia.' }],
   [/^ctx\./, { es: 'Corteza cerebral. Los déficits corticales son contralaterales y suelen acompañarse de signos «corticales» (afasia, negligencia, alteración sensitiva cortical, campo visual).', en: 'Cerebral cortex. Cortical deficits are contralateral, often with cortical signs.' }],
+  [/^sub\.[lr]\.vpm$/, { es: 'Núcleo ventral posteromedial (VPM): relevo talámico de la sensibilidad de la CARA (vía trigeminal). Lesión: hipoestesia facial contralateral, a menudo con el hemicuerpo (VPL vecino).', en: 'VPM: thalamic relay of facial sensation. Lesion: contralateral facial sensory loss, often with the body (adjacent VPL).' }],
+  [/^sub\.[lr]\.medial_geniculate$/, { es: 'Cuerpo geniculado medial: relevo talámico de la vía auditiva. La audición tiene representación bilateral: una lesión unilateral rara vez produce hipoacusia.', en: 'Medial geniculate body: auditory relay. Bilateral representation: a unilateral lesion rarely causes hearing loss.' }],
+  [/^sub\.[lr]\.subthalamic_nucleus$/, { es: 'Núcleo subtalámico (ganglios basales). Lesión: hemibalismo CONTRALATERAL (movimientos amplios e involuntarios del brazo y la pierna).', en: 'Subthalamic nucleus. Lesion: CONTRALATERAL hemiballismus.' }],
   [/^sub\.[lr]\.(thalamus|vpl|vpm)$/, { es: 'Tálamo: relevo sensitivo. Lesión: hipoestesia hemicorporal contralateral (cara, brazo y pierna), a veces dolor talámico.', en: 'Thalamus: sensory relay. Lesion: contralateral hemisensory loss.' }],
   [/^sub\.[lr]\.lateral_geniculate$/, { es: 'Cuerpo geniculado lateral: relevo de la vía visual. Lesión: hemianopsia homónima contralateral.', en: 'Lateral geniculate body. Lesion: contralateral homonymous hemianopia.' }],
   [/^sub\.[lr]\.(caudate|putamen|globus_pallidus)$/, { es: 'Ganglios basales. Lesión: trastornos del movimiento contralaterales; con la cápsula adyacente, hemiparesia.', en: 'Basal ganglia. Lesion: contralateral movement disorder; with the adjacent capsule, hemiparesis.' }],
@@ -183,7 +203,23 @@ const BLURBS: [RegExp, L][] = [
   [/^bs\.[a-z]+\.[lr]\.corticospinal_tract$|^bs\.midbrain\.[lr]\.cerebral_peduncle$/, { es: 'Haz corticoespinal en el tronco (antes de decusar). Lesión: hemiparesia contralateral; con un par craneal ipsilateral, síndrome alterno.', en: 'Corticospinal tract in the brainstem. Lesion: contralateral hemiparesis; with an ipsilateral cranial nerve, crossed syndrome.' }],
   [/^bs\.[a-z]+\.[lr]\.spinothalamic_tract$/, { es: 'Vía espinotalámica en el tronco (ya cruzada). Lesión: hipoalgesia termoalgésica del hemicuerpo contralateral.', en: 'Spinothalamic tract in the brainstem. Lesion: contralateral pain/temperature loss.' }],
   [/^bs\.[a-z]+\.[lr]\.medial_lemniscus$/, { es: 'Lemnisco medial (vía de los cordones posteriores, ya cruzada). Lesión: pérdida de vibración y posición contralateral.', en: 'Medial lemniscus. Lesion: contralateral vibration/position loss.' }],
-  [/^bs\.medulla\.[lr]\.spinal_trigeminal/, { es: 'Núcleo/tracto espinal del trigémino. Lesión: hipoalgesia facial IPSILATERAL (patrón cruzado si se asocia a la vía espinotalámica).', en: 'Spinal trigeminal nucleus/tract. Lesion: ipsilateral facial pain loss.' }],
+  [/^bs\.[a-z]+\.[lr]\.locus_coeruleus$/, { es: 'Locus coeruleus (esquema): núcleo noradrenérgico de la protuberancia rostral; vigilia y atención. Se degenera pronto en Parkinson y Alzheimer. Sin síndrome focal propio.', en: 'Locus coeruleus (schematic): noradrenergic nucleus of the rostral pons. Degenerates early in Parkinson and Alzheimer disease; no focal syndrome.' }],
+  [/^bs\.pons\.[lr]\.pprf$/, { es: 'Formación reticular pontina paramediana (esquema): centro de la mirada horizontal. Lesión: parálisis de la mirada conjugada hacia el MISMO lado.', en: 'PPRF (schematic): horizontal gaze centre. Lesion: conjugate gaze palsy toward the SAME side.' }],
+  [/^bs\.midbrain\.[lr]\.rimlf$/, { es: 'riMLF (esquema): centro de la mirada vertical en la unión mesodiencefálica. Lesión: parálisis de la mirada vertical (sobre todo hacia abajo).', en: 'riMLF (schematic): vertical gaze centre. Lesion: vertical gaze palsy (mainly downgaze).' }],
+  [/^bs\.[a-z]+\.[lr]\.medial_longitudinal_fasciculus$/, { es: 'Fascículo longitudinal medial: une el núcleo del VI con el III del otro lado. Lesión: oftalmoplejía internuclear (aducción limitada del MISMO lado, nistagmo del ojo que abduce).', en: 'MLF. Lesion: internuclear ophthalmoplegia (impaired adduction on the SAME side).' }],
+  [/^bs\.pons\.[lr]\.trigeminal_principal_sensory_nucleus$/, { es: 'Núcleo sensitivo principal del trigémino (esquema): tacto de la cara. Lesión: hipoestesia táctil facial IPSILATERAL.', en: 'Principal sensory nucleus of V (schematic): facial touch. Lesion: ipsilateral facial touch loss.' }],
+  [/^bs\.pons\.[lr]\.trigeminal_motor_nucleus$/, { es: 'Núcleo motor del trigémino (esquema): músculos masticadores. Lesión: debilidad masticatoria y desviación de la mandíbula hacia el MISMO lado.', en: 'Motor nucleus of V (schematic). Lesion: ipsilateral jaw weakness, jaw deviates toward the lesion.' }],
+  [/^bs\.[a-z]+\.[lr]\.ventral_trigeminothalamic_tract$/, { es: 'Tracto trigeminotalámico ventral (esquema): sensibilidad facial ya cruzada, junto al lemnisco medial, hacia el VPM. Lesión: hipoestesia facial CONTRALATERAL.', en: 'Ventral trigeminothalamic tract (schematic). Lesion: CONTRALATERAL facial sensory loss.' }],
+  [/^bs\.[a-z]+\.[lr]\.corticobulbar_tract$/, { es: 'Fibras corticobulbares (esquema): de la corteza motora a los núcleos de los pares craneales, en gran parte bilaterales. Lesión unilateral: paresia facial inferior contralateral y disartria; bilateral: parálisis seudobulbar.', en: 'Corticobulbar fibres (schematic). Unilateral lesion: contralateral lower facial weakness and dysarthria; bilateral: pseudobulbar palsy.' }],
+  [/^bs\.medulla\.[lr]\.nucleus_(gracilis|cuneatus)$/, { es: 'Núcleos grácil y cuneiforme (esquema): fin de los cordones posteriores; desde aquí la vía cruza (fibras arqueadas internas). Lesión: pérdida de vibración y posición IPSILATERAL.', en: 'Gracile and cuneate nuclei (schematic). Lesion: IPSILATERAL vibration/position loss.' }],
+  [/^bs\.medulla\.m\.pyramidal_decussation$/, { es: 'Decusación piramidal (esquema): aquí cruza la mayor parte del haz corticoespinal. Por encima, la hemiparesia es contralateral; por debajo (médula), ipsilateral.', en: 'Pyramidal decussation (schematic): above it weakness is contralateral, below it ipsilateral.' }],
+  [/^bs\.medulla\.m\.medial_lemniscus_decussation$/, { es: 'Decusación del lemnisco medial (esquema): cruce de la vía de los cordones posteriores en el bulbo caudal.', en: 'Decussation of the medial lemniscus (schematic).' }],
+  [/^bs\.medulla\.m\.area_postrema$/, { es: 'Área postrema (esquema): centro del vómito en el óbex. Síndrome del área postrema: hipo y vómitos incoercibles (sospechar NMOSD).', en: 'Area postrema (schematic). Area postrema syndrome: intractable hiccups and vomiting (think NMOSD).' }],
+  [/^bs\.[a-z]+\.m\.raphe_nuclei$/, { es: 'Núcleos del rafe (esquema): núcleos serotoninérgicos de la línea media. Sin síndrome focal propio.', en: 'Raphe nuclei (schematic): midline serotonergic nuclei; no focal syndrome.' }],
+  [/^bs\.medulla\.[lr]\.dorsal_motor_nucleus_vagus$/, { es: 'Núcleo motor dorsal del vago: parasimpático de vísceras torácicas y abdominales. Sin déficit clínico focal fácil de explorar.', en: 'Dorsal motor nucleus of the vagus: visceral parasympathetic; no easily examined deficit.' }],
+  [/^bs\.[a-z]+\.[lr]\.cn(3|6|7|12)_fascicle$/, { es: 'Fascículo intraaxial de un par craneal (esquema por su trayecto): del núcleo a su salida del tronco. Lesión: parálisis del par IPSILATERAL, a menudo con un haz largo vecino (síndrome alterno).', en: 'Intra-axial cranial nerve fascicle (schematic). Lesion: IPSILATERAL nerve palsy, often with a neighbouring long tract (crossed syndrome).' }],
+  [/^sc\.[a-z0-9]+\.[lr]\.intermediolateral_column$/, { es: 'Columna intermediolateral (asta lateral, esquema): neuronas simpáticas preganglionares T1–L2; C8–T2 es el centro cilioespinal. Lesión: Horner ipsilateral (C8–T2) y disautonomía.', en: 'Intermediolateral column (schematic): sympathetic preganglionic neurons T1–L2. Lesion at C8–T2: ipsilateral Horner.' }],
+  [/^bs\.(medulla|pons)\.[lr]\.spinal_trigeminal/, { es: 'Núcleo/tracto espinal del trigémino. Lesión: hipoalgesia facial IPSILATERAL (patrón cruzado si se asocia a la vía espinotalámica).', en: 'Spinal trigeminal nucleus/tract. Lesion: ipsilateral facial pain loss.' }],
   [/^bs\.medulla\.[lr]\.(nucleus_ambiguus|ambiguus)/, { es: 'Núcleo ambiguo (IX, X). Lesión: disfagia, disfonía y paladar débil ipsilaterales.', en: 'Nucleus ambiguus. Lesion: ipsilateral dysphagia, dysphonia.' }],
   [/^bs\.[a-z]+\.[lr]\.descending_sympathetic$/, { es: 'Vía simpática descendente. Lesión: síndrome de Horner ipsilateral.', en: 'Descending sympathetic pathway. Lesion: ipsilateral Horner syndrome.' }],
   [/^bs\.medulla/, { es: 'Bulbo raquídeo. Lesiones laterales: síndrome de Wallenberg; mediales: hemiparesia contralateral y XII ipsilateral.', en: 'Medulla. Lateral lesions: Wallenberg; medial: contralateral hemiparesis + ipsilateral XII.' }],

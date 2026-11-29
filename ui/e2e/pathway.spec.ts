@@ -1,7 +1,8 @@
 import { expect, resultCard, shot, technicalLeaks, test, waitForCanvas, type Page } from './fixtures'
 
 // 0.4.0 «Vía completa»: from one structure to the whole pathway — the layers it crosses are shown, it is isolated (the rest
-// goes faint), a line is drawn through it and the inspector offers a station-by-station tour.
+// goes faint), a line is drawn through it and the inspector offers a station-by-station tour. Corticospinal: cortex →
+// corona radiata → posterior limb → brainstem → pyramidal decussation → opposite lateral column (6 stations).
 
 async function openCase(page: Page, id: string) {
   await page.goto(`./?example=${id}&localize=1`, { waitUntil: 'networkidle' })
@@ -10,6 +11,7 @@ async function openCase(page: Page, id: string) {
 }
 
 test('vía completa: aislada, trazada y con recorrido estación a estación', async ({ page }) => {
+  test.slow()   // whole-neuraxis WebGL (cortex + deep + brainstem + cord) is slow on CI software rendering
   await openCase(page, 'lacunar_pure_motor_right')
   await page.locator('.nl-viewer:not(.is-full) .nl-vctl button[aria-label="Ampliar"]').tap()
   await expect(page.locator('.nl-viewer.is-full')).toBeVisible()
@@ -22,13 +24,13 @@ test('vía completa: aislada, trazada y con recorrido estación a estación', as
   await insp.locator('button[data-pathway="corticospinal"]').tap()
   const tour = insp.locator('.nl-vtour')
   await expect(tour).toBeVisible()
-  await expect(tour).toContainText('Estación 1 de 5')
+  await expect(tour).toContainText('Estación 1 de 6')
   await expect(insp.locator('button[aria-pressed="true"]', { hasText: 'Aislar' })).toBeVisible()
   await page.waitForTimeout(1500)   // camera animation + spinal layer load
   await shot(page, 'path-01-via-completa')
-  for (let i = 2; i <= 5; i++) {
+  for (let i = 2; i <= 6; i++) {
     await tour.locator('button[aria-label="Estación siguiente"]').tap()
-    await expect(tour).toContainText(`Estación ${i} de 5`)
+    await expect(tour).toContainText(`Estación ${i} de 6`)
   }
   await expect(tour).toContainText('Corticoespinal lateral C1–S2')
   await page.waitForTimeout(1200)

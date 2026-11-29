@@ -1,9 +1,9 @@
 // Capturas de revisión de realismo (tronco y médula enteros). Requiere servir el build (vite preview o estático).
-// Uso: node pipeline/build_brainstem.shots.mjs <baseUrl> <prefijo>   p. ej. ... http://127.0.0.1:4173/neuro-localizer/ real-despues-
+// Uso: node pipeline/build_brainstem.shots.mjs <baseUrl> <prefijo>   p. ej. ... http://127.0.0.1:4173/ real-despues-
 // Encuadra con el gancho de depuración window.__n3d (estado de react-three-fiber); no toca la UI ni los controles.
 import { chromium } from 'playwright-core'
 import fs from 'node:fs'
-const base = process.argv[2] ?? 'http://127.0.0.1:4173/neuro-localizer/'
+const base = process.argv[2] ?? 'http://127.0.0.1:4173/'
 const prefix = process.argv[3] ?? 'real-'
 const out = new URL('../screenshots-review/', import.meta.url).pathname
 fs.mkdirSync(out, { recursive: true })

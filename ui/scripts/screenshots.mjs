@@ -1,7 +1,7 @@
 // Headless screenshots of the UI (desktop 1280×800, mobile 390×844).
 // Usage:
 //   npm run dev -- --port 5180 && npm run shots
-//   BASE=https://jerry-master.github.io/neuro-localizer/ MODE=live npm run shots
+//   BASE=https://neurospot.es/ MODE=live npm run shots
 // BASE is the app origin (trailing slash optional). MODE=live only runs the
 // Wallenberg and Brown-Séquard result shots used to inspect the live deploy.
 import fs from 'node:fs'

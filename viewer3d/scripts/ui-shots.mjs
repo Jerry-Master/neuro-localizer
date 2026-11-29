@@ -2,7 +2,7 @@
 // Uso: npm run build && npx vite preview --port 4181 &  node scripts/ui-shots.mjs [baseUrl]
 import { chromium } from 'playwright-core'
 import fs from 'node:fs'
-const base = process.argv[2] ?? 'http://127.0.0.1:4181/neuro-localizer/'
+const base = process.argv[2] ?? 'http://127.0.0.1:4181/'
 const out = new URL('../screenshots-review/', import.meta.url).pathname
 fs.mkdirSync(out, { recursive: true })
 const exe = process.env.CHROME ?? ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(p => fs.existsSync(p))

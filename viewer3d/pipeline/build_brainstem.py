@@ -9,6 +9,9 @@ Fuentes (descarga: build_brainstem.fetch.sh; procedencia y licencias: docs/asset
     2020 (CC BY 4.0), ICBM 2009b sym 0.5 mm; solo hemisferio izq. etiquetado -> reflejado en x.
   * PAG y formación reticular mesencefálica/pontina: Harvard AAN v2.0 (CC0), MNI152 1 mm.
   * Lemnisco medial, espinotalámico, FLM y corticoespinal pontino: HCP-YA tract atlas NIfTI (Yeh 2018, CC BY-SA 4.0).
+  * 0.4.3 (bs_schematic.py): fascículos intraaxiales del III/VI/VII/XII y tracto espinal del V = parte intraaxial de las raíces
+    de Z-Anatomy; locus coeruleus, PPRF, riMLF, FLM bulbar, núcleos del V, grácil/cuneiforme, simpática descendente,
+    corticobulbar, trigeminotalámico, decusaciones, rafe y área postrema = esquemas anclados a núcleos/haces reales.
 Volúmenes -> marching cubes con suavizado gaussiano + Taubin (sin caras planas). Todo se trata como MNI152 y se pasa a
 MNI305 (fsaverage, espacio de la corteza) con la inversa de la matriz MNI305->MNI152 de FreeSurfer; RAS -> three (x, z, -y).
 El exterior y el cerebelo van como mallas translúcidas aparte SIN _REGION (material glTF BLEND que el visor conserva).
@@ -20,6 +23,7 @@ from scipy import ndimage as ndi
 from skimage import measure
 import fast_simplification as fs
 import trimesh
+from bs_schematic import build_schematic
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "out"
@@ -213,7 +217,7 @@ ZA_NERVES = [(f"bs_cn_{n}_nerve", f"cn.{k}.{{s}}.nerve") for n, k in
 def mirror_x(vol):  # rejilla Allen: x = 0.5 i - 98 -> espejo i' = 392 - i
     out = np.zeros_like(vol); out[:393] = vol[392::-1][:393]; return out
 
-def build(budget):
+def build(budget, lod="high"):
     known = registry_ids()
     ann, A = load(RAW / "allen_annotation.nii.gz")
     S = json.load(open(RAW / "allen_structures.json"))["msg"]; st = {s["acronym"]: s["id"] for s in S}
@@ -230,6 +234,20 @@ def build(budget):
     inside = lambda v, tol=4: dist[tuple(vox(v).T)] <= tol
 
     B = Builder(); rep = []
+    # 0.4.3: fascículos intraaxiales (Z-Anatomy) y esquemas anclados (bs_schematic.py); su coste sale del presupuesto
+    hcp_cache = {}
+    def hcp(name, s):
+        if (name, s) not in hcp_cache:
+            d, a = load(RAW / "hcp" / f"{name}_{s.upper()}.nii.gz"); ijk = np.argwhere(d > 0)
+            hcp_cache[(name, s)] = (a[:3, :3] @ ijk.T).T + a[:3, 3]
+        return hcp_cache[(name, s)]
+    def allen_pts(acr):
+        ijk = np.argwhere(lab(acr)); return (A[:3, :3] @ ijk.T).T + A[:3, 3]
+    shell = np.concatenate([ona(n)[s][0] for n in ("bs_midbrain", "bs_pons", "bs_medulla") for s in "lr"])
+    ctx = dict(ona=ona, inside=inside, level_at=level_at, known=known, hcp=hcp, allen_pts=allen_pts, shell=shell,
+               decimate=lambda v, f, n: taubin(*decimate(v, f, n), it=5))
+    schem, cut_nerves = build_schematic(ctx, lod)
+    budget = budget - sum(len(f) for _, f, _, _ in schem)
     W = dict(ext=14, cb=4.5, nucleus=0.45, nerve=0.9, allen=1.0, aan=0.6, hcp=0.8)
     tot = (W["ext"] + W["cb"] + sum(w for *_, w in ZA_SURFACE) * 2 + len(ZA_NUCLEI) * 2 * W["nucleus"]
            + len(ZA_NERVES) * 2 * W["nerve"] + sum(w for *_, w in ALLEN_STRUCT) * 2 + len(AAN) * 2 * W["aan"]
@@ -250,7 +268,7 @@ def build(budget):
     for items, w_of in ((ZA_SURFACE, None), (ZA_NUCLEI, W["nucleus"]), (ZA_NERVES, W["nerve"])):
         for it in items:
             fn, tpl = it[0], it[1]; w = it[2] if w_of is None else w_of
-            for s, (v, f) in ona(fn).items():
+            for s, (v, f) in (cut_nerves.get(fn) or ona(fn)).items():
                 rid = tpl.format(s=s); assert rid in known, rid
                 v, f = decimate(v, f, max(60, int(w * unit))); B.add(v, f, rid); rep.append((f"{fn}_{s} -> {rid}", len(f)))
     # 4) estructuras internas de Allen (izq. + espejo der.), suavizado fuerte
@@ -301,6 +319,8 @@ def build(budget):
             ids = [f"bs.{LVL[near(int(x))]}.{s}.{per_level[near(int(x))]}" for x in level_at(v)]
             for rid in set(ids): assert rid in known, rid
             B.add(v, f, ids); rep.append((f"{name}_{s} -> " + ",".join(sorted(set(ids))), len(f)))
+    for v, f, ids, label in schem:
+        B.add(v, f, ids); rep.append((label, len(f)))
     return B, rep
 
 SRC = ("Z-Anatomy/BodyParts3D fitted to ICBM2009b by Open Neuroanatomy Atlas (CC BY-SA 4.0) + Allen Human Reference Atlas 3D "
@@ -309,7 +329,7 @@ SRC = ("Z-Anatomy/BodyParts3D fitted to ICBM2009b by Open Neuroanatomy Atlas (CC
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for lod, budget, cap in (("high", 57000, 60000), ("low", 23500, 25000)):
-        B, rep = build(budget); P, N, R, F = B.arrays(); ctx = B.context_arrays(); n = B.tri_count()
+        B, rep = build(budget, lod); P, N, R, F = B.arrays(); ctx = B.context_arrays(); n = B.tri_count()
         write_glb(OUT / f"brainstem.{lod}.raw.glb", "brainstem", P, N, R, F, B.regions, "brainstem", SRC, [0.86, 0.8, 0.74, 1], contexts=ctx)
         print(lod, "tris:", n, "(regiones", len(F), "+ contexto", n - len(F), ") verts:", len(P), "regions:", len(B.regions))
         assert n <= cap, f"{lod}: {n} > {cap}"

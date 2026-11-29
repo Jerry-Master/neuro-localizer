@@ -44,6 +44,8 @@ jobs:
           cp -a ../viewer3d/public/assets/*.glb dist/assets/
           cp -a ../viewer3d/public/registry.json dist/registry.json
           cp dist/index.html dist/404.html
+          # custom domain (also set in Settings → Pages)
+          echo neurospot.es > dist/CNAME
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

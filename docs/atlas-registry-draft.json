@@ -1,7 +1,7 @@
 {
   "schema": "neuroloc.atlas-registry/0.1",
-  "registry_version": "0.4.2-draft",
-  "status": "0.4.2-draft — siglas vasculares en español en textos visibles (MCA→ACM, PCA→ACP, ICA→ACI, PICA→ACPI, AICA→ACAI, SCA→ACS); IDs de atrapamiento (mediano/cubital/radial) y pns.m.cauda_equina.",
+  "registry_version": "0.4.3-draft",
+  "status": "0.4.3-draft — geometría nueva del visor: VPL/VPM/subtalámico/CGM (Allen), fascículos III/VI/VII/XII y tracto espinal del V (Z-Anatomy intraaxial), esquemas anclados del tronco (locus coeruleus, PPRF, riMLF, simpática descendente, corticobulbar, trigeminotalámico, grácil/cuneiforme, decusaciones, rafe, área postrema) e IML medular. Pendiente de revisión clínica humana.",
   "id_grammar": "[a-z0-9_]+ segmentos separados por '.'; lat in {l,r,m} en posición fija por dominio; jerarquía en parent/members (no inferida del ID); IDs inmutables (renombrar = nuevo ID + deprecated/replaced_by); registry_version semver, cambio incompatible = major",
   "fidelity_values": [
     "atlas",
@@ -200,7 +200,8 @@
           "body_side": "ipsi",
           "priority": "spinal",
           "fidelity": "schematic",
-          "label_short": "Col. IML"
+          "label_short": "Col. IML",
+          "note": "0.4.3: malla esquemática = mitad lateral de la zona intermedia de PAM50 (PAM50_atlas_32/33), T1–L2. Asta lateral aproximada."
         },
         {
           "key": "hemicord",
@@ -2388,18 +2389,18 @@
       "parent": "sub.l.thalamus",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "contra",
       "priority": "sensory",
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "vpm"
+          "atlas": "allen_hra_3d",
+          "note": "Allen Human Reference Atlas 3D 2020 (CC BY 4.0), hemisferio izq. reflejado; trasladado al tálamo de BodyParts3D de la capa profunda",
+          "label": "VPM"
         }
       ],
-      "fallback_to": "sub.l.thalamus",
-      "note": "MedBot r2. Cierra la vía sensitiva de la cara. body_side contra. Sin geometría propia: fallback al tálamo.",
+      "note": "MedBot r2. Cierra la vía sensitiva de la cara. body_side contra. Geometría propia desde 0.4.3 (Allen).",
       "label_short": "VPM"
     },
     {
@@ -2410,18 +2411,18 @@
       "parent": "sub.l.thalamus",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "contra",
       "priority": "sensory",
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "vpl"
+          "atlas": "allen_hra_3d",
+          "note": "Allen Human Reference Atlas 3D 2020 (CC BY 4.0), hemisferio izq. reflejado; trasladado al tálamo de BodyParts3D de la capa profunda",
+          "label": "VPL"
         }
       ],
-      "fallback_to": "sub.l.thalamus",
-      "note": "MedBot r2. Cierra la vía sensitiva del cuerpo. body_side contra. Sin geometría propia: fallback al tálamo (capa profundas, cuando exista).",
+      "note": "MedBot r2. Cierra la vía sensitiva del cuerpo. body_side contra. Geometría propia desde 0.4.3 (Allen).",
       "label_short": "VPL"
     },
     {
@@ -2674,18 +2675,18 @@
       "parent": "sub.r.thalamus",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "contra",
       "priority": "sensory",
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "vpm"
+          "atlas": "allen_hra_3d",
+          "note": "Allen Human Reference Atlas 3D 2020 (CC BY 4.0), hemisferio izq. reflejado; trasladado al tálamo de BodyParts3D de la capa profunda",
+          "label": "VPM"
         }
       ],
-      "fallback_to": "sub.r.thalamus",
-      "note": "MedBot r2. Cierra la vía sensitiva de la cara. body_side contra. Sin geometría propia: fallback al tálamo.",
+      "note": "MedBot r2. Cierra la vía sensitiva de la cara. body_side contra. Geometría propia desde 0.4.3 (Allen).",
       "label_short": "VPM"
     },
     {
@@ -2696,18 +2697,18 @@
       "parent": "sub.r.thalamus",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "contra",
       "priority": "sensory",
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "vpl"
+          "atlas": "allen_hra_3d",
+          "note": "Allen Human Reference Atlas 3D 2020 (CC BY 4.0), hemisferio izq. reflejado; trasladado al tálamo de BodyParts3D de la capa profunda",
+          "label": "VPL"
         }
       ],
-      "fallback_to": "sub.r.thalamus",
-      "note": "MedBot r2. Cierra la vía sensitiva del cuerpo. body_side contra. Sin geometría propia: fallback al tálamo (capa profundas, cuando exista).",
+      "note": "MedBot r2. Cierra la vía sensitiva del cuerpo. body_side contra. Geometría propia desde 0.4.3 (Allen).",
       "label_short": "VPL"
     },
     {
@@ -2976,8 +2977,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "ventral_trigeminothalamic_tract",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "ventral_trigeminothalamic_tract"
         }
       ],
       "fallback_to": "bs.midbrain.r.medial_lemniscus",
@@ -3001,8 +3002,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "ventral_trigeminothalamic_tract",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "ventral_trigeminothalamic_tract"
         }
       ],
       "fallback_to": "bs.midbrain.l.medial_lemniscus",
@@ -3044,8 +3045,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "ventral_trigeminothalamic_tract",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "ventral_trigeminothalamic_tract"
         }
       ],
       "fallback_to": "bs.pons.r.medial_lemniscus",
@@ -3069,8 +3070,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "ventral_trigeminothalamic_tract",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "ventral_trigeminothalamic_tract"
         }
       ],
       "fallback_to": "bs.pons.l.medial_lemniscus",
@@ -3112,6 +3113,7 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
           "label": "medial_longitudinal_fasciculus"
         }
       ],
@@ -3134,8 +3136,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "ventral_trigeminothalamic_tract",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "ventral_trigeminothalamic_tract"
         }
       ],
       "fallback_to": "bs.medulla.r.medial_lemniscus",
@@ -3158,6 +3160,7 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
           "label": "medial_longitudinal_fasciculus"
         }
       ],
@@ -3180,8 +3183,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "ventral_trigeminothalamic_tract",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "ventral_trigeminothalamic_tract"
         }
       ],
       "fallback_to": "bs.medulla.l.medial_lemniscus",
@@ -3347,8 +3350,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "trigeminal_motor_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "trigeminal_motor_nucleus"
         }
       ],
       "label_short": "Núcleo motor V"
@@ -3367,8 +3370,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "trigeminal_principal_sensory_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "trigeminal_principal_sensory_nucleus"
         }
       ],
       "label_short": "N. sens. V pr."
@@ -3491,8 +3494,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "spinal_trigeminal_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "spinal_trigeminal_nucleus"
         }
       ],
       "label_short": "Núc. espinal V"
@@ -3533,8 +3536,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "nucleus_gracilis",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "nucleus_gracilis"
         }
       ],
       "label_short": "Núcleo grácil"
@@ -3554,8 +3557,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "nucleus_cuneatus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "nucleus_cuneatus"
         }
       ],
       "aliases": [
@@ -4014,8 +4017,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "trigeminal_motor_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "trigeminal_motor_nucleus"
         }
       ],
       "label_short": "Núcleo motor V"
@@ -4034,8 +4037,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "trigeminal_principal_sensory_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "trigeminal_principal_sensory_nucleus"
         }
       ],
       "label_short": "N. sens. V pr."
@@ -4158,8 +4161,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "spinal_trigeminal_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "spinal_trigeminal_nucleus"
         }
       ],
       "label_short": "Núc. espinal V"
@@ -4200,8 +4203,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "nucleus_gracilis",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "nucleus_gracilis"
         }
       ],
       "label_short": "Núcleo grácil"
@@ -4221,8 +4224,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "nucleus_cuneatus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "nucleus_cuneatus"
         }
       ],
       "aliases": [
@@ -10047,7 +10050,8 @@
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic_guided_by_hcp1065",
+          "atlas": "inhouse_schematic",
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
           "label": "corticobulbar_tract"
         }
       ],
@@ -10068,7 +10072,8 @@
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic_guided_by_hcp1065",
+          "atlas": "inhouse_schematic",
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
           "label": "corticobulbar_tract"
         }
       ],
@@ -10089,7 +10094,8 @@
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic_guided_by_hcp1065",
+          "atlas": "inhouse_schematic",
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
           "label": "corticobulbar_tract"
         }
       ],
@@ -10110,7 +10116,8 @@
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic_guided_by_hcp1065",
+          "atlas": "inhouse_schematic",
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
           "label": "corticobulbar_tract"
         }
       ],
@@ -10131,7 +10138,8 @@
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic_guided_by_hcp1065",
+          "atlas": "inhouse_schematic",
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
           "label": "corticobulbar_tract"
         }
       ],
@@ -10152,7 +10160,8 @@
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic_guided_by_hcp1065",
+          "atlas": "inhouse_schematic",
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
           "label": "corticobulbar_tract"
         }
       ],
@@ -10167,15 +10176,15 @@
       "parent": "bs.pons.m.gross",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "ipsi",
       "priority": "sensory",
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "spinal_trigeminal_tract",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Parte intraaxial de la raíz de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0), separada con la máscara de niveles de Allen",
+          "label": "bs_cn_trigeminal_nerve"
         }
       ],
       "note": "Dolor/temperatura facial ipsilateral (Wallenberg). El núcleo (ya en bulbo) se extiende desde la protuberancia hasta C2–C4 (R1). body_side=ipsi (cara). La vía ascendente tras cruzar (trigeminotalámico ventral) es v2.",
@@ -10189,15 +10198,15 @@
       "parent": "bs.pons.m.gross",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "ipsi",
       "priority": "sensory",
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "spinal_trigeminal_tract",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Parte intraaxial de la raíz de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0), separada con la máscara de niveles de Allen",
+          "label": "bs_cn_trigeminal_nerve"
         }
       ],
       "note": "Dolor/temperatura facial ipsilateral (Wallenberg). El núcleo (ya en bulbo) se extiende desde la protuberancia hasta C2–C4 (R1). body_side=ipsi (cara). La vía ascendente tras cruzar (trigeminotalámico ventral) es v2.",
@@ -10211,15 +10220,15 @@
       "parent": "bs.medulla.m.gross",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "ipsi",
       "priority": "sensory",
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "spinal_trigeminal_tract",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Parte intraaxial de la raíz de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0), separada con la máscara de niveles de Allen",
+          "label": "bs_cn_trigeminal_nerve"
         }
       ],
       "note": "Dolor/temperatura facial ipsilateral (Wallenberg). El núcleo (ya en bulbo) se extiende desde la protuberancia hasta C2–C4 (R1). body_side=ipsi (cara). La vía ascendente tras cruzar (trigeminotalámico ventral) es v2.",
@@ -10233,15 +10242,15 @@
       "parent": "bs.medulla.m.gross",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "ipsi",
       "priority": "sensory",
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "spinal_trigeminal_tract",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Parte intraaxial de la raíz de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0), separada con la máscara de niveles de Allen",
+          "label": "bs_cn_trigeminal_nerve"
         }
       ],
       "note": "Dolor/temperatura facial ipsilateral (Wallenberg). El núcleo (ya en bulbo) se extiende desde la protuberancia hasta C2–C4 (R1). body_side=ipsi (cara). La vía ascendente tras cruzar (trigeminotalámico ventral) es v2.",
@@ -10262,8 +10271,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "descending_sympathetic",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "descending_sympathetic"
         }
       ],
       "note": "Hipotalamoespinales, tegmento lateral. No decusan. Horner ipsilateral en cualquier punto (R1, R1b). También en patrón medular C1–L2.",
@@ -10284,8 +10293,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "descending_sympathetic",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "descending_sympathetic"
         }
       ],
       "note": "Hipotalamoespinales, tegmento lateral. No decusan. Horner ipsilateral en cualquier punto (R1, R1b). También en patrón medular C1–L2.",
@@ -10306,8 +10315,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "descending_sympathetic",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "descending_sympathetic"
         }
       ],
       "note": "Hipotalamoespinales, tegmento lateral. No decusan. Horner ipsilateral en cualquier punto (R1, R1b). También en patrón medular C1–L2.",
@@ -10328,8 +10337,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "descending_sympathetic",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "descending_sympathetic"
         }
       ],
       "note": "Hipotalamoespinales, tegmento lateral. No decusan. Horner ipsilateral en cualquier punto (R1, R1b). También en patrón medular C1–L2.",
@@ -10350,8 +10359,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "descending_sympathetic",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "descending_sympathetic"
         }
       ],
       "note": "Hipotalamoespinales, tegmento lateral. No decusan. Horner ipsilateral en cualquier punto (R1, R1b). También en patrón medular C1–L2.",
@@ -10372,8 +10381,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "descending_sympathetic",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "descending_sympathetic"
         }
       ],
       "note": "Hipotalamoespinales, tegmento lateral. No decusan. Horner ipsilateral en cualquier punto (R1, R1b). También en patrón medular C1–L2.",
@@ -10438,8 +10447,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "pprf",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "pprf"
         }
       ],
       "note": "Parálisis de mirada horizontal conjugada ipsilateral (R1, R1b). body_side=ipsi.",
@@ -10460,8 +10469,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "pprf",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "pprf"
         }
       ],
       "note": "Parálisis de mirada horizontal conjugada ipsilateral (R1, R1b). body_side=ipsi.",
@@ -10481,8 +10490,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "rimlf",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "rimlf"
         }
       ],
       "note": "MedBot r2. La mirada vertical no es un lado corporal: body_side vacío (no usar bilat). Una lesión estrictamente unilateral del riMLF puede dar un déficit vertical más leve o transitorio; la parálisis vertical franca (Parinaud, infarto de Percheron) suele ser bilateral o de la comisura posterior (línea media).",
@@ -10502,8 +10511,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "rimlf",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "rimlf"
         }
       ],
       "note": "MedBot r2. La mirada vertical no es un lado corporal: body_side vacío (no usar bilat). Una lesión estrictamente unilateral del riMLF puede dar un déficit vertical más leve o transitorio; la parálisis vertical franca (Parinaud, infarto de Percheron) suele ser bilateral o de la comisura posterior (línea media).",
@@ -10658,8 +10667,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "cn3_fascicle",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "bs_cn_oculomotor_nerve"
         }
       ],
       "note": "Síndromes de Weber/Benedikt: el motor distingue nuclear vs fascicular vs periférico (R1). body_side=ipsi.",
@@ -10680,8 +10689,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "cn3_fascicle",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "bs_cn_oculomotor_nerve"
         }
       ],
       "note": "Síndromes de Weber/Benedikt: el motor distingue nuclear vs fascicular vs periférico (R1). body_side=ipsi.",
@@ -10702,8 +10711,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "cn6_fascicle",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "bs_cn_abducens_nerve"
         }
       ],
       "note": "Millard-Gubler/Foville. Fascículo/nervio: abducción ipsilateral solo (R1b). body_side=ipsi.",
@@ -10724,8 +10733,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "cn6_fascicle",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "bs_cn_abducens_nerve"
         }
       ],
       "note": "Millard-Gubler/Foville. Fascículo/nervio: abducción ipsilateral solo (R1b). body_side=ipsi.",
@@ -10746,8 +10755,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "cn7_fascicle",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "bs_cn_facial_nerve"
         }
       ],
       "note": "El fascículo rodea el núcleo del VI (genu). Nuclear/fascicular/nervio: hemicara completa ipsilateral (R1b).",
@@ -10768,8 +10777,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "cn7_fascicle",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "bs_cn_facial_nerve"
         }
       ],
       "note": "El fascículo rodea el núcleo del VI (genu). Nuclear/fascicular/nervio: hemicara completa ipsilateral (R1b).",
@@ -10790,8 +10799,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "cn12_fascicle",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "bs_cn_hypoglossal_nerve"
         }
       ],
       "note": "Dejerine medial bulbar. Nuclear/periférico: lengua desvía ipsilateral (R1b).",
@@ -10812,8 +10821,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "cn12_fascicle",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "bs_cn_hypoglossal_nerve"
         }
       ],
       "note": "Dejerine medial bulbar. Nuclear/periférico: lengua desvía ipsilateral (R1b).",
@@ -11063,8 +11072,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "pyramidal_decussation",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "pyramidal_decussation"
         }
       ],
       "note": "Criterio MedBot R1b: ~75–90 % cruza (variable, ⚑). Lesión en la decusación: patrón especial (déficit braquial bilateral > crural, «parálisis cruzada/cruciforme», ⚑ debatido); no se asigna un único body_side.",
@@ -11084,8 +11093,8 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "medial_lemniscus_decussation",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "medial_lemniscus_decussation"
         }
       ],
       "note": "Fibras arqueadas internas, bulbo inferior (R1b). Por debajo (grácil/cuneiforme): ipsi; lemnisco medial de ahí en adelante: contra. Sin un único body_side en el objeto de cruce.",
@@ -12479,20 +12488,19 @@
       "name_en": "Subthalamic nucleus left",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "contra",
       "priority": "basal_ganglia",
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "subthalamic_nucleus"
+          "atlas": "allen_hra_3d",
+          "note": "Allen Human Reference Atlas 3D 2020 (CC BY 4.0), hemisferio izq. reflejado; trasladado al tálamo de BodyParts3D de la capa profunda",
+          "label": "STH"
         }
       ],
       "note": "MedBot r3. parent = subtálamo (sub.l.subthalamus), no el tálamo (no es un núcleo talámico). body_side contra (hemibalismo). fallback_to = mesencéfalo rostral / unión mesencéfalo-diencéfalo (bs.midbrain.m.gross), fallback_kind=display_approx (vecino tosco, no identidad anatómica).",
       "parent": "sub.l.subthalamus",
-      "fallback_to": "bs.midbrain.m.gross",
-      "fallback_kind": "display_approx",
       "label_short": "N. subtalámico"
     },
     {
@@ -12588,20 +12596,19 @@
       "name_en": "Subthalamic nucleus right",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "contra",
       "priority": "basal_ganglia",
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "subthalamic_nucleus"
+          "atlas": "allen_hra_3d",
+          "note": "Allen Human Reference Atlas 3D 2020 (CC BY 4.0), hemisferio izq. reflejado; trasladado al tálamo de BodyParts3D de la capa profunda",
+          "label": "STH"
         }
       ],
       "note": "MedBot r3. parent = subtálamo (sub.r.subthalamus), no el tálamo (no es un núcleo talámico). body_side contra (hemibalismo). fallback_to = mesencéfalo rostral / unión mesencéfalo-diencéfalo (bs.midbrain.m.gross), fallback_kind=display_approx (vecino tosco, no identidad anatómica).",
       "parent": "sub.r.subthalamus",
-      "fallback_to": "bs.midbrain.m.gross",
-      "fallback_kind": "display_approx",
       "label_short": "N. subtalámico"
     },
     {
@@ -12647,6 +12654,216 @@
       ],
       "note": "MedBot r3. Grupo del subtálamo / diencéfalo ventral (no es tálamo). Miembro: núcleo subtalámico.",
       "label_short": "Subtálamo"
+    },
+    {
+      "id": "bs.pons.l.locus_coeruleus",
+      "name_es": "Locus coeruleus izq.",
+      "name_en": "Locus coeruleus left",
+      "parent": "bs.pons.m.gross",
+      "laterality": "l",
+      "granularity": "fine",
+      "fidelity": "schematic",
+      "priority": "brainstem_cranial",
+      "sources": [
+        {
+          "atlas": "inhouse_schematic",
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "locus_coeruleus"
+        }
+      ],
+      "label_short": "Locus coeruleus",
+      "note": "Núcleo noradrenérgico de la protuberancia rostral, bajo el suelo del IV ventrículo. Didáctico: no lo usa ninguna regla de localización (degeneración precoz en Parkinson/Alzheimer).",
+      "type": "region",
+      "status": "draft"
+    },
+    {
+      "id": "bs.medulla.l.dorsal_motor_nucleus_vagus",
+      "name_es": "Núcleo motor dorsal del vago izq.",
+      "name_en": "Dorsal motor nucleus of the vagus left",
+      "parent": "bs.medulla.m.gross",
+      "laterality": "l",
+      "granularity": "fine",
+      "fidelity": "atlas",
+      "body_side": "ipsi",
+      "priority": "brainstem_cranial",
+      "sources": [
+        {
+          "atlas": "z_anatomy_ona",
+          "label": "bs_n_dorsal_vagal"
+        }
+      ],
+      "label_short": "N. dorsal vago",
+      "note": "Parasimpático preganglionar del X (vísceras torácicas y abdominales). Suelo del IV ventrículo, lateral al XII.",
+      "type": "region",
+      "status": "draft"
+    },
+    {
+      "id": "sub.l.medial_geniculate",
+      "name_es": "Cuerpo geniculado medial (CGM) izq.",
+      "name_en": "Medial geniculate body left",
+      "parent": "sub.l.thalamus",
+      "laterality": "l",
+      "granularity": "fine",
+      "fidelity": "atlas",
+      "priority": "sensory",
+      "sources": [
+        {
+          "atlas": "allen_hra_3d",
+          "note": "Allen Human Reference Atlas 3D 2020 (CC BY 4.0), hemisferio izq. reflejado; trasladado al tálamo de BodyParts3D de la capa profunda",
+          "label": "MG"
+        }
+      ],
+      "label_short": "CGM",
+      "note": "Relevo talámico de la vía auditiva (colículo inferior -> CGM -> corteza auditiva). Vía auditiva bilateral: una lesión unilateral rara vez da hipoacusia.",
+      "type": "region",
+      "status": "draft"
+    },
+    {
+      "id": "bs.pons.r.locus_coeruleus",
+      "name_es": "Locus coeruleus der.",
+      "name_en": "Locus coeruleus right",
+      "parent": "bs.pons.m.gross",
+      "laterality": "r",
+      "granularity": "fine",
+      "fidelity": "schematic",
+      "priority": "brainstem_cranial",
+      "sources": [
+        {
+          "atlas": "inhouse_schematic",
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "locus_coeruleus"
+        }
+      ],
+      "label_short": "Locus coeruleus",
+      "note": "Núcleo noradrenérgico de la protuberancia rostral, bajo el suelo del IV ventrículo. Didáctico: no lo usa ninguna regla de localización (degeneración precoz en Parkinson/Alzheimer).",
+      "type": "region",
+      "status": "draft"
+    },
+    {
+      "id": "bs.medulla.r.dorsal_motor_nucleus_vagus",
+      "name_es": "Núcleo motor dorsal del vago der.",
+      "name_en": "Dorsal motor nucleus of the vagus right",
+      "parent": "bs.medulla.m.gross",
+      "laterality": "r",
+      "granularity": "fine",
+      "fidelity": "atlas",
+      "body_side": "ipsi",
+      "priority": "brainstem_cranial",
+      "sources": [
+        {
+          "atlas": "z_anatomy_ona",
+          "label": "bs_n_dorsal_vagal"
+        }
+      ],
+      "label_short": "N. dorsal vago",
+      "note": "Parasimpático preganglionar del X (vísceras torácicas y abdominales). Suelo del IV ventrículo, lateral al XII.",
+      "type": "region",
+      "status": "draft"
+    },
+    {
+      "id": "sub.r.medial_geniculate",
+      "name_es": "Cuerpo geniculado medial (CGM) der.",
+      "name_en": "Medial geniculate body right",
+      "parent": "sub.r.thalamus",
+      "laterality": "r",
+      "granularity": "fine",
+      "fidelity": "atlas",
+      "priority": "sensory",
+      "sources": [
+        {
+          "atlas": "allen_hra_3d",
+          "note": "Allen Human Reference Atlas 3D 2020 (CC BY 4.0), hemisferio izq. reflejado; trasladado al tálamo de BodyParts3D de la capa profunda",
+          "label": "MG"
+        }
+      ],
+      "label_short": "CGM",
+      "note": "Relevo talámico de la vía auditiva (colículo inferior -> CGM -> corteza auditiva). Vía auditiva bilateral: una lesión unilateral rara vez da hipoacusia.",
+      "type": "region",
+      "status": "draft"
+    },
+    {
+      "id": "bs.medulla.m.area_postrema",
+      "name_es": "Área postrema",
+      "name_en": "Area postrema",
+      "parent": "bs.medulla.m.gross",
+      "laterality": "m",
+      "granularity": "fine",
+      "fidelity": "schematic",
+      "priority": "brainstem_cranial",
+      "sources": [
+        {
+          "atlas": "inhouse_schematic",
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "area_postrema"
+        }
+      ],
+      "label_short": "Área postrema",
+      "note": "Órgano circunventricular del óbex (centro del vómito). Síndrome del área postrema: hipo y vómitos incoercibles (p. ej. NMOSD).",
+      "type": "region",
+      "status": "draft"
+    },
+    {
+      "id": "bs.midbrain.m.raphe_nuclei",
+      "name_es": "Núcleos del rafe (mesencéfalo)",
+      "name_en": "Raphe nuclei (midbrain)",
+      "parent": "bs.midbrain.m.gross",
+      "laterality": "m",
+      "granularity": "fine",
+      "fidelity": "schematic",
+      "priority": "brainstem_cranial",
+      "sources": [
+        {
+          "atlas": "inhouse_schematic",
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "raphe_nuclei"
+        }
+      ],
+      "label_short": "Rafe",
+      "note": "Núcleos serotoninérgicos de la línea media. Didáctico: sin regla de localización.",
+      "type": "region",
+      "status": "draft"
+    },
+    {
+      "id": "bs.pons.m.raphe_nuclei",
+      "name_es": "Núcleos del rafe (puente)",
+      "name_en": "Raphe nuclei (pons)",
+      "parent": "bs.pons.m.gross",
+      "laterality": "m",
+      "granularity": "fine",
+      "fidelity": "schematic",
+      "priority": "brainstem_cranial",
+      "sources": [
+        {
+          "atlas": "inhouse_schematic",
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "raphe_nuclei"
+        }
+      ],
+      "label_short": "Rafe",
+      "note": "Núcleos serotoninérgicos de la línea media. Didáctico: sin regla de localización.",
+      "type": "region",
+      "status": "draft"
+    },
+    {
+      "id": "bs.medulla.m.raphe_nuclei",
+      "name_es": "Núcleos del rafe (bulbo)",
+      "name_en": "Raphe nuclei (medulla)",
+      "parent": "bs.medulla.m.gross",
+      "laterality": "m",
+      "granularity": "fine",
+      "fidelity": "schematic",
+      "priority": "brainstem_cranial",
+      "sources": [
+        {
+          "atlas": "inhouse_schematic",
+          "note": "Esquema NeuroLoc anclado a núcleos/haces reales (pipeline/bs_schematic.py); posición aproximada",
+          "label": "raphe_nuclei"
+        }
+      ],
+      "label_short": "Rafe",
+      "note": "Núcleos serotoninérgicos de la línea media. Didáctico: sin regla de localización.",
+      "type": "region",
+      "status": "draft"
     }
   ],
   "body_side_values": [

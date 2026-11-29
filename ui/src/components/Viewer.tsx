@@ -173,6 +173,7 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
       setLayers(next)
     }
     const name = (xs: string[]) => {
+      if (xs.length > 1 && xs.every((x) => /^bs\.medulla\.[lr]\.nucleus_(gracilis|cuneatus)$/.test(x))) return 'Núcleos grácil y cuneiforme'
       const a = ref.current?.getLabel(xs[0]) ?? (reg ? fullName(reg, xs[0]) : null); if (!a) return ''
       if (xs.length < 2 || !/^sc\./.test(xs[0])) return a.replace(/ (izq|der)\.$/, '').replace(/ \((base pontina|pedúnculo|pirámide)[^)]*\)/, '')
         + (xs.length > 1 && /^bs\./.test(xs[0]) ? ' (tronco del encéfalo)' : '')
