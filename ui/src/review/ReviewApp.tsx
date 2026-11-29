@@ -29,7 +29,7 @@ function Tree({ n, traced, onJump }: { n: Node; traced: boolean; onJump: (i: Ite
   const rows: React.JSX.Element[] = []
   const walk = (x: Node, d: number, key: string) => {
     const kids = x.children ?? []
-    const mark = traced && x.ok !== undefined ? (x.ok ? <Check size={16} strokeWidth={2.8} className="rv-ok" aria-label="se cumple" /> : <X size={16} strokeWidth={2.8} className="rv-ko" aria-label="no se cumple" />) : null
+    const mark = traced && x.ok !== undefined ? (x.ok ? <Check size={16} strokeWidth={2.8} className="rv-ok" aria-label="se cumple" /> : <X size={16} strokeWidth={2.8} className="rv-no" aria-label="no se cumple" />) : null
     if (kids.length || x.op === 'not') {
       const label = x.op === 'all' ? 'Todas estas condiciones' : x.op === 'any' ? 'Al menos una de estas' : x.op === 'atLeast' ? `Al menos ${x.n}` : 'No debe darse'
       const count = x.op === 'not' ? '' : traced ? `${kids.filter((k) => k.ok).length} de ${kids.length}` : x.op === 'atLeast' ? `de ${kids.length}` : ''
@@ -124,11 +124,12 @@ export function ReviewApp() {
   }, [traces, groups])
 
   const needle = q.trim().toLowerCase()
-  const pool = needle ? items.filter((i) => i.kind === tab) : group?.items ?? []
+  const wide = !!needle || (fFired && !!traces)
+  const pool = wide ? items.filter((i) => i.kind === tab) : group?.items ?? []
   const visible = pool.filter((i) => (!needle || `${i.id} ${i.title} ${i.rule.text?.es ?? i.rule.es ?? ''}`.toLowerCase().includes(needle))
     && (!fPend || !rev[i.id]?.verdict) && (!fObj || rev[i.id]?.verdict === 'objection') && (!fFired || isFired(i.id)))
   const main = visible.filter((i) => !i.coarse), coarse = visible.filter((i) => i.coarse)
-  const flat = [...main, ...(coarseOpen || needle ? coarse : [])]
+  const flat = [...main, ...(coarseOpen || wide ? coarse : [])]
   const item = items.find((i) => i.id === sel) ?? flat[0]
 
   const setRev = (id: string, v: Review[string]) => setRevAll((s) => ({ ...s, [id]: v }))
@@ -200,9 +201,9 @@ export function ReviewApp() {
   const list = (
     <section className="rv-list">
       <div className="rv-pad">
-        <span className="rv-lbl">{needle ? 'Búsqueda' : tab === 'sig' ? 'Familia' : 'Nivel'}</span>
-        <h2 className="rv-h1">{needle ? `${visible.length} resultados` : group ? groupTitle(tab, group.key) : ''}</h2>
-        {!needle && group && <p className="rv-mono rv-mu rv-small">{group.items.filter((i) => !i.coarse).length} {group.items.filter((i) => !i.coarse).length === 1 ? 'regla' : 'reglas'}{group.items.some((i) => i.coarse) ? ` + ${group.items.filter((i) => i.coarse).length} aproximadas` : ''} · {reviewed(statsByGroup[group.key])} de {group.items.length} revisadas</p>}
+        <span className="rv-lbl">{needle ? 'Búsqueda' : wide ? 'Todos los niveles · caso' : tab === 'sig' ? 'Familia' : 'Nivel'}</span>
+        <h2 className="rv-h1">{needle ? `${visible.length} resultados` : wide ? `${visible.length} ${tab === 'loc' ? 'se activan' : 'presentes'}` : group ? groupTitle(tab, group.key) : ''}</h2>
+        {!wide && group && <p className="rv-mono rv-mu rv-small">{group.items.filter((i) => !i.coarse).length} {group.items.filter((i) => !i.coarse).length === 1 ? 'regla' : 'reglas'}{group.items.some((i) => i.coarse) ? ` + ${group.items.filter((i) => i.coarse).length} aproximadas` : ''} · {reviewed(statsByGroup[group.key])} de {group.items.length} revisadas</p>}
       </div>
       <div className="rv-pad rv-searchwrap">
         <label className="rv-search"><Search size={16} aria-hidden="true" /><input ref={searchRef} type="search" placeholder="Buscar regla, estructura o código" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar regla" /><kbd>/</kbd></label>
@@ -210,16 +211,16 @@ export function ReviewApp() {
       <div className="rv-pad rv-chips">
         <button type="button" className={`rv-tg${fPend ? ' is-on' : ''}`} aria-pressed={fPend} onClick={() => setFPend(!fPend)}>Pendientes<span className="rv-mono">{pool.filter((i) => !rev[i.id]?.verdict).length}</span></button>
         <button type="button" className={`rv-tg${fObj ? ' is-on' : ''}`} aria-pressed={fObj} onClick={() => setFObj(!fObj)}>Objeciones<span className="rv-mono">{pool.filter((i) => rev[i.id]?.verdict === 'objection').length}</span></button>
-        {traces && <button type="button" className={`rv-tg${fFired ? ' is-on' : ''}`} aria-pressed={fFired} onClick={() => setFFired(!fFired)}>{tab === 'loc' ? 'Se activa con el caso' : 'Presentes en el caso'}<span className="rv-mono">{pool.filter((i) => isFired(i.id)).length}</span></button>}
+        {traces && <button type="button" className={`rv-tg${fFired ? ' is-on' : ''}`} aria-pressed={fFired} onClick={() => { const on = !fFired; setFFired(on); if (on) { const f = items.find((i) => i.kind === tab && isFired(i.id)); if (f) setSel(f.id) } }}>{tab === 'loc' ? 'Se activa con el caso' : 'Presentes en el caso'}<span className="rv-mono">{pool.filter((i) => isFired(i.id)).length}</span></button>}
       </div>
       <div className="rv-rows" role="list">
-        {main.map((i) => <Row key={i.id} i={i} on={i.id === item?.id} v={rev[i.id]?.verdict} fired={isFired(i.id)} onPick={() => { setSel(i.id); setPane('detail') }} showGroup={needle ? groupTitle(i.kind, i.group) : ''} />)}
-        {coarse.length > 0 && !needle && (
+        {main.map((i) => <Row key={i.id} i={i} on={i.id === item?.id} v={rev[i.id]?.verdict} fired={isFired(i.id)} onPick={() => { setSel(i.id); setPane('detail') }} showGroup={wide ? groupTitle(i.kind, i.group) : ''} />)}
+        {coarse.length > 0 && !wide && (
           <button type="button" className="rv-fold" aria-expanded={coarseOpen} onClick={() => setCoarseOpen(!coarseOpen)}>
             {coarseOpen ? <ChevronDown size={14} strokeWidth={2.4} aria-hidden="true" /> : <ChevronRight size={14} strokeWidth={2.4} aria-hidden="true" />}Aproximadas · red de seguridad · {coarse.length}
           </button>
         )}
-        {(coarseOpen || needle) && coarse.map((i) => <Row key={i.id} i={i} on={i.id === item?.id} v={rev[i.id]?.verdict} fired={isFired(i.id)} onPick={() => { setSel(i.id); setPane('detail') }} showGroup={needle ? groupTitle(i.kind, i.group) : ''} />)}
+        {(coarseOpen || wide) && coarse.map((i) => <Row key={i.id} i={i} on={i.id === item?.id} v={rev[i.id]?.verdict} fired={isFired(i.id)} onPick={() => { setSel(i.id); setPane('detail') }} showGroup={wide ? groupTitle(i.kind, i.group) : ''} />)}
         {!visible.length && <p className="rv-empty rv-mu">Ninguna regla con estos filtros.</p>}
       </div>
       <div className="rv-pad"><button type="button" className="rv-next" onClick={advance} disabled={!nextPending(flat, rev, item?.id)}>Siguiente pendiente<ArrowRight size={18} strokeWidth={2.4} aria-hidden="true" /><kbd>⏎</kbd></button></div>
@@ -232,7 +233,7 @@ export function ReviewApp() {
         <a className="rv-logo" href="./" aria-label="Volver a la exploración"><ArrowLeft size={18} aria-hidden="true" className="rv-back-ic" />NEURO<span>LOC</span></a>
         <span className="rv-lbl rv-mu rv-title">Revisión</span>
         <nav className="rv-tabs" aria-label="Familia de reglas">
-          {TABS.map((t) => <button key={t.id} type="button" className={`rv-tg${tab === t.id ? ' is-on' : ''}`} aria-pressed={tab === t.id} onClick={() => switchTab(t.id)}>{t.label}<span className="rv-mono">{items.filter((i) => i.kind === t.id).length}</span></button>)}
+          {TABS.map((t) => <button key={t.id} type="button" className={`rv-tg${tab === t.id ? ' is-on' : ''}`} aria-pressed={tab === t.id} onClick={() => switchTab(t.id)}>{t.label}<span className="rv-mono">{items.filter((i) => i.kind === t.id).length}</span>{traces && <span className="rv-tabfire" title="Activas con el caso"><i />{items.filter((i) => i.kind === t.id && isFired(i.id)).length}</span>}</button>)}
         </nav>
         <span className="rv-flex" />
         <div className="rv-progress" aria-live="polite"><span className="rv-mono"><b>{reviewed(total)}</b> / {total.total}</span><SegBar s={total} /></div>
@@ -328,7 +329,7 @@ function Detail({ item, rev, traces, exName, names, onJump, onBack, onPick, onCo
       </div>
       <h1 className="rv-h1 rv-dtitle">{paren}{sub && <span className="rv-mu"> {sub}</span>}</h1>
       {showTree && <div className="rv-treewrap">
-        <div className="rv-treehead"><span className="rv-lbl rv-ink">{item.kind === 'loc' ? 'Se activa si…' : item.kind === 'sig' ? (tree.children?.length ? 'Lo deduce el sistema de' : 'Lo marca el médico al registrar') : 'Se cumple cuando'}</span>{traces && <span className="rv-mono rv-mu">con {exName ?? 'el caso'}</span>}</div>
+        <div className="rv-treehead"><span className="rv-lbl rv-ink">{item.kind === 'loc' ? 'Se activa si…' : item.kind === 'sig' ? (tree.children?.length ? 'Lo deduce el sistema de' : 'Lo marca el médico al registrar') : 'Se cumple cuando'}</span>{traces && <span className="rv-treekey"><span className="rv-mu">Con {exName ?? 'el caso'}:</span><span><Check size={13} strokeWidth={3} className="rv-ok" aria-hidden="true" />se cumple</span><span><X size={13} strokeWidth={3} className="rv-no" aria-hidden="true" />no se cumple</span></span>}</div>
         <Tree n={tree} traced={!!shown} onJump={onJump} />
         {r.forEach === 'side' && item.kind === 'loc' && <p className="rv-mu rv-small">Se evalúa por separado para cada lado; «del lado estudiado» es ese lado.</p>}
       </div>}

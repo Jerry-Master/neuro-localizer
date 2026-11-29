@@ -134,3 +134,10 @@
 @media (max-width: 1099px) { .rv-detail { overflow: visible !important; } .rv-scroll { overflow: visible; padding: 16px; } .rv-verdict { position: sticky; bottom: 0; padding: 10px 16px 14px; } }
 .rv-row { flex-shrink: 0; } .rv-rows { gap: 6px; padding-bottom: 8px; } .rv-row { padding: 14px 16px; gap: 16px; } .rv-rowmain { gap: 8px; } .rv-rowmeta { gap: 10px; }
 .rv-fold { flex-shrink: 0; padding-top: 20px; } .rv-list .rv-rows > * { flex-shrink: 0; }
+.rv-no { color: var(--nl-text-faint); flex: none; } .rv-tl.is-false { color: var(--nl-text-muted); }
+.rv-treehead { flex-wrap: wrap; row-gap: 6px; justify-content: space-between; }
+.rv-treekey { display: inline-flex; gap: 14px; align-items: center; font: 500 12px "JetBrains Mono", monospace; } .rv-treekey span { display: inline-flex; gap: 5px; align-items: center; }
+.rv-tabfire { display: inline-flex; align-items: center; gap: 5px; font: 700 12px "JetBrains Mono", monospace; color: var(--nl-accent); } .rv-tabfire i { width: 8px; height: 8px; background: var(--nl-accent); }
+.rv-tg.is-on .rv-tabfire { color: var(--nl-accent); }
+.rv-title { display: none; } .rv-case select { max-width: 170px; text-overflow: ellipsis; } .rv-top { gap: 12px; padding: 8px 18px; flex-wrap: nowrap; } .rv-progress .rv-seg { width: 110px; } .rv-tg { padding: 0 12px; }
+@media (max-width: 1099px) { .rv-top { flex-wrap: wrap; } }
