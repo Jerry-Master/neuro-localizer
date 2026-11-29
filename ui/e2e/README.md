@@ -1,4 +1,4 @@
-# NeuroLoc · e2e críticos (Playwright)
+# neurospot · e2e críticos (Playwright)
 
 Flujos cubiertos (`critical.spec.ts`): rellenar el formulario («No explorado» + un hallazgo) y Localizar; resultado con cero hallazgos; En cada test fallan también los errores de consola, `pageerror` y HTTP ≥ 400.
 

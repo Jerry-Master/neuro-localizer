@@ -1,8 +1,8 @@
-# NeuroLoc — copyright and licensing notice
+# neurospot — copyright and licensing notice
 
 Required Notice: Copyright (c) 2026 José Pérez Cano (https://github.com/Jerry-Master)
 
-NeuroLoc is **not open source**. It is licensed under the **PolyForm Strict License 1.0.0**
+neurospot is **not open source**. It is licensed under the **PolyForm Strict License 1.0.0**
 (see [LICENSE.md](LICENSE.md), <https://polyformproject.org/licenses/strict/1.0.0>):
 noncommercial use only, with no right to distribute the software or to make changes or
 new works based on it.
@@ -20,5 +20,5 @@ territories atlas, BodyParts3D, PAM50 and the Human Reference Atlas), and the np
 dependencies. Those files are governed by their own licenses, and the PolyForm Strict
 License does not restrict any right those licenses grant.
 
-**Not a medical device.** NeuroLoc is a prototype. It has not been clinically validated
+**Not a medical device.** neurospot is a prototype. It has not been clinically validated
 and must not be used to make clinical decisions.

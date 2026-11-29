@@ -12,6 +12,7 @@ import { ux, uxn } from './i18n/ux'
 import { validateExam } from './model/validate'
 import { runEngine } from './engine/run'
 import { VoiceCapture } from './components/Capture'
+import { Logo } from './components/Logo'
 import { FinalCheck } from './components/FinalCheck'
 import { NATURES, ResultCard } from './components/Result'
 import { mapHighlight } from './result/highlight'
@@ -101,7 +102,7 @@ export function App() {
     <header className="nl-header">
       {(desktop ? resView : mobileResult)
         ? <button type="button" className="nl-btn nl-btn-tertiary" onClick={() => { setMobileResult(false); setResView(false) }}><ChevronLeft size={20} aria-hidden="true" />{t('common.action.edit')}</button>
-        : <div className="nl-brand"><span className="nl-brand-title">{t('app.title')}</span><span className="nl-brand-sub">{t('app.subtitle')}</span></div>}
+        : <div className="nl-brand"><Logo /><span className="nl-brand-sub">{t('app.subtitle')}</span></div>}
       <div className="nl-header-actions">
         {desktop && <>
           <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('examples')}><BookOpen size={18} aria-hidden="true" />{ux('examples.button', l)}</button>
