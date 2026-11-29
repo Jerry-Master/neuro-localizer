@@ -1,4 +1,4 @@
-# Créditos y licencias de los assets del visor 3D (NeuroLoc, prototipo)
+# Créditos y licencias de los assets del visor 3D (neurospot, prototipo)
 
 PROTOTIPO — NO APTO PARA USO CLÍNICO. Atlas promedio poblacional; no representa la anatomía de un paciente.
 
@@ -13,7 +13,7 @@ PROTOTIPO — NO APTO PARA USO CLÍNICO. Atlas promedio poblacional; no represen
 - Licencia: FreeSurfer Software License Agreement v1.0 (Parte B permite usar, modificar y redistribuir con el
   texto de la licencia; sin garantía; no destinado a uso clínico). Texto: https://github.com/freesurfer/freesurfer/blob/dev/LICENSE.txt
 - Modificaciones: conversión a glTF, ejes RAS -> Y-up, normales recalculadas, etiquetas -> atributo `_REGION`
-  con IDs NeuroLoc, compresión meshopt + cuantización (glTF-Transform).
+  con IDs neurospot, compresión meshopt + cuantización (glTF-Transform).
 
 ## Territorios arteriales (atributo `_TERR` de la corteza y assets/territories_deep.glb)
 - **Digital 3D Brain MRI Arterial Territories Atlas** © 2021 The Johns Hopkins University. Liu CF, Hsu J, Xu X, Kim G,
@@ -23,7 +23,7 @@ PROTOTIPO — NO APTO PARA USO CLÍNICO. Atlas promedio poblacional; no represen
   distribuyen aquí (proyección por vértice sobre fsaverage e isosuperficies) se comparten bajo la misma licencia.
 - Modificaciones: proyección a la superficie pial de fsaverage (muestreo a 1–3 mm de profundidad, relleno por vecino
   más cercano, transformación MNI305→MNI152 de FreeSurfer), marching cubes de los territorios profundos, decimación
-  y compresión meshopt; etiquetas renombradas a IDs NeuroLoc (mapeo en `docs/atlas-registry-draft.json`, `sources[atlas=liu_2023_arterial_territories]`).
+  y compresión meshopt; etiquetas renombradas a IDs neurospot (mapeo en `docs/atlas-registry-draft.json`, `sources[atlas=liu_2023_arterial_territories]`).
 
 ## Vasos (assets/vessels.high.glb y assets/vessels.low.glb)
 - **BodyParts3D 4.0**, © The Database Center for Life Science (DBCLS), CC BY-SA 2.1 Japan según las cabeceras de los OBJ (CC BY 4.0 según el aviso actual de NBDC)
@@ -31,7 +31,7 @@ PROTOTIPO — NO APTO PARA USO CLÍNICO. Atlas promedio poblacional; no represen
   https://dbarchive.biosciencedbc.jp/data/bodyparts3d/
 - Modificaciones: selección de elementos arteriales por concepto FMA, reflejo izq./der. donde BP3D solo publica un
   lado, alineación afín (ICP) de los hemisferios BP3D a la pial de fsaverage, ejes a Y-up, etiquetas -> `_REGION` con
-  IDs NeuroLoc, decimación y compresión meshopt. Se comparten bajo la misma licencia.
+  IDs neurospot, decimación y compresión meshopt. Se comparten bajo la misma licencia.
 
 ## Tronco del encéfalo y pares craneales (assets/brainstem.high.glb, assets/brainstem.low.glb)
 - **Allen Human Reference Atlas 3D 2020** (version_1, `annotation.nii.gz` + ontología Structure graph 16), © Allen Institute
@@ -51,7 +51,7 @@ PROTOTIPO — NO APTO PARA USO CLÍNICO. Atlas promedio poblacional; no represen
   colículos, núcleos de pares craneales (III, IV, Edinger-Westphal, VI, VII motor, vestibulares, cocleares, ambiguo,
   XII, solitario) y raíces de los pares III–XII.
 - Modificaciones: reflejo izq./der. (Allen), recorte al tronco, remallado (marching cubes), suavizado gaussiano y de
-  Taubin, atenuación de los extremos cortados, MNI152 -> fsaverage (MNI305), etiquetas -> `_REGION` con IDs NeuroLoc,
+  Taubin, atenuación de los extremos cortados, MNI152 -> fsaverage (MNI305), etiquetas -> `_REGION` con IDs neurospot,
   decimación y compresión meshopt. Las partes derivadas de obras CC BY-SA se comparten bajo la misma licencia.
 
 ## Médula espinal (assets/spinal.high.glb, assets/spinal.low.glb)
@@ -61,7 +61,7 @@ PROTOTIPO — NO APTO PARA USO CLÍNICO. Atlas promedio poblacional; no represen
   NIAID; K. Börner), CC BY 4.0, https://github.com/hubmapconsortium/ccf-releases (commit b036a91a). Usado solo para la
   línea central (curvaturas cervical/torácica y cono medular) a la que se deforma PAM50.
 - Modificaciones: deformación de PAM50 a lo largo de la línea central del HRA, unión con el bulbo de Z-Anatomy,
-  suavizado de Taubin, etiquetas -> `_REGION` con IDs NeuroLoc, decimación y compresión meshopt.
+  suavizado de Taubin, etiquetas -> `_REGION` con IDs neurospot, decimación y compresión meshopt.
 
 ## Software
 three.js (MIT), @react-three/fiber y drei (MIT), React (MIT), glTF-Transform (MIT), meshoptimizer (MIT).
@@ -73,11 +73,11 @@ three.js (MIT), @react-three/fiber y drei (MIT), React (MIT), glTF-Transform (MI
   cuerpo calloso FJ1742, nervio óptico FJ1313+FJ1772 / FJ1364+FJ1819, quiasma FJ1771+FJ1818, cintillas FJ1773/FJ1820.
 - Modificaciones: cápsula interna dividida en brazo anterior / rodilla / brazo posterior (corte en el vértice medial de la «V» axial);
   cerebelo dividido en hemisferios y vermis (±7 mm de la línea media); simplificación y compresión meshopt.
-- **Esquemas NeuroLoc** (no anatomía registrada; `fidelity: schematic`): radiación óptica (asa de Meyer y fibras parietales,
+- **Esquemas neurospot** (no anatomía registrada; `fidelity: schematic`): radiación óptica (asa de Meyer y fibras parietales,
   tubos entre el CGL y los labios de la cisura calcarina de Desikan), tracto olfatorio, corona radiada y núcleo dentado.
   Pipeline: `viewer3d/pipeline/build_deep.py`.
 
 ## Sistema nervioso periférico (assets/pns.glb) — v3
-- **Esquema NeuroLoc, no anatómico**: raíces C5–T1 y L1–S5 que salen de los segmentos de `spinal.high.glb`, cola de caballo
+- **Esquema neurospot, no anatómico**: raíces C5–T1 y L1–S5 que salen de los segmentos de `spinal.high.glb`, cola de caballo
   (porción intratecal bajo el cono), plexos braquial y lumbosacro, nervios de los miembros sobre proporciones corporales estándar
   con sub-regiones de atrapamiento, y una silueta translúcida de contexto. Sin fuente externa. Pipeline: `viewer3d/pipeline/build_pns.py`.

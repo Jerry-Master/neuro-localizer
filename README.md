@@ -1,4 +1,4 @@
-# NeuroLoc
+# neurospot
 
 Prototipo que localiza lesiones neurológicas a partir del examen neurológico (sin historial médico), de forma determinista e interpretable, y las muestra en un atlas 3D.
 
@@ -66,7 +66,7 @@ El repositorio es https://github.com/Jerry-Master/neuro-localizer (rama `main`).
 
 ## Licencia
 
-NeuroLoc **no es software libre**. © 2026 José Pérez Cano, bajo la [PolyForm Strict License 1.0.0](LICENSE.md) (detalles en [`NOTICE.md`](NOTICE.md)).
+neurospot **no es software libre**. © 2026 José Pérez Cano, bajo la [PolyForm Strict License 1.0.0](LICENSE.md) (detalles en [`NOTICE.md`](NOTICE.md)).
 
 - Permitido sin pagar: uso no comercial (estudio personal, investigación, y uso no comercial por universidades, centros públicos de investigación, organizaciones sanitarias públicas y administraciones).
 - No permitido sin licencia escrita: cualquier uso comercial, redistribuir el software, modificarlo o crear obras derivadas. La licencia comercial puede incluir pago de licencia o royalties. Contacto: https://github.com/Jerry-Master

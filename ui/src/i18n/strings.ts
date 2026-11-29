@@ -6,7 +6,7 @@ type Entry = { es: string; en: string }
 const e = (es: string, en: string): Entry => ({ es, en })
 
 export const STRINGS = {
-  'app.title': e('Localización neurológica', 'Neurological localization'),
+  'app.title': e('neurospot', 'neurospot'),
   'app.subtitle': e('Exploración neurológica', 'Neurological examination'),
   'app.lang': e('English', 'Español'),
   'app.menu': e('Más opciones', 'More options'),

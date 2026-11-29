@@ -1,4 +1,4 @@
-/* NeuroLoc UI — consumes only tokens.css variables (no loose hex values). */
+/* neurospot UI — consumes only tokens.css variables (no loose hex values). */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; background: var(--nl-bg); color: var(--nl-text); font-family: var(--nl-font-sans); font-size: var(--nl-text-md); line-height: var(--nl-leading-normal); -webkit-text-size-adjust: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }

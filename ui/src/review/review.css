@@ -15,7 +15,7 @@
 /* barra superior */
 .rv-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 18px; min-height: 60px; padding: 8px 24px; margin-bottom: 10px; background: var(--nl-surface); flex-wrap: wrap; }
 .rv-logo { display: inline-flex; align-items: center; gap: 8px; font: 700 26px var(--nl-font-display); letter-spacing: .04em; color: var(--nl-text); text-decoration: none; }
-.rv-logo span { color: var(--nl-primary); } .rv-back-ic { display: none; }
+.rv-logo .ns-logo { height: 40px; } .rv-back-ic { display: none; }
 .rv-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
 .rv-tg { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; background: var(--nl-surface-2); color: var(--nl-text); font-weight: 600; clip-path: var(--nl-cut); white-space: nowrap; }
 .rv-tg .rv-mono { opacity: .7; } .rv-tg.is-on { background: var(--nl-text); color: var(--nl-bg); }

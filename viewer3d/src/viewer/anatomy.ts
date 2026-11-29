@@ -1,4 +1,4 @@
-// Anatomical knowledge for the viewer (NeuroLoc v3): exploded-view groups, functional units (what a tap selects),
+// Anatomical knowledge for the viewer (neurospot v3): exploded-view groups, functional units (what a tap selects),
 // pathways (what «show the whole pathway» selects), schematic flags and short clinical blurbs for the inspector.
 // Blurbs are standard textbook localization facts written for orientation; they are PENDING clinical review like the rules.
 

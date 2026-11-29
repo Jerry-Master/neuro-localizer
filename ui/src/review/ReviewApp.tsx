@@ -2,6 +2,7 @@
 // three families (localization · derived signs · discriminators), navigated by anatomical level (map) or sign family.
 // A clinician gives each rule a verdict (Conforme / Objeción / Dudas, keys C · O · D) and an optional comment; the review stays in this
 // browser and is exported as JSON or CSV. «Probar con un caso» evaluates every rule against an example exam (✓/✗ per condition).
+import { Logo } from '../components/Logo'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronRight, Download, FlaskConical, Route, Search, X } from 'lucide-react'
 import { ENGINE_VERSION, RULESET_VERSION, DISCRIMINATORS } from '../../../algo/src/index.ts'
@@ -164,7 +165,7 @@ export function ReviewApp() {
     const body = kind === 'json' ? JSON.stringify({ ruleset_version: RULESET_VERSION, engine_version: ENGINE_VERSION, exported_at: new Date().toISOString(), items: rows }, null, 2)
       : ['rule_id;kind;structure;validation_status;verdict;comment;at', ...rows.map((i) => [i.rule_id, i.kind, i.structure, i.validation_status, i.verdict, i.comment, i.at].map((x) => `"${String(x).replaceAll('"', '""')}"`).join(';'))].join('\n')
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: kind === 'json' ? 'application/json' : 'text/csv' }))
-    a.download = `neuroloc-revision-reglas-${RULESET_VERSION}.${kind}`; a.click(); URL.revokeObjectURL(a.href)
+    a.download = `neurospot-revision-reglas-${RULESET_VERSION}.${kind}`; a.click(); URL.revokeObjectURL(a.href)
   }
 
   const exName = EXAMPLES.find((e) => e.id === caseId)?.name?.es
@@ -230,7 +231,7 @@ export function ReviewApp() {
   return (
     <div className="rv-app" data-pane={pane}>
       <header className="rv-top">
-        <a className="rv-logo" href="./" aria-label="Volver a la exploración"><ArrowLeft size={18} aria-hidden="true" className="rv-back-ic" />NEURO<span>LOC</span></a>
+        <a className="rv-logo" href="./" aria-label="Volver a la exploración"><ArrowLeft size={18} aria-hidden="true" className="rv-back-ic" /><Logo /></a>
         <span className="rv-lbl rv-mu rv-title">Revisión</span>
         <nav className="rv-tabs" aria-label="Familia de reglas">
           {TABS.map((t) => <button key={t.id} type="button" className={`rv-tg${tab === t.id ? ' is-on' : ''}`} aria-pressed={tab === t.id} onClick={() => switchTab(t.id)}>{t.label}<span className="rv-mono">{items.filter((i) => i.kind === t.id).length}</span>{traces && <span className="rv-tabfire" title="Activas con el caso"><i />{items.filter((i) => i.kind === t.id && isFired(i.id)).length}</span>}</button>)}
