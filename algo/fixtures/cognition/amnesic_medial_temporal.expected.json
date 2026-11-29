@@ -1,0 +1,256 @@
+{
+  "schema_version": "0.4.0",
+  "registry_version": "0.4.3-draft",
+  "exam_id": "ex-amnesic-medial-temporal",
+  "engine": {
+    "version": "0.4.0",
+    "ruleset_version": "0.5.0"
+  },
+  "status": "undetermined",
+  "derived_signs": [],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "cortex",
+      "sublevel": "medial_temporal",
+      "side": "bilateral",
+      "structure": {
+        "atlas_id": "sub.l.hippocampus",
+        "label": "lóbulo temporal medial o circuito de Papez (hipocampo, tálamo)"
+      },
+      "compatibility": "most",
+      "specificity": "coarse",
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 2,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 2,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.43,
+      "explains": [
+        "/mental_status/memory/short_term",
+        "/mental_status/memory/long_term"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "rule_ids": [
+        "LOC-CRS-043",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "undetermined",
+      "side": "bilateral",
+      "structure": {
+        "label": "afectación cerebral difusa o bihemisférica (no localiza una lesión focal)"
+      },
+      "compatibility": "also",
+      "specificity": "coarse",
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "diffuse",
+      "lesion_type": "unspecified",
+      "score": 2,
+      "prior": -0.8,
+      "score_breakdown": {
+        "explained": 2,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.15,
+      "explains": [
+        "/mental_status/memory/short_term",
+        "/mental_status/memory/long_term"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "rule_ids": [
+        "LOC-CRS-042",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 2,
+        "n_head": 0,
+        "n_L": 0,
+        "n_R": 0,
+        "n_global": 2
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/mental_status/memory/short_term",
+        "/mental_status/memory/long_term"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "localize",
+      "template_id": "loc.crs.043",
+      "params": {
+        "lesion_side": "bilateral"
+      },
+      "text": "Hallazgo poco específico (memoria a corto o largo plazo) → nivel más concreto que permite la exploración: lóbulo temporal medial o circuito de Papez (hipocampo, tálamo).",
+      "supporting_findings": [
+        "/mental_status/memory/short_term",
+        "/mental_status/memory/long_term"
+      ],
+      "rule_ids": [
+        "LOC-CRS-043"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S3",
+      "stage": "localize",
+      "template_id": "loc.crs.042",
+      "params": {
+        "lesion_side": "bilateral"
+      },
+      "text": "Hallazgo poco específico (estado mental, liberación frontal o signos meníngeos) → nivel más concreto que permite la exploración: afectación cerebral difusa o bihemisférica (no localiza una lesión focal).",
+      "supporting_findings": [
+        "/mental_status/memory/short_term",
+        "/mental_status/memory/long_term"
+      ],
+      "rule_ids": [
+        "LOC-CRS-042"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S4",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-CRS-043:2:0:0.43,LOC-CRS-042:2:-0.8:0.15"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S2",
+        "S3"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.3-draft",
+    "case_id": "ex-amnesic-medial-temporal",
+    "regions": [
+      {
+        "atlas_id": "sub.l.hippocampus",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.43,
+        "hypothesis": "h1",
+        "label": "lóbulo temporal medial o circuito de Papez (hipocampo, tálamo)"
+      },
+      {
+        "atlas_id": "sub.r.hippocampus",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.43,
+        "hypothesis": "h1",
+        "label": "lóbulo temporal medial o circuito de Papez (hipocampo, tálamo)"
+      },
+      {
+        "atlas_id": "sub.l.thalamus",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.43,
+        "hypothesis": "h1",
+        "label": "lóbulo temporal medial o circuito de Papez (hipocampo, tálamo)"
+      },
+      {
+        "atlas_id": "sub.r.thalamus",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.43,
+        "hypothesis": "h1",
+        "label": "lóbulo temporal medial o circuito de Papez (hipocampo, tálamo)"
+      }
+    ],
+    "camera_hint": {
+      "focus": "sub.l.hippocampus",
+      "view": "auto"
+    },
+    "layers_hint": []
+  },
+  "suggested_exams": [],
+  "warnings": [
+    {
+      "code": "COARSE_LOCALIZATION_ONLY",
+      "text": "Hallazgos poco específicos: solo se puede localizar de forma aproximada; la incertidumbre es alta.",
+      "pointers": [
+        "/mental_status/memory/short_term",
+        "/mental_status/memory/long_term"
+      ]
+    },
+    {
+      "code": "UNDETERMINED",
+      "text": "No lo sé: con estos hallazgos ninguna localización es claramente más probable (la mejor alcanza 43 %; 43 % corresponde a localizaciones no modeladas o a falta de datos). Conviene completar la exploración."
+    }
+  ],
+  "unknown_mass": 0.43,
+  "summary": {
+    "confident": null,
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.43
+      },
+      {
+        "scope": "level",
+        "code": "cortex",
+        "label": "corteza cerebral",
+        "probability": 0.43
+      },
+      {
+        "scope": "side",
+        "code": "cortex.bilateral",
+        "label": "corteza cerebral bilateral",
+        "probability": 0.43
+      }
+    ]
+  }
+}

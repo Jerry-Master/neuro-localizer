@@ -1,7 +1,7 @@
 import { ArrowLeftRight, Camera, Check, X, Ellipsis, Info, Mic, PencilLine, PlusCircle, Sparkles } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { DTR, isSided, leafPtr, lookupLeaf } from '../catalog/catalog'
-import { DTR_HELP, MRC_HELP, MRC_MODS, PLANTAR_HELP } from '../catalog/help'
+import { DTR_HELP, FIELD_HELP, MRC_HELP, MRC_MODS, PLANTAR_HELP } from '../catalog/help'
 import type { Field, Value } from '../catalog/types'
 import { useApp, useT } from '../app/ctx'
 import { entryState, optionLabel, rowState, valueState, valueText, type VisualState } from '../model/format'
@@ -240,7 +240,7 @@ export function FieldRow({ fl }: { fl: Field }) {
   return (
     <div className={`nl-row nl-row-${agg}${dense ? ' nl-row-dense' : ''}`} data-ptr={fl.ptr}>
       <div className="nl-row-head">
-        <span className="nl-row-label">{fl.label[l]}</span>
+        <span className="nl-row-label" title={FIELD_HELP[fl.ptr]?.[l]}>{fl.label[l]}</span>
         <span className="nl-row-meta">
           {srcs.map((s) => <OriginChip key={s} src={s} />)}
           {!binaryRow && !isSided(fl) && <StateBadge state={states[0]} text={stateText(fl, ptrs[0], states[0], state.entries, l, t)} info={fl.control === 'dtr'} />}

@@ -1,0 +1,25 @@
+/* NeuroLoc — sistema C · Atlas. Sustituye/añade a ui/src/styles/tokens.css (mismos nombres --nl-*). */
+:root{
+  --nl-bg: #F4F4F1;
+  --nl-text: #0B0B0C;
+  --nl-primary: #1E3DFF;
+  --nl-abnormal-lesion: #FF5A1F;
+  --nl-focus: #FFD60A;
+  --nl-text-muted: #55555A;
+  --nl-section-1: #F2A7C8;
+  --nl-section-2: #7CC8F4;
+  --nl-section-3: #FFD60A;
+  --nl-section-4: #A8E6C3;
+  --nl-section-5: #FFB38A;
+  --nl-section-6: #C7B8FF;
+  --nl-section-7: #C9E27A;
+  --nl-section-8: #DAD8D0;
+  --nl-section-9: #A9B3FF;
+  --nl-font-display: 'Bricolage Grotesque', sans-serif;
+  --nl-font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --nl-font-mono: 'Instrument Sans', system-ui, sans-serif;
+  --nl-radius-sm: 0;
+  --nl-radius-md: 0;
+  --nl-radius-lg: 0;
+  --nl-hit: 44px;
+}

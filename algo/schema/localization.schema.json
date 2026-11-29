@@ -143,7 +143,11 @@
               "unspecified",
               "optic_nerve",
               "chiasm",
-              "retrochiasmal"
+              "retrochiasmal",
+              "medial_temporal",
+              "prefrontal",
+              "medial_frontal",
+              "parietal"
             ]
           },
           "span": {

@@ -20,7 +20,7 @@ describe('example cases (0.4.0)', () => {
     expect(EXAMPLES.length).toBeGreaterThanOrEqual(45)
   })
   it('the group matches the level of the engine result', () => {
-    const LEVELS: Record<string, string[]> = { cortex: ['cortex', 'subcortical'], brainstem: ['brainstem', 'cerebellum', 'cranial_nerve'], spinal: ['spinal_cord', 'cns_unspecified'], pns: ['root', 'plexus', 'peripheral_nerve', 'cauda_equina', 'polyneuropathy', 'nmj', 'muscle', 'pns_unspecified'] }
+    const LEVELS: Record<string, string[]> = { cortex: ['cortex', 'subcortical', 'undetermined'], brainstem: ['brainstem', 'cerebellum', 'cranial_nerve'], spinal: ['spinal_cord', 'cns_unspecified'], pns: ['root', 'plexus', 'peripheral_nerve', 'cauda_equina', 'polyneuropathy', 'nmj', 'muscle', 'pns_unspecified'] }
     for (const e of EXAMPLES.filter((x) => x.group !== 'multi')) {
       const out = runEngineSync(JSON.parse(readFileSync(new URL(`${e.id}.input.json`, FIX), 'utf8')))
       expect(LEVELS[e.group!], `${e.id}: ${out.hypotheses[0].level}`).toContain(out.hypotheses[0].level)

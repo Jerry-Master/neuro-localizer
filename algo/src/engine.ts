@@ -12,9 +12,14 @@ import { findMultifocal, type MfHyp } from "./multifocal.ts";
 import { ladder } from "./summary.ts";
 import { APHASIA_NAME, NERVE_NAME, SIDE_F, SIDE_LADO, SIDE_WORD, TOWARD, T, W, render, type Locale } from "./i18n.ts";
 
+/** Weight of one abnormal finding as evidence: weak evidence counts half. MedBot ronda 3 (RNK-PARS-001): MRC 4+/5−; 0.3.0: "mild" cognitive severity. */
+export const evidenceWeight = (exam: any, ptr: string): number => {
+  if (ptr.startsWith("/motor/groups/") || ptr.startsWith("/cranial_nerves/XI/")) { const m = mrc(get(exam, ptr)); return m && !m.definite ? 0.5 : 1; }
+  return ptr.startsWith("/mental_status/") && get(exam, ptr) === "mild" ? 0.5 : 1;
+};
 export const SCHEMA_VERSION = "0.4.0";
 export const ENGINE_VERSION = "0.4.0";
-export const RULESET_VERSION = "0.4.0";
+export const RULESET_VERSION = "0.5.0";
 /** Coarse fallback (0.2.2): confidence cap when only coarse hypotheses exist, and fixed weight of a coarse hypothesis appended after specific ones. */
 export const COARSE_CAP = 0.5;
 export const COARSE_APPENDED = 0.05;
@@ -180,8 +185,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
   // ---- localize
   const dom = dominantHemisphere(exam);
   const abnormalSet = new Set(norm.abnormal.map((f) => f.pointer));
-  // MedBot ronda 3 (RNK-PARS-001): findings that are only weak evidence (MRC 4+/5−) weigh 0.5.
-  const wt = (ptr: string) => { const m = (ptr.startsWith("/motor/groups/") || ptr.startsWith("/cranial_nerves/XI/")) ? mrc(get(exam, ptr)) : null; return m && !m.definite ? 0.5 : 1; };
+  const wt = (ptr: string) => evidenceWeight(exam, ptr);
   const hyps: Hyp[] = [];
   LOCALIZE.forEach((rule, order) => {
     const binds: (Side | undefined)[] = rule.forEach === "side" ? [...SIDES] : [undefined];
@@ -192,7 +196,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
       let tpl: HypTemplate = rule.hyp;
       for (const v of rule.variants ?? []) if (evalCond(v.when, ctx).ok) { tpl = { ...tpl, ...v.set }; break; }
       const lesion: SideCode = tpl.lesionSide === "ipsi" ? S! : tpl.lesionSide === "contra" ? opp(S!) : tpl.lesionSide === "bilateral" ? "bilateral"
-        : tpl.lesionSide === "midline" ? "midline" : dom.side;
+        : tpl.lesionSide === "midline" ? "midline" : tpl.lesionSide === "nondominant" ? opp(dom.side) : dom.side;
       if (tpl.lesionSide === "dominant" && S && lesion !== opp(S)) { warn("CROSSED_APHASIA", {}, r.cites.filter((p) => p.startsWith("/mental_status"))); continue; }
       let span: Hyp["span"];
       if (typeof tpl.span === "object") span = { ...tpl.span };

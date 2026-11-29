@@ -15,6 +15,10 @@ const n = (group: ExampleGroup, es: string, en: string): Name => ({ es, en, grou
 const NAMES: Record<string, Name> = {
   // ---- cortex and hemispheres
   left_mca: n('cortex', 'Afasia y hemiparesia derecha', 'Aphasia and right hemiparesis'),
+  amnesic_medial_temporal: n('cortex', 'Pérdida de memoria a corto y largo plazo', 'Short- and long-term memory loss'),
+  dysexecutive_prefrontal: n('cortex', 'Síndrome disejecutivo prefrontal', 'Prefrontal dysexecutive syndrome'),
+  right_parietal_neglect_dressing: n('cortex', 'Negligencia izquierda con apraxia del vestir', 'Left neglect with dressing apraxia'),
+  attention_isolated: n('cortex', 'Déficit de atención aislado', 'Isolated attention deficit'),
   mca_global_aphasia: n('cortex', 'Afasia global con hemiplejia derecha', 'Global aphasia with right hemiplegia'),
   right_mca_neglect: n('cortex', 'Heminegligencia y hemiparesia izquierda', 'Neglect and left hemiparesis'),
   wernicke_left_temporal: n('cortex', 'Afasia fluente con defecto del campo superior derecho', 'Fluent aphasia with right upper field defect'),

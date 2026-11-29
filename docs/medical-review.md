@@ -941,3 +941,31 @@ Probabilidades de mundo abierto: el sistema reserva una parte de la probabilidad
 
 ### 4. Visor 3D: «Vía completa»
 Vías revisables en `viewer3d/src/viewer/anatomy.ts` (`pathwayOf`): corticoespinal (el anterior desciende sin cruzar), cordones posteriores–lemnisco medial, espinotalámica, visual por hemisferio, mirada horizontal (VI → FLM contralateral → III contralateral), trigeminal, rubroespinal, vestibuloespinal y nervios periféricos. Faltan estructuras en el atlas: locus coeruleus, núcleo y tracto espinal del V, vía simpática, PPRF, núcleos grácil/cuneiforme, decusaciones, VPL/VPM.
+
+
+## algo 0.5.0 — cognición detallada (atención, memoria, ejecutivas, praxias, visuoespacial) · 2026-11-29 · PENDIENTE DE REVISIÓN POR NEUROPSICOLOGÍA
+
+Todo lo de esta sección lo ha redactado el equipo de desarrollo con ayuda de IA. Ninguna regla está revisada. Cada regla lleva `validation: "pending"` y confianza máxima 0,5.
+
+### 1. Ítems nuevos (escala única normal / leve / moderada / grave)
+- Atención (antes solo normal/alterada), memoria inmediata, a corto y a largo plazo.
+- Funciones ejecutivas: planificación, abstracción, juicio, fluencia fonética, inhibición (go/no-go), flexibilidad (secuencias de Luria); abulia/apatía (presente/ausente).
+- Praxias: ideomotora, ideatoria, constructiva, del vestir, bucofacial (presente/ausente). Desaparece la fila única «apraxia».
+- Visuoespacial: percepción/juicio visuoespacial, orientación topográfica (gravedad); simultanagnosia (presente/ausente).
+- Puntos a revisar: ¿bastan cuatro grados?; ¿«leve» como evidencia débil (peso 0,5, igual que MRC 4+/5−) es razonable?; ¿qué prueba de cabecera define cada grado?
+
+### 2. Reglas gruesas nuevas (`algo/src/rules-coarse.ts`)
+| Regla | Hallazgos | Localización | Lado | Puntos a revisar |
+|---|---|---|---|---|
+| LOC-CRS-043 | memoria a corto o largo plazo | lóbulo temporal medial / circuito de Papez (hipocampo, tálamo) | bilateral | ¿exigir déficit bilateral?; ¿diencéfalo (Korsakoff) o fórnix? |
+| LOC-CRS-044 | ejecutivas (salvo abulia) | corteza prefrontal dorsolateral u orbitofrontal | bilateral | ¿separar dorsolateral de orbitofrontal?; los déficits ejecutivos también aparecen en lesiones subcorticales |
+| LOC-CRS-045 | abulia / apatía | frontal medial / cíngulo anterior | bilateral | ¿incluir estriado o globo pálido? |
+| LOC-CRS-046 | visuoespacial, apraxia del vestir | parietal no dominante | no dominante | el lado se deduce del hemisferio dominante para el lenguaje (zurdos) |
+| LOC-CRS-047 | apraxia bucofacial | opérculo frontal / ínsula | dominante | ¿lateralidad real?; puede asociarse a afasia de Broca |
+| LOC-CRS-048 | apraxia constructiva | parietal | bilateral | cualquier hemisferio; más grave si es el derecho |
+
+`LOC-CRS-040` usa ahora apraxia ideomotora e ideatoria (hemisferio dominante). Atención y memoria inmediata no localizan: siguen en `LOC-CRS-042` (difuso), lo que se considera clínicamente correcto; a revisar.
+
+### 3. Casos
+4 casos sintéticos en `algo/fixtures/cognition/` (amnésico, disejecutivo, parietal derecho, atención aislada). Revisar caso a caso.
+

@@ -1,0 +1,29 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "ex-dysexecutive-prefrontal",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "handedness": "right",
+    "provenance": {
+      "/mental_status": "form"
+    }
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "attention": "intact",
+    "memory": {
+      "short_term": "intact"
+    },
+    "executive": {
+      "planning": "moderate",
+      "abstraction": "moderate",
+      "inhibition": "severe",
+      "phonemic_fluency": "moderate",
+      "abulia": "absent"
+    }
+  }
+}

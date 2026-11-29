@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "ex-right-parietal-neglect-dressing",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "handedness": "right",
+    "provenance": {
+      "/mental_status": "form"
+    }
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "neglect": {
+      "side": "L"
+    },
+    "praxis": {
+      "dressing": "present"
+    },
+    "visuospatial": {
+      "perception": "moderate",
+      "topographic": "mild"
+    },
+    "language": {
+      "aphasia_type": "none"
+    }
+  }
+}

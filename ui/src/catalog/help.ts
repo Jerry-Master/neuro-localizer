@@ -32,3 +32,24 @@ export const PLANTAR_HELP: Record<string, Txt> = {
 }
 /** −/+ only where they exist: base 2 → +; 3 and 4 → − +; 5 → −; 0 and 1 → none. */
 export const MRC_MODS: Record<string, ('-' | '+')[]> = { '0': [], '1': [], '2': ['+'], '3': ['-', '+'], '4': ['-', '+'], '5': ['-'] }
+
+/** One-line operational definition of the neuropsychology items, keyed by field pointer (shown as the row tooltip). */
+export const FIELD_HELP: Record<string, Txt> = {
+  '/mental_status/attention': t('Atención sostenida: restar 7 en serie, meses al revés', 'Sustained attention: serial 7s, months backwards'),
+  '/mental_status/memory/immediate': t('Span de dígitos o registro de 3 palabras (segundos)', 'Digit span or 3-word registration (seconds)'),
+  '/mental_status/memory/short_term': t('Recuerdo diferido a los 5–10 min', 'Delayed recall at 5–10 min'),
+  '/mental_status/memory/long_term': t('Memoria remota o autobiográfica', 'Remote or autobiographical memory'),
+  '/mental_status/executive/planning': t('Reloj, tareas de varios pasos', 'Clock drawing, multi-step tasks'),
+  '/mental_status/executive/abstraction': t('Semejanzas y refranes', 'Similarities and proverbs'),
+  '/mental_status/executive/judgment': t('Situaciones hipotéticas', 'Hypothetical situations'),
+  '/mental_status/executive/phonemic_fluency': t('Palabras con P en 1 min', 'Words starting with P in 1 min'),
+  '/mental_status/executive/inhibition': t('Go/no-go (FAB)', 'Go/no-go (FAB)'),
+  '/mental_status/executive/flexibility': t('Secuencias de Luria; perseveración', 'Luria sequences; perseveration'),
+  '/mental_status/executive/abulia': t('Falta de iniciativa y de conducta espontánea', 'Lack of initiative and spontaneous behaviour'),
+  '/mental_status/praxis/constructional': t('Copia de un cubo o pentágonos', 'Copy a cube or pentagons'),
+  '/mental_status/praxis/dressing': t('Dificultad para vestirse con la ropa del revés', 'Cannot orient clothing to the body'),
+  '/mental_status/praxis/buccofacial': t('Soplar, toser o sacar la lengua a la orden', 'Blow, cough or protrude tongue on command'),
+  '/mental_status/visuospatial/perception': t('Orientación de líneas, rutas en un mapa', 'Line orientation, map routes'),
+  '/mental_status/visuospatial/topographic': t('Perderse en lugares conocidos', 'Getting lost in familiar places'),
+  '/mental_status/visuospatial/simultanagnosia': t('No integra una escena completa, solo detalles', 'Cannot perceive a whole scene, only details'),
+}

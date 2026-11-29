@@ -1,7 +1,7 @@
 // Field catalog for exam schema 0.2.0 (algo/schema/exam.schema.json).
 // Every leaf the schema accepts is reachable from here; test/catalog.test.ts checks it against the schema.
 import type { Compound, Field, Group, Section, Txt, Value } from './types'
-import { t } from './values'
+import { SEVERITY, SEVERITY_LABELS, t } from './values'
 import schema from '../../../algo/schema/exam.schema.json'
 
 /** Taken from the contract itself so a schema bump does not need a code change here. */
@@ -62,6 +62,9 @@ const f = (ptr: string, label: Txt, control: Field['control'], options?: readonl
 const presence = (ptr: string, label: Txt, o: Opt = {}) => f(ptr, label, 'seg', PRESENCE, { normal: 'absent', ...o })
 const mrcF = (ptr: string, label: Txt, o: Opt = {}) =>
   f(ptr, label, 'mrc', MRC, { normal: '5', severe: ['0', '1', '2', '2+', '3-', '3', '3+'], ...o })
+/** Neuropsychology item graded intact / mild / moderate / severe (✓ Normal, ✗ then the three grades). */
+const sevF = (ptr: string, label: Txt, o: Opt = {}) =>
+  f(ptr, label, 'seg', SEVERITY, { normal: 'intact', severe: ['severe'], optLabels: SEVERITY_LABELS, ...o })
 /** ROT labels (MedBot §1.2): the amber values show their meaning, never just "Alterado". */
 export const DTR_LABELS: Record<string, Txt> = {
   '0': t('Ausente', 'Absent'), '1+': t('Disminuido', 'Diminished'), '2+': t('Normal', 'Normal'), '3+': t('Vivo', 'Brisk'), '4+': t('Muy vivo', 'Very brisk'),
@@ -146,7 +149,6 @@ const mental: Section = {
         f('/mental_status/orientation/person', t('Orientación en persona', 'Oriented to person'), 'seg', ORIENTED, { normal: 'oriented' }),
         f('/mental_status/orientation/place', t('Orientación en lugar', 'Oriented to place'), 'seg', ORIENTED, { normal: 'oriented' }),
         f('/mental_status/orientation/time', t('Orientación en tiempo', 'Oriented to time'), 'seg', ORIENTED, { normal: 'oriented' }),
-        f('/mental_status/attention', t('Atención', 'Attention'), 'seg', INTACT, { normal: 'intact' }),
         f('/mental_status/language/fluency', t('Fluencia del lenguaje', 'Speech fluency'), 'seg', ['fluent', 'nonfluent', 'mute'], { normal: 'fluent' }),
         f('/mental_status/language/comprehension', t('Comprensión', 'Comprehension'), 'seg', INTACT, { normal: 'intact' }),
         f('/mental_status/language/repetition', t('Repetición', 'Repetition'), 'seg', INTACT, { normal: 'intact' }),
@@ -180,7 +182,6 @@ const mental: Section = {
         f('/mental_status/neglect/modalities', t('Negligencia: modalidades', 'Neglect: modalities'), 'multi', ['visual', 'tactile', 'motor', 'auditory'],
           { requires: 'side', neutral: [], optLabels: { visual: t('Visual', 'Visual'), tactile: t('Táctil', 'Tactile'), motor: t('Motora', 'Motor'), auditory: t('Auditiva', 'Auditory') } }),
         presence('/mental_status/cortical_signs/anosognosia', t('Anosognosia', 'Anosognosia')),
-        presence('/mental_status/cortical_signs/apraxia', t('Apraxia', 'Apraxia')),
         presence('/mental_status/cortical_signs/gerstmann', t('Síndrome de Gerstmann', 'Gerstmann syndrome')),
         f('/speech/dysarthria_type', t('Tipo de disartria', 'Dysarthria type'), 'select', ['spastic', 'flaccid', 'ataxic_scanning', 'hypokinetic', 'hyperkinetic', 'mixed'],
           {
@@ -191,6 +192,48 @@ const mental: Section = {
           }),
         presence('/speech/apraxia_of_speech', t('Apraxia del habla', 'Apraxia of speech')),
         f('/meta/nihss', t('NIHSS (0–42)', 'NIHSS (0–42)'), 'number', undefined, { min: 0, max: 42, normal: 0 }),
+      ],
+    },
+  ],
+}
+
+const cognition: Section = {
+  id: 'cognition', title: t('Cognición', 'Cognition (neuropsychology)'),
+  shortcut: t('Todo normal en este apartado', 'All normal in this section'),
+  groups: [
+    {
+      id: 'cognition.attmem', title: t('Atención y memoria', 'Attention and memory'), fields: [
+        sevF('/mental_status/attention', t('Atención', 'Attention')),
+        sevF('/mental_status/memory/immediate', t('Memoria inmediata', 'Immediate memory')),
+        sevF('/mental_status/memory/short_term', t('Memoria a corto plazo', 'Short-term memory')),
+        sevF('/mental_status/memory/long_term', t('Memoria a largo plazo', 'Long-term memory')),
+      ],
+    },
+    {
+      id: 'cognition.executive', title: t('Funciones ejecutivas', 'Executive functions'), fields: [
+        sevF('/mental_status/executive/planning', t('Planificación', 'Planning')),
+        sevF('/mental_status/executive/abstraction', t('Abstracción', 'Abstraction')),
+        sevF('/mental_status/executive/judgment', t('Juicio', 'Judgment')),
+        sevF('/mental_status/executive/phonemic_fluency', t('Fluencia fonética', 'Phonemic fluency')),
+        sevF('/mental_status/executive/inhibition', t('Inhibición', 'Inhibition')),
+        sevF('/mental_status/executive/flexibility', t('Flexibilidad cognitiva', 'Cognitive flexibility')),
+        presence('/mental_status/executive/abulia', t('Abulia', 'Abulia')),
+      ],
+    },
+    {
+      id: 'cognition.praxis', title: t('Praxias', 'Praxis'), fields: [
+        presence('/mental_status/praxis/ideomotor', t('Apraxia ideomotora', 'Ideomotor apraxia')),
+        presence('/mental_status/praxis/ideational', t('Apraxia ideatoria', 'Ideational apraxia')),
+        presence('/mental_status/praxis/constructional', t('Apraxia constructiva', 'Constructional apraxia')),
+        presence('/mental_status/praxis/dressing', t('Apraxia del vestir', 'Dressing apraxia')),
+        presence('/mental_status/praxis/buccofacial', t('Apraxia bucofacial', 'Buccofacial apraxia')),
+      ],
+    },
+    {
+      id: 'cognition.visuospatial', title: t('Visuoespacial', 'Visuospatial'), fields: [
+        sevF('/mental_status/visuospatial/perception', t('Percepción visuoespacial', 'Visuospatial perception')),
+        sevF('/mental_status/visuospatial/topographic', t('Orientación topográfica', 'Topographic orientation')),
+        presence('/mental_status/visuospatial/simultanagnosia', t('Simultanagnosia', 'Simultanagnosia')),
       ],
     },
   ],
@@ -565,7 +608,7 @@ const sphincters: Section = {
   }],
 }
 
-export const SECTIONS: Section[] = [mental, cranial, motor, reflexes, sensory, coordination, gait, fatigability, meningeal, sphincters]
+export const SECTIONS: Section[] = [mental, cognition, cranial, motor, reflexes, sensory, coordination, gait, fatigability, meningeal, sphincters]
 
 /** Objects whose keys become required once the object exists (schema `required`). */
 export const COMPOUNDS: Compound[] = [
