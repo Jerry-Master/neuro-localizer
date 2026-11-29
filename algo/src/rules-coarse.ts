@@ -39,7 +39,7 @@ const cn = (id: string, n: string, items: Item[], es: string, en: string): LocRu
 export const COARSE_RULES: LocRule[] = [
   C({ id: "LOC-CRS-001", side: true, items: [...UMN_ITEMS, { g: "/motor/groups/*/{S}" }], fam: ["debilidad o signos piramidales", "weakness or pyramidal signs"],
     level: "cns_unspecified", lesionSide: "contra", prior: -0.5, hl: CST, explains: [...UMN_ITEMS.map((i) => i.g), "/motor/**/{S}", "/reflexes/**/{S}", "/gait/*"],
-    label: ["vía piramidal hacia el hemicuerpo {S}: hemisferio o tronco {s_f}, o médula del lado {S}", "pyramidal pathway to the {S} body: {s} hemisphere or brainstem, or {S} spinal cord"] }),
+    label: ["vía piramidal hacia el hemicuerpo {S}: hemisferio o tronco {s}, o médula del lado {S}", "pyramidal pathway to the {S} body: {s} hemisphere or brainstem, or {S} spinal cord"] }),
   C({ id: "LOC-CRS-002", side: true, items: LMN_ITEMS, fam: ["debilidad o signos de segunda motoneurona", "weakness or lower motor neuron signs"],
     level: "pns_unspecified", lesionSide: "ipsi", prior: -0.3, explains: LMN_ITEMS.map((i) => i.g),
     label: ["nervio periférico, plexo o raíz {s_lado} (o asta anterior)", "{s} peripheral nerve, plexus or root (or anterior horn)"] }),

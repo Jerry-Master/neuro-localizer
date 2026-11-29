@@ -81,14 +81,14 @@ Discriminator weights (RNK-DISC-001, pending ⚑) add to fit: + supports, − ag
 | `LOC-SC-007` | localize | spinal_cord · sc.{from}.m.cord · prior 0 | pending | ROMBERG +0.5 |
 | `LOC-MN-001` | localize | cns_unspecified ·  · prior 0 | pending | SENSORY_ANY -2, BULBAR_LMN +1 |
 | `LOC-PNP-001` | localize | peripheral_nerve ·  · prior 1.5 | pending | SENSORY_LEVEL -1.5 |
-| `LOC-PNP-002` | localize | peripheral_nerve · pns.m.cauda_equina · prior 0 | pending | PROXIMAL_WEAK +1, SENSORY_LEVEL -2 |
+| `LOC-PNP-002` | localize | peripheral_nerve ·  · prior 0 | pending | PROXIMAL_WEAK +1, SENSORY_LEVEL -2 |
 | `LOC-NMJ-001` | localize | nmj ·  · prior 1 | pending | AREFLEXIA -2 |
 | `LOC-MUS-001` | localize | muscle ·  · prior 0 | pending | FATIGABLE -2, AREFLEXIA -2 |
 | `LOC-PN-050` | localize | peripheral_nerve · pns.lumbosacral.{s}.lateral_femoral_cutaneous · prior 1 | pending |  |
 | `LOC-RAD-015` | localize | root · pns.brachial.{s}.root_{root} · prior 1.5 | pending |  |
 | `LOC-RAD-016` | localize | root · pns.brachial.{s}.root_{root} · prior 1.5 | pending |  |
 | `LOC-RAD-017` | localize | root · pns.brachial.{s}.root_{root} · prior 1.5 | pending | TRICEPS_WEAK +1, C7_MEDIAN_WEAK +1, TRICEPS_REFLEX_REDUCED +1, BRACHIORADIALIS_WEAK -1 |
-| `LOC-RAD-018` | localize | root · pns.brachial.{s}.root_{root} · prior 1.5 | pending | APB_WEAK +1, MABC_LOSS +1, MABC_SPARED -1, APB_INTEROSSEI_SPARED -1 |
+| `LOC-RAD-018` | localize | root · pns.brachial.{s}.root_{root} · prior 1.5 | pending | APB_WEAK +1, APB_INTEROSSEI_SPARED -1 |
 | `LOC-RAD-041` | localize | root · pns.lumbosacral.{s}.root_{root} · prior 1.5 | corrected_pending_recheck |  |
 | `LOC-RAD-051` | localize | root · pns.lumbosacral.{s}.root_{root} · prior 1.5 | corrected_pending_recheck | INV_WEAK +1, HIPABD_WEAK +1, L5_DERMATOME +0.5, INV_SPARED -0.25, HIPABD_SPARED -0.25, ACHILLES_REDUCED -0.5, TIBIAL_TERRITORY_LOSS -0.5 |
 | `LOC-RAD-061` | localize | root · pns.lumbosacral.{s}.root_{root} · prior 1.5 | pending |  |
@@ -175,7 +175,6 @@ Discriminator weights (RNK-DISC-001, pending ⚑) add to fit: + supports, − ag
 | `DSC-DORSAL_ULNAR_LOSS` | hipoestesia dorsal cubital de la mano (rama cutánea dorsal, sale antes de Guyon) |
 | `DSC-DORSAL_ULNAR_SPARED` | dorso cubital de la mano indemne |
 | `DSC-MABC_LOSS` | hipoestesia cara medial del antebrazo (C8–T1 / tronco inferior, no cubital) |
-| `DSC-MABC_SPARED` | cara medial del antebrazo indemne |
 | `DSC-BRACHIORADIALIS_WEAK` | braquiorradial débil (radial proximal al n. interóseo posterior) |
 | `DSC-BRACHIORADIALIS_SPARED` | braquiorradial conservado |
 | `DSC-TRICEPS_WEAK` | tríceps débil (radial en axila, cordón posterior o C7) |

@@ -117,7 +117,7 @@
       "vascular_territory": null,
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 2,
+      "score": 3,
       "prior": 1.5,
       "score_breakdown": {
         "explained": 5.5,
@@ -125,19 +125,10 @@
         "hard": 0,
         "incompatible": 0,
         "soft": 3,
-        "discriminators": -1
+        "discriminators": 0
       },
-      "discriminators": [
-        {
-          "id": "DSC-MABC_SPARED",
-          "weight": -1,
-          "label": "cara medial del antebrazo indemne",
-          "findings": [
-            "/sensory/regions/pain_temp/n.medial_antebrachial_cutaneous/L"
-          ]
-        }
-      ],
-      "confidence": 0,
+      "discriminators": [],
+      "confidence": 0.01,
       "explains": [
         "/motor/groups/finger_abduction/L",
         "/motor/groups/finger_flexion_ulnar/L",
@@ -160,8 +151,7 @@
       ],
       "rule_ids": [
         "LOC-RAD-018",
-        "RNK-PARS-001",
-        "RNK-DISC-001"
+        "RNK-PARS-001"
       ]
     }
   ],
@@ -286,14 +276,12 @@
         "lesion_side": "L",
         "root": "C8",
         "from": "C8",
-        "to": "C8",
-        "discriminators": "DSC-MABC_SPARED:-1"
+        "to": "C8"
       },
-      "text": "Debilidad en músculos de la raíz C8 del lado izquierdo (miotomo de ≥2 nervios si está presente; dermatoma y reflejo solo de apoyo): compatible con afectación de la raíz C8 izquierda. En contra: cara medial del antebrazo indemne.",
+      "text": "Debilidad en músculos de la raíz C8 del lado izquierdo (miotomo de ≥2 nervios si está presente; dermatoma y reflejo solo de apoyo): compatible con afectación de la raíz C8 izquierda.",
       "supporting_findings": [
         "/motor/groups/wrist_flexion_ulnar/L",
-        "/motor/groups/finger_flexion_ulnar/L",
-        "/sensory/regions/pain_temp/n.medial_antebrachial_cutaneous/L"
+        "/motor/groups/finger_flexion_ulnar/L"
       ],
       "rule_ids": [
         "LOC-RAD-018"
@@ -305,7 +293,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-PN-030:6.5:1.5:0.95,LOC-RAD-018:2:1.5:0"
+        "ranking": "LOC-PN-030:6.5:1.5:0.95,LOC-RAD-018:3:1.5:0.01"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [
@@ -313,8 +301,7 @@
         "/reflexes/deep_tendon/finger_flexor/L"
       ],
       "rule_ids": [
-        "RNK-PARS-001",
-        "RNK-DISC-001"
+        "RNK-PARS-001"
       ],
       "supporting_steps": [
         "S5",
@@ -344,7 +331,7 @@
         "atlas_id": "pns.brachial.l.root_c8",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0,
+        "confidence": 0.01,
         "hypothesis": "h2",
         "label": "Raíz C8 izquierda"
       }
@@ -359,7 +346,7 @@
   },
   "suggested_exams": [],
   "warnings": [],
-  "unknown_mass": 0.05,
+  "unknown_mass": 0.04,
   "summary": {
     "confident": {
       "scope": "structure",
