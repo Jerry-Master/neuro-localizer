@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "ex-ideomotor-dominant-parietal",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "handedness": "right",
+    "provenance": {
+      "/mental_status": "form"
+    }
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "praxis": {
+      "overall": "present",
+      "ideomotor": "present",
+      "ideomotor_limbs": "both",
+      "ideational": "absent"
+    },
+    "language": {
+      "aphasia_type": "none",
+      "dominant_hemisphere": "L"
+    }
+  }
+}

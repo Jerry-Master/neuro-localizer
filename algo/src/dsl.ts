@@ -11,9 +11,9 @@ export interface DeriveRule {
   id: string; stage: "derive"; forEach: "none" | "side" | "side_root"; when: Cond;
   code: string; bodySide: "S" | "O" | "none"; text: Text; validation: Validation; review: string;
 }
-export interface HL { atlas_id: string; role: "lesion" | "pathway" | "territory" | "spared"; order?: number; when?: Cond; }
+export interface HL { atlas_id: string; role: "lesion" | "candidate" | "pathway" | "territory" | "spared"; order?: number; when?: Cond; }
 export interface HypTemplate {
-  level: string; sublevel?: string; lesionSide: "ipsi" | "contra" | "bilateral" | "midline" | "dominant";
+  level: string; sublevel?: string; lesionSide: "ipsi" | "contra" | "bilateral" | "midline" | "dominant" | "nondominant";
   span?: "root" | "hemicord" | "transverse" | "params" | { from: string; to: string };
   /** Per-rule confidence cap (low-certainty rules, MedBot ronda 3 ≈0.5 ⚑). */
   cap?: number;

@@ -76,7 +76,7 @@ function outcomeValue(ptr: string, v: unknown, l: 'es' | 'en') {
   return hit ? valueText(hit.ref.field, raw as any, l) : String(raw ?? '')
 }
 
-export function NextExams({ exam, out, onExamine, bare }: { exam: any; out: any; onExamine?: (section: string, ptr?: string) => void; bare?: boolean }) {
+export function NextExams({ exam, out, onExamine, bare, lead }: { exam: any; out: any; onExamine?: (section: string, ptr?: string) => void; bare?: boolean; lead?: string }) {
   const { l } = useT()
   const [items, setItems] = useState<any[] | null>(null)
   useEffect(() => {
@@ -87,7 +87,7 @@ export function NextExams({ exam, out, onExamine, bare }: { exam: any; out: any;
   }, [exam, out])
   if (items && !items.length) return null
   const outLabel = (o: any) => (o?.top ? `${hypothesisTitle(o.top, l)} — ${o.confident ?? structureName({ structure: { label: o.top.label } }, l)}` : ux('next.same', l))
-  return (
+  const body = (
     <section className="nl-next" aria-labelledby="nl-next-title">
       {!bare && <h3 id="nl-next-title"><Microscope size={18} aria-hidden="true" />{ux('next.title', l)}</h3>}
       {!items ? <p className="nl-small nl-muted" role="status">{ux('next.loading', l)}</p> : <>
@@ -111,6 +111,13 @@ export function NextExams({ exam, out, onExamine, bare }: { exam: any; out: any;
       </>}
     </section>
   )
+  // `lead`: the caller's heading lives here so it disappears with the list when there is nothing left to examine.
+  return lead ? (
+    <section className="nl-next-lead" aria-label={lead}>
+      <h3 className="nl-lbl">{lead}</h3>
+      {body}
+    </section>
+  ) : body
 }
 
 export function GraphEntry({ out, exam }: { out: any; exam: any }) {

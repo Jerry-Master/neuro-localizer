@@ -36,7 +36,7 @@ test("battery coverage stats", () => {
 });
 
 test("zero abnormal findings → insufficient_data + what to examine (EXAMINE_SECTION), schema-valid", () => {
-  const e = { schema_version: "0.2.2", meta: meta("normal"), motor: { groups: { hip_flexion: { L: "5", R: "5" } } }, reflexes: { deep_tendon: { patellar: { L: "2+", R: "2+" } } } };
+  const e = { schema_version: "0.3.0", meta: meta("normal"), motor: { groups: { hip_flexion: { L: "5", R: "5" } } }, reflexes: { deep_tendon: { patellar: { L: "2+", R: "2+" } } } };
   assert.ok((validateExam as any)(e), errs(validateExam));
   const o: any = localize(e, { registry: REGISTRY });
   assert.ok((validateOut as any)(o), errs(validateOut));
@@ -65,7 +65,7 @@ test("provenance 'default': form defaults never discriminate, contradict or make
   assert.deepEqual(dflt.hypotheses, ref.hypotheses, "default normals must not change any hypothesis");
   assert.notDeepEqual(form.hypotheses.map((h: any) => h.score), ref.hypotheses.map((h: any) => h.score), "explicit normals do count");
   // all-default exam (even an abnormal-looking default value) → insufficient, and those sections are suggested.
-  const allDefault = { schema_version: "0.2.2", meta: { ...meta("dflt"), provenance: { "/motor": "default", "/reflexes": "default" } },
+  const allDefault = { schema_version: "0.3.0", meta: { ...meta("dflt"), provenance: { "/motor": "default", "/reflexes": "default" } },
     motor: { groups: { hip_flexion: { L: "5", R: "5" } } }, reflexes: { deep_tendon: { patellar: { L: "3+", R: "2+" } } } };
   const o: any = localize(allDefault, { registry: REGISTRY });
   assert.equal(o.status, "insufficient_data");

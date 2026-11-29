@@ -294,3 +294,4 @@ p { margin: 0; }
 @keyframes nl-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
 .nl-menu-pop .nl-menu-link { display: flex; align-items: center; padding: var(--nl-space-3); border-radius: var(--nl-radius-sm); min-height: 44px; color: var(--nl-text); text-decoration: none; }
 .nl-menu-pop .nl-menu-link:hover { background: var(--nl-surface-2); }
+.nl-row-child { margin-inline-start: 20px; border-inline-start: 2px solid var(--line, #d0d5dd); padding-inline-start: 10px; }

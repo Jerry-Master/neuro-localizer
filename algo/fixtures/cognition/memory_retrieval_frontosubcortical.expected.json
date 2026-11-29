@@ -1,0 +1,274 @@
+{
+  "schema_version": "0.4.0",
+  "registry_version": "0.4.3-draft",
+  "exam_id": "ex-memory-retrieval-frontosubcortical",
+  "engine": {
+    "version": "0.4.0",
+    "ruleset_version": "0.5.0"
+  },
+  "status": "low_confidence",
+  "derived_signs": [],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "cortex",
+      "sublevel": "frontosubcortical",
+      "side": "bilateral",
+      "structure": {
+        "atlas_id": "ctx.l.rostralmiddlefrontal",
+        "label": "circuito frontal-subcortical (déficit de recuperación que mejora con claves): prefrontal, caudado y tálamo"
+      },
+      "compatibility": "most",
+      "specificity": "coarse",
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "network",
+      "lesion_type": "unspecified",
+      "score": 2.5,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 2.5,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.5,
+      "explains": [
+        "/mental_status/memory/overall",
+        "/mental_status/memory/short_term",
+        "/mental_status/memory/long_term"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "rule_ids": [
+        "COG-MEM-RETR",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "undetermined",
+      "side": "bilateral",
+      "structure": {
+        "label": "afectación cerebral difusa o bihemisférica (no localiza una lesión focal)"
+      },
+      "compatibility": "also",
+      "specificity": "coarse",
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "diffuse",
+      "lesion_type": "unspecified",
+      "score": 2.5,
+      "prior": -0.8,
+      "score_breakdown": {
+        "explained": 2.5,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.18,
+      "explains": [
+        "/mental_status/memory/overall",
+        "/mental_status/memory/short_term",
+        "/mental_status/memory/long_term"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "rule_ids": [
+        "LOC-CRS-042",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 3,
+        "n_head": 0,
+        "n_L": 0,
+        "n_R": 0,
+        "n_global": 3
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/mental_status/memory/overall",
+        "/mental_status/memory/short_term",
+        "/mental_status/memory/long_term"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "localize",
+      "template_id": "cog.mem.retr",
+      "params": {
+        "lesion_side": "bilateral"
+      },
+      "text": "Patrón de memoria → circuito frontal-subcortical (déficit de recuperación que mejora con claves): prefrontal, caudado y tálamo.",
+      "supporting_findings": [
+        "/mental_status/memory/short_term",
+        "/mental_status/memory/long_term",
+        "/mental_status/memory"
+      ],
+      "rule_ids": [
+        "COG-MEM-RETR"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S3",
+      "stage": "localize",
+      "template_id": "loc.crs.042",
+      "params": {
+        "lesion_side": "bilateral"
+      },
+      "text": "Hallazgo poco específico (estado mental, liberación frontal o signos meníngeos) → nivel más concreto que permite la exploración: afectación cerebral difusa o bihemisférica (no localiza una lesión focal).",
+      "supporting_findings": [
+        "/mental_status/memory/overall",
+        "/mental_status/memory/short_term",
+        "/mental_status/memory/long_term"
+      ],
+      "rule_ids": [
+        "LOC-CRS-042"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S4",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "COG-MEM-RETR:2.5:0:0.5,LOC-CRS-042:2.5:-0.8:0.18"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S2",
+        "S3"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.3-draft",
+    "case_id": "ex-memory-retrieval-frontosubcortical",
+    "regions": [
+      {
+        "atlas_id": "ctx.l.rostralmiddlefrontal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "circuito frontal-subcortical (déficit de recuperación que mejora con claves): prefrontal, caudado y tálamo"
+      },
+      {
+        "atlas_id": "ctx.r.rostralmiddlefrontal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "circuito frontal-subcortical (déficit de recuperación que mejora con claves): prefrontal, caudado y tálamo"
+      },
+      {
+        "atlas_id": "sub.l.caudate",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "circuito frontal-subcortical (déficit de recuperación que mejora con claves): prefrontal, caudado y tálamo"
+      },
+      {
+        "atlas_id": "sub.r.caudate",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "circuito frontal-subcortical (déficit de recuperación que mejora con claves): prefrontal, caudado y tálamo"
+      },
+      {
+        "atlas_id": "sub.l.thalamus",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "circuito frontal-subcortical (déficit de recuperación que mejora con claves): prefrontal, caudado y tálamo"
+      },
+      {
+        "atlas_id": "sub.r.thalamus",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "circuito frontal-subcortical (déficit de recuperación que mejora con claves): prefrontal, caudado y tálamo"
+      }
+    ],
+    "camera_hint": {
+      "focus": "ctx.l.rostralmiddlefrontal",
+      "view": "auto"
+    },
+    "layers_hint": []
+  },
+  "suggested_exams": [],
+  "warnings": [
+    {
+      "code": "COARSE_LOCALIZATION_ONLY",
+      "text": "Hallazgos poco específicos: solo se puede localizar de forma aproximada; la incertidumbre es alta.",
+      "pointers": [
+        "/mental_status/memory/overall",
+        "/mental_status/memory/short_term",
+        "/mental_status/memory/long_term"
+      ]
+    }
+  ],
+  "unknown_mass": 0.31,
+  "summary": {
+    "confident": null,
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.54
+      },
+      {
+        "scope": "level",
+        "code": "cortex",
+        "label": "corteza cerebral",
+        "probability": 0.54
+      },
+      {
+        "scope": "side",
+        "code": "cortex.bilateral",
+        "label": "corteza cerebral bilateral",
+        "probability": 0.54
+      }
+    ]
+  }
+}

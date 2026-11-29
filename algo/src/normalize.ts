@@ -42,7 +42,8 @@ export const dtrRank = (v: unknown): number => DTR_ORDER.indexOf(String(v));
 
 // Leaf keys that are descriptors (never a finding by themselves).
 const DESCRIPTOR_KEYS = new Set(["dysarthria_type", "dominant_hemisphere", "level_convention", "size_mm", "anisocoria_mm", "modalities"]);
-const DESCRIPTOR_PREFIXES = ["/meta", "/schema_version", "/reflexes/reinforced", "/sensory/level_convention"];
+const DESCRIPTOR_PREFIXES = ["/meta", "/schema_version", "/reflexes/reinforced", "/sensory/level_convention",
+  "/mental_status/memory/recognition", "/mental_status/memory/material", "/mental_status/praxis/ideomotor_limbs"];
 // Objects evaluated as one finding.
 const COMPOUNDS: RegExp[] = [
   /^\/cranial_nerves\/II\/visual_fields$/, /^\/cranial_nerves\/eom\/nystagmus$/, /^\/mental_status\/neglect$/,

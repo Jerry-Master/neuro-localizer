@@ -90,7 +90,7 @@ describe('No explorado (un toque por sección)', () => {
   })
 })
 
-describe('provenance de los valores por defecto (exam 0.2.2)', () => {
+describe('provenance de los valores por defecto (exam 0.3.0)', () => {
   const at = (st: ReturnType<typeof initialState>, o: object) => serialize(st, { locale: 'es', examId: 'ex', createdAt: '2026-11-28T18:30:00+01:00', ...o }).meta.provenance
   it('untouched defaults → default; touched → form; final-check confirmation → form', () => {
     const st = reducer(initialState(), { type: 'set', ptr: '/motor/groups/elbow_flexion/R', v: '5' })
@@ -103,10 +103,10 @@ describe('provenance de los valores por defecto (exam 0.2.2)', () => {
     expect(new Set(Object.values(at(st, { acceptsDefault: false })))).toEqual(new Set(['form']))
     expect(validateExam(serialize(st, { locale: 'es' })).raw).toEqual([])
   })
-  it('real schema 0.2.2 + Ajv strict: default / form / checkbox', () => {
+  it('real schema 0.3.0 + Ajv strict: default / form / checkbox', () => {
     const st = reducer(initialState(), { type: 'set', ptr: '/motor/groups/elbow_flexion/R', v: '4' })
     const plain = serialize(st, { locale: 'es' })
-    expect(plain.schema_version).toBe('0.2.2')
+    expect(plain.schema_version).toBe('0.3.0')
     expect(validateExam(plain).raw).toEqual([])
     expect(plain.meta.provenance['/motor/groups/elbow_flexion/R']).toBe('form')
     expect(plain.meta.provenance['/motor/groups/elbow_flexion/L']).toBe('default')

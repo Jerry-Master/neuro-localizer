@@ -1,0 +1,24 @@
+/* NeuroLoc · sistema D "Cota". Claro por defecto; oscuro con [data-theme="dark"]. */
+:root,[data-theme="light"]{--nl-bg:#EEF1F5;
+  --nl-s1:#FFFFFF;
+  --nl-s2:#E4E9F0;
+  --nl-ink:#0E1620;
+  --nl-mu:#667386;
+  --nl-bl:#1F4BFF;
+  --nl-or:#FF6A13;
+  --nl-blt:#E2E9FF;
+  --nl-ort:#FFE6D3;
+  --nl-onbl:#FFFFFF;
+  --nl-onor:#1E0C00;}
+[data-theme="dark"]{--nl-bg:#0B1017;
+  --nl-s1:#141B25;
+  --nl-s2:#212B39;
+  --nl-ink:#EAF0F7;
+  --nl-mu:#8D9BAE;
+  --nl-bl:#6A8DFF;
+  --nl-or:#FF8A3D;
+  --nl-blt:#16254A;
+  --nl-ort:#3B2412;
+  --nl-onbl:#06102E;
+  --nl-onor:#1E0C00;}
+:root{--nl-cut:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);--nl-radius:0;--nl-gap:6px;--nl-font:"Barlow Semi Condensed",sans-serif;--nl-font-display:"Barlow Condensed",sans-serif;--nl-font-mono:"JetBrains Mono",monospace;--nl-touch:44px}

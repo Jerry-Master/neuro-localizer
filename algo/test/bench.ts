@@ -60,7 +60,7 @@ export function bench(seed = 7): Item[] {
   // single non-localizing findings: battery leaves whose exam fires no specific rule
   const leaves = LEAVES.filter((l) => l.a.length);
   for (let k = 0; k < 120; k++) {
-    const l = pick(leaves), e: any = { schema_version: "0.2.2", meta: { exam_id: `neg${k}`, locale: "es", input_methods: ["form"], confirmed_by_user: true, provenance: {} } };
+    const l = pick(leaves), e: any = { schema_version: "0.3.0", meta: { exam_id: `neg${k}`, locale: "es", input_methods: ["form"], confirmed_by_user: true, provenance: {} } };
     set(e, l.p, pick(l.a as unknown[]));
     const o = localize(e, { registry: REGISTRY });
     if (o.hypotheses.length && o.hypotheses.every((h: any) => h.specificity === "coarse")) out.push({ id: `neg:${l.p}`, exam: e, kind: "negative" });
