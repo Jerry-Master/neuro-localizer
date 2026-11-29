@@ -1,6 +1,7 @@
 // Ruleset 0.2.1 — upper-limb mononeuropathies and conus vs cauda (VP round 3). All `pending` MedBot review.
 // Priors are log-odds frequency weights (⚑ order of magnitude). Site IDs (registry 0.4.2, schematic/unmeshed):
 // the viewer highlights the parent nerve.
+import { MUSCLES } from "./data/muscles.ts";
 import { fn, sign, type Cond, type DeriveRule, type LocRule } from "./dsl.ts";
 
 const REV = "VP round 3 (pending MedBot)";
@@ -39,6 +40,7 @@ const MEDIAN_HAND = ["/motor/groups/thumb_abduction/{S}", "/sensory/regions/*/n.
 const MEDIAN_FOREARM = ["thumb_flexion", "finger_flexion_median", "forearm_pronation", "wrist_flexion"].map((g) => `/motor/groups/${g}/{S}`);
 const ULNAR_HAND = ["/motor/groups/finger_abduction/{S}", "/sensory/regions/*/n.ulnar/{S}", "/sensory/positive/n.ulnar/{S}", "/sensory/overall/*"];
 const RADIAL_EXT = ["wrist_extension", "finger_extension", "thumb_extension", "forearm_supination"].map((g) => `/motor/groups/${g}/{S}`);
+const LEG_MOTOR_EXPL = MUSCLES.filter((m) => m.limb === "leg").map((m) => `/motor/groups/${m.id}/*`);
 const SACRAL = ["/sensory/patterns/saddle", "/sensory/regions/*/S2/*", "/sensory/regions/*/S3/*", "/sensory/regions/*/S4/*", "/sensory/regions/*/S5/*", "/sphincters/*", "/reflexes/superficial/**"];
 
 export const PNS_RULES: LocRule[] = [
@@ -65,7 +67,7 @@ export const PNS_RULES: LocRule[] = [
     "Variante interósea anterior {S_lado}: rama motora pura del nervio mediano {s} (FPL, FDP II–III, pronador cuadrado), sin déficit sensitivo.",
     "{S} anterior interosseous variant: purely motor branch of the {s} median nerve (FPL, FDP II–III, pronator quadratus), no sensory loss.",
     { ...ARM_PN, prior: -0.5, ...nerve(`${BR}.anterior_interosseous`, "N. interóseo anterior {s}", "{s} anterior interosseous nerve", "SYN.AIN_SYNDROME", "Síndrome del interóseo anterior", "Anterior interosseous syndrome"),
-      explains: ["/motor/groups/thumb_flexion/{S}", "/motor/groups/finger_flexion_median/{S}", "/motor/groups/forearm_pronation/{S}"], contradicts: [],
+      explains: ["/motor/groups/thumb_flexion/{S}", "/motor/groups/finger_flexion_median/{S}"], contradicts: [],
       discriminators: [{ id: "DSC-MEDIAN_SENSORY_LOSS", weight: -3 }, { id: "DSC-APB_WEAK", weight: -2 }, { id: "DSC-PROXIMAL_MEDIAN_WEAK", weight: -2 }, { id: "DSC-AIN_PURE", weight: 1 }],
       highlight: [{ atlas_id: `${BR}.anterior_interosseous`, role: "lesion" }], camera: { focus: `${BR}.anterior_interosseous`, view: "anterior" } }),
   // ---- ulnar
@@ -129,7 +131,7 @@ export const PNS_RULES: LocRule[] = [
     { level: "root", sublevel: "cauda_equina", span: { from: "L2", to: "S5" }, lesionSide: "midline", prior: 0.5, lesion_pattern: "polyradicular", layers: ["peripheral_nerves", "spinal_cord"],
       structure: { atlas_id: "pns.m.cauda_equina", es: "Cola de caballo", en: "Cauda equina" },
       syndrome: { code: "SYN.CAUDA_EQUINA", es: "Síndrome de cola de caballo", en: "Cauda equina syndrome" }, territory: null,
-      explains: [...SACRAL, "/sensory/**", "/motor/groups/*/*", "/reflexes/deep_tendon/*/*", "/gait/**"],
+      explains: [...SACRAL, "/sensory/**", ...LEG_MOTOR_EXPL, ...["patellar", "adductor", "medial_hamstring", "tibialis_posterior", "achilles"].map((r) => `/reflexes/deep_tendon/${r}/*`), "/gait/**"],
       contradicts: [],
       discriminators: [{ id: "DSC-LEGS_ASYMMETRIC", weight: 1 }, { id: "DSC-PATELLAR_REDUCED", weight: 1 }, { id: "DSC-POLYRADICULAR", weight: 0.5 },
         { id: "DSC-EXTENSOR_PLANTAR", weight: -3 }, { id: "DSC-LEGS_SYMMETRIC", weight: -0.5 }],

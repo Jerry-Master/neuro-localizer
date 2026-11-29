@@ -121,7 +121,6 @@
       "level": "peripheral_nerve",
       "side": "bilateral",
       "structure": {
-        "atlas_id": "pns.m.cauda_equina",
         "label": "Raíces y nervios periféricos, de forma difusa"
       },
       "compatibility": "most",

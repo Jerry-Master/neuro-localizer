@@ -236,14 +236,14 @@
       "vascular_territory": null,
       "lesion_pattern": "transverse",
       "lesion_type": "unspecified",
-      "score": 23.5,
+      "score": 23,
       "prior": 0,
       "score_breakdown": {
         "explained": 29,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
-        "soft": 0,
+        "soft": 1,
         "discriminators": -5.5
       },
       "discriminators": [
@@ -627,7 +627,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-CE-001:31.5:0.5:0.95,LOC-SC-001:23.5:0:0"
+        "ranking": "LOC-CE-001:31.5:0.5:0.95,LOC-SC-001:23:0:0"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],

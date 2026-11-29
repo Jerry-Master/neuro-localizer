@@ -15,7 +15,7 @@ const m = (id: string, muscle: string, from: string, to: string, main: string, n
   ({ id, muscle, roots: segRange(from, to), main, nerve, limb, distal, ...(branch ? { branch } : {}) });
 
 export const MUSCLES: readonly MuscleDef[] = [
-  m("neck_flexion", "sternocleidomastoid/deep flexors", "C1", "C4", "C3", "cervical_rami", "neck", false),
+  m("neck_flexion", "deep neck flexors (longus colli/capitis)", "C1", "C4", "C3", "cervical_rami", "neck", false),
   m("neck_extension", "paraspinal (cervical)", "C1", "T1", "C4", "cervical_rami", "neck", false),
   m("shoulder_initial_abduction", "supraspinatus", "C5", "C6", "C5", "suprascapular", "arm", false),
   m("shoulder_abduction", "deltoid", "C5", "C6", "C5", "axillary", "arm", false),

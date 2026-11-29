@@ -47,7 +47,6 @@ const LIST: Discriminator[] = [
   d("DSC-DORSAL_ULNAR_LOSS", fn("sensIs", { regions: ["n.ulnar_dorsal_cutaneous"], is: "abnormal" }), "hipoestesia dorsal cubital de la mano (rama cutánea dorsal, sale antes de Guyon)", "dorsal ulnar hand sensory loss (dorsal cutaneous branch, arises before Guyon's canal)"),
   d("DSC-DORSAL_ULNAR_SPARED", fn("sensIs", { regions: ["n.ulnar_dorsal_cutaneous"], is: "normal" }), "dorso cubital de la mano indemne", "dorsal ulnar hand spared"),
   d("DSC-MABC_LOSS", fn("sensIs", { regions: ["n.medial_antebrachial_cutaneous"], is: "abnormal" }), "hipoestesia cara medial del antebrazo (C8–T1 / tronco inferior, no cubital)", "medial forearm sensory loss (C8–T1 / lower trunk, not ulnar)"),
-  d("DSC-MABC_SPARED", fn("sensIs", { regions: ["n.medial_antebrachial_cutaneous"], is: "normal" }), "cara medial del antebrazo indemne", "medial forearm spared"),
   // ---- radial / PIN / C7 / posterior cord
   d("DSC-BRACHIORADIALIS_WEAK", fn("mus", { group: "elbow_flexion_brachioradialis", is: "weak" }), "braquiorradial débil (radial proximal al n. interóseo posterior)", "weak brachioradialis (radial proximal to the PIN)"),
   d("DSC-BRACHIORADIALIS_SPARED", fn("mus", { group: "elbow_flexion_brachioradialis", is: "normal" }), "braquiorradial conservado", "brachioradialis spared"),

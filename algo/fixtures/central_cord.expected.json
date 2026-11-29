@@ -431,17 +431,17 @@
       },
       "text": "Brazos más débiles que piernas y/o hipoestesia suspendida en capa: síndrome centromedular C5–T1 (sustancia gris central y fibras más mediales de los haces). A favor: brazos más débiles que piernas en ambos lados (patrón centromedular); hipoestesia suspendida (en capa).",
       "supporting_findings": [
-        "/motor/groups/wrist_extension/L",
-        "/motor/groups/finger_flexion/L",
-        "/motor/groups/finger_abduction/L",
+        "/sensory/patterns/suspended",
         "/motor/groups/ankle_dorsiflexion/L",
-        "/motor/groups/ankle_plantarflexion/L",
-        "/motor/groups/wrist_extension/R",
-        "/motor/groups/finger_flexion/R",
-        "/motor/groups/finger_abduction/R",
         "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
         "/motor/groups/ankle_plantarflexion/R",
-        "/sensory/patterns/suspended"
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/wrist_extension/R"
       ],
       "rule_ids": [
         "LOC-SC-006"

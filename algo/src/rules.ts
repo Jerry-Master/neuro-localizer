@@ -99,7 +99,7 @@ const ROOT_DISC: Record<string, { refs: { id: string; weight: number }[]; covers
   L5: { coversSpared: true, refs: [{ id: "DSC-INV_WEAK", weight: 1 }, { id: "DSC-HIPABD_WEAK", weight: 1 }, { id: "DSC-L5_DERMATOME", weight: 0.5 },
     { id: "DSC-INV_SPARED", weight: -0.25 }, { id: "DSC-HIPABD_SPARED", weight: -0.25 }, { id: "DSC-ACHILLES_REDUCED", weight: -0.5 }, { id: "DSC-TIBIAL_TERRITORY_LOSS", weight: -0.5 }] },
   C7: { refs: [{ id: "DSC-TRICEPS_WEAK", weight: 1 }, { id: "DSC-C7_MEDIAN_WEAK", weight: 1 }, { id: "DSC-TRICEPS_REFLEX_REDUCED", weight: 1 }, { id: "DSC-BRACHIORADIALIS_WEAK", weight: -1 }] },
-  C8: { refs: [{ id: "DSC-APB_WEAK", weight: 1 }, { id: "DSC-MABC_LOSS", weight: 1 }, { id: "DSC-MABC_SPARED", weight: -1 }, { id: "DSC-APB_INTEROSSEI_SPARED", weight: -1 }] },
+  C8: { refs: [{ id: "DSC-APB_WEAK", weight: 1 }, { id: "DSC-APB_INTEROSSEI_SPARED", weight: -1 }] },
 };
 
 export const LOCALIZE: LocRule[] = [
@@ -110,7 +110,7 @@ export const LOCALIZE: LocRule[] = [
       structure: { atlas_id: "ctx.{s}.lobe_frontal", es: "Corteza frontal perisilviana {s_f} (opérculo/Broca, precentral, campo ocular frontal)", en: "{s} frontal perisylvian cortex (operculum/Broca, precentral, frontal eye field)" },
       syndrome: { code: "SYN.DOMINANT_FRONTAL_PERISYLVIAN", es: "Síndrome frontal perisilviano dominante", en: "Dominant frontal perisylvian syndrome" },
       territory: vt("terr.mca.{s}.superior_division", "ACM {s_f}, división superior", "{s} MCA, superior division"),
-      explains: ["/mental_status/language/*", ...HEMI_EXPLAINS, "/cranial_nerves/eom/gaze_deviation", "/cranial_nerves/eom/horizontal_gaze_palsy", "/sensory/**/{S}", "/sensory/cortical/**"],
+      explains: ["/mental_status/language/*", ...HEMI_EXPLAINS, "/cranial_nerves/eom/gaze_deviation", "/cranial_nerves/eom/horizontal_gaze_palsy", "/cranial_nerves/II/visual_fields", "/sensory/**/{S}", "/sensory/cortical/**"],
       contradicts: [{ when: fn("gazeRel", { rel: "toward" }), kind: "hard" }],
       discriminators: [{ id: "DSC-HEMIPARESIS_EQUAL_NO_CORTICAL", weight: -0.5 }],
       highlight: [
@@ -146,7 +146,7 @@ export const LOCALIZE: LocRule[] = [
       structure: { atlas_id: "ctx.{s}.lobe_parietal", es: "Corteza frontoparietal {s_f} (no dominante)", en: "{s} frontoparietal cortex (non-dominant)" },
       syndrome: { code: "SYN.NONDOMINANT_HEMISPHERE", es: "Síndrome hemisférico no dominante", en: "Non-dominant hemisphere syndrome" },
       territory: vt("terr.mca.{s}.territory", "ACM {s_f}", "{s} MCA"),
-      explains: ["/mental_status/**", ...HEMI_EXPLAINS, "/cranial_nerves/eom/*", "/sensory/**", "/cranial_nerves/II/**"],
+      explains: ["/mental_status/**", ...HEMI_EXPLAINS, "/cranial_nerves/eom/gaze_deviation", "/cranial_nerves/eom/horizontal_gaze_palsy", "/cranial_nerves/II/visual_fields", "/cranial_nerves/II/visual_extinction", "/sensory/**/{S}", "/sensory/cortical/**"],
       contradicts: [{ when: fn("gazeRel", { rel: "toward" }), kind: "hard" }],
       highlight: [{ atlas_id: "ctx.{s}.inferiorparietal", role: "lesion" }, { atlas_id: "ctx.{s}.supramarginal", role: "lesion" }, { atlas_id: "ctx.{s}.precentral", role: "lesion" }, { atlas_id: "terr.mca.{s}.territory", role: "territory" }, ...CST_PATH(1), ...VIS_FEF("parietal")],
       camera: { focus: "ctx.{s}.lobe_parietal", view: "lateral_{s}" }, layers: ["cortex", "vessels"] },
@@ -164,7 +164,7 @@ export const LOCALIZE: LocRule[] = [
       territory: vt("terr.mca.{s}.lenticulostriate", "Perforantes lenticuloestriadas (lado {s}) (pequeño vaso)", "{s} lenticulostriate perforators (small vessel)"),
       explains: HEMI_EXPLAINS,
       // MedBot recheck: pure motor also excludes contralateral sensory deficit, hemianopia and brainstem signs; ARM_GT_LEG = soft.
-      contradicts: [{ when: sign("SIGN.APHASIA", "any"), kind: "incompatible" }, { when: fn("gazeRel", { rel: "away" }), kind: "incompatible" }, { when: sign("SIGN.NEGLECT"), kind: "incompatible" },
+      contradicts: [{ when: sign("SIGN.APHASIA", "any"), kind: "incompatible" }, { when: fn("gazeRel", { rel: "away" }), kind: "incompatible" }, { when: fn("gazeRel", { rel: "toward" }), kind: "incompatible" }, { when: sign("SIGN.NEGLECT"), kind: "incompatible" },
         // 0.4.0: a sensory deficit on the weak side rules out a PURE motor syndrome (hard; sensorimotor = LOC-SUB-005).
         { when: fn("sensoryDeficit", { side: "S" }), kind: "hard" },
         { when: { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_hemianopia", "homonymous_superior_quadrantanopia", "homonymous_inferior_quadrantanopia"] }, kind: "incompatible" },
@@ -186,7 +186,7 @@ export const LOCALIZE: LocRule[] = [
       syndrome: { code: "SYN.DOMINANT_STRIATOCAPSULAR", es: "Afasia subcortical estriatocapsular", en: "Striatocapsular subcortical aphasia" },
       territory: vt("terr.mca.{s}.lenticulostriate", "Perforantes lenticuloestriadas (lado {s})", "{s} lenticulostriate perforators"),
       explains: ["/mental_status/language/*", ...HEMI_EXPLAINS, "/cranial_nerves/eom/gaze_deviation", "/sensory/**/{S}"],
-      contradicts: [{ when: { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_hemianopia", "homonymous_superior_quadrantanopia", "homonymous_inferior_quadrantanopia"] }, kind: "soft" }],
+      contradicts: [{ when: fn("gazeRel", { rel: "toward" }), kind: "hard" }, { when: { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_hemianopia", "homonymous_superior_quadrantanopia", "homonymous_inferior_quadrantanopia"] }, kind: "soft" }],
       discriminators: [{ id: "DSC-CORTICAL_SIGNS", weight: -1 }, { id: "DSC-HEMIPARESIS_EQUAL_NO_CORTICAL", weight: 1 }],
       highlight: [{ atlas_id: "sub.{s}.putamen", role: "lesion" }, { atlas_id: "sub.{s}.caudate", role: "lesion" }, { atlas_id: "wm.{s}.internal_capsule_anterior_limb", role: "lesion" },
         { atlas_id: "wm.{s}.internal_capsule_posterior_limb", role: "lesion" }, { atlas_id: "terr.mca.{s}.lenticulostriate", role: "territory" }, ...VIS_FEF("parietal")],
@@ -246,7 +246,7 @@ export const LOCALIZE: LocRule[] = [
       structure: { atlas_id: "bs.pons.{s}.middle_cerebellar_peduncle", es: "Protuberancia lateral inferior (lado {s})", en: "{s} lateral inferior pons" },
       syndrome: { code: "SYN.LATERAL_INFERIOR_PONTINE", es: "Síndrome pontino lateral inferior (AICA)", en: "Lateral inferior pontine syndrome (AICA)" },
       territory: vt("terr.aica.{s}.main", "AICA (lado {s})", "{s} AICA"),
-      explains: ["/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/**", "/cranial_nerves/eom/**", "/cranial_nerves/V/**/{S}", "/cranial_nerves/VII/**/{S}", "/cranial_nerves/VIII/**", "/speech/*", "/sensory/overall/pain_temp", "/sensory/patterns/hemibody", "/sensory/patterns/crossed", "/coordination/**/{S}", "/coordination/truncal_ataxia", "/gait/**"],
+      explains: ["/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/**", "/cranial_nerves/eom/**", "/cranial_nerves/V/**/{S}", "/cranial_nerves/VII/**/{S}", "/cranial_nerves/VIII/**", "/speech/*", "/sensory/overall/pain_temp", "/sensory/regions/pain_temp/**/{O}", "/sensory/level/pain_temp/{O}", "/sensory/patterns/hemibody", "/sensory/patterns/crossed", "/coordination/**/{S}", "/coordination/truncal_ataxia", "/gait/**"],
       contradicts: [{ when: { val: "/cranial_nerves/VII/forehead/{S}", in: ["normal"] }, kind: "soft" }, { when: { val: "/cranial_nerves/VIII/hearing/{S}", in: ["normal"] }, kind: "soft" }],
       highlight: [{ atlas_id: "bs.pons.{s}.middle_cerebellar_peduncle", role: "lesion" }, { atlas_id: "bs.pons.{s}.facial_motor_nucleus", role: "lesion" }, { atlas_id: "terr.aica.{s}.main", role: "territory" }, { atlas_id: "cn.7.{s}.nerve", role: "lesion", when: { val: "/cranial_nerves/VII/forehead/{S}", in: ["weak"] } }, { atlas_id: "cn.8.{s}.cochlear", role: "lesion", when: { not: { val: "/cranial_nerves/VIII/hearing/{S}", in: ["normal"] } } }, { atlas_id: "bs.pons.{s}.vestibular_nuclei", role: "lesion" }],
       camera: { focus: "bs.pons.m.gross", view: "lateral_{s}" }, layers: ["brainstem", "vessels"] } },
@@ -258,7 +258,8 @@ export const LOCALIZE: LocRule[] = [
       structure: { atlas_id: "sc.{from}.{s}.hemicord", es: "Hemimédula {s_f} {range}", en: "{s} hemicord {range}" },
       syndrome: { code: "SYN.BROWN_SEQUARD", es: "Síndrome de Brown-Séquard (hemisección medular)", en: "Brown-Séquard syndrome (cord hemisection)" }, territory: null,
       explains: ["/motor/**/{S}", "/reflexes/**/{S}", "/sensory/**", "/coordination/*/{S}", "/gait/**"],
-      contradicts: [],
+      // hemisection: pyramidal signs are ipsilateral only; contralateral UMN signs point to a bilateral (transverse) lesion.
+      contradicts: [{ when: sign("SIGN.UMN_PATTERN", "O"), kind: "soft" }],
       highlight: [{ atlas_id: "sc.{from}.{s}.lateral_corticospinal", role: "pathway", order: 1 }, { atlas_id: "sc.{from}.{s}.fasciculus_gracilis", role: "pathway", order: 2 }, { atlas_id: "sc.{from}.{s}.lateral_spinothalamic", role: "pathway", order: 3 }],
       spans: [{ tract: "hemicord", side: "s", role: "lesion" }],
       camera: { focus: "sc.{from}.m.cord", view: "posterior" }, layers: ["spinal_cord"],
@@ -271,8 +272,10 @@ export const LOCALIZE: LocRule[] = [
       structure: { atlas_id: "sc.{from}.m.cord", es: "Médula {range} (transversa)", en: "Cord {range} (transverse)" }, syndrome: null, territory: null,
       explains: ["/motor/**", "/reflexes/**", "/sensory/**", "/coordination/**", "/gait/**", "/sphincters/*"],
       contradicts: [{ when: fn("legNormal", { side: "L" }), kind: "soft" }, { when: fn("legNormal", { side: "R" }), kind: "soft" },
-        { when: { all: [fn("level", { modalities: ["pain_temp"], side: "L" }), { not: fn("level", { modalities: ["pain_temp"], side: "R" }) }] }, kind: "soft" },
-        { when: { all: [fn("level", { modalities: ["vibration"], side: "R" }), { not: fn("level", { modalities: ["vibration"], side: "L" }) }] }, kind: "soft" }],
+        ...(["pain_temp", "dorsal_column"] as const).flatMap((m) => {
+          const mods = m === "pain_temp" ? ["pain_temp"] : ["vibration", "proprioception"];
+          return (["L", "R"] as const).map((s) => ({ when: { all: [fn("level", { modalities: mods, side: s }), { not: fn("level", { modalities: mods, side: s === "L" ? "R" : "L" }) }] }, kind: "soft" as const }));
+        })],
       discriminators: [{ id: "DSC-SACRAL_LEVEL", weight: -3 }, { id: "DSC-LEG_AREFLEXIA", weight: -1 }, { id: "DSC-POLYRADICULAR", weight: -1 }, { id: "DSC-LEGS_ASYMMETRIC", weight: -0.5 }, { id: "DSC-LMN_BILATERAL_NO_UMN", weight: -1.5 }, { id: "DSC-DC_SPARED", weight: -1 }],
       highlight: [{ atlas_id: "sc.{from}.m.cord", role: "lesion" }],
       camera: { focus: "sc.{from}.m.cord", view: "posterior" }, layers: ["spinal_cord"] } },
@@ -350,7 +353,7 @@ export const LOCALIZE: LocRule[] = [
       structure: { atlas_id: `pns.${r.plexus}.{s}.root_{root}`, es: "Raíz {root} {s_f}", en: "{s} {root} root" },
       syndrome: { code: `SYN.RADICULOPATHY_${r.root}`, es: `Afectación de la raíz ${r.root}`, en: `${r.root} radiculopathy` }, territory: null,
       explains: ["/motor/groups/{ROOT_MUSCLES}/{S}", ...r.reflexes.map((x) => `/reflexes/deep_tendon/${x}/{S}`), `/sensory/regions/*/${r.root}/{S}`,
-        ...r.overlapTerritories.map((t) => `/sensory/regions/*/${t}/{S}`), "/sensory/overall/*", ...r.gait.map((g) => g === "pattern" ? "/gait/pattern" : `/gait/${g}/{S}`)],
+        ...r.overlapTerritories.map((t) => `/sensory/regions/*/${t}/{S}`), "/sensory/overall/*", ...(r.gait.includes("pattern") ? [] : ["/gait/pattern"]), ...r.gait.map((g) => g === "pattern" ? "/gait/pattern" : `/gait/${g}/{S}`)],
       // MedBot recheck LOC-RAD-051: spared main-root muscles count per muscle (unless the root has explicit discriminators
       // for them) and a single-nerve trigger without a ≥2-nerve myotome gets an extra soft.
       contradicts: [...(ROOT_DISC[r.root]?.coversSpared ? [] : [{ when: fn("mainRootSpared"), kind: "soft" as const, perFinding: true }]),
