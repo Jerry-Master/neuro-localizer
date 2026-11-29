@@ -323,7 +323,7 @@ function Detail({ item, rev, traces, exName, names, onJump, onBack, onPick, onCo
       <button type="button" className="rv-mback" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />Volver a la lista</button>
       <div className="rv-dmeta">
         <span className="rv-chip">{item.kind === 'loc' ? LEVEL_ES[r.hyp.level] ?? '' : item.kind === 'sig' ? 'Signo derivado' : 'Discriminador'}</span>
-        {item.kind === 'loc' && <span className="rv-chip" title="Estado de la regla en el motor, no es tu revisión">Motor: {STATUS_ES[item.status].toLowerCase()}</span>}
+        
         <span className="rv-mono rv-mu">{item.id}</span><span className="rv-flex" />
         {traces && <span className={`rv-chip ${fired.length ? 'rv-fired-chip' : ''}`}>{fired.length ? <><i />{item.kind === 'loc' ? 'Se activa' : 'Presente'}{sideTxt}</> : `${item.kind === 'loc' ? 'No se activa' : 'Ausente'} con ${exName ?? 'el caso'}`}</span>}
       </div>

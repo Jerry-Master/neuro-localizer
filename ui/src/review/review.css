@@ -141,3 +141,7 @@
 .rv-tg.is-on .rv-tabfire { color: var(--nl-accent); }
 .rv-title { display: none; } .rv-case select { max-width: 170px; text-overflow: ellipsis; } .rv-top { gap: 12px; padding: 8px 18px; flex-wrap: nowrap; } .rv-progress .rv-seg { width: 110px; } .rv-tg { padding: 0 12px; }
 @media (max-width: 1099px) { .rv-top { flex-wrap: wrap; } }
+.rv-tabs .rv-tg { position: relative; margin-top: 4px; }
+.rv-tabfire { position: absolute; top: -7px; right: -6px; min-width: 20px; height: 20px; padding: 0 6px; justify-content: center; background: var(--nl-accent); color: var(--nl-accent-contrast); border-radius: 10px; font-size: 11px; box-shadow: 0 0 0 2px var(--nl-surface); clip-path: none; }
+.rv-tabfire i { display: none; } .rv-tg.is-on .rv-tabfire { color: var(--nl-accent-contrast); }
+.rv-tabs .rv-tg { clip-path: none; }
