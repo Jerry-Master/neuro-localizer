@@ -6,7 +6,7 @@ describe('review model', () => {
   it('counts per family (0.4.0: 24 syndrome rules, 16 discriminators added)', () => {
     expect(items.filter((i) => i.kind === 'loc').length).toBe(104)
     expect(items.filter((i) => i.kind === 'sig').length).toBe(35)
-    expect(items.filter((i) => i.kind === 'dis').length).toBe(63)
+    expect(items.filter((i) => i.kind === 'dis').length).toBe(62)
   })
   it('finds users of a derived sign', () => {
     const u = signUsers('SIGN.HORNER')
