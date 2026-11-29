@@ -1,7 +1,7 @@
 name: CI (tests + e2e, no deploy)
 
-# Same gate as the Pages workflow (engine tests, vitest, typecheck, Playwright on iPhone 15 WebKit, Pixel 7, Desktop Chrome and
-# Desktop Safari) for pull requests and every branch except main, so nothing reaches main without the full suite green.
+# Same gate as the Pages workflow (engine tests, vitest, typecheck, Playwright on iPhone 15 WebKit, Pixel 7, and Desktop Chrome)
+# for pull requests and every branch except main, so nothing reaches main without the full suite green.
 on:
   pull_request:
   push:
@@ -51,7 +51,7 @@ jobs:
         run: |
           npm run typecheck
           npm run typecheck:e2e
-      - name: E2E (build + preview + iPhone 15, Pixel 7, Desktop Chrome, Desktop Safari)
+      - name: E2E (build + preview + iPhone 15, Pixel 7, Desktop Chrome)
         working-directory: ui
         env:
           CI: "1"

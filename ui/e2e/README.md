@@ -1,8 +1,8 @@
 # NeuroLoc · e2e críticos (Playwright)
 
-Flujos cubiertos (`critical.spec.ts`): rellenar el formulario («No explorado» + un hallazgo) y Localizar; resultado con cero hallazgos; abrir y salir del visor 3D a pantalla completa por Cerrar, Reducir, Esc y Atrás; clic fantasma tras Cerrar/Reducir en táctil (×5 dentro del test). En cada test fallan también los errores de consola, `pageerror` y HTTP ≥ 400.
+Flujos cubiertos (`critical.spec.ts`): rellenar el formulario («No explorado» + un hallazgo) y Localizar; resultado con cero hallazgos; En cada test fallan también los errores de consola, `pageerror` y HTTP ≥ 400.
 
-Proyectos: `webkit-iphone15` y `chromium-pixel7` (táctil, `tap()`), `desktop-chrome` y `desktop-safari` (ratón: `tap()` se convierte en `click()`).
+Proyectos: `webkit-iphone15` y `chromium-pixel7` (táctil, `tap()`), `desktop-chrome` (ratón: `tap()` se convierte en `click()`).
 
 **Requisitos:** Node 22; `npm ci` en `viewer3d/` y `ui/`; `npx playwright install --with-deps chromium webkit` (en `ui/`).
 

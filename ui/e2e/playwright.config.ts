@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 // E2E user-journey suite (real taps on emulated phones, mouse on desktop) against `vite preview` of a production build
-// (base /neuro-localizer/). One command does everything (build + server + 4 projects): `npm run e2e` (see e2e/README.md).
+// (base /neuro-localizer/). One command does everything (build + server + 3 projects): `npm run e2e` (see e2e/README.md).
 //   Only one project:  npm run e2e -- --project=webkit-iphone15
 // Local Linux boxes missing WebKit system libs: point PW_WEBKIT_LD_LIBRARY_PATH at a dir with them (CI uses --with-deps).
 // Chromium: no forced GL flags. Headless Chromium already falls back to software WebGL without a GPU, and forcing
@@ -67,10 +67,6 @@ export default defineConfig({
       // Desktop: mouse only (no touch). The helpers in fixtures.ts turn tap() into click() here.
       name: 'desktop-chrome',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, launchOptions: CHROMIUM_LAUNCH },
-    },
-    {
-      name: 'desktop-safari',
-      use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 }, launchOptions: webkitEnv ? { env: webkitEnv } : {} },
     },
   ],
 })

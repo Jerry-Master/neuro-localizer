@@ -51,7 +51,7 @@ jobs:
         with:
           path: ui/dist
 
-  # Test gate: vitest + the Playwright suite (iPhone 15 WebKit, Pixel 7, Desktop Chrome, Desktop Safari) must pass
+  # Test gate: vitest + the Playwright suite (iPhone 15 WebKit, Pixel 7, Desktop Chrome) must pass
   # before deploy (deploy needs [build, e2e]; no retries, so an intermittent failure also blocks).
   e2e:
     runs-on: ubuntu-latest
@@ -88,7 +88,7 @@ jobs:
         run: |
           npm run typecheck
           npm run typecheck:e2e
-      - name: E2E (build + preview + iPhone 15, Pixel 7, Desktop Chrome, Desktop Safari)
+      - name: E2E (build + preview + iPhone 15, Pixel 7, Desktop Chrome)
         working-directory: ui
         env:
           CI: "1"
