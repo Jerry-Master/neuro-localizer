@@ -1,130 +1,326 @@
-// Clinical review of the rule base (v3). Every localization rule rendered as a readable decision tree, with what it explains,
-// what counts against it, its discriminators and frequency weight. A clinician marks each rule «conforme / objeción / dudas»
-// with a comment; the review stays in this browser and is exported as JSON or CSV for the engineering team.
-// «Probar con un caso» evaluates every rule against an example exam and colours each condition true/false.
-import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, Download, FlaskConical } from 'lucide-react'
-import { DERIVE, DISCRIMINATORS, LOCALIZE, RULESET_VERSION, ENGINE_VERSION, RANK_RULE } from '../../../algo/src/index.ts'
+// Clinical review of the rule base (v3, design «Cota»). The task is split into small rules that can be checked one by one:
+// three families (localization · derived signs · discriminators), navigated by anatomical level (map) or sign family.
+// A clinician gives each rule a verdict (Conforme / Objeción / Dudas, keys C · O · D) and an optional comment; the review stays in this
+// browser and is exported as JSON or CSV. «Probar con un caso» evaluates every rule against an example exam (✓/✗ per condition).
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronRight, Download, FlaskConical, Route, Search, X } from 'lucide-react'
+import { ENGINE_VERSION, RULESET_VERSION, DISCRIMINATORS } from '../../../algo/src/index.ts'
 import { EXAMPLES } from '../app/examples'
-import { condToNode, globLabel, nodeText, templateText, type Node } from '../result/explain'
-import { loadRegistry, runTrace } from '../engine/run'
+import { condToNode, globLabel, nodeText, signLabel, templateText, type Node } from '../result/explain'
+import { loadRegistry, runTrace, traceCondFor } from '../engine/run'
 import type { Locale } from '../catalog/types'
+import {
+  allItems, discriminatorUsers, groupsOf, groupTitle, itemOfSign, KIND_ES, LEVEL_ES, nextPending, REVIEW_KEY, reviewed, signUsers, statsOf, STATUS_ES, STATUS_LONG,
+  type Group, type Item, type Review, type Stats, type Tab, type Verdict,
+} from './model'
+import { Legend, LevelMap, Sq, SegBar } from './parts'
 
-type Verdict = 'ok' | 'objection' | 'unsure'
-type Review = Record<string, { verdict?: Verdict; comment?: string; at?: string }>
-const KEY = `nl.review.v1.${RULESET_VERSION}`
-const load = (): Review => { try { return JSON.parse(localStorage.getItem(KEY) ?? '{}') } catch { return {} } }
-const LEVEL_ES: Record<string, string> = {
-  cortex: 'Corteza', hemisphere: 'Hemisferio', subcortical: 'Subcortical', brainstem: 'Tronco del encéfalo', cerebellum: 'Cerebelo', spinal_cord: 'Médula espinal',
-  root: 'Raíz', plexus: 'Plexo', peripheral_nerve: 'Nervio periférico', cranial_nerve: 'Par craneal', visual_pathway: 'Vía visual', nmj: 'Unión neuromuscular', muscle: 'Músculo',
-  cns_unspecified: 'SNC (aproximada)', pns_unspecified: 'SNP (aproximada)', undetermined: 'No determinable',
+const l: Locale = 'es'
+const load = (): Review => { try { return JSON.parse(localStorage.getItem(REVIEW_KEY) ?? '{}') } catch { return {} } }
+const KIND_CONTRA: Record<string, string> = { hard: '×3', incompatible: '✗', soft: '×0,5' }
+const TABS: { id: Tab; label: string }[] = [{ id: 'loc', label: 'Localización' }, { id: 'sig', label: 'Signos derivados' }, { id: 'dis', label: 'Discriminadores' }]
+const SIDE_ES: Record<string, string> = { L: 'izquierdo', R: 'derecho' }
+type Trace = { side: string | null; tree: any; fired: boolean }
+
+function Tree({ n, traced, onJump }: { n: Node; traced: boolean; onJump: (i: Item) => void }) {
+  const rows: React.JSX.Element[] = []
+  const walk = (x: Node, d: number, key: string) => {
+    const kids = x.children ?? []
+    const mark = traced && x.ok !== undefined ? (x.ok ? <Check size={16} strokeWidth={2.8} className="rv-ok" aria-label="se cumple" /> : <X size={16} strokeWidth={2.8} className="rv-ko" aria-label="no se cumple" />) : null
+    if (kids.length || x.op === 'not') {
+      const label = x.op === 'all' ? 'Todas estas condiciones' : x.op === 'any' ? 'Al menos una de estas' : x.op === 'atLeast' ? `Al menos ${x.n}` : 'No debe darse'
+      const count = x.op === 'not' ? '' : traced ? `${kids.filter((k) => k.ok).length} de ${kids.length}` : x.op === 'atLeast' ? `de ${kids.length}` : ''
+      rows.push(<div key={key} className="rv-to" style={{ paddingLeft: d * 18 }}>{mark}<span className="rv-lbl rv-ink">{label}</span><span className="rv-mono rv-mu">{count}</span></div>)
+      kids.forEach((k, i) => walk(k, d + 1, `${key}.${i}`))
+      return
+    }
+    const sign = x.op === 'sign' ? itemOfSign(x.sign ?? '') : undefined
+    rows.push(
+      <div key={key} className={`rv-tl${traced && x.ok === false ? ' is-false' : ''}`} style={{ paddingLeft: d * 18 }}>
+        {mark ?? <i className="rv-dot" />}<span>{nodeText(x, l)}</span>
+        {sign && <button type="button" className="rv-dl" onClick={() => onJump(sign)} title={`Ir a la regla ${sign.id}`}><Route size={11} strokeWidth={2.4} aria-hidden="true" />{sign.id}</button>}
+      </div>,
+    )
+  }
+  walk(n, 0, 'r')
+  return <div className="rv-tree">{rows}</div>
 }
-const STATUS_ES: Record<string, string> = { approved: 'Validada', corrected_pending_recheck: 'Corregida, pendiente de recomprobar', pending: 'Pendiente de validar' }
-const KIND_ES: Record<string, string> = { hard: 'Contradicción fuerte (penaliza ×3)', incompatible: 'Hallazgo incompatible', soft: 'Esperado alterado y está normal (penaliza ×0,5)' }
 
-function Tree({ n, l, traced }: { n: Node; l: Locale; traced: boolean }) {
-  const cls = traced && n.ok !== undefined ? (n.ok ? ' is-true' : ' is-false') : ''
-  const kids = n.children ?? []
+function Block({ title, children }: { title: string; children: React.ReactNode }) {
+  return <div className="rv-block"><span className="rv-lbl">{title}</span><div className="rv-block-body">{children}</div></div>
+}
+
+function Verdicts({ v, onPick, comment, onComment }: { v?: Verdict; onPick: (v: Verdict) => void; comment: string; onComment: (s: string) => void }) {
+  const B = ({ id, cls, icon, label, k }: { id: Verdict; cls: string; icon: React.ReactNode; label: string; k: string }) => (
+    <button type="button" className={`rv-vbtn ${cls}${v === id ? ' is-on' : ''}`} aria-pressed={v === id} onClick={() => onPick(id)}>{icon}{label}<b>{k}</b></button>
+  )
   return (
-    <li className={`rv-node rv-${n.op}${cls}`}>
-      <span className="rv-node-text">{traced && n.ok !== undefined && <b className="rv-mark" aria-label={n.ok ? 'se cumple' : 'no se cumple'}>{n.ok ? '✓' : '✗'}</b>}{nodeText(n, l)}</span>
-      {kids.length > 0 && <ul>{kids.map((k, i) => <Tree key={i} n={k} l={l} traced={traced} />)}</ul>}
-    </li>
+    <div className="rv-verdict" role="group" aria-label="Veredicto sobre esta regla">
+      <div className="rv-vrow">
+        <B id="ok" cls="n" icon={<Check size={20} strokeWidth={2.6} aria-hidden="true" />} label="Conforme" k="C" />
+        <B id="objection" cls="a" icon={<X size={20} strokeWidth={2.6} aria-hidden="true" />} label="Objeción" k="O" />
+        <B id="unsure" cls="q" icon={<span aria-hidden="true">?</span>} label="Dudas" k="D" />
+      </div>
+      <textarea className="rv-ta" rows={2} placeholder="Comentario clínico: qué cambiarías y por qué" value={comment} onChange={(e) => onComment(e.target.value)} aria-label="Comentario clínico" />
+    </div>
   )
 }
 
-function RuleCard({ r, l, rev, setRev, trace, names }: { r: any; l: Locale; rev: Review[string] | undefined; setRev: (v: Review[string]) => void; trace: any[] | null; names: Map<string, string> }) {
-  const tr = trace?.filter((t) => t.rule_id === r.id) ?? []
-  const firedSides = tr.filter((t) => t.fired).map((t) => t.side ?? '—')
-  const shown = tr.find((t) => t.fired) ?? tr[0]
-  const tree: Node = shown ? shown.tree : condToNode(r.when)
-  const tpls = [r.hyp, ...(r.variants ?? []).map((v: any) => ({ ...r.hyp, ...v.set }))]
-  const explains = [...new Set(tpls.flatMap((t: any) => t.explains).filter((g: string) => !g.includes('{ROOT_MUSCLES}')).map((g: string) => globLabel(g, l)))]
-  const discs = r.hyp.discriminators ?? []
-  const hl = [...new Set<string>(r.hyp.highlight.map((h: any) => names.get(h.atlas_id.replace(/\{s\}/g, 'l').replace(/\{o\}/g, 'r').replace(/\{root\}/g, (r.root ?? 'c5').toLowerCase())) ?? ''))].filter(Boolean)
+function UserRow({ item, extra, onJump }: { item: Item; extra?: string; onJump: (i: Item) => void }) {
   return (
-    <article className={`rv-card${trace ? (firedSides.length ? ' is-fired' : ' is-silent') : ''}`} id={r.id}>
-      <header className="rv-card-head">
-        <div>
-          <h3>{templateText(r.hyp.structure.es, l)}</h3>
-          <p className="rv-meta"><span className="rv-chip">{LEVEL_ES[r.hyp.level] ?? r.hyp.level}</span><span className={`rv-chip rv-st-${r.validation}`}>{STATUS_ES[r.validation]}</span>
-            <span className="rv-chip">Frecuencia {r.hyp.prior >= 1 ? 'alta' : r.hyp.prior <= -0.5 ? 'baja' : 'media'} ({r.hyp.prior > 0 ? '+' : ''}{r.hyp.prior})</span>
-            {r.coarse && <span className="rv-chip">Red de seguridad (aproximada)</span>}<code className="rv-id">{r.id}</code></p>
-        </div>
-        {trace && <span className={`rv-fired${firedSides.length ? ' is-yes' : ''}`}>{firedSides.length ? `Se activa${firedSides[0] !== '—' ? ` (síntomas ${firedSides.map((s) => (s === 'L' ? 'izq.' : s === 'R' ? 'der.' : s)).join(', ')})` : ''}` : 'No se activa'}</span>}
-      </header>
-      <div className="rv-grid">
-        <section><h4>Se activa si…</h4><ul className="rv-tree"><Tree n={tree} l={l} traced={!!shown} /></ul>
-          {r.forEach === 'side' && <p className="rv-note">Se evalúa por separado para cada lado del cuerpo; «del lado estudiado» es ese lado.</p>}</section>
-        <section>
-          <h4>Explica</h4><p className="rv-list">{explains.join(' · ') || '—'}</p>
-          {r.hyp.contradicts.length > 0 && <><h4>En contra</h4><ul className="rv-plain">{r.hyp.contradicts.map((c: any, i: number) => <li key={i}><b>{KIND_ES[c.kind]}:</b> {nodeText(condToNode(c.when), l)}</li>)}</ul></>}
-          {discs.length > 0 && <><h4>Discriminadores</h4><ul className="rv-plain">{discs.map((d: any) => <li key={d.id}><span className={d.weight > 0 ? 'rv-pro' : 'rv-con'}>{d.weight > 0 ? '+' : ''}{d.weight}</span> {DISCRIMINATORS[d.id]?.[l] ?? d.id}</li>)}</ul></>}
-          {hl.length > 0 && <><h4>Se resalta en 3D</h4><p className="rv-list">{hl.join(' · ')}</p></>}
-          <h4>Texto del razonamiento</h4><p className="rv-quote">{templateText(r.text.es, l)}</p>
-        </section>
-      </div>
-      <footer className="rv-review" role="group" aria-label={`Revisión de ${r.id}`}>
-        {(['ok', 'objection', 'unsure'] as Verdict[]).map((v) => (
-          <button key={v} type="button" aria-pressed={rev?.verdict === v} className={`rv-verdict rv-v-${v}${rev?.verdict === v ? ' is-on' : ''}`}
-            onClick={() => setRev({ ...rev, verdict: rev?.verdict === v ? undefined : v, at: new Date().toISOString() })}>{v === 'ok' ? 'Conforme' : v === 'objection' ? 'Objeción' : 'Dudas'}</button>
-        ))}
-        <textarea placeholder="Comentario clínico (qué cambiarías y por qué)" value={rev?.comment ?? ''} onChange={(e) => setRev({ ...rev, comment: e.target.value, at: new Date().toISOString() })} rows={2} />
-      </footer>
-    </article>
+    <button type="button" className="rv-userrow" onClick={() => onJump(item)}>
+      <span><b>{item.title}</b><small className="rv-mono rv-mu">{item.id}{extra ? ` · ${extra}` : ''}</small></span><ArrowRight size={18} strokeWidth={2.4} aria-hidden="true" />
+    </button>
   )
 }
 
 export function ReviewApp() {
-  const l: Locale = 'es'
+  const items = useMemo(allItems, [])
   const [rev, setRevAll] = useState<Review>(load)
+  const [tab, setTab] = useState<Tab>('loc')
+  const [gk, setGk] = useState<Record<Tab, string>>({ loc: 'brainstem', sig: 'Autonómico', dis: '' })
+  const [sel, setSel] = useState('LOC-BS-031')
   const [q, setQ] = useState('')
-  const [level, setLevel] = useState('')
-  const [status, setStatus] = useState('')
-  const [showCoarse, setShowCoarse] = useState(false)
+  const [fPend, setFPend] = useState(false)
+  const [fObj, setFObj] = useState(false)
+  const [fFired, setFFired] = useState(false)
+  const [coarseOpen, setCoarseOpen] = useState(true)
   const [caseId, setCaseId] = useState('')
   const [exam, setExam] = useState<any>(null)
   const [names, setNames] = useState(new Map<string, string>())
+  const [pane, setPane] = useState<'nav' | 'list' | 'detail'>('nav')
+  const searchRef = useRef<HTMLInputElement>(null)
+
   useEffect(() => { loadRegistry().then((r: any) => setNames(new Map((r.regions ?? []).map((x: any) => [x.id, x.name_es])))) }, [])
-  useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(rev)) } catch { /* private mode */ } }, [rev])
+  useEffect(() => { try { localStorage.setItem(REVIEW_KEY, JSON.stringify(rev)) } catch { /* private mode */ } }, [rev])
   useEffect(() => { const ex = EXAMPLES.find((e) => e.id === caseId); if (!ex) { setExam(null); return } ex.load().then(setExam) }, [caseId])
-  const trace = useMemo(() => (exam ? runTrace(exam) : null), [exam])
-  const rules = (LOCALIZE as any[]).filter((r) => (showCoarse || !r.coarse) && (!level || r.hyp.level === level) && (!status || r.validation === status)
-    && (!q || `${r.id} ${r.hyp.structure.es} ${r.text.es}`.toLowerCase().includes(q.toLowerCase())))
-  const total = (LOCALIZE as any[]).filter((r) => showCoarse || !r.coarse).length
-  const done = Object.values(rev).filter((x) => x.verdict).length
+
+  const groups = useMemo(() => groupsOf(tab, items), [tab, items])
+  const gkey = groups.find((g) => g.key === gk[tab])?.key ?? groups[0]?.key ?? ''
+  const group: Group | undefined = groups.find((g) => g.key === gkey)
+  const statsByGroup = useMemo(() => Object.fromEntries(groups.map((g) => [g.key, statsOf(g.items, rev)])) as Record<string, Stats>, [groups, rev])
+  const total = useMemo(() => statsOf(items, rev), [items, rev])
+
+  // Trace of every rule against the chosen case (localization via the engine's trace; the other two evaluate their bare condition)
+  const traces = useMemo(() => {
+    if (!exam) return null
+    const m = new Map<string, Trace[]>()
+    for (const t of runTrace(exam)) m.set(t.rule_id, [...(m.get(t.rule_id) ?? []), { side: t.side, tree: t.tree, fired: t.fired }])
+    for (const i of items) {
+      if (i.kind === 'loc') continue
+      try { m.set(i.id, traceCondFor(exam, i.rule.when, i.rule.forEach ?? 'side').map((t) => ({ ...t, fired: t.tree.ok }))) } catch { /* needs a root context */ }
+    }
+    return m
+  }, [exam, items])
+  const firedSides = (id: string) => traces?.get(id)?.filter((t) => t.fired).map((t) => t.side) ?? []
+  const isFired = (id: string) => firedSides(id).length > 0
+  const firedByGroup = useMemo(() => {
+    const out: Record<string, number> = {}
+    if (traces) for (const g of groups) out[g.key] = g.items.filter((i) => (traces.get(i.id) ?? []).some((t) => t.fired)).length
+    return out
+  }, [traces, groups])
+
+  const needle = q.trim().toLowerCase()
+  const pool = needle ? items.filter((i) => i.kind === tab) : group?.items ?? []
+  const visible = pool.filter((i) => (!needle || `${i.id} ${i.title} ${i.rule.text?.es ?? i.rule.es ?? ''}`.toLowerCase().includes(needle))
+    && (!fPend || !rev[i.id]?.verdict) && (!fObj || rev[i.id]?.verdict === 'objection') && (!fFired || isFired(i.id)))
+  const main = visible.filter((i) => !i.coarse), coarse = visible.filter((i) => i.coarse)
+  const flat = [...main, ...(coarseOpen || needle ? coarse : [])]
+  const item = items.find((i) => i.id === sel) ?? flat[0]
+
+  const setRev = (id: string, v: Review[string]) => setRevAll((s) => ({ ...s, [id]: v }))
+  const pick = (id: string, v: Verdict) => setRev(id, { ...rev[id], verdict: rev[id]?.verdict === v ? undefined : v, at: new Date().toISOString() })
+  const go = (i: Item) => { setTab(i.kind); setGk((s) => ({ ...s, [i.kind]: i.group })); setSel(i.id); setQ(''); setPane('detail') }
+  const openGroup = (k: string) => { setGk((s) => ({ ...s, [tab]: k })); setQ(''); const g = groups.find((x) => x.key === k); if (g) setSel(g.items.find((i) => !i.coarse)?.id ?? g.items[0].id); setPane('list') }
+  const switchTab = (t: Tab) => { setTab(t); setQ(''); const g = groupsOf(t, items); const k = g.find((x) => x.key === gk[t])?.key ?? g[0]?.key; const first = g.find((x) => x.key === k)?.items[0]; if (first) setSel(first.id); setPane('nav') }
+  const advance = () => { const n = nextPending(flat, rev, item?.id); if (n) setSel(n.id) }
+
+  const keys = useRef({ item, flat, rev })
+  keys.current = { item, flat, rev }
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || e.metaKey || e.ctrlKey || e.altKey) return
+      const { item: it, flat: fl, rev: rv } = keys.current
+      if (e.key === '/') { e.preventDefault(); searchRef.current?.focus(); return }
+      if (!it) return
+      const k = e.key.toLowerCase()
+      if (k === 'c' || k === 'o' || k === 'd') { pick(it.id, k === 'c' ? 'ok' : k === 'o' ? 'objection' : 'unsure'); return }
+      if (e.key === 'Enter') { const n = nextPending(fl, rv, it.id); if (n) setSel(n.id); return }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault(); const i = fl.findIndex((x) => x.id === it.id); const n = fl[i + (e.key === 'ArrowDown' ? 1 : -1)]; if (n) setSel(n.id)
+      }
+    }
+    window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   const exportFile = (kind: 'json' | 'csv') => {
-    const items = (LOCALIZE as any[]).map((r) => ({ rule_id: r.id, structure: r.hyp.structure.es, validation_status: r.validation, verdict: rev[r.id]?.verdict ?? '', comment: rev[r.id]?.comment ?? '', at: rev[r.id]?.at ?? '' }))
-    const body = kind === 'json' ? JSON.stringify({ ruleset_version: RULESET_VERSION, engine_version: ENGINE_VERSION, exported_at: new Date().toISOString(), items }, null, 2)
-      : ['rule_id;structure;validation_status;verdict;comment;at', ...items.map((i) => [i.rule_id, i.structure, i.validation_status, i.verdict, i.comment, i.at].map((x) => `"${String(x).replaceAll('"', '""')}"`).join(';'))].join('\n')
+    const rows = items.map((i) => ({ rule_id: i.id, kind: KIND_ES[i.kind], structure: i.title, validation_status: i.status, verdict: rev[i.id]?.verdict ?? '', comment: rev[i.id]?.comment ?? '', at: rev[i.id]?.at ?? '' }))
+    const body = kind === 'json' ? JSON.stringify({ ruleset_version: RULESET_VERSION, engine_version: ENGINE_VERSION, exported_at: new Date().toISOString(), items: rows }, null, 2)
+      : ['rule_id;kind;structure;validation_status;verdict;comment;at', ...rows.map((i) => [i.rule_id, i.kind, i.structure, i.validation_status, i.verdict, i.comment, i.at].map((x) => `"${String(x).replaceAll('"', '""')}"`).join(';'))].join('\n')
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: kind === 'json' ? 'application/json' : 'text/csv' }))
     a.download = `neuroloc-revision-reglas-${RULESET_VERSION}.${kind}`; a.click(); URL.revokeObjectURL(a.href)
   }
-  return (
-    <div className="rv-app">
-      <header className="rv-head">
-        <a className="rv-back" href="./"><ArrowLeft size={18} aria-hidden="true" />Volver a la exploración</a>
-        <h1>Revisión clínica de las reglas</h1>
-        <p className="rv-sub">Motor {ENGINE_VERSION} · reglas {RULESET_VERSION} · {(LOCALIZE as any[]).length} reglas de localización y {(DERIVE as any[]).length} de signos. Prototipo, no apto para uso clínico.</p>
-        <p className="rv-sub">Cómo puntúa: {RANK_RULE.id ? 'más hallazgos explicados − sin explicar − 3 × contradicción fuerte − incompatibles − 0,5 × esperados normales + discriminadores; la frecuencia solo desempata.' : ''}</p>
-        <div className="rv-bar">
-          <span className="rv-progress" aria-live="polite"><b>{done}</b> de {total} revisadas</span>
-          <button type="button" className="nl-btn nl-btn-secondary" onClick={() => exportFile('json')}><Download size={16} aria-hidden="true" />Exportar JSON</button>
-          <button type="button" className="nl-btn nl-btn-secondary" onClick={() => exportFile('csv')}><Download size={16} aria-hidden="true" />Exportar CSV</button>
+
+  const exName = EXAMPLES.find((e) => e.id === caseId)?.name?.es
+
+  // ---------- columns ----------
+  const nav = tab === 'loc'
+    ? <LevelMap stats={statsByGroup} active={gkey} onPick={openGroup} firedBy={firedByGroup} />
+    : (
+      <section className="rv-fam">
+        <div className="rv-pad"><span className="rv-lbl">{tab === 'sig' ? 'Familia de signos' : 'Primera regla que los usa'}</span>
+          <h2 className="rv-h2">{items.filter((i) => i.kind === tab).length} reglas</h2>
+          <p className="rv-mono rv-mu rv-small">{tab === 'sig' ? 'no localizan por sí solas: producen los signos que usan las reglas de localización' : 'condiciones que suman o restan puntos dentro de una regla de localización'}</p></div>
+        <div className="rv-famlist">
+          {groups.map((g) => { const s = statsByGroup[g.key]; return (
+            <button key={g.key} type="button" className={`rv-famrow${g.key === gkey ? ' is-on' : ''}`} aria-pressed={g.key === gkey} onClick={() => openGroup(g.key)}>
+              <span>{g.label}</span><SegBar s={s} h={6} /><span className="rv-mono">{reviewed(s)}/{s.total}</span>
+            </button>) })}
         </div>
-      </header>
-      <div className="rv-filters">
-        <input type="search" placeholder="Buscar (estructura, texto o código)" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar regla" />
-        <select value={level} onChange={(e) => setLevel(e.target.value)} aria-label="Nivel"><option value="">Todos los niveles</option>{Object.entries(LEVEL_ES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-        <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Estado"><option value="">Cualquier estado</option>{Object.entries(STATUS_ES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-        <label className="rv-check"><input type="checkbox" checked={showCoarse} onChange={(e) => setShowCoarse(e.target.checked)} />Incluir reglas aproximadas</label>
-        <label className="rv-case"><FlaskConical size={16} aria-hidden="true" />Probar con un caso:
-          <select value={caseId} onChange={(e) => setCaseId(e.target.value)} aria-label="Caso de ejemplo"><option value="">— ninguno —</option>{EXAMPLES.map((e) => <option key={e.id} value={e.id}>{e.name?.es}</option>)}</select></label>
+        <div className="rv-pad"><Legend /></div>
+      </section>
+    )
+
+  const list = (
+    <section className="rv-list">
+      <div className="rv-pad">
+        <span className="rv-lbl">{needle ? 'Búsqueda' : tab === 'sig' ? 'Familia' : 'Nivel'}</span>
+        <h2 className="rv-h1">{needle ? `${visible.length} resultados` : group ? groupTitle(tab, group.key) : ''}</h2>
+        {!needle && group && <p className="rv-mono rv-mu rv-small">{group.items.filter((i) => !i.coarse).length} reglas{group.items.some((i) => i.coarse) ? ` + ${group.items.filter((i) => i.coarse).length} aproximadas` : ''} · {reviewed(statsByGroup[group.key])} de {group.items.length} revisadas</p>}
       </div>
-      <main className="rv-list-wrap">
-        <p className="rv-count">{rules.length} reglas{trace ? ` · ${rules.filter((r) => trace.some((t: any) => t.rule_id === r.id && t.fired)).length} se activan con el caso` : ''}</p>
-        {rules.map((r) => <RuleCard key={r.id} r={r} l={l} rev={rev[r.id]} setRev={(v) => setRevAll((s) => ({ ...s, [r.id]: v }))} trace={trace} names={names} />)}
-      </main>
+      <div className="rv-pad rv-searchwrap">
+        <label className="rv-search"><Search size={16} aria-hidden="true" /><input ref={searchRef} type="search" placeholder="Buscar regla, estructura o código" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar regla" /><kbd>/</kbd></label>
+      </div>
+      <div className="rv-pad rv-chips">
+        <button type="button" className={`rv-tg${fPend ? ' is-on' : ''}`} aria-pressed={fPend} onClick={() => setFPend(!fPend)}>Pendientes<span className="rv-mono">{pool.filter((i) => !rev[i.id]?.verdict).length}</span></button>
+        <button type="button" className={`rv-tg${fObj ? ' is-on' : ''}`} aria-pressed={fObj} onClick={() => setFObj(!fObj)}>Objeciones<span className="rv-mono">{pool.filter((i) => rev[i.id]?.verdict === 'objection').length}</span></button>
+        {traces && <button type="button" className={`rv-tg${fFired ? ' is-on' : ''}`} aria-pressed={fFired} onClick={() => setFFired(!fFired)}>Se activa con el caso<span className="rv-mono">{pool.filter((i) => isFired(i.id)).length}</span></button>}
+      </div>
+      <div className="rv-rows" role="list">
+        {main.map((i) => <Row key={i.id} i={i} on={i.id === item?.id} v={rev[i.id]?.verdict} fired={isFired(i.id)} onPick={() => { setSel(i.id); setPane('detail') }} showGroup={needle ? groupTitle(i.kind, i.group) : ''} />)}
+        {coarse.length > 0 && !needle && (
+          <button type="button" className="rv-fold" aria-expanded={coarseOpen} onClick={() => setCoarseOpen(!coarseOpen)}>
+            {coarseOpen ? <ChevronDown size={14} strokeWidth={2.4} aria-hidden="true" /> : <ChevronRight size={14} strokeWidth={2.4} aria-hidden="true" />}Aproximadas · red de seguridad · {coarse.length}
+          </button>
+        )}
+        {(coarseOpen || needle) && coarse.map((i) => <Row key={i.id} i={i} on={i.id === item?.id} v={rev[i.id]?.verdict} fired={isFired(i.id)} onPick={() => { setSel(i.id); setPane('detail') }} showGroup={needle ? groupTitle(i.kind, i.group) : ''} />)}
+        {!visible.length && <p className="rv-empty rv-mu">Ninguna regla con estos filtros.</p>}
+      </div>
+      <div className="rv-pad"><button type="button" className="rv-next" onClick={advance} disabled={!nextPending(flat, rev, item?.id)}>Siguiente pendiente<ArrowRight size={18} strokeWidth={2.4} aria-hidden="true" /><kbd>⏎</kbd></button></div>
+    </section>
+  )
+
+  return (
+    <div className="rv-app" data-pane={pane}>
+      <header className="rv-top">
+        <a className="rv-logo" href="./" aria-label="Volver a la exploración"><ArrowLeft size={18} aria-hidden="true" className="rv-back-ic" />NEURO<span>LOC</span></a>
+        <span className="rv-lbl rv-mu rv-title">Revisión</span>
+        <nav className="rv-tabs" aria-label="Familia de reglas">
+          {TABS.map((t) => <button key={t.id} type="button" className={`rv-tg${tab === t.id ? ' is-on' : ''}`} aria-pressed={tab === t.id} onClick={() => switchTab(t.id)}>{t.label}<span className="rv-mono">{items.filter((i) => i.kind === t.id).length}</span></button>)}
+        </nav>
+        <span className="rv-flex" />
+        <div className="rv-progress" aria-live="polite"><span className="rv-mono"><b>{reviewed(total)}</b> / {total.total}</span><SegBar s={total} /></div>
+        <label className={`rv-case${caseId ? ' is-on' : ''}`}><FlaskConical size={16} aria-hidden="true" />
+          <select value={caseId} onChange={(e) => setCaseId(e.target.value)} aria-label="Probar con un caso">
+            <option value="">Probar con un caso</option>{EXAMPLES.map((e) => <option key={e.id} value={e.id}>Caso: {e.name?.es}</option>)}
+          </select></label>
+        <div className="rv-export"><button type="button" className="rv-tg" onClick={() => exportFile('json')}><Download size={16} aria-hidden="true" />JSON</button><button type="button" className="rv-tg" onClick={() => exportFile('csv')}><Download size={16} aria-hidden="true" />CSV</button></div>
+      </header>
+      <div className="rv-body">
+        <div className="rv-col rv-col-nav">{nav}</div>
+        <div className="rv-col rv-col-list">{list}</div>
+        <div className="rv-col rv-col-detail">
+          {item
+            ? <Detail item={item} rev={rev[item.id]} traces={traces?.get(item.id)} exName={exName} names={names} onJump={go} onBack={() => setPane('list')}
+                onPick={(v) => pick(item.id, v)} onComment={(s) => setRev(item.id, { ...rev[item.id], comment: s, at: new Date().toISOString() })} />
+            : <main className="rv-detail"><p className="rv-empty rv-mu">Elija una regla.</p></main>}
+        </div>
+      </div>
+      <div className="rv-hints" aria-hidden="true">{[['C', 'conforme'], ['O', 'objeción'], ['D', 'dudas'], ['⏎', 'siguiente'], ['↑↓', 'regla'], ['/', 'buscar']].map(([k, v]) => <span key={k}><kbd>{k}</kbd>{v}</span>)}</div>
     </div>
+  )
+}
+
+function Row({ i, on, v, fired, onPick, showGroup }: { i: Item; on: boolean; v?: Verdict; fired: boolean; onPick: () => void; showGroup: string }) {
+  return (
+    <button type="button" role="listitem" className={`rv-row${on ? ' is-on' : ''}`} aria-current={on} onClick={onPick}>
+      <Sq v={v} />
+      <span className="rv-rowmain"><b>{i.title}</b>
+        <span className="rv-rowmeta"><span className="rv-mono rv-mu">{i.id}</span><span className={`rv-chip rv-st-${i.status}`}>{i.kind === 'dis' ? 'Condición' : STATUS_ES[i.status]}</span>{showGroup && <span className="rv-mu rv-small">{showGroup}</span>}</span></span>
+      {fired && <span className="rv-fired"><i />SE ACTIVA</span>}
+    </button>
+  )
+}
+
+function Detail({ item, rev, traces, exName, names, onJump, onBack, onPick, onComment }: {
+  item: Item; rev?: Review[string]; traces?: Trace[]; exName?: string; names: Map<string, string>
+  onJump: (i: Item) => void; onBack: () => void; onPick: (v: Verdict) => void; onComment: (s: string) => void
+}) {
+  const r = item.rule
+  const shown = traces?.find((t) => t.fired) ?? traces?.[0]
+  const fired = traces?.filter((t) => t.fired).map((t) => t.side) ?? []
+  const tree: Node = shown ? shown.tree : condToNode(r.when)
+  const [paren, ...rest] = item.title.split(/\s(?=\()/)
+  const sub = rest.join(' ')
+  const sideTxt = fired[0] && fired[0] !== null ? ` · ${r.forEach === 'side' || item.kind !== 'loc' ? 'lado' : 'síntomas'} ${SIDE_ES[fired[0] as string] ?? ''}` : ''
+
+  let blocks: React.JSX.Element | null = null
+  let used: React.JSX.Element | null = null
+  let quote = ''
+  if (item.kind === 'loc') {
+    const tpls = [r.hyp, ...(r.variants ?? []).map((v: any) => ({ ...r.hyp, ...v.set }))]
+    const explains = [...new Set(tpls.flatMap((t: any) => t.explains).filter((g: string) => !g.includes('{ROOT_MUSCLES}')).map((g: string) => globLabel(g, l)))] as string[]
+    const hl = [...new Set<string>(r.hyp.highlight.map((h: any) => names.get(h.atlas_id.replace(/\{s\}/g, 'l').replace(/\{o\}/g, 'r').replace(/\{root\}/g, (r.root ?? 'c5').toLowerCase())) ?? ''))].filter(Boolean)
+    const disc = r.hyp.discriminators ?? []
+    blocks = (
+      <div className="rv-blocks">
+        <Block title="Explica">{explains.slice(0, 6).map((x) => <div key={x}>{x}</div>)}{explains.length > 6 && <div className="rv-mu">+{explains.length - 6} más</div>}{!explains.length && '—'}</Block>
+        <Block title="En contra">{r.hyp.contradicts.length ? r.hyp.contradicts.map((c: any, i: number) => <div key={i} className="rv-contra"><span className="rv-mono rv-ko" title={c.kind}>{KIND_CONTRA[c.kind]}</span><span>{nodeText(condToNode(c.when), l)}</span></div>) : <span className="rv-mu">Ninguna</span>}
+          {disc.length > 0 && disc.map((d: any) => <div key={d.id} className="rv-contra"><span className={`rv-mono ${d.weight > 0 ? 'rv-ok' : 'rv-ko'}`}>{d.weight > 0 ? '+' : ''}{d.weight}</span><span>{(DISCRIMINATORS as any)[d.id]?.es ?? d.id}</span></div>)}</Block>
+        <Block title="Se resalta en 3D">{hl.slice(0, 6).map((x) => <div key={x}>{x}</div>)}{!hl.length && '—'}</Block>
+      </div>
+    )
+    quote = templateText(r.text.es, l)
+  } else if (item.kind === 'sig') {
+    const u = signUsers(item.code ?? '')
+    blocks = (
+      <div className="rv-produce"><span className="rv-sq is-n"><Route size={16} strokeWidth={2.4} aria-hidden="true" /></span>
+        <div><span className="rv-lbl">Produce el signo</span><p><b>{signLabel(item.code ?? '', l)}</b> <span className="rv-mono rv-mu">{item.code}</span></p><p className="rv-mu rv-small">No localiza por sí solo: lo usan las reglas de abajo.</p></div></div>
+    )
+    used = (
+      <div><span className="rv-lbl">La usan · {u.loc.length + u.sig.length} {u.loc.length + u.sig.length === 1 ? 'regla' : 'reglas'}</span>
+        <div className="rv-users">{[...u.loc, ...u.sig].map((x) => <UserRow key={x.id} item={x} extra={x.kind === 'loc' ? groupTitle('loc', x.group) : 'signo'} onJump={onJump} />)}{!u.loc.length && !u.sig.length && <p className="rv-mu rv-small">Ninguna regla la usa todavía.</p>}</div></div>
+    )
+    quote = templateText(r.text.es, l)
+  } else {
+    const u = discriminatorUsers(item.id)
+    used = (
+      <div><span className="rv-lbl">La usan · {u.length} {u.length === 1 ? 'regla' : 'reglas'}</span>
+        <div className="rv-users">{u.map(({ item: x, weight }) => <UserRow key={x.id} item={x} extra={`${weight > 0 ? '+' : ''}${weight} a su puntuación`} onJump={onJump} />)}{!u.length && <p className="rv-mu rv-small">Ninguna regla la usa todavía.</p>}</div></div>
+    )
+  }
+
+  return (
+    <main className="rv-detail">
+      <button type="button" className="rv-mback" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />Volver a la lista</button>
+      <div className="rv-dmeta">
+        <span className="rv-chip">{item.kind === 'loc' ? LEVEL_ES[r.hyp.level] ?? '' : item.kind === 'sig' ? 'Signo derivado' : 'Discriminador'}</span>
+        {item.kind !== 'dis' && <span className={`rv-chip rv-st-${item.status}`}>{STATUS_LONG[item.status]}</span>}
+        <span className="rv-mono rv-mu">{item.id}</span><span className="rv-flex" />
+        {traces && <span className={`rv-chip ${fired.length ? 'rv-fired-chip' : ''}`}>{fired.length ? <><i />Se activa{sideTxt}</> : `No se activa con ${exName ?? 'el caso'}`}</span>}
+      </div>
+      <h1 className="rv-h1 rv-dtitle">{paren}{sub && <span className="rv-mu"> {sub}</span>}</h1>
+      <div className="rv-treewrap">
+        <div className="rv-treehead"><span className="rv-lbl rv-ink">Se activa si…</span>{traces && <span className="rv-mono rv-mu">con {exName ?? 'el caso'}</span>}</div>
+        <Tree n={tree} traced={!!shown} onJump={onJump} />
+        {r.forEach === 'side' && item.kind === 'loc' && <p className="rv-mu rv-small">Se evalúa por separado para cada lado; «del lado estudiado» es ese lado.</p>}
+      </div>
+      {blocks}{used}
+      {quote && <details className="rv-quote"><summary>Texto que ve el médico</summary><p>{quote}</p></details>}
+      <div className="rv-flex" />
+      <Verdicts v={rev?.verdict} onPick={onPick} comment={rev?.comment ?? ''} onComment={onComment} />
+    </main>
   )
 }
