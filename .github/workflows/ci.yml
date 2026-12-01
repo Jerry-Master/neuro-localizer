@@ -4,7 +4,8 @@ name: CI (tests + e2e, no deploy)
 # suite green. Jobs run in parallel to keep wall time low:
 #   changes  → docs-only PRs skip everything below (the gate still reports green)
 #   checks   → engine tests (algo), vitest, typecheck (app + e2e); no browsers
-#   e2e-device (matrix) → one runner per Playwright project: iPhone 15 WebKit, Pixel 7, Desktop Chrome
+#   e2e-device (matrix) → one runner per Playwright project (iPhone 15 WebKit, Pixel 7, Desktop Chrome), inside the
+#                         official Playwright image (browsers preinstalled)
 #   gate (named "e2e", the required check) → red if any job above failed or was cancelled
 # Only pull_request: a branch push with an open PR used to run it twice.
 on:
@@ -24,11 +25,15 @@ jobs:
     timeout-minutes: 5
     outputs:
       app: ${{ steps.diff.outputs.app }}
+      playwright: ${{ steps.pw.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Playwright version (picks the e2e container image, so it always matches ui/package-lock.json)
+        id: pw
+        run: echo "version=$(node -p "require('./ui/package-lock.json').packages['node_modules/playwright-core'].version")" | tee -a "$GITHUB_OUTPUT"
       - name: Anything besides docs changed?
         id: diff
         env:
@@ -80,16 +85,16 @@ jobs:
     if: needs.changes.outputs.app == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Official Playwright image: browsers and their system libs are baked in, so no download and no apt-get (which
+    # took from 18 s to 10+ min per shard; a browser cache cannot help since PR caches are not shared between PRs).
+    # The tag follows ui/package-lock.json. --ipc=host: Chromium needs more than Docker's 64 MB /dev/shm.
+    container:
+      image: mcr.microsoft.com/playwright:v${{ needs.changes.outputs.playwright }}-noble
+      options: --user 1001 --ipc=host
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - project: webkit-iphone15
-            browser: webkit
-          - project: chromium-pixel7
-            browser: chromium
-          - project: desktop-chrome
-            browser: chromium
+        project: [webkit-iphone15, chromium-pixel7, desktop-chrome]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -105,23 +110,6 @@ jobs:
         run: |
           (cd viewer3d && npm ci)
           (cd ui && npm ci)
-      - name: Playwright version
-        id: pw
-        run: echo "version=$(node -p "require('./ui/package-lock.json').packages['node_modules/playwright-core'].version")" >> "$GITHUB_OUTPUT"
-      - name: Cache Playwright browsers
-        id: pw-cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-${{ matrix.browser }}
-      - name: Install ${{ matrix.browser }} (browser + system libs)
-        if: steps.pw-cache.outputs.cache-hit != 'true'
-        working-directory: ui
-        run: npx playwright install --with-deps ${{ matrix.browser }}
-      - name: Install ${{ matrix.browser }} system libs (browser cached)
-        if: steps.pw-cache.outputs.cache-hit == 'true'
-        working-directory: ui
-        run: npx playwright install-deps ${{ matrix.browser }}
       - name: E2E ${{ matrix.project }} (build + preview + journeys)
         working-directory: ui
         env:
