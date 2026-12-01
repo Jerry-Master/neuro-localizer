@@ -156,3 +156,7 @@
 /* the decision graph dialog sits above the 3D viewer controls (z 1200) and its panel (z 1300) */
 .nl-sheet-wrap:has(.nl-graph) { z-index: 1400; position: fixed; inset: 0; }
 .nl-vlesion-chip { text-align: left; }
+
+.nl-prefilled { display: inline-flex; align-items: center; margin-left: var(--nl-space-1); padding: 0 var(--nl-space-1); border: 1px dashed currentColor; border-radius: var(--nl-radius-sm, 4px); font-size: var(--nl-text-sm); color: var(--nl-text-muted, inherit); }
+.nl-vb .is-n.is-prefilled { border-style: dashed; }
+.nl-presets { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-2); margin: var(--nl-space-1) 0 var(--nl-space-2); }

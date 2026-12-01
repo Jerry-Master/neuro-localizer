@@ -205,7 +205,7 @@ export const SYNDROME_RULES: LocRule[] = [
   L("LOC-CN-009", "side", { all: [{ val: "/cranial_nerves/VII/lower_face/{S}", in: ["weak"] }, { val: "/cranial_nerves/VII/forehead/{S}", in: ["normal"] }, { val: "/cranial_nerves/VII/eye_closure/{S}", in: ["normal"] }, { not: fn("weakIn", { side: "S" }) }] },
     "Debilidad facial inferior {S_f} con frente y cierre ocular conservados: parálisis facial central. Lado y sistema claros (lesión {s}); altura no determinable: corteza motora facial/opérculo frontal o corona radiada/rodilla de la cápsula interna, y más raramente tronco alto. Si es de inicio agudo, requiere valoración urgente.",
     "{S} lower facial weakness sparing forehead and eye closure: central facial palsy. Side and system are clear ({s} lesion); height not determinable: facial motor cortex/frontal operculum or corona radiata/internal capsule genu, rarely upper brainstem. If acute, needs urgent assessment.",
-    { level: "hemisphere", lesionSide: "contra", prior: 1, lesion_pattern: "focal",
+    { frame: "system_side", level: "hemisphere", lesionSide: "contra", prior: 1, lesion_pattern: "focal",
       structure: { atlas_id: "ctx.{s}.precentral.face", es: "Corteza motora facial / opérculo frontal {s_f} o corona radiada–rodilla de la cápsula interna", en: "{s} facial motor cortex / frontal operculum or corona radiata–internal capsule genu" },
       syndrome: { code: "SYN.CENTRAL_FACIAL", es: "Parálisis facial central", en: "Central facial palsy" }, territory: null,
       explains: ["/cranial_nerves/VII/lower_face/{S}", "/cranial_nerves/VII/automatic_voluntary_dissociation/{S}"],

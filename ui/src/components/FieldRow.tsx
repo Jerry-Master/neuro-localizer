@@ -166,7 +166,8 @@ export function LeafControl(props: { fl: Field; ptr: string; also?: string[]; co
   useEffect(() => { if (isNormal) setAlt(false) }, [isNormal])
   if (!binary || fl.direct) return <LeafControlInner {...props} />
   const clear = () => targets.forEach((p) => dispatch({ type: 'clear', ptr: p }))
-  const pickNormal = () => { if (isNormal) { clear(); return } targets.forEach((p) => dispatch({ type: 'set', ptr: p, v: fl.normal as Value })); setAlt(false) }
+  const prefilled = targets.some((p) => state.entries[p]?.src === 'default')
+  const pickNormal = () => { if (isNormal && !prefilled) { clear(); return } targets.forEach((p) => dispatch({ type: 'set', ptr: p, v: fl.normal as Value })); setAlt(false) }
   const altOpts = fl.control === 'bool' ? [!(String(fl.normal) === 'true')] : ['seg', 'select', 'segment'].includes(fl.control) ? (fl.options ?? []).filter((o) => String(o) !== String(fl.normal)) : null
   const single = altOpts && altOpts.length === 1 ? altOpts[0] : undefined
   const pickAlt = () => {
@@ -178,9 +179,10 @@ export function LeafControl(props: { fl: Field; ptr: string; also?: string[]; co
   return (
     <div className="nl-verdict">
       <span className="nl-vb" role="group" aria-label={fl.label[l]}>
-        <button type="button" className="is-n" aria-pressed={isNormal} aria-label={t('finding.state.normal')} onClick={pickNormal}><Check size={22} strokeWidth={2.6} aria-hidden="true" /></button>
+        <button type="button" className={`is-n${prefilled && isNormal ? ' is-prefilled' : ''}`} aria-pressed={isNormal} aria-label={t('finding.state.normal')} onClick={pickNormal}><Check size={22} strokeWidth={2.6} aria-hidden="true" /></button>
         <button type="button" className="is-a" aria-pressed={isAlt || (alt && !isNormal)} aria-label={t('finding.state.abnormal')} onClick={pickAlt}><X size={22} strokeWidth={2.6} aria-hidden="true" /></button>
       </span>
+      {prefilled && isNormal && <span className="nl-prefilled">{ux('finding.prefilled', l)}</span>}
       {(isAlt || alt) && !isNormal && single === undefined && <LeafControlInner {...props} hideNormal />}
     </div>
   )

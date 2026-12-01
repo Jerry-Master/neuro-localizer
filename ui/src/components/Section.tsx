@@ -8,6 +8,7 @@ import { isDefaultSection, sectionSummary } from '../model/defaults'
 import { ux } from '../i18n/ux'
 import { SensoryLevel } from './SensoryLevel'
 import { FieldRow } from './FieldRow'
+import { PresetBar } from './PresetBar'
 
 const fieldHasValue = (fl: Field, entries: Record<string, unknown>) => leavesOf(fl).some((p) => p in entries) || Object.keys(entries).some((k) => k.startsWith(fl.ptr.replace('/{S}', '') + '/'))
 const visible = (fl: Field, get: (p: string) => any) => fl.control !== 'hidden' && (!fl.visibleIf || fl.visibleIf(get))
@@ -81,6 +82,7 @@ function GroupView({ g, showMoreFields }: { g: Group; showMoreFields: boolean })
   return (
     <div className="nl-group">
       {g.title && <h4 className="nl-group-title">{g.title[l]}</h4>}
+      {g.presets && <PresetBar presets={g.presets} />}
       <div className="nl-group-grid">{fields.map((fl) => <FieldRow key={fl.ptr} fl={fl} />)}</div>
     </div>
   )

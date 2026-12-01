@@ -13,6 +13,8 @@ export interface DeriveRule {
 }
 export interface HL { atlas_id: string; role: "lesion" | "candidate" | "pathway" | "territory" | "spared"; order?: number; when?: Cond; }
 export interface HypTemplate {
+  /** 0.6.0: characteristic pattern — the finding fixes system + side; only the height stays open. */
+  frame?: "system_side";
   level: string; sublevel?: string; lesionSide: "ipsi" | "contra" | "bilateral" | "midline" | "dominant" | "nondominant";
   span?: "root" | "hemicord" | "transverse" | "params" | { from: string; to: string };
   /** Per-rule confidence cap (low-certainty rules, MedBot ronda 3 ≈0.5 ⚑). */

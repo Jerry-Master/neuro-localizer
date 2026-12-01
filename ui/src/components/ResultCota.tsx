@@ -46,6 +46,13 @@ export function CotaHead({ h, out }: { h: any; out: any }) {
 export function UndeterminedHead({ out }: { out: any }) {
   const { l } = useT()
   const known = out.summary?.confident
+  const frame = out.summary?.indeterminate === 'height' ? out.summary?.frame : null
+  if (frame) return (
+    <div className="nl-result-head nl-undetermined" data-status="undetermined">
+      <h2 id="res-title" className="nl-result-title">{ux('undetermined.height.title', l)}</h2>
+      <p className="nl-result-loc">{frame.label} ({Math.round(frame.probability * 100)} %). {ux('undetermined.height.lead', l)}</p>
+    </div>
+  )
   return (
     <div className="nl-result-head nl-undetermined" data-status="undetermined">
       <h2 id="res-title" className="nl-result-title">{ux('undetermined.title', l)}</h2>

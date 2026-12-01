@@ -32,3 +32,14 @@ test('cero hallazgos: «No has marcado hallazgos alterados» y qué falta explor
   await expect(section(page, 'gait')).toHaveClass(/is-open/)
   await expect(localizeButton(page)).toBeVisible()
 })
+
+test('parálisis facial central: preajuste «Central» D da lado y sistema claros, altura abierta', async ({ page }) => {
+  await openApp(page)
+  await openSection(page, 'cranial')
+  const pre = section(page, 'cranial').locator('.nl-presets').first()
+  await pre.getByRole('radio', { name: /D|Der/ }).first().tap()
+  await pre.getByRole('button', { name: 'Central' }).tap()
+  await localize(page)
+  await expect(resultCard(page)).toContainText('Lado y sistema claros')
+  await expect(resultCard(page)).toContainText(/izquierd/i)
+})

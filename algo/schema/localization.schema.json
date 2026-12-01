@@ -709,6 +709,8 @@
       ],
       "description": "0.3.0 certainty ladder: relative weights of all fired hypotheses summed up system → level → side → region → structure. confident = most specific step ≥ 0.7. PENDING clinical review.",
       "properties": {
+        "frame": { "$ref": "#/$defs/ladderStep", "description": "0.6.0: system+side step when the best hypothesis is a characteristic pattern whose height stays open (status undetermined)." },
+        "indeterminate": { "enum": ["height", "side_system"], "description": "0.6.0: what is undetermined when status is undetermined." },
         "confident": {
           "oneOf": [
             {
