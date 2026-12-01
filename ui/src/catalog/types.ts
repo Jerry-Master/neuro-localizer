@@ -38,8 +38,11 @@ export interface Field {
   visibleIf?: (get: (ptr: string) => Value | undefined) => boolean
 }
 
+/** One-tap preset: pointer templates (with {S}) → value, written as confirmed form values for the chosen side(s). */
+export interface Preset { id: string; label: Txt; help?: Txt; values: Record<string, string> }
 export interface Group {
   id: string
+  presets?: Preset[]
   title?: Txt
   fields: Field[]
   more?: boolean

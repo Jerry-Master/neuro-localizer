@@ -228,7 +228,8 @@ const WARN: Record<string, { es: string; en: string }> = {
   SEGMENT_NOT_VERTEBRAL: { es: 'El segmento medular no coincide con el nivel vertebral (±1 nivel, variable entre personas).', en: 'The cord segment does not match the vertebral level (±1 level, variable between people).' },
   SENSORY_ATAXIA_NOT_EXCLUDED: { es: 'Ataxia con propiocepción y vibración no exploradas: no se descarta una ataxia sensitiva.', en: 'Ataxia with proprioception and vibration not examined: sensory ataxia is not excluded.' },
   MULTIFOCAL_OR_UNEXPLAINED: { es: 'La posibilidad principal deja {n} hallazgos sin explicar: valora una afectación multifocal o difusa.', en: 'The leading possibility leaves {n} findings unexplained: consider multifocal or diffuse involvement.' },
-  // UNDETERMINED is shown by the result head itself (UndeterminedHead), not repeated as a notice
+  // UNDETERMINED and HEIGHT_UNDETERMINED are shown by the result head itself (UndeterminedHead), not repeated as a notice
+  MENINGEAL_SIGNS: { es: 'Signos meníngeos: sugieren irritación meníngea (infección o hemorragia subaracnoidea), no una lesión focal; requiere valoración urgente.', en: 'Meningeal signs: suggest meningeal irritation (infection or subarachnoid haemorrhage), not a focal lesion; needs urgent assessment.' },
   NEGLECT_IN_DOMINANT_HEMISPHERE: { es: 'Negligencia con el hemisferio contralateral dominante para el lenguaje: posible, aunque infrecuente.', en: 'Neglect with a language-dominant contralateral hemisphere: possible but uncommon.' },
 }
 export function notices(out: any, l: Locale): string[] {

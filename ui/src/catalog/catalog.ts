@@ -359,7 +359,16 @@ const cranial: Section = {
       ],
     },
     {
-      id: 'cn.VII', title: t('VII · Paresia facial', 'VII · Facial palsy'), fields: [
+      id: 'cn.VII', title: t('VII · Paresia facial', 'VII · Facial palsy'),
+      presets: [
+        { id: 'central', label: t('Central', 'Central'), help: t('Tercio inferior débil; frente y cierre ocular normales (lesión del lado opuesto)', 'Lower face weak; forehead and eye closure normal (opposite-side lesion)'),
+          values: { '/cranial_nerves/VII/lower_face/{S}': 'weak', '/cranial_nerves/VII/forehead/{S}': 'normal', '/cranial_nerves/VII/eye_closure/{S}': 'normal' } },
+        { id: 'peripheral', label: t('Periférica', 'Peripheral'), help: t('Frente y tercio inferior débiles (el cierre ocular se deja como está)', 'Forehead and lower face weak (eye closure left as is)'),
+          values: { '/cranial_nerves/VII/lower_face/{S}': 'weak', '/cranial_nerves/VII/forehead/{S}': 'weak' } },
+        { id: 'complete', label: t('Completa', 'Complete'), help: t('Frente, cierre ocular y tercio inferior débiles', 'Forehead, eye closure and lower face weak'),
+          values: { '/cranial_nerves/VII/lower_face/{S}': 'weak', '/cranial_nerves/VII/forehead/{S}': 'weak', '/cranial_nerves/VII/eye_closure/{S}': 'weak' } },
+      ],
+      fields: [
         f('/cranial_nerves/VII/forehead/{S}', t('Frente', 'Forehead'), 'seg', NWEAK, { normal: 'normal' }),
         f('/cranial_nerves/VII/eye_closure/{S}', t('Cierre ocular', 'Eye closure'), 'seg', NWEAK, { normal: 'normal' }),
         f('/cranial_nerves/VII/lower_face/{S}', t('Tercio inferior', 'Lower face'), 'seg', NWEAK, { normal: 'normal' }),
