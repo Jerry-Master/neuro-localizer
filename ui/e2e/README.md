@@ -6,7 +6,7 @@ Proyectos: `webkit-iphone15` y `chromium-pixel7` (táctil, `tap()`), `desktop-ch
 
 **Requisitos:** Node 22; `npm ci` en `viewer3d/` y `ui/`; `npx playwright install --with-deps chromium webkit` (en `ui/`).
 
-**Comando (todo: build + servidor + 4 proyectos):**
+**Comando (todo: build + servidor + 3 proyectos):**
 
 ```bash
 cd ui && npm run e2e
@@ -16,4 +16,4 @@ E2E_PORT=4391 npm run e2e                  # si el puerto 4175 está ocupado
 
 **Salidas:** informe HTML `ui/e2e/build/report/html/` (`npx playwright show-report e2e/build/report/html`), JSON `ui/e2e/build/report/results.json`, trazas `ui/e2e/build/test-results/`, capturas por proyecto `docs/screenshots-qa/steps/<proyecto>/` y de fallos `docs/screenshots-qa/FAIL__*.png`. Rutas cambiables con `E2E_REPORT_DIR`, `E2E_OUTPUT_DIR`, `E2E_SHOTS_DIR`. `ui/e2e/build/` está ignorado por git.
 
-**CI:** `.github/workflows/pages.yml` ejecuta vitest, typecheck y `npm run e2e` en el job `e2e`; `deploy` necesita `[build, e2e]`. Sin reintentos.
+**CI:** `.github/workflows/ci.yml` en cada PR, jobs en paralelo: `checks` (tests del motor, vitest, typecheck) y `e2e (<proyecto>)`, un runner por proyecto (`npm run e2e -- --project=<proyecto>`, solo instala su navegador, cacheado). El job `e2e` (check obligatorio) agrega el resultado; los PR que solo tocan `docs/` o `.md` se saltan los tests. Un artefacto `e2e-report-<proyecto>` por dispositivo. Sin reintentos. `E2E_WORKERS` cambia los workers (2 por defecto).
