@@ -67,7 +67,8 @@ function relevant(h: { rule_ids: string[] }, sides: ("L" | "R")[] = ["L", "R"]):
   const tpls = [rule.hyp, ...(rule.variants ?? []).map((v) => ({ ...rule.hyp, ...v.set }))];
   for (const t of tpls) {
     for (const s of t.suggest ?? []) strong.push(s.pointer);
-    for (const c of t.contradicts) condPointers(c.when, strong);
+    // 0.5.1: a broad contradictor (e.g. MN/NMJ «/sensory/**») would make a whole system a candidate: only specific ones count
+    for (const c of t.contradicts) { const ps: string[] = []; condPointers(c.when, ps); strong.push(...ps.filter((x) => !x.endsWith("/**"))); }
     for (const d of t.discriminators ?? []) { const def = DISCRIMINATORS[d.id]; if (def) condPointers(def.when, strong); }
     weak.push(...t.explains);
   }

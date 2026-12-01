@@ -263,15 +263,17 @@ const facial: Rule = (s, si, o) => {
   }
   const central = /\bpfc\b|(paralisis|paresia) facial central|central facial/.test(s.low)
   const periph = /\bpfp\b|(paralisis|paresia) facial periferica|peripheral facial|bell/.test(s.low)
-  if (!central && !periph) return false
-  if (negatedBefore(s.low, /\b(pfc|pfp|paralisis|paresia|central facial|peripheral facial|bell)/)) { o.ask(s.raw, t('Parálisis facial negada: revisa el apartado VII', 'Facial palsy denied: check section VII'), []); return true }
+  // «paresia/parálisis facial derecha» or «caída de comisura» without central/peripheral: never guess, offer both
+  const generic = !central && !periph && /(paralisis|paresia|debilidad|asimetria) facial|facial (palsy|weakness)|caida (de la |de )?comisura|desviacion (de la |de )?comisura/.test(s.low)
+  if (!central && !periph && !generic) return false
+  if (negatedBefore(s.low, /\b(pfc|pfp|paralisis|paresia|debilidad|asimetria|caida|desviacion|facial|central facial|peripheral facial|bell)/)) { o.ask(s.raw, t('Parálisis facial negada: revisa el apartado VII', 'Facial palsy denied: check section VII'), []); return true }
   const sides = si.sides ?? undefined
   const mk = (sd: Side, kind: 'central' | 'periph'): Patch[] => kind === 'central'
     ? [{ ptr: `/cranial_nerves/VII/lower_face/${sd}`, v: 'weak' }, { ptr: `/cranial_nerves/VII/forehead/${sd}`, v: 'normal' }, { ptr: `/cranial_nerves/VII/eye_closure/${sd}`, v: 'normal' }]
     : [{ ptr: `/cranial_nerves/VII/lower_face/${sd}`, v: 'weak' }, { ptr: `/cranial_nerves/VII/forehead/${sd}`, v: 'weak' }, { ptr: `/cranial_nerves/VII/eye_closure/${sd}`, v: 'weak' }]
-  const kind = central ? 'central' : 'periph'
-  const label = kind === 'central' ? t('Tercio inferior débil; frente y cierre ocular normales', 'Lower face weak; forehead and eye closure normal') : t('Frente, cierre ocular y tercio inferior débiles', 'Forehead, eye closure and lower face weak')
-  const opts = (sides ? [sides] : [['R'], ['L']] as Side[][]).map((ss) => ({ label: t(`${label.es} (${sideTxt(ss).es})`, `${label.en} (${sideTxt(ss).en})`), patch: ss.flatMap((sd) => mk(sd, kind)) }))
+  const kinds: ('central' | 'periph')[] = generic ? ['central', 'periph'] : [central ? 'central' : 'periph']
+  const labelOf = (kind: 'central' | 'periph') => kind === 'central' ? t('Tercio inferior débil; frente y cierre ocular normales', 'Lower face weak; forehead and eye closure normal') : t('Frente, cierre ocular y tercio inferior débiles', 'Forehead, eye closure and lower face weak')
+  const opts = kinds.flatMap((kind) => (sides ? [sides] : [['R'], ['L']] as Side[][]).map((ss) => ({ label: t(`${labelOf(kind).es} (${sideTxt(ss).es})`, `${labelOf(kind).en} (${sideTxt(ss).en})`), patch: ss.flatMap((sd) => mk(sd, kind)) })))
   o.ask(s.raw, t('Parálisis facial: confirma qué componentes están afectados', 'Facial palsy: confirm which components are affected'), opts, meanings('PFP / PFC'))
   return true
 }

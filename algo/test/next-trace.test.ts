@@ -42,3 +42,34 @@ test("traceRules: fired traces are exactly the rules behind the hypotheses; ever
     for (const t of tr) if (t.fired) assert.equal(t.failed.length, 0);
   }
 });
+
+// MedBot 2026-12-01: isolated central facial palsy (lower face weak, forehead and eye closure confirmed normal).
+const facialR = (prov = "form") => {
+  const e = exam("facial", [{ ptr: "/cranial_nerves/VII/lower_face/R", value: "weak", family: "cranial" }, { ptr: "/cranial_nerves/VII/forehead/R", value: "normal", family: "cranial" },
+    { ptr: "/cranial_nerves/VII/eye_closure/R", value: "normal", family: "cranial" }]);
+  if (prov !== "form") e.meta.provenance = { ...(e.meta.provenance ?? {}), "/cranial_nerves/VII/forehead/R": prov, "/cranial_nerves/VII/eye_closure/R": prov };
+  return e;
+};
+test("facial: right lower face weak + forehead/eye closure confirmed normal → left central (cortex/capsule), peripheral VII ruled out", () => {
+  const o: any = localize(facialR(), { registry: REGISTRY });
+  const top = o.hypotheses[0];
+  assert.equal(top.rule_ids[0], "LOC-CN-009");
+  assert.equal(top.side, "L");
+  assert.ok(!o.hypotheses.some((h: any) => ["LOC-CN-007", "LOC-CRS-031", "LOC-CRS-036"].includes(h.rule_ids[0]) && h.compatibility === "most"));
+});
+test("facial: lower face alone (forehead not examined) → central first, peripheral VII only a low alternative", () => {
+  const o: any = localize(exam("facial2", [{ ptr: "/cranial_nerves/VII/lower_face/R", value: "weak", family: "cranial" }]), { registry: REGISTRY });
+  const ids = o.hypotheses.map((h: any) => h.rule_ids[0]);
+  assert.equal(ids[0], "LOC-CRS-030");
+  assert.ok(!ids.includes("LOC-CRS-031"), "CRS-031 no longer fires on lower face alone");
+});
+test("facial: weak forehead → peripheral VII, never the central fallback", () => {
+  const e = exam("facial3", [{ ptr: "/cranial_nerves/VII/lower_face/R", value: "weak", family: "cranial" }, { ptr: "/cranial_nerves/VII/forehead/R", value: "weak", family: "cranial" }]);
+  const ids = (localize(e, { registry: REGISTRY }) as any).hypotheses.map((h: any) => h.rule_ids[0]);
+  assert.equal(ids[0], "LOC-CN-007");
+  assert.ok(!ids.includes("LOC-CRS-030"));
+});
+test("nextExams (facial central): no unrelated sensory-nerve suggestion", () => {
+  const xs = nextExams(facialR(), { registry: REGISTRY });
+  assert.ok(!xs.some((x) => x.pointer.startsWith("/sensory/")), JSON.stringify(xs.map((x) => x.pointer)));
+});

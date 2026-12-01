@@ -2,7 +2,7 @@
 // 3: audited chain (decision graph + full reasoning). Everything comes from the engine output; nothing is invented.
 import { Check, ChevronDown, GitBranch, Minus, X } from 'lucide-react'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { useT } from '../app/ctx'
+import { useApp, useT } from '../app/ctx'
 import { against, discriminators, hypothesisTitle, reasoningSplit, renderStep, scaleOf, structureName, suggestions, territoryName } from '../result/present'
 import { pointerLabel } from '../model/format'
 import { runEngine } from '../engine/run'
@@ -99,10 +99,11 @@ export function Doubts({ out, others, exam, onExamine, title }: { out: any; othe
 /** Three quick doubts a clinician has, one line each. */
 export function Questions({ h, others, out }: { h: any; others: any[]; out: any }) {
   const { l } = useT()
+  const { state } = useApp()
   const [q, setQ] = useState<'why' | 'whynot' | 'missing' | ''>('')
   const split = reasoningSplit(h, out, l)
   const o = others[0]
-  const sug = suggestions(out, l)
+  const sug = suggestions(out, l, Object.entries(state.entries).filter(([, e]) => e.src === 'default').map(([ptr]) => ptr))
   const answer = q === 'why' ? split.main.slice(0, 2).join(' ')
     : q === 'whynot' && o ? ([...discriminators(o, l).con, ...against(o, l).split(', ').filter(Boolean)].slice(0, 3).join('; ') || (l === 'es' ? 'No hay hallazgos claramente en contra.' : 'Nothing clearly against.'))
     : q === 'missing' ? (sug || (l === 'es' ? 'Nada relevante pendiente.' : 'Nothing relevant pending.')) : ''

@@ -359,7 +359,7 @@ const cranial: Section = {
       ],
     },
     {
-      id: 'cn.VII', title: t('VII · Facial', 'VII · Facial'), fields: [
+      id: 'cn.VII', title: t('VII · Paresia facial', 'VII · Facial palsy'), fields: [
         f('/cranial_nerves/VII/forehead/{S}', t('Frente', 'Forehead'), 'seg', NWEAK, { normal: 'normal' }),
         f('/cranial_nerves/VII/eye_closure/{S}', t('Cierre ocular', 'Eye closure'), 'seg', NWEAK, { normal: 'normal' }),
         f('/cranial_nerves/VII/lower_face/{S}', t('Tercio inferior', 'Lower face'), 'seg', NWEAK, { normal: 'normal' }),

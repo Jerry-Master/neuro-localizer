@@ -96,7 +96,7 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
   )
   const h = p.main
   const terr = territoryName(h, l)
-  const sug = suggestions(out, l)
+  const sug = suggestions(out, l, Object.entries(state.entries).filter(([, e]) => e.src === 'default').map(([ptr]) => ptr))
   const notes = notices(out, l)
   const hyps = out.hypotheses
   const split = reasoningSplit(h, out, l)

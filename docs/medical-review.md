@@ -1007,3 +1007,23 @@ Todas con `lesion_pattern: "network"`; la estructura principal se marca `lesion`
 ### 5. Casos
 16 casos sintéticos en `algo/fixtures/cognition/` (uno por regla de red más abulia, atención aislada y parietal derecho con negligencia y vestido). Revisar caso a caso.
 
+
+## 2026-12-01 · Ruleset 0.5.1 — parálisis facial central (revisión MedBot) · PENDIENTE de validación por neurólogo
+
+Origen: revisión de neurospot.es con el caso «tercio inferior D débil, frente y cierre conservados» (resultado previo: «no puedo localizar», 18 % corticobulbar / 12 % VII periférico / 70 % otra localización, y sugerencias «Frente D» ya normal y femorocutáneo).
+
+Cambios (todos `pending`):
+- **LOC-CN-009 (nueva, específica):** lower_face débil + frente y cierre ocular **confirmados** normales → parálisis facial central contralateral; corteza motora facial/opérculo frontal o corona radiada/rodilla de la cápsula (tronco alto como candidato); incompatible con gusto/hiperacusia alterados. Prior +1 ⚑. Sugiere fuerza/reflejos/Babinski contralaterales, lenguaje y campo visual.
+- **LOC-CRS-030 (central, reserva):** exige lower_face débil y frente/cierre no débiles.
+- **LOC-CRS-031 (VII periférico, reserva):** solo frente o cierre débiles, o gusto/hiperacusia alterados (ya no se activa con el tercio inferior solo).
+- **LOC-CRS-036 (nueva, reserva):** tercio inferior (o disociación automático-voluntaria) sin más, VII ipsilateral como alternativa baja (prior −0,8 ⚑); `incompatible` si frente y cierre están confirmados normales. Primera regla gruesa con `contradicts` (el DSL ya lo admitía; `C()` lo propaga).
+- **`nextExams`:** los contradictores amplios (`…/**`, p. ej. `/sensory/**` de ELA/miastenia) ya no generan candidatos de exploración (causa de la sugerencia del femorocutáneo).
+- **UI:** una sugerencia sobre un valor solo pre-rellenado se redacta «Confirma: …»; volver a pulsar un «Normal» pre-rellenado lo confirma (antes lo borraba); el check final dice lo que hace (confirma todos los valores por defecto); sección «VII · Paresia facial» con ayuda central/periférica; el dictado ofrece las dos opciones ante «paresia facial derecha» o «caída de comisura» sin escribir nada solo.
+
+### Preguntas para el neurólogo
+1. ¿Prior +1 para CN-009 y −0,8 para el VII periférico con frente conservada son razonables?
+2. ¿Tronco alto como candidato sin otros signos de tronco, o solo cuando los haya?
+3. ¿Frente normal pero cierre ocular no explorado: central probable (CRS-030) o dejar abierto?
+
+### Pendiente (backlog de la revisión, sin aplicar)
+Reglas de reserva: CRS-011 (patrones no hemisféricos), CRS-025 (IV nuclear contralateral), CRS-024 (separar Horner/III/anisocoria/ptosis), CRS-027/028 (dividir), CRS-035 (desviación lingual supranuclear), rótulos CRS-001/002/050/051/042/020/034 y priors CRS-001/002 (−0,4). Huecos de formulario: movimientos anormales/parkinsonismo, Dix-Hallpike y nistagmo posicional, sacadas/persecución/convergencia, dolor y temperatura separados, maniobras radiculares, cognición (MMSE/MoCA), buscador de hallazgos, preajuste central/periférica. Detalle en `neurospot-pulir/` (local).

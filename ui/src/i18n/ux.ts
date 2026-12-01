@@ -20,7 +20,7 @@ export const UX = {
   'sum.confirmed.one': e('1 confirmado', '1 confirmed'),
   'sum.confirmed.other': e('{count} confirmados', '{count} confirmed'),
   'sum.byDefault': e('{count} por defecto', '{count} by default'),
-  'final.confirmDefaults': e('Confirmo como normales las secciones no tocadas', 'I confirm the untouched sections as normal'),
+  'final.confirmDefaults': e('Confirmo como normales todos los valores por defecto (también los de secciones que he tocado)', 'I confirm all default values as normal (also within sections I touched)'),
   'final.confirmDefaultsHelp': e('Opcional. Si no lo marcas, se envían igualmente, indicando que son valores por defecto.', 'Optional. If unticked they are still sent, flagged as default values.'),
   'sec.unexplored': e('No explorado · no se envía', 'Not examined · not sent'),
   'sec.partial': e('{n} sin explorar · no se envían', '{n} not examined · not sent'),

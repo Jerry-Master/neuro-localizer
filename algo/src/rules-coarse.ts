@@ -11,7 +11,7 @@ export const CATCH_ALL = "LOC-CRS-099";
 interface Spec {
   id: string; side: boolean; items: Item[]; exclude?: string[]; fam: [string, string]; label: [string, string];
   level: string; sublevel?: string; lesionSide: LocRule["hyp"]["lesionSide"]; prior: number; atlas?: string; hl?: HL[]; explains?: string[];
-  span?: LocRule["hyp"]["span"]; when?: Cond; pattern?: string;
+  span?: LocRule["hyp"]["span"]; when?: Cond; pattern?: string; contradicts?: LocRule["hyp"]["contradicts"];
 }
 const C = (x: Spec): LocRule => ({
   id: x.id, stage: "localize", forEach: x.side ? "side" : "none", coarse: true, validation: "pending", review: R,
@@ -21,7 +21,7 @@ const C = (x: Spec): LocRule => ({
   hyp: { level: x.level, ...(x.sublevel ? { sublevel: x.sublevel } : {}), lesionSide: x.lesionSide, prior: x.prior, lesion_pattern: x.pattern ?? "focal",
     ...(x.span ? { span: x.span } : {}),
     structure: { atlas_id: x.atlas ?? "", es: x.label[0], en: x.label[1] }, syndrome: null, territory: null,
-    explains: x.explains ?? x.items.map((i) => i.g), contradicts: [],
+    explains: x.explains ?? x.items.map((i) => i.g), contradicts: x.contradicts ?? [],
     highlight: x.hl ?? (x.atlas ? [{ atlas_id: x.atlas, role: "lesion" }] : []),
     camera: { focus: x.atlas ?? "", view: "auto" }, layers: [] },
 });
@@ -80,10 +80,22 @@ export const COARSE_RULES: LocRule[] = [
     fam: ["pares craneales u oculomotricidad sin lado", "cranial nerve or eye-movement finding without side"], level: "brainstem", sublevel: "unspecified", lesionSide: "midline", prior: -0.8,
     atlas: "bs.pons.m.gross", label: ["tronco del encéfalo o pares craneales (lado no determinable)", "brainstem or cranial nerves (side not determinable)"] }),
   cn("LOC-CRS-029", "5", [{ g: "/cranial_nerves/V/*/{S}" }, { g: "/cranial_nerves/V/*/*/*/{S}" }], "trigémino (V)", "trigeminal (V)"),
-  C({ id: "LOC-CRS-030", side: true, items: [{ g: "/cranial_nerves/VII/lower_face/{S}" }, { g: "/cranial_nerves/VII/automatic_voluntary_dissociation/{S}" }],
+  // 0.5.1 (MedBot review, pending): central = lower face weak with forehead AND eye closure not weak; peripheral = forehead/eye closure
+  // weak or taste/hyperacusis altered. Lower face alone: central first, peripheral only as a low alternative (CRS-036), ruled out when
+  // forehead and eye closure are both confirmed normal.
+  C({ id: "LOC-CRS-030", side: true, items: [{ g: "/cranial_nerves/VII/lower_face/{S}" }],
+    when: { all: [fn("abn", { items: [{ g: "/cranial_nerves/VII/lower_face/{S}" }] }), { not: { val: "/cranial_nerves/VII/forehead/{S}", in: ["weak"] } }, { not: { val: "/cranial_nerves/VII/eye_closure/{S}", in: ["weak"] } }] },
+    explains: ["/cranial_nerves/VII/lower_face/{S}"],
     fam: ["debilidad facial inferior", "lower facial weakness"], level: "hemisphere", lesionSide: "contra", prior: 0, atlas: "wm.{s}.internal_capsule_genu",
-    label: ["vía corticobulbar {s_f} (hemisferio o tronco alto)", "{s} corticobulbar pathway (hemisphere or upper brainstem)"] }),
-  cn("LOC-CRS-031", "7", [{ g: "/cranial_nerves/VII/*/{S}" }], "facial (VII)", "facial (VII)"),
+    label: ["vía corticobulbar {s_f} (corteza motora facial, corona radiada/cápsula interna o tronco alto)", "{s} corticobulbar pathway (facial motor cortex, corona radiata/internal capsule or upper brainstem)"] }),
+  C({ id: "LOC-CRS-031", side: true, items: [{ g: "/cranial_nerves/VII/forehead/{S}" }, { g: "/cranial_nerves/VII/eye_closure/{S}" }, { g: "/cranial_nerves/VII/taste_anterior/{S}" }, { g: "/cranial_nerves/VII/hyperacusis/{S}" }],
+    explains: ["/cranial_nerves/VII/*/{S}"], fam: ["facial (VII)", "facial (VII)"], level: "cranial_nerve", lesionSide: "ipsi", prior: -0.3, atlas: "cn.7.{s}.nerve",
+    label: ["nervio facial (VII) {s_lado} o su núcleo en el tronco", "{s} facial nerve (VII) or its brainstem nucleus"] }),
+  C({ id: "LOC-CRS-036", side: true, items: [{ g: "/cranial_nerves/VII/lower_face/{S}" }, { g: "/cranial_nerves/VII/automatic_voluntary_dissociation/{S}" }],
+    explains: ["/cranial_nerves/VII/lower_face/{S}", "/cranial_nerves/VII/automatic_voluntary_dissociation/{S}"], fam: ["debilidad facial inferior aislada", "isolated lower facial weakness"],
+    level: "cranial_nerve", lesionSide: "ipsi", prior: -0.8, atlas: "cn.7.{s}.nerve",
+    contradicts: [{ when: { all: [{ val: "/cranial_nerves/VII/forehead/{S}", in: ["normal"] }, { val: "/cranial_nerves/VII/eye_closure/{S}", in: ["normal"] }] }, kind: "incompatible" }],
+    label: ["nervio facial (VII) {s_lado} (parálisis periférica parcial o incipiente: poco probable si la frente y el cierre ocular son normales)", "{s} facial nerve (VII) (partial or incipient peripheral palsy: unlikely if forehead and eye closure are normal)"] }),
   cn("LOC-CRS-032", "8", [{ g: "/cranial_nerves/VIII/*/{S}" }], "vestibulococlear (VIII) u oído", "vestibulocochlear (VIII) or ear"),
   cn("LOC-CRS-033", "10", [{ g: "/cranial_nerves/IX_X/*/{S}" }], "glosofaríngeo/vago (IX–X)", "glossopharyngeal/vagus (IX–X)"),
   cn("LOC-CRS-034", "11", [{ g: "/cranial_nerves/XI/*/{S}" }], "accesorio (XI)", "accessory (XI)"),

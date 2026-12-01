@@ -51,6 +51,7 @@ function LeafControlInner({ fl: fl0, ptr, also, compact, hideNormal }: { fl: Fie
   const same = vals.every((x) => String(x) === String(vals[0]))
   const e = state.entries[ptr]
   const v = same ? e?.v : undefined
+  const prefilled = targets.some((p) => state.entries[p]?.src === 'default')
   const unconf = targets.some((p) => state.entries[p] && !state.entries[p].ok)
   const set = (nv: Value | undefined) => { for (const p of targets) dispatch(nv === undefined || nv === '' ? { type: 'clear', ptr: p } : { type: 'set', ptr: p, v: nv }) }
   const label = fl.label[l]
@@ -105,7 +106,7 @@ function LeafControlInner({ fl: fl0, ptr, also, compact, hideNormal }: { fl: Fie
     }
     case 'seg': {
       const help = ptr.includes('/plantar/') ? PLANTAR_HELP : undefined
-      return <Segmented label={label} options={(fl.options ?? []).map((o) => opt(o, help?.[o]?.[l]))} value={v === undefined ? undefined : String(v)} unconfirmed={unconf} onChange={set} />
+      return <Segmented label={label} options={(fl.options ?? []).map((o) => opt(o, help?.[o]?.[l]))} value={v === undefined ? undefined : String(v)} unconfirmed={unconf} prefilled={prefilled} onChange={set} />
     }
     case 'bool':
       return <Segmented label={label} options={[opt('true'), opt('false')].map((o) => ({ ...o, state: stateOf(fl, ptr, o.value === 'true', state.entries) }))}

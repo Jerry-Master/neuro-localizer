@@ -35,6 +35,9 @@ export const MRC_MODS: Record<string, ('-' | '+')[]> = { '0': [], '1': [], '2': 
 
 /** One-line operational definition of the neuropsychology items, keyed by field pointer (shown as the row tooltip). */
 export const FIELD_HELP: Record<string, Txt> = {
+  '/cranial_nerves/VII/forehead/{S}': t('Arrugar la frente. Débil con tercio inferior débil = periférica (nervio facial). Conservada = central', 'Wrinkle the forehead. Weak with weak lower face = peripheral (facial nerve). Spared = central'),
+  '/cranial_nerves/VII/eye_closure/{S}': t('Cerrar los ojos con fuerza. Débil = periférica. Conservado con tercio inferior débil = central', 'Close eyes tightly. Weak = peripheral. Spared with weak lower face = central'),
+  '/cranial_nerves/VII/lower_face/{S}': t('Sonreír, enseñar los dientes. Débil con frente y cierre ocular normales = parálisis facial central (corteza/cápsula, lado opuesto)', 'Smile, show teeth. Weak with normal forehead and eye closure = central facial palsy (cortex/capsule, opposite side)'),
   '/mental_status/attention/overall': t('Orientación general de la atención (restar 7 en serie, meses al revés)', 'Overall attention (serial 7s, months backwards)'),
   '/mental_status/attention/alertness': t('Nivel de alerta y activación. Red de alerta (tronco, tálamo, frontoparietal derecho)', 'Arousal. Alerting network (brainstem, thalamus, right frontoparietal)'),
   '/mental_status/attention/focused': t('Responder a estímulos. Red de alerta', 'Respond to stimuli. Alerting network'),
