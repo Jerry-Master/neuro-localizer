@@ -26,7 +26,7 @@ export default defineConfig({
   timeout: 90_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,
-  workers: CI ? 2 : 2,
+  workers: Number(process.env.E2E_WORKERS ?? 2),   // CI runs one project per runner (matrix in ci.yml)
   retries: 0,                   // never: a retry would hide intermittent bugs (ghost clicks…); flaky things repeat inside the test
   forbidOnly: CI,
   // E2E_REPORT_DIR: where the HTML + JSON reports go (default e2e/report, ignored build output).

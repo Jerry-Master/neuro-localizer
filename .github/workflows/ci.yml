@@ -1,8 +1,12 @@
 name: CI (tests + e2e, no deploy)
 
-# Same gate as the Pages workflow (engine tests, vitest, typecheck, Playwright on iPhone 15 WebKit, Pixel 7, and Desktop Chrome)
-# for pull requests (required status check on main, with "up to date" enforced), so nothing reaches main
-# without the full suite green. Only pull_request: a branch push with an open PR used to run it twice.
+# PR gate (required status check "e2e" on main, with "up to date" enforced), so nothing reaches main without the full
+# suite green. Jobs run in parallel to keep wall time low:
+#   changes  → docs-only PRs skip everything below (the gate still reports green)
+#   checks   → engine tests (algo), vitest, typecheck (app + e2e); no browsers
+#   e2e-device (matrix) → one runner per Playwright project: iPhone 15 WebKit, Pixel 7, Desktop Chrome
+#   gate (named "e2e", the required check) → red if any job above failed or was cancelled
+# Only pull_request: a branch push with an open PR used to run it twice.
 on:
   pull_request:
   workflow_dispatch:
@@ -15,9 +19,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  e2e:
+  changes:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 5
+    outputs:
+      app: ${{ steps.diff.outputs.app }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Anything besides docs changed?
+        id: diff
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -z "$BASE_REF" ]; then echo "app=true" >> "$GITHUB_OUTPUT"; exit 0; fi   # workflow_dispatch: run everything
+          files=$(git diff --name-only "origin/$BASE_REF...HEAD")
+          echo "$files"
+          app=$(echo "$files" | grep -Ev '^(docs/|Claude outputs/)|\.(md|fig|zip)$' | grep -q . && echo true || echo false)
+          echo "app=$app" | tee -a "$GITHUB_OUTPUT"
+
+  checks:
+    needs: changes
+    if: needs.changes.outputs.app == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,15 +57,11 @@ jobs:
             ui/package-lock.json
             viewer3d/package-lock.json
             algo/package-lock.json
-      - name: Install shared deps
+      - name: Install deps
         run: |
           (cd viewer3d && npm ci)
           if [ -f algo/package-lock.json ]; then (cd algo && npm ci); fi
-      - name: Install UI deps and Playwright browsers
-        working-directory: ui
-        run: |
-          npm ci
-          npx playwright install --with-deps chromium webkit
+          (cd ui && npm ci)
       - name: Engine tests (algo, node:test — goldens, battery, multifocal, atlas coverage)
         working-directory: algo
         run: npm test
@@ -50,19 +73,84 @@ jobs:
         run: |
           npm run typecheck
           npm run typecheck:e2e
-      - name: E2E (build + preview + iPhone 15, Pixel 7, Desktop Chrome)
+
+  e2e-device:
+    name: e2e (${{ matrix.project }})
+    needs: changes
+    if: needs.changes.outputs.app == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: webkit-iphone15
+            browser: webkit
+          - project: chromium-pixel7
+            browser: chromium
+          - project: desktop-chrome
+            browser: chromium
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            ui/package-lock.json
+            viewer3d/package-lock.json
+      - name: Install deps
+        run: |
+          (cd viewer3d && npm ci)
+          (cd ui && npm ci)
+      - name: Playwright version
+        id: pw
+        run: echo "version=$(node -p "require('./ui/package-lock.json').packages['node_modules/playwright-core'].version")" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-${{ matrix.browser }}
+      - name: Install ${{ matrix.browser }} (browser + system libs)
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        working-directory: ui
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Install ${{ matrix.browser }} system libs (browser cached)
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        working-directory: ui
+        run: npx playwright install-deps ${{ matrix.browser }}
+      - name: E2E ${{ matrix.project }} (build + preview + journeys)
         working-directory: ui
         env:
           CI: "1"
-        run: npm run e2e
+        run: npm run e2e -- --project=${{ matrix.project }}
       - name: Upload E2E report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: e2e-report
+          name: e2e-report-${{ matrix.project }}
           path: |
             ui/e2e/build/report
             ui/e2e/build/test-results
             docs/screenshots-qa
           retention-days: 14
 
+  gate:
+    # Named "e2e" on purpose: it is the required status check in branch protection. Skipped jobs (docs-only PR) pass.
+    name: e2e
+    needs: [changes, checks, e2e-device]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: All jobs green (or skipped for docs-only changes)
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for r in $RESULTS; do
+            case "$r" in success|skipped) ;; *) echo "::error::a CI job ended with '$r'"; exit 1 ;; esac
+          done
