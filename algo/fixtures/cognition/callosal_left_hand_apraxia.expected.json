@@ -3,8 +3,8 @@
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-callosal-left-hand-apraxia",
   "engine": {
-    "version": "0.4.0",
-    "ruleset_version": "0.5.1"
+    "version": "0.5.0",
+    "ruleset_version": "0.6.0"
   },
   "status": "undetermined",
   "derived_signs": [],
@@ -140,7 +140,7 @@
       "params": {
         "lesion_side": "bilateral"
       },
-      "text": "Hallazgo poco específico (estado mental, liberación frontal o signos meníngeos) → nivel más concreto que permite la exploración: afectación cerebral difusa o bihemisférica (no localiza una lesión focal).",
+      "text": "Hallazgo poco específico (estado mental o liberación frontal) → nivel más concreto que permite la exploración: afectación cerebral difusa o bihemisférica (no localiza una lesión focal).",
       "supporting_findings": [
         "/mental_status/praxis/overall",
         "/mental_status/praxis/ideomotor"
@@ -232,6 +232,7 @@
         "label": "corteza cerebral línea media",
         "probability": 0.41
       }
-    ]
+    ],
+    "indeterminate": "side_system"
   }
 }

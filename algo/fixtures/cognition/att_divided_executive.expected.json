@@ -3,8 +3,8 @@
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-att-divided-executive",
   "engine": {
-    "version": "0.4.0",
-    "ruleset_version": "0.5.1"
+    "version": "0.5.0",
+    "ruleset_version": "0.6.0"
   },
   "status": "low_confidence",
   "derived_signs": [],
@@ -144,7 +144,7 @@
       "params": {
         "lesion_side": "bilateral"
       },
-      "text": "Hallazgo poco específico (estado mental, liberación frontal o signos meníngeos) → nivel más concreto que permite la exploración: afectación cerebral difusa o bihemisférica (no localiza una lesión focal).",
+      "text": "Hallazgo poco específico (estado mental o liberación frontal) → nivel más concreto que permite la exploración: afectación cerebral difusa o bihemisférica (no localiza una lesión focal).",
       "supporting_findings": [
         "/mental_status/attention/overall",
         "/mental_status/attention/alternating",

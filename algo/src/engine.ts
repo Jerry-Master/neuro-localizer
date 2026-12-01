@@ -9,7 +9,7 @@ import { RADIC_ROOTS } from "./data/roots.ts";
 import { MUSCLES } from "./data/muscles.ts";
 import { segIndex, segShift, segToken } from "./segments.ts";
 import { findMultifocal, type MfHyp } from "./multifocal.ts";
-import { ladder } from "./summary.ts";
+import { ladder, CONFIDENT } from "./summary.ts";
 import { APHASIA_NAME, NERVE_NAME, SIDE_F, SIDE_LADO, SIDE_WORD, TOWARD, T, W, render, type Locale } from "./i18n.ts";
 
 /** Weight of one abnormal finding as evidence: weak evidence counts half. MedBot ronda 3 (RNK-PARS-001): MRC 4+/5−; 0.3.0: "mild" cognitive severity. */
@@ -18,8 +18,8 @@ export const evidenceWeight = (exam: any, ptr: string): number => {
   return ptr.startsWith("/mental_status/") && get(exam, ptr) === "mild" ? 0.5 : 1;
 };
 export const SCHEMA_VERSION = "0.4.0";
-export const ENGINE_VERSION = "0.4.0";
-export const RULESET_VERSION = "0.5.1";
+export const ENGINE_VERSION = "0.5.0";
+export const RULESET_VERSION = "0.6.0";
 /** Coarse fallback (0.2.2): confidence cap when only coarse hypotheses exist, and fixed weight of a coarse hypothesis appended after specific ones. */
 export const COARSE_CAP = 0.5;
 export const COARSE_APPENDED = 0.05;
@@ -409,6 +409,8 @@ export const localize = (examIn: any, options: Options = {}): any => {
   // MedBot ronda 3 Q3: fixed imaging note whenever saddle or sphincter findings exist (conus vs cauda not separable by exam).
   const sac = signs.filter((x) => x.code === "SIGN.SADDLE_SENSORY_LOSS" || x.code === "SIGN.SPHINCTER_DYSFUNCTION");
   if (sac.length) warn("CONUS_CAUDA_IMAGING", {}, uniq(sac.flatMap((x) => x.cites)));
+  const mening = norm.abnormal.filter((x) => x.pointer.startsWith("/meningeal/")).map((x) => x.pointer);
+  if (mening.length) warn("MENINGEAL_SIGNS", {}, mening);
   let status = norm.abnormal.length === 0 ? "insufficient_data" : kept.length === 0 ? "no_rule_matched" : specific.length ? "localized" : "low_confidence";
   // 0.4.0 «no lo sé»: the best hypothesis is weak in absolute terms or does not beat the unmodelled alternative.
   const abstain = kept.length > 0 && (c1 < RANK_RULE.abstainBelow || unknown >= c1);
@@ -434,9 +436,19 @@ export const localize = (examIn: any, options: Options = {}): any => {
   if (pool.length) {
     const k0 = Math.max(...pool.map(key));
     const kk = Math.max(k0, NULL_KEY);
-    summary = ladder(pool.map((h) => ({ level: h.tpl.level, sublevel: h.tpl.sublevel, side: h.lesion, span: h.span, coarse: !!h.rule.coarse,
-      structure: render(h.tpl.structure[locale], tplParams(h).label), weight: Math.exp((key(h) - kk) / TEMP) })), locale, Math.exp((NULL_KEY - kk) / TEMP));
+    const lh = pool.map((h) => ({ level: h.tpl.level, sublevel: h.tpl.sublevel, side: h.lesion, span: h.span, coarse: !!h.rule.coarse,
+      structure: render(h.tpl.structure[locale], tplParams(h).label), weight: Math.exp((key(h) - kk) / TEMP) }));
+    summary = ladder(lh, locale, Math.exp((NULL_KEY - kk) / TEMP));
     if (mf) summary.lesions = mf.members.length;
+    // 0.6.0: abstaining, but a characteristic pattern fixes system + side → say so (height open) instead of «no sé».
+    if (status === "undetermined" && !mf) {
+      const fr = top?.tpl.frame ? ladder(lh, locale, 0).ladder.find((x: any) => x.scope === "system_side") : null;
+      if (fr && fr.probability >= CONFIDENT) {
+        summary.frame = { ...fr, probability: Math.min(RANK_RULE.maxConfidence, fr.probability) };
+        summary.indeterminate = "height";
+        warn("HEIGHT_UNDETERMINED", { where: fr.label });
+      } else summary.indeterminate = "side_system";
+    }
   }
   const registry_version = options.registry?.registry_version ?? DEFAULT_REGISTRY_VERSION;
   const h1 = kept[0];

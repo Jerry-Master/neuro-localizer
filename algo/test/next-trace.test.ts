@@ -73,3 +73,18 @@ test("nextExams (facial central): no unrelated sensory-nerve suggestion", () => 
   const xs = nextExams(facialR(), { registry: REGISTRY });
   assert.ok(!xs.some((x) => x.pointer.startsWith("/sensory/")), JSON.stringify(xs.map((x) => x.pointer)));
 });
+
+test("0.6.0: central facial palsy = side and system clear, only the height open", () => {
+  const e = exam("fh", [{ ptr: "/cranial_nerves/VII/lower_face/R", value: "weak", family: "cranial" }, { ptr: "/cranial_nerves/VII/forehead/R", value: "normal", family: "cranial" }, { ptr: "/cranial_nerves/VII/eye_closure/R", value: "normal", family: "cranial" }]);
+  const out: any = localize(e, { registry: REGISTRY });
+  assert.equal(out.status, "undetermined");
+  assert.equal(out.summary.indeterminate, "height");
+  assert.equal(out.summary.frame.code, "cns.L");
+  assert.ok(out.summary.frame.probability >= 0.7 && out.summary.frame.probability <= 0.95);
+  assert.ok(out.warnings.some((w: any) => w.code === "HEIGHT_UNDETERMINED"));
+});
+test("0.6.0: lower face alone (forehead unexamined) = side/system undetermined, no frame", () => {
+  const out: any = localize(exam("fs", [{ ptr: "/cranial_nerves/VII/lower_face/R", value: "weak", family: "cranial" }]), { registry: REGISTRY });
+  assert.equal(out.summary?.indeterminate, "side_system");
+  assert.equal(out.summary?.frame, undefined);
+});
