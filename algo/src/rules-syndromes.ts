@@ -201,6 +201,21 @@ export const SYNDROME_RULES: LocRule[] = [
       camera: { focus: "cn.7.{s}.nerve", view: "lateral_{s}" }, layers: ["brainstem"],
       suggest: [{ pointer: "/cranial_nerves/VIII/hearing", es: "Audición y otoscopia: hipoacusia o vesículas (Ramsay Hunt) cambian el manejo.", en: "Hearing and otoscopy: hearing loss or vesicles (Ramsay Hunt) change management." }] }),
 
+  // 0.5.1 (MedBot review, pending): isolated central facial palsy — lower face weak, forehead and eye closure CONFIRMED normal.
+  L("LOC-CN-009", "side", { all: [{ val: "/cranial_nerves/VII/lower_face/{S}", in: ["weak"] }, { val: "/cranial_nerves/VII/forehead/{S}", in: ["normal"] }, { val: "/cranial_nerves/VII/eye_closure/{S}", in: ["normal"] }, { not: fn("weakIn", { side: "S" }) }] },
+    "Debilidad facial inferior {S_f} con frente y cierre ocular conservados: parálisis facial central. Lado y sistema claros (lesión {s}); altura no determinable: corteza motora facial/opérculo frontal o corona radiada/rodilla de la cápsula interna, y más raramente tronco alto. Si es de inicio agudo, requiere valoración urgente.",
+    "{S} lower facial weakness sparing forehead and eye closure: central facial palsy. Side and system are clear ({s} lesion); height not determinable: facial motor cortex/frontal operculum or corona radiata/internal capsule genu, rarely upper brainstem. If acute, needs urgent assessment.",
+    { level: "hemisphere", lesionSide: "contra", prior: 1, lesion_pattern: "focal",
+      structure: { atlas_id: "ctx.{s}.precentral.face", es: "Corteza motora facial / opérculo frontal {s_f} o corona radiada–rodilla de la cápsula interna", en: "{s} facial motor cortex / frontal operculum or corona radiata–internal capsule genu" },
+      syndrome: { code: "SYN.CENTRAL_FACIAL", es: "Parálisis facial central", en: "Central facial palsy" }, territory: null,
+      explains: ["/cranial_nerves/VII/lower_face/{S}", "/cranial_nerves/VII/automatic_voluntary_dissociation/{S}"],
+      contradicts: [{ when: abn("/cranial_nerves/VII/taste_anterior/{S}", "/cranial_nerves/VII/hyperacusis/{S}"), kind: "incompatible" }],
+      highlight: [{ atlas_id: "ctx.{s}.precentral.face", role: "lesion" }, { atlas_id: "ctx.{s}.parsopercularis", role: "lesion" }, { atlas_id: "wm.{s}.corona_radiata", role: "candidate" }, { atlas_id: "wm.{s}.internal_capsule_genu", role: "candidate" }, { atlas_id: "bs.pons.{s}.corticobulbar_tract", role: "candidate" }],
+      camera: { focus: "ctx.{s}.precentral.face", view: "lateral_{s}" }, layers: ["cortex", "subcortical"],
+      suggest: [{ pointer: "/motor/groups/*/{O}", es: "Fuerza y reflejos de brazo y pierna {O_f}, y Babinski: ¿hemiparesia asociada?", en: "{O} arm and leg strength, reflexes and plantar: associated hemiparesis?" },
+        { pointer: "/mental_status/language/fluency", es: "Lenguaje y disartria: afasia sugiere corteza dominante.", en: "Language and dysarthria: aphasia suggests dominant cortex." },
+        { pointer: "/cranial_nerves/II/visual_fields", es: "Campo visual y signos de tronco: orientan la altura.", en: "Visual fields and brainstem signs help set the height." }] }),
+
   L("LOC-CN-008", "side", { val: "/cranial_nerves/VIII/head_impulse/{S}", in: ["abnormal"] },
     "Síndrome vestibular agudo con impulso cefálico patológico hacia el lado {S}, nistagmo horizontal unidireccional y sin desviación oblicua (HINTS periférico): nervio vestibular {s} (neuritis vestibular; laberintitis si hay hipoacusia).",
     "Acute vestibular syndrome with abnormal head impulse to the {S}, unidirectional horizontal nystagmus and no skew (peripheral HINTS): {s} vestibular nerve (vestibular neuritis; labyrinthitis if hearing is reduced).",

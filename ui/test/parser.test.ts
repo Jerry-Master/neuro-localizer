@@ -89,3 +89,19 @@ describe('deterministic parser', () => {
     expect(JSON.stringify(f(txt))).toBe(JSON.stringify(f(txt)))
   })
 })
+
+describe('facial palsy without central/peripheral (MedBot)', () => {
+  it('«paresia facial derecha» and «caída de comisura» ask, offering both patterns and never writing alone', () => {
+    for (const txt of ['paresia facial derecha', 'caída de comisura derecha']) {
+      const o = f(txt)
+      expect(o.findings.some((x) => x.ptr.includes('/VII/'))).toBe(false)
+      const q = o.pending.find((p) => p.question.es.includes('facial'))!
+      expect(q).toBeTruthy()
+      expect(q.options.length).toBe(2)
+    }
+  })
+  it('a denied facial palsy never writes weak', () => {
+    const o = f('sin paresia facial')
+    expect(o.findings.some((x) => x.ptr.includes('/VII/') && x.v === 'weak')).toBe(false)
+  })
+})

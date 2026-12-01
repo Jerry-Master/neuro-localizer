@@ -212,7 +212,13 @@ export function reasoningSplit(h: any, out: any, l: Locale): { main: string[]; r
 const labelList = (ptrs: string[] | undefined, l: Locale) => [...new Set((ptrs ?? []).map((p) => pointerLabel(p, l)).filter(Boolean))].join(', ')
 export const notExplained = (h: any, l: Locale) => labelList(h.unexplained, l)
 export const against = (h: any, l: Locale) => labelList(h.contradicting, l)
-export const suggestions = (out: any, l: Locale) => labelList((out.suggested_exams ?? []).map((s: any) => s.pointer), l)
+/** Suggested exams. A pointer whose value is only pre-filled («Normal» by default, not confirmed) reads «Confirma: …», never «explora». */
+export const suggestions = (out: any, l: Locale, defaulted: string[] = []) => {
+  const ptrs: string[] = (out.suggested_exams ?? []).map((s: any) => s.pointer)
+  const d = new Set(defaulted)
+  const explore = labelList(ptrs.filter((p) => !d.has(p)), l), confirm = labelList(ptrs.filter((p) => d.has(p)), l)
+  return [explore, confirm && `${l === 'es' ? 'Confirma' : 'Confirm'}: ${confirm}`].filter(Boolean).join('. ')
+}
 
 const WARN: Record<string, { es: string; en: string }> = {
   ASSUMPTION_LEFT_LANGUAGE_DOMINANCE: { es: 'No se indicó la dominancia manual ni del lenguaje: se asume el hemisferio izquierdo.', en: 'Hand and language dominance were not indicated: the left hemisphere is assumed.' },
