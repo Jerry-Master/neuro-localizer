@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.1",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-right-mca-neglect",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.7.0"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Corteza frontoparietal derecha"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -63,7 +67,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "ctx.r.lobe_parietal",
-        "label": "Corteza frontoparietal derecha (no dominante)"
+        "label": "Corteza frontoparietal derecha (no dominante)",
+        "short_label": "Corteza frontoparietal derecha"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -135,7 +140,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "wm.r.internal_capsule_posterior_limb",
-        "label": "Tracto corticoespinal derecho (p. ej. brazo posterior de la cápsula interna)"
+        "label": "Tracto corticoespinal derecho (p. ej. brazo posterior de la cápsula interna)",
+        "short_label": "Tracto corticoespinal derecho"
       },
       "compatibility": "less",
       "specificity": "specific",

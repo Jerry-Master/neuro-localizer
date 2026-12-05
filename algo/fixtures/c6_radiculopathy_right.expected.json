@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.1",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-c6-radiculopathy-right",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.7.0"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Raíz C6 derecha"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -91,7 +95,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "pns.brachial.r.root_c6",
-        "label": "Raíz C6 derecha"
+        "label": "Raíz C6 derecha",
+        "short_label": "Raíz C6 derecha"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -147,7 +152,8 @@
       "level": "pns_unspecified",
       "side": "R",
       "structure": {
-        "label": "nervio periférico o raíz del lado derecho (o vía sensitiva central)"
+        "label": "nervio periférico o raíz del lado derecho (o vía sensitiva central)",
+        "short_label": "Nervio periférico o raíz del lado derecho"
       },
       "compatibility": "less",
       "specificity": "coarse",
@@ -199,7 +205,8 @@
       "level": "undetermined",
       "side": "bilateral",
       "structure": {
-        "label": "médula espinal, cola de caballo o nervios periféricos (nivel no determinable)"
+        "label": "médula espinal, cola de caballo o nervios periféricos (nivel no determinable)",
+        "short_label": "Médula espinal, cola de caballo o nervios periféricos"
       },
       "compatibility": "less",
       "specificity": "coarse",

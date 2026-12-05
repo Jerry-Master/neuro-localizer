@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.1",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-weber-left",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.7.0"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Mesencéfalo ventral izquierdo"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -46,7 +50,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "bs.midbrain.l.cn3_fascicle",
-        "label": "Mesencéfalo ventral izquierdo (fascículo del III + pedúnculo cerebral)"
+        "label": "Mesencéfalo ventral izquierdo (fascículo del III + pedúnculo cerebral)",
+        "short_label": "Mesencéfalo ventral izquierdo"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -116,7 +121,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "wm.l.internal_capsule_posterior_limb",
-        "label": "Tracto corticoespinal izquierdo (p. ej. brazo posterior de la cápsula interna)"
+        "label": "Tracto corticoespinal izquierdo (p. ej. brazo posterior de la cápsula interna)",
+        "short_label": "Tracto corticoespinal izquierdo"
       },
       "compatibility": "less",
       "specificity": "specific",

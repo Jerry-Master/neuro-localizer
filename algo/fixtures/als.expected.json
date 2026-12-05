@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.1",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-als",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.7.0"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Motoneuronas superior e inferior"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -63,7 +67,8 @@
       "level": "cns_unspecified",
       "side": "bilateral",
       "structure": {
-        "label": "Motoneuronas superior e inferior (corteza motora, vía corticoespinal, núcleos bulbares y astas anteriores)"
+        "label": "Motoneuronas superior e inferior (corteza motora, vía corticoespinal, núcleos bulbares y astas anteriores)",
+        "short_label": "Motoneuronas superior e inferior"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -156,7 +161,8 @@
       "side": "bilateral",
       "structure": {
         "atlas_id": "sc.c4.m.cord",
-        "label": "Médula cervical C4–C6 (mielopatía)"
+        "label": "Médula cervical C4–C6 (mielopatía)",
+        "short_label": "Médula cervical C4–C6"
       },
       "compatibility": "less",
       "specificity": "specific",

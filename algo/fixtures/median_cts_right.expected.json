@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.1",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-006-median-cts-r",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.7.0"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "N. mediano derecho en el túnel carpiano"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -50,7 +54,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "pns.brachial.r.median.carpal_tunnel",
-        "label": "N. mediano derecho en el túnel carpiano"
+        "label": "N. mediano derecho en el túnel carpiano",
+        "short_label": "N. mediano derecho en el túnel carpiano"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -100,7 +105,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "pns.brachial.r.median",
-        "label": "N. mediano derecho proximal (codo/antebrazo)"
+        "label": "N. mediano derecho proximal (codo/antebrazo)",
+        "short_label": "N. mediano derecho proximal"
       },
       "compatibility": "less",
       "specificity": "specific",

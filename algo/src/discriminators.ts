@@ -95,6 +95,12 @@ const LIST: Discriminator[] = [
   d("DSC-SENSORY_LEVEL", fn("level"), "nivel sensitivo (lesión medular)", "sensory level (spinal cord lesion)"),
   d("DSC-FATIGABLE", fn("abn", { items: [{ g: "/fatigability/**" }] }), "fatigabilidad objetiva", "objective fatigability"),
   d("DSC-AREFLEXIA", fn("areflexia"), "hipo/arreflexia generalizada", "generalized hypo/areflexia"),
+  // ---- 0.7.0 MedBot batch-03 (pending)
+  d("DSC-SENSORY_ALL_NORMAL", { all: [{ atLeast: 3, of: ["pain_temp", "light_touch", "vibration", "proprioception"].map((m) => ({ val: `/sensory/overall/${m}`, in: ["normal"] })) }, { not: fn("abn", { items: [{ g: "/sensory/**" }] }) }] },
+    "sensibilidad explorada y normal (va en contra de nervio periférico sensitivo-motor)", "sensation examined and normal (argues against a sensorimotor nerve process)"),
+  d("DSC-DISTAL_WEAK", LR((s) => fn("weakIn", { side: s, groups: ["ankle_dorsiflexion", "ankle_plantarflexion", "finger_abduction", "finger_flexion", "wrist_extension"], definite: false })),
+    "debilidad distal", "distal weakness"),
+  d("DSC-THORACIC_LEVEL", fn("level", { above: "L1" }), "nivel sensitivo por encima de L1 (médula, no cola de caballo)", "sensory level above L1 (cord, not cauda equina)"),
   d("DSC-ROMBERG", { val: "/gait/romberg/result", in: ["positive"] }, "Romberg positivo (ataxia sensitiva)", "positive Romberg (sensory ataxia)"),
 ];
 export const DISCRIMINATORS: Record<string, Discriminator> = Object.fromEntries(LIST.map((x) => [x.id, x]));

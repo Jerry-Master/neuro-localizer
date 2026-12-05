@@ -29,7 +29,7 @@ const TOP: Record<string, string> = { attention_isolated: "LOC-CRS-042", att_sus
   verbal_memory_left_mtl: "COG-MEM-MTL-VERBAL", semantic_anterior_temporal: "COG-MEM-SEM", dysexecutive_prefrontal: "COG-EXE-DLPFC",
   orbitofrontal_disinhibition: "COG-EXE-OFC", abulia_medial_frontal: "LOC-CRS-045", callosal_left_hand_apraxia: "COG-PRX-CALLOSAL",
   ideomotor_dominant_parietal: "COG-PRX-LIMB", balint_bilateral_parietooccipital: "COG-VIS-BALINT", prosopagnosia_ventral: "COG-VIS-VENTRAL",
-  right_parietal_neglect_dressing: "LOC-CRS-046" };
+  right_parietal_neglect_dressing: "LOC-CTX-006" }; // 0.7.0: isolated neglect rule (NeuroQA F3 + MedBot batch-03 #13), was the coarse CRS-046
 for (const f of readdirSync(ROOT + "fixtures/cognition").filter((x) => x.endsWith(".input.json")).sort()) {
   const n = f.replace(".input.json", "");
   test(`cognition golden: ${n}`, () => {

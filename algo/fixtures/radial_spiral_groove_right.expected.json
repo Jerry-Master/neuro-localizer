@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.1",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-008-radial-sg-r",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.7.0"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "N. radial derecho en el canal de torsión"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -61,7 +65,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "pns.brachial.r.radial.spiral_groove",
-        "label": "N. radial derecho en el canal de torsión"
+        "label": "N. radial derecho en el canal de torsión",
+        "short_label": "N. radial derecho en el canal de torsión"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -118,7 +123,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "pns.brachial.r.root_c6",
-        "label": "Raíz C6 derecha"
+        "label": "Raíz C6 derecha",
+        "short_label": "Raíz C6 derecha"
       },
       "compatibility": "less",
       "specificity": "specific",

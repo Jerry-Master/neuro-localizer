@@ -3,6 +3,8 @@
 // polyneuropathy, Guillain-Barré, myasthenia, myopathy, meralgia). ALL `pending` human clinical review.
 // Priors are log-odds frequency weights (⚑ order of magnitude, outpatient prevalence in Spain); discriminator weights ⚑.
 import { fn, sign, type Cond, type HL, type LocRule } from "./dsl.ts";
+import { CN } from "./families/cn.ts";
+import { PN } from "./families/pn.ts";
 
 const REV = "0.4.0 syndromes (pending human clinical review)";
 type Hyp = LocRule["hyp"];
@@ -163,43 +165,8 @@ export const SYNDROME_RULES: LocRule[] = [
       camera: { focus: "cb.{s}.hemisphere", view: "posterior" }, layers: ["subcortical", "brainstem"] }),
 
   // ------------------------------------------------------------ isolated cranial nerves
-  L("LOC-CN-003", "side", { val: "/cranial_nerves/eom/cn3_palsy/{S}", in: ["partial", "complete"] },
-    "Paresia del III par {S_lado} aislada: nervio oculomotor {s} (en su trayecto o en el seno cavernoso). Con pupila afectada, la compresión (aneurisma de comunicante posterior) obliga a neuroimagen vascular urgente.",
-    "Isolated {S} CN III palsy: {s} oculomotor nerve (cisternal or cavernous segment). With a dilated pupil, compression (posterior communicating aneurysm) requires urgent vascular imaging.",
-    { level: "cranial_nerve", lesionSide: "ipsi", prior: 0.5, lesion_pattern: "focal",
-      structure: { atlas_id: "cn.3.{s}.nerve", es: "Nervio oculomotor (III) {s}", en: "{s} oculomotor nerve (III)" },
-      syndrome: { code: "SYN.CN3_PALSY", es: "Paresia del III par", en: "Third nerve palsy" }, territory: null,
-      explains: ["/cranial_nerves/eom/cn3_palsy/{S}", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/**", "/cranial_nerves/eom/diplopia"],
-      contradicts: [{ when: abn("/fatigability/**"), kind: "incompatible" }],
-      highlight: [{ atlas_id: "cn.3.{s}.nerve", role: "lesion" }, { atlas_id: "bs.midbrain.{s}.oculomotor_nucleus", role: "pathway", order: 1 }, { atlas_id: "bs.midbrain.{s}.edinger_westphal_nucleus", role: "pathway", order: 2 }],
-      camera: { focus: "cn.3.{s}.nerve", view: "anterior" }, layers: ["brainstem"] },
-    [{ when: fn("anyVal", { pointers: ["/cranial_nerves/pupils/size/{S}", "/cranial_nerves/pupils/light_reaction/{S}"], in: ["mydriatic", "nonreactive", "sluggish"] }), set: {
-      structure: { atlas_id: "cn.3.{s}.nerve", es: "Nervio oculomotor (III) {s} con afectación pupilar (fibras pupilomotoras superficiales: patrón compresivo)", en: "{s} oculomotor nerve (III) with pupil involvement (superficial pupillomotor fibres: compressive pattern)" },
-      syndrome: { code: "SYN.CN3_PALSY_PUPIL", es: "Paresia del III par con afectación pupilar", en: "Pupil-involving third nerve palsy" } } }]),
-
-  L("LOC-CN-006", "side", { val: "/cranial_nerves/eom/cn6_palsy/{S}", in: ["partial", "complete"] },
-    "Paresia del VI par {S_lado} (abducción limitada, diplopía horizontal peor de lejos): nervio abducens {s}. Bilateral o con papiledema: considerar hipertensión intracraneal (falso signo localizador).",
-    "{S} CN VI palsy (impaired abduction, horizontal diplopia worse at distance): {s} abducens nerve. Bilateral or with papilledema: consider raised intracranial pressure (false localizing sign).",
-    { level: "cranial_nerve", lesionSide: "ipsi", prior: 0.5, lesion_pattern: "focal",
-      structure: { atlas_id: "cn.6.{s}.nerve", es: "Nervio abducens (VI) {s}", en: "{s} abducens nerve (VI)" },
-      syndrome: { code: "SYN.CN6_PALSY", es: "Paresia del VI par", en: "Sixth nerve palsy" }, territory: null,
-      explains: ["/cranial_nerves/eom/cn6_palsy/{S}", "/cranial_nerves/eom/diplopia"],
-      contradicts: [{ when: abn("/fatigability/**"), kind: "incompatible" }],
-      highlight: [{ atlas_id: "cn.6.{s}.nerve", role: "lesion" }, { atlas_id: "bs.pons.{s}.abducens_nucleus", role: "pathway", order: 1 }],
-      camera: { focus: "cn.6.{s}.nerve", view: "anterior" }, layers: ["brainstem"],
-      suggest: [{ pointer: "/cranial_nerves/II/fundus", es: "Fondo de ojo: papiledema = hipertensión intracraneal (el VI no localiza).", en: "Fundus: papilledema = raised intracranial pressure (CN VI does not localize)." }] }),
-
-  L("LOC-CN-007", "side", { all: [{ val: "/cranial_nerves/VII/forehead/{S}", in: ["weak"] }, { any: [{ val: "/cranial_nerves/VII/eye_closure/{S}", in: ["weak"] }, { val: "/cranial_nerves/VII/lower_face/{S}", in: ["weak"] }] }] },
-    "Debilidad facial {S_f} que incluye la frente: nervio facial {s} periférico (parálisis de Bell si es aislada); hiperacusia o disgeusia sitúan la lesión proximal a la cuerda del tímpano.",
-    "{S} facial weakness including the forehead: {s} peripheral facial nerve (Bell's palsy if isolated); hyperacusis or dysgeusia place it proximal to the chorda tympani.",
-    { level: "cranial_nerve", lesionSide: "ipsi", prior: 1.5, lesion_pattern: "focal",
-      structure: { atlas_id: "cn.7.{s}.nerve", es: "Nervio facial (VII) {s} periférico", en: "{s} peripheral facial nerve (VII)" },
-      syndrome: { code: "SYN.PERIPHERAL_FACIAL", es: "Parálisis facial periférica", en: "Peripheral facial palsy" }, territory: null,
-      explains: ["/cranial_nerves/VII/**/{S}", "/cranial_nerves/V/corneal_reflex/{S}"],
-      contradicts: [],
-      highlight: [{ atlas_id: "cn.7.{s}.nerve", role: "lesion" }, { atlas_id: "bs.pons.{s}.cn7_fascicle", role: "pathway", order: 1 }, { atlas_id: "bs.pons.{s}.facial_motor_nucleus", role: "pathway", order: 0 }],
-      camera: { focus: "cn.7.{s}.nerve", view: "lateral_{s}" }, layers: ["brainstem"],
-      suggest: [{ pointer: "/cranial_nerves/VIII/hearing", es: "Audición y otoscopia: hipoacusia o vesículas (Ramsay Hunt) cambian el manejo.", en: "Hearing and otoscopy: hearing loss or vesicles (Ramsay Hunt) change management." }] }),
+  // generated from the CN family table (families/cn.ts)
+  CN("LOC-CN-003"), CN("LOC-CN-006"), CN("LOC-CN-007"),
 
   // 0.5.1 (MedBot review, pending): isolated central facial palsy — lower face weak, forehead and eye closure CONFIRMED normal.
   L("LOC-CN-009", "side", { all: [{ val: "/cranial_nerves/VII/lower_face/{S}", in: ["weak"] }, { val: "/cranial_nerves/VII/forehead/{S}", in: ["normal"] }, { val: "/cranial_nerves/VII/eye_closure/{S}", in: ["normal"] }, { not: fn("weakIn", { side: "S" }) }] },
@@ -216,20 +183,7 @@ export const SYNDROME_RULES: LocRule[] = [
         { pointer: "/mental_status/language/fluency", es: "Lenguaje y disartria: afasia sugiere corteza dominante.", en: "Language and dysarthria: aphasia suggests dominant cortex." },
         { pointer: "/cranial_nerves/II/visual_fields", es: "Campo visual y signos de tronco: orientan la altura.", en: "Visual fields and brainstem signs help set the height." }] }),
 
-  L("LOC-CN-008", "side", { val: "/cranial_nerves/VIII/head_impulse/{S}", in: ["abnormal"] },
-    "Síndrome vestibular agudo con impulso cefálico patológico hacia el lado {S}, nistagmo horizontal unidireccional y sin desviación oblicua (HINTS periférico): nervio vestibular {s} (neuritis vestibular; laberintitis si hay hipoacusia).",
-    "Acute vestibular syndrome with abnormal head impulse to the {S}, unidirectional horizontal nystagmus and no skew (peripheral HINTS): {s} vestibular nerve (vestibular neuritis; labyrinthitis if hearing is reduced).",
-    { level: "cranial_nerve", lesionSide: "ipsi", prior: 1, lesion_pattern: "focal",
-      structure: { atlas_id: "cn.8.{s}.vestibular", es: "Nervio vestibular (VIII) {s}", en: "{s} vestibular nerve (VIII)" },
-      syndrome: { code: "SYN.VESTIBULAR_NEURITIS", es: "Neuritis vestibular (síndrome vestibular agudo periférico)", en: "Vestibular neuritis (peripheral acute vestibular syndrome)" }, territory: null,
-      explains: ["/cranial_nerves/VIII/**", "/cranial_nerves/eom/nystagmus", "/gait/lateropulsion", "/gait/pattern", "/gait/romberg", "/gait/tandem", "/coordination/truncal_ataxia"],
-      // HINTS: any central sign (skew, central-type nystagmus) argues strongly against a peripheral cause (hard, not just unexplained).
-      contradicts: [{ when: { val: "/cranial_nerves/eom/skew_deviation", in: ["present"] }, kind: "hard" }, { when: sign("SIGN.APPENDICULAR_ATAXIA", "any"), kind: "hard" },
-        { when: { any: [{ val: "/cranial_nerves/eom/nystagmus/type", in: ["vertical_upbeat", "vertical_downbeat", "torsional", "gaze_evoked"] }, { val: "/cranial_nerves/eom/nystagmus/fast_phase", in: ["direction_changing", "up", "down", "{S}"] }] }, kind: "hard" }],
-      highlight: [{ atlas_id: "cn.8.{s}.vestibular", role: "lesion" }, { atlas_id: "cn.8.{s}.nerve", role: "lesion" }, { atlas_id: "bs.pons.{s}.vestibular_nuclei", role: "pathway", order: 1 }],
-      camera: { focus: "cn.8.{s}.nerve", view: "lateral_{s}" }, layers: ["brainstem"],
-      suggest: [{ pointer: "/cranial_nerves/eom/skew_deviation", es: "Desviación oblicua (cover test): si existe, sospechar lesión central de tronco o cerebelo aunque el impulso sea patológico.", en: "Skew deviation (cover test): if present, suspect brainstem/cerebellar stroke even with an abnormal head impulse." }] }),
-
+  CN("LOC-CN-008"),
   L("LOC-BS-024", "none", { all: [{ any: [{ val: "/cranial_nerves/eom/nystagmus/present", in: ["present"] }, { val: "/gait/lateropulsion", in: ["L", "R"] }, { val: "/gait/pattern", in: ["vestibular"] }] },
     { any: [{ val: "/cranial_nerves/eom/skew_deviation", in: ["present"] }, { val: "/cranial_nerves/eom/nystagmus/type", in: ["vertical_upbeat", "vertical_downbeat", "torsional", "gaze_evoked"] },
       { val: "/cranial_nerves/eom/nystagmus/fast_phase", in: ["direction_changing", "up", "down"] },
@@ -338,7 +292,8 @@ export const SYNDROME_RULES: LocRule[] = [
       syndrome: { code: "SYN.POLYRADICULONEUROPATHY", es: "Afectación difusa de raíces y nervios (Guillain-Barré)", en: "Polyradiculoneuropathy (Guillain-Barré)" }, territory: null,
       explains: ["/motor/**", "/reflexes/deep_tendon/**", "/sensory/**", "/cranial_nerves/VII/**", "/cranial_nerves/IX_X/**", "/gait/**", "/coordination/*/*"],
       contradicts: [{ when: fn("level", { modalities: ["pain_temp", "light_touch"] }), kind: "incompatible" }, { when: sign("SIGN.SPHINCTER_DYSFUNCTION", "any"), kind: "soft" }],
-      discriminators: [{ id: "DSC-PROXIMAL_WEAK", weight: 1 }, { id: "DSC-SENSORY_LEVEL", weight: -2 }],
+      // 0.7.0 MedBot batch-03 P0 #7/#8 (pending): normal sensation and bilateral facial weakness with ptosis argue for NMJ/muscle.
+      discriminators: [{ id: "DSC-PROXIMAL_WEAK", weight: 1 }, { id: "DSC-SENSORY_LEVEL", weight: -2 }, { id: "DSC-SENSORY_ALL_NORMAL", weight: -1.5 }],
       highlight: [...BILAT("pns.brachial.{x}.plexus"), ...BILAT("pns.lumbosacral.{x}.plexus"), { atlas_id: "pns.m.cauda_equina", role: "lesion" }, ...BILAT("cn.7.{x}.nerve").map((h) => ({ ...h, when: abn("/cranial_nerves/VII/**") }))],
       camera: { focus: "pns.m.cauda_equina", view: "posterior" }, layers: ["peripheral_nerves"],
       suggest: [{ pointer: "/cranial_nerves/IX_X", es: "Deglución, tos y función respiratoria: riesgo de insuficiencia respiratoria.", en: "Swallowing, cough and respiratory function: risk of respiratory failure." }] }),
@@ -366,15 +321,5 @@ export const SYNDROME_RULES: LocRule[] = [
       discriminators: [{ id: "DSC-FATIGABLE", weight: -2 }, { id: "DSC-AREFLEXIA", weight: -2 }],
       highlight: [], camera: { focus: "", view: "auto" }, layers: [] }),
 
-  L("LOC-PN-050", "side", { all: [fn("sensIs", { regions: ["n.lateral_femoral_cutaneous"], is: "abnormal" }), { not: fn("weakIn", { limb: "leg", definite: false }) }] },
-    "Alteración sensitiva pura en la cara anterolateral del muslo {S_lado} sin debilidad ni cambios de reflejos: nervio femorocutáneo lateral {s} (meralgia parestésica).",
-    "Pure sensory change on the {S} anterolateral thigh without weakness or reflex change: {s} lateral femoral cutaneous nerve (meralgia paresthetica).",
-    { level: "peripheral_nerve", lesionSide: "ipsi", prior: 1, lesion_pattern: "focal",
-      structure: { atlas_id: "pns.lumbosacral.{s}.lateral_femoral_cutaneous", es: "N. femorocutáneo lateral {s} (bajo el ligamento inguinal)", en: "{s} lateral femoral cutaneous nerve (under the inguinal ligament)" },
-      syndrome: { code: "SYN.MERALGIA", es: "Meralgia parestésica", en: "Meralgia paresthetica" }, territory: null,
-      explains: ["/sensory/regions/*/n.lateral_femoral_cutaneous/{S}", "/sensory/positive/n.lateral_femoral_cutaneous/{S}", "/sensory/overall/*"],
-      contradicts: [{ when: fn("dtrIs", { reflex: "patellar", is: "reduced" }), kind: "incompatible" }],
-      highlight: [{ atlas_id: "pns.lumbosacral.{s}.lateral_femoral_cutaneous", role: "lesion" }],
-      camera: { focus: "pns.lumbosacral.{s}.lateral_femoral_cutaneous", view: "anterior" }, layers: ["peripheral_nerves"],
-      suggest: [{ pointer: "/motor/groups/knee_extension", es: "Cuádriceps y reflejo rotuliano: si están afectados, pensar en L3–L4 o femoral.", en: "Quadriceps and knee jerk: if affected, think L3–L4 or femoral." }] }),
+  PN("LOC-PN-050"),
 ];

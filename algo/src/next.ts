@@ -8,6 +8,7 @@
 // is normal and if it is abnormal. Deterministic.
 import { localize, stripDefaults, type Options } from "./engine.ts";
 import { LOCALIZE } from "./rules.ts";
+import { CATCH_ALL } from "./rules-coarse.ts";
 import { DISCRIMINATORS } from "./discriminators.ts";
 import { LEAVES } from "./data/leaves.ts";
 import { MUSCLES } from "./data/muscles.ts";
@@ -78,7 +79,8 @@ function relevant(h: { rule_ids: string[] }, sides: ("L" | "R")[] = ["L", "R"]):
     for (const r of RADIC_ROOTS.find((x) => x.root === rule.root)?.reflexes ?? []) strong.push(`/reflexes/deep_tendon/${r}/{S}`);
   }
   const bind = (xs: string[]) => [...new Set(xs.flatMap((g) => g.includes("{ROOT_MUSCLES}") ? [] : sides.map((S) => g.replaceAll("{S}", S).replaceAll("{O}", S === "L" ? "R" : "L"))))];
-  return { strong: bind(strong), weak: bind(weak) };
+  // phase 3: a whole-section glob («/sensory/**», e.g. «any objective sensory change» against MN/NMJ) is not a specific clue
+  return { strong: bind(strong.filter((g) => !g.endsWith("/**"))), weak: bind(weak) };
 }
 
 export function nextExams(examIn: any, options: NextOptions = {}): NextExam[] {
@@ -92,6 +94,9 @@ export function nextExams(examIn: any, options: NextOptions = {}): NextExam[] {
   const sides = new Set<string>(base.hypotheses.map((h: any) => h.side).filter((s: string) => s === "L" || s === "R"));
   const generic = [...sides].flatMap((S) => [`/reflexes/plantar/${S}`, `/reflexes/plantar/${S === "L" ? "R" : "L"}`, `/motor/tone/upper_limb/${S}`, `/motor/tone/lower_limb/${S}`]);
   const score = new Map<string, number>();
+  // phase 3 (NeuroQA F3): a candidate must be REFERENCED by some rule of the differential (trigger, contradiction,
+  // discriminator, suggest), not only tolerated by an «explains» glob (that let unrelated cutaneous nerves through).
+  const strongG = new Set<string>();
   /** body side {S} a fired rule was bound to: lesion side for ipsilateral templates, the opposite one for contralateral */
   const boundSides = (h: any): ("L" | "R")[] => {
     const r = LOCALIZE.find((x) => x.id === h.rule_ids[0]);
@@ -100,12 +105,15 @@ export function nextExams(examIn: any, options: NextOptions = {}): NextExam[] {
     return ls === "ipsi" ? [h.side] : ls === "contra" || ls === "dominant" || ls === "nondominant" ? [h.side === "L" ? "R" : "L"] : ["L", "R"];
   };
   for (const h of base.hypotheses) {
+    // phase 3 (NeuroQA F3): the catch-all «level not determinable» explains every finding; its clues would make any leaf
+    // (e.g. an unrelated cutaneous nerve) a candidate.
+    if (h.rule_ids[0] === CATCH_ALL) continue;
     const { strong, weak } = relevant(h, boundSides(h));
     const w = h.specificity === "coarse" ? 0.5 : 1;
-    for (const g of strong) score.set(g, (score.get(g) ?? 0) + 2 * w);
+    for (const g of strong) { score.set(g, (score.get(g) ?? 0) + 2 * w); strongG.add(g); }
     for (const g of weak) score.set(g, (score.get(g) ?? 0) + 0.5 * w);
   }
-  for (const g of generic) score.set(g, (score.get(g) ?? 0) + 1);
+  for (const g of generic) { score.set(g, (score.get(g) ?? 0) + 1); strongG.add(g); }
   // near-misses: specific rules that did not fire but would explain a current abnormal finding (what would make them fire?)
   const abnormal = normalize(exam).abnormal.map((f) => f.pointer);
   const fired = new Set(base.hypotheses.map((h: any) => h.rule_ids[0]));
@@ -114,12 +122,13 @@ export function nextExams(examIn: any, options: NextOptions = {}): NextExam[] {
     for (const S of (r.forEach === "side" ? ["L", "R"] : ["L"]) as ("L" | "R")[]) {
       const { strong, weak } = relevant({ rule_ids: [r.id] }, r.forEach === "side" ? [S] : ["L", "R"]);
       if (!weak.some((g) => abnormal.some((p) => globRe(g).test(p)))) continue;
-      for (const g of strong) score.set(g, (score.get(g) ?? 0) + 1);
+      for (const g of strong) { score.set(g, (score.get(g) ?? 0) + 1); strongG.add(g); }
       for (const g of weak) score.set(g, (score.get(g) ?? 0) + 0.25);
     }
   }
   const res = [...score].map(([g, s]) => ({ re: globRe(g), s }));
-  const cands = LEAVES.filter((x) => get(exam, x.p) === undefined)
+  const strongRe = [...strongG].map(globRe);
+  const cands = LEAVES.filter((x) => get(exam, x.p) === undefined && strongRe.some((re) => re.test(x.p)))
     .map((x) => ({ x, s: res.reduce((a, r) => a + (r.re.test(x.p) ? r.s : 0), 0) }))
     .filter((c) => c.s > 0).sort((a, b) => b.s - a.s || (a.x.p < b.x.p ? -1 : 1)).slice(0, options.maxCandidates ?? 48);
   const out: NextExam[] = [];

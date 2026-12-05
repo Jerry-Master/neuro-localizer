@@ -140,7 +140,7 @@ const caseRows = walk(casesDir).sort().map((f) => {
   const h = out.hypotheses?.[0];
   return `| ${f.replace(casesDir + "/", "").replace(".input.json", "")} | ${out.status} | ${h ? `${h.level}${h.sublevel ? "/" + h.sublevel : ""} · ${h.side} · ${h.structure.label} · ${h.rule_ids[0]} · conf ${h.confidence}` : "—"} |`;
 });
-function require_(_m: string, f: string): string { return readFileSync_(f); }
+function require_(_m: string, f: string): string { return readFileSync_(f, "utf8"); }
 import { readFileSync as readFileSync_ } from "node:fs";
 
 // ---------------------------------------------------------------- assemble
