@@ -20,7 +20,7 @@ import { present } from './result/present'
 import { ReviewBody, ReviewFooter, reviewCounts } from './components/Review'
 import { SearchBox, SyndromeBody } from './components/Search'
 import type { Hit } from './model/search'
-import { presetPatches, type PresetSide } from './model/presets'
+import { proposePreset, type PresetSide } from './model/presets'
 import type { Preset } from './catalog/types'
 import { SectionView } from './components/Section'
 import { MiniMap, SectionGrid } from './components/SectionGrid'
@@ -177,7 +177,7 @@ export function App() {
     else goTo(h.section.id)
   }
   const applySyndrome = (p: Preset, side: PresetSide) => {
-    dispatch({ type: 'propose', patches: presetPatches(p, side), raw: p.label[l] })
+    dispatch(proposePreset(p, side, l))
     setSyn(null); setPanel('review')
   }
 
@@ -211,9 +211,10 @@ export function App() {
   }} /> : <p className="nl-empty">{t('copy.empty.result')}</p>
 
   const localizeBtn = (
-    <button type="button" className="nl-btn nl-btn-primary nl-localize" disabled={busy || nFindings === 0} onClick={() => setPanel('final')}>
+    <button type="button" className="nl-btn nl-btn-primary nl-localize" disabled={busy || nFindings === 0} onClick={() => setPanel('final')}
+      aria-label={nAbnormal > 0 ? `${t('common.action.localize')}, ${ux('bar.badgeAria', l, { count: nAbnormal })}` : undefined}>
       {busy ? t('copy.loading.localize') : t('common.action.localize')}
-      {!busy && nAbnormal > 0 && <span className="nl-localize-count" aria-label={ux('bar.badgeAria', l, { count: nAbnormal })}>{nAbnormal}</span>}
+      {!busy && nAbnormal > 0 && <span className="nl-localize-count" aria-hidden="true">{nAbnormal}</span>}
     </button>
   )
 

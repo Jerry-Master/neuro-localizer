@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { FIELDS, SYNDROMES } from '../src/catalog/catalog'
 import { search } from '../src/model/search'
+import { syndromePhrases } from '../src/model/syndrome-phrases'
 import { presetPatches } from '../src/model/presets'
 import { initialState } from '../src/model/defaults'
 import { reducer } from '../src/model/store'
@@ -57,4 +58,27 @@ describe('f3 · «frente normal» = facial central', () => {
       expect(q.options.every((o) => o.patch.some((x) => x.ptr.includes('/forehead/') && x.v === 'normal'))).toBe(true)
     })
   }
+})
+
+
+describe('frases clínicas del patrón (SyndromeBody)', () => {
+  const phrases = (id: string, side: 'R' | 'L') => syndromePhrases(presetPatches(SYNDROMES.find((p) => p.id === id)!, side), 'es')
+  it('Horner: ptosis y miosis, no nombres de campo', () => {
+    const xs = phrases('horner', 'R')
+    expect(xs).toEqual(['Ptosis parcial D', 'Miosis D'])
+    expect(xs.join(' ')).not.toMatch(/Lado:|Alteración:|Tamaño pupilar/)
+  })
+  it('Wallenberg: los parches sensoriales se juntan en una sola frase', () => {
+    const xs = phrases('wallenberg', 'R')
+    expect(xs).toContain('Ptosis parcial D')
+    expect(xs).toContain('Miosis D')
+    expect(xs.filter((x) => /Sensibilidad/.test(x))).toEqual([
+      'Sensibilidad termoalgésica disminuida en hemicuerpo izquierdo',
+      'Sensibilidad termoalgésica facial disminuida D',
+    ])
+    expect(xs.join(' ')).not.toMatch(/Lado:|Alteración:|Hipoestesia:|Hipo\\b/)
+  })
+  it('heminegligencia: el valor es el lado, no «Lado: Izquierdo»', () => {
+    expect(phrases('neglect', 'L')).toEqual(['Heminegligencia I'])
+  })
 })

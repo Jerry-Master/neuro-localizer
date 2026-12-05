@@ -197,3 +197,11 @@ html { scroll-padding-bottom: calc(max(var(--nl-actionbar-h), var(--nl-actionbar
 .nl-app .nl-btn, .nl-app .nl-chip, .nl-app .nl-link, .nl-app .nl-fold-btn, .nl-app .nl-example, .nl-app .nl-seg button, .nl-app .nl-icon-btn { min-height: var(--nl-hit); }
 .nl-app .nl-icon-btn { min-width: var(--nl-hit); }
 .nl-app .nl-link { display: inline-flex; align-items: center; }
+
+/* Cota (NeuroDesign f3/input): footer, search, toast, review, type sizes */
+.nl-capture .nl-textarea { max-height: 8.5rem; }
+.nl-search-input::-webkit-search-cancel-button { display: none; }
+.nl-origin { font-size: 13px; }
+.nl-toast { top: calc(var(--nl-header-h) + var(--nl-safe-top) + var(--nl-space-3)); bottom: auto; }
+.nl-review-foot { display: flex; flex-direction: column; align-items: stretch; gap: var(--nl-space-2); width: 100%; }
+.nl-review-foot .nl-btn { width: 100%; white-space: nowrap; justify-content: center; }

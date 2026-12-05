@@ -115,12 +115,12 @@ export function ReviewFooter({ onKeep }: { onKeep: () => void }) {
   const { t, tn } = useT()
   const n = state.pending.length
   return (
-    <>
-      <button type="button" className="nl-btn nl-btn-primary nl-grow" disabled={n > 0} aria-disabled={n > 0}
+    <div className="nl-review-foot">
+      <button type="button" className="nl-btn nl-btn-primary" disabled={n > 0} aria-disabled={n > 0}
         onClick={() => { dispatch({ type: 'confirmAll' }); toast(t('review.allConfirmedToast')); onKeep() }}>
         <Check size={18} aria-hidden="true" />{n > 0 ? tn('review.remaining', n) : t('common.action.confirmAll')}
       </button>
       <button type="button" className="nl-btn nl-btn-secondary" onClick={onKeep}>{t('review.keep')}</button>
-    </>
+    </div>
   )
 }

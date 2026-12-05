@@ -60,6 +60,8 @@ export interface Preset {
   ask?: Txt
   /** Grades the dictation cannot know (MRC, ptosis…): '{G}' in a value is replaced by each one → one option per grade. The first is the button default. */
   grades?: string[]
+  /** Concrete options when the phrase leaves territory or side open. If absent and values are empty, the phrase is not shown as a mute card. */
+  offers?: { label: Txt; values: Record<string, Value> }[]
 }
 export interface Group {
   id: string

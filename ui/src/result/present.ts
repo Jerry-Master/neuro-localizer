@@ -269,9 +269,24 @@ export function headlineTitle(out: any, view: Headline, ux: (k: 'headline.approx
 }
 /** «Explora esto»: suggested_exams with code DISCRIMINATE (pointer, if_normal, if_abnormal), as the engine orders them. */
 export interface Discriminate { pointer: string; ifNormal?: string; ifAbnormal?: string; reason?: string }
+/** Compatibility and validation of the engine output use `schema_version` (contract 0.4.1), never engine.version / ruleset_version (debug only). */
+export function contractVersion(out: any): string | undefined {
+  return typeof out?.schema_version === 'string' ? out.schema_version : undefined
+}
+function hypLabelOf(h: any, id: unknown): string | undefined {
+  const short = typeof h?.structure?.short_label === 'string' ? h.structure.short_label.trim() : ''
+  const lab = typeof h?.structure?.label === 'string' ? h.structure.label.trim() : ''
+  const s = short || lab
+  if (!s || s === String(id)) return undefined
+  return s
+}
 export function discriminateExams(out: any, l: Locale = 'es'): Discriminate[] {
-  // if_normal / if_abnormal are hypothesis ids (what would rank first); shown as that hypothesis' title. `reason` is the engine's own sentence.
-  const title = (id: unknown) => { const h = (out?.hypotheses ?? []).find((x: any) => x.id === id); return h ? hypothesisTitle(h, l) : undefined }
+  // if_normal / if_abnormal are hypothesis ids (h1, h2…); resolve to that hypothesis' short_label/label. `reason` is the fallback. The id is never shown.
+  const title = (id: unknown) => {
+    if (id == null || id === '') return undefined
+    const h = (out?.hypotheses ?? []).find((x: any) => x.id === id)
+    return h ? hypLabelOf(h, id) : undefined
+  }
   return (out?.suggested_exams ?? []).filter((x: any) => x.code === 'DISCRIMINATE' && x.pointer)
     .map((x: any) => ({ pointer: String(x.pointer), ifNormal: title(x.if_normal), ifAbnormal: title(x.if_abnormal), reason: typeof x.reason === 'string' ? x.reason : undefined }))
 }

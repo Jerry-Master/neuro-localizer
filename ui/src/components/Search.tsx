@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import type { Preset } from '../catalog/types'
 import { useApp } from '../app/ctx'
 import { ux } from '../i18n/ux'
-import { describePatch } from '../model/store'
+import { syndromePhrases } from '../model/syndrome-phrases'
 import { presetPatches, presetSides, type PresetSide } from '../model/presets'
 import { hitPath, search, type Hit } from '../model/search'
 import { SidePicker } from './SensoryLevel'
@@ -58,7 +58,7 @@ export function SyndromeBody({ preset, onApply }: { preset: Preset; onApply: (si
         </div>
       )}
       <h3 className="nl-group-title">{ux('syndrome.items', l)}</h3>
-      <ul className="nl-syndrome-items">{patches.map((p) => <li key={p.ptr}>{describePatch(p, l)}</li>)}</ul>
+      <ul className="nl-syndrome-items">{syndromePhrases(patches, l).map((x) => <li key={x}>{x}</li>)}</ul>
       <p className="nl-small nl-muted">{ux('syndrome.note', l)}</p>
       <button type="button" className="nl-btn nl-btn-primary nl-block" onClick={() => onApply(side)}>{ux('syndrome.apply', l)}</button>
     </div>

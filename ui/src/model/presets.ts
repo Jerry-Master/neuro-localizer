@@ -1,4 +1,7 @@
-import type { Preset, Value } from '../catalog/types'
+import { LOWER_DEFAULT, MUSCLES, UPPER_DEFAULT } from '../catalog/catalog'
+import type { Locale, Preset, Txt, Value } from '../catalog/types'
+import { t } from '../catalog/values'
+import type { PendingOption } from './types'
 
 export type PresetSide = 'R' | 'L' | 'both'
 const sides = (s: PresetSide): ('R' | 'L')[] => (s === 'both' ? ['R', 'L'] : [s])
@@ -28,4 +31,50 @@ export function presetPatches(preset: Preset, side: PresetSide, grade?: string):
 export function activePreset(presets: Preset[], side: PresetSide, entries: Record<string, { v: unknown } | undefined>): Preset | undefined {
   const match = presets.filter((p) => presetPatches(p, side).every((x) => String(entries[x.ptr]?.v) === String(x.v)))
   return match.sort((a, b) => Object.keys(b.values).length - Object.keys(a.values).length)[0]
+}
+
+export const gradeLabel = (g: string): Txt => (/^[0-5]/.test(g) ? t(`${g}/5`, `${g}/5`) : t(g, g))
+
+const motorIds = (preset: Preset): string[] => [...new Set(Object.keys(preset.values).map((p) => p.match(/^\/motor\/groups\/([^/]+)/)?.[1]).filter((x): x is string => !!x))]
+
+const muscleName = (id: string, l: Locale): string => {
+  const lab = MUSCLES.find((m) => m.id === id)?.label[l] ?? id
+  return lab.charAt(0).toLowerCase() + lab.slice(1)
+}
+
+/** Clinical strength question: side + muscle/limb, labelled «Fuerza (0–5)». */
+export function forceQuestion(preset: Preset, side?: PresetSide, locale: Locale = 'es'): Txt | undefined {
+  const ids = motorIds(preset)
+  if (!ids.length || !preset.grades?.some((g) => /^[0-5]/.test(g))) return undefined
+  const lower = ids.every((id) => LOWER_DEFAULT.includes(id))
+  const upper = ids.every((id) => UPPER_DEFAULT.includes(id))
+  const mixed = !lower && !upper && ids.some((id) => LOWER_DEFAULT.includes(id)) && ids.some((id) => UPPER_DEFAULT.includes(id))
+  let scopeEs: string
+  let scopeEn: string
+  if (lower) { scopeEs = 'de la pierna'; scopeEn = 'leg' }
+  else if (upper) { scopeEs = 'del brazo'; scopeEn = 'arm' }
+  else if (mixed) { scopeEs = 'del brazo y la pierna'; scopeEn = 'arm and leg' }
+  else if (ids.length <= 2) {
+    const es = ids.map((id) => muscleName(id, 'es')).join(' y ')
+    const en = ids.map((id) => muscleName(id, 'en')).join(' and ')
+    scopeEs = `de la ${es}`
+    scopeEn = en
+  } else { scopeEs = 'del brazo y la pierna'; scopeEn = 'arm and leg' }
+  const sideEs = side === 'L' ? ' izquierda' : side === 'R' ? ' derecha' : side === 'both' ? ' de ambos lados' : ''
+  const sideEn = side === 'L' ? 'Left ' : side === 'R' ? 'Right ' : side === 'both' ? 'Bilateral ' : ''
+  return t(`Fuerza ${scopeEs}${sideEs} (0–5)`, `${sideEn}${scopeEn} strength (0–5)`.replace(/^./, (c) => c.toUpperCase()))
+}
+
+/** Apply a pattern: if it has several grades, return a pending question with the first grade preselected (no finding is written yet). */
+export function proposePreset(preset: Preset, side: PresetSide, locale: Locale = 'es'):
+  { type: 'propose'; patches: { ptr: string; v: Value }[]; raw: string } |
+  { type: 'import'; src: 'shortcut'; text: string; findings: []; pending: { raw: string; question: Txt; options: PendingOption[] }[]; unparsed: [] } {
+  const raw = preset.label[locale]
+  const grades = preset.grades && preset.grades.length > 1 ? preset.grades : undefined
+  if (!grades) return { type: 'propose', patches: presetPatches(preset, side), raw }
+  const question = forceQuestion(preset, side, locale) ?? preset.ask ?? preset.label
+  return {
+    type: 'import', src: 'shortcut', text: raw, findings: [], unparsed: [],
+    pending: [{ raw, question, options: grades.map((g) => ({ label: gradeLabel(g), patch: presetPatches(preset, side, g) })) }],
+  }
 }

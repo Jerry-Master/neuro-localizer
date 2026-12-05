@@ -4,7 +4,7 @@
 import { SYNDROMES } from '../catalog/catalog'
 import type { Preset, Txt } from '../catalog/types'
 import { t } from '../catalog/values'
-import { presetPatches, presetSides, type PresetSide } from '../model/presets'
+import { forceQuestion, gradeLabel as mrcGradeLabel, presetPatches, presetSides, type PresetSide } from '../model/presets'
 import type { PendingOption } from '../model/types'
 import { stripAccents } from './normalize'
 import type { Finding, Question } from './parser'
@@ -31,7 +31,7 @@ const DENIED_AFTER = /^\s*(?:ausentes?|negativ[oa]s?|normal(?:es)?|no (?:present
 const FILLER_GAP = /^(?:\s|a|la|el|lo|lado|del|de|en|hacia|por|con|y)*$/
 
 const sideLabel = (s: PresetSide): Txt => (s === 'both' ? t('Ambos lados', 'Both sides') : s === 'R' ? t('Derecho', 'Right') : t('Izquierdo', 'Left'))
-const gradeLabel = (g: string): Txt => (/^[0-5]$/.test(g) ? t(`MRC ${g}`, `MRC ${g}`) : { es: ({ partial: 'Parcial', complete: 'Completa', reduced: 'Disminuido', absent: 'Ausente', weak: 'Débil', hypo: 'Hipoestesia', anesthesia: 'Anestesia', present: 'Presente' } as Record<string, string>)[g] ?? g, en: g })
+const gradeLabel = (g: string): Txt => (/^[0-5]/.test(g) ? mrcGradeLabel(g) : { es: ({ partial: 'Parcial', complete: 'Completa', reduced: 'Disminuido', absent: 'Ausente', weak: 'Débil', hypo: 'Hipoestesia', anesthesia: 'Anestesia', present: 'Presente' } as Record<string, string>)[g] ?? g, en: g })
 
 interface Match { start: number; end: number; c: Compiled; flip: boolean; own?: S; side?: S; sideSpan?: [number, number] }
 export interface LexiconResult { findings: Finding[]; pending: Question[]; rest: string }
@@ -52,7 +52,12 @@ export function lexiconPass(raw: string, readsAlready: (full: string, start: num
     for (const { re, flip } of c.res) for (const m of low.matchAll(re)) {
       if (!m[0].length) continue
       // MedBot's generated entries only claim what the rules do not already read («afasia anómica» is a form option).
-      if (c.preset.id.startsWith('mb_') && readsAlready(raw, m.index!, m.index! + m[0].length)) continue
+      const eponym = /^(mb_115|mb_116|mb_117|mb_118|mb_120|wallenberg|one_and_a_half)$/.test(c.preset.id)
+      if (c.preset.id.startsWith('mb_') && !eponym && readsAlready(raw, m.index!, m.index! + m[0].length)) continue
+      // «prueba/diapasón de Weber» is the tuning-fork test, not the midbrain eponym.
+      if (c.preset.id === 'mb_115' && /\b(?:prueba|diapason|lateraliz|centrado|viii)\b/.test(low)) continue
+      // «Paresia del III No/parcial/completa …» already names the field value: leave it to the catalog.
+      if (c.preset.id === 'q_cn3' && /\b(?:no|none|parcial(?:es)?|completa|partial|complete|ausente)\b/.test(low)) continue
       cands.push({ start: m.index!, end: m.index! + m[0].length, c, flip })
       used = true
     }
@@ -105,15 +110,27 @@ export function lexiconPass(raw: string, readsAlready: (full: string, start: num
     const grades = p.grades && p.grades.length > 1 ? p.grades : undefined
     const need = [!m.side && p.sides ? 'side' : '', grades ? 'grade' : ''].filter(Boolean)
     const q = p.ask ?? p.label
-    if (!Object.keys(p.values).length) { pending.push({ raw: text, question: q, options: [] }); continue }
+    if (p.offers?.length) {
+      const offers = p.offers.filter((o) => !m.side || Object.keys(o.values).some((ptr) => ptr.endsWith('/' + m.side) || ptr.includes('/' + m.side + '/')))
+      const list = offers.length ? offers : p.offers
+      if (list.length === 1) Object.entries(list[0].values).forEach(([ptr, v]) => findings.push({ ptr, v, raw: text }))
+      else pending.push({ raw: text, question: q, options: list.map((o) => ({ label: o.label, patch: Object.entries(o.values).map(([ptr, v]) => ({ ptr, v })) })) })
+      continue
+    }
+    if (!Object.keys(p.values).length) continue
     if (!need.length) { presetPatches(p, sidesOpts[0]).forEach((x) => findings.push({ ...x, raw: text })); continue }
     const options: PendingOption[] = sidesOpts.flatMap((sd) => (grades ?? [undefined]).map((g) => {
       const label = [p.sides && !m.side ? sideLabel(sd).es : '', g ? gradeLabel(g).es : ''].filter(Boolean).join(' · ')
       const labelEn = [p.sides && !m.side ? sideLabel(sd).en : '', g ? gradeLabel(g).en : ''].filter(Boolean).join(' · ')
       return { label: { es: label, en: labelEn }, patch: presetPatches(p, sd, g) }
     }))
-    const what = need.length === 2 ? t('¿qué lado y qué grado?', 'which side and grade?') : need[0] === 'side' ? t('¿qué lado?', 'which side?') : t('¿qué grado?', 'which grade?')
-    pending.push({ raw: text, question: t(`${q.es}: ${what.es}`, `${q.en}: ${what.en}`), options })
+    const force = forceQuestion(p, m.side, 'es')
+    const forceEn = forceQuestion(p, m.side, 'en')
+    const what = need[0] === 'side' || need.length === 2 ? t('¿qué lado?', 'which side?') : undefined
+    const question = force && forceEn
+      ? (what ? t(`${force.es}: ${what.es}`, `${forceEn.en}: ${what.en}`) : t(force.es, forceEn.en))
+      : t(`${q.es}: ${need.length === 2 ? '¿qué lado y qué grado?' : need[0] === 'side' ? '¿qué lado?' : '¿qué grado?'}`, `${q.en}: ${need.length === 2 ? 'which side and grade?' : need[0] === 'side' ? 'which side?' : 'which grade?'}`)
+    pending.push({ raw: text, question, options })
   }
   // 4. Remainder: matched phrases, the side words they consumed and the extra conditions are blanked out.
   const chars = raw.split('')

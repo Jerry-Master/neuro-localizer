@@ -1,7 +1,8 @@
 // Catalog-driven rules: every field and option of the form can be dictated, using the labels shown in the UI plus the
 // synonyms below. The hand-written rules in parser.ts keep priority over the clinical shorthand they already know;
 // this layer covers everything else, with the same honesty: unknown side or value → a question, never a guess.
-import { DERMATOMES, DTRS, FIELDS, MUSCLES, NERVE_LABELS, NERVES } from '../catalog/catalog'
+import { DERMATOMES, DTRS, FIELDS, MUSCLES, NERVE_LABELS, NERVES, SYNDROMES } from '../catalog/catalog'
+import { presetPatches } from '../model/presets'
 import type { Field, Txt, Value } from '../catalog/types'
 import { t, VALUE_LABELS } from '../catalog/values'
 import { DIR_LABELS } from '../catalog/values'
@@ -84,7 +85,7 @@ export const NAMES: Record<string, string[]> = {
   '/cranial_nerves/pupils/light_reaction_consensual/{S}': ['consensual', 'reflejo fotomotor consensual'],
   '/cranial_nerves/pupils/accommodation/{S}': ['acomodacion'], '/cranial_nerves/pupils/anisocoria_mm': ['anisocoria'],
   '/cranial_nerves/pupils/anisocoria_greater_in': ['anisocoria mayor'],
-  '/cranial_nerves/eom/cn3_palsy/{S}': ['paresia del tercer par', 'tercer par', 'paresia del iii par', 'iii par', 'paralisis del iii'],
+  '/cranial_nerves/eom/cn3_palsy/{S}': ['paresia del tercer par', 'tercer par', 'paresia del iii par', 'iii par', 'paralisis del iii', 'iii', 'el iii'],
   '/cranial_nerves/eom/cn4_palsy/{S}': ['paresia del cuarto par', 'cuarto par', 'iv par', 'paralisis del iv'],
   '/cranial_nerves/eom/cn6_palsy/{S}': ['paresia del sexto par', 'sexto par', 'vi par', 'paralisis del vi'],
   '/cranial_nerves/eom/ino/{S}': ['oftalmoplejia internuclear'], '/cranial_nerves/eom/gaze_deviation': ['desviacion conjugada', 'desviacion de la mirada', 'mirada desviada'],
@@ -182,7 +183,10 @@ function build(fl: Field): Spec | null {
   }
   const dtr = fl.ptr.match(/^\/reflexes\/deep_tendon\/([a-z_]+)\//)
   if (dtr && OWNED[1].test(fl.ptr)) return null
-  const names = uniq([fl.label.es, fl.label.en, clean(fl.label.es), clean(fl.label.en), ...(NAMES[fl.ptr] ?? []), ...(dtr ? DTR_NAMES[dtr[1]] ?? [] : [])].map(tokens))
+  const rawNames = fl.ptr === '/cranial_nerves/VIII/weber'
+    ? ['weber', 'prueba de weber', 'weber del viii', 'diapason de weber', 'diapason weber', ...(NAMES[fl.ptr] ?? [])]
+    : [fl.label.es, fl.label.en, clean(fl.label.es), clean(fl.label.en), ...(NAMES[fl.ptr] ?? []), ...(dtr ? DTR_NAMES[dtr[1]] ?? [] : [])]
+  const names = uniq(rawNames.map(tokens))
   const opts = (fl.options ?? []) as readonly string[]
   const kind: Spec['kind'] = fl.control === 'bool' ? 'bool' : fl.control === 'number' || fl.control === 'measure' ? 'number'
     : opts.includes('present') && opts.includes('absent') && opts.length === 2 ? 'presence' : fl.dir ? 'dir' : opts.includes('L') && opts.includes('R') ? 'side' : 'choice'
@@ -462,7 +466,30 @@ function stateWords(raw: string, low: string, o: Sink): boolean {
 /** «Alerta» inside a longer clause: recorded, and the rest of the clause is still parsed. */
 export const ALERT = /\b(?:paciente|consciente|vigil)\b.*?\balerta\b|^\s*(?:consciente|vigil)\b/
 
-const SPECIAL = [stateWords, sensoryLevelByModality, sensoryPattern, positiveSymptoms, nerveSensation, reinforced, muscleSigns, extraMuscleStrength]
+function weberOrAnisocoria(raw: string, low: string, o: Sink): boolean {
+  if (/\banisocoria\b/.test(low) && !/\b(?:mayor|mm|luz|oscuridad|igual|light|dark|none|\d)\b/.test(low)) {
+    o.ask(raw, t('Anisocoria: ¿qué pupila es mayor?', 'Anisocoria: which pupil is larger?'), [
+      { label: t('La derecha', 'The right one'), patch: [] },
+      { label: t('La izquierda', 'The left one'), patch: [] },
+    ])
+    return true
+  }
+  if (!/\bweber\b/.test(low)) return false
+  if (/\b(?:prueba|diapason|lateraliz|centrado|viii)\b/.test(low)) return false
+  if (/\bsindrome\b|\bmesencefal/.test(low)) return false
+  if (/\b(?:derech\w*|izquierd\w*|right|left)\b/.test(low)) return false
+  const weber = SYNDROMES.find((x) => x.id === 'mb_115')
+  const wp = (sd: 'R' | 'L') => (weber ? presetPatches(weber, sd, weber.grades?.[0]) : [])
+  o.ask(raw, t('¿Síndrome mesencefálico o prueba del diapasón?', 'Midbrain syndrome or tuning-fork test?'), [
+    { label: t('Síndrome de Weber derecho', 'Right Weber syndrome'), patch: wp('R') },
+    { label: t('Síndrome de Weber izquierdo', 'Left Weber syndrome'), patch: wp('L') },
+    { label: t('Prueba de Weber (diapasón): centrado', 'Weber test (tuning fork): midline'), patch: [{ ptr: '/cranial_nerves/VIII/weber', v: 'midline' }] },
+    { label: t('Prueba de Weber: lateraliza a D', 'Weber test: lateralizes right'), patch: [{ ptr: '/cranial_nerves/VIII/weber', v: 'lateralizes_R' }] },
+    { label: t('Prueba de Weber: lateraliza a I', 'Weber test: lateralizes left'), patch: [{ ptr: '/cranial_nerves/VIII/weber', v: 'lateralizes_L' }] },
+  ])
+  return true
+}
+const SPECIAL = [weberOrAnisocoria, stateWords, sensoryLevelByModality, sensoryPattern, positiveSymptoms, nerveSensation, reinforced, muscleSigns, extraMuscleStrength]
 
 /** Fields only the catalog layer knows about: tried before the hand-written rules. */
 export function specialRules(raw: string, low: string, o: Sink): boolean {

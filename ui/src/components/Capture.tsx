@@ -38,6 +38,7 @@ export function VoiceCapture({ onDone, stt = defaultStt, initialText = '' }: { o
   }
   const stop = () => { session.current?.stop(); session.current = null; setListening(false) }
   return (
+    <>
     <div className="nl-capture">
       <p className="nl-muted">{t('voice.help')}</p>
       {error === 'unsupported' && <p className="nl-notice nl-notice-info" role="status">{t('voice.unsupported')}</p>}
@@ -60,8 +61,11 @@ export function VoiceCapture({ onDone, stt = defaultStt, initialText = '' }: { o
         <span className="nl-field-label">{t('voice.typed')}</span>
         <textarea className="nl-textarea" rows={5} value={text} onChange={(e) => setText(e.target.value)} />
       </label>
-      <button type="button" className="nl-btn nl-btn-primary nl-block" disabled={!text.trim() || listening}
-        onClick={() => { imp('voice', text); onDone() }}>{t('voice.process')}</button>
     </div>
+    <footer className="nl-sheet-foot">
+      <button type="button" className="nl-btn nl-btn-primary nl-grow" disabled={!text.trim() || listening}
+        onClick={() => { imp('voice', text); onDone() }}>{t('voice.process')}</button>
+    </footer>
+    </>
   )
 }

@@ -4,12 +4,13 @@ import { useApp, useT } from '../app/ctx'
 import { ux } from '../i18n/ux'
 import { blockers, softWarnings } from '../model/exam'
 import { pointerLabel, tx } from '../model/format'
-import { countText, sectionSummary, untouchedSections } from '../model/defaults'
+import { sectionSummary, untouchedSections } from '../model/defaults'
+import { sectionStats } from './Section'
 
 /** Final confirmation (03 §6): summary per system + what was not examined. "Localizar" always passes here. */
 export function FinalCheck({ problems, confirmDefaults, setConfirmDefaults }: { problems: string[]; confirmDefaults: boolean; setConfirmDefaults: (v: boolean) => void }) {
-  const { state, l } = useApp()
-  const { t, tn } = useT()
+  const { state, l, openMore } = useApp()
+  const { t } = useT()
   const bl = blockers(state)
   const warn = softWarnings(state)
   const untouched = untouchedSections(state.entries)
@@ -26,12 +27,19 @@ export function FinalCheck({ problems, confirmDefaults, setConfirmDefaults }: { 
       {warn.map((w, i) => <p key={i} className="nl-notice nl-notice-info"><TriangleAlert size={16} aria-hidden="true" />{tx(w, l)}</p>)}
       <h3 className="nl-group-title">{t('final.recorded')}</h3>
       <ul className="nl-final-list">
-        {per.filter((x) => x.n > 0).map(({ s, n, sum }) => (
-          <li key={s.id} className={`nl-final-${sum.status}`}>
-            <span><span className="nl-final-name">{s.title[l]}</span><span className="nl-final-sum">{sum.text}</span></span>
-            <span className="nl-counter">{countText(sum, l) || tn('final.findings', n)}</span>
-          </li>
-        ))}
+        {per.filter((x) => x.n > 0).map(({ s, sum }) => {
+          const st = sectionStats(s, state.entries, openMore)
+          const counter = `${sum.phrases.length ? `${sum.phrases.length}✗ · ` : ''}${st.done}/${st.total}`
+          return (
+            <li key={s.id} className={`nl-final-${sum.status}`}>
+              <span>
+                <span className="nl-final-name">{s.title[l]}</span>
+                {sum.status === 'abnormal' && <span className="nl-final-sum">{sum.text}</span>}
+              </span>
+              <span className="nl-counter">{st.total ? counter : ''}</span>
+            </li>
+          )
+        })}
       </ul>
       {untouched.length > 0 && (
         <div className="nl-confirm-defaults">

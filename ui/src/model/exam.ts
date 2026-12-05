@@ -77,7 +77,7 @@ export function blockers(state: ExamState): Blocker[] {
   const out: Blocker[] = []
   const unconf = Object.values(state.entries).filter((e) => !e.ok).length
   if (unconf) out.push({ kind: 'unconfirmed', text: unconf === 1 ? t('1 pendiente de confirmar', '1 pending confirmation') : t(`${unconf} pendientes de confirmar`, `${unconf} pending confirmation`) })
-  const np = state.pending.length
+  const np = state.pending.filter((p) => p.options.length > 0).length
   if (np) out.push({ kind: 'pending', text: np === 1 ? t('Elige un valor en 1 hallazgo', 'Choose a value in 1 finding') : t(`Elige un valor en ${np} hallazgos`, `Choose a value in ${np} findings`) })
   const keys = Object.keys(state.entries)
   for (const c of COMPOUNDS) {
