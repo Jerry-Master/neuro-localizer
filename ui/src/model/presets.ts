@@ -14,17 +14,37 @@ export const presetSides = (p: Preset): PresetSide[] => (p.sides === 'lrb' ? ['R
  * Patches (pointer, value) that applying `preset` writes for the chosen side(s).
  * '{S}' in a pointer or as a value = the side; '{O}' = the opposite side; '{G}' in a value = `grade` (default: the first grade).
  */
+/** Sentinel: keep non-grade patches and drop every value that still has '{G}'. The exam schema has no ungraded MRC. */
+export const UNGRADED = 'ungraded'
+export const ungradedLabel = t('Débil, sin graduar', 'Weak, ungraded')
+
 export function presetPatches(preset: Preset, side: PresetSide, grade?: string): { ptr: string; v: Value }[] {
-  const g = grade ?? preset.grades?.[0]
+  const skipGrade = grade === UNGRADED
+  const g = skipGrade ? undefined : (grade ?? preset.grades?.[0])
   const fill = (v: Value, sd?: 'R' | 'L'): Value => {
     if (typeof v !== 'string') return v
     const w = v === '{S}' && sd ? sd : v === '{O}' && sd ? opposite(sd) : v
     return g ? w.replace('{G}', g) : w
   }
-  if (!preset.sides) return Object.entries(preset.values).map(([ptr, v]) => ({ ptr, v: fill(v) }))
+  const keep = (v: Value) => !(typeof v === 'string' && v.includes('{G}'))
+  if (!preset.sides) return Object.entries(preset.values).map(([ptr, v]) => ({ ptr, v: fill(v) })).filter((x) => keep(x.v))
   const out = new Map<string, Value>()
-  for (const sd of sides(side)) for (const [ptr, v] of Object.entries(preset.values)) out.set(ptr.replace('{S}', sd).replace('{O}', opposite(sd)), fill(v, sd))
+  for (const sd of sides(side)) for (const [ptr, v] of Object.entries(preset.values)) {
+    const filled = fill(v, sd)
+    if (!keep(filled)) continue
+    out.set(ptr.replace('{S}', sd).replace('{O}', opposite(sd)), filled)
+  }
   return [...out].map(([ptr, v]) => ({ ptr, v }))
+}
+
+/** MRC grade chips plus «Débil, sin graduar» (resolves the question without sending a grade). */
+export function gradeOptions(preset: Preset, side: PresetSide): { label: import('../catalog/types').Txt; patch: { ptr: string; v: Value }[] }[] {
+  const grades = preset.grades ?? []
+  const mrc = grades.filter((g) => /^[0-5]/.test(g))
+  const other = grades.filter((g) => !/^[0-5]/.test(g))
+  const opts = [...mrc, ...other].map((g) => ({ label: gradeLabel(g), patch: presetPatches(preset, side, g) }))
+  if (mrc.length) opts.push({ label: ungradedLabel, patch: presetPatches(preset, side, UNGRADED) })
+  return opts
 }
 
 /** The preset whose values all match the entries for the chosen side(s), if any (the most specific wins). */
@@ -68,13 +88,14 @@ export function forceQuestion(preset: Preset, side?: PresetSide, locale: Locale 
 /** Apply a pattern: if it has several grades, return a pending question with the first grade preselected (no finding is written yet). */
 export function proposePreset(preset: Preset, side: PresetSide, locale: Locale = 'es'):
   { type: 'propose'; patches: { ptr: string; v: Value }[]; raw: string } |
-  { type: 'import'; src: 'shortcut'; text: string; findings: []; pending: { raw: string; question: Txt; options: PendingOption[] }[]; unparsed: [] } {
+  { type: 'import'; src: 'shortcut'; text: string; findings: { ptr: string; v: Value }[]; pending: { raw: string; question: Txt; options: PendingOption[] }[]; unparsed: [] } {
   const raw = preset.label[locale]
   const grades = preset.grades && preset.grades.length > 1 ? preset.grades : undefined
   if (!grades) return { type: 'propose', patches: presetPatches(preset, side), raw }
   const question = forceQuestion(preset, side, locale) ?? preset.ask ?? preset.label
+  const immediate = presetPatches(preset, side, UNGRADED)
   return {
-    type: 'import', src: 'shortcut', text: raw, findings: [], unparsed: [],
-    pending: [{ raw, question, options: grades.map((g) => ({ label: gradeLabel(g), patch: presetPatches(preset, side, g) })) }],
+    type: 'import', src: 'shortcut', text: raw, findings: immediate, unparsed: [],
+    pending: [{ raw, question, options: gradeOptions(preset, side) }],
   }
 }

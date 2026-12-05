@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.4.1",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-amnesic-medial-temporal",
   "engine": {
     "version": "0.6.0",
-    "ruleset_version": "0.8.0"
+    "ruleset_version": "0.9.2"
   },
   "status": "low_confidence",
   "headline": {

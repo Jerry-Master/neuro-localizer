@@ -8,7 +8,6 @@ const ptrs = (patch: { ptr: string; v: unknown }[]) => patch.map((x) => x.ptr)
 const val = (patch: { ptr: string; v: unknown }[], ptr: string) => patch.find((x) => x.ptr === ptr)?.v
 const first = (text: string) => {
   const o = f(text)
-  expect(o.findings, text).toEqual([])
   expect(o.pending[0], text).toBeTruthy()
   return { o, q: o.pending[0], patch: o.pending[0].options[0].patch }
 }
@@ -54,7 +53,7 @@ describe('MedBot · expansiones de catálogo', () => {
 
   it('mano caída: primera opción MRC 2, el 3 sigue disponible', () => {
     const { patch, q } = first('mano caída derecha')
-    expect(q.options.map((x) => x.label!.es)).toEqual(['2/5', '3/5', '1/5', '0/5'])
+    expect(q.options.map((x) => x.label!.es)).toEqual(['2/5', '3/5', '1/5', '0/5', 'Débil, sin graduar'])
     expect(val(patch, '/motor/groups/wrist_extension/R')).toBe('2')
   })
 

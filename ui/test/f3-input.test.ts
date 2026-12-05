@@ -79,6 +79,6 @@ describe('frases clínicas del patrón (SyndromeBody)', () => {
     expect(xs.join(' ')).not.toMatch(/Lado:|Alteración:|Hipoestesia:|Hipo\\b/)
   })
   it('heminegligencia: el valor es el lado, no «Lado: Izquierdo»', () => {
-    expect(phrases('neglect', 'L')).toEqual(['Heminegligencia I'])
+    expect(phrases('neglect', 'L')).toEqual(['Lado ignorado I'])
   })
 })

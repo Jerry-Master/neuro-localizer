@@ -14,9 +14,9 @@ export function optionLabel(fl: Field, v: Value, l: Locale): string {
   return VALUE_LABELS[k]?.[l] ?? k
 }
 
-/** Value as shown in rows and lists: "MRC 4", "1+ · Disminuido", "Flexor". */
+/** Value as shown in rows and lists: "Fuerza 4/5", "1+ · Disminuido", "Flexor". */
 export function valueText(fl: Field, v: Value, l: Locale): string {
-  if (fl.control === 'mrc') return `MRC ${v}`
+  if (fl.control === 'mrc') return l === 'es' ? `Fuerza ${v}/5` : `Strength ${v}/5`
   if (fl.control === 'dtr') return `${v} · ${optionLabel(fl, v, l)}`
   return optionLabel(fl, v, l)
 }

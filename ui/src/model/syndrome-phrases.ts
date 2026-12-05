@@ -1,8 +1,8 @@
 import { lookupLeaf, MODALITY_LABELS } from '../catalog/catalog'
 import type { Locale, Value } from '../catalog/types'
 import { SIDE_SHORT, VALUE_LABELS } from '../catalog/values'
-import { optionLabel } from './format'
-import type { Patch } from './types'
+import { optionLabel, valueState } from './format'
+import type { Entry, Patch } from './types'
 
 const lowerFirst = (s: string) => (/^\p{Lu}\p{Ll}/u.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s)
 
@@ -21,16 +21,19 @@ const SENSORY_ADJ: Record<string, { es: string; en: string }> = {
   hyper: { es: 'aumentada', en: 'increased' },
   normal: { es: 'normal', en: 'normal' },
 }
-const SIDE_LONG: Record<'L' | 'R', { es: string; en: string }> = {
-  L: { es: 'izquierdo', en: 'left' },
-  R: { es: 'derecho', en: 'right' },
+function sideAdj(gender: 'm' | 'f', side: 'L' | 'R', l: Locale): string {
+  if (l === 'en') return side === 'L' ? 'left' : 'right'
+  if (side === 'L') return gender === 'f' ? 'izquierda' : 'izquierdo'
+  return gender === 'f' ? 'derecha' : 'derecho'
 }
+
 
 function sensoryPhrase(kind: string, side: 'L' | 'R' | undefined, modalities: string[], value: string, l: Locale): string {
   const mods = modalities.map((m) => MODALITY_LABELS[m]?.[l]).filter(Boolean).map((x) => lowerFirst(x!))
   const adj = SENSORY_ADJ[value]?.[l] ?? lowerFirst(VALUE_LABELS[value]?.[l] ?? value)
   const where = PATTERN_WHERE[kind]?.[l]
-  const sideW = side ? SIDE_LONG[side][l] : ''
+  const gender: 'm' | 'f' = kind === 'hemibody' || kind === 'saddle' ? 'm' : 'm'
+  const sideW = side ? sideAdj(gender, side, l) : ''
   const sens = l === 'es' ? 'Sensibilidad' : 'Sensation'
   const head = mods.length ? `${sens} ${mods.join(l === 'es' ? ' y ' : ' and ')}` : sens
   if (l === 'es') return where ? `${head} ${adj} en ${where}${sideW ? ` ${sideW}` : ''}` : `${head} ${adj}`
@@ -87,7 +90,7 @@ export function syndromePhrases(patches: Patch[], l: Locale): string[] {
     out.push(l === 'es' ? `Sensibilidad termoalgésica facial ${adj} ${sd}` : `Facial pain and temperature ${adj} ${sd}`)
   }
   if (dorsal.side && dorsal.mods.size) {
-    const sd = SIDE_LONG[dorsal.side][l]
+    const sd = sideAdj('f', dorsal.side, l)
     out.push(l === 'es' ? `Vibración y propiocepción disminuidas en la pierna ${sd}` : `Decreased vibration and proprioception in the ${sd} leg`)
   }
   for (const p of patches) {
@@ -96,4 +99,18 @@ export function syndromePhrases(patches: Patch[], l: Locale): string[] {
     if (s) out.push(s)
   }
   return out
+}
+
+/** Clinical phrases of a section's abnormal entries, grouped like SyndromeBody (modality and side together). */
+export function phrasesFromEntries(entries: Record<string, Entry>, sectionId: string, l: Locale): string[] {
+  const patches = Object.entries(entries).filter(([ptr, e]) => {
+    const hit = lookupLeaf(ptr)
+    if (hit?.ref.section.id !== sectionId) return false
+    return valueState(hit.ref.field, e.v) !== 'normal' && valueState(hit.ref.field, e.v) !== 'unexplored'
+  }).map(([ptr, e]) => ({ ptr, v: e.v as Value }))
+  // Overall modality flags are derived from levels/regions/patterns (reconcile).
+  // If a more specific clinical phrase already exists, skip «Termoalgésica alterada» etc.
+  const hasSpecific = patches.some((x) => !x.ptr.startsWith('/sensory/overall/'))
+  const filtered = hasSpecific ? patches.filter((x) => !x.ptr.startsWith('/sensory/overall/')) : patches
+  return syndromePhrases(filtered, l)
 }

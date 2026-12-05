@@ -1,4 +1,4 @@
-// NeuroLoc engine: normalize → derive signs → localize → discriminators → rank → output (localization schema 0.4.1).
+// NeuroLoc engine: normalize → derive signs → localize → discriminators → rank → output (localization schema 0.4.2).
 // Deterministic: rule order, side order (L, R) and stable sorting fix every tie.
 import { normalize, opp, SIDES, get, mrc, type Side, type Fact } from "./normalize.ts";
 import { PREDICATES, dominantHemisphere, type Ctx, type Sign, type Params } from "./predicates.ts";
@@ -19,9 +19,11 @@ export const evidenceWeight = (exam: any, ptr: string): number => {
   if (ptr.startsWith("/motor/groups/") || ptr.startsWith("/cranial_nerves/XI/")) { const m = mrc(get(exam, ptr)); return m && !m.definite ? 0.5 : 1; }
   return ptr.startsWith("/mental_status/") && get(exam, ptr) === "mild" ? 0.5 : 1;
 };
-export const SCHEMA_VERSION = "0.4.1";
+/** Two specific hypotheses closer than this are a tie: low_confidence, the headline names both, most_likely null (0.4.3 / 0.9.2). */
+const TIE_EPS = 0.10;
+export const SCHEMA_VERSION = "0.4.3";
 export const ENGINE_VERSION = "0.6.0";
-export const RULESET_VERSION = "0.8.0";
+export const RULESET_VERSION = "0.9.2";
 /** Coarse fallback (0.2.2): confidence cap when only coarse hypotheses exist, and fixed weight of a coarse hypothesis appended after specific ones. */
 export const COARSE_CAP = 0.5;
 export const COARSE_APPENDED = 0.05;
@@ -86,23 +88,34 @@ const matches = (globs: string[], p: string) => globs.some((g) => globMatch(g.sp
 
 /** Cord span from sensory levels (first-abnormal segments). STT level → lesion 1–2 segments
  * rostral; posterior-column level → lesion at or rostral; intersection when both (±1). */
-const cordSpan = (ctx: Ctx, dcSides: Side[], sttSides: Side[]): { from: string; to: string } | null => {
+const cordSpan = (ctx: Ctx, dcSides: Side[], sttSides: Side[]): { from: string; to: string; sens: string } | null => {
   const pick = (mods: string[], sides: Side[]) => sides.flatMap((s) => mods.map((m) => ctx.norm.levels[m]?.[s]?.segment)).filter(Boolean)
     .sort((a, b) => segIndex(a!) - segIndex(b!))[0];
   const dc = pick(["vibration", "proprioception"], dcSides), stt = pick(["pain_temp"], sttSides);
   if (stt && dc) {
     const lo = segShift(stt, -2), hi = segIndex(segShift(stt, -1)) < segIndex(dc) ? segShift(stt, -1) : dc;
-    return segIndex(lo) <= segIndex(hi) ? { from: lo, to: hi } : { from: dc, to: dc };
+    return segIndex(lo) <= segIndex(hi) ? { from: lo, to: hi, sens: stt } : { from: dc, to: dc, sens: dc };
   }
-  if (stt) return { from: segShift(stt, -2), to: segShift(stt, -1) };
-  if (dc) return { from: dc, to: dc };
+  // `sens` (0.9.0, MedBot PR #8 S01b): the sensory level itself — the lesion is at that segment or rostral to it.
+  if (stt) return { from: segShift(stt, -2), to: segShift(stt, -1), sens: stt };
+  if (dc) return { from: dc, to: dc, sens: dc };
   const lt = pick(["light_touch"], ["L", "R"]);
-  return lt ? { from: segShift(lt, -1), to: lt } : null;
+  return lt ? { from: segShift(lt, -1), to: lt, sens: lt } : null;
+};
+
+/** Height-open cord span (0.9.0, NeuroQA Brown-Séquard): no sensory level, but legs affected and BOTH arms examined normal and
+ *  free of sensory change → somewhere T1–T12 (above the conus, below the cervical enlargement). Never claims a segment. */
+const F = (n: string, args: any): Cond => ({ fn: n, args } as Cond);
+const openCordSpan = (ctx: Ctx): { from: string; to: string; sens: string } | null => {
+  const armsOk = evalCond({ all: [{ not: F("weakIn", { side: "L", limb: "arm", definite: false }) }, { not: F("weakIn", { side: "R", limb: "arm", definite: false }) },
+    { not: F("sensIs", { side: "L", regions: ["C5", "C6", "C7", "C8", "T1"], is: "abnormal" }) }, { not: F("sensIs", { side: "R", regions: ["C5", "C6", "C7", "C8", "T1"], is: "abnormal" }) }] }, ctx).ok;
+  const legs = evalCond({ any: [F("weakIn", { side: "L", limb: "leg", definite: false }), F("weakIn", { side: "R", limb: "leg", definite: false }), F("sensIs", { side: "L", regions: ["L2", "L3", "L4", "L5", "S1"], is: "abnormal" }), F("sensIs", { side: "R", regions: ["L2", "L3", "L4", "L5", "S1"], is: "abnormal" })] }, ctx).ok;
+  return armsOk && legs ? { from: "T1", to: "T12", sens: "T12" } : null;
 };
 
 interface DiscHit { id: string; weight: number; label: string; findings: string[]; }
 interface Hyp {
-  rule: LocRule; order: number; S?: Side; root?: string; tpl: HypTemplate; lesion: SideCode; span?: { from: string; to: string };
+  rule: LocRule; order: number; S?: Side; root?: string; tpl: HypTemplate; lesion: SideCode; span?: { from: string; to: string; sens?: string };
   explains: string[]; unexplained: string[]; contradicting: string[]; signIds: string[]; cites: string[]; discs: DiscHit[];
   breakdown: { explained: number; unexplained: number; hard: number; incompatible: number; soft: number; discriminators: number };
   fit: number; prior: number; params: Params; ctx: Ctx;
@@ -197,14 +210,14 @@ export const localize = (examIn: any, options: Options = {}): any => {
       const r = evalCond(rule.when, ctx);
       if (!r.ok) return null;
       let tpl: HypTemplate = rule.hyp;
-      for (const v of rule.variants ?? []) if (evalCond(v.when, ctx).ok) { tpl = { ...tpl, ...v.set }; break; }
+      for (const v of rule.variants ?? []) if (evalCond(v.when, ctx).ok) tpl = { ...tpl, ...v.set }; // 0.9.2: ALL matching variants apply, in order (later ones override)
       const lesion: SideCode = tpl.lesionSide === "ipsi" ? S! : tpl.lesionSide === "contra" ? opp(S!) : tpl.lesionSide === "bilateral" ? "bilateral"
         : tpl.lesionSide === "midline" ? "midline" : tpl.lesionSide === "nondominant" ? opp(dom.side) : dom.side;
       if (tpl.lesionSide === "dominant" && S && lesion !== opp(S)) { if (!quiet) warn("CROSSED_APHASIA", {}, r.cites.filter((p) => p.startsWith("/mental_status"))); return null; }
       let span: Hyp["span"];
       if (typeof tpl.span === "object") span = { ...tpl.span };
       if (tpl.span === "root") span = { from: rule.root!, to: rule.root! };
-      if (tpl.span === "hemicord") span = cordSpan(ctx, [S!], [opp(S!)]) ?? undefined;
+      if (tpl.span === "hemicord") span = cordSpan(ctx, [S!], [opp(S!)]) ?? openCordSpan(ctx) ?? undefined;
       if (tpl.span === "transverse") span = cordSpan(ctx, ["L", "R"], ["L", "R"]) ?? undefined;
       if (tpl.span === "params" && typeof r.params.span_from === "string" && typeof r.params.span_to === "string") span = { from: r.params.span_from, to: r.params.span_to };
       if (tpl.span && !span) return null;
@@ -333,7 +346,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
   const tplParams = (h: Hyp): { atlas: Params; label: Params } => {
     const sp: Params = h.span ? { from: segToken(h.span.from), to: segToken(h.span.to) } : {};
     const lat = toAtlasLat(h.lesion);
-    const label: Params = { s: sw[h.lesion], s_f: SIDE_F[locale][h.lesion], s_lado: SIDE_LADO[locale][h.lesion], ...(h.root ? { root: h.root } : {}), ...(h.span ? { range: h.span.from === h.span.to ? h.span.from : `${h.span.from}–${h.span.to}` } : {}),
+    const label: Params = { s: sw[h.lesion], s_f: SIDE_F[locale][h.lesion], s_lado: SIDE_LADO[locale][h.lesion], ...(h.root ? { root: h.root } : {}), ...(h.span ? { range: h.span.from === h.span.to ? h.span.from : `${h.span.from}–${h.span.to}`, sens: h.span.sens ?? h.span.to, from_seg: h.span.from } : {}),
       ...(h.S ? { S: sw[h.S], S_f: SIDE_F[locale][h.S], S_lado: SIDE_LADO[locale][h.S], O: sw[opp(h.S)], O_f: SIDE_F[locale][opp(h.S)] } : {}) };
     return { atlas: { s: lat, o: lat === "l" ? "r" : lat === "r" ? "l" : "m", ...sp, ...(h.root ? { root: h.root.toLowerCase() } : {}) }, label };
   };
@@ -431,10 +444,33 @@ export const localize = (examIn: any, options: Options = {}): any => {
   else if (top && top.unexplained.length) warn("UNEXPLAINED_FINDINGS", { n: top.unexplained.length }, top.unexplained);
   if (top && !specific.length) warn("COARSE_LOCALIZATION_ONLY", {}, top.explains);
   if (!norm.abnormal.length) warn("NO_ABNORMAL_FINDINGS");
-  if (abstain && !mf) { status = "undetermined"; warn("UNDETERMINED", { p: Math.round(c1 * 100), u: Math.round(unknown * 100) }); }
+  // 0.9.0: an «approximate» leading rule (MedBot PR #8: LEMS without facilitation, ocular MG without fatigability) is shown
+  // as approximate (low_confidence), not localized; it still abstains below 0.3.
+  const approxTop = !mf && !!top?.tpl.approximate && specific.length > 0;
+  if (approxTop && c1 >= 0.3) status = "low_confidence";
+  // 0.9.2 (MedBot 0.9.1 §4c): a TIE is not a localization. Two specific hypotheses with c1 − c2 < TIE_EPS (0.10), or c1 < 0.5 with different levels
+  // and a real competitor (c1 < 2·c2, as in DISCRIMINATE's specMode), → low_confidence; the headline names them all; most_likely null.
+  const spec2 = kept.map((k, i) => ({ k, i })).filter((x) => !x.k.coarse);
+  let tieIdx: number[] = [];
+  if (!mf && spec2.length >= 2 && (status === "localized" || status === "low_confidence") && !(abstain && !approxTop)) {
+    const [a, b] = [spec2[0], spec2[1]], d = a.k.c - b.k.c;
+    if (d < TIE_EPS) tieIdx = spec2.slice(0, 3).filter((x) => a.k.c - x.k.c < TIE_EPS).map((x) => x.i);
+    else if (a.k.c < 0.5 && a.k.h.tpl.level !== b.k.h.tpl.level && a.k.c < 2 * b.k.c) tieIdx = [a.i, b.i];
+    if (tieIdx.length > 1 && status === "localized") status = "low_confidence";
+  }
+  // Tied hypotheses are candidates for the 3D view, none of them «lesion».
+  if (tieIdx.length > 1) { const ids = new Set(tieIdx.map((i) => `h${i + 1}`)); for (const r of [...regions, ...spans]) if (ids.has(r.hypothesis) && r.role === "lesion") r.role = "candidate"; }
+  if (approxTop && c1 >= 0.3) { /* status already set */ }
+  else if (abstain && !mf) { status = "undetermined"; warn("UNDETERMINED", { p: Math.round(c1 * 100), u: Math.round(unknown * 100) }); }
+  // 0.9.0 MedBot PR #8 (AUT-001 d): any Horner → rule out carotid dissection if acute with neck/face pain.
+  const horn = signs.filter((x) => x.code === "SIGN.HORNER");
+  if (horn.length) warn("HORNER_CAROTID_DISSECTION", {}, uniq(horn.flatMap((x) => x.cites)));
 
   // ---- suggested exams (h1 only; pointers not present in input)
-  const suggested: any[] = (top?.tpl.suggest ?? []).filter((x) => get(exam, x.pointer) === undefined).map((x) => ({ pointer: x.pointer, reason: x[locale] }));
+  const topS = top?.rule.forEach === "side" ? top.S : undefined;
+  const suggested: any[] = (top?.tpl.suggest ?? []).map((x) => ({ ...x, pointer: subSide(x.pointer, topS) }))
+    .filter((x) => (x.always || get(exam, x.pointer) === undefined) && (!x.with || kept.slice(1).some((k) => x.with!.includes(k.h.rule.id) && k.c >= 0.25)))
+    .map((x) => ({ pointer: x.pointer, reason: x[locale] }));
   // 0.4.1 DISCRIMINATE («evidencia adicional», discriminate.ts): uncertain result → unexamined findings that separate the
   // differential. Candidates are ONLY findings that the competing rules themselves reference (trigger, contradictions,
   // discriminators, suggest, root muscles/reflexes; never the mere «explains» list, never the catch-all), so a suggestion is
@@ -447,11 +483,13 @@ export const localize = (examIn: any, options: Options = {}): any => {
   const comp = ids.filter((k) => !k.coarse && k.h.rule.id !== CATCH_ALL).slice(0, DISC_COMPETE);
   const boundOf = (h: { rule: LocRule; S?: Side }) => (h.rule.forEach !== "side" ? undefined : h.S);
   const specMode = !mf && comp.length >= 2 && (comp[0].c < 2 * comp[1].c || status === "undetermined");
-  const coarseMode = !mf && !specific.length && norm.abnormal.length > 0;
+  const coarseMode = !mf && (!specific.length || (approxTop && status === "low_confidence")) && norm.abnormal.length > 0;
   if (specMode || coarseMode) {
     // the differential: (rule, template, bound side, hypothesis id if it fired)
     let diff: { rule: LocRule; tpl: HypTemplate; S?: Side; id?: string }[];
     if (specMode) diff = comp.map((k) => ({ rule: k.h.rule, tpl: k.h.tpl, S: boundOf(k.h), id: k.id }));
+    // approximate leader: its own differential (fired specific rules) says which unexamined finding would confirm it
+    else if (specific.length) diff = comp.map((k) => ({ rule: k.h.rule, tpl: k.h.tpl, S: boundOf(k.h), id: k.id }));
     else {
       const ab = norm.abnormal.map((f) => f.pointer);
       const near: { rule: LocRule; tpl: HypTemplate; S?: Side; n: number; order: number }[] = [];
@@ -541,6 +579,20 @@ export const localize = (examIn: any, options: Options = {}): any => {
       structure: render(h.tpl.structure[locale], tplParams(h).label), weight: Math.exp((key(h) - kk) / TEMP) }));
     summary = ladder(lh, locale, Math.exp((NULL_KEY - kk) / TEMP));
     if (mf) summary.lesions = mf.members.length;
+    // 0.9.0: an approximate (low_confidence) leader never gets the «seguro» rung (NeuroQA: «seguro» 99 % for a leg monoparesis).
+    if (approxTop && status === "low_confidence") summary.confident = null;
+    // 0.9.2: the structure rung of a CAPPED leader never claims more than its cap (MedBot 0.9.1: «seguro 0.99» next to a 0.80 cap): clamp it and re-pick the confident rung.
+    if (!mf && !approxTop && top && top.tpl.cap !== undefined && top.tpl.cap < RANK_RULE.maxConfidence) {
+      const st = summary.ladder.find((x: any) => x.scope === "structure");
+      if (st && st.probability > top.tpl.cap) { st.probability = top.tpl.cap; summary.confident = [...summary.ladder].reverse().find((x: any) => x.probability >= CONFIDENT) ?? null; }
+    }
+    // 0.9.2 tie: no single «most likely»; a confident rung that fixes a side/structure the tied hypotheses disagree on is dropped (keeps the shared system).
+    if (tieIdx.length > 1) {
+      summary.most_likely = null;
+      const sides = new Set(tieIdx.map((i) => kept[i].h.lesion));
+      const c = summary.confident;
+      if (c && (sides.size > 1 || tieIdx.some((i) => kept[i].h.tpl.level !== kept[tieIdx[0]].h.tpl.level)) && c.scope !== "system") summary.confident = (summary.ladder ?? []).find((x: any) => x.scope === "system" && x.probability >= CONFIDENT) ?? null;
+    }
     // 0.6.0: abstaining, but a characteristic pattern fixes system + side → say so (height open) instead of «no sé».
     if (status === "undetermined" && !mf) {
       const fr = top?.tpl.frame ? ladder(lh, locale, 0).ladder.find((x: any) => x.scope === "system_side") : null;
@@ -556,9 +608,15 @@ export const localize = (examIn: any, options: Options = {}): any => {
   const view = status === "insufficient_data" ? "insufficient" : status === "multifocal" ? "multifocal"
     : status === "undetermined" || status === "no_rule_matched" ? (summary?.indeterminate === "height" ? "undetermined_height" : "undetermined")
     : status === "low_confidence" ? "approximate" : "localized";
-  const headline = { view, label: view === "localized" || view === "approximate" ? hypotheses[0]?.structure.short_label ?? null
+  // 0.4.3/0.9.2: a TIE (see tieIdx above) must not pick one: label = «A o B» and headline.alternatives = the tied short labels.
+  const tied: string[] = [];
+  if ((view === "localized" || view === "approximate") && tieIdx.length > 1) for (const i of tieIdx) { const lb = hypotheses[i]?.structure?.short_label as string | undefined; if (lb && !tied.includes(lb)) tied.push(lb); }
+  const lcFirst = (t: string) => (/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
+  const tieLabel = tied.length > 1 ? tied.map((t, i) => (i ? lcFirst(t) : t)).reduce((a, b, i, arr) => (i === 0 ? b : `${a}${i === arr.length - 1 ? (locale === "es" ? " o " : " or ") : ", "}${b}`), "") : null;
+  const headline: any = { view, label: view === "localized" || view === "approximate" ? tieLabel ?? hypotheses[0]?.structure.short_label ?? null
     : view === "multifocal" ? hypotheses.slice(0, nLesions).map((h: any) => h.structure.short_label).join(" + ")
-    : view === "undetermined_height" ? summary?.frame?.label ?? null : null };
+    : view === "undetermined_height" ? summary?.frame?.label ?? null : null,
+    ...(tied.length > 1 ? { alternatives: tied } : {}) };
   const registry_version = options.registry?.registry_version ?? DEFAULT_REGISTRY_VERSION;
   const h1 = kept[0];
   const camera = h1 && h1.h.tpl.camera.focus ? { focus: render(h1.h.tpl.camera.focus, tplParams(h1.h).atlas), view: render(h1.h.tpl.camera.view, tplParams(h1.h).atlas) } : undefined;

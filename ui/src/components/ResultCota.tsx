@@ -3,7 +3,7 @@
 import { Check, ChevronDown, GitBranch, Minus, X } from 'lucide-react'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useApp, useT } from '../app/ctx'
-import { against, discriminators, hypothesisTitle, reasoningSplit, renderStep, scaleOf, structureName, suggestions, territoryName } from '../result/present'
+import { against, discriminators, headlineAlternatives, hypothesisTitle, reasoningSplit, renderStep, scaleOf, structureName, suggestions, territoryName } from '../result/present'
 import { pointerLabel } from '../model/format'
 import { runEngine } from '../engine/run'
 import { DecisionGraph } from './DecisionGraph'
@@ -24,13 +24,16 @@ const pctText = (h: any) => (pct(h) < 1 ? '<1' : String(pct(h)))
 /** Headline, location and the lettered evidence sentence. */
 export function CotaHead({ h, out, label }: { h: any; out: any; label?: string }) {
   const { l } = useT()
-  const terr = territoryName(h, l)
-  const pro = evidenceOf(h, l).slice(0, 4)
+  const alts = headlineAlternatives(out)
+  const tie = alts.length >= 2 && !out?.summary?.most_likely
+  const terr = !tie ? territoryName(h, l) : undefined
+  const pro = !tie ? evidenceOf(h, l).slice(0, 4) : []
+  const title = label ?? (tie ? alts.join(l === 'es' ? ' o ' : ' or ') : (out?.summary?.most_likely || out?.summary?.confident ? hypothesisTitle(h, l) : undefined))
   return (
     <>
       <div className="nl-result-head">
-        <h2 id="res-title" className="nl-result-title">{label ?? hypothesisTitle(h, l)}</h2>
-        <p className="nl-result-loc">{structureName(h, l)}{terr ? ` · ${terr}` : ''}{label ? ` · ${pctText(h)} %` : ''}</p>
+        <h2 id="res-title" className="nl-result-title">{title}</h2>
+        {!tie && <p className="nl-result-loc">{structureName(h, l)}{terr ? ` · ${terr}` : ''}{label ? ` · ${pctText(h)} %` : ''}</p>}
       </div>
       {pro.length > 0 && (
         <p className="nl-evsent">

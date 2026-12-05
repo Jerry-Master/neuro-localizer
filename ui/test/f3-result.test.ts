@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { ENGINE_VERSION, RULESET_VERSION, SCHEMA_VERSION } from '../../algo/src/index.ts'
 import { initialState } from '../src/model/defaults'
 import { serialize } from '../src/model/exam'
 import { reducer } from '../src/model/store'
@@ -16,7 +17,7 @@ const run = (...acts: any[]) => { let st = initialState(); for (const a of acts)
 describe('resultado: el título no contradice al estado del motor', () => {
   it('«undetermined» (Babinski aislado): no hay titular localizado; el grafo no marca ninguna hipótesis como principal', () => {
     const { out, exam } = run({ type: 'set', ptr: '/reflexes/plantar/R/response', v: 'extensor' })
-    expect(out.schema_version).toBe('0.4.1')
+    expect(out.schema_version).toBe(SCHEMA_VERSION)
     expect(out.status).toBe('undetermined')
     expect(out.headline?.view).toBe('undetermined')
     expect(out.headline?.label).toBeFalsy()
@@ -96,12 +97,12 @@ describe('headline del motor 0.4.1 (tolerante)', () => {
 describe('contrato 0.4.1 e ids de DISCRIMINATE', () => {
   it('la compatibilidad se lee de schema_version, no de engine.version ni ruleset_version', () => {
     const { out } = run({ type: 'set', ptr: '/reflexes/plantar/R/response', v: 'extensor' })
-    expect(contractVersion(out)).toBe('0.4.1')
-    expect(out.engine.version).toBe('0.6.0')
-    expect(out.engine.ruleset_version).toBe('0.8.0')
+    expect(contractVersion(out)).toBe(SCHEMA_VERSION)
+    expect(out.engine.version).toBe(ENGINE_VERSION)
+    expect(out.engine.ruleset_version).toBe(RULESET_VERSION)
     const lied = { ...out, engine: { version: '9.9.9', ruleset_version: '9.9.9' } }
     expect(present(lied).headline).toBe(present(out).headline)
-    expect(contractVersion(lied)).toBe('0.4.1')
+    expect(contractVersion(lied)).toBe(SCHEMA_VERSION)
   })
   it('if_normal e if_abnormal (h1, h2…) se resuelven a short_label; el id no sale y el reason es el fallback', () => {
     const hyps = [
@@ -121,6 +122,7 @@ describe('contrato 0.4.1 e ids de DISCRIMINATE', () => {
     expect(d[1].reason).toBe('Solo reason')
     const vis = [d[0].ifNormal, d[0].ifAbnormal, d[0].reason, d[1].reason, d[1].ifNormal, d[1].ifAbnormal].filter(Boolean).join(' ')
     expect(vis).not.toMatch(/\bh[0-9]+\b/)
-    expect(vis).not.toMatch(/0\.6\.0|0\.8\.0/)
+    expect(vis).not.toContain(ENGINE_VERSION)
+    expect(vis).not.toContain(RULESET_VERSION)
   })
 })

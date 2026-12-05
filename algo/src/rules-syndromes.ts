@@ -104,11 +104,20 @@ export const SYNDROME_RULES: LocRule[] = [
       syndrome: { code: "SYN.ACA", es: "Síndrome de la arteria cerebral anterior", en: "Anterior cerebral artery syndrome" },
       territory: vt("terr.aca.{s}.main", "ACA {s_f}", "{s} ACA"),
       explains: [...hemi("S").filter((p) => !p.includes("lower_face")), "/reflexes/frontal_release/**", "/mental_status/**", "/sphincters/bladder", "/sensory/**/{S}"],
-      contradicts: [{ when: { val: "/cranial_nerves/II/visual_fields/pattern", in: HEMIANOPIA }, kind: "incompatible" }, { when: { val: "/cranial_nerves/VII/lower_face/{S}", in: ["weak"] }, kind: "soft" }],
+      contradicts: [{ when: { val: "/cranial_nerves/II/visual_fields/pattern", in: HEMIANOPIA }, kind: "incompatible" }, { when: { val: "/cranial_nerves/VII/lower_face/{S}", in: ["weak"] }, kind: "soft" },
+        // 0.9.2 (MedBot 0.9.1 §3): pain/temperature loss on the side OPPOSITE to the paresis cannot come from the hemisphere contralateral to the paresis → crossed pattern = hemicord.
+        { when: { any: [abn("/sensory/regions/pain_temp/**/{O}"), fn("bodyPain", { side: "O" })] }, kind: "hard" }],
       discriminators: [{ id: "DSC-FRONTAL_RELEASE", weight: 1 }],
       highlight: [{ atlas_id: "ctx.{s}.paracentral", role: "lesion" }, { atlas_id: "ctx.{s}.superiorfrontal", role: "lesion" }, { atlas_id: "terr.aca.{s}.main", role: "territory" },
         { atlas_id: "wm.{s}.corona_radiata", role: "pathway", order: 1 }, { atlas_id: "wm.{s}.internal_capsule_posterior_limb", role: "pathway", order: 2 }],
-      camera: { focus: "ctx.{s}.paracentral", view: "medial_{s}" }, layers: ["cortex", "vessels"] }),
+      camera: { focus: "ctx.{s}.paracentral", view: "medial_{s}" }, layers: ["cortex", "vessels"],
+      suggest: [{ pointer: "/sensory/regions/proprioception/L4/{S}", always: true, with: ["LOC-SC-008"], es: "Propiocepción y vibración por dermatomas en la pierna débil: pérdida ipsilateral = hemimédula (Brown-Séquard); normal o cortical = corteza.", en: "Proprioception and vibration by dermatome on the weak leg: ipsilateral loss = hemicord (Brown-Séquard); normal or cortical = cortex." },
+        { pointer: "/sensory/regions/pain_temp/L4/{O}", always: true, with: ["LOC-SC-008"], es: "Dolor y temperatura por niveles en el lado opuesto a la pierna débil: pérdida contralateral = hemimédula; una pérdida disociada (sin tacto) la apoya.", en: "Pain/temperature by level on the side opposite the weak leg: contralateral loss = hemicord; dissociated loss (touch spared) supports it." }] },
+    // 0.9.0 (NeuroQA Brown-Séquard shortcut): an ISOLATED crural monoparesis with UMN signs (no frontal release, mental status,
+    // sphincter, cortical or any sensory finding) cannot separate paracentral cortex from an ipsilateral thoracic hemicord (LOC-SC-006)
+    // → approximate, capped 0.55 (two-way differential; DISCRIMINATE asks for the sensation that decides).
+    [{ when: { all: [sign("SIGN.MONOPARESIS_LEG"), { not: abn("/sensory/**", "/reflexes/frontal_release/**", "/mental_status/**", "/cranial_nerves/**", "/speech/**", "/coordination/**") }] }, // 0.9.2: incontinence alone does not lift the cap (MedBot 0.9.1 §3)
+      set: { cap: 0.55, approximate: true } }]),
 
   // ------------------------------------------------------------ brainstem (S = side of the cranial nerve = lesion side)
   L("LOC-BS-011", "side", { all: [{ val: "/cranial_nerves/eom/cn3_palsy/{S}", in: ["partial", "complete"] }, weakAny("O")] },
@@ -293,10 +302,15 @@ export const SYNDROME_RULES: LocRule[] = [
       explains: ["/motor/**", "/reflexes/deep_tendon/**", "/sensory/**", "/cranial_nerves/VII/**", "/cranial_nerves/IX_X/**", "/gait/**", "/coordination/*/*"],
       contradicts: [{ when: fn("level", { modalities: ["pain_temp", "light_touch"] }), kind: "incompatible" }, { when: sign("SIGN.SPHINCTER_DYSFUNCTION", "any"), kind: "soft" }],
       // 0.7.0 MedBot batch-03 P0 #7/#8 (pending): normal sensation and bilateral facial weakness with ptosis argue for NMJ/muscle.
-      discriminators: [{ id: "DSC-PROXIMAL_WEAK", weight: 1 }, { id: "DSC-SENSORY_LEVEL", weight: -2 }, { id: "DSC-SENSORY_ALL_NORMAL", weight: -1.5 }],
+      discriminators: [{ id: "DSC-PROXIMAL_WEAK", weight: 1 }, { id: "DSC-SENSORY_LEVEL", weight: -2 }, { id: "DSC-SENSORY_ALL_NORMAL", weight: -0.5 }], // MedBot PR #8 #10: −1.5 → −0.5 (pure motor GBS, MMN)
       highlight: [...BILAT("pns.brachial.{x}.plexus"), ...BILAT("pns.lumbosacral.{x}.plexus"), { atlas_id: "pns.m.cauda_equina", role: "lesion" }, ...BILAT("cn.7.{x}.nerve").map((h) => ({ ...h, when: abn("/cranial_nerves/VII/**") }))],
       camera: { focus: "pns.m.cauda_equina", view: "posterior" }, layers: ["peripheral_nerves"],
-      suggest: [{ pointer: "/cranial_nerves/IX_X", es: "Deglución, tos y función respiratoria: riesgo de insuficiencia respiratoria.", en: "Swallowing, cough and respiratory function: risk of respiratory failure." }] }),
+      suggest: [{ pointer: "/cranial_nerves/IX_X", es: "Deglución, tos y función respiratoria: riesgo de insuficiencia respiratoria.", en: "Swallowing, cough and respiratory function: risk of respiratory failure." },
+        { pointer: "/cranial_nerves/eom/vertical_gaze_palsy", always: true, with: ["LOC-BS-040"], es: "Con parálisis horizontal bilateral y tetraparesia flácida: explorar los movimientos oculares verticales y el parpadeo; conservados = enclaustramiento (protuberancia ventral) frente a afectación de raíces y nervios periféricos.", en: "With bilateral horizontal gaze palsy and flaccid tetraparesis: examine vertical eye movements and blinking; spared = locked-in syndrome (ventral pons) rather than polyradiculoneuropathy." },
+        { pointer: "/reflexes/deep_tendon", always: true, with: ["LOC-NMJ-002", "LOC-PNP-002"], es: "Reexplorar reflejos y fuerza tras 10 s de contracción máxima: la facilitación (aumento) orienta a Lambert-Eaton frente a Guillain-Barré motor.", en: "Re-examine reflexes and strength after 10 s of maximal contraction: facilitation (increase) points to Lambert-Eaton rather than motor Guillain-Barré." }]
+    },
+    // MedBot 0.9.0 BS-040/PNP-002: with bilateral horizontal gaze palsy (pontine sign) the polyradiculoneuropathy is capped 0.6 so the locked-in stays in the differential.
+    [{ when: { val: "/cranial_nerves/eom/horizontal_gaze_palsy", in: ["bilateral"] }, set: { cap: 0.6 } }]),
 
   L("LOC-NMJ-001", "none", abn("/fatigability/**"),
     "Debilidad fatigable (ptosis, diplopía, bulbar o de miembros) con pupilas, sensibilidad y reflejos normales: unión neuromuscular (patrón de miastenia gravis).",

@@ -46,14 +46,15 @@ export function SearchBox({ onPick }: { onPick: (h: Hit) => void }) {
 export function SyndromeBody({ preset, onApply }: { preset: Preset; onApply: (side: PresetSide) => void }) {
   const { l } = useApp()
   const opts = presetSides(preset)
-  const [side, setSide] = useState<PresetSide>('R')
+  const defaultSide: PresetSide = (preset.id === 'neglect' || preset.id === 'q_neglect') ? 'L' : 'R'
+  const [side, setSide] = useState<PresetSide>(defaultSide)
   const patches = presetPatches(preset, side)
   return (
     <div className="nl-syndrome">
       {preset.help && <p>{preset.help[l]}</p>}
       {opts.length > 0 && (
         <div className="nl-syndrome-side">
-          <span className="nl-field-label">{ux(preset.id === 'hemiparesis' ? 'syndrome.sideDeficit' : 'syndrome.side', l)}</span>
+          <span className="nl-field-label">{ux(preset.id === 'neglect' || preset.id === 'q_neglect' ? 'syndrome.sideIgnored' : preset.id === 'hemiparesis' ? 'syndrome.sideDeficit' : 'syndrome.side', l)}</span>
           <SidePicker value={side} onChange={setSide} options={opts} />
         </div>
       )}

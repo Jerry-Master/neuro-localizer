@@ -7,6 +7,7 @@ import { last, parent } from './pointer'
 import type { Entry, ExamState, Pending, Patch, Source } from './types'
 import { emptyState } from './types'
 import { defaultEntry, defaultPatches, initialState, isDefaultSection, reconcile, sectionOf, withReplace } from './defaults'
+import { ungradedLabel } from './presets'
 
 export type Action =
   | { type: 'set'; ptr: string; v: Value; src?: Source }
@@ -71,6 +72,24 @@ function applyPatches(state: ExamState, patches: Patch[], src: Source, ok: boole
   return { ...state, entries: prune(entries), pending }
 }
 
+
+/** Grade fields held in a pending question must not travel as the default MRC 5: leave them unexplored until a grade is chosen. */
+function omitDefaultGrades(state: ExamState): ExamState {
+  const entries = { ...state.entries }
+  let changed = false
+  for (const p of state.pending) {
+    const ungraded = p.options.find((o) => o.label?.es === ungradedLabel.es)
+    if (!ungraded) continue
+    const keep = new Set(ungraded.patch.map((x) => x.ptr))
+    const ptrs = new Set(p.options.flatMap((o) => o.patch.map((x) => x.ptr)))
+    for (const ptr of ptrs) {
+      if (keep.has(ptr)) continue
+      if (entries[ptr]?.src === 'default') { delete entries[ptr]; changed = true }
+    }
+  }
+  return changed ? { ...state, entries: prune(reconcile(entries)) } : state
+}
+
 export function reducer(state: ExamState, a: Action): ExamState {
   switch (a.type) {
     case 'set': {
@@ -111,7 +130,7 @@ export function reducer(state: ExamState, a: Action): ExamState {
       let s: ExamState = { ...state, sources: [...state.sources, { src: a.src, text: a.text }], unparsed: [...state.unparsed, ...a.unparsed.map((text) => ({ src: a.src, text }))] }
       for (const fi of a.findings) s = applyPatches(s, [{ ptr: fi.ptr, v: fi.v }], a.src, false, fi.raw)
       s = { ...s, pending: [...s.pending, ...a.pending.map((p) => ({ ...p, id: nextId(), src: a.src }))] }
-      return s
+      return omitDefaultGrades(s)
     }
     case 'resolve': {
       const p = state.pending.find((x) => x.id === a.id); if (!p) return state

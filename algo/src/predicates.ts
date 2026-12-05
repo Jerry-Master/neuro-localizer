@@ -58,6 +58,22 @@ const umn = (ctx: Ctx, a: any): Res => {
   return NO;
 };
 
+/** 0.9.2 (MedBot 0.9.1): ANY pyramidal sign on either side, with or without paresis: extensor plantar, spasticity, sustained clonus, Hoffmann,
+ * Chaddock/Oppenheim/Gordon, or DTR ≥ 3+ asymmetric (≥1 grade above the other side, or 4+). */
+const anyPyramidal = (ctx: Ctx): Res => {
+  const c: string[] = [];
+  for (const s of ["L", "R"] as Side[]) {
+    const o = opp(s);
+    if (plantar(ctx, s) === "extensor") c.push(`/reflexes/plantar/${s}`);
+    for (const l of ["upper_limb", "lower_limb"]) if (get(ctx.exam, `/motor/tone/${l}/${s}`) === "spastic") c.push(`/motor/tone/${l}/${s}`);
+    for (const k of ["ankle", "patellar"]) if ((get(ctx.exam, `/reflexes/clonus/${k}/${s}`) as any)?.state === "sustained") c.push(`/reflexes/clonus/${k}/${s}`);
+    if (get(ctx.exam, `/reflexes/pyramidal_signs/hoffmann/${s}`) === "present") c.push(`/reflexes/pyramidal_signs/hoffmann/${s}`);
+    for (const alt of ["chaddock", "oppenheim", "gordon"]) if (get(ctx.exam, `/reflexes/pyramidal_signs/${alt}/${s}`) === "present") c.push(`/reflexes/pyramidal_signs/${alt}/${s}`);
+    for (const r of Object.keys(DTR)) { const v = dtrRank(get(ctx.exam, `/reflexes/deep_tendon/${r}/${s}`)), w = dtrRank(get(ctx.exam, `/reflexes/deep_tendon/${r}/${o}`)); if (v >= 3 && ((w >= 0 && v - w >= 1) || v >= 4)) c.push(`/reflexes/deep_tendon/${r}/${s}`); }
+  }
+  return c.length ? yes(c) : NO;
+};
+
 /** SIGN.NO_UMN_SIGNS: weakness on side, plantar examined and not extensor, no UMN pattern. */
 const noUmn = (ctx: Ctx, a: any): Res => {
   const s = side(ctx, a?.side);
@@ -129,6 +145,14 @@ const monoLeg = (ctx: Ctx, a: any): Res => {
   const checks = [examined(ctx, ARM, s), examined(ctx, ARM, o), examined(ctx, LEG, o)];
   if (!wl.length || checks.some((x) => !x.length) || weakList(ctx, ARM, s).length || weakList(ctx, ARM, o).length || weakList(ctx, LEG, o).length) return NO;
   return yes([...wl.map((g) => P(g, s)), P(checks[0][0], s), P(checks[1][0], o), P(checks[2][0], o)]);
+};
+
+/** DRV-MOT-006 (0.9.2): weakness of ONE arm and no weakness in the other arm or either leg (limbs not examined are not counted). */
+const monoArm = (ctx: Ctx, a: any): Res => {
+  const s = side(ctx, a?.side), o = opp(s);
+  const wa = weakList(ctx, ARM.filter((g) => g !== "scapular_protraction"), s); // serratus alone (long thoracic) is not an arm monoparesis
+  if (!wa.length || weakList(ctx, ARM, o).length || weakList(ctx, LEG, s).length || weakList(ctx, LEG, o).length) return NO;
+  return yes(wa.map((g) => P(g, s)));
 };
 
 const aphasia = (ctx: Ctx): Res => {
@@ -245,6 +269,8 @@ const bodyPain = (ctx: Ctx, s: Side): string[] => {
   }
   return out;
 };
+/** 0.9.0: contralateral/ipsilateral body pain-temperature pattern (hemibody / crossed, no face) on side S. */
+const bodyPainFn = (ctx: Ctx, a: any): Res => { const b = bodyPain(ctx, side(ctx, a?.side)); return b.length ? yes(b) : NO; };
 /** DRV-SEN-005 (corrected): face IPSILATERAL to lesion (side S) + body contralateral (O). */
 const crossed = (ctx: Ctx, a: any): Res => {
   const s = side(ctx, a?.side);
@@ -386,7 +412,7 @@ const legNormal = (ctx: Ctx, a: any): Res => {
 const weakIn = (ctx: Ctx, a: any): Res => {
   const s = side(ctx, a?.side);
   const groups: string[] = a.groups ?? (a.limb === "arm" ? ARM : a.limb === "leg" ? LEG : [...ARM, ...LEG]);
-  const w = weakList(ctx, groups, s, a.definite ?? true);
+  const w = weakList(ctx, groups, s, a.definite ?? true, a.maxBase ?? 5);
   return w.length >= (a.min ?? 1) ? yes(w.map((g) => P(g, s))) : NO;
 };
 /** Flaccid limb pattern (hypotonia or areflexia) with weakness: spinal/cerebral shock. */
@@ -667,8 +693,8 @@ const alsPattern = (ctx: Ctx): Res => {
 
 export const PREDICATES: Record<string, (ctx: Ctx, args: any) => Res> = {
   bilatUmn, armsGtLegs, centralSpan, areflexia, proximalSym, distalSensoryBilateral, rigidity, alsPattern,
-  umn, noUmn, lmn, noPyramidal, hemiparesis, monoLeg, aphasia, gaze, gazeRel, neglect, horner, bulbar,
-  ataxia, midlineAtaxia, level, dissocStt, dissocDc, crossed, sameSideHemi, hemicord, myotome, dermatome,
+  umn, noUmn, lmn, noPyramidal, anyPyramidal, hemiparesis, monoLeg, monoArm, aphasia, gaze, gazeRel, neglect, horner, bulbar,
+  ataxia, midlineAtaxia, bodyPain: bodyPainFn, level, dissocStt, dissocDc, crossed, sameSideHemi, hemicord, myotome, dermatome,
   multiNerve, mainRootWeak, rootListedWeak, multiNerveThisRoot, mainRootSpared, rootReflexNormal, peroneal, deepPeroneal, territoryLoss,
   legNormal, weakIn, flaccid, mus, musBetter, dtrIs, sensIs, sensoryDeficit, legSymmetry, saddle, sphincter,
   polyradicular, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,

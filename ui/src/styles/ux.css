@@ -189,7 +189,7 @@
 /* The fixed bar never covers content: bottom room = the bar's real height (+ safe area is inside it) and the same room when scrolling to a field. */
 .nl-main-mobile { padding-bottom: calc(max(var(--nl-actionbar-h), var(--nl-actionbar-real, 0px)) + var(--nl-space-6, 32px)); }
 html { scroll-padding-bottom: calc(max(var(--nl-actionbar-h), var(--nl-actionbar-real, 0px)) + var(--nl-space-4, 16px)); scroll-padding-top: calc(var(--nl-header-h) + var(--nl-safe-top) + var(--nl-space-3, 12px)); }
-.nl-sheet-body { padding-bottom: calc(var(--nl-space-4) + var(--nl-safe-bottom)); }
+.nl-sheet-body { min-height: 0; padding-bottom: calc(var(--nl-space-4) + var(--nl-safe-bottom)); }
 /* Every tappable control is at least 44 px */
 .nl-dict-examples { display: flex; flex-wrap: wrap; gap: var(--nl-space-2); margin: var(--nl-space-3) 0; }
 .nl-dict-examples p { flex: 1 0 100%; margin: 0; }
@@ -202,6 +202,16 @@ html { scroll-padding-bottom: calc(max(var(--nl-actionbar-h), var(--nl-actionbar
 .nl-capture .nl-textarea { max-height: 8.5rem; }
 .nl-search-input::-webkit-search-cancel-button { display: none; }
 .nl-origin { font-size: 13px; }
-.nl-toast { top: calc(var(--nl-header-h) + var(--nl-safe-top) + var(--nl-space-3)); bottom: auto; }
+.nl-sheet-body > .nl-sheet-foot { position: sticky; bottom: 0; margin-top: auto; background: var(--nl-surface); }
+.nl-toast { top: calc(var(--nl-header-h) + var(--nl-safe-top) + 120px); bottom: auto; z-index: 20; }
 .nl-review-foot { display: flex; flex-direction: column; align-items: stretch; gap: var(--nl-space-2); width: 100%; }
 .nl-review-foot .nl-btn { width: 100%; white-space: nowrap; justify-content: center; }
+
+
+/* Cota confirm (replaces window.confirm): above sheets, 44 px actions, Esc via the component. */
+.nl-confirm-wrap { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: var(--nl-space-4); }
+.nl-confirm { position: relative; z-index: 1; width: min(28rem, 100%); background: var(--nl-surface); color: var(--nl-text); padding: var(--nl-space-5); box-shadow: var(--nl-shadow, 0 8px 28px rgba(0,0,0,.18)); }
+.nl-confirm h2 { margin: 0 0 var(--nl-space-3); font: 700 1.15rem var(--nl-font-display, inherit); }
+.nl-confirm p { margin: 0 0 var(--nl-space-4); }
+.nl-confirm-actions { display: flex; gap: var(--nl-space-3); justify-content: flex-end; flex-wrap: wrap; }
+.nl-confirm-actions .nl-btn { min-height: var(--nl-hit); min-width: var(--nl-hit); }

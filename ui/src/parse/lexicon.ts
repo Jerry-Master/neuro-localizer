@@ -4,7 +4,7 @@
 import { SYNDROMES } from '../catalog/catalog'
 import type { Preset, Txt } from '../catalog/types'
 import { t } from '../catalog/values'
-import { forceQuestion, gradeLabel as mrcGradeLabel, presetPatches, presetSides, type PresetSide } from '../model/presets'
+import { forceQuestion, gradeLabel as mrcGradeLabel, gradeOptions, presetPatches, presetSides, UNGRADED, ungradedLabel, type PresetSide } from '../model/presets'
 import type { PendingOption } from '../model/types'
 import { stripAccents } from './normalize'
 import type { Finding, Question } from './parser'
@@ -119,11 +119,26 @@ export function lexiconPass(raw: string, readsAlready: (full: string, start: num
     }
     if (!Object.keys(p.values).length) continue
     if (!need.length) { presetPatches(p, sidesOpts[0]).forEach((x) => findings.push({ ...x, raw: text })); continue }
-    const options: PendingOption[] = sidesOpts.flatMap((sd) => (grades ?? [undefined]).map((g) => {
-      const label = [p.sides && !m.side ? sideLabel(sd).es : '', g ? gradeLabel(g).es : ''].filter(Boolean).join(' · ')
-      const labelEn = [p.sides && !m.side ? sideLabel(sd).en : '', g ? gradeLabel(g).en : ''].filter(Boolean).join(' · ')
-      return { label: { es: label, en: labelEn }, patch: presetPatches(p, sd, g) }
-    }))
+    if (grades && m.side) {
+      presetPatches(p, m.side, UNGRADED).forEach((x) => findings.push({ ...x, raw: text }))
+      const force = forceQuestion(p, m.side, 'es')
+      const forceEn = forceQuestion(p, m.side, 'en')
+      const question = force && forceEn ? t(force.es, forceEn.en) : t(`${q.es}: ¿qué grado?`, `${q.en}: which grade?`)
+      pending.push({ raw: text, question, options: gradeOptions(p, m.side) })
+      continue
+    }
+    const options: PendingOption[] = sidesOpts.flatMap((sd) => {
+      const base = (grades ?? [undefined]).map((g) => {
+        const label = [p.sides && !m.side ? sideLabel(sd).es : '', g ? gradeLabel(g).es : ''].filter(Boolean).join(' · ')
+        const labelEn = [p.sides && !m.side ? sideLabel(sd).en : '', g ? gradeLabel(g).en : ''].filter(Boolean).join(' · ')
+        return { label: { es: label, en: labelEn }, patch: presetPatches(p, sd, g) }
+      })
+      if (grades?.some((g) => /^[0-5]/.test(g))) {
+        const sl = sideLabel(sd)
+        base.push({ label: { es: `${sl.es} · ${ungradedLabel.es}`, en: `${sl.en} · ${ungradedLabel.en}` }, patch: presetPatches(p, sd, UNGRADED) })
+      }
+      return base
+    })
     const force = forceQuestion(p, m.side, 'es')
     const forceEn = forceQuestion(p, m.side, 'en')
     const what = need[0] === 'side' || need.length === 2 ? t('¿qué lado?', 'which side?') : undefined

@@ -160,7 +160,7 @@ export const CASES = [
    exp:{ level:['cranial_nerve'], side:'L', atlas:/cn\.6\.l/ }, expTxt:'VI par izquierdo' },
  { id:'B16_horner_R', grp:'tronco', name:'Horner derecho aislado (miosis, ptosis parcial, anisocoria mayor en oscuridad)', src:'horner',
    patch:{ cranial_nerves:{ pupils:{ size: LR('miotic','normal'), light_reaction: LR('brisk','brisk'), anisocoria_greater_in:'dark' }, eyelids:{ ptosis: LR('partial','none') } } },
-   exp:{ level:['autonomic','sympathetic','brainstem','cranial_nerve','spinal_cord','peripheral_nerve','cns_unspecified'], side:'R', atlas:/sympath|horner|oculosympathetic/ }, expTxt:'Vía oculosimpática derecha (1.ª, 2.ª o 3.ª neurona)' },
+   exp:{ level:['autonomic'], side:'R', atlas:/./ }, expTxt:'Vía oculosimpática derecha (1.ª, 2.ª o 3.ª neurona)' },
  { id:'B17_bell_R', grp:'tronco', name:'Parálisis facial periférica derecha (Bell) con hiperacusia y disgeusia', src:'facial',
    patch:{ cranial_nerves:{ VII:{ ...face('R','weak','weak','weak'), taste_anterior: LR('reduced','normal'), hyperacusis: LR('present','absent') } } },
    exp:{ level:['cranial_nerve'], side:'R', atlas:/cn\.7\.r/ }, expTxt:'VII par derecho (canal facial, proximal a la cuerda del tímpano)' },
@@ -173,7 +173,7 @@ export const CASES = [
    exp:{ level:['spinal_cord'], side:'bilateral', atlas:/sc\.t[4-6]/ }, expTxt:'Médula torácica T6 (transección completa); la lesión está en el nivel o 1–2 segmentos por encima' },
  { id:'S01b_transeccion_shock', grp:'médula', name:'Sección medular T6 en fase de shock (flácida, arrefléxica)', src:'sci',
    patch:{ motor:{ groups:{ ...set(LEG,'both','0'), ...set(ARM,'both','5') }, tone:{ lower_limb: LR('reduced','reduced') } }, reflexes:{ deep_tendon:{ patellar: LR('0','0'), achilles: LR('0','0'), biceps: LR('2+','2+') }, plantar:{ R:{response:'mute'}, L:{response:'mute'} } }, sensory:{ ...sens(['pain_temp','light_touch','vibration','proprioception']), level:{ pain_temp: LR('T6','T6'), light_touch: LR('T6','T6') }, level_convention:'first_abnormal' }, sphincters:{ bladder:'retention', anal_tone:'absent' } },
-   exp:{ level:['spinal_cord'], side:'bilateral', atlas:/sc\.t[56]/ }, expTxt:'Médula T6 (shock medular: arreflexia transitoria)' },
+   exp:{ level:['spinal_cord'], side:'bilateral', atlas:/^sc\.(c[1-8]|t[1-6])\./ }, expTxt:'Médula a nivel T6 o por encima (shock medular: arreflexia transitoria)' }, // criterion updated by MedBot, medical-review.md «Revisión médica MedBot · PR #8» (was /sc\.t[56]/)
  { id:'S02_brown_sequard_R_T10', grp:'médula', name:'Brown-Séquard derecho T10', src:'bsq',
    patch:{ motor:{ groups:{ ...set(LEG,'R','2'), ...set(ARM,'both','5') } }, reflexes:{ deep_tendon:{ patellar: LR('4+','2+'), achilles: LR('3+','2+') }, plantar:{ R:{response:'extensor'}, L:{response:'flexor'} } }, sensory:{ ...sens(['pain_temp','vibration','proprioception']), level:{ pain_temp:{ L:'T12' }, vibration:{ R:'T10' }, proprioception:{ R:'T10' } }, level_convention:'first_abnormal' } },
    exp:{ level:['spinal_cord'], side:'R', atlas:/sc\.t1[0-2]?\.r|hemicord/ }, expTxt:'Hemimédula derecha T10' },

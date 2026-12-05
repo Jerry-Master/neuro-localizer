@@ -30,6 +30,7 @@ const palsy = (n: 3 | 6): Cond => ({ val: `/cranial_nerves/eom/cn${n}_palsy/{S}`
 /** fatigable findings point to the neuromuscular junction, not to one nerve */
 const NOT_FATIGABLE: Hyp["contradicts"] = [{ when: fn("abn", { items: [{ g: "/fatigability/**" }] }), kind: "incompatible" }];
 
+const XI_WEAK = ["0", "1", "2", "2+", "3-", "3", "3+", "4-", "4", "4+", "5-"]; // MedBot 0.9.0: both sides weak = myopathic/NMJ/ALS pattern, not «two XI»
 export const CN_TABLE: CranialRow[] = [
   { id: "LOC-CN-003", n: 3, part: "nerve", prior: 0.5, when: palsy(3), review: REV,
     text: ["Paresia del III par {S_lado} aislada: nervio oculomotor {s} (en su trayecto o en el seno cavernoso). Con pupila afectada, la compresión (aneurisma de comunicante posterior) obliga a neuroimagen vascular urgente.",
@@ -75,6 +76,14 @@ export const CN_TABLE: CranialRow[] = [
     nuclei: [{ atlas_id: "bs.midbrain.m.trochlear_decussation", role: "pathway", order: 1 }], view: "posterior",
     suggest: [{ pointer: "/cranial_nerves/eom/skew_deviation", es: "Cover test alterno e inclinación cefálica (Bielschowsky, 3 pasos de Parks): la desviación oblicua (skew) apunta a tronco/cerebelo, no al IV.", en: "Alternate cover test and head tilt (Bielschowsky, Parks 3-step): skew deviation points to brainstem/cerebellum, not CN IV." },
       { pointer: "/cranial_nerves/eom/cn3_palsy", es: "III par y pupilas: descartan una lesión mesencefálica o del seno cavernoso más amplia.", en: "CN III and pupils: exclude a broader midbrain or cavernous sinus lesion." }] },
+  // 0.9.0 (MedBot PR #8 PR19: winging from trapezius weakness = XI, not long thoracic). Pending MedBot.
+  { id: "LOC-CN-011", n: 11, part: "nerve", prior: 1, review: "0.9.0 MedBot PR #8 PR19 (pending MedBot/neurologist review)",
+    when: { all: [{ any: [fn("anyVal", { pointers: ["/cranial_nerves/XI/trapezius/{S}"], in: ["0", "1", "2", "2+", "3-", "3", "3+", "4-", "4", "4+", "5-"] }), fn("anyVal", { pointers: ["/cranial_nerves/XI/scm/{S}"], in: ["0", "1", "2", "2+", "3-", "3", "3+", "4-", "4", "4+", "5-"] })] }, { not: sign("SIGN.UMN_PATTERN") }] },
+    text: ["Trapecio y/o esternocleidomastoideo débiles {S_lado} (escápula alada lateral si hay trapecio): nervio accesorio (XI) {s}; (la lesión iatrogénica del triángulo posterior del cuello es una causa posible).",
+      "{S} weak trapezius and/or sternocleidomastoid (lateral winging with trapezius): {s} accessory nerve (XI); (iatrogenic posterior-triangle neck injury is a possible cause)."],
+    label: ["Nervio accesorio (XI) {s}", "{s} accessory nerve (XI)"], syndrome: ["SYN.CN11_PALSY", "Paresia del XI par", "Accessory nerve palsy"],
+    explains: ["/cranial_nerves/XI/**/{S}", "/motor/scapular_winging/{S}", "/motor/groups/shoulder_abduction/{S}"], contradicts: [...NOT_FATIGABLE, { when: { all: [{ any: [{ val: "/cranial_nerves/XI/trapezius/L", in: XI_WEAK }, { val: "/cranial_nerves/XI/scm/L", in: XI_WEAK }] }, { any: [{ val: "/cranial_nerves/XI/trapezius/R", in: XI_WEAK }, { val: "/cranial_nerves/XI/scm/R", in: XI_WEAK }] }] }, kind: "soft" }], view: "posterior",
+    suggest: [{ pointer: "/cranial_nerves/XI/scm", es: "Esternocleidomastoideo: débil = lesión proximal del XI (antes de la rama al ECM).", en: "Sternocleidomastoid: weak = proximal XI lesion (before the SCM branch)." }] },
 ];
 const BY_ID = new Map(CN_TABLE.map((r) => [r.id, cranialRule(r)]));
 export const CN = (id: string): LocRule => { const r = BY_ID.get(id); if (!r) throw new Error(`CN family: no row ${id}`); return r; };

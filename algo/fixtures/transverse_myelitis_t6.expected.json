@@ -1,15 +1,15 @@
 {
-  "schema_version": "0.4.1",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-transverse-myelitis-t6",
   "engine": {
     "version": "0.6.0",
-    "ruleset_version": "0.8.0"
+    "ruleset_version": "0.9.2"
   },
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Médula T4–T5"
+    "label": "Médula a nivel T6 o por encima, transversa"
   },
   "derived_signs": [
     {
@@ -62,8 +62,8 @@
       "side": "bilateral",
       "structure": {
         "atlas_id": "sc.t4.m.cord",
-        "label": "Médula T4–T5 (transversa)",
-        "short_label": "Médula T4–T5"
+        "label": "Médula a nivel T6 o por encima, transversa (con frecuencia T4–T6)",
+        "short_label": "Médula a nivel T6 o por encima, transversa"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -460,7 +460,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Médula T4–T5 (transversa)"
+        "label": "Médula a nivel T6 o por encima, transversa (con frecuencia T4–T6)"
       },
       {
         "atlas_id": "pns.m.cauda_equina",
@@ -514,7 +514,7 @@
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Médula T4–T5 (transversa)",
+      "label": "Médula a nivel T6 o por encima, transversa (con frecuencia T4–T6)",
       "probability": 0.99
     },
     "most_likely": null,
@@ -552,7 +552,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Médula T4–T5 (transversa)",
+        "label": "Médula a nivel T6 o por encima, transversa (con frecuencia T4–T6)",
         "probability": 0.99
       }
     ]

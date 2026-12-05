@@ -4,7 +4,7 @@ import type { LesionType } from '../../../viewer3d/src/viewer/types'
 import { useApp, useT } from '../app/ctx'
 import { abnormalCount, hasDefaults, pendingItems } from '../model/defaults'
 import type { Key } from '../i18n/strings'
-import { against, discriminators, headlineTitle, hypothesisTitle, isCoarse, notices, present, reasoningSplit, scaleOf, structureName, suggestions, territoryName, unexplainedPhrases } from '../result/present'
+import { against, discriminators, headlineAlternatives, headlineTitle, hypothesisTitle, isCoarse, notices, present, reasoningSplit, scaleOf, structureName, suggestions, territoryName, unexplainedPhrases } from '../result/present'
 import { SECTIONS } from '../catalog/catalog'
 import { ux } from '../i18n/ux'
 import { ExploreThis, Ladder, Multifocal } from './ResultV3'
@@ -126,7 +126,7 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
         <ExploreThis exam={exam} out={out} onExamine={onExamine} lead={ux('undetermined.next', l)} />
       )}
       <Ladder out={out} />
-      {!multi && <Doubts out={out} others={p.undetermined ? [h, ...p.others] : p.others} exam={exam} onExamine={onExamine} title={p.undetermined ? ux('undetermined.closest', l) : undefined} />}
+      {!multi && <Doubts out={out} others={(p.undetermined || (headlineAlternatives(out).length >= 2 && !out?.summary?.most_likely)) ? [h, ...p.others].filter(Boolean) : p.others} exam={exam} onExamine={onExamine} title={p.undetermined ? ux('undetermined.closest', l) : (headlineAlternatives(out).length >= 2 && !out?.summary?.most_likely ? (l === 'es' ? 'Candidatas' : 'Candidates') : undefined)} />}
       {!multi && !p.undetermined && <Questions h={h} others={p.others} out={out} />}
       <div className="nl-result-actions">
         {!multi && <MatrixToggle hyps={[h, ...p.others]} />}

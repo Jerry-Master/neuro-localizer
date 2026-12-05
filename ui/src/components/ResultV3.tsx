@@ -46,7 +46,7 @@ export function Ladder({ out }: { out: any }) {
   return (
     <section className="nl-ladder" aria-labelledby="nl-ladder-title">
       <h3 id="nl-ladder-title">{ux('ladder.title', l)}</h3>
-      {!s.confident && <p className="nl-small">{ux('ladder.none', l)}</p>}
+      {!s.confident && <p className="nl-small">{ux('ladder.noStep', l)}</p>}
       <ol>
         {s.ladder.filter((st: any, i: number, xs: any[]) => !(xs[i + 1] && Math.round(xs[i + 1].probability * 100) === Math.round(st.probability * 100) && !(s.confident && st.label === s.confident.label)))
           .map((st: any, i: number) => {

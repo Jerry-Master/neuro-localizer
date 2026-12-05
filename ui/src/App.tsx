@@ -15,7 +15,7 @@ import { VoiceCapture } from './components/Capture'
 import { Logo } from './components/Logo'
 import { FinalCheck } from './components/FinalCheck'
 import { NATURES, ResultCard } from './components/Result'
-import { mapHighlight } from './result/highlight'
+import { viewerPayload } from './result/highlight'
 import { present } from './result/present'
 import { ReviewBody, ReviewFooter, reviewCounts } from './components/Review'
 import { SearchBox, SyndromeBody } from './components/Search'
@@ -25,6 +25,7 @@ import type { Preset } from './catalog/types'
 import { SectionView } from './components/Section'
 import { MiniMap, SectionGrid } from './components/SectionGrid'
 import { Sheet } from './components/Sheet'
+import { ConfirmDialog } from './components/ConfirmDialog'
 import { ViewerPanel } from './components/Viewer'
 
 type Panel = null | 'voice' | 'review' | 'final' | 'examples' | 'syndrome'
@@ -86,6 +87,8 @@ export function App() {
   const { unconf } = reviewCounts(state.entries, state.pending.length)
   const toReview = unconf + state.pending.length
   const blocked = blockers(state).length > 0
+  const canLocalize = nFindings > 0 || state.pending.length > 0
+  const [confirmAsk, setConfirmAsk] = useState<null | { kind: 'new' } | { kind: 'example'; id: string }>(null)
 
   // Demo hooks for screenshots / examples: ?example=<case>&review=<text>
   useEffect(() => {
@@ -101,7 +104,7 @@ export function App() {
   const localize = async () => {
     setEngineError(false); setProblems([])
     let exam: any
-    try { exam = serialize(state, { locale: l, confirmDefaults }) } catch { setPanel('final'); return }
+    try { exam = serialize(state, { locale: l, confirmDefaults, allowOpen: true }) } catch { setPanel('final'); return }
     const v = validateExam(exam, l)
     if (!v.ok) { console.error('[NeuroUI] validación', v.raw); setProblems(v.problems); setPanel('final'); return }
     setBusy(true)
@@ -125,7 +128,7 @@ export function App() {
   const lesionType = NATURES.find((n) => n.id === nature)?.viewer
   // The engine abstains («No puedo localizar con seguridad»): the viewer must not paint a candidate as if it were the result.
   const viewerOut = useMemo(() => (result && /^undetermined/.test(present(result).headline) ? { ...result, hypotheses: [], highlight: undefined } : result), [result])
-  const payload = useMemo(() => mapHighlight(viewerOut?.highlight, viewerOut?.hypotheses), [viewerOut])
+  const payload = useMemo(() => viewerPayload(result), [result])
   const reviewSubtitle = trn('review.subtitle', toReview, l, { pending: state.pending.length })
 
   const header = (
@@ -144,7 +147,7 @@ export function App() {
             <span className="nl-menu-pop nl-menu-right" role="menu">
               <button type="button" role="menuitem" onClick={() => { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('nl-theme', r.dataset.theme) } catch { /* ignore */ } setMenu(false) }}>{l === 'es' ? 'Tema claro / oscuro' : 'Light / dark theme'}</button>
               <a role="menuitem" className="nl-menu-link" href="./revision.html">{ux('review.link', l)}</a>
-              <button type="button" role="menuitem" onClick={() => { if (!nFindings || confirm(t('app.newExamConfirm'))) { dispatch({ type: 'reset' }); setConfirmDefaults(false); setResult(null); setMobileResult(false); setResView(false) } setMenu(false) }}>{t('app.newExam')}</button>
+              <button type="button" role="menuitem" onClick={() => { setMenu(false); if (!nFindings) { dispatch({ type: 'reset' }); setConfirmDefaults(false); setResult(null); setMobileResult(false); setResView(false) } else setConfirmAsk({ kind: 'new' }) }}>{t('app.newExam')}</button>
             </span>
           )}
         </span>
@@ -211,7 +214,7 @@ export function App() {
   }} /> : <p className="nl-empty">{t('copy.empty.result')}</p>
 
   const localizeBtn = (
-    <button type="button" className="nl-btn nl-btn-primary nl-localize" disabled={busy || nFindings === 0} onClick={() => setPanel('final')}
+    <button type="button" className="nl-btn nl-btn-primary nl-localize" disabled={busy || !canLocalize} onClick={() => setPanel('final')}
       aria-label={nAbnormal > 0 ? `${t('common.action.localize')}, ${ux('bar.badgeAria', l, { count: nAbnormal })}` : undefined}>
       {busy ? t('copy.loading.localize') : t('common.action.localize')}
       {!busy && nAbnormal > 0 && <span className="nl-localize-count" aria-hidden="true">{nAbnormal}</span>}
@@ -289,7 +292,7 @@ export function App() {
                   {g.items.map((e) => (
                     <li key={e.id}>
                       <button type="button" className="nl-example" data-example={e.id} onClick={async () => {
-                        if (nAbnormal > 0 && !confirm(ux('examples.replace', l))) return
+                        if (nAbnormal > 0) { setConfirmAsk({ kind: 'example', id: e.id }); return }
                         dispatch({ type: 'load', exam: await e.load() }); setResult(null); setMobileResult(false); setResView(false); setOpen(''); setPanel(null)
                       }}>
                         <BookOpen size={20} aria-hidden="true" /><span>{e.name![l]}</span>
@@ -317,6 +320,23 @@ export function App() {
           </Sheet>
         )}
         <button id="nl-localize-direct" type="button" hidden onClick={localize} />
+        {confirmAsk && (
+          <ConfirmDialog
+            title={confirmAsk.kind === 'new' ? t('app.newExam') : ux('examples.title', l)}
+            message={confirmAsk.kind === 'new' ? t('app.newExamConfirm') : ux('examples.replace', l)}
+            onClose={() => setConfirmAsk(null)}
+            onConfirm={async () => {
+              const ask = confirmAsk
+              setConfirmAsk(null)
+              if (ask.kind === 'new') {
+                dispatch({ type: 'reset' }); setConfirmDefaults(false); setResult(null); setMobileResult(false); setResView(false)
+              } else {
+                const e = EXAMPLES.find((x) => x.id === ask.id)
+                if (e) { dispatch({ type: 'load', exam: await e.load() }); setResult(null); setMobileResult(false); setResView(false); setOpen(''); setPanel(null) }
+              }
+            }}
+          />
+        )}
         {toastMsg && <div className="nl-toast" role="status">{toastMsg}</div>}
       </div>
     </Ctx.Provider>

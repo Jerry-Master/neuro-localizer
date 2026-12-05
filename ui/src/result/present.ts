@@ -40,6 +40,7 @@ const ES: Record<string, Tpl> = {
     : `Hemiparesia ${adj(p.side, 'f', l)} de predominio braquial: el brazo está más afectado que la pierna (fuerza distal media: brazo ${p.arm_mean}, pierna ${p.leg_mean}).`,
   'drv.mot.003': (p, l) => `Hemiparesia ${adj(p.side, 'f', l)} de predominio crural: la pierna está más afectada que el brazo${p.leg_mean !== undefined ? ` (fuerza distal media: pierna ${p.leg_mean}, brazo ${p.arm_mean})` : ''}.`,
   'drv.mot.004': (p, l) => `Monoparesia crural ${adj(p.side, 'f', l)}, con los brazos y la otra pierna normales.`,
+  'drv.mot.006': (p, l) => `Monoparesia braquial ${adj(p.side, 'f', l)}: un solo brazo débil, sin debilidad en el otro brazo ni en las piernas.`,
   'drv.mot.005': (p, l) => `Hemiparesia ${adj(p.side, 'f', l)} proporcionada: cara, brazo y pierna afectados de forma parecida.`,
   'drv.sen.001': (p) => `Nivel sensitivo en ${p.level}: primer segmento alterado con los inferiores también alterados. El segmento medular no coincide con la vértebra.`,
   'drv.sen.004': () => 'Hipoestesia termoalgésica con vibración y posición normales: disociación espinotalámica.',
@@ -75,6 +76,7 @@ const EN: Record<string, Tpl> = {
   'drv.mot.002': (p, l) => `${p.face ? 'Faciobrachial hemiparesis' : 'Arm-predominant hemiparesis'} on the ${lado(p.side, l)} (mean distal strength: arm ${p.arm_mean}, leg ${p.leg_mean}).`,
   'drv.mot.003': (p, l) => `Leg-predominant hemiparesis on the ${lado(p.side, l)}.`,
   'drv.mot.004': (p, l) => `Crural monoparesis on the ${lado(p.side, l)}, with normal arms and other leg.`,
+  'drv.mot.006': (p, l) => `Arm monoparesis on the ${lado(p.side, l)}: one arm weak, other arm and both legs not weak.`,
   'drv.mot.005': (p, l) => `Proportionate hemiparesis on the ${lado(p.side, l)}: face, arm and leg similarly affected.`,
   'drv.sen.001': (p) => `Sensory level at ${p.level}: first altered segment with the lower ones also altered. The cord segment does not match the vertebra.`,
   'drv.sen.004': () => 'Pain and temperature loss with normal vibration and position: spinothalamic dissociation.',
@@ -229,6 +231,7 @@ const WARN: Record<string, { es: string; en: string }> = {
   SENSORY_ATAXIA_NOT_EXCLUDED: { es: 'Ataxia con propiocepción y vibración no exploradas: no se descarta una ataxia sensitiva.', en: 'Ataxia with proprioception and vibration not examined: sensory ataxia is not excluded.' },
   MULTIFOCAL_OR_UNEXPLAINED: { es: 'La posibilidad principal deja {n} hallazgos sin explicar: valora una afectación multifocal o difusa.', en: 'The leading possibility leaves {n} findings unexplained: consider multifocal or diffuse involvement.' },
   // UNDETERMINED and HEIGHT_UNDETERMINED are shown by the result head itself (UndeterminedHead), not repeated as a notice
+  HORNER_CAROTID_DISSECTION: { es: 'Síndrome de Horner: si es agudo o se acompaña de dolor cervical, facial o cefalea, hay que descartar una disección carotídea (urgente).', en: 'Horner syndrome: if acute or with neck, face or head pain, carotid dissection must be ruled out (urgent).' },
   MENINGEAL_SIGNS: { es: 'Signos meníngeos: sugieren irritación meníngea (infección o hemorragia subaracnoidea), no una lesión focal; requiere valoración urgente.', en: 'Meningeal signs: suggest meningeal irritation (infection or subarachnoid haemorrhage), not a focal lesion; needs urgent assessment.' },
   NEGLECT_IN_DOMINANT_HEMISPHERE: { es: 'Negligencia con el hemisferio contralateral dominante para el lenguaje: posible, aunque infrecuente.', en: 'Neglect with a language-dominant contralateral hemisphere: possible but uncommon.' },
 }
@@ -259,9 +262,17 @@ export function engineHeadline(out: any): { view: Headline; label?: string } | u
  * (a language change re-runs localize()). Only located views get a title from it; an abstention keeps its fixed sentence and
  * never names a structure (undetermined_height: the label is the system + side frame, shown below the title).
  */
+/** 0.4.3: a tie ships headline.alternatives (≥2) and summary.most_likely is null. Never take the title from hypotheses[0]. */
+export function headlineAlternatives(out: any): string[] {
+  const a = out?.headline?.alternatives
+  return Array.isArray(a) ? a.filter((x: unknown): x is string => typeof x === 'string' && !!x.trim()) : []
+}
+
 export function headlineTitle(out: any, view: Headline, ux: (k: 'headline.approx' | 'headline.multi', p?: Record<string, number>) => string): string | undefined {
-  const lab = out?.headline?.label
-  if (typeof lab !== 'string' || !lab.trim()) return undefined
+  const alts = headlineAlternatives(out)
+  const raw = typeof out?.headline?.label === 'string' ? out.headline.label.trim() : ''
+  const lab = raw || (alts.length >= 2 ? alts.join(' o ') : '')
+  if (!lab) return undefined
   if (view === 'localized') return lab
   if (view === 'approximate') return ux('headline.approx') + lab
   if (view === 'multifocal') return ux('headline.multi', { n: out?.multifocal?.lesions?.length ?? lab.split(' + ').length }) + lab
@@ -368,3 +379,11 @@ export function discriminators(h: any, l: Locale): { pro: string[]; con: string[
   return { pro: ds.filter((d) => d.weight > 0).map(lab).filter(Boolean), con: ds.filter((d) => d.weight < 0).map(lab).filter(Boolean) }
 }
 
+
+
+/** 0.4.2: summary.confident may be null when the top hypothesis is capped. Treat as no safe ladder step. */
+export function confidentStep(out: any): { label: string; probability: number; scope?: string } | null {
+  const c = out?.summary?.confident
+  if (!c || typeof c !== 'object' || typeof c.label !== 'string') return null
+  return c
+}

@@ -281,7 +281,7 @@ const facial: Rule = (s, si, o) => {
   const kinds: ('central' | 'periph')[] = generic ? ['central', 'periph'] : [central ? 'central' : 'periph']
   const labelOf = (kind: 'central' | 'periph') => kind === 'central' ? t('Tercio inferior débil; frente y cierre ocular normales', 'Lower face weak; forehead and eye closure normal') : t('Frente, cierre ocular y tercio inferior débiles', 'Forehead, eye closure and lower face weak')
   const opts = kinds.flatMap((kind) => (sides ? [sides] : [['R'], ['L']] as Side[][]).map((ss) => ({ label: t(`${labelOf(kind).es} (${sideTxt(ss).es})`, `${labelOf(kind).en} (${sideTxt(ss).en})`), patch: ss.flatMap((sd) => mk(sd, kind)) })))
-  o.ask(s.raw, t('Parálisis facial: confirma qué componentes están afectados', 'Facial palsy: confirm which components are affected'), opts, meanings('PFP / PFC'))
+  o.ask(s.raw, t('Parálisis facial: confirma qué componentes están afectados', 'Facial palsy: confirm which components are affected'), opts, 'Indica si se mueve la frente, si cierra el ojo y si se mueve la boca.')
   return true
 }
 
@@ -340,22 +340,22 @@ const strength: Rule = (s, si, o) => {
   const limbIds = si.limb === 'upper' ? UPPER_DEFAULT : si.limb === 'lower' ? LOWER_DEFAULT : undefined
   if (plegia && !g) {
     if (limbIds && si.sides) {
-      o.ask(s.raw, t('Plejía: ¿registrar MRC 0 en los grupos visibles del miembro?', 'Plegia: record MRC 0 for the visible muscle groups of the limb?'),
-        [{ label: t(`MRC 0 en ${si.limb === 'upper' ? 'miembro superior' : 'miembro inferior'} (${sideTxt(si.sides).es})`, `MRC 0 in ${si.limb} limb (${sideTxt(si.sides).en})`), patch: si.sides.flatMap((sd) => limbIds.map((id) => ({ ptr: `/motor/groups/${id}/${sd}`, v: '0' }))) }])
-    } else o.ask(s.raw, t('Plejía: indica los grupos musculares en el formulario (MRC 0)', 'Plegia: record the muscle groups in the form (MRC 0)'), [], meanings('Paresia / plejía'))
+      o.ask(s.raw, t('Plejía: ¿registrar fuerza 0/5 en los grupos visibles del miembro?', 'Plegia: record strength 0/5 for the visible muscle groups of the limb?'),
+        [{ label: t(`Fuerza 0/5 en ${si.limb === 'upper' ? 'miembro superior' : 'miembro inferior'} (${sideTxt(si.sides).es})`, `Strength 0/5 in ${si.limb} limb (${sideTxt(si.sides).en})`), patch: si.sides.flatMap((sd) => limbIds.map((id) => ({ ptr: `/motor/groups/${id}/${sd}`, v: '0' }))) }])
+    } else o.ask(s.raw, t('Plejía: indica los grupos musculares en el formulario (fuerza 0/5)', 'Plegia: record the muscle groups in the form (strength 0/5)'), [], meanings('Paresia / plejía'))
     return true
   }
   if (!g) {
     if (paresis) {
       const side = si.sides ? ` (${sideTxt(si.sides).es})` : ''
-      o.ask(s.raw, t(`Paresia${side}: indica los grupos y el grado MRC en el formulario`, `Weakness${si.sides ? ` (${sideTxt(si.sides).en})` : ''}: record the groups and MRC grade in the form`), [], meanings('HMP') ?? meanings('Paresia / plejía'))
+      o.ask(s.raw, t(`Paresia${side}: indica los grupos y el grado de fuerza (0–5) en el formulario`, `Weakness${si.sides ? ` (${sideTxt(si.sides).en})` : ''}: record the groups and strength grade (0–5) in the form`), [], meanings('HMP') ?? meanings('Paresia / plejía'))
       return true
     }
     if (/\b(conservad|normal|5\/5)/.test(low) && (limbIds || /\bglobal|4 (extremidades|miembros)|cuatro miembros\b/.test(low))) {
       const ids = limbIds ?? [...UPPER_DEFAULT, ...LOWER_DEFAULT]
       const sides = si.sides ?? ['R', 'L']
-      o.ask(s.raw, t('Fuerza normal: ¿registrar MRC 5 en los grupos visibles?', 'Normal strength: record MRC 5 for the visible groups?'),
-        [{ label: t('MRC 5 en los grupos visibles', 'MRC 5 for the visible groups'), patch: sides.flatMap((sd) => ids.map((id) => ({ ptr: `/motor/groups/${id}/${sd}`, v: '5' }))) }])
+      o.ask(s.raw, t('Fuerza normal: ¿registrar fuerza 5/5 en los grupos visibles?', 'Normal strength: record strength 5/5 for the visible groups?'),
+        [{ label: t('Fuerza 5/5 en los grupos visibles', 'Strength 5/5 for the visible groups'), patch: sides.flatMap((sd) => ids.map((id) => ({ ptr: `/motor/groups/${id}/${sd}`, v: '5' }))) }])
       return true
     }
     return false
@@ -368,7 +368,7 @@ const strength: Rule = (s, si, o) => {
   if (limbIds) {
     const sides = si.sides ?? ['R', 'L']
     o.ask(s.raw, t(`Fuerza ${v} en el miembro: ¿en qué grupos? (no se reparte sola)`, `Strength ${v} in the limb: which groups? (never spread automatically)`),
-      [{ label: t(`MRC ${v} en los grupos visibles del ${si.limb === 'upper' ? 'miembro superior' : 'miembro inferior'} (${sideTxt(sides).es})`, `MRC ${v} for the visible ${si.limb} limb groups (${sideTxt(sides).en})`), patch: sides.flatMap((sd) => limbIds.map((id) => ({ ptr: `/motor/groups/${id}/${sd}`, v }))) }])
+      [{ label: t(`Fuerza ${v}/5 en los grupos visibles del ${si.limb === 'upper' ? 'miembro superior' : 'miembro inferior'} (${sideTxt(sides).es})`, `Strength ${v}/5 for the visible ${si.limb} limb groups (${sideTxt(sides).en})`), patch: sides.flatMap((sd) => limbIds.map((id) => ({ ptr: `/motor/groups/${id}/${sd}`, v }))) }])
     return true
   }
   o.ask(s.raw, t(`Fuerza ${v}: falta el grupo muscular`, `Strength ${v}: muscle group missing`), [])

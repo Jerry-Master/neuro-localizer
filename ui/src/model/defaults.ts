@@ -103,7 +103,7 @@ export function abnormalItems(entries: Record<string, Entry>, sectionId?: string
 export const abnormalCount = (entries: Record<string, Entry>) => abnormalItems(entries).filter((x) => x.src !== 'default').length
 
 // ---------- one-line clinical summary ----------
-const FEM = new Set(['muñeca', 'cadera', 'rodilla', 'plantar', 'escapular', 'pronación', 'supinación', 'cubital'])
+const FEM = new Set(['muñeca', 'cadera', 'rodilla', 'plantar', 'escapular', 'pronación', 'supinación', 'cubital', 'pierna', 'mano', 'cara', 'pupila', 'lengua', 'mandíbula', 'comisura', 'frente', 'visión', 'marcha', 'fuerza', 'sensibilidad'])
 function sideWord(label: string, side: 'L' | 'R' | 'both', l: Locale) {
   if (side === 'both') return ux('side.word.both', l)
   const last = label.replace(/\(.*?\)/g, '').trim().split(/\s+/).pop()!.toLowerCase()

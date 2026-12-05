@@ -11,7 +11,7 @@
     "build": "tsc -p tsconfig.build.json",
     "test": "node --test \"test/**/*.test.ts\"",
     "localize": "node src/cli.ts localize",
-    "regen-expected": "node test/regen-expected.ts"
+    "regen-expected": "node test/regen-expected.ts && node test/regen-ui-shortcuts.ts"
   },
   "engines": { "node": ">=23.6" },
   "devDependencies": {

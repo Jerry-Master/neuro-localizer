@@ -11,10 +11,12 @@ export interface LadderHyp { level: string; sublevel?: string; side: string; spa
 export interface Step { scope: "system" | "system_side" | "level" | "side" | "region" | "structure"; code: string; label: string; probability: number }
 
 const CNS = new Set(["cortex", "hemisphere", "subcortical", "brainstem", "cerebellum", "spinal_cord", "visual_pathway", "cns_unspecified"]);
+const AUTO = new Set(["autonomic"]); // 0.9.0: own «oculosympathetic» branch — never inside «sistema nervioso central»
 const PNS = new Set(["root", "plexus", "peripheral_nerve", "pns_unspecified", "nmj", "muscle", "cranial_nerve"]);
 const SYSTEM: Record<string, Lbl> = {
   cns: { es: "sistema nervioso central", en: "central nervous system" },
   pns: { es: "sistema nervioso periférico", en: "peripheral nervous system" },
+  ans: { es: "vía oculosimpática", en: "oculosympathetic pathway" },
 };
 const LEVEL: Record<string, Lbl> = {
   cortex: { es: "corteza cerebral", en: "cerebral cortex" }, hemisphere: { es: "hemisferio cerebral", en: "cerebral hemisphere" },
@@ -30,7 +32,7 @@ const SIDE_M: Record<string, Lbl> = { L: { es: "izquierdo", en: "left" }, R: { e
 const MASC = new Set(["hemisphere", "brainstem", "cerebellum", "plexus", "peripheral_nerve", "cranial_nerve", "muscle"]);
 const REGION: Record<string, Lbl> = { C: { es: "cervical", en: "cervical" }, T: { es: "torácica", en: "thoracic" }, L: { es: "lumbar", en: "lumbar" }, S: { es: "sacra", en: "sacral" } };
 
-const sysOf = (lv: string) => (CNS.has(lv) ? "cns" : PNS.has(lv) ? "pns" : null);
+const sysOf = (lv: string) => (CNS.has(lv) ? "cns" : PNS.has(lv) ? "pns" : AUTO.has(lv) ? "ans" : null);
 const regionOf = (h: LadderHyp) => (h.level === "root" || h.level === "spinal_cord") && h.span ? h.span.from.toUpperCase()[0] : null;
 const sideWord = (lv: string, s: string, l: Locale) => (MASC.has(lv) ? SIDE_M : SIDE)[s]?.[l] ?? "";
 
@@ -47,7 +49,8 @@ export function ladder(hs: LadderHyp[], l: Locale, nullWeight = 0) {
     if (!sys) continue;
     add(sys, { scope: "system", code: sys, label: SYSTEM[sys][l] }, h.weight);
     if (SIDE[h.side] && (h.side === "L" || h.side === "R")) {
-      const lbl = l === "es" ? `${SYSTEM[sys][l]}, lado ${h.side === "L" ? "izquierdo" : "derecho"}` : `${SYSTEM[sys][l]}, ${h.side === "L" ? "left" : "right"} side`;
+      const lbl = sys === "ans" ? (l === "es" ? `vía oculosimpática, lado ${h.side === "L" ? "izquierdo" : "derecho"} (nivel no determinado)` : `oculosympathetic pathway, ${h.side === "L" ? "left" : "right"} side (level undetermined)`)
+        : l === "es" ? `${SYSTEM[sys][l]}, lado ${h.side === "L" ? "izquierdo" : "derecho"}` : `${SYSTEM[sys][l]}, ${h.side === "L" ? "left" : "right"} side`;
       add(`${sys}@${h.side}`, { scope: "system_side", code: `${sys}.${h.side}`, label: lbl }, h.weight);
     }
     if (!LEVEL[h.level]) continue;

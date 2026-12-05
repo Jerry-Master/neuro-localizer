@@ -11,7 +11,7 @@ import { oneSigns, twoSigns, exam } from "./battery.ts";
 import { FAMILY_IDS, canon, maskP3, hash } from "./family-canon.ts";
 
 /** Rows added after the baseline (0.8.0, MedBot batch-03, pending): no hand-written original; present in both A/B arms. */
-const NEW_IDS = ["LOC-PN-023", "LOC-PN-060", "LOC-PN-061", "LOC-PN-070", "LOC-CN-004"];
+const NEW_IDS = ["LOC-PN-023", "LOC-PN-060", "LOC-PN-061", "LOC-PN-070", "LOC-CN-004", "LOC-CN-011"];
 
 const BASE = load("test/data/family-baseline.json");
 const fam = new Set(FAMILY_IDS);
@@ -19,7 +19,9 @@ const famAll = new Set([...FAMILY_IDS, ...NEW_IDS]);
 
 test("families: every PN/CN table row generates exactly the hand-written rule (canonical form)", () => {
   assert.deepEqual([...PN_TABLE, ...CN_TABLE].map((r) => r.id).sort(), [...FAMILY_IDS, ...NEW_IDS].sort());
-  for (const id of NEW_IDS) assert.equal(LOCALIZE.filter((r) => r.id === id && r.validation === "pending").length, 1, `${id} present once, pending`);
+  // MedBot PR #8: PN-023/060/070 + CN-004 approved, PN-061 approved with change; CN-011 approved in the ruleset-0.9.0 review.
+  const ST: Record<string, string> = { "LOC-PN-023": "approved", "LOC-PN-060": "approved", "LOC-PN-070": "approved", "LOC-CN-004": "approved", "LOC-PN-061": "corrected_pending_recheck", "LOC-CN-011": "approved" };
+  for (const id of NEW_IDS) assert.equal(LOCALIZE.filter((r) => r.id === id && r.validation === ST[id]).length, 1, `${id} present once, ${ST[id]}`);
   for (const id of FAMILY_IDS) {
     const rules = LOCALIZE.filter((r) => r.id === id);
     assert.equal(rules.length, 1, `${id} present once`);

@@ -24,11 +24,11 @@ const assertRelevant = (o: any, ctx: string) => {
 
 // ---- 32 prioritized cases. [#, case, variant, expectation]. «ok» = MedBot automatic criterion OK (top-1 + localized + ≥ 0.5).
 type V = "min" | "conf";
-const OK: [number, string, V][] = [[2, "B18_", "min"], [3, "B08_", "conf"], [4, "B12_", "conf"], [5, "B03_", "conf"], [7, "M03_", "conf"], [8, "M05_", "conf"],
+const OK: [number, string, V][] = [[2, "B18_", "min"], [3, "B08_", "conf"], [4, "B12_", "conf"], [5, "B03_", "conf"], [8, "M05_", "conf"],
   [9, "P09_", "conf"], [12, "B10_", "conf"], [13, "C10_", "conf"], [17, "C21_", "conf"], [19, "B07_wallenberg_R_min", "min"],
   // 0.8.0 (pending MedBot): conduction aphasia, upper trunk, Horner, sensory-only CTS (+ P08 «min»), Gerstmann, Parinaud,
   // axillary, femoral, long thoracic; and the isolated IV palsy (P2 #31) now localizes.
-  [10, "C05_", "conf"], [10, "C05_", "min"], [11, "P15_", "conf"], [11, "P15_", "min"], [14, "B16_", "conf"], [15, "P08b", "conf"], [15, "P08b", "min"], [15, "P08_STC_R", "min"],
+  [10, "C05_", "conf"], [10, "C05_", "min"], [11, "P15_", "conf"], [11, "P15_", "min"], [15, "P08b", "conf"], [15, "P08b", "min"], [15, "P08_STC_R", "min"],
   [16, "C11_", "conf"], [18, "B04_", "conf"], [20, "P16_", "conf"], [21, "P17_", "conf"], [22, "P18_", "conf"], [22, "P18_", "min"], [31, "B14_", "conf"], [31, "B14_", "min"]];
 for (const [n, id, v] of OK) test(`b03 P${n <= 12 ? 0 : n <= 23 ? 1 : 2} #${n} ${id} (${v}): MedBot OK`, () => {
   const c = C(id), o = run(b03Exam(c, v)), j = judge(c, o);
@@ -43,19 +43,41 @@ test("b03 P0 #1 hemiparesis without reflexes (syn9 req·min, both sides): centra
     assert.ok(!o.hypotheses.some((h: any) => h.rule_ids[0].startsWith("LOC-RAD")), `${S} ${v}: no root hypotheses`);
   }
 });
-test("b03 P0 #6 S01b spinal shock: thoracic cord (not cauda equina) with confidence", () => {
-  const o = run(b03Exam(C("S01b"), "conf"));
-  assert.equal(o.hypotheses[0].rule_ids[0], "LOC-SC-001"); assert.equal(o.hypotheses[0].level, "spinal_cord"); assert.ok(o.hypotheses[0].confidence >= 0.5);
-  // MedBot's regex expects sc.t5/t6; the engine reports T4–T5 for a T6 «first abnormal» level (lesion 1–2 segments rostral,
-  // documented convention, same as S01 which passes with /sc.t[4-6]/). Criterion difference, reported to MedBot.
-  assert.match(o.hypotheses[0].structure.atlas_id, /^sc\.t[4-6]\./);
+// MedBot PR #8 review (medical-review.md «Revisión médica MedBot · PR #8»): S01b and M01b criteria, verbatim.
+for (const v of ["min", "conf"] as const) test(`b03 P0 #6 S01b spinal shock (${v}): cord at T6 or above, localized (MedBot PR #8 criterion)`, () => {
+  const o = run(b03Exam(C("S01b"), v)), h = o.hypotheses[0];
+  assert.equal(h.rule_ids[0], "LOC-SC-001"); assert.equal(h.level, "spinal_cord"); assert.equal(h.side, "bilateral");
+  assert.match(h.structure.atlas_id, /^sc\.(c[1-8]|t[1-6])\./); assert.equal(o.status, "localized"); assert.ok(h.confidence >= 0.5);
+  assert.match(h.structure.label, /T6 o por encima/);
 });
-// Still wrong after 0.7.0: missing rules (nerve/plexus families not yet covered) or open clinical questions → todo with reason.
-const TODO: [number, string, V, string][] = [
-  [23, "M01b", "conf", "ocular MG without fatigability: no ocular NMJ rule; MedBot criterion pending (the engine should suggest fatigability)"],
-];
-for (const [n, id, v, why] of TODO) test(`b03 #${n} ${id} (${v})`, { todo: why }, () => {
-  const c = C(id); assert.equal(judge(c, run(b03Exam(c, v))).auto, "OK");
+for (const v of ["min", "conf"] as const) test(`b03 #23 M01b ocular MG without fatigability (${v}): NMJ, low_confidence, fatigability / eye closure suggested (MedBot PR #8)`, () => {
+  const o = run(b03Exam(C("M01b"), v)), h = o.hypotheses[0];
+  assert.equal(h.level, "nmj"); assert.equal(o.status, "low_confidence"); assert.ok(h.confidence >= 0.3 && h.confidence < 0.6, String(h.confidence));
+  // MedBot: pointer starts with /fatigability or equals /cranial_nerves/VII/eye_closure — suggestions are leaves (…/eye_closure/L).
+  assert.ok(disc(o).some((s: any) => s.pointer.startsWith("/fatigability") || s.pointer.startsWith("/cranial_nerves/VII/eye_closure")), JSON.stringify(disc(o).map((s: any) => s.pointer)));
+});
+// Incierto aceptable after PR #8: B16 (isolated Horner no longer marks the medulla; MedBot expected it) and M03 (LEMS no longer
+// distinguishable from proximal motor GBS without a post-exercise facilitation field → NMJ-002 capped 0.5 + approximate).
+for (const id of ["B16_", "M03_"]) test(`b03 ${id} (min+conf): incierto aceptable after MedBot PR #8 (correct structure in the differential)`, () => {
+  for (const v of ["min", "conf"] as const) { const c = C(id), j = judge(c, run(b03Exam(c, v))); assert.equal(j.auto, "incierto", `${id} ${v}`); }
+});
+// MedBot ruleset-0.9.0 review §3.1: M03 / PR03 (LEMS vs motor GBS) emit a text suggestion to re-examine reflexes and strength after 10 s of
+// maximal contraction when NMJ-002 is a non-leading hypothesis ≥ 0.25 (no facilitation field in input 0.3.0 → pointer = deep tendon reflexes).
+test("b03 M03 LEMS (min+conf): PNP-002 + NMJ-002 (≤ 0.5) in the differential, none ≥ 0.9, facilitation suggestion", () => {
+  for (const v of ["min", "conf"] as const) {
+    const o = run(b03Exam(C("M03_"), v)), ids = o.hypotheses.map((h: any) => h.rule_ids[0]);
+    assert.deepEqual(ids.slice(0, 2), ["LOC-PNP-002", "LOC-NMJ-002"], v);
+    assert.ok(o.hypotheses[1].confidence >= 0.25 && o.hypotheses[1].confidence <= 0.5); assert.ok(o.hypotheses.every((h: any) => h.confidence < 0.9));
+    const s = o.suggested_exams.find((x: any) => x.pointer === "/reflexes/deep_tendon"); assert.ok(s, v); assert.match(s.reason, /10 s de contracción máxima/);
+    assert.ok(validateOut(o), JSON.stringify(validateOut.errors));
+  }
+});
+test("b03 totals after MedBot PR #8: 69 OK / 12 incierto / 0 incorrecto for both variants", () => {
+  for (const v of ["min", "conf"] as const) {
+    const n: Record<string, number> = { OK: 0, incierto: 0, incorrecto: 0 };
+    for (const c of CASES_B03) n[judge(c, run(b03Exam(c, v))).auto]++;
+    assert.deepEqual(n, { OK: 69, incierto: 12, incorrecto: 0 }, v);
+  }
 });
 // P2 (24–32): «incierto, aceptable» per MedBot: correct structure present + any DISCRIMINATE suggestion is relevant.
 const UNCERTAIN: [number, string][] = [[24, "C01_"], [25, "C08_"], [26, "C13_"], [27, "C15_"], [27, "C16_"], [28, "C17_"], [29, "C18_"], [30, "C19_"], [32, "B01c"]];
@@ -104,7 +126,10 @@ test("headline: consistent with status on fixtures, b03 cases and the single-sig
   const check = (o: any, ctx: string) => {
     assert.ok(VIEW[o.status]?.includes(o.headline.view), `${ctx}: ${o.status} → ${o.headline.view}`);
     if (o.headline.view === "insufficient" || o.headline.view === "undetermined") assert.equal(o.headline.label, null, ctx);
-    if (o.headline.view === "localized" || o.headline.view === "approximate") assert.equal(o.headline.label, o.hypotheses[0].structure.short_label, ctx);
+    if (o.headline.view === "localized" || o.headline.view === "approximate") {
+      // 0.9.2: a tie (c1 − c2 < 0.10 …) names the tied hypotheses, the leader first: «A o B»
+      if (o.headline.alternatives) { assert.equal(o.headline.alternatives[0], o.hypotheses[0].structure.short_label, ctx); assert.equal(o.status, "low_confidence", ctx); } else assert.equal(o.headline.label, o.hypotheses[0].structure.short_label, ctx);
+    }
     if (o.headline.view === "undetermined_height") assert.ok(o.headline.label && !o.headline.label.includes(o.hypotheses[0]?.structure?.short_label ?? "\u0000"), ctx);
     if (o.status === "undetermined") assert.ok(!/no puedo localizar/i.test(o.headline.label ?? ""), ctx);
   };

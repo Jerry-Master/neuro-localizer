@@ -6,6 +6,7 @@ import { blockers, softWarnings } from '../model/exam'
 import { pointerLabel, tx } from '../model/format'
 import { sectionSummary, untouchedSections } from '../model/defaults'
 import { sectionStats } from './Section'
+import { phrasesFromEntries } from '../model/syndrome-phrases'
 
 /** Final confirmation (03 §6): summary per system + what was not examined. "Localizar" always passes here. */
 export function FinalCheck({ problems, confirmDefaults, setConfirmDefaults }: { problems: string[]; confirmDefaults: boolean; setConfirmDefaults: (v: boolean) => void }) {
@@ -34,7 +35,7 @@ export function FinalCheck({ problems, confirmDefaults, setConfirmDefaults }: { 
             <li key={s.id} className={`nl-final-${sum.status}`}>
               <span>
                 <span className="nl-final-name">{s.title[l]}</span>
-                {sum.status === 'abnormal' && <span className="nl-final-sum">{sum.text}</span>}
+                {sum.status === 'abnormal' && <span className="nl-final-sum">{(phrasesFromEntries(state.entries, s.id, l).join(' · ') || sum.text)}</span>}
               </span>
               <span className="nl-counter">{st.total ? counter : ''}</span>
             </li>
