@@ -293,7 +293,7 @@ export const SYNDROME_RULES: LocRule[] = [
       explains: ["/motor/**", "/reflexes/deep_tendon/**", "/sensory/**", "/cranial_nerves/VII/**", "/cranial_nerves/IX_X/**", "/gait/**", "/coordination/*/*"],
       contradicts: [{ when: fn("level", { modalities: ["pain_temp", "light_touch"] }), kind: "incompatible" }, { when: sign("SIGN.SPHINCTER_DYSFUNCTION", "any"), kind: "soft" }],
       // 0.7.0 MedBot batch-03 P0 #7/#8 (pending): normal sensation and bilateral facial weakness with ptosis argue for NMJ/muscle.
-      discriminators: [{ id: "DSC-PROXIMAL_WEAK", weight: 1 }, { id: "DSC-SENSORY_LEVEL", weight: -2 }, { id: "DSC-SENSORY_ALL_NORMAL", weight: -1.5 }],
+      discriminators: [{ id: "DSC-PROXIMAL_WEAK", weight: 1 }, { id: "DSC-SENSORY_LEVEL", weight: -2 }, { id: "DSC-SENSORY_ALL_NORMAL", weight: -0.5 }], // MedBot PR #8 #10: −1.5 → −0.5 (pure motor GBS, MMN)
       highlight: [...BILAT("pns.brachial.{x}.plexus"), ...BILAT("pns.lumbosacral.{x}.plexus"), { atlas_id: "pns.m.cauda_equina", role: "lesion" }, ...BILAT("cn.7.{x}.nerve").map((h) => ({ ...h, when: abn("/cranial_nerves/VII/**") }))],
       camera: { focus: "pns.m.cauda_equina", view: "posterior" }, layers: ["peripheral_nerves"],
       suggest: [{ pointer: "/cranial_nerves/IX_X", es: "Deglución, tos y función respiratoria: riesgo de insuficiencia respiratoria.", en: "Swallowing, cough and respiratory function: risk of respiratory failure." }] }),

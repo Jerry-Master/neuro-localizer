@@ -19,6 +19,10 @@ export interface HypTemplate {
   span?: "root" | "hemicord" | "transverse" | "params" | { from: string; to: string };
   /** Per-rule confidence cap (low-certainty rules, MedBot ronda 3 ≈0.5 ⚑). */
   cap?: number;
+  /** 0.9.0 (MedBot PR #8): «aproximado» — when this hypothesis leads, the status is low_confidence (view «approximate»), never
+   *  localized; DISCRIMINATE then looks for the findings its differential references (LEMS without facilitation, ocular MG
+   *  without fatigability). */
+  approximate?: boolean;
   structure: { atlas_id: string } & Text; syndrome: ({ code: string } & Text) | null;
   territory: ({ atlas_id: string } & Text) | null; lesion_pattern: string; prior: number;
   explains: string[]; contradicts: { when: Cond; kind: "hard" | "incompatible" | "soft"; perFinding?: boolean }[];

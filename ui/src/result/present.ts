@@ -229,6 +229,7 @@ const WARN: Record<string, { es: string; en: string }> = {
   SENSORY_ATAXIA_NOT_EXCLUDED: { es: 'Ataxia con propiocepción y vibración no exploradas: no se descarta una ataxia sensitiva.', en: 'Ataxia with proprioception and vibration not examined: sensory ataxia is not excluded.' },
   MULTIFOCAL_OR_UNEXPLAINED: { es: 'La posibilidad principal deja {n} hallazgos sin explicar: valora una afectación multifocal o difusa.', en: 'The leading possibility leaves {n} findings unexplained: consider multifocal or diffuse involvement.' },
   // UNDETERMINED and HEIGHT_UNDETERMINED are shown by the result head itself (UndeterminedHead), not repeated as a notice
+  HORNER_CAROTID_DISSECTION: { es: 'Síndrome de Horner: si es agudo o se acompaña de dolor cervical, facial o cefalea, hay que descartar una disección carotídea (urgente).', en: 'Horner syndrome: if acute or with neck, face or head pain, carotid dissection must be ruled out (urgent).' },
   MENINGEAL_SIGNS: { es: 'Signos meníngeos: sugieren irritación meníngea (infección o hemorragia subaracnoidea), no una lesión focal; requiere valoración urgente.', en: 'Meningeal signs: suggest meningeal irritation (infection or subarachnoid haemorrhage), not a focal lesion; needs urgent assessment.' },
   NEGLECT_IN_DOMINANT_HEMISPHERE: { es: 'Negligencia con el hemisferio contralateral dominante para el lenguaje: posible, aunque infrecuente.', en: 'Neglect with a language-dominant contralateral hemisphere: possible but uncommon.' },
 }

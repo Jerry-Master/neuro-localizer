@@ -12,6 +12,15 @@ import { SYNDROME_RULES } from "./rules-syndromes.ts";
 import { CALIBRATION } from "./calibration.ts";
 import { MB, fn, sign, type Cond, type Text, type Validation, type DeriveRule, type HL, type HypTemplate, type LocRule, type Rule } from "./dsl.ts";
 import { PN } from "./families/pn.ts";
+/** 0.9.0 MedBot PR #8: radicular marker in a limb (bound side) = a dermatome with sensory loss, or a SEGMENTAL reflex change (one
+ *  root reflex reduced while another reflex of the same limb is normal; uniform hyporeflexia is not segmental). */
+const ARM_DTR_ = ["biceps", "brachioradialis", "triceps"], LEG_DTR_ = ["patellar", "achilles"];
+const RADIC_MARKER = (limb: "arm" | "leg"): Cond => {
+  const derm = limb === "arm" ? ["C5", "C6", "C7", "C8", "T1"] : ["L2", "L3", "L4", "L5", "S1"];
+  const dtr = limb === "arm" ? ARM_DTR_ : LEG_DTR_;
+  return { any: [fn("sensIs", { side: "S", regions: derm, is: "abnormal" }),
+    ...dtr.map((r) => ({ all: [fn("dtrIs", { side: "S", reflex: r, is: "reduced" }), fn("dtrIs", { side: "S", reflexes: dtr.filter((x) => x !== r), is: "normal" })] }))] };
+};
 export type { Cond, Text, Validation, DeriveRule, HL, HypTemplate, LocRule, Rule, DiscRef, Discriminator } from "./dsl.ts";
 
 // ---------------------------------------------------------------- derive
@@ -172,7 +181,7 @@ export const LOCALIZE: LocRule[] = [
       territory: vt("terr.mca.{s}.territory", "ACM {s_f}", "{s} MCA"),
       explains: ["/mental_status/neglect", "/mental_status/visuospatial/**", "/mental_status/praxis/constructional", "/mental_status/praxis/dressing", "/mental_status/cortical_signs/anosognosia",
         "/cranial_nerves/II/visual_extinction", "/sensory/extinction/{S}", "/sensory/cortical/**", "/cranial_nerves/eom/gaze_deviation"],
-      contradicts: [{ when: fn("gazeRel", { rel: "toward" }), kind: "hard" }, { when: fn("weakIn", { side: "S" }), kind: "incompatible" }],
+      contradicts: [{ when: fn("gazeRel", { rel: "toward" }), kind: "incompatible" }, { when: fn("weakIn", { side: "S" }), kind: "incompatible" }], // MedBot PR #8 #1: gaze toward the neglected side atypical, not impossible
       highlight: [{ atlas_id: "ctx.{s}.inferiorparietal", role: "lesion" }, { atlas_id: "ctx.{s}.supramarginal", role: "lesion" }, { atlas_id: "terr.mca.{s}.territory", role: "territory" }],
       camera: { focus: "ctx.{s}.lobe_parietal", view: "lateral_{s}" }, layers: ["cortex", "vessels"],
       suggest: [{ pointer: "/cranial_nerves/II/visual_fields", es: "Campo visual: una hemianopsia homónima acompañante amplía la lesión al territorio posterior.", en: "Visual fields: an accompanying homonymous hemianopia extends the lesion posteriorly." }] },
@@ -294,7 +303,8 @@ export const LOCALIZE: LocRule[] = [
     when: { all: [fn("level"), { any: [sign("SIGN.UMN_PATTERN", "any"), { all: [fn("weakIn", { side: "L", limb: "leg" }), fn("weakIn", { side: "R", limb: "leg" })] }] }] },
     text: { es: "Nivel sensitivo y paresia o signos de primera motoneurona en miembros inferiores: médula transversa {range} (1–2 segmentos por encima del nivel termoalgésico).", en: "Sensory level + lower-limb weakness/UMN: transverse cord {range} (1–2 segments above the pain/temperature level)." },
     hyp: { level: "spinal_cord", lesionSide: "bilateral", span: "transverse", prior: 0, lesion_pattern: "transverse",
-      structure: { atlas_id: "sc.{from}.m.cord", es: "Médula {range} (transversa)", en: "Cord {range} (transverse)" }, syndrome: null, territory: null,
+      // MedBot PR #8 (S01b): the lesion is at the sensory level or rostral to it → «at T6 or above (often T4–T6)».
+      structure: { atlas_id: "sc.{from}.m.cord", es: "Médula a nivel {sens} o por encima, transversa (con frecuencia {from_seg}–{sens})", en: "Cord at {sens} or above, transverse (often {from_seg}–{sens})" }, syndrome: null, territory: null,
       explains: ["/motor/**", "/reflexes/**", "/sensory/**", "/coordination/**", "/gait/**", "/sphincters/*"],
       contradicts: [{ when: fn("legNormal", { side: "L" }), kind: "soft" }, { when: fn("legNormal", { side: "R" }), kind: "soft" },
         ...(["pain_temp", "dorsal_column"] as const).flatMap((m) => {
@@ -334,8 +344,10 @@ export const LOCALIZE: LocRule[] = [
       // MedBot ronda 3: L4 has no muscle with main root L4 (quad = L3, TA main = "-"); use the full root list.
       ...(r.root === "L4" ? [fn("rootListedWeak"), { all: [fn("multiNerveThisRoot"), fn("dtrIs", { reflex: "patellar", is: "reduced" })] }] : []),
     ] }, { not: sign("SIGN.UMN_PATTERN") },
-      // 0.7.0 MedBot batch-03 P0 #1 (pending): one root never weakens arm AND leg on the same side (hemiparetic distribution).
-      { not: { all: [fn("weakIn", { side: "S", limb: "arm" }), fn("weakIn", { side: "S", limb: "leg" })] } }] },
+      // 0.7.0 MedBot batch-03 P0 #1, corrected 0.9.0 (MedBot PR #8, RAD family): arm AND leg weak on the same side excludes
+      // the root only when NO limb has a radicular marker (dermatome or segmental reflex); with markers, two roots /
+      // multifocal stay possible (double radiculopathy).
+      { not: { all: [fn("weakIn", { side: "S", limb: "arm" }), fn("weakIn", { side: "S", limb: "leg" }), { not: RADIC_MARKER("arm") }, { not: RADIC_MARKER("leg") }] } }] },
     text: { es: "Debilidad en músculos de la raíz {root} {S_lado} (miotomo de ≥2 nervios si está presente; dermatoma y reflejo solo de apoyo): compatible con afectación de la raíz {root} {s_f}.", en: "{S} weakness in {root}-root muscles (≥2-nerve myotome if present; dermatome and reflex supportive only): {s} {root} root." },
     hyp: { level: "root", lesionSide: "ipsi", span: "root", prior: r.prior, lesion_pattern: "focal",
       structure: { atlas_id: `pns.${r.plexus}.{s}.root_{root}`, es: "Raíz {root} {s_f}", en: "{s} {root} root" },
@@ -382,3 +394,13 @@ for (const r of RULES) {
   else r.validation = "pending";
 }
 NRM_RULE.validation = "approved";
+/** 0.9.0 MedBot PR #8 review (medical-review.md «Revisión médica MedBot · PR #8 (f3/engine) · ruleset 0.8.0»): APROBADA → approved;
+ *  APROBADA CON CAMBIO (change applied) → corrected_pending_recheck. Rules MedBot did not review (AUT-002, NMJ-003, CN-011) stay pending. */
+const PR8 = "medical-review.md PR #8";
+const PR8_APPROVED = ["LOC-BS-033", "LOC-PN-023", "LOC-PN-060", "LOC-PN-070", "LOC-CN-004", "LOC-CTX-007", "LOC-CTX-008", "DRV-CRB-001", "DRV-PN-030", "LOC-SUB-001"];
+const PR8_CORRECTED = ["LOC-CTX-006", "LOC-SUB-006", "LOC-SUB-007", "LOC-BS-032", "LOC-BS-040", "LOC-BS-041", "LOC-NMJ-002", "LOC-MUS-002",
+  "LOC-PN-061", "LOC-PLX-010", "LOC-AUT-001", "LOC-BS-034", ...RADIC_ROOTS.map((r) => r.locRule)];
+for (const r of RULES) {
+  if (PR8_APPROVED.includes(r.id)) { r.validation = "approved"; r.review = `${PR8} ${r.id}`; }
+  else if (PR8_CORRECTED.includes(r.id)) { r.validation = "corrected_pending_recheck"; r.review = `${PR8} ${r.id} (cambio aplicado en 0.9.0)`; }
+}

@@ -21,7 +21,7 @@ export const evidenceWeight = (exam: any, ptr: string): number => {
 };
 export const SCHEMA_VERSION = "0.4.1";
 export const ENGINE_VERSION = "0.6.0";
-export const RULESET_VERSION = "0.8.0";
+export const RULESET_VERSION = "0.9.0";
 /** Coarse fallback (0.2.2): confidence cap when only coarse hypotheses exist, and fixed weight of a coarse hypothesis appended after specific ones. */
 export const COARSE_CAP = 0.5;
 export const COARSE_APPENDED = 0.05;
@@ -86,23 +86,24 @@ const matches = (globs: string[], p: string) => globs.some((g) => globMatch(g.sp
 
 /** Cord span from sensory levels (first-abnormal segments). STT level → lesion 1–2 segments
  * rostral; posterior-column level → lesion at or rostral; intersection when both (±1). */
-const cordSpan = (ctx: Ctx, dcSides: Side[], sttSides: Side[]): { from: string; to: string } | null => {
+const cordSpan = (ctx: Ctx, dcSides: Side[], sttSides: Side[]): { from: string; to: string; sens: string } | null => {
   const pick = (mods: string[], sides: Side[]) => sides.flatMap((s) => mods.map((m) => ctx.norm.levels[m]?.[s]?.segment)).filter(Boolean)
     .sort((a, b) => segIndex(a!) - segIndex(b!))[0];
   const dc = pick(["vibration", "proprioception"], dcSides), stt = pick(["pain_temp"], sttSides);
   if (stt && dc) {
     const lo = segShift(stt, -2), hi = segIndex(segShift(stt, -1)) < segIndex(dc) ? segShift(stt, -1) : dc;
-    return segIndex(lo) <= segIndex(hi) ? { from: lo, to: hi } : { from: dc, to: dc };
+    return segIndex(lo) <= segIndex(hi) ? { from: lo, to: hi, sens: stt } : { from: dc, to: dc, sens: dc };
   }
-  if (stt) return { from: segShift(stt, -2), to: segShift(stt, -1) };
-  if (dc) return { from: dc, to: dc };
+  // `sens` (0.9.0, MedBot PR #8 S01b): the sensory level itself — the lesion is at that segment or rostral to it.
+  if (stt) return { from: segShift(stt, -2), to: segShift(stt, -1), sens: stt };
+  if (dc) return { from: dc, to: dc, sens: dc };
   const lt = pick(["light_touch"], ["L", "R"]);
-  return lt ? { from: segShift(lt, -1), to: lt } : null;
+  return lt ? { from: segShift(lt, -1), to: lt, sens: lt } : null;
 };
 
 interface DiscHit { id: string; weight: number; label: string; findings: string[]; }
 interface Hyp {
-  rule: LocRule; order: number; S?: Side; root?: string; tpl: HypTemplate; lesion: SideCode; span?: { from: string; to: string };
+  rule: LocRule; order: number; S?: Side; root?: string; tpl: HypTemplate; lesion: SideCode; span?: { from: string; to: string; sens?: string };
   explains: string[]; unexplained: string[]; contradicting: string[]; signIds: string[]; cites: string[]; discs: DiscHit[];
   breakdown: { explained: number; unexplained: number; hard: number; incompatible: number; soft: number; discriminators: number };
   fit: number; prior: number; params: Params; ctx: Ctx;
@@ -333,7 +334,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
   const tplParams = (h: Hyp): { atlas: Params; label: Params } => {
     const sp: Params = h.span ? { from: segToken(h.span.from), to: segToken(h.span.to) } : {};
     const lat = toAtlasLat(h.lesion);
-    const label: Params = { s: sw[h.lesion], s_f: SIDE_F[locale][h.lesion], s_lado: SIDE_LADO[locale][h.lesion], ...(h.root ? { root: h.root } : {}), ...(h.span ? { range: h.span.from === h.span.to ? h.span.from : `${h.span.from}–${h.span.to}` } : {}),
+    const label: Params = { s: sw[h.lesion], s_f: SIDE_F[locale][h.lesion], s_lado: SIDE_LADO[locale][h.lesion], ...(h.root ? { root: h.root } : {}), ...(h.span ? { range: h.span.from === h.span.to ? h.span.from : `${h.span.from}–${h.span.to}`, sens: h.span.sens ?? h.span.to, from_seg: h.span.from } : {}),
       ...(h.S ? { S: sw[h.S], S_f: SIDE_F[locale][h.S], S_lado: SIDE_LADO[locale][h.S], O: sw[opp(h.S)], O_f: SIDE_F[locale][opp(h.S)] } : {}) };
     return { atlas: { s: lat, o: lat === "l" ? "r" : lat === "r" ? "l" : "m", ...sp, ...(h.root ? { root: h.root.toLowerCase() } : {}) }, label };
   };
@@ -431,7 +432,14 @@ export const localize = (examIn: any, options: Options = {}): any => {
   else if (top && top.unexplained.length) warn("UNEXPLAINED_FINDINGS", { n: top.unexplained.length }, top.unexplained);
   if (top && !specific.length) warn("COARSE_LOCALIZATION_ONLY", {}, top.explains);
   if (!norm.abnormal.length) warn("NO_ABNORMAL_FINDINGS");
-  if (abstain && !mf) { status = "undetermined"; warn("UNDETERMINED", { p: Math.round(c1 * 100), u: Math.round(unknown * 100) }); }
+  // 0.9.0: an «approximate» leading rule (MedBot PR #8: LEMS without facilitation, ocular MG without fatigability) is shown
+  // as approximate (low_confidence), not localized; it still abstains below 0.3.
+  const approxTop = !mf && !!top?.tpl.approximate && specific.length > 0;
+  if (approxTop && c1 >= 0.3) status = "low_confidence";
+  else if (abstain && !mf) { status = "undetermined"; warn("UNDETERMINED", { p: Math.round(c1 * 100), u: Math.round(unknown * 100) }); }
+  // 0.9.0 MedBot PR #8 (AUT-001 d): any Horner → rule out carotid dissection if acute with neck/face pain.
+  const horn = signs.filter((x) => x.code === "SIGN.HORNER");
+  if (horn.length) warn("HORNER_CAROTID_DISSECTION", {}, uniq(horn.flatMap((x) => x.cites)));
 
   // ---- suggested exams (h1 only; pointers not present in input)
   const suggested: any[] = (top?.tpl.suggest ?? []).filter((x) => get(exam, x.pointer) === undefined).map((x) => ({ pointer: x.pointer, reason: x[locale] }));
@@ -447,11 +455,13 @@ export const localize = (examIn: any, options: Options = {}): any => {
   const comp = ids.filter((k) => !k.coarse && k.h.rule.id !== CATCH_ALL).slice(0, DISC_COMPETE);
   const boundOf = (h: { rule: LocRule; S?: Side }) => (h.rule.forEach !== "side" ? undefined : h.S);
   const specMode = !mf && comp.length >= 2 && (comp[0].c < 2 * comp[1].c || status === "undetermined");
-  const coarseMode = !mf && !specific.length && norm.abnormal.length > 0;
+  const coarseMode = !mf && (!specific.length || (approxTop && status === "low_confidence")) && norm.abnormal.length > 0;
   if (specMode || coarseMode) {
     // the differential: (rule, template, bound side, hypothesis id if it fired)
     let diff: { rule: LocRule; tpl: HypTemplate; S?: Side; id?: string }[];
     if (specMode) diff = comp.map((k) => ({ rule: k.h.rule, tpl: k.h.tpl, S: boundOf(k.h), id: k.id }));
+    // approximate leader: its own differential (fired specific rules) says which unexamined finding would confirm it
+    else if (specific.length) diff = comp.map((k) => ({ rule: k.h.rule, tpl: k.h.tpl, S: boundOf(k.h), id: k.id }));
     else {
       const ab = norm.abnormal.map((f) => f.pointer);
       const near: { rule: LocRule; tpl: HypTemplate; S?: Side; n: number; order: number }[] = [];

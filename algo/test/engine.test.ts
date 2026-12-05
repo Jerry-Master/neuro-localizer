@@ -17,11 +17,15 @@ test("rule IDs: format, unique, validation status + review reference", () => {
   }
 });
 
-test("MedBot recheck statuses: 23 approved derive/localize rules (+ NRM-SIDE-001); new rules pending", () => {
+test("MedBot statuses: 32 approved derive/localize rules after the PR #8 review (+ NRM-SIDE-001); unreviewed rules pending", () => {
   const by = (v: string) => (RULES as any[]).filter((r) => r.validation === v).map((r) => r.id);
-  assert.equal(by("approved").length, 23);
-  for (const id of ["LOC-SUB-002", "LOC-CTX-003", "LOC-PN-011", "LOC-PN-020", "LOC-PN-030", "LOC-PN-040", "LOC-SC-003", "LOC-CE-001", "LOC-RAD-015", "LOC-RAD-018"])
+  assert.equal(by("approved").length, 32);
+  for (const id of ["LOC-SUB-002", "LOC-CTX-003", "LOC-PN-011", "LOC-PN-020", "LOC-PN-030", "LOC-PN-040", "LOC-SC-003", "LOC-CE-001", "LOC-AUT-002", "LOC-NMJ-003", "LOC-CN-011"])
     assert.equal((RULES as any[]).find((r) => r.id === id)?.validation, "pending", id);
+  // PR #8 «aprobada con cambio» (change applied) → corrected_pending_recheck; «aprobada» → approved.
+  for (const id of ["LOC-AUT-001", "LOC-NMJ-002", "LOC-MUS-002", "LOC-BS-040", "LOC-PN-061", "LOC-PLX-010", "LOC-RAD-015", "LOC-RAD-018"])
+    assert.equal((RULES as any[]).find((r) => r.id === id)?.validation, "corrected_pending_recheck", id);
+  for (const id of ["LOC-SUB-001", "LOC-PN-070", "LOC-CN-004", "DRV-CRB-001"]) assert.equal((RULES as any[]).find((r) => r.id === id)?.validation, "approved", id);
   assert.equal(DISC_RULE.validation, "pending");
   assert.equal(RANK_RULE.maxConfidence, 0.95);
 });

@@ -386,7 +386,7 @@ const legNormal = (ctx: Ctx, a: any): Res => {
 const weakIn = (ctx: Ctx, a: any): Res => {
   const s = side(ctx, a?.side);
   const groups: string[] = a.groups ?? (a.limb === "arm" ? ARM : a.limb === "leg" ? LEG : [...ARM, ...LEG]);
-  const w = weakList(ctx, groups, s, a.definite ?? true);
+  const w = weakList(ctx, groups, s, a.definite ?? true, a.maxBase ?? 5);
   return w.length >= (a.min ?? 1) ? yes(w.map((g) => P(g, s))) : NO;
 };
 /** Flaccid limb pattern (hypotonia or areflexia) with weakness: spinal/cerebral shock. */

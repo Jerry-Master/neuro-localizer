@@ -75,6 +75,14 @@ export const CN_TABLE: CranialRow[] = [
     nuclei: [{ atlas_id: "bs.midbrain.m.trochlear_decussation", role: "pathway", order: 1 }], view: "posterior",
     suggest: [{ pointer: "/cranial_nerves/eom/skew_deviation", es: "Cover test alterno e inclinación cefálica (Bielschowsky, 3 pasos de Parks): la desviación oblicua (skew) apunta a tronco/cerebelo, no al IV.", en: "Alternate cover test and head tilt (Bielschowsky, Parks 3-step): skew deviation points to brainstem/cerebellum, not CN IV." },
       { pointer: "/cranial_nerves/eom/cn3_palsy", es: "III par y pupilas: descartan una lesión mesencefálica o del seno cavernoso más amplia.", en: "CN III and pupils: exclude a broader midbrain or cavernous sinus lesion." }] },
+  // 0.9.0 (MedBot PR #8 PR19: winging from trapezius weakness = XI, not long thoracic). Pending MedBot.
+  { id: "LOC-CN-011", n: 11, part: "nerve", prior: 1, review: "0.9.0 MedBot PR #8 PR19 (pending MedBot/neurologist review)",
+    when: { all: [{ any: [fn("anyVal", { pointers: ["/cranial_nerves/XI/trapezius/{S}"], in: ["0", "1", "2", "2+", "3-", "3", "3+", "4-", "4", "4+", "5-"] }), fn("anyVal", { pointers: ["/cranial_nerves/XI/scm/{S}"], in: ["0", "1", "2", "2+", "3-", "3", "3+", "4-", "4", "4+", "5-"] })] }, { not: sign("SIGN.UMN_PATTERN") }] },
+    text: ["Trapecio y/o esternocleidomastoideo débiles {S_lado} (escápula alada lateral si hay trapecio): nervio accesorio (XI) {s}; la cirugía cervical posterior (triángulo posterior) es la causa más frecuente del trapecio aislado.",
+      "{S} weak trapezius and/or sternocleidomastoid (lateral winging with trapezius): {s} accessory nerve (XI); posterior-triangle neck surgery is the most frequent cause of isolated trapezius weakness."],
+    label: ["Nervio accesorio (XI) {s}", "{s} accessory nerve (XI)"], syndrome: ["SYN.CN11_PALSY", "Paresia del XI par", "Accessory nerve palsy"],
+    explains: ["/cranial_nerves/XI/**/{S}", "/motor/scapular_winging/{S}", "/motor/groups/shoulder_abduction/{S}"], contradicts: NOT_FATIGABLE, view: "posterior",
+    suggest: [{ pointer: "/cranial_nerves/XI/scm", es: "Esternocleidomastoideo: débil = lesión proximal del XI (antes de la rama al ECM).", en: "Sternocleidomastoid: weak = proximal XI lesion (before the SCM branch)." }] },
 ];
 const BY_ID = new Map(CN_TABLE.map((r) => [r.id, cranialRule(r)]));
 export const CN = (id: string): LocRule => { const r = BY_ID.get(id); if (!r) throw new Error(`CN family: no row ${id}`); return r; };

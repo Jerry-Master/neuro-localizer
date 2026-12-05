@@ -87,6 +87,9 @@ New in 0.2.1: `LOC-SUB-002` (dominant striatocapsular), `LOC-CTX-003` (isolated 
 Near-miss tests (8, `engine.test.ts`): peroneal → L5 / sciatic / deep peroneal; ulnar elbow → Guyon; CTS → proximal median; radial → PIN; conus → cauda; conus + extensor plantars stays conus.
 
 ## 8. CHANGELOG
+### ruleset 0.9.0 — 2026-12-05 (output values only; schemas unchanged)
+- New warning code `HORNER_CAROTID_DISSECTION` (any Horner sign; text in `algo/src/i18n.ts`, UI WARN map). Rules may set `approximate`: the top hypothesis is then reported as `low_confidence` even if specific (c1 ≥ 0.3). SC-001 label: «Médula a nivel {nivel} o por encima, transversa (con frecuencia …)». New LOC-AUT-002, LOC-NMJ-003, LOC-CN-011.
+
 ### localization 0.4.1 / ruleset 0.7.0–0.8.0 — 2026-12-05 (additive, output only)
 - `headline {view, label}` (status → title contract: `decisions.md` D-0.4.1); `structure.short_label`; `suggested_exams[].code` + `DISCRIMINATE` with `template_id`, `params`, `rule_ids`, `discriminates`, `expected_gain` (bits), `if_normal`, `if_abnormal`. Ruleset changes: `decisions.md` D-0.7.0, D-0.8.0.
 

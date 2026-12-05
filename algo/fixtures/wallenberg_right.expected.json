@@ -4,7 +4,7 @@
   "exam_id": "ex-002-wallenberg-r",
   "engine": {
     "version": "0.6.0",
-    "ruleset_version": "0.8.0"
+    "ruleset_version": "0.9.0"
   },
   "status": "localized",
   "headline": {
@@ -623,7 +623,16 @@
       "reason": "Skew / reacción de inclinación ocular: apoya lesión bulbar lateral."
     }
   ],
-  "warnings": [],
+  "warnings": [
+    {
+      "code": "HORNER_CAROTID_DISSECTION",
+      "text": "Síndrome de Horner: si es agudo o se acompaña de dolor cervical, facial o cefalea, hay que descartar una disección carotídea (urgente).",
+      "pointers": [
+        "/cranial_nerves/eyelids/ptosis/R",
+        "/cranial_nerves/pupils/size/R"
+      ]
+    }
+  ],
   "unknown_mass": 0.05,
   "summary": {
     "confident": {

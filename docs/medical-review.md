@@ -1032,3 +1032,121 @@ Reglas de reserva: CRS-011 (patrones no hemisféricos), CRS-025 (IV nuclear cont
 Cambios: CRS-011 solo hemicorporal y CRS-013 cruzado (bulbar); CRS-025 IV con núcleo contralateral candidato; CRS-024 dividida (III, 037 Horner, 038 anisocoria aislada, 039 ptosis parcial); CRS-027 solo INO + 060/061 (mirada) + 062 (lateropulsión); CRS-028 acotada + 063 Weber, 064 campo visual, 065 disartria, 066 mandibular; CRS-035 + 067/068 (desviación lingual sin atrofia); CRS-052 fatigabilidad, CRS-053 meníngeos + aviso `MENINGEAL_SIGNS`; CRS-001/002 prior −0.4 y rótulos. Nuevo `summary.frame`/`summary.indeterminate` (parálisis facial central: lado y sistema claros, altura abierta). UI: preajuste VII Central/Periférica/Completa, indicador «Normal sin confirmar», re-pulsar un ✓ pre-rellenado lo confirma.
 Preguntas abiertas: definición de Periférica vs Completa (¿cierre ocular en Periférica?); 024 y 038 disparan ambas con midriasis simple; empate 067/068; empate 060/061; meníngeos −0.8; olfatorio −0.3 vs −0.5; probabilidad del marco calculada sin término nulo; reflejo mandibular 0/1+.
 Nota: `ui/scripts/export-catalog.mjs` no existe en el repo.
+
+## Revisión médica MedBot · PR #8 (f3/engine) · ruleset 0.8.0 · 2026-12-05 17:20 CET
+
+**Alcance.** Rama f3/engine en el commit `1ca96d7`: ruleset 0.8.0, engine 0.6.0. Reviso las 22 reglas nuevas de 0.7.0 y 0.8.0, las 4 reglas aprobadas que han cambiado, las 2 penalizaciones nuevas y los 2 criterios abiertos (S01b y M01b).
+- No he hecho ningún commit. No he modificado ninguna regla.
+- Todo lo que sigue es una propuesta: necesita la validación de un neurólogo.
+- ⚑ marca un punto incierto o sin una fuente que yo haya podido abrir.
+
+### Cifras comprobadas
+Ejecuté los 81 casos de batch-03 (`/workspace/medbot-notes/batch-03/cases.mjs`, idéntico a `algo/test/b03/cases.mjs`) sobre copias exactas de cada commit, extraídas con `git archive`.
+
+| Motor | conf (OK / incierto / incorrecto) | min (OK / incierto / incorrecto) |
+|---|---|---|
+| main 0.6.0 (`d24e2d3`) | 51 / 11 / 19 | 48 / 11 / 22 |
+| 0.7.0 (`6ea36e1`) | 60 / 10 / 11 | 59 / 10 / 12 |
+| **0.8.0 (`1ca96d7`)** | **70 / 9 / 2** | **70 / 9 / 2** |
+
+- **La cifra que declara NeuroAlgo (70/9/2) es correcta.**
+- **Ninguno de los 81 casos empeora** respecto a 0.6.0 ni a 0.7.0.
+- **Lo que mejora en 0.8.0:** B04, B14, B16, C05, C11, P08 (solo en min), P08b, P15, P16, P17 y P18.
+- **Lo que sigue incorrecto:** M01b y S01b (ver los criterios más abajo).
+- **Lo que sigue incierto (conf):** B01c, C01, C08, C13, C15, C16, C17, C18 y C19.
+
+### Pruebas de sobrecorrección
+Las 22 pruebas están en `/workspace/medbot-notes/batch-03/f3-verify/probes.mjs`.
+
+**Siguen fallando en 0.8.0, y ya fallaban en 0.7.0:**
+- **PR01**, Guillain-Barré (SGB) con diplejía facial: antes salía SGB a 0.95; ahora sale miopatía facial-distal (MUS-002) a 0.85, con enclaustramiento (BS-040) a 0.12.
+- **PR03**, AMAN de predominio proximal: antes salía SGB a 0.95; ahora sale Lambert-Eaton (NMJ-002) a 0.88.
+- **PR04**, miastenia con afectación facial y sin campo de fatigabilidad: sale MUS-002 a 0.95.
+- **PR05**, distrofia facioescapulohumeral (FSHD): la etiqueta dice «distal».
+- **PR06**, raíces C7 y L5 del mismo lado: antes salía la raíz C7 a 0.95; ahora el motor no localiza (`undetermined`).
+
+**Problemas nuevos en 0.8.0:**
+- **PR14**, Horner con déficit C8–T1 (patrón Pancoast): el resultado es `multifocal`, raíz C8 más «bulbo» como lesión del Horner. Debería ser una sola lesión preganglionar.
+- **PR19**, escápula alada por debilidad del trapecio (XI): sale el nervio torácico largo, a 0.34.
+- **PR20**, nistagmo vertical hacia arriba con parálisis de la supraversión, sin disociación luz-cerca: sale Parinaud a 0.65 con estado `localized`.
+
+**Controles correctos en 0.8.0:**
+- PR15: Horner con Wallenberg da bulbo lateral.
+- PR16 y PR17: la raíz C5 gana al tronco superior.
+- PR18: con los aductores débiles sale L4 y no femoral.
+- PR22: el patrón C6 no se confunde con un túnel carpiano.
+- PR21: la conducción sin fluencia explorada queda en 0.5, que es razonable.
+
+**Casos que aciertan por una razón equivocada:**
+- **M03 (Lambert-Eaton):** el motor da exactamente lo mismo que con un AMAN proximal (PR03).
+- **M05 (distrofia miotónica):** MUS-002 no exige debilidad distal ni miotonía.
+- **B16 (Horner):** aparece «localizado» a 0.94, con el bulbo resaltado como lesión, cuando la exploración no permite fijar el nivel.
+
+### Veredictos de las 22 reglas nuevas
+
+| # | Regla | Veredicto | Cambio exacto |
+|---|---|---|---|
+| 1 | LOC-CTX-006 heminegligencia aislada | APROBADA CON CAMBIO | `contradicts` de mirada hacia el lado negligido (`gazeRel toward`): pasarlo de `hard` a `incompatible`. Es atípica, pero no imposible ⚑. |
+| 2 | LOC-SUB-006 hemiparesia sin signos piramidales | APROBADA CON CAMBIO | (a) Exigir ≥2 grupos débiles por miembro o debilidad `definite`. (b) Añadir un `contradicts` soft con `SIGN.APPENDICULAR_ATAXIA` del mismo lado; si no, PR07 da multifocal cerebelo + SUB-006. (c) Cambiar `{s}` por `{s_f}` en la etiqueta y el texto («vía corticoespinal izquierda»). |
+| 3 | LOC-SUB-007 ataxia-hemiparesia | APROBADA CON CAMBIO | Cambiar `{s}` por `{s_f}` en «base de la protuberancia {s}». Opcional: añadir «o corona radiata». |
+| 4 | LOC-BS-032 bulbar medial (Dejerine) | APROBADA CON CAMBIO | `contradicts` por debilidad facial inferior contralateral: pasarlo de `hard` a `soft`. Motivo: debilidad facial en 9 de 27 infartos bulbares mediales, casi siempre contralateral y supranuclear (Akimoto 2017, PMID 28642018; Ahdab 2013, PMID 23849262). Además, el lemnisco medial debe resaltarse con `candidate` si la vibración y la posición son normales. |
+| 5 | LOC-BS-033 Claude | APROBADA | — Coincide con la anatomía descrita (fascículo del III, núcleo rojo medial, pedúnculo cerebeloso superior decusado; fuerza conservada; PMC12334073). |
+| 6 | LOC-BS-040 enclaustramiento | APROBADA CON CAMBIO | Exigir `UMN_ANY` o parálisis bilateral de la mirada horizontal (la diplejía facial sola no basta). Añadir un `contradicts` incompatible con arreflexia generalizada sin plantar extensor, o con debilidad bilateral al cerrar los ojos (facial periférico; SGB con diplejía facial, PMC6821638). ⚑ No `hard`: en la oclusión basilar hiperaguda puede no haber signos piramidales todavía. |
+| 7 | LOC-BS-041 OIN bilateral | APROBADA CON CAMBIO | (a) `syndrome.code` debe ser `SYN.BILATERAL_INO`. WEBINO exige exotropia y orienta al mesencéfalo (PMC13588707, PMC13555602). (b) `structure.atlas_id` apunta solo al FLM izquierdo: usar `bs.pons.m.gross`, que es de línea media. ⚑ El prior 2 vale de forma provisional. |
+| 8 | LOC-NMJ-002 patrón Lambert-Eaton | APROBADA CON CAMBIO | (a) Prior de 0 a −1 (es raro; PMC13655152). (b) Confianza máxima de 0.5 («aproximado») sin un hallazgo discriminante. (c) Discriminante nuevo de facilitación tras el ejercicio, con su campo. (d) SGB siempre en el diferencial: el SGB motor puro supone el 5–15 % (PMC6821638), y PR03 sale igual que M03. |
+| 9 | LOC-MUS-002 miopatía facial y distal | APROBADA CON CAMBIO | (a) La etiqueta «facial y distal (patrón de distrofia miotónica)» solo si se cumple `DSC-DISTAL_WEAK` con debilidad `definite`; si no, usar «miopatía con afectación facial». (b) `DSC-AREFLEXIA` −2. (c) Discriminante nuevo de diplopía u oftalmoparesia −1.5 (orienta a la placa). (d) Confianza por debajo de 0.9 sin miotonía. Arregla PR01, PR04 y PR05. ⚑ La DM1 puede cursar con hiporreflexia, por eso −2 y no `incompatible`. |
+| 10 | DSC-SENSORY_ALL_NORMAL | APROBADA CON CAMBIO | La definición está bien. El peso en LOC-PNP-002 (SGB) baja de −1.5 a −0.5 o se quita. Motivos: SGB motor puro (PMC6821638) y la neuropatía motora multifocal, que no tiene alteración sensitiva (PMID 32119411). El +1 en NMJ-002 y MUS-002 se mantiene. |
+| 11 | DSC-DISTAL_WEAK | APROBADA | — El −1 contra Lambert-Eaton está bien. No hay que subirlo: puede haber debilidad distal (PMC13655152). |
+| 12 | DSC-THORACIC_LEVEL | APROBADA | — Un nivel por encima de L1 no puede ser cola de caballo. S07 y S08 siguen correctos. |
+| 13 | LOC-PN-023 túnel carpiano solo sensitivo | APROBADA | — La afectación de los dedos I–III más la mitad radial del IV es el inicio típico (PMID 28846321). El prior 1 queda por debajo del patrón completo, y PR22 (C6) no se confunde. |
+| 14 | LOC-PN-060 nervio axilar | APROBADA | — Deltoides y redondo menor, con el parche sensitivo lateral del hombro (PMID 30969717). |
+| 15 | LOC-PN-061 nervio torácico largo | APROBADA CON CAMBIO | Añadir un `contradicts` incompatible con trapecio débil (`/cranial_nerves/XI/trapezius/{S}` <5) y una sugerencia de explorar el trapecio. La escápula alada también se debe al trapecio (XI) (PMID 31082049), y PR19 da torácico largo. |
+| 16 | LOC-PN-070 nervio femoral | APROBADA | — Con los aductores (obturador) explorados y normales, se separa de L3–L4: PR18 da L4 y no femoral. El femoral sale de L2–L4 (PMID 32310525). |
+| 17 | LOC-CN-004 IV par | APROBADA | — El núcleo es contralateral porque las fibras se cruzan (PMID 33351409), y la regla lo resalta como vía. |
+| 18 | LOC-PLX-010 tronco superior | APROBADA CON CAMBIO | (a) `DSC-SERRATUS_SPARED`: el peso baja de +2.5 a +1.5. ⚑ El torácico largo recibe ramas de C5–C7, así que un serrato conservado no descarta del todo la raíz C5. (b) Añadir un discriminante `DSC-SERRATUS_WEAK` −2 (serrato débil = raíz, proximal al tronco). PR16 y PR17 están bien hoy. Erb = C5–C6 (PMID 30020632). |
+| 19 | LOC-AUT-001 Horner, nivel sin determinar | APROBADA CON CAMBIO | (a) No resaltar el bulbo como `lesion`: usar `candidate` en todos los segmentos y el frame `system_side`, con la altura abierta como en SUB-006. (b) Si el Horner está aislado, estado `low_confidence` o `undetermined_height`, nunca `localized` ≥0.9. (c) Regla nueva o variante: Horner con déficit C8–T1 del mismo lado = lesión preganglionar en la salida de T1 o el vértice pulmonar, en una sola hipótesis. Hoy PR14 da multifocal raíz C8 + bulbo. Base anatómica: la segunda neurona sale en T1 y asciende por la cadena cervical (PMID 29763176). (d) Sugerencia explícita: un Horner agudo con dolor cervical o facial obliga a descartar una disección carotídea (PMID 37929475, título ⚑). |
+| 20 | LOC-BS-034 Parinaud | APROBADA CON CAMBIO | Quitar `vertical_upbeat` del disparo y dejar `convergence_retraction` y la disociación luz-cerca. La tríada es supraversión, nistagmo de convergencia-retracción y disociación luz-cerca (PMID 28722922). PR20 da Parinaud 0.65 solo con el nistagmo hacia arriba. B04 sigue pasando por la disociación luz-cerca. |
+| 21 | LOC-CTX-007 afasia de conducción | APROBADA | — Expresión y comprensión relativamente conservadas, con fallos al repetir; fascículo arcuato o área parietotemporal (PMID 30725691). Lado dominante, correcto. |
+| 22 | LOC-CTX-008 Gerstmann | APROBADA | — Tétrada clásica (PMID 30137813). La diana parietal inferior dominante es la aproximación correcta al giro angular en el atlas. |
+
+### Veredictos de las 4 reglas aprobadas que han cambiado
+
+| Regla | Cambio | Veredicto | Cambio exacto o comentario |
+|---|---|---|---|
+| DRV-CRB-001 (aprobada) | La ataxia ya no exige fuerza explorada | APROBADA | B18_min pasa a correcto. Una fuerza <4 sigue bloqueando la ataxia. Opcional: sugerencia DISCRIMINATE para explorar la fuerza. |
+| DRV-PN-030 | Patrón cubital con interóseos más sensibilidad cubital, sin pulgar | APROBADA | P09 correcto. C8 se mantiene: P04 y PR11 dan C8 0.83 frente a cubital 0.11. Base: PMID 32310389. |
+| Familia LOC-RAD | Las raíces no se disparan con debilidad de brazo y pierna del mismo lado | APROBADA CON CAMBIO | Excluir solo si **ningún** miembro tiene un marcador radicular (dermatoma, reflejo de esa raíz o miotomo de ≥2 nervios). Si los dos lo tienen, permitir dos raíces o multifocal. Motivo: PR06, C7 + L5, queda sin localizar ⚑ (radiculopatía doble). |
+| LOC-SUB-001 | Incompatible con atrofia lingual | APROBADA | B08 correcto. Con un proceso coexistente (PR08), SUB-001 se mantiene en 0.95. |
+
+**Penalizaciones añadidas a reglas pendientes:**
+- **LOC-CE-001** (−4 con nivel por encima de L1): APROBADA.
+- **LOC-PNP-002** (SENSORY_ALL_NORMAL −1.5): APROBADA CON CAMBIO. Ver la regla 10.
+
+**Resumen:** de 22 reglas nuevas, 9 APROBADAS, 13 APROBADAS CON CAMBIO y 0 RECHAZADAS. De 4 reglas aprobadas que han cambiado, 3 APROBADAS y 1 APROBADA CON CAMBIO.
+
+### Criterios pendientes, con un único test para cada uno
+**S01b** (nivel T6 en shock medular). El nivel sensitivo marca el dermatoma más alto alterado, y la lesión está en ese segmento o por encima:
+- Las fibras espinotalámicas cruzan unos dos segmentos por encima de su entrada (PMID 29939601).
+- Una lesión cervical puede dar un nivel torácico (PMC13236685, PMC13203997).
+- Por eso el «T4–T5» del motor es defendible. Lo que estaba mal era mi expectativa, que solo admitía T5–T6.
+
+> **Test S01b (min y conf):** top-1 `LOC-SC-001`, `level === "spinal_cord"`, `side === "bilateral"`, `structure.atlas_id` coincide con `/^sc\.(c[1-8]|t[1-6])\./`, `status === "localized"` y `confidence ≥ 0.5`.
+
+Recomendación al motor, fuera del test: que la etiqueta diga «Médula a nivel T6 o por encima (con frecuencia T4–T6)» en lugar de «T4–T5».
+
+**M01b** (miastenia ocular sin campo de fatigabilidad). Debe localizar en la placa con confianza baja:
+- La fluctuación es característica.
+- La fatigabilidad aparece «typically, but not always».
+- Las pupilas son normales y se admite debilidad del orbicular (Kupersmith 2025, PMC12620256).
+
+> **Test M01b (min y conf):** top-1 `level === "nmj"`, `status === "low_confidence"`, `0.3 ≤ confidence < 0.6`, y al menos una sugerencia DISCRIMINATE con `pointer` que empiece por `/fatigability` o sea `/cranial_nerves/VII/eye_closure`.
+
+Debe pasar a `localized` ≥0.5 solo con fatigabilidad objetiva o debilidad del orbicular. ⚑ Diferenciales que hay que mantener: III nuclear, miopatía ocular (CPEO o DM1) y causa orbitaria.
+
+**Proyección con mi criterio automático** si se aplican estos tests y el cambio de AUT-001 (B16 pasa a «incierto aceptable»): 70 / 11 / 0.
+
+### Fuentes
+- **StatPearls:** NCBI Bookshelf no se puede abrir desde mi máquina (reCAPTCHA con curl, 403 con el lector web). De esos capítulos cito el **resumen de PubMed** (E-utilities): PMID 32965855, 28846241, 30480945, 32809425, 32644452, 32644454, 32119411, 32310389, 29939601, 28846321, 30969717, 31082049, 32310525, 33351409, 30020632, 29763176, 28722922, 30725691 y 30137813.
+- **Artículos abiertos en texto completo (PMC):** PMC6821638 (Leonhard 2019, SGB), PMC12334073, PMC12620256, PMC13792914, PMC13655152, PMC13588707, PMC13555602, PMC13793378, PMC13823590, PMC13236685 y PMC13203997.
+- **Otros resúmenes de PubMed:** PMID 28642018, 23849262, 38691500 y 37929475 (este último, solo el título ⚑).
+- **Reproducción:** `/workspace/medbot-notes/batch-03/f3-verify/` (`verify.mjs`, `probes.mjs`, `res-*.json`).
