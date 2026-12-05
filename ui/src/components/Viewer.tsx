@@ -14,6 +14,7 @@ import { useT } from '../app/ctx'
 import { loadRegistry } from '../engine/run'
 import type { Key } from '../i18n/strings'
 import { captionMore, captionTitle, fullName, lesionCaption, type Reg } from '../result/caption'
+import { invalidate } from '@react-three/fiber'
 import { closeVisor, openVisor, useHashRoute } from '../router/hash'
 import '../styles/viewer.css'
 
@@ -80,6 +81,7 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
   const panelBtnRef = useRef<HTMLButtonElement>(null)
   const expandBtnRef = useRef<HTMLButtonElement>(null)
   const closeBtnRef = useRef<HTMLButtonElement>(null)
+  const canvasRef = useRef<HTMLDivElement>(null)
   const [layers, setLayers] = useState<Record<string, LayerUiState> | null>(null)
   const [panel, setPanel] = useState(false)
   const [tab, setTab] = useState<'layers' | 'cut' | 'search'>('layers')
@@ -123,9 +125,18 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
     if (wasFull.current === full) return
     wasFull.current = full; setPanel(false)
     if (!full) expandBtnRef.current?.focus({ preventScroll: true })
-    const id = window.setTimeout(() => ref.current?.focusLesion(), 250)   // after the canvas has taken its new size
-    return () => window.clearTimeout(id)
+    invalidate()
+    const raf = requestAnimationFrame(() => invalidate())
+    const id = window.setTimeout(() => { invalidate(); ref.current?.focusLesion() }, 250)   // after the canvas has taken its new size
+    return () => { cancelAnimationFrame(raf); window.clearTimeout(id) }
   }, [full])
+  useEffect(() => {
+    const el = canvasRef.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => invalidate())
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   useEffect(() => () => closeVisor(), [])   // the panel goes away (e.g. new exam): don't leave #/visor behind
 
   useEffect(() => { loadRegistry().then((r) => setReg(r as Reg)) }, [])
@@ -223,13 +234,13 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
           <strong>{caption.name}{caption.more > 0 && <> <span className="nl-more-count">{captionMore(caption.more, l)}</span></>}</strong>
         </div>
       )}
-      <div className="nl-viewer-canvas">
+      <div className="nl-viewer-canvas" ref={canvasRef}>
         <Suspense fallback={<div className="nl-viewer-loading" role="status">…</div>}>
           <Neuro3DViewer ref={ref} payload={effective} layers={cur} isolate={isolate} autoGhost gizmo onViewChange={setView} onResolved={onResolved}
             explode={explode} clip={clip} onRegionSelected={(p) => { if (!p || p.id !== lastPick.current) { setIsolate(false); setPath(null) } lastPick.current = p?.id ?? null; setPick(p); if (p) setPanel(false) }} />
         </Suspense>
         {full && (
-          <button type="button" ref={closeBtnRef} className="nl-vbtn nl-vclose" {...tapProps(closeVisor)} aria-label={t('common.action.close')} title={t('common.action.close')}><X size={20} aria-hidden="true" /></button>
+          <button type="button" ref={closeBtnRef} className="nl-vbtn nl-vclose" {...tapProps(closeVisor)} aria-label={t('common.action.close')} title={t('common.action.close')}><span aria-hidden="true">←</span> {t('common.action.close')}</button>
         )}
         {full && caption && <div className="nl-vpill" title={caption.name}><span>{caption.name}</span></div>}
         {hint && (
@@ -257,12 +268,12 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
           <div className="nl-vpanel" ref={panelRef} role="dialog" aria-label={tab === 'layers' ? t('viewer.structures') : tab === 'cut' ? ux('v3.slice', l) : ux('v3.find', l)}>
             <div className="nl-vpanel-head">
               <h3>{tab === 'layers' ? t('viewer.structures') : tab === 'cut' ? ux('v3.slice', l) : ux('v3.find', l)}</h3>
-              <button type="button" className="nl-vpanel-x" onClick={() => setPanel(false)} aria-label={t('common.action.close')}><X size={20} aria-hidden="true" /></button>
+              <button type="button" className="nl-vpanel-x" {...tapProps(() => setPanel(false))} aria-label={t('common.action.close')} title={t('common.action.close')}><span aria-hidden="true">←</span> {t('common.action.close')}</button>
             </div>
             {tab === 'layers' && <>
               {GROUPS.filter((g) => g.keys.some(hasUrl)).map((g) => (
                 <label key={g.id} className="nl-vswitch">
-                  <span>{g.v3 ? ux(g.label as UxKey, l) : t(g.label as Key)}</span>
+                  <span>{g.id === 'stem' ? (l === 'es' ? 'Tronco y pares craneales' : 'Brainstem and cranial nerves') : g.v3 ? ux(g.label as UxKey, l) : t(g.label as Key)}</span>
                   <input type="checkbox" role="switch" checked={groupOn(g.keys)} onChange={(e) => setGroup(g.keys, e.target.checked)} />
                 </label>
               ))}
@@ -358,7 +369,7 @@ function Inspector({ pick, full, resolved, out, exam, viewer, isolated, onIsolat
           <h3>{pick.label}</h3>
           <p className="nl-small nl-muted">{SYSTEM_ES[pick.layer ?? ''] ?? ''}{isSchematic(pick.id) && <span className="nl-vinsp-schem"> · {ux('v3.insp.schematic', l)}</span>}</p>
         </div>
-        <button type="button" className="nl-vpanel-x" onClick={onClose} aria-label={t('common.action.close')}><X size={18} aria-hidden="true" /></button>
+        <button type="button" className="nl-vpanel-x" {...tapProps(onClose)} aria-label={t('common.action.close')} title={t('common.action.close')}><X size={18} aria-hidden="true" /></button>
       </header>
       <p className={`nl-vinsp-role nl-role-tag-${role}`}>{ux(`v3.insp.role.${role}` as UxKey, l)}{h && <> · {hypothesisTitle(h, l)}</>}</p>
       {card && explains.length > 0 && <div className="nl-small"><strong>{ux('v3.insp.explains', l)}:</strong> {explains.join('; ')}</div>}
