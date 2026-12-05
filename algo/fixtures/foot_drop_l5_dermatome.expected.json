@@ -4,7 +4,7 @@
   "exam_id": "ex-011-foot-drop-l5-derm-l",
   "engine": {
     "version": "0.6.0",
-    "ruleset_version": "0.7.0"
+    "ruleset_version": "0.8.0"
   },
   "status": "localized",
   "headline": {

@@ -66,6 +66,15 @@ export const CN_TABLE: CranialRow[] = [
       { when: { any: [{ val: "/cranial_nerves/eom/nystagmus/type", in: ["vertical_upbeat", "vertical_downbeat", "torsional", "gaze_evoked"] }, { val: "/cranial_nerves/eom/nystagmus/fast_phase", in: ["direction_changing", "up", "down", "{S}"] }] }, kind: "hard" }],
     alsoLesion: ["cn.8.{s}.nerve"], nuclei: [{ atlas_id: "bs.pons.{s}.vestibular_nuclei", role: "pathway", order: 1 }], focus: "cn.8.{s}.nerve", view: "lateral_{s}",
     suggest: [{ pointer: "/cranial_nerves/eom/skew_deviation", es: "Desviación oblicua (cover test): si existe, sospechar lesión central de tronco o cerebelo aunque el impulso sea patológico.", en: "Skew deviation (cover test): if present, suspect brainstem/cerebellar stroke even with an abnormal head impulse." }] },
+  // 0.8.0 MedBot batch-03 B14 (pending MedBot). The trochlear nucleus is CONTRALATERAL (fibres decussate): highlighted as pathway.
+  { id: "LOC-CN-004", n: 4, part: "nerve", prior: 0.5, when: { val: "/cranial_nerves/eom/cn4_palsy/{S}", in: ["present", "partial", "complete"] }, review: "0.8.0 MedBot batch-03 (pending MedBot/neurologist review)",
+    text: ["Paresia del IV par {S_lado} (diplopía vertical que empeora al mirar abajo y hacia dentro): nervio troclear {s}, o su núcleo en el mesencéfalo contralateral (las fibras se cruzan). La inclinación de la cabeza hacia el lado sano y la prueba de Bielschowsky lo confirman; la desviación oblicua (skew) es el diferencial central.",
+      "{S} CN IV palsy (vertical diplopia worse looking down and in): {s} trochlear nerve, or its nucleus in the contralateral midbrain (fibres decussate). Head tilt to the healthy side and the Bielschowsky test confirm it; skew deviation is the central differential."],
+    label: ["Nervio troclear (IV) {s}", "{s} trochlear nerve (IV)"], syndrome: ["SYN.CN4_PALSY", "Paresia del IV par", "Fourth nerve palsy"],
+    explains: ["/cranial_nerves/eom/cn4_palsy/{S}", "/cranial_nerves/eom/diplopia"], contradicts: [...NOT_FATIGABLE, { when: { val: "/cranial_nerves/eom/skew_deviation", in: ["present"] }, kind: "soft" }],
+    nuclei: [{ atlas_id: "bs.midbrain.m.trochlear_decussation", role: "pathway", order: 1 }], view: "posterior",
+    suggest: [{ pointer: "/cranial_nerves/eom/skew_deviation", es: "Cover test alterno e inclinación cefálica (Bielschowsky, 3 pasos de Parks): la desviación oblicua (skew) apunta a tronco/cerebelo, no al IV.", en: "Alternate cover test and head tilt (Bielschowsky, Parks 3-step): skew deviation points to brainstem/cerebellum, not CN IV." },
+      { pointer: "/cranial_nerves/eom/cn3_palsy", es: "III par y pupilas: descartan una lesión mesencefálica o del seno cavernoso más amplia.", en: "CN III and pupils: exclude a broader midbrain or cavernous sinus lesion." }] },
 ];
 const BY_ID = new Map(CN_TABLE.map((r) => [r.id, cranialRule(r)]));
 export const CN = (id: string): LocRule => { const r = BY_ID.get(id); if (!r) throw new Error(`CN family: no row ${id}`); return r; };

@@ -3,6 +3,8 @@
 // ventral pons), Lambert-Eaton pattern (presynaptic NMJ), facial + distal myopathy (myotonic dystrophy pattern) and
 // hemiparesis without pyramidal signs (acute UMN can be flaccid/areflexic: central, not radicular).
 import { fn, sign, type Cond, type LocRule } from "./dsl.ts";
+import { PN } from "./families/pn.ts";
+import { CN } from "./families/cn.ts";
 
 const REV = "0.7.0 MedBot batch-03 (pending MedBot/neurologist review)";
 type Hyp = LocRule["hyp"];
@@ -123,4 +125,85 @@ export const B03_RULES: LocRule[] = [
       contradicts: [{ when: abn("/sensory/**"), kind: "soft" }],
       highlight: [{ atlas_id: "wm.{s}.internal_capsule_posterior_limb", role: "lesion" }, { atlas_id: "bs.pons.{s}.corticospinal_tract", role: "candidate" }],
       camera: { focus: "wm.{s}.internal_capsule_posterior_limb", view: "lateral_{s}" }, layers: ["subcortical", "brainstem"] }),
+
+  // ======== 0.8.0 — batch-03 cases still wrong after 0.7.0 (ALL pending MedBot) ========
+  // Family rows (data tables): sensory-only median, axillary, long thoracic, femoral, trochlear.
+  PN("LOC-PN-023"), PN("LOC-PN-060"), PN("LOC-PN-061"), PN("LOC-PN-070"), CN("LOC-CN-004"),
+
+  // P15 (Erb): C5–C6 muscles weak with serratus (long thoracic, root-level branch) spared = upper trunk, distal to the roots.
+  L("LOC-PLX-010", "side", { all: [{ not: UMN_ANY }, fn("mus", { groups: ["shoulder_abduction", "shoulder_external_rotation", "elbow_flexion", "forearm_supination", "elbow_flexion_brachioradialis"], is: "weak", min: 2 }),
+      { not: fn("weakIn", { side: "S", limb: "leg" }) }] },
+    "Debilidad de músculos C5–C6 {S_lado} (deltoides, infraespinoso, bíceps, supinador): tronco superior del plexo braquial {s}; un serrato anterior (torácico largo) respetado lo sitúa distal a las raíces (Erb).",
+    "{S} weakness of C5–C6 muscles (deltoid, infraspinatus, biceps, supinator): {s} upper trunk of the brachial plexus; a spared serratus anterior (long thoracic) places it distal to the roots (Erb).",
+    { level: "plexus", lesionSide: "ipsi", prior: 0, lesion_pattern: "focal",
+      structure: { atlas_id: "pns.brachial.{s}.upper_trunk", es: "Tronco superior del plexo braquial {s}", en: "{s} brachial plexus upper trunk" },
+      syndrome: { code: "SYN.UPPER_TRUNK_PLEXOPATHY", es: "Plexopatía braquial de tronco superior (Erb)", en: "Upper trunk brachial plexopathy (Erb)" }, territory: null,
+      explains: ["/motor/groups/shoulder_abduction/{S}", "/motor/groups/shoulder_external_rotation/{S}", "/motor/groups/elbow_flexion/{S}", "/motor/groups/forearm_supination/{S}", "/motor/groups/elbow_flexion_brachioradialis/{S}",
+        "/motor/groups/wrist_extension/{S}", "/reflexes/deep_tendon/biceps/{S}", "/reflexes/deep_tendon/brachioradialis/{S}", "/sensory/regions/*/C5/{S}", "/sensory/regions/*/C6/{S}", "/sensory/regions/*/n.axillary/{S}", "/sensory/regions/*/n.musculocutaneous/{S}", "/sensory/overall/*"],
+      contradicts: [{ when: fn("mus", { groups: ["finger_abduction", "thumb_abduction", "finger_flexion"], is: "weak" }), kind: "soft" }],
+      discriminators: [{ id: "DSC-SERRATUS_SPARED", weight: 2.5 }],
+      highlight: [{ atlas_id: "pns.brachial.{s}.upper_trunk", role: "lesion" }, { atlas_id: "pns.brachial.{s}.long_thoracic", role: "spared", when: fn("mus", { group: "scapular_protraction", is: "normal" }) }],
+      camera: { focus: "pns.brachial.{s}.upper_trunk", view: "anterior" }, layers: ["peripheral_nerves"],
+      suggest: [{ pointer: "/motor/groups/scapular_protraction", es: "Serrato anterior (escápula alada) y romboides: respetados = tronco superior; débiles = raíces C5–C6.", en: "Serratus anterior (winging) and rhomboids: spared = upper trunk; weak = C5–C6 roots." }] }),
+
+  // B16: isolated Horner (miosis + partial ptosis, anisocoria greater in the dark). The level of the oculosympathetic pathway
+  // cannot be set from the exam alone. Atlas: the registry only has the brainstem descending sympathetic tract (no cervical
+  // chain / carotid plexus IDs) → structure = medullary segment (most frequent central site) + pons/midbrain as candidates.
+  L("LOC-AUT-001", "side", { all: [sign("SIGN.HORNER"), { not: { val: "/cranial_nerves/eom/cn3_palsy/{S}", in: ["partial", "complete"] } }] },
+    "Miosis y ptosis parcial {S_f} (anisocoria mayor en la oscuridad): síndrome de Horner, vía oculosimpática {s}. La exploración no fija el nivel (central, preganglionar o posganglionar): los signos acompañantes lo deciden.",
+    "{S} miosis and partial ptosis (anisocoria greater in the dark): Horner syndrome, {s} oculosympathetic pathway. The exam does not fix the level (central, preganglionic or postganglionic): accompanying signs decide.",
+    { level: "cns_unspecified", lesionSide: "ipsi", prior: 1, lesion_pattern: "focal",
+      structure: { atlas_id: "bs.medulla.{s}.descending_sympathetic", es: "Vía oculosimpática {s} (nivel no determinable)", en: "{s} oculosympathetic pathway (level undetermined)" },
+      syndrome: { code: "SYN.HORNER", es: "Síndrome de Horner", en: "Horner syndrome" }, territory: null,
+      explains: ["/cranial_nerves/pupils/size/{S}", "/cranial_nerves/pupils/anisocoria_greater_in", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/light_reaction/{S}"],
+      contradicts: [{ when: { val: "/cranial_nerves/pupils/light_reaction/{S}", in: ["nonreactive", "sluggish"] }, kind: "soft" }],
+      highlight: [{ atlas_id: "bs.medulla.{s}.descending_sympathetic", role: "lesion" }, { atlas_id: "bs.pons.{s}.descending_sympathetic", role: "candidate" }, { atlas_id: "bs.midbrain.{s}.descending_sympathetic", role: "candidate" }],
+      camera: { focus: "bs.medulla.{s}.descending_sympathetic", view: "lateral_{s}" }, layers: ["brainstem"],
+      suggest: [{ pointer: "/cranial_nerves/V/sensation", es: "Sensibilidad facial, ataxia y pares bajos: Horner central (bulbo lateral).", en: "Facial sensation, ataxia and lower cranial nerves: central Horner (lateral medulla)." },
+        { pointer: "/motor/groups/finger_abduction", es: "Mano (C8–T1) y dolor cervical: Horner preganglionar (Pancoast, disección).", en: "Hand (C8–T1) and neck pain: preganglionic Horner (Pancoast, dissection)." }] }),
+
+  // B04: upgaze palsy + light-near dissociation / vertical (convergence-retraction) nystagmus = dorsal midbrain (Parinaud).
+  L("LOC-BS-034", "none", { all: [{ val: "/cranial_nerves/eom/vertical_gaze_palsy", in: ["upgaze", "both"] },
+      { any: [{ all: [{ val: "/cranial_nerves/pupils/light_reaction/L", in: ["sluggish", "nonreactive"] }, { val: "/cranial_nerves/pupils/accommodation/L", in: ["brisk", "normal"] }] },
+        { all: [{ val: "/cranial_nerves/pupils/light_reaction/R", in: ["sluggish", "nonreactive"] }, { val: "/cranial_nerves/pupils/accommodation/R", in: ["brisk", "normal"] }] },
+        { val: "/cranial_nerves/eom/nystagmus/type", in: ["vertical_upbeat", "convergence_retraction"] }] }] },
+    "Parálisis de la mirada vertical hacia arriba con disociación luz-cerca o nistagmo vertical/de convergencia-retracción: mesencéfalo dorsal (pretecho y comisura posterior; síndrome de Parinaud).",
+    "Upgaze palsy with light-near dissociation or vertical / convergence-retraction nystagmus: dorsal midbrain (pretectum and posterior commissure; Parinaud syndrome).",
+    { level: "brainstem", sublevel: "midbrain", lesionSide: "midline", prior: 1, lesion_pattern: "focal",
+      structure: { atlas_id: "bs.midbrain.m.gross", es: "Mesencéfalo dorsal (pretecho / comisura posterior)", en: "Dorsal midbrain (pretectum / posterior commissure)" },
+      syndrome: { code: "SYN.PARINAUD", es: "Síndrome de Parinaud (mesencéfalo dorsal)", en: "Parinaud (dorsal midbrain) syndrome" }, territory: null,
+      explains: ["/cranial_nerves/eom/vertical_gaze_palsy", "/cranial_nerves/eom/nystagmus/**", "/cranial_nerves/pupils/**", "/cranial_nerves/eom/diplopia", "/cranial_nerves/eom/skew_deviation", "/cranial_nerves/eyelids/**"],
+      contradicts: [],
+      highlight: [{ atlas_id: "bs.midbrain.l.pretectum", role: "lesion" }, { atlas_id: "bs.midbrain.r.pretectum", role: "lesion" }, { atlas_id: "bs.midbrain.l.superior_colliculus", role: "candidate" }, { atlas_id: "bs.midbrain.r.superior_colliculus", role: "candidate" }, { atlas_id: "bs.midbrain.l.rimlf", role: "candidate" }, { atlas_id: "bs.midbrain.r.rimlf", role: "candidate" }],
+      camera: { focus: "bs.midbrain.m.gross", view: "posterior" }, layers: ["brainstem"],
+      suggest: [{ pointer: "/cranial_nerves/II/fundus", es: "Fondo de ojo: papiledema sugiere hidrocefalia (tumor pineal).", en: "Fundus: papilledema suggests hydrocephalus (pineal tumour)." }] }),
+
+  // C05: fluent aphasia with good comprehension and disproportionately impaired repetition = conduction aphasia, dominant
+  // supramarginal gyrus / arcuate fasciculus (no arcuate ID in the registry → supramarginal cortex).
+  L("LOC-CTX-007", "none", { all: [{ val: "/mental_status/language/repetition", in: ["impaired"] }, { val: "/mental_status/language/comprehension", in: ["intact", "normal"] },
+      { not: { val: "/mental_status/language/fluency", in: ["nonfluent", "non_fluent", "impaired"] } }] },
+    "Afasia fluente con comprensión conservada y repetición alterada (desproporcionada): afasia de conducción, giro supramarginal / fascículo arcuato del hemisferio dominante ({s}).",
+    "Fluent aphasia with preserved comprehension and (disproportionately) impaired repetition: conduction aphasia, dominant ({s}) supramarginal gyrus / arcuate fasciculus.",
+    { level: "cortex", lesionSide: "dominant", prior: 1, lesion_pattern: "focal",
+      structure: { atlas_id: "ctx.{s}.supramarginal", es: "Giro supramarginal {s} / fascículo arcuato (hemisferio dominante)", en: "{s} supramarginal gyrus / arcuate fasciculus (dominant hemisphere)" },
+      syndrome: { code: "SYN.CONDUCTION_APHASIA", es: "Afasia de conducción", en: "Conduction aphasia" },
+      territory: { atlas_id: "terr.mca.{s}.territory", es: "ACM {s_f} (división posterior) — territorio compatible (no implica etiología)", en: "{s} MCA (posterior division) — compatible territory (does not imply etiology)" },
+      explains: ["/mental_status/language/**", "/speech/*"],
+      contradicts: [{ when: { val: "/mental_status/language/comprehension", in: ["impaired"] }, kind: "incompatible" }, { when: { val: "/mental_status/language/fluency", in: ["nonfluent", "non_fluent", "impaired"] }, kind: "incompatible" }],
+      highlight: [{ atlas_id: "ctx.{s}.supramarginal", role: "lesion" }, { atlas_id: "ctx.{s}.superiortemporal", role: "candidate" }, { atlas_id: "terr.mca.{s}.territory", role: "territory" }],
+      camera: { focus: "ctx.{s}.supramarginal", view: "lateral_{s}" }, layers: ["cortex", "vessels"] }),
+
+  // C11: Gerstmann tetrad (agraphia, acalculia, finger agnosia, L-R disorientation) = dominant angular gyrus. The registry
+  // (Desikan-Killiany) has no angular gyrus ID: it lies in the inferior parietal region → ctx.{s}.inferiorparietal.
+  L("LOC-CTX-008", "none", { val: "/mental_status/cortical_signs/gerstmann", in: ["present"] },
+    "Síndrome de Gerstmann (agrafia, acalculia, agnosia digital, desorientación derecha-izquierda): giro angular del hemisferio dominante ({s}), en la corteza parietal inferior.",
+    "Gerstmann syndrome (agraphia, acalculia, finger agnosia, right-left disorientation): dominant ({s}) angular gyrus, in the inferior parietal cortex.",
+    { level: "cortex", lesionSide: "dominant", prior: 1, lesion_pattern: "focal",
+      structure: { atlas_id: "ctx.{s}.inferiorparietal", es: "Giro angular {s} (parietal inferior, hemisferio dominante)", en: "{s} angular gyrus (inferior parietal, dominant hemisphere)" },
+      syndrome: { code: "SYN.GERSTMANN", es: "Síndrome de Gerstmann", en: "Gerstmann syndrome" },
+      territory: { atlas_id: "terr.mca.{s}.territory", es: "ACM {s_f} (división posterior) — territorio compatible (no implica etiología)", en: "{s} MCA (posterior division) — compatible territory (does not imply etiology)" },
+      explains: ["/mental_status/cortical_signs/gerstmann", "/mental_status/language/writing", "/mental_status/language/reading", "/mental_status/language/naming", "/mental_status/language/overall"],
+      contradicts: [],
+      highlight: [{ atlas_id: "ctx.{s}.inferiorparietal", role: "lesion" }, { atlas_id: "ctx.{s}.supramarginal", role: "candidate" }, { atlas_id: "terr.mca.{s}.territory", role: "territory" }],
+      camera: { focus: "ctx.{s}.inferiorparietal", view: "lateral_{s}" }, layers: ["cortex", "vessels"] }),
 ];

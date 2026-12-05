@@ -3,10 +3,10 @@ import { allItems, nextPending, signUsers } from '../src/review/model'
 
 describe('review model', () => {
   const items = allItems()
-  it('counts per family (0.4.0: 24 syndrome rules, 16 discriminators added)', () => {
-    expect(items.filter((i) => i.kind === 'loc').length).toBe(121)
+  it('counts per family (0.4.0: 24 syndrome rules, 16 discriminators; ruleset 0.7.0 +9 localize, 0.8.0 +10 localize, +4 discriminators)', () => {
+    expect(items.filter((i) => i.kind === 'loc').length).toBe(140)
     expect(items.filter((i) => i.kind === 'sig').length).toBe(35)
-    expect(items.filter((i) => i.kind === 'dis').length).toBe(62)
+    expect(items.filter((i) => i.kind === 'dis').length).toBe(66) // +4 in 0.7.0–0.8.0: SENSORY_ALL_NORMAL, DISTAL_WEAK, THORACIC_LEVEL, SERRATUS_SPARED
   })
   it('finds users of a derived sign', () => {
     const u = signUsers('SIGN.HORNER')

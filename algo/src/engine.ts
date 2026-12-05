@@ -21,7 +21,7 @@ export const evidenceWeight = (exam: any, ptr: string): number => {
 };
 export const SCHEMA_VERSION = "0.4.1";
 export const ENGINE_VERSION = "0.6.0";
-export const RULESET_VERSION = "0.7.0";
+export const RULESET_VERSION = "0.8.0";
 /** Coarse fallback (0.2.2): confidence cap when only coarse hypotheses exist, and fixed weight of a coarse hypothesis appended after specific ones. */
 export const COARSE_CAP = 0.5;
 export const COARSE_APPENDED = 0.05;

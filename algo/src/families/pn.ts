@@ -42,6 +42,7 @@ const LS = (s: string) => site("lumbosacral", s), BR = (s: string) => site("brac
 const MB = "medical-review.md §01 v0 (MedBot)";
 const ARM = "VP round 3 (pending MedBot)";
 const SYN = "0.4.0 syndromes (pending human clinical review)";
+const B03 = "0.8.0 MedBot batch-03 (pending MedBot/neurologist review)";
 
 /** The table. Order inside the table is irrelevant: rules.ts places each row by ID (rule order breaks ties). */
 export const PN_TABLE: NerveRow[] = [
@@ -138,6 +139,48 @@ export const PN_TABLE: NerveRow[] = [
     sens: ["n.lateral_femoral_cutaneous"], pos: ["n.lateral_femoral_cutaneous"], extra: ["/sensory/overall/*"],
     contradicts: [{ when: fn("dtrIs", { reflex: "patellar", is: "reduced" }), kind: "incompatible" }], view: "anterior",
     suggest: [{ pointer: "/motor/groups/knee_extension", es: "Cuádriceps y reflejo rotuliano: si están afectados, pensar en L3–L4 o femoral.", en: "Quadriceps and knee jerk: if affected, think L3–L4 or femoral." }] },
+  // ---- 0.8.0 MedBot batch-03 still-wrong cases (new rows, ALL pending MedBot)
+  { id: "LOC-PN-023", plexus: "brachial", site: "median.carpal_tunnel", prior: 1, review: B03,
+    when: { all: [notUmn, fn("sensIs", { regions: ["n.median"], is: "abnormal" }), { not: fn("sensIs", { regions: ["n.ulnar", "n.radial_superficial", "C6", "C7", "C8"], is: "abnormal" }) },
+      { not: sign("SIGN.MEDIAN_HAND_PATTERN") }, { not: fn("weakIn", { groups: ["finger_abduction", "elbow_extension", "wrist_extension", "elbow_flexion"], definite: false }) }] },
+    text: ["Hipoestesia en el territorio del mediano {S_lado} (dedos I–III) sin comparador cubital explorado: nervio mediano {s}, probablemente en el túnel carpiano (la forma solo sensitiva es la más frecuente); menos certeza que el patrón completo.",
+      "{S} sensory loss in median territory (digits I–III) without an examined ulnar comparator: {s} median nerve, probably at the carpal tunnel (the sensory-only form is the most frequent); less certain than the full pattern."],
+    label: ["N. mediano {s} (probablemente en el túnel carpiano; patrón sensitivo)", "{s} median nerve (probably carpal tunnel; sensory pattern)"],
+    syndrome: ["SYN.CTS_SENSORY", "Túnel carpiano (patrón sensitivo)", "Carpal tunnel (sensory pattern)"],
+    motor: ["thumb_abduction"], sens: ["n.median"], pos: ["n.median"], extra: ["/sensory/overall/*"],
+    disc: [["DSC-MEDIAN_FOREARM_WEAK", -3], ["DSC-PALMAR_CUTANEOUS_LOSS", -2]], hl: [{ atlas_id: BR("median"), role: "pathway" }], view: "anterior",
+    suggest: [{ pointer: "/sensory/regions/light_touch/n.ulnar", es: "Sensibilidad del V dedo (cubital): si es normal confirma el patrón mediano.", en: "Little-finger (ulnar) sensation: normal confirms the median pattern." },
+      { pointer: "/motor/groups/thumb_abduction", es: "Abductor corto del pulgar y atrofia tenar: gravedad del atrapamiento.", en: "Abductor pollicis brevis and thenar atrophy: severity of the entrapment." }] },
+  { id: "LOC-PN-060", plexus: "brachial", site: "axillary", prior: 1.5, review: B03,
+    when: { all: [notUmn, fn("mus", { group: "shoulder_abduction", is: "weak" }), { any: [fn("sensIs", { regions: ["n.axillary"], is: "abnormal" }), fn("mus", { groups: ["elbow_flexion", "shoulder_external_rotation"], is: "normal", all: true })] },
+      { not: fn("mus", { groups: ["elbow_flexion", "forearm_supination", "elbow_flexion_brachioradialis"], is: "weak" }) }] },
+    text: ["Abducción del hombro débil (deltoides) {S_lado} con flexión del codo y rotación externa respetadas ± hipoestesia del parche del hombro: nervio axilar {s}.",
+      "{S} weak shoulder abduction (deltoid) with spared elbow flexion and external rotation ± shoulder-patch sensory loss: {s} axillary nerve."],
+    label: ["N. axilar {s}", "{s} axillary nerve"], syndrome: ["SYN.AXILLARY_NEUROPATHY", "Afectación del nervio axilar", "Axillary mononeuropathy"],
+    motor: ["shoulder_abduction"], sens: ["n.axillary"], extra: ["/sensory/overall/*"],
+    contradicts: [{ when: fn("mus", { groups: ["elbow_flexion", "shoulder_external_rotation", "forearm_supination"], is: "weak" }), kind: "incompatible" }, { when: fn("dtrIs", { reflexes: ["biceps", "brachioradialis"], is: "reduced" }), kind: "incompatible" }],
+    view: "lateral_{s}",
+    suggest: [{ pointer: "/sensory/regions/light_touch/n.axillary", es: "Sensibilidad de la cara lateral del hombro (parche del axilar).", en: "Lateral shoulder sensation (axillary patch)." },
+      { pointer: "/motor/groups/shoulder_external_rotation", es: "Rotación externa (infraespinoso, C5): débil sugiere raíz C5 o tronco superior.", en: "External rotation (infraspinatus, C5): weakness suggests C5 root or upper trunk." }] },
+  { id: "LOC-PN-061", plexus: "brachial", site: "long_thoracic", prior: 1.5, review: B03,
+    when: { all: [notUmn, { any: [{ val: "/motor/scapular_winging/{S}", in: ["present"] }, fn("mus", { group: "scapular_protraction", is: "weak" })] },
+      { not: fn("mus", { groups: ["shoulder_abduction", "shoulder_external_rotation", "elbow_flexion", "elbow_extension", "wrist_extension"], is: "weak" }) }] },
+    text: ["Escápula alada {S_f} (serrato anterior) sin otra debilidad del brazo: nervio torácico largo {s}.", "{S} scapular winging (serratus anterior) without other arm weakness: {s} long thoracic nerve."],
+    label: ["N. torácico largo {s}", "{s} long thoracic nerve"], syndrome: ["SYN.LONG_THORACIC_NEUROPATHY", "Afectación del nervio torácico largo", "Long thoracic mononeuropathy"],
+    motor: ["scapular_protraction"], extra: ["/motor/scapular_winging/{S}"],
+    contradicts: [{ when: fn("mus", { groups: ["shoulder_abduction", "shoulder_external_rotation", "elbow_flexion", "elbow_extension"], is: "weak" }), kind: "incompatible" }, { when: fn("sensIs", { regions: ["C5", "C6", "C7", "n.axillary"], is: "abnormal" }), kind: "soft" }],
+    view: "posterior",
+    suggest: [{ pointer: "/motor/groups/shoulder_abduction", es: "Deltoides, infraespinoso y bíceps normales separan el torácico largo de C5–C7 / plexo.", en: "Normal deltoid, infraspinatus and biceps separate the long thoracic nerve from C5–C7 / plexus." }] },
+  { id: "LOC-PN-070", plexus: "lumbosacral", site: "femoral", prior: 1.5, review: B03,
+    when: { all: [notUmn, fn("mus", { group: "knee_extension", is: "weak" }), { any: [fn("dtrIs", { reflex: "patellar", is: "reduced" }), fn("sensIs", { regions: ["n.femoral_saphenous"], is: "abnormal" })] },
+      fn("mus", { group: "hip_adduction", is: "normal" })] },
+    text: ["Extensión de rodilla débil {S_lado} con rotuliano disminuido o hipoestesia safena y aductores respetados: nervio femoral {s} (los aductores, obturador L2–L4, separan el femoral de la raíz L3–L4 y del plexo lumbar).",
+      "{S} weak knee extension with reduced knee jerk or saphenous sensory loss and spared adductors: {s} femoral nerve (adductors, obturator L2–L4, separate it from the L3–L4 root and lumbar plexus)."],
+    label: ["N. femoral {s}", "{s} femoral nerve"], syndrome: ["SYN.FEMORAL_NEUROPATHY", "Afectación del nervio femoral", "Femoral mononeuropathy"],
+    motor: ["knee_extension", "hip_flexion"], sens: ["n.femoral_saphenous"], dtr: ["patellar"], extra: ["/sensory/overall/*", "/gait/*"],
+    contradicts: [{ when: fn("mus", { groups: ["hip_adduction", "ankle_inversion", "hip_abduction"], is: "weak" }), kind: "incompatible" }],
+    view: "anterior",
+    suggest: [{ pointer: "/motor/groups/hip_adduction", es: "Aductores (obturador): normales = femoral; débiles = raíz L3–L4 o plexo lumbar.", en: "Adductors (obturator): normal = femoral; weak = L3–L4 root or lumbar plexus." }] },
 ];
 const BY_ID = new Map(PN_TABLE.map((r) => [r.id, nerveRule(r)]));
 /** Generated rule for one table row (throws on an unknown ID so a typo cannot silently drop a rule). */

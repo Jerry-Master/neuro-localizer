@@ -100,6 +100,8 @@ const LIST: Discriminator[] = [
     "sensibilidad explorada y normal (va en contra de nervio periférico sensitivo-motor)", "sensation examined and normal (argues against a sensorimotor nerve process)"),
   d("DSC-DISTAL_WEAK", LR((s) => fn("weakIn", { side: s, groups: ["ankle_dorsiflexion", "ankle_plantarflexion", "finger_abduction", "finger_flexion", "wrist_extension"], definite: false })),
     "debilidad distal", "distal weakness"),
+  d("DSC-SERRATUS_SPARED", { all: [fn("mus", { group: "scapular_protraction", is: "normal" }), { not: { val: "/motor/scapular_winging/{S}", in: ["present"] } }] },
+    "serrato anterior respetado (lesión distal a las raíces)", "serratus anterior spared (lesion distal to the roots)"),
   d("DSC-THORACIC_LEVEL", fn("level", { above: "L1" }), "nivel sensitivo por encima de L1 (médula, no cola de caballo)", "sensory level above L1 (cord, not cauda equina)"),
   d("DSC-ROMBERG", { val: "/gait/romberg/result", in: ["positive"] }, "Romberg positivo (ataxia sensitiva)", "positive Romberg (sensory ataxia)"),
 ];

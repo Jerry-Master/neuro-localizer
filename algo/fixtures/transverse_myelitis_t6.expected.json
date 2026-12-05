@@ -4,7 +4,7 @@
   "exam_id": "ex-transverse-myelitis-t6",
   "engine": {
     "version": "0.6.0",
-    "ruleset_version": "0.7.0"
+    "ruleset_version": "0.8.0"
   },
   "status": "localized",
   "headline": {

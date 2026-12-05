@@ -10,11 +10,16 @@ import { CASES, REGISTRY, load } from "./helpers.ts";
 import { oneSigns, twoSigns, exam } from "./battery.ts";
 import { FAMILY_IDS, canon, maskP3, hash } from "./family-canon.ts";
 
+/** Rows added after the baseline (0.8.0, MedBot batch-03, pending): no hand-written original; present in both A/B arms. */
+const NEW_IDS = ["LOC-PN-023", "LOC-PN-060", "LOC-PN-061", "LOC-PN-070", "LOC-CN-004"];
+
 const BASE = load("test/data/family-baseline.json");
 const fam = new Set(FAMILY_IDS);
+const famAll = new Set([...FAMILY_IDS, ...NEW_IDS]);
 
 test("families: every PN/CN table row generates exactly the hand-written rule (canonical form)", () => {
-  assert.deepEqual([...PN_TABLE, ...CN_TABLE].map((r) => r.id).sort(), [...FAMILY_IDS].sort());
+  assert.deepEqual([...PN_TABLE, ...CN_TABLE].map((r) => r.id).sort(), [...FAMILY_IDS, ...NEW_IDS].sort());
+  for (const id of NEW_IDS) assert.equal(LOCALIZE.filter((r) => r.id === id && r.validation === "pending").length, 1, `${id} present once, pending`);
   for (const id of FAMILY_IDS) {
     const rules = LOCALIZE.filter((r) => r.id === id);
     assert.equal(rules.length, 1, `${id} present once`);
@@ -57,10 +62,10 @@ test("families property: L/R mirror symmetry of every PN/CN hypothesis on the si
   for (const [i, s] of oneSigns().entries()) {
     const e = exam(`m-${i}`, [s]);
     const a: any = localize(e, { registry: REGISTRY });
-    if (!a.hypotheses.some((h: any) => fam.has(h.rule_ids[0]))) continue;
+    if (!a.hypotheses.some((h: any) => famAll.has(h.rule_ids[0]))) continue;
     const m = structuredClone(e); for (const k of ["motor", "reflexes", "sensory", "cranial_nerves", "gait", "coordination"]) if (m[k]) m[k] = mirror(m[k]);
     const b: any = localize(m, { registry: REGISTRY });
-    const key = (o: any, flip: boolean) => o.hypotheses.filter((h: any) => fam.has(h.rule_ids[0])).map((h: any) => `${h.rule_ids[0]}:${flip ? mirrorSide(h.side) : h.side}:${h.score}:${h.confidence}`).sort();
+    const key = (o: any, flip: boolean) => o.hypotheses.filter((h: any) => famAll.has(h.rule_ids[0])).map((h: any) => `${h.rule_ids[0]}:${flip ? mirrorSide(h.side) : h.side}:${h.score}:${h.confidence}`).sort();
     assert.deepEqual(key(b, true), key(a, false), `${s.ptr}=${JSON.stringify(s.value)}`);
     n++;
   }

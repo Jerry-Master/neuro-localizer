@@ -25,8 +25,12 @@ const assertRelevant = (o: any, ctx: string) => {
 // ---- 32 prioritized cases. [#, case, variant, expectation]. «ok» = MedBot automatic criterion OK (top-1 + localized + ≥ 0.5).
 type V = "min" | "conf";
 const OK: [number, string, V][] = [[2, "B18_", "min"], [3, "B08_", "conf"], [4, "B12_", "conf"], [5, "B03_", "conf"], [7, "M03_", "conf"], [8, "M05_", "conf"],
-  [9, "P09_", "conf"], [12, "B10_", "conf"], [13, "C10_", "conf"], [17, "C21_", "conf"], [19, "B07_wallenberg_R_min", "min"]];
-for (const [n, id, v] of OK) test(`b03 P${n <= 12 ? 0 : 1} #${n} ${id} (${v}): MedBot OK`, () => {
+  [9, "P09_", "conf"], [12, "B10_", "conf"], [13, "C10_", "conf"], [17, "C21_", "conf"], [19, "B07_wallenberg_R_min", "min"],
+  // 0.8.0 (pending MedBot): conduction aphasia, upper trunk, Horner, sensory-only CTS (+ P08 «min»), Gerstmann, Parinaud,
+  // axillary, femoral, long thoracic; and the isolated IV palsy (P2 #31) now localizes.
+  [10, "C05_", "conf"], [10, "C05_", "min"], [11, "P15_", "conf"], [11, "P15_", "min"], [14, "B16_", "conf"], [15, "P08b", "conf"], [15, "P08b", "min"], [15, "P08_STC_R", "min"],
+  [16, "C11_", "conf"], [18, "B04_", "conf"], [20, "P16_", "conf"], [21, "P17_", "conf"], [22, "P18_", "conf"], [22, "P18_", "min"], [31, "B14_", "conf"], [31, "B14_", "min"]];
+for (const [n, id, v] of OK) test(`b03 P${n <= 12 ? 0 : n <= 23 ? 1 : 2} #${n} ${id} (${v}): MedBot OK`, () => {
   const c = C(id), o = run(b03Exam(c, v)), j = judge(c, o);
   assert.equal(j.auto, "OK", `${c.id}: ${o.status} ${j.hyps.slice(0, 2).map((h: any) => `${h.rule}|${h.side}|${h.conf}`).join(" ; ")}`);
   assert.ok(validateOut(o), JSON.stringify(validateOut.errors));
@@ -48,22 +52,13 @@ test("b03 P0 #6 S01b spinal shock: thoracic cord (not cauda equina) with confide
 });
 // Still wrong after 0.7.0: missing rules (nerve/plexus families not yet covered) or open clinical questions → todo with reason.
 const TODO: [number, string, V, string][] = [
-  [10, "C05_", "conf", "conduction aphasia needs a repetition-specific rule (supramarginal/arcuate); CTX-003 explains repetition"],
-  [11, "P15_", "conf", "no brachial-plexus upper-trunk rule yet (plexus family pending); C5/C6 roots win"],
-  [14, "B16_", "conf", "no oculosympathetic (Horner) rule yet; only coarse CRS-037"],
-  [15, "P08b", "conf", "median rule requires motor involvement; pure sensory median pattern not covered"],
-  [16, "C11_", "conf", "no Gerstmann/angular-gyrus rule yet"],
-  [18, "B04_", "conf", "no dorsal midbrain (Parinaud) rule yet"],
-  [20, "P16_", "conf", "no axillary nerve rule yet (PN family row to add)"],
-  [21, "P17_", "conf", "no femoral nerve rule yet (PN family row to add)"],
-  [22, "P18_", "conf", "no long thoracic nerve rule yet (PN family row to add)"],
-  [23, "M01b", "conf", "ocular MG without fatigability: no NMJ ocular rule; needs MedBot criterion"],
+  [23, "M01b", "conf", "ocular MG without fatigability: no ocular NMJ rule; MedBot criterion pending (the engine should suggest fatigability)"],
 ];
 for (const [n, id, v, why] of TODO) test(`b03 #${n} ${id} (${v})`, { todo: why }, () => {
   const c = C(id); assert.equal(judge(c, run(b03Exam(c, v))).auto, "OK");
 });
 // P2 (24–32): «incierto, aceptable» per MedBot: correct structure present + any DISCRIMINATE suggestion is relevant.
-const UNCERTAIN: [number, string][] = [[24, "C01_"], [25, "C08_"], [26, "C13_"], [27, "C15_"], [27, "C16_"], [28, "C17_"], [29, "C18_"], [30, "C19_"], [31, "B14_"], [32, "B01c"]];
+const UNCERTAIN: [number, string][] = [[24, "C01_"], [25, "C08_"], [26, "C13_"], [27, "C15_"], [27, "C16_"], [28, "C17_"], [29, "C18_"], [30, "C19_"], [32, "B01c"]];
 for (const [n, id] of UNCERTAIN) test(`b03 P2 #${n} ${id}: correct structure in the differential, relevant DISCRIMINATE`, () => {
   const c = C(id);
   for (const v of ["min", "conf"] as const) {
@@ -71,6 +66,14 @@ for (const [n, id] of UNCERTAIN) test(`b03 P2 #${n} ${id}: correct structure in 
     assert.notEqual(judge(c, o).auto, "incorrecto", `${c.id} ${v}`);
     assertRelevant(o, `${c.id} ${v}`);
   }
+});
+
+test("b03 #31 B14 isolated IV palsy: trochlear nerve + IV-specific exams suggested (skew deviation / head tilt, III and pupils)", () => {
+  const o = run(b03Exam(C("B14_"), "min"));
+  assert.equal(o.hypotheses[0].rule_ids[0], "LOC-CN-004");
+  const ptrs = o.suggested_exams.map((s: any) => s.pointer);
+  assert.ok(ptrs.includes("/cranial_nerves/eom/skew_deviation"), ptrs.join(" "));
+  for (const p of ptrs) assert.match(p, /^\/cranial_nerves\//, p);
 });
 
 // ---- DISCRIMINATE relevance (generic + Wallenberg with dysphagia only)
