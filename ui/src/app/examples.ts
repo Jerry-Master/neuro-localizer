@@ -18,6 +18,7 @@ const NAMES: Record<string, Name> = {
   left_mca: n('cortex', 'Afasia y hemiparesia derecha', 'Aphasia and right hemiparesis'),
   mca_global_aphasia: n('cortex', 'Afasia global con hemiplejia derecha', 'Global aphasia with right hemiplegia'),
   right_mca_neglect: n('cortex', 'Heminegligencia y hemiparesia izquierda', 'Neglect and left hemiparesis'),
+  neglect_isolated_left: n('cortex', 'Heminegligencia izquierda aislada', 'Isolated left neglect'),
   wernicke_left_temporal: n('cortex', 'Afasia fluente con defecto del campo superior derecho', 'Fluent aphasia with right upper field defect'),
   broca_isolated: n('cortex', 'Afasia no fluente sin debilidad', 'Non-fluent aphasia without weakness'),
   pca_hemianopia_right: n('cortex', 'Hemianopsia derecha y alexia sin agrafia', 'Right hemianopia and alexia without agraphia'),

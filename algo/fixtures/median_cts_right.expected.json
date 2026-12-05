@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-006-median-cts-r",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.9.2"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "N. mediano derecho en el túnel carpiano"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -20,6 +24,15 @@
     },
     {
       "id": "D2",
+      "code": "SIGN.MONOPARESIS_ARM",
+      "body_side": "R",
+      "supporting_findings": [
+        "/motor/groups/thumb_abduction/R"
+      ],
+      "rule_id": "DRV-MOT-006"
+    },
+    {
+      "id": "D3",
       "code": "SIGN.MEDIAN_HAND_PATTERN",
       "body_side": "R",
       "supporting_findings": [
@@ -29,7 +42,7 @@
       "rule_id": "DRV-PN-020"
     },
     {
-      "id": "D3",
+      "id": "D4",
       "code": "SIGN.NERVE_TERRITORY_SENSORY_LOSS",
       "body_side": "R",
       "supporting_findings": [
@@ -50,7 +63,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "pns.brachial.r.median.carpal_tunnel",
-        "label": "N. mediano derecho en el túnel carpiano"
+        "label": "N. mediano derecho en el túnel carpiano",
+        "short_label": "N. mediano derecho en el túnel carpiano"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -84,9 +98,9 @@
       "contradicting": [],
       "reasoning_step_ids": [
         "S1",
-        "S3",
-        "S5",
-        "S7"
+        "S4",
+        "S6",
+        "S8"
       ],
       "rule_ids": [
         "LOC-PN-020",
@@ -100,7 +114,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "pns.brachial.r.median",
-        "label": "N. mediano derecho proximal (codo/antebrazo)"
+        "label": "N. mediano derecho proximal (codo/antebrazo)",
+        "short_label": "N. mediano derecho proximal"
       },
       "compatibility": "less",
       "specificity": "specific",
@@ -151,9 +166,9 @@
       "contradicting": [],
       "reasoning_step_ids": [
         "S1",
-        "S3",
-        "S6",
-        "S7"
+        "S4",
+        "S7",
+        "S8"
       ],
       "rule_ids": [
         "LOC-PN-021",
@@ -209,6 +224,25 @@
     {
       "id": "S3",
       "stage": "derive",
+      "template_id": "drv.mot.006",
+      "params": {
+        "side": "R",
+        "opposite_side": "L"
+      },
+      "text": "Monoparesia braquial derecha: debilidad de un brazo sin debilidad en el otro brazo ni en las piernas (descriptivo; los miembros no explorados no cuentan).",
+      "supporting_findings": [
+        "/motor/groups/thumb_abduction/R"
+      ],
+      "rule_ids": [
+        "DRV-MOT-006"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "derive",
       "template_id": "drv.pn.020",
       "params": {
         "side": "R",
@@ -223,11 +257,11 @@
         "DRV-PN-020"
       ],
       "derived_sign_ids": [
-        "D2"
+        "D3"
       ]
     },
     {
-      "id": "S4",
+      "id": "S5",
       "stage": "derive",
       "template_id": "drv.pn.011",
       "params": {
@@ -247,11 +281,11 @@
         "DRV-PN-011"
       ],
       "derived_sign_ids": [
-        "D3"
+        "D4"
       ]
     },
     {
-      "id": "S5",
+      "id": "S6",
       "stage": "localize",
       "template_id": "loc.pn.020",
       "params": {
@@ -268,11 +302,11 @@
         "LOC-PN-020"
       ],
       "supporting_steps": [
-        "S3"
+        "S4"
       ]
     },
     {
-      "id": "S6",
+      "id": "S7",
       "stage": "localize",
       "template_id": "loc.pn.021",
       "params": {
@@ -295,11 +329,11 @@
         "LOC-PN-021"
       ],
       "supporting_steps": [
-        "S3"
+        "S4"
       ]
     },
     {
-      "id": "S7",
+      "id": "S8",
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
@@ -312,8 +346,8 @@
         "RNK-DISC-001"
       ],
       "supporting_steps": [
-        "S5",
-        "S6"
+        "S6",
+        "S7"
       ]
     }
   ],

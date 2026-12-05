@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-transverse-myelitis-t6",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.9.2"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Médula a nivel T6 o por encima, transversa"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -58,7 +62,8 @@
       "side": "bilateral",
       "structure": {
         "atlas_id": "sc.t4.m.cord",
-        "label": "Médula T4–T5 (transversa)"
+        "label": "Médula a nivel T6 o por encima, transversa (con frecuencia T4–T6)",
+        "short_label": "Médula a nivel T6 o por encima, transversa"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -131,7 +136,8 @@
       "side": "midline",
       "structure": {
         "atlas_id": "pns.m.cauda_equina",
-        "label": "Cola de caballo"
+        "label": "Cola de caballo",
+        "short_label": "Cola de caballo"
       },
       "compatibility": "less",
       "specificity": "specific",
@@ -142,7 +148,7 @@
       "vascular_territory": null,
       "lesion_pattern": "polyradicular",
       "lesion_type": "unspecified",
-      "score": 19.5,
+      "score": 15.5,
       "prior": 0.5,
       "score_breakdown": {
         "explained": 24,
@@ -150,9 +156,20 @@
         "hard": 0,
         "incompatible": 0,
         "soft": 0,
-        "discriminators": -3.5
+        "discriminators": -7.5
       },
       "discriminators": [
+        {
+          "id": "DSC-THORACIC_LEVEL",
+          "weight": -4,
+          "label": "nivel sensitivo por encima de L1 (médula, no cola de caballo)",
+          "findings": [
+            "/sensory/level/light_touch/L",
+            "/sensory/level/light_touch/R",
+            "/sensory/level/pain_temp/L",
+            "/sensory/level/pain_temp/R"
+          ]
+        },
         {
           "id": "DSC-EXTENSOR_PLANTAR",
           "weight": -3,
@@ -385,9 +402,9 @@
         "lesion_side": "midline",
         "from": "L2",
         "to": "S5",
-        "discriminators": "DSC-EXTENSOR_PLANTAR:-3,DSC-LEGS_SYMMETRIC:-0.5"
+        "discriminators": "DSC-THORACIC_LEVEL:-4,DSC-EXTENSOR_PLANTAR:-3,DSC-LEGS_SYMMETRIC:-0.5"
       },
-      "text": "Debilidad de segunda motoneurona polirradicular y asimétrica (predominio izquierdo) con silla de montar/esfínteres: cola de caballo (raíces L2–S5 bajo el cono). En contra: plantar extensor (signo de primera motoneurona: médula/cono, no cola); afectación de piernas simétrica.",
+      "text": "Debilidad de segunda motoneurona polirradicular y asimétrica (predominio izquierdo) con silla de montar/esfínteres: cola de caballo (raíces L2–S5 bajo el cono). En contra: nivel sensitivo por encima de L1 (médula, no cola de caballo); plantar extensor (signo de primera motoneurona: médula/cono, no cola); afectación de piernas simétrica.",
       "supporting_findings": [
         "/sphincters/bladder",
         "/motor/groups/hip_flexion/L",
@@ -395,6 +412,10 @@
         "/motor/groups/knee_flexion/L",
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/ankle_plantarflexion/L",
+        "/sensory/level/light_touch/L",
+        "/sensory/level/light_touch/R",
+        "/sensory/level/pain_temp/L",
+        "/sensory/level/pain_temp/R",
         "/reflexes/plantar/L",
         "/motor/groups/ankle_dorsiflexion/R",
         "/motor/groups/ankle_plantarflexion/R",
@@ -412,7 +433,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-SC-001:26:0:0.95,LOC-CE-001:19.5:0.5:0"
+        "ranking": "LOC-SC-001:26:0:0.95,LOC-CE-001:15.5:0.5:0"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [
@@ -439,7 +460,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Médula T4–T5 (transversa)"
+        "label": "Médula a nivel T6 o por encima, transversa (con frecuencia T4–T6)"
       },
       {
         "atlas_id": "pns.m.cauda_equina",
@@ -493,7 +514,7 @@
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Médula T4–T5 (transversa)",
+      "label": "Médula a nivel T6 o por encima, transversa (con frecuencia T4–T6)",
       "probability": 0.99
     },
     "most_likely": null,
@@ -531,7 +552,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Médula T4–T5 (transversa)",
+        "label": "Médula a nivel T6 o por encima, transversa (con frecuencia T4–T6)",
         "probability": 0.99
       }
     ]

@@ -1,0 +1,451 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "ex-brown_sequard",
+    "created_at": "2026-12-05T17:00:00+01:00",
+    "locale": "es",
+    "ui_version": "0.1.0",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "provenance": {
+      "/cranial_nerves/I/smell/L": "form",
+      "/cranial_nerves/I/smell/R": "form",
+      "/cranial_nerves/II/acuity/L": "form",
+      "/cranial_nerves/II/acuity/R": "form",
+      "/cranial_nerves/II/rapd": "form",
+      "/cranial_nerves/pupils/size/L": "form",
+      "/cranial_nerves/pupils/size/R": "form",
+      "/cranial_nerves/pupils/light_reaction/L": "form",
+      "/cranial_nerves/pupils/light_reaction/R": "form",
+      "/cranial_nerves/eyelids/ptosis/L": "form",
+      "/cranial_nerves/eyelids/ptosis/R": "form",
+      "/cranial_nerves/eom/cn3_palsy/L": "form",
+      "/cranial_nerves/eom/cn3_palsy/R": "form",
+      "/cranial_nerves/eom/cn4_palsy/L": "form",
+      "/cranial_nerves/eom/cn4_palsy/R": "form",
+      "/cranial_nerves/eom/cn6_palsy/L": "form",
+      "/cranial_nerves/eom/cn6_palsy/R": "form",
+      "/cranial_nerves/eom/ino/L": "form",
+      "/cranial_nerves/eom/ino/R": "form",
+      "/cranial_nerves/eom/gaze_deviation": "form",
+      "/cranial_nerves/eom/horizontal_gaze_palsy": "form",
+      "/cranial_nerves/eom/vertical_gaze_palsy": "form",
+      "/cranial_nerves/eom/skew_deviation": "form",
+      "/cranial_nerves/eom/diplopia": "form",
+      "/cranial_nerves/eom/nystagmus/present": "form",
+      "/cranial_nerves/V/sensation/light_touch/V1/L": "form",
+      "/cranial_nerves/V/sensation/light_touch/V1/R": "form",
+      "/cranial_nerves/V/sensation/pain_temp/V1/L": "form",
+      "/cranial_nerves/V/sensation/pain_temp/V1/R": "form",
+      "/cranial_nerves/V/sensation/light_touch/V2/L": "form",
+      "/cranial_nerves/V/sensation/light_touch/V2/R": "form",
+      "/cranial_nerves/V/sensation/pain_temp/V2/L": "form",
+      "/cranial_nerves/V/sensation/pain_temp/V2/R": "form",
+      "/cranial_nerves/V/sensation/light_touch/V3/L": "form",
+      "/cranial_nerves/V/sensation/light_touch/V3/R": "form",
+      "/cranial_nerves/V/sensation/pain_temp/V3/L": "form",
+      "/cranial_nerves/V/sensation/pain_temp/V3/R": "form",
+      "/cranial_nerves/V/corneal_reflex/L": "form",
+      "/cranial_nerves/V/corneal_reflex/R": "form",
+      "/cranial_nerves/V/jaw_motor/L": "form",
+      "/cranial_nerves/V/jaw_motor/R": "form",
+      "/cranial_nerves/VII/forehead/L": "form",
+      "/cranial_nerves/VII/forehead/R": "form",
+      "/cranial_nerves/VII/eye_closure/L": "form",
+      "/cranial_nerves/VII/eye_closure/R": "form",
+      "/cranial_nerves/VII/lower_face/L": "form",
+      "/cranial_nerves/VII/lower_face/R": "form",
+      "/cranial_nerves/VIII/hearing/L": "form",
+      "/cranial_nerves/VIII/hearing/R": "form",
+      "/cranial_nerves/VIII/weber": "form",
+      "/cranial_nerves/VIII/rinne/L": "form",
+      "/cranial_nerves/VIII/rinne/R": "form",
+      "/cranial_nerves/IX_X/palate_elevation/L": "form",
+      "/cranial_nerves/IX_X/palate_elevation/R": "form",
+      "/cranial_nerves/IX_X/uvula_deviation": "form",
+      "/cranial_nerves/IX_X/gag/L": "form",
+      "/cranial_nerves/IX_X/gag/R": "form",
+      "/cranial_nerves/IX_X/dysphagia": "form",
+      "/cranial_nerves/IX_X/dysphonia": "form",
+      "/cranial_nerves/XI/scm/L": "form",
+      "/cranial_nerves/XI/scm/R": "form",
+      "/cranial_nerves/XI/trapezius/L": "form",
+      "/cranial_nerves/XI/trapezius/R": "form",
+      "/cranial_nerves/XII/deviation": "form",
+      "/cranial_nerves/XII/atrophy/L": "form",
+      "/cranial_nerves/XII/atrophy/R": "form",
+      "/cranial_nerves/XII/fasciculations": "form",
+      "/motor/groups/shoulder_abduction/L": "form",
+      "/motor/groups/shoulder_abduction/R": "form",
+      "/motor/groups/elbow_flexion/L": "form",
+      "/motor/groups/elbow_flexion/R": "form",
+      "/motor/groups/elbow_extension/L": "form",
+      "/motor/groups/elbow_extension/R": "form",
+      "/motor/groups/wrist_extension/L": "form",
+      "/motor/groups/wrist_extension/R": "form",
+      "/motor/groups/finger_flexion/L": "form",
+      "/motor/groups/finger_flexion/R": "form",
+      "/motor/groups/finger_abduction/L": "form",
+      "/motor/groups/finger_abduction/R": "form",
+      "/motor/groups/hip_flexion/L": "form",
+      "/motor/groups/hip_flexion/R": "form",
+      "/motor/groups/knee_extension/L": "form",
+      "/motor/groups/knee_extension/R": "form",
+      "/motor/groups/knee_flexion/L": "form",
+      "/motor/groups/knee_flexion/R": "form",
+      "/motor/groups/ankle_dorsiflexion/L": "form",
+      "/motor/groups/ankle_dorsiflexion/R": "form",
+      "/motor/groups/ankle_plantarflexion/L": "form",
+      "/motor/groups/ankle_plantarflexion/R": "form",
+      "/motor/groups/hallux_extension/L": "form",
+      "/motor/groups/hallux_extension/R": "form",
+      "/motor/tone/upper_limb/L": "form",
+      "/motor/tone/upper_limb/R": "form",
+      "/motor/tone/lower_limb/L": "form",
+      "/motor/tone/lower_limb/R": "form",
+      "/motor/maintenance/arm/L": "form",
+      "/motor/maintenance/arm/R": "form",
+      "/motor/maintenance/leg/L": "form",
+      "/motor/maintenance/leg/R": "form",
+      "/reflexes/deep_tendon/biceps/L": "form",
+      "/reflexes/deep_tendon/biceps/R": "form",
+      "/reflexes/deep_tendon/brachioradialis/L": "form",
+      "/reflexes/deep_tendon/brachioradialis/R": "form",
+      "/reflexes/deep_tendon/triceps/L": "form",
+      "/reflexes/deep_tendon/triceps/R": "form",
+      "/reflexes/deep_tendon/patellar/L": "form",
+      "/reflexes/deep_tendon/patellar/R": "form",
+      "/reflexes/deep_tendon/achilles/L": "form",
+      "/reflexes/deep_tendon/achilles/R": "form",
+      "/reflexes/plantar/R/response": "form",
+      "/sensory/overall/pain_temp": "form",
+      "/sensory/overall/light_touch": "form",
+      "/sensory/regions/vibration/L4/R": "form",
+      "/sensory/regions/vibration/L5/R": "form",
+      "/sensory/regions/vibration/S1/R": "form",
+      "/sensory/regions/proprioception/L4/R": "form",
+      "/sensory/regions/proprioception/L5/R": "form",
+      "/sensory/regions/proprioception/S1/R": "form",
+      "/sensory/patterns/hemibody/side": "form",
+      "/sensory/patterns/hemibody/modalities": "form",
+      "/sensory/patterns/hemibody/value": "form",
+      "/coordination/finger_nose/L": "form",
+      "/coordination/finger_nose/R": "form",
+      "/coordination/heel_shin/L": "form",
+      "/coordination/heel_shin/R": "form",
+      "/coordination/rapid_alternating/L": "form",
+      "/coordination/rapid_alternating/R": "form",
+      "/coordination/truncal_ataxia": "form"
+    }
+  },
+  "cranial_nerves": {
+    "I": {
+      "smell": {
+        "L": "normal",
+        "R": "normal"
+      }
+    },
+    "II": {
+      "acuity": {
+        "L": "normal",
+        "R": "normal"
+      },
+      "rapd": "none"
+    },
+    "pupils": {
+      "size": {
+        "L": "normal",
+        "R": "normal"
+      },
+      "light_reaction": {
+        "L": "brisk",
+        "R": "brisk"
+      }
+    },
+    "eyelids": {
+      "ptosis": {
+        "L": "none",
+        "R": "none"
+      }
+    },
+    "eom": {
+      "cn3_palsy": {
+        "L": "none",
+        "R": "none"
+      },
+      "cn4_palsy": {
+        "L": "absent",
+        "R": "absent"
+      },
+      "cn6_palsy": {
+        "L": "none",
+        "R": "none"
+      },
+      "ino": {
+        "L": "absent",
+        "R": "absent"
+      },
+      "gaze_deviation": "none",
+      "horizontal_gaze_palsy": "none",
+      "vertical_gaze_palsy": "none",
+      "skew_deviation": "absent",
+      "diplopia": "absent",
+      "nystagmus": {
+        "present": "absent"
+      }
+    },
+    "V": {
+      "sensation": {
+        "light_touch": {
+          "V1": {
+            "L": "normal",
+            "R": "normal"
+          },
+          "V2": {
+            "L": "normal",
+            "R": "normal"
+          },
+          "V3": {
+            "L": "normal",
+            "R": "normal"
+          }
+        },
+        "pain_temp": {
+          "V1": {
+            "L": "normal",
+            "R": "normal"
+          },
+          "V2": {
+            "L": "normal",
+            "R": "normal"
+          },
+          "V3": {
+            "L": "normal",
+            "R": "normal"
+          }
+        }
+      },
+      "corneal_reflex": {
+        "L": "normal",
+        "R": "normal"
+      },
+      "jaw_motor": {
+        "L": "normal",
+        "R": "normal"
+      }
+    },
+    "VII": {
+      "forehead": {
+        "L": "normal",
+        "R": "normal"
+      },
+      "eye_closure": {
+        "L": "normal",
+        "R": "normal"
+      },
+      "lower_face": {
+        "L": "normal",
+        "R": "normal"
+      }
+    },
+    "VIII": {
+      "hearing": {
+        "L": "normal",
+        "R": "normal"
+      },
+      "weber": "midline",
+      "rinne": {
+        "L": "positive",
+        "R": "positive"
+      }
+    },
+    "IX_X": {
+      "palate_elevation": {
+        "L": "normal",
+        "R": "normal"
+      },
+      "uvula_deviation": "none",
+      "gag": {
+        "L": "normal",
+        "R": "normal"
+      },
+      "dysphagia": "absent",
+      "dysphonia": "absent"
+    },
+    "XI": {
+      "scm": {
+        "L": "5",
+        "R": "5"
+      },
+      "trapezius": {
+        "L": "5",
+        "R": "5"
+      }
+    },
+    "XII": {
+      "deviation": "none",
+      "atrophy": {
+        "L": "absent",
+        "R": "absent"
+      },
+      "fasciculations": "absent"
+    }
+  },
+  "motor": {
+    "groups": {
+      "shoulder_abduction": {
+        "L": "5",
+        "R": "5"
+      },
+      "elbow_flexion": {
+        "L": "5",
+        "R": "5"
+      },
+      "elbow_extension": {
+        "L": "5",
+        "R": "5"
+      },
+      "wrist_extension": {
+        "L": "5",
+        "R": "5"
+      },
+      "finger_flexion": {
+        "L": "5",
+        "R": "5"
+      },
+      "finger_abduction": {
+        "L": "5",
+        "R": "5"
+      },
+      "hip_flexion": {
+        "L": "5",
+        "R": "4"
+      },
+      "knee_extension": {
+        "L": "5",
+        "R": "4"
+      },
+      "knee_flexion": {
+        "L": "5",
+        "R": "4"
+      },
+      "ankle_dorsiflexion": {
+        "L": "5",
+        "R": "4"
+      },
+      "ankle_plantarflexion": {
+        "L": "5",
+        "R": "4"
+      },
+      "hallux_extension": {
+        "L": "5",
+        "R": "4"
+      }
+    },
+    "tone": {
+      "upper_limb": {
+        "L": "normal",
+        "R": "normal"
+      },
+      "lower_limb": {
+        "L": "normal",
+        "R": "normal"
+      }
+    },
+    "maintenance": {
+      "arm": {
+        "L": "none",
+        "R": "none"
+      },
+      "leg": {
+        "L": "none",
+        "R": "none"
+      }
+    }
+  },
+  "reflexes": {
+    "deep_tendon": {
+      "biceps": {
+        "L": "2+",
+        "R": "2+"
+      },
+      "brachioradialis": {
+        "L": "2+",
+        "R": "2+"
+      },
+      "triceps": {
+        "L": "2+",
+        "R": "2+"
+      },
+      "patellar": {
+        "L": "2+",
+        "R": "2+"
+      },
+      "achilles": {
+        "L": "2+",
+        "R": "2+"
+      }
+    },
+    "plantar": {
+      "R": {
+        "response": "extensor"
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "pain_temp": "abnormal",
+      "light_touch": "normal"
+    },
+    "regions": {
+      "vibration": {
+        "L4": {
+          "R": "hypo"
+        },
+        "L5": {
+          "R": "hypo"
+        },
+        "S1": {
+          "R": "hypo"
+        }
+      },
+      "proprioception": {
+        "L4": {
+          "R": "hypo"
+        },
+        "L5": {
+          "R": "hypo"
+        },
+        "S1": {
+          "R": "hypo"
+        }
+      }
+    },
+    "patterns": {
+      "hemibody": {
+        "side": "L",
+        "modalities": [
+          "pain_temp"
+        ],
+        "value": "hypo"
+      }
+    }
+  },
+  "coordination": {
+    "finger_nose": {
+      "L": "normal",
+      "R": "normal"
+    },
+    "heel_shin": {
+      "L": "normal",
+      "R": "normal"
+    },
+    "rapid_alternating": {
+      "L": "normal",
+      "R": "normal"
+    },
+    "truncal_ataxia": "absent"
+  }
+}

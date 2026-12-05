@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-wernicke-left-temporal",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.9.2"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Corteza temporal perisilviana izquierda (área de Wernicke"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -41,7 +45,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "ctx.l.lobe_temporal",
-        "label": "Corteza temporal perisilviana izquierda (área de Wernicke; hemisferio dominante)"
+        "label": "Corteza temporal perisilviana izquierda (área de Wernicke; hemisferio dominante)",
+        "short_label": "Corteza temporal perisilviana izquierda (área de Wernicke"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -95,7 +100,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "wm.l.optic_radiation_meyer",
-        "label": "Asa de Meyer izquierdo (radiación óptica temporal) o banco inferior de la calcarina"
+        "label": "Asa de Meyer izquierdo (radiación óptica temporal) o banco inferior de la calcarina",
+        "short_label": "Asa de Meyer izquierdo o banco inferior de la calcarina"
       },
       "compatibility": "less",
       "specificity": "specific",

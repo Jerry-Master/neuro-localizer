@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-meralgia-paresthetica-left",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.9.2"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "N. femorocutáneo lateral izquierdo"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -40,7 +44,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "pns.lumbosacral.l.lateral_femoral_cutaneous",
-        "label": "N. femorocutáneo lateral izquierdo (bajo el ligamento inguinal)"
+        "label": "N. femorocutáneo lateral izquierdo (bajo el ligamento inguinal)",
+        "short_label": "N. femorocutáneo lateral izquierdo"
       },
       "compatibility": "most",
       "specificity": "specific",

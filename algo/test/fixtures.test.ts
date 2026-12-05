@@ -4,8 +4,8 @@ import { CASES, REGISTRY, ancestors, VIEWER_REGISTRY, EXPECTED_TOP, marginOK, lo
 
 import { TESTED_REGISTRY_VERSION, DEFAULT_REGISTRY_VERSION } from "../src/engine.ts";
 
-test("there are 42 fixtures, each with a reviewed expected top-1", () => {
-  assert.equal(CASES.length, 42);
+test("there are 43 fixtures, each with a reviewed expected top-1", () => {
+  assert.equal(CASES.length, 43);
   assert.deepEqual(Object.keys(EXPECTED_TOP).sort(), CASES);
 });
 test("foot_drop_l5_dermatome keeps L5 as a differential", () => {

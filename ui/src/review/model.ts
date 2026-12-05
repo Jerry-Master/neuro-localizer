@@ -17,7 +17,7 @@ export const STATUS_LONG: Record<string, string> = { approved: 'Validada', corre
 export const LEVEL_ES: Record<string, string> = {
   cortex: 'Corteza', hemisphere: 'Hemisferio', subcortical: 'Subcortical', brainstem: 'Tronco del encéfalo', cerebellum: 'Cerebelo', spinal_cord: 'Médula espinal',
   root: 'Raíz', plexus: 'Plexo', peripheral_nerve: 'Nervio periférico', cranial_nerve: 'Par craneal', visual_pathway: 'Vía visual', nmj: 'Unión neuromuscular', muscle: 'Músculo',
-  cns_unspecified: 'SNC', pns_unspecified: 'SNP', undetermined: 'No determinable',
+  autonomic: 'Vía oculosimpática', cns_unspecified: 'SNC', pns_unspecified: 'SNP', undetermined: 'No determinable',
 }
 
 /** Map pins: key, label, levels it covers, pin position in the 430-wide map column. The rest go to chips under the map. */
@@ -34,7 +34,7 @@ export const MAP_CHIPS: { key: string; label: string; title: string; levels: str
   { key: 'cranial', label: 'Pares craneales', title: 'Pares craneales', levels: ['cranial_nerve'] },
   { key: 'visual', label: 'Vía visual', title: 'Vía visual', levels: ['visual_pathway'] },
   { key: 'nmjmus', label: 'Unión NM y músculo', title: 'Unión neuromuscular y músculo', levels: ['nmj', 'muscle'] },
-  { key: 'none', label: 'Sin nivel', title: 'Sin nivel anatómico', levels: ['cns_unspecified', 'pns_unspecified', 'undetermined'] },
+  { key: 'none', label: 'Sin nivel', title: 'Sin nivel anatómico', levels: ['cns_unspecified', 'pns_unspecified', 'autonomic', 'undetermined'] },
 ]
 const LOC_GROUPS: { key: string; label: string; title: string; levels: string[] }[] = [...MAP_PINS, ...MAP_CHIPS]
 const levelGroup = (level: string) => LOC_GROUPS.find((g) => g.levels.includes(level))?.key ?? 'none'

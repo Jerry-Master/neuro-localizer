@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-dysexecutive-prefrontal",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.9.2"
   },
   "status": "low_confidence",
+  "headline": {
+    "view": "approximate",
+    "label": "Circuito prefrontal dorsolateral"
+  },
   "derived_signs": [],
   "hypotheses": [
     {
@@ -17,7 +21,8 @@
       "side": "bilateral",
       "structure": {
         "atlas_id": "ctx.l.rostralmiddlefrontal",
-        "label": "circuito prefrontal dorsolateral (planificación, abstracción, flexibilidad, fluidez fonémica)"
+        "label": "circuito prefrontal dorsolateral (planificación, abstracción, flexibilidad, fluidez fonémica)",
+        "short_label": "Circuito prefrontal dorsolateral"
       },
       "compatibility": "most",
       "specificity": "coarse",
@@ -62,7 +67,8 @@
       "level": "undetermined",
       "side": "bilateral",
       "structure": {
-        "label": "afectación cerebral difusa o bihemisférica (no localiza una lesión focal)"
+        "label": "afectación cerebral difusa o bihemisférica (no localiza una lesión focal)",
+        "short_label": "Afectación cerebral difusa o bihemisférica"
       },
       "compatibility": "also",
       "specificity": "coarse",

@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-001-lmca",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.9.2"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Corteza frontal perisilviana izquierda"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -62,7 +66,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "ctx.l.lobe_frontal",
-        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)"
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)",
+        "short_label": "Corteza frontal perisilviana izquierda"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -133,7 +138,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "sub.l.putamen",
-        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)",
+        "short_label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna"
       },
       "compatibility": "less",
       "specificity": "specific",
