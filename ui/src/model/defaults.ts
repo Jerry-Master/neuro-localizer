@@ -1,7 +1,7 @@
 // "Normal by default": the systems the doctor usually examines start as explicit normal values.
 // Honest by construction: what the form shows is exactly what is sent (an entry = a value sent to the
 // engine; no entry = not examined, omitted). One tap per section turns it into "No explorado".
-import { FIELDS, isSided, leafPtr, lookupLeaf, MODALITIES, SECTIONS } from '../catalog/catalog'
+import { FIELDS, isSided, leafPtr, leavesOf, lookupLeaf, MODALITIES, SECTIONS } from '../catalog/catalog'
 import type { Field, Locale, Section, Txt, Value } from '../catalog/types'
 import { ux, type UxKey } from '../i18n/ux'
 import { valueState, valueText } from './format'
@@ -103,7 +103,7 @@ export function abnormalItems(entries: Record<string, Entry>, sectionId?: string
 export const abnormalCount = (entries: Record<string, Entry>) => abnormalItems(entries).filter((x) => x.src !== 'default').length
 
 // ---------- one-line clinical summary ----------
-const FEM = new Set(['muñeca', 'cadera', 'rodilla', 'plantar', 'escapular', 'pronación', 'supinación', 'cubital'])
+const FEM = new Set(['muñeca', 'cadera', 'rodilla', 'plantar', 'escapular', 'pronación', 'supinación', 'cubital', 'pierna', 'mano', 'cara', 'pupila', 'lengua', 'mandíbula', 'comisura', 'frente', 'visión', 'marcha', 'fuerza', 'sensibilidad'])
 function sideWord(label: string, side: 'L' | 'R' | 'both', l: Locale) {
   if (side === 'both') return ux('side.word.both', l)
   const last = label.replace(/\(.*?\)/g, '').trim().split(/\s+/).pop()!.toLowerCase()
@@ -143,19 +143,24 @@ export interface SectionSummary { status: SectionStatus; text: string; phrases: 
 
 /** Normal values of a section: set or confirmed by the doctor vs untouched defaults. */
 export function normalCounts(sectionId: string, entries: Record<string, Entry>) {
+  // Same unit as the section tile (one field, not each side/leaf): doctor-confirmed vs untouched defaults.
   let confirmed = 0, byDefault = 0
-  for (const [p, e] of Object.entries(entries)) {
-    const hit = lookupLeaf(p); if (!hit || hit.ref.section.id !== sectionId) continue
-    if (valueState(hit.ref.field, e.v) !== 'normal') continue
-    if (e.src === 'default') byDefault++; else confirmed++
+  const sec = SECTIONS.find((s) => s.id === sectionId)
+  if (!sec) return { confirmed, byDefault }
+  for (const g of sec.groups) for (const fl of g.fields) {
+    if (fl.control === 'hidden') continue
+    const present = leavesOf(fl).filter((p) => entries[p])
+    if (!present.length) continue
+    if (present.some((p) => valueState(fl, entries[p].v) !== 'normal')) continue
+    if (present.every((p) => entries[p].src === 'default')) byDefault++; else confirmed++
   }
   return { confirmed, byDefault }
 }
-/** «N confirmados · M por defecto» (zero parts omitted). */
+/** «N normales confirmados · M normales sin confirmar» (zero parts omitted). */
 export function normalText(c: { confirmed: number; byDefault: number }, l: Locale): string {
   const parts: string[] = []
   if (c.confirmed) parts.push(ux(c.confirmed === 1 ? 'sum.confirmed.one' : 'sum.confirmed.other', l, { count: c.confirmed }))
-  if (c.byDefault) parts.push(ux('sum.byDefault', l, { count: c.byDefault }))
+  if (c.byDefault) parts.push(ux(c.byDefault === 1 ? 'sum.byDefault.one' : 'sum.byDefault.other', l, { count: c.byDefault }))
   return parts.join(' · ') || ux('sec.normal', l)
 }
 /** Default sections the doctor has not touched at all (only untouched defaults inside). */
@@ -175,6 +180,16 @@ export function sectionSummary(sec: Section, entries: Record<string, Entry>, l: 
   const more = phrases.length - 1
   const text = more > 0 ? `${phrases[0]} ${ux(more === 1 ? 'sec.more.one' : 'sec.more.other', l, { count: more })}` : phrases[0]
   return { status: 'abnormal', text, phrases, ...c }
+}
+
+/** One clinical line for a section: «2 alterados · 10 normales confirmados · 4 normales sin confirmar» (zero parts omitted). */
+export function countText(sum: SectionSummary, l: Locale): string {
+  const parts: string[] = []
+  const n = sum.phrases.length
+  if (n) parts.push(ux(n === 1 ? 'sum.abnormal.one' : 'sum.abnormal.other', l, { count: n }))
+  if (sum.confirmed) parts.push(ux(sum.confirmed === 1 ? 'sum.confirmed.one' : 'sum.confirmed.other', l, { count: sum.confirmed }))
+  if (sum.byDefault) parts.push(ux(sum.byDefault === 1 ? 'sum.byDefault.one' : 'sum.byDefault.other', l, { count: sum.byDefault }))
+  return parts.join(' · ')
 }
 
 export const sectionById = (id: string) => SECTIONS.find((s) => s.id === id)

@@ -3,7 +3,8 @@ import { defineConfig, devices } from '@playwright/test'
 // E2E user-journey suite (real taps on emulated phones, mouse on desktop) against `vite preview` of a production build
 // (base /, as on https://neurospot.es/). One command does everything (build + server + 3 projects): `npm run e2e` (see e2e/README.md).
 //   Only one project:  npm run e2e -- --project=webkit-iphone15
-// Local Linux boxes missing WebKit system libs: point PW_WEBKIT_LD_LIBRARY_PATH at a dir with them (CI uses --with-deps).
+// Local Linux boxes missing WebKit system libs: point PW_WEBKIT_LD_LIBRARY_PATH at a dir with them, or PW_WEBKIT_EXECUTABLE at a
+// wrapper script that starts WebKit with them. CI needs neither: it runs in the official Playwright image (browsers + libs baked in).
 // Chromium: no forced GL flags. Headless Chromium already falls back to software WebGL without a GPU, and forcing
 // --use-angle=swiftshader made heavy scenes take ~12 s per frame (canvas checks and taps timed out on Pixel 7).
 const CHROMIUM_LAUNCH = process.env.E2E_CHROMIUM_ARGS ? { args: process.env.E2E_CHROMIUM_ARGS.split(' ') } : {}
@@ -17,10 +18,12 @@ const BUILD = process.env.E2E_OUTDIR ? '' : `npx vite build --logLevel warn --ou
 const webkitEnv = process.env.PW_WEBKIT_LD_LIBRARY_PATH
   ? { ...(process.env as Record<string, string>), LD_LIBRARY_PATH: process.env.PW_WEBKIT_LD_LIBRARY_PATH }
   : undefined
+const webkitExe = process.env.PW_WEBKIT_EXECUTABLE
 
 export default defineConfig({
   testDir: '.',
   testMatch: '**/*.spec.ts',
+  testIgnore: '**/_*.spec.ts',   // _name.spec.ts = screenshot/scratch helpers, not part of the suite
   outputDir: process.env.E2E_OUTPUT_DIR ?? './build/test-results',
   globalSetup: './global-setup.ts',
   timeout: 90_000,
@@ -54,7 +57,7 @@ export default defineConfig({
     {
       // Jose's device: Safari on iPhone 15 (390×664 visible viewport in Playwright's descriptor, touch, DPR 3).
       name: 'webkit-iphone15',
-      use: { ...devices['iPhone 15'], launchOptions: webkitEnv ? { env: webkitEnv } : {} },
+      use: { ...devices['iPhone 15'], launchOptions: { ...(webkitEnv ? { env: webkitEnv } : {}), ...(webkitExe ? { executablePath: webkitExe } : {}) } },
     },
     {
       name: 'chromium-pixel7',

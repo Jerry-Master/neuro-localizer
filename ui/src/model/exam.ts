@@ -22,12 +22,14 @@ export interface SerializeOpts {
   confirmDefaults?: boolean
   /** Test hook; defaults to what the schema on disk accepts. */
   acceptsDefault?: boolean
+  /** Localizar from the preview sheet: pending questions are dropped (unexplored); recorded values are sent even if still unconfirmed. */
+  allowOpen?: boolean
 }
 
-/** Builds the exam payload from confirmed entries. Throws if anything is unconfirmed or pending. */
+/** Builds the exam payload from recorded entries. By default throws if anything is unconfirmed or pending. */
 export function serialize(state: ExamState, o: SerializeOpts): any {
   const entries = Object.entries(state.entries)
-  if (entries.some(([, e]) => !e.ok) || state.pending.length) throw new Error('unconfirmed findings')
+  if (!o.allowOpen && (entries.some(([, e]) => !e.ok) || state.pending.length)) throw new Error('unconfirmed findings')
   const exam: any = { schema_version: SCHEMA_VERSION, meta: {} }
   const provenance: Record<string, string> = {}
   const methods = new Set<string>()
@@ -75,10 +77,7 @@ export interface Blocker { kind: 'unconfirmed' | 'pending' | 'incomplete'; text:
 /** Everything that must be resolved before the exam can be sent. */
 export function blockers(state: ExamState): Blocker[] {
   const out: Blocker[] = []
-  const unconf = Object.values(state.entries).filter((e) => !e.ok).length
-  if (unconf) out.push({ kind: 'unconfirmed', text: unconf === 1 ? t('1 pendiente de confirmar', '1 pending confirmation') : t(`${unconf} pendientes de confirmar`, `${unconf} pending confirmation`) })
-  const np = state.pending.length
-  if (np) out.push({ kind: 'pending', text: np === 1 ? t('Elige un valor en 1 hallazgo', 'Choose a value in 1 finding') : t(`Elige un valor en ${np} hallazgos`, `Choose a value in ${np} findings`) })
+  // Pending questions and unconfirmed proposals never block Localizar: they are treated as not examined (not sent).
   const keys = Object.keys(state.entries)
   for (const c of COMPOUNDS) {
     for (const side of c.base.includes('{S}') ? (['L', 'R'] as const) : [undefined]) {
@@ -101,9 +100,22 @@ export function blockers(state: ExamState): Blocker[] {
   return out
 }
 
+/** Non-blocking notes: unanswered proposals, then plausibility (03 §6.3). */
+export function pendingWarning(state: ExamState): Txt | undefined {
+  const np = state.pending.filter((p) => p.options.length > 0).length
+  if (!np) return undefined
+  return np === 1
+    ? t('1 hallazgo sin graduar: se localizará sin él', '1 ungraded finding: it will be left out of localization')
+    : t(`${np} hallazgos sin graduar: se localizará sin ellos`, `${np} ungraded findings: they will be left out of localization`)
+}
+
 /** Non-blocking plausibility notes (03 §6.3). */
 export function softWarnings(state: ExamState): Txt[] {
   const out: Txt[] = []
+  const pending = pendingWarning(state)
+  if (pending) out.push(pending)
+  const unconf = Object.values(state.entries).filter((e) => !e.ok).length
+  if (unconf) out.push(unconf === 1 ? t('1 hallazgo sin confirmar se enviará tal cual', '1 unconfirmed finding will be sent as is') : t(`${unconf} hallazgos sin confirmar se enviarán tal cual`, `${unconf} unconfirmed findings will be sent as is`))
   const v = (p: string) => state.entries[p]?.v
   for (const s of ['L', 'R'] as const) {
     const sideTxt = s === 'R' ? t('lado derecho', 'right side') : t('lado izquierdo', 'left side')

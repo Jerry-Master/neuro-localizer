@@ -295,7 +295,7 @@ export function FieldRow({ fl }: { fl: Field }) {
 function stateText(fl: Field, ptr: string, st: VisualState, entries: Record<string, Entry>, l: 'es' | 'en', t: (k: any) => string): string | undefined {
   if (st === 'unexplored') return t('finding.state.unexplored')
   if (st === 'unconfirmed') return t('finding.state.unconfirmed')
-  if (st === 'normal') return fl.control === 'mrc' ? 'MRC 5' : t('finding.state.normal')
+  if (st === 'normal') return fl.control === 'mrc' ? (l === 'es' ? 'Fuerza 5/5' : 'Strength 5/5') : t('finding.state.normal')
   return sideValueText(fl, ptr, entries, l)
 }
 

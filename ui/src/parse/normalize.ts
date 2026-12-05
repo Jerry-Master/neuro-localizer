@@ -16,8 +16,11 @@ export function canonical(input: string): string {
   s = s.replace(/\b(?:[A-ZÁÉÍÓÚÑ]\.){2,}/g, (m) => m.replace(/\./g, ''))
   s = s.replace(/\bF\.O\./g, 'FO').replace(/\bB\.M\./g, 'BM')
   // Dictation: number words → digits; "más/menos" → +/-; "sobre cinco" → /5; "N cruces" → +…
+  s = s.replace(/\b((?:s[ií]ndrome del )?uno y medio)\b/gi, '§OAH§$1§')
+  s = s.replace(/\b(one[ -]?and[ -]?a[ -]?half)\b/gi, '§OAH§$1§')
   s = s.replace(/\b(cero|uno|una|dos|tres|cuatro|cinco)\b/gi, (m) => NUM_ES[m.toLowerCase()])
   s = s.replace(/\b(zero|one|two|three|four|five)\b/gi, (m) => NUM_EN[m.toLowerCase()])
+  s = s.replace(/§OAH§(.*?)§/g, '$1')
   s = s.replace(/\b([0-5])\s+(m[aá]s|plus)\b/gi, '$1+').replace(/\b([0-5])\s+(menos|minus)\b/gi, '$1-')
   s = s.replace(/\b([0-5])([+-]?)\s*(sobre|de|out of)\s*5\b/gi, '$1$2/5')
   s = s.replace(/\b([1-4])\s*cruz(es)?\b/gi, (_m, n) => '+'.repeat(Number(n)))

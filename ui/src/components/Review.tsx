@@ -27,7 +27,7 @@ function Original({ raw }: { raw?: string }) {
 /** "Revisar y confirmar": nothing reaches the engine until the doctor confirms it here or in the form. */
 export function ReviewBody() {
   const { state, dispatch, l, toast } = useApp()
-  const { t } = useT()
+  const { t, tn } = useT()
   const [undo, setUndo] = useState<{ ptr: string; entry: Entry } | null>(null)
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(timer.current), [])
@@ -100,7 +100,9 @@ export function ReviewBody() {
           <ul>{state.unparsed.map((u, i) => <li key={i}>«{u.text}»</li>)}</ul>
         </details>
       )}
-      {rows.length === 0 && state.pending.length === 0 && <p className="nl-muted">{t('review.empty')}</p>}
+      {rows.length === 0 && state.pending.length === 0 && (
+        <p className="nl-muted">{Object.keys(state.entries).length ? tn('review.added', Object.keys(state.entries).length) : t('review.empty')}</p>
+      )}
     </div>
   )
 }
@@ -113,14 +115,19 @@ export function reviewCounts(entries: Record<string, Entry>, pending: number) {
 export function ReviewFooter({ onKeep }: { onKeep: () => void }) {
   const { state, dispatch, toast } = useApp()
   const { t, tn } = useT()
-  const n = state.pending.length
+  const unconf = Object.values(state.entries).filter((e) => !e.ok).length
   return (
-    <>
-      <button type="button" className="nl-btn nl-btn-primary nl-grow" disabled={n > 0} aria-disabled={n > 0}
-        onClick={() => { dispatch({ type: 'confirmAll' }); toast(t('review.allConfirmedToast')); onKeep() }}>
-        <Check size={18} aria-hidden="true" />{n > 0 ? tn('review.remaining', n) : t('common.action.confirmAll')}
+    <div className="nl-review-foot">
+      <button type="button" className="nl-btn nl-btn-primary" disabled={unconf === 0 && state.pending.length > 0} aria-disabled={unconf === 0 && state.pending.length > 0}
+        onClick={() => {
+          const n = Object.values(state.entries).filter((e) => !e.ok).length
+          dispatch({ type: 'confirmAll' })
+          toast(n ? tn('review.added', n) : t('review.allConfirmedToast'))
+          onKeep()
+        }}>
+        <Check size={18} aria-hidden="true" />{unconf > 0 ? tn('review.added', unconf) : t('common.action.confirmAll')}
       </button>
       <button type="button" className="nl-btn nl-btn-secondary" onClick={onKeep}>{t('review.keep')}</button>
-    </>
+    </div>
   )
 }

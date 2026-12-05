@@ -14,6 +14,7 @@ import { ALERT, catalogRule, probe, specialRules } from './catalogRules'
 import { correctText, type Correction } from './correct'
 import { deniesClause, negatedBefore } from './negation'
 import { splitDictation } from './split'
+import { lexiconPass } from './lexicon'
 
 export type Side = 'L' | 'R'
 export type SideInfo = { sides?: Side[]; limb?: 'upper' | 'lower'; ambiguousMII?: boolean }
@@ -261,20 +262,26 @@ const facial: Rule = (s, si, o) => {
     for (const sd of ['R', 'L']) for (const k of ['forehead', 'eye_closure', 'lower_face']) o.add(`/cranial_nerves/VII/${k}/${sd}`, 'normal', s.raw)
     return true
   }
-  const central = /\bpfc\b|(paralisis|paresia) facial central|central facial/.test(s.low)
-  const periph = /\bpfp\b|(paralisis|paresia) facial periferica|peripheral facial|bell/.test(s.low)
+  // The forehead decides: spared («frente normal», «respeta la frente») = central; involved («incluye / afecta / no arruga la frente») = peripheral.
+  const facialCtx = /\bfacial\b|\bcomisura\b|\bhemicara\b|\bcara\b|\bboca\b|\bpfc\b|\bpfp\b/.test(s.low)
+  const foreheadSpared = facialCtx && /\bfrente (normal|conservad[ao]|respetad[ao]|preservad[ao]|bien)\b|\b(respeta|respetando|conserva|preserva|sin afectar|no afecta|sin afectacion de)( a)? la frente\b|(?<!\bno )\b(puede|logra|consigue) (arrugar|mover|levantar) (bien )?la frente\b|(?<!\bno )\barruga (bien )?la frente\b/.test(s.low)
+  const foreheadHit = facialCtx && /\b(incluye|incluyendo|incluida|afecta|afectando|compromete|con afectacion de)( a)? la frente\b|\bno (puede )?(arruga|arrugar|mueve|levanta|levantar)( bien)? la frente\b|\bfrente (afectada|debil|caida|paralizada)\b/.test(s.low)
+  const central = (foreheadSpared && !foreheadHit) || /\bpfc\b|(paralisis|paresia) facial central|central facial|facial central/.test(s.low)
+  const periph = (foreheadHit && !foreheadSpared) || /\bpfp\b|(paralisis|paresia) facial periferica|peripheral facial|(?<!fenomeno de |signo de |phenomenon )\bbell\b/.test(s.low)
   // «paresia/parálisis facial derecha» or «caída de comisura» without central/peripheral: never guess, offer both
-  const generic = !central && !periph && /(paralisis|paresia|debilidad|asimetria) facial|facial (palsy|weakness)|caida (de la |de )?comisura|desviacion (de la |de )?comisura/.test(s.low)
+  const generic = !central && !periph && /(paralisis|paresia|debilidad|asimetria) facial|facial (palsy|weakness)|caida (de la |de )?comisura|desviacion (de la |de )?comisura|(comisura|boca) (desviad|caid|torcid)\w+|(desviad|torcid)\w+ (la )?(comisura|boca)/.test(s.low)
   if (!central && !periph && !generic) return false
-  if (negatedBefore(s.low, /\b(pfc|pfp|paralisis|paresia|debilidad|asimetria|caida|desviacion|facial|central facial|peripheral facial|bell)/)) { o.ask(s.raw, t('Parálisis facial negada: revisa el apartado VII', 'Facial palsy denied: check section VII'), []); return true }
-  const sides = si.sides ?? undefined
+  if (negatedBefore(s.low, /\b(pfc|pfp|paralisis|paresia|debilidad|asimetria|caida|desviacion|facial|central facial|peripheral facial|\bbell\b)/)) { o.ask(s.raw, t('Parálisis facial negada: revisa el apartado VII', 'Facial palsy denied: check section VII'), []); return true }
+  // «Comisura / boca desviada a la izquierda»: the mouth is pulled toward the healthy side, so the weak side is the opposite one.
+  const deviated = /\b(desviacion|desviad[ao]s?|torcid[ao]s?)\b[^,.;]*\b(comisura|boca)\b|\b(comisura|boca)\b[^,.;]*\b(desviad[ao]s?|torcid[ao]s?)\b|\bdesviacion (de la |de )?(comisura|boca)\b/.test(s.low) && !/\bcaid[ao]s?\b/.test(s.low)
+  const sides = deviated && si.sides?.length === 1 ? ([si.sides[0] === 'R' ? 'L' : 'R'] as Side[]) : si.sides ?? undefined
   const mk = (sd: Side, kind: 'central' | 'periph'): Patch[] => kind === 'central'
     ? [{ ptr: `/cranial_nerves/VII/lower_face/${sd}`, v: 'weak' }, { ptr: `/cranial_nerves/VII/forehead/${sd}`, v: 'normal' }, { ptr: `/cranial_nerves/VII/eye_closure/${sd}`, v: 'normal' }]
     : [{ ptr: `/cranial_nerves/VII/lower_face/${sd}`, v: 'weak' }, { ptr: `/cranial_nerves/VII/forehead/${sd}`, v: 'weak' }, { ptr: `/cranial_nerves/VII/eye_closure/${sd}`, v: 'weak' }]
   const kinds: ('central' | 'periph')[] = generic ? ['central', 'periph'] : [central ? 'central' : 'periph']
   const labelOf = (kind: 'central' | 'periph') => kind === 'central' ? t('Tercio inferior débil; frente y cierre ocular normales', 'Lower face weak; forehead and eye closure normal') : t('Frente, cierre ocular y tercio inferior débiles', 'Forehead, eye closure and lower face weak')
   const opts = kinds.flatMap((kind) => (sides ? [sides] : [['R'], ['L']] as Side[][]).map((ss) => ({ label: t(`${labelOf(kind).es} (${sideTxt(ss).es})`, `${labelOf(kind).en} (${sideTxt(ss).en})`), patch: ss.flatMap((sd) => mk(sd, kind)) })))
-  o.ask(s.raw, t('Parálisis facial: confirma qué componentes están afectados', 'Facial palsy: confirm which components are affected'), opts, meanings('PFP / PFC'))
+  o.ask(s.raw, t('Parálisis facial: confirma qué componentes están afectados', 'Facial palsy: confirm which components are affected'), opts, 'Indica si se mueve la frente, si cierra el ojo y si se mueve la boca.')
   return true
 }
 
@@ -333,22 +340,22 @@ const strength: Rule = (s, si, o) => {
   const limbIds = si.limb === 'upper' ? UPPER_DEFAULT : si.limb === 'lower' ? LOWER_DEFAULT : undefined
   if (plegia && !g) {
     if (limbIds && si.sides) {
-      o.ask(s.raw, t('Plejía: ¿registrar MRC 0 en los grupos visibles del miembro?', 'Plegia: record MRC 0 for the visible muscle groups of the limb?'),
-        [{ label: t(`MRC 0 en ${si.limb === 'upper' ? 'miembro superior' : 'miembro inferior'} (${sideTxt(si.sides).es})`, `MRC 0 in ${si.limb} limb (${sideTxt(si.sides).en})`), patch: si.sides.flatMap((sd) => limbIds.map((id) => ({ ptr: `/motor/groups/${id}/${sd}`, v: '0' }))) }])
-    } else o.ask(s.raw, t('Plejía: indica los grupos musculares en el formulario (MRC 0)', 'Plegia: record the muscle groups in the form (MRC 0)'), [], meanings('Paresia / plejía'))
+      o.ask(s.raw, t('Plejía: ¿registrar fuerza 0/5 en los grupos visibles del miembro?', 'Plegia: record strength 0/5 for the visible muscle groups of the limb?'),
+        [{ label: t(`Fuerza 0/5 en ${si.limb === 'upper' ? 'miembro superior' : 'miembro inferior'} (${sideTxt(si.sides).es})`, `Strength 0/5 in ${si.limb} limb (${sideTxt(si.sides).en})`), patch: si.sides.flatMap((sd) => limbIds.map((id) => ({ ptr: `/motor/groups/${id}/${sd}`, v: '0' }))) }])
+    } else o.ask(s.raw, t('Plejía: indica los grupos musculares en el formulario (fuerza 0/5)', 'Plegia: record the muscle groups in the form (strength 0/5)'), [], meanings('Paresia / plejía'))
     return true
   }
   if (!g) {
     if (paresis) {
       const side = si.sides ? ` (${sideTxt(si.sides).es})` : ''
-      o.ask(s.raw, t(`Paresia${side}: indica los grupos y el grado MRC en el formulario`, `Weakness${si.sides ? ` (${sideTxt(si.sides).en})` : ''}: record the groups and MRC grade in the form`), [], meanings('HMP') ?? meanings('Paresia / plejía'))
+      o.ask(s.raw, t(`Paresia${side}: indica los grupos y el grado de fuerza (0–5) en el formulario`, `Weakness${si.sides ? ` (${sideTxt(si.sides).en})` : ''}: record the groups and strength grade (0–5) in the form`), [], meanings('HMP') ?? meanings('Paresia / plejía'))
       return true
     }
     if (/\b(conservad|normal|5\/5)/.test(low) && (limbIds || /\bglobal|4 (extremidades|miembros)|cuatro miembros\b/.test(low))) {
       const ids = limbIds ?? [...UPPER_DEFAULT, ...LOWER_DEFAULT]
       const sides = si.sides ?? ['R', 'L']
-      o.ask(s.raw, t('Fuerza normal: ¿registrar MRC 5 en los grupos visibles?', 'Normal strength: record MRC 5 for the visible groups?'),
-        [{ label: t('MRC 5 en los grupos visibles', 'MRC 5 for the visible groups'), patch: sides.flatMap((sd) => ids.map((id) => ({ ptr: `/motor/groups/${id}/${sd}`, v: '5' }))) }])
+      o.ask(s.raw, t('Fuerza normal: ¿registrar fuerza 5/5 en los grupos visibles?', 'Normal strength: record strength 5/5 for the visible groups?'),
+        [{ label: t('Fuerza 5/5 en los grupos visibles', 'Strength 5/5 for the visible groups'), patch: sides.flatMap((sd) => ids.map((id) => ({ ptr: `/motor/groups/${id}/${sd}`, v: '5' }))) }])
       return true
     }
     return false
@@ -361,7 +368,7 @@ const strength: Rule = (s, si, o) => {
   if (limbIds) {
     const sides = si.sides ?? ['R', 'L']
     o.ask(s.raw, t(`Fuerza ${v} en el miembro: ¿en qué grupos? (no se reparte sola)`, `Strength ${v} in the limb: which groups? (never spread automatically)`),
-      [{ label: t(`MRC ${v} en los grupos visibles del ${si.limb === 'upper' ? 'miembro superior' : 'miembro inferior'} (${sideTxt(sides).es})`, `MRC ${v} for the visible ${si.limb} limb groups (${sideTxt(sides).en})`), patch: sides.flatMap((sd) => limbIds.map((id) => ({ ptr: `/motor/groups/${id}/${sd}`, v }))) }])
+      [{ label: t(`Fuerza ${v}/5 en los grupos visibles del ${si.limb === 'upper' ? 'miembro superior' : 'miembro inferior'} (${sideTxt(sides).es})`, `Strength ${v}/5 for the visible ${si.limb} limb groups (${sideTxt(sides).en})`), patch: sides.flatMap((sd) => limbIds.map((id) => ({ ptr: `/motor/groups/${id}/${sd}`, v }))) }])
     return true
   }
   o.ask(s.raw, t(`Fuerza ${v}: falta el grupo muscular`, `Strength ${v}: muscle group missing`), [])
@@ -781,6 +788,42 @@ function parseRest(seg: Seg, o: Out): boolean {
   return false
 }
 
+
+// ---------- «incluye / respeta la cara» ----------
+const FACE_INCLUDES = /\b(?:que )?(?:incluye|incluyendo|incluida|afecta|afectando|con afectacion de)(?: a)? la cara\b/
+const FACE_SPARES = /\b(?:que )?(?:respeta|respetando|sin afectar|no afecta|sin afectacion de)(?: a)? la cara\b/
+function faceModifier(text: string): { text: string; mode?: 'includes' | 'spares'; raw: string } {
+  const low = stripAccents(text).toLowerCase()
+  if (low.length !== text.length) return { text, raw: '' }
+  const inc = low.match(FACE_INCLUDES), sp = inc ? null : low.match(FACE_SPARES)
+  const m = inc ?? sp
+  if (!m) return { text, raw: '' }
+  const cut = text.slice(0, m.index) + ' ' + text.slice(m.index! + m[0].length)
+  return { text: cut.replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, ''), mode: inc ? 'includes' : 'spares', raw: text.slice(m.index!, m.index! + m[0].length) }
+}
+const HEMIBODY_SIDE = '/sensory/patterns/hemibody/side'
+const MOTOR_SIDE = /^\/motor\/groups\/[^/]+\/(R|L)$/
+/** Hemibody pattern: «incluye la cara» = includes_face true, «respeta la cara» = false. Hemiparesis: «incluye la cara» adds the central facial palsy (to confirm). */
+function applyFace(o: Out, f0: number, p0: number, mode: 'includes' | 'spares', raw: string): boolean {
+  let done = false
+  const facePatches = (sd: Side): Patch[] => [{ ptr: `/cranial_nerves/VII/lower_face/${sd}`, v: 'weak' }, { ptr: `/cranial_nerves/VII/forehead/${sd}`, v: 'normal' }, { ptr: `/cranial_nerves/VII/eye_closure/${sd}`, v: 'normal' }]
+  const extra = (ptrs: { ptr: string; v: Value }[]): Patch[] => {
+    const hemi = ptrs.some((x) => x.ptr === HEMIBODY_SIDE)
+    const motor = ptrs.map((x) => x.ptr.match(MOTOR_SIDE)?.[1] as Side | undefined).find(Boolean)
+    if (hemi) return [{ ptr: '/sensory/patterns/hemibody/includes_face', v: mode === 'includes' }]
+    if (motor && mode === 'includes') return facePatches(motor)
+    return []
+  }
+  const fNew = o.findings.slice(f0)
+  const fExtra = extra(fNew)
+  if (fExtra.length) { fExtra.forEach((x) => o.findings.push({ ...x, raw })); done = true }
+  for (const q of o.pending.slice(p0)) for (const opt of q.options) {
+    const add = extra(opt.patch)
+    if (add.length) { opt.patch.push(...add); done = true }
+  }
+  return done
+}
+
 /** Parses free text into proposed findings and questions. Pure and deterministic. */
 const readingOf = (raw: string) => {
   const o = new Out()
@@ -813,9 +856,15 @@ export function parseText(text: string): ParseOutput {
   const unresolved: string[] = []
   const fixed = correctText(text)
   for (const sentence of segments(fixed.text)) {
+    const f0 = o.findings.length, p0 = o.pending.length
+    // Dictionary pass (colloquial phrases, eponyms, syndromes): what it reads is proposed, the rest goes to the rules.
+    const lex = lexiconPass(sentence.raw, (full, a, b) => readingOf(full).key !== readingOf(full.slice(0, a) + ' ' + full.slice(b)).key)
+    o.findings.push(...lex.findings); o.pending.push(...lex.pending)
+    // «incluye / respeta la cara» belongs to the hemibody or hemiparesis pattern of this sentence, not to the rules.
+    const face = faceModifier(lex.rest)
     // Commas: a piece without its own topic continues the previous one ("bíceps, tríceps y deltoides derechos 4/5").
     const pieces: string[] = []
-    for (const piece of sentence.raw.split(/,(?!\s*\d\s*\/)/)) {
+    for (const piece of face.text.split(/,(?!\s*\d\s*\/)/)) {
       const low = stripAccents(piece).toLowerCase()
       if (pieces.length && !TOPIC.test(low)) pieces[pieces.length - 1] += ',' + piece
       else pieces.push(piece.trim())
@@ -832,6 +881,7 @@ export function parseText(text: string): ParseOutput {
         if (tail) { unparsed.push(tail); if (!deniesClause(seg.low)) unresolved.push(tail) }
       }
     }
+    if (face.mode && !applyFace(o, f0, p0, face.mode, face.raw)) { unparsed.push(face.raw); unresolved.push(face.raw) }
   }
   for (const q of o.pending) if (!q.options.length && !unresolved.includes(q.raw)) unresolved.push(q.raw)
   // De-duplicate identical findings (same pointer, same value).

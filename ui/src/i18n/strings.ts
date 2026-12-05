@@ -89,6 +89,8 @@ export const STRINGS = {
   'review.notUnderstood': e('Texto sin interpretar (no se ha añadido nada)', 'Text not interpreted (nothing was added)'),
   'review.confirmedToast': e('Hallazgo confirmado', 'Finding confirmed'),
   'review.allConfirmedToast': e('Hallazgos confirmados', 'Findings confirmed'),
+  'review.added.one': e('1 hallazgo añadido', '1 finding added'),
+  'review.added.other': e('{count} hallazgos añadidos', '{count} findings added'),
   'review.discarded': e('Descartado', 'Discarded'),
 
   'actionbar.progress': e('{done} de {total} explorados', '{done} of {total} examined'),
