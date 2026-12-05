@@ -191,11 +191,13 @@ const ataxia = (ctx: Ctx, a: any): Res => {
   const hit = tests.filter(([t, v]) => v.includes(String(get(ctx.exam, `/coordination/${t}/${s}`)))).map(([t]) => `/coordination/${t}/${s}`);
   if (hit.length < 2) return NO;
   const ex = examined(ctx, [...ARM, ...LEG], s);
-  if (!ex.length || ex.some((g) => mrcAt(ctx, g, s)!.base < 4)) return NO;
+  // 0.7.0 MedBot batch-03 (B18 «min», pending): strength NOT examined no longer blocks the sign (unexamined ≠ weak); only
+  // examined weakness < 4 does (mild 4/5 paresis is allowed: ataxic hemiparesis).
+  if (ex.some((g) => mrcAt(ctx, g, s)!.base < 4)) return NO;
   const sens = ["vibration", "proprioception"].map((m) => `/sensory/overall/${m}`);
   if (sens.some((p) => get(ctx.exam, p) === "abnormal")) return NO;
   const checked = sens.filter((p) => get(ctx.exam, p) === "normal");
-  return yes([...hit, P(ex[0], s), ...checked], { sensory_checked: checked.length ? 1 : 0 });
+  return yes([...hit, ...(ex.length ? [P(ex[0], s)] : []), ...checked], { sensory_checked: checked.length ? 1 : 0 });
 };
 const midlineAtaxia = (ctx: Ctx): Res => {
   if (get(ctx.exam, "/coordination/truncal_ataxia") !== "present") return NO;
@@ -209,7 +211,8 @@ const DC = ["vibration", "proprioception"];
 const level = (ctx: Ctx, a: any): Res => {
   const mods = a?.modalities ?? ["pain_temp", "light_touch", "vibration", "proprioception"];
   const sides: Side[] = a?.side === "any" || !a?.side ? ["L", "R"] : [side(ctx, a.side)];
-  const lv = sides.flatMap((s) => levelOf(ctx, mods, s));
+  // 0.7.0: optional `above` (segment) keeps only levels strictly rostral to it (e.g. above L1 = cord, not cauda equina)
+  const lv = sides.flatMap((s) => levelOf(ctx, mods, s)).filter((x) => !a?.above || segIndex(x.segment) < segIndex(a.above));
   if (!lv.length) return NO;
   const top = lv.map((x) => x.segment).sort((x, y) => segIndex(x) - segIndex(y))[0];
   return yes(lv.flatMap((x) => x.pointers), { level: top });
@@ -238,7 +241,7 @@ const bodyPain = (ctx: Ctx, s: Side): string[] => {
   const out: string[] = [];
   for (const k of ["hemibody", "crossed"]) {
     const p = pats[k];
-    if (p && p.side === s && p.modalities.includes("pain_temp") && !(k === "hemibody" && p.includes_face)) out.push(`/sensory/patterns/${k}`);
+    if (p && p.side === s && (p.modalities ?? ["pain_temp", "light_touch", "vibration", "proprioception"]).includes("pain_temp") && !(k === "hemibody" && p.includes_face)) out.push(`/sensory/patterns/${k}`);
   }
   return out;
 };

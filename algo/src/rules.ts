@@ -3,6 +3,7 @@
 // predicates.ts), output template and bilingual text template.
 // medical_validation per docs/medical-review.md ("01-data-contract v0 — revisión MedBot").
 import { RADIC_ROOTS } from "./data/roots.ts";
+import { B03_RULES } from "./rules-b03.ts";
 
 import { PNS_DERIVE, PNS_RULES } from "./rules-pns.ts";
 import { COARSE_RULES } from "./rules-coarse.ts";
@@ -10,6 +11,7 @@ import { COGNITION_RULES } from "./rules-cognition.ts";
 import { SYNDROME_RULES } from "./rules-syndromes.ts";
 import { CALIBRATION } from "./calibration.ts";
 import { MB, fn, sign, type Cond, type Text, type Validation, type DeriveRule, type HL, type HypTemplate, type LocRule, type Rule } from "./dsl.ts";
+import { PN } from "./families/pn.ts";
 export type { Cond, Text, Validation, DeriveRule, HL, HypTemplate, LocRule, Rule, DiscRef, Discriminator } from "./dsl.ts";
 
 // ---------------------------------------------------------------- derive
@@ -156,6 +158,27 @@ export const LOCALIZE: LocRule[] = [
       structure: { atlas_id: "ctx.{s}.lobe_parietal", es: "Corteza frontoparietal {s_f} (hemisferio dominante: negligencia derecha, más leve y rara)", en: "{s} frontoparietal cortex (dominant hemisphere: right neglect, milder and rare)" },
       syndrome: { code: "SYN.HEMISPHERIC_NEGLECT", es: "Síndrome hemisférico con negligencia", en: "Hemispheric syndrome with neglect" } } }] },
 
+  // Phase 3 (NeuroQA F3, PENDING MedBot batch-03): ISOLATED hemispatial neglect (no hemiparesis/UMN signs, no aphasia) is a
+  // localizing cortical sign by itself: contralateral (usually non-dominant) inferior parietal lobule / temporoparietal
+  // junction. Before, only the coarse LOC-CRS-041 fired and the engine abstained («no lo sé», 19 %). Prior 1.5 ⚑.
+  { id: "LOC-CTX-006", stage: "localize", forEach: "side", validation: "pending", review: "Phase 3 NeuroQA F3 (pending MedBot batch-03)",
+    when: { all: [sign("SIGN.NEGLECT"), { not: sign("SIGN.APHASIA", "any") },
+      { not: { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.HEMIPARESIS_LEG_GT_ARM"), sign("SIGN.HEMIPARESIS_EQUAL"), sign("SIGN.UMN_PATTERN")] } }] },
+    text: { es: "Heminegligencia {S_f} aislada (sin paresia ni afasia): corteza parietal inferior / unión temporoparietal {s}, habitualmente del hemisferio no dominante.",
+      en: "Isolated {S} hemispatial neglect (no weakness or aphasia): {s} inferior parietal / temporoparietal junction, usually the non-dominant hemisphere." },
+    hyp: { level: "cortex", lesionSide: "contra", prior: 1.5, lesion_pattern: "focal",
+      structure: { atlas_id: "ctx.{s}.inferiorparietal", es: "Corteza parietal inferior {s_f} (no dominante)", en: "{s} inferior parietal cortex (non-dominant)" },
+      syndrome: { code: "SYN.HEMISPATIAL_NEGLECT", es: "Heminegligencia", en: "Hemispatial neglect" },
+      territory: vt("terr.mca.{s}.territory", "ACM {s_f}", "{s} MCA"),
+      explains: ["/mental_status/neglect", "/mental_status/visuospatial/**", "/mental_status/praxis/constructional", "/mental_status/praxis/dressing", "/mental_status/cortical_signs/anosognosia",
+        "/cranial_nerves/II/visual_extinction", "/sensory/extinction/{S}", "/sensory/cortical/**", "/cranial_nerves/eom/gaze_deviation"],
+      contradicts: [{ when: fn("gazeRel", { rel: "toward" }), kind: "hard" }, { when: fn("weakIn", { side: "S" }), kind: "incompatible" }],
+      highlight: [{ atlas_id: "ctx.{s}.inferiorparietal", role: "lesion" }, { atlas_id: "ctx.{s}.supramarginal", role: "lesion" }, { atlas_id: "terr.mca.{s}.territory", role: "territory" }],
+      camera: { focus: "ctx.{s}.lobe_parietal", view: "lateral_{s}" }, layers: ["cortex", "vessels"],
+      suggest: [{ pointer: "/cranial_nerves/II/visual_fields", es: "Campo visual: una hemianopsia homónima acompañante amplía la lesión al territorio posterior.", en: "Visual fields: an accompanying homonymous hemianopia extends the lesion posteriorly." }] },
+    variants: [{ when: fn("dominantIs", { side: "O" }), set: {
+      structure: { atlas_id: "ctx.{s}.inferiorparietal", es: "Corteza parietal inferior {s_f} (hemisferio dominante: negligencia derecha, más leve y rara)", en: "{s} inferior parietal cortex (dominant hemisphere: right neglect, milder and rare)" } } }] },
+
   { id: "LOC-SUB-001", stage: "localize", forEach: "side", validation: "corrected_pending_recheck", review: `${MB} LOC-SUB-001`,
     when: { all: [sign("SIGN.UMN_PATTERN"), { any: [sign("SIGN.HEMIPARESIS_EQUAL"), sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.HEMIPARESIS_LEG_GT_ARM")] }] },
     text: { es: "Hemiparesia motora pura {S_f}: tracto corticoespinal {s} entre corona radiata y pirámide (cápsula interna, base protuberancial, pedúnculo o pirámide).", en: "{S} pure motor hemiparesis: {s} corticospinal tract between corona radiata and pyramid (internal capsule, basis pontis, peduncle or pyramid)." },
@@ -165,7 +188,8 @@ export const LOCALIZE: LocRule[] = [
       territory: vt("terr.mca.{s}.lenticulostriate", "Perforantes lenticuloestriadas (lado {s}) (pequeño vaso)", "{s} lenticulostriate perforators (small vessel)"),
       explains: HEMI_EXPLAINS,
       // MedBot recheck: pure motor also excludes contralateral sensory deficit, hemianopia and brainstem signs; ARM_GT_LEG = soft.
-      contradicts: [{ when: sign("SIGN.APHASIA", "any"), kind: "incompatible" }, { when: fn("gazeRel", { rel: "away" }), kind: "incompatible" }, { when: fn("gazeRel", { rel: "toward" }), kind: "incompatible" }, { when: sign("SIGN.NEGLECT"), kind: "incompatible" },
+      contradicts: [{ when: fn("abn", { items: [{ g: "/cranial_nerves/XII/atrophy/*" }, { g: "/cranial_nerves/XII/fasciculations" }] }), kind: "incompatible" }, // 0.7.0 batch-03 P0 #3: peripheral XII is not capsular
+        { when: sign("SIGN.APHASIA", "any"), kind: "incompatible" }, { when: fn("gazeRel", { rel: "away" }), kind: "incompatible" }, { when: fn("gazeRel", { rel: "toward" }), kind: "incompatible" }, { when: sign("SIGN.NEGLECT"), kind: "incompatible" },
         // 0.4.0: a sensory deficit on the weak side rules out a PURE motor syndrome (hard; sensorimotor = LOC-SUB-005).
         { when: fn("sensoryDeficit", { side: "S" }), kind: "hard" },
         { when: { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_hemianopia", "homonymous_superior_quadrantanopia", "homonymous_inferior_quadrantanopia"] }, kind: "incompatible" },
@@ -292,51 +316,12 @@ export const LOCALIZE: LocRule[] = [
       highlight: [{ atlas_id: "pns.lumbosacral.{s}.plexus", role: "lesion" }],
       camera: { focus: "pns.lumbosacral.{s}.plexus", view: "posterior" }, layers: ["peripheral_nerves"] } },
 
-  { id: "LOC-PN-010", stage: "localize", forEach: "side", validation: "corrected_pending_recheck", review: `${MB} LOC-PN-010`,
-    when: { all: [{ any: [sign("SIGN.PERONEAL_MOTOR_PATTERN"), fn("weakIn", { groups: ["ankle_dorsiflexion", "hallux_extension", "ankle_eversion"], min: 2 })] }, { not: sign("SIGN.UMN_PATTERN") }] },
-    text: { es: "Músculos peroneos débiles con o sin pérdida sensitiva peronea {S_lado}: compatible con afectación del nervio peroneo común {s}; la cabeza del peroné es el punto más frecuente (dato de frecuencia, no un hallazgo).", en: "{S} weak peroneal muscles ± peroneal sensory loss: {s} common peroneal nerve; the fibular head is the most frequent site (frequency, not a finding)." },
-    hyp: { level: "peripheral_nerve", lesionSide: "ipsi", prior: 2, lesion_pattern: "focal",
-      structure: { atlas_id: "pns.lumbosacral.{s}.common_peroneal", es: "N. peroneo común {s} (región más frecuente: cabeza del peroné)", en: "{s} common peroneal nerve (most frequent site: fibular head)" },
-      syndrome: { code: "SYN.COMMON_PERONEAL_NEUROPATHY", es: "Afectación del nervio peroneo común", en: "Common peroneal mononeuropathy" }, territory: null,
-      explains: ["/motor/groups/ankle_dorsiflexion/{S}", "/motor/groups/hallux_extension/{S}", "/motor/groups/ankle_eversion/{S}", "/sensory/regions/*/n.superficial_peroneal/{S}", "/sensory/regions/*/n.deep_peroneal/{S}", "/sensory/regions/*/L5/{S}", "/sensory/overall/*", "/gait/pattern", "/gait/heel_walk/{S}"],
-      contradicts: [{ when: fn("weakIn", { groups: ["ankle_plantarflexion"], definite: false }), kind: "incompatible" }],
-      discriminators: [{ id: "DSC-INV_WEAK", weight: -3 }, { id: "DSC-HIPABD_WEAK", weight: -3 }, { id: "DSC-HAMSTRING_WEAK", weight: -3 }, { id: "DSC-ACHILLES_REDUCED", weight: -2 },
-        { id: "DSC-TIBIAL_TERRITORY_LOSS", weight: -2 }, { id: "DSC-L5_DERMATOME", weight: -0.5 }, { id: "DSC-SUPERFICIAL_PERONEAL_SPARED", weight: -1.5 }],
-      highlight: [{ atlas_id: "pns.lumbosacral.{s}.common_peroneal", role: "lesion" }, { atlas_id: "pns.lumbosacral.{s}.deep_peroneal", role: "pathway", order: 1 }, { atlas_id: "pns.lumbosacral.{s}.superficial_peroneal", role: "pathway", order: 2 },
-        { atlas_id: "pns.lumbosacral.{s}.tibial", role: "spared", when: { val: "/motor/groups/ankle_inversion/{S}", in: ["5"] } }],
-      camera: { focus: "pns.lumbosacral.{s}.common_peroneal", view: "lateral_{s}" }, layers: ["peripheral_nerves"],
-      suggest: [{ pointer: "/motor/groups/ankle_inversion", es: "Reexplorar inversión con el pie en flexión plantar (tibial posterior).", en: "Re-test inversion with the foot plantarflexed (tibialis posterior)." },
-        { pointer: "/sensory/regions/pain_temp/n.tibial_plantar", es: "Sensibilidad plantar y flexión plantar: descartan ciático/tibial.", en: "Plantar sensation and plantarflexion: exclude sciatic/tibial." }] } },
-
-  { id: "LOC-PN-012", stage: "localize", forEach: "side", validation: "corrected_pending_recheck", review: `${MB} LOC-PN-012`,
-    when: { all: [{ any: [sign("SIGN.PERONEAL_MOTOR_PATTERN"), fn("weakIn", { groups: ["ankle_dorsiflexion", "hallux_extension", "ankle_eversion"], min: 2 })] }, { not: sign("SIGN.UMN_PATTERN") }] },
-    text: { es: "Diferencial siempre presente: nervio ciático {s}, división peronea (indistinguible del peroneo común sin EMG).", en: "Always-present differential: {s} sciatic nerve, peroneal division (indistinguishable from common peroneal without EMG)." },
-    hyp: { level: "peripheral_nerve", lesionSide: "ipsi", prior: 0, lesion_pattern: "focal",
-      structure: { atlas_id: "pns.lumbosacral.{s}.sciatic", es: "N. ciático {s}, división peronea", en: "{s} sciatic nerve, peroneal division" }, syndrome: null, territory: null,
-      explains: ["/motor/groups/ankle_dorsiflexion/{S}", "/motor/groups/hallux_extension/{S}", "/motor/groups/ankle_eversion/{S}", "/motor/groups/knee_flexion/{S}", "/sensory/regions/*/n.superficial_peroneal/{S}", "/sensory/regions/*/n.deep_peroneal/{S}", "/sensory/regions/*/L5/{S}", "/sensory/overall/*", "/gait/pattern", "/gait/heel_walk/{S}"],
-      // MedBot recheck: biceps short head is not testable at the bedside → no penalty for normal hamstrings.
-      contradicts: [],
-      discriminators: [{ id: "DSC-HIPABD_WEAK", weight: -3 }, { id: "DSC-HAMSTRING_WEAK", weight: 1.5 }, { id: "DSC-ACHILLES_REDUCED", weight: 1 }, { id: "DSC-TIBIAL_TERRITORY_LOSS", weight: 1 },
-        // partial sciatic lesions often spare the tibial division → no penalty for a spared tibial division.
-        { id: "DSC-INV_WEAK", weight: 0.5 }, { id: "DSC-L5_DERMATOME", weight: -0.5 }],
-      highlight: [{ atlas_id: "pns.lumbosacral.{s}.sciatic", role: "lesion" }],
-      camera: { focus: "pns.lumbosacral.{s}.sciatic", view: "posterior" }, layers: ["peripheral_nerves"] } },
-
-  // Deep peroneal (MedBot recheck: DRV-PN-013 had no consumer).
-  { id: "LOC-PN-011", stage: "localize", forEach: "side", validation: "pending", review: "medical-review.md §01-v0.2.0 A DRV-PN-013",
-    when: { all: [sign("SIGN.DEEP_PERONEAL_PATTERN"), { not: sign("SIGN.UMN_PATTERN") }] },
-    text: { es: "Dorsiflexión y extensión del dedo gordo débiles con eversión normal {S_lado}: nervio peroneo profundo {s}.", en: "{S} weak dorsiflexion and hallux extension with normal eversion: {s} deep peroneal nerve." },
-    hyp: { level: "peripheral_nerve", lesionSide: "ipsi", prior: 1, lesion_pattern: "focal",
-      structure: { atlas_id: "pns.lumbosacral.{s}.deep_peroneal", es: "N. peroneo profundo {s}", en: "{s} deep peroneal nerve" },
-      syndrome: { code: "SYN.DEEP_PERONEAL_NEUROPATHY", es: "Afectación del nervio peroneo profundo", en: "Deep peroneal mononeuropathy" }, territory: null,
-      explains: ["/motor/groups/ankle_dorsiflexion/{S}", "/motor/groups/hallux_extension/{S}", "/sensory/regions/*/n.deep_peroneal/{S}", "/sensory/overall/*", "/gait/pattern", "/gait/heel_walk/{S}"],
-      contradicts: [],
-      discriminators: [{ id: "DSC-SUPERFICIAL_PERONEAL_LOSS", weight: -2 }, { id: "DSC-INV_WEAK", weight: -3 }, { id: "DSC-HIPABD_WEAK", weight: -3 }, { id: "DSC-L5_DERMATOME", weight: -0.5 }],
-      highlight: [{ atlas_id: "pns.lumbosacral.{s}.deep_peroneal", role: "lesion" }, { atlas_id: "pns.lumbosacral.{s}.superficial_peroneal", role: "spared" }],
-      camera: { focus: "pns.lumbosacral.{s}.deep_peroneal", view: "lateral_{s}" }, layers: ["peripheral_nerves"] } },
+  // Peroneal / sciatic / deep peroneal: generated from the PN family table (families/pn.ts).
+  PN("LOC-PN-010"), PN("LOC-PN-012"), PN("LOC-PN-011"),
 
   ...PNS_RULES,
   ...SYNDROME_RULES,
+  ...B03_RULES,
 
   // Radiculopathies: one rule per root, generated from data/roots.ts.
   ...RADIC_ROOTS.map((r): LocRule => ({
@@ -348,7 +333,9 @@ export const LOCALIZE: LocRule[] = [
         { all: [sign("SIGN.DERMATOME_L5"), fn("weakIn", { groups: ["ankle_dorsiflexion"], definite: false })] }] : []),
       // MedBot ronda 3: L4 has no muscle with main root L4 (quad = L3, TA main = "-"); use the full root list.
       ...(r.root === "L4" ? [fn("rootListedWeak"), { all: [fn("multiNerveThisRoot"), fn("dtrIs", { reflex: "patellar", is: "reduced" })] }] : []),
-    ] }, { not: sign("SIGN.UMN_PATTERN") }] },
+    ] }, { not: sign("SIGN.UMN_PATTERN") },
+      // 0.7.0 MedBot batch-03 P0 #1 (pending): one root never weakens arm AND leg on the same side (hemiparetic distribution).
+      { not: { all: [fn("weakIn", { side: "S", limb: "arm" }), fn("weakIn", { side: "S", limb: "leg" })] } }] },
     text: { es: "Debilidad en músculos de la raíz {root} {S_lado} (miotomo de ≥2 nervios si está presente; dermatoma y reflejo solo de apoyo): compatible con afectación de la raíz {root} {s_f}.", en: "{S} weakness in {root}-root muscles (≥2-nerve myotome if present; dermatome and reflex supportive only): {s} {root} root." },
     hyp: { level: "root", lesionSide: "ipsi", span: "root", prior: r.prior, lesion_pattern: "focal",
       structure: { atlas_id: `pns.${r.plexus}.{s}.root_{root}`, es: "Raíz {root} {s_f}", en: "{s} {root} root" },

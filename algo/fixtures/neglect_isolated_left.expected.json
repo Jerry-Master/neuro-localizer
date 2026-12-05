@@ -1,0 +1,267 @@
+{
+  "schema_version": "0.4.1",
+  "registry_version": "0.4.3-draft",
+  "exam_id": "ex-neglect-isolated-left",
+  "engine": {
+    "version": "0.6.0",
+    "ruleset_version": "0.8.0"
+  },
+  "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Corteza parietal inferior derecha"
+  },
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.NO_PYRAMIDAL_SIGNS",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/reflexes/plantar/R"
+      ],
+      "rule_id": "DRV-MOT-000"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.NEGLECT",
+      "body_side": "L",
+      "supporting_findings": [
+        "/mental_status/neglect"
+      ],
+      "rule_id": "DRV-CTX-003"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "cortex",
+      "side": "R",
+      "structure": {
+        "atlas_id": "ctx.r.inferiorparietal",
+        "label": "Corteza parietal inferior derecha (no dominante)",
+        "short_label": "Corteza parietal inferior derecha"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.HEMISPATIAL_NEGLECT",
+        "label": "Heminegligencia"
+      },
+      "vascular_territory": {
+        "atlas_id": "terr.mca.r.territory",
+        "label": "ACM derecha — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 1,
+      "prior": 1.5,
+      "score_breakdown": {
+        "explained": 1,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.66,
+      "explains": [
+        "/mental_status/neglect"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "rule_ids": [
+        "LOC-CTX-006",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 1,
+        "n_head": 0,
+        "n_L": 0,
+        "n_R": 0,
+        "n_global": 1
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/mental_status/neglect"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.mot.000",
+      "params": {},
+      "text": "Fuerza normal en los cuatro miembros y plantares no extensores: sin signos de afectación piramidal (no prueba que la vía esté indemne).",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/reflexes/plantar/R"
+      ],
+      "rule_ids": [
+        "DRV-MOT-000"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.ctx.003",
+      "params": {
+        "side": "L",
+        "opposite_side": "R"
+      },
+      "text": "Heminegligencia/extinción del hemiespacio izquierdo: hemisferio contralateral (habitualmente el no dominante; se comprueba la dominancia).",
+      "supporting_findings": [
+        "/mental_status/neglect"
+      ],
+      "rule_ids": [
+        "DRV-CTX-003"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "localize",
+      "template_id": "loc.ctx.006",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "lesion_side": "R"
+      },
+      "text": "Heminegligencia izquierda aislada (sin paresia ni afasia): corteza parietal inferior / unión temporoparietal derecho, habitualmente del hemisferio no dominante.",
+      "supporting_findings": [
+        "/mental_status/neglect"
+      ],
+      "rule_ids": [
+        "LOC-CTX-006"
+      ],
+      "supporting_steps": [
+        "S3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-CTX-006:1:1.5:0.66"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S4"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.3-draft",
+    "case_id": "ex-neglect-isolated-left",
+    "regions": [
+      {
+        "atlas_id": "ctx.r.inferiorparietal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.66,
+        "hypothesis": "h1",
+        "label": "Corteza parietal inferior derecha (no dominante)"
+      },
+      {
+        "atlas_id": "ctx.r.supramarginal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.66,
+        "hypothesis": "h1",
+        "label": "Corteza parietal inferior derecha (no dominante)"
+      },
+      {
+        "atlas_id": "terr.mca.r.territory",
+        "role": "territory",
+        "hypothesis": "h1"
+      }
+    ],
+    "camera_hint": {
+      "focus": "ctx.r.lobe_parietal",
+      "view": "lateral_r"
+    },
+    "layers_hint": [
+      "cortex",
+      "vessels"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": [],
+  "unknown_mass": 0.34,
+  "summary": {
+    "confident": null,
+    "most_likely": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Corteza parietal inferior derecha (no dominante)",
+      "probability": 0.66
+    },
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.66
+      },
+      {
+        "scope": "system_side",
+        "code": "cns.R",
+        "label": "sistema nervioso central, lado derecho",
+        "probability": 0.66
+      },
+      {
+        "scope": "level",
+        "code": "cortex",
+        "label": "corteza cerebral",
+        "probability": 0.66
+      },
+      {
+        "scope": "side",
+        "code": "cortex.R",
+        "label": "corteza cerebral derecha",
+        "probability": 0.66
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Corteza parietal inferior derecha (no dominante)",
+        "probability": 0.66
+      }
+    ]
+  }
+}

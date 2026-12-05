@@ -1,0 +1,352 @@
+{
+  "schema_version": "0.3.0",
+  "mental_status": {
+    "consciousness": "alert",
+    "orientation": {
+      "person": "oriented",
+      "place": "oriented",
+      "time": "oriented"
+    },
+    "attention": {
+      "overall": "intact"
+    },
+    "memory": {
+      "overall": "intact"
+    },
+    "executive": {
+      "overall": "intact"
+    },
+    "praxis": {
+      "overall": "absent"
+    },
+    "visuospatial": {
+      "overall": "intact"
+    },
+    "language": {
+      "fluency": "fluent",
+      "comprehension": "intact",
+      "repetition": "intact",
+      "naming": "intact",
+      "reading": "intact",
+      "writing": "intact",
+      "aphasia_type": "none"
+    },
+    "neglect": {
+      "side": "L",
+      "modalities": [
+        "visual"
+      ]
+    },
+    "cortical_signs": {
+      "anosognosia": "absent",
+      "gerstmann": "absent"
+    }
+  },
+  "speech": {
+    "dysarthria": "absent",
+    "apraxia_of_speech": "absent"
+  },
+  "cranial_nerves": {
+    "II": {
+      "acuity": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "visual_fields": {
+        "pattern": "full"
+      },
+      "rapd": "none"
+    },
+    "pupils": {
+      "size": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "light_reaction": {
+        "R": "brisk",
+        "L": "brisk"
+      }
+    },
+    "eyelids": {
+      "ptosis": {
+        "R": "none",
+        "L": "none"
+      }
+    },
+    "eom": {
+      "cn3_palsy": {
+        "R": "none",
+        "L": "none"
+      },
+      "cn4_palsy": {
+        "R": "absent",
+        "L": "absent"
+      },
+      "cn6_palsy": {
+        "R": "none",
+        "L": "none"
+      },
+      "ino": {
+        "R": "absent",
+        "L": "absent"
+      },
+      "horizontal_gaze_palsy": "none",
+      "gaze_deviation": "none",
+      "vertical_gaze_palsy": "none",
+      "skew_deviation": "absent",
+      "diplopia": "absent",
+      "nystagmus": {
+        "present": "absent"
+      }
+    },
+    "V": {
+      "sensation": {
+        "pain_temp": {
+          "V1": {
+            "R": "normal",
+            "L": "normal"
+          },
+          "V2": {
+            "R": "normal",
+            "L": "normal"
+          },
+          "V3": {
+            "R": "normal",
+            "L": "normal"
+          }
+        },
+        "light_touch": {
+          "V1": {
+            "R": "normal",
+            "L": "normal"
+          },
+          "V2": {
+            "R": "normal",
+            "L": "normal"
+          },
+          "V3": {
+            "R": "normal",
+            "L": "normal"
+          }
+        }
+      },
+      "corneal_reflex": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "jaw_motor": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "jaw_deviation": "none"
+    },
+    "VII": {
+      "forehead": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "eye_closure": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "lower_face": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "automatic_voluntary_dissociation": {
+        "R": "absent",
+        "L": "absent"
+      }
+    },
+    "VIII": {
+      "hearing": {
+        "R": "normal",
+        "L": "normal"
+      }
+    },
+    "IX_X": {
+      "palate_elevation": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "uvula_deviation": "none",
+      "gag": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "dysphagia": "absent",
+      "dysphonia": "absent"
+    },
+    "XI": {
+      "scm": {
+        "R": "5",
+        "L": "5"
+      },
+      "trapezius": {
+        "R": "5",
+        "L": "5"
+      }
+    },
+    "XII": {
+      "deviation": "none",
+      "atrophy": {
+        "R": "absent",
+        "L": "absent"
+      },
+      "fasciculations": "absent"
+    }
+  },
+  "motor": {
+    "groups": {
+      "shoulder_abduction": {
+        "R": "5",
+        "L": "5"
+      },
+      "elbow_flexion": {
+        "R": "5",
+        "L": "5"
+      },
+      "elbow_extension": {
+        "R": "5",
+        "L": "5"
+      },
+      "wrist_extension": {
+        "R": "5",
+        "L": "5"
+      },
+      "finger_flexion": {
+        "R": "5",
+        "L": "5"
+      },
+      "finger_abduction": {
+        "R": "5",
+        "L": "5"
+      },
+      "hip_flexion": {
+        "R": "5",
+        "L": "5"
+      },
+      "knee_extension": {
+        "R": "5",
+        "L": "5"
+      },
+      "knee_flexion": {
+        "R": "5",
+        "L": "5"
+      },
+      "ankle_dorsiflexion": {
+        "R": "5",
+        "L": "5"
+      },
+      "ankle_plantarflexion": {
+        "R": "5",
+        "L": "5"
+      }
+    },
+    "tone": {
+      "upper_limb": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "lower_limb": {
+        "R": "normal",
+        "L": "normal"
+      }
+    },
+    "maintenance": {
+      "arm": {
+        "R": "none",
+        "L": "none"
+      },
+      "leg": {
+        "R": "none",
+        "L": "none"
+      }
+    }
+  },
+  "reflexes": {
+    "deep_tendon": {
+      "biceps": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "triceps": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "brachioradialis": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "patellar": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "achilles": {
+        "R": "2+",
+        "L": "2+"
+      }
+    },
+    "plantar": {
+      "R": {
+        "response": "flexor"
+      },
+      "L": {
+        "response": "flexor"
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "pain_temp": "normal",
+      "light_touch": "normal",
+      "vibration": "normal",
+      "proprioception": "normal"
+    }
+  },
+  "coordination": {
+    "finger_nose": {
+      "R": "normal",
+      "L": "normal"
+    },
+    "heel_shin": {
+      "R": "normal",
+      "L": "normal"
+    },
+    "rapid_alternating": {
+      "R": "normal",
+      "L": "normal"
+    },
+    "truncal_ataxia": "absent"
+  },
+  "gait": {
+    "pattern": "normal",
+    "heel_walk": {
+      "R": "normal",
+      "L": "normal"
+    },
+    "toe_walk": {
+      "R": "normal",
+      "L": "normal"
+    }
+  },
+  "meta": {
+    "exam_id": "ex-neglect-isolated-left",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "handedness": "right",
+    "provenance": {
+      "/mental_status": "form",
+      "/speech": "form",
+      "/cranial_nerves": "form",
+      "/motor": "form",
+      "/reflexes": "form",
+      "/sensory": "form",
+      "/coordination": "form",
+      "/gait": "form"
+    }
+  }
+}

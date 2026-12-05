@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.1",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-s1-radiculopathy-left",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.8.0"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Raíz S1 izquierda"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -103,7 +107,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "pns.lumbosacral.l.root_s1",
-        "label": "Raíz S1 izquierda"
+        "label": "Raíz S1 izquierda",
+        "short_label": "Raíz S1 izquierda"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -157,7 +162,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "pns.lumbosacral.l.plexus",
-        "label": "Plexo lumbosacro izquierdo (tronco lumbosacro)"
+        "label": "Plexo lumbosacro izquierdo (tronco lumbosacro)",
+        "short_label": "Plexo lumbosacro izquierdo"
       },
       "compatibility": "less",
       "specificity": "specific",

@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.1",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-010-conus",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.8.0"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Cono medular (S2–Co1)"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -124,7 +128,8 @@
       "side": "midline",
       "structure": {
         "atlas_id": "sc.conus",
-        "label": "Cono medular (S2–Co1)"
+        "label": "Cono medular (S2–Co1)",
+        "short_label": "Cono medular (S2–Co1)"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -234,7 +239,8 @@
       "side": "midline",
       "structure": {
         "atlas_id": "pns.m.cauda_equina",
-        "label": "Cola de caballo"
+        "label": "Cola de caballo",
+        "short_label": "Cola de caballo"
       },
       "compatibility": "less",
       "specificity": "specific",

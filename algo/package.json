@@ -1,6 +1,6 @@
 {
   "name": "@neuroloc/engine",
-  "version": "0.1.0",
+  "version": "0.6.0",
   "description": "NeuroLoc deterministic, interpretable lesion-localization engine (pure TypeScript, browser-runnable).",
   "type": "module",
   "private": true,

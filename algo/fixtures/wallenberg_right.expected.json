@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.1",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-002-wallenberg-r",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.8.0"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Bulbo lateral derecho"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -91,7 +95,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "bs.medulla.r.lateral_group",
-        "label": "Bulbo lateral derecho"
+        "label": "Bulbo lateral derecho",
+        "short_label": "Bulbo lateral derecho"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -164,7 +169,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "bs.pons.r.middle_cerebellar_peduncle",
-        "label": "Protuberancia lateral inferior (lado derecho)"
+        "label": "Protuberancia lateral inferior (lado derecho)",
+        "short_label": "Protuberancia lateral inferior"
       },
       "compatibility": "less",
       "specificity": "specific",

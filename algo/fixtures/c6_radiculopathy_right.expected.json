@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.1",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-c6-radiculopathy-right",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.8.0"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Raíz C6 derecha"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -91,7 +95,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "pns.brachial.r.root_c6",
-        "label": "Raíz C6 derecha"
+        "label": "Raíz C6 derecha",
+        "short_label": "Raíz C6 derecha"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -134,7 +139,7 @@
         "S1",
         "S5",
         "S8",
-        "S11"
+        "S12"
       ],
       "rule_ids": [
         "LOC-RAD-016",
@@ -144,10 +149,68 @@
     {
       "id": "h2",
       "rank": 2,
+      "level": "plexus",
+      "side": "R",
+      "structure": {
+        "atlas_id": "pns.brachial.r.upper_trunk",
+        "label": "Tronco superior del plexo braquial derecho",
+        "short_label": "Tronco superior del plexo braquial derecho"
+      },
+      "compatibility": "less",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.UPPER_TRUNK_PLEXOPATHY",
+        "label": "Plexopatía braquial de tronco superior (Erb)"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 6.5,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 8.5,
+        "unexplained": 2,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.01,
+      "explains": [
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/elbow_flexion_brachioradialis/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/brachioradialis/R",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/regions/light_touch/C6/R",
+        "/sensory/regions/pain_temp/C6/R"
+      ],
+      "unexplained": [
+        "/motor/groups/forearm_pronation/R",
+        "/sensory/positive/C6/R"
+      ],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S9",
+        "S12"
+      ],
+      "rule_ids": [
+        "LOC-PLX-010",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h3",
+      "rank": 3,
       "level": "pns_unspecified",
       "side": "R",
       "structure": {
-        "label": "nervio periférico o raíz del lado derecho (o vía sensitiva central)"
+        "label": "nervio periférico o raíz del lado derecho (o vía sensitiva central)",
+        "short_label": "Nervio periférico o raíz del lado derecho"
       },
       "compatibility": "less",
       "specificity": "coarse",
@@ -185,8 +248,8 @@
       "contradicting": [],
       "reasoning_step_ids": [
         "S1",
-        "S9",
-        "S11"
+        "S10",
+        "S12"
       ],
       "rule_ids": [
         "LOC-CRS-010",
@@ -194,12 +257,13 @@
       ]
     },
     {
-      "id": "h3",
-      "rank": 3,
+      "id": "h4",
+      "rank": 4,
       "level": "undetermined",
       "side": "bilateral",
       "structure": {
-        "label": "médula espinal, cola de caballo o nervios periféricos (nivel no determinable)"
+        "label": "médula espinal, cola de caballo o nervios periféricos (nivel no determinable)",
+        "short_label": "Médula espinal, cola de caballo o nervios periféricos"
       },
       "compatibility": "less",
       "specificity": "coarse",
@@ -237,8 +301,8 @@
       "contradicting": [],
       "reasoning_step_ids": [
         "S1",
-        "S10",
-        "S11"
+        "S11",
+        "S12"
       ],
       "rule_ids": [
         "LOC-CRS-012",
@@ -442,6 +506,25 @@
     {
       "id": "S9",
       "stage": "localize",
+      "template_id": "loc.plx.010",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "lesion_side": "R"
+      },
+      "text": "Debilidad de músculos C5–C6 del lado derecho (deltoides, infraespinoso, bíceps, supinador): tronco superior del plexo braquial derecho; un serrato anterior (torácico largo) respetado lo sitúa distal a las raíces (Erb).",
+      "supporting_findings": [
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_flexion_brachioradialis/R"
+      ],
+      "rule_ids": [
+        "LOC-PLX-010"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S10",
+      "stage": "localize",
       "template_id": "loc.crs.010",
       "params": {
         "side": "R",
@@ -460,7 +543,7 @@
       "supporting_steps": []
     },
     {
-      "id": "S10",
+      "id": "S11",
       "stage": "localize",
       "template_id": "loc.crs.012",
       "params": {
@@ -480,11 +563,11 @@
       "supporting_steps": []
     },
     {
-      "id": "S11",
+      "id": "S12",
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-RAD-016:8.5:1.5:0.95,LOC-CRS-010:-0.5:-0.3:0.05,LOC-CRS-012:-0.5:-1:0.05"
+        "ranking": "LOC-RAD-016:8.5:1.5:0.95,LOC-PLX-010:6.5:0:0.01,LOC-CRS-010:-0.5:-0.3:0.05,LOC-CRS-012:-0.5:-1:0.05"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
@@ -494,7 +577,8 @@
       "supporting_steps": [
         "S8",
         "S9",
-        "S10"
+        "S10",
+        "S11"
       ]
     }
   ],
@@ -510,6 +594,14 @@
         "confidence": 0.95,
         "hypothesis": "h1",
         "label": "Raíz C6 derecha"
+      },
+      {
+        "atlas_id": "pns.brachial.r.upper_trunk",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.01,
+        "hypothesis": "h2",
+        "label": "Tronco superior del plexo braquial derecho"
       }
     ],
     "camera_hint": {
@@ -530,7 +622,7 @@
       ]
     }
   ],
-  "unknown_mass": 0.05,
+  "unknown_mass": 0.04,
   "summary": {
     "confident": {
       "scope": "structure",

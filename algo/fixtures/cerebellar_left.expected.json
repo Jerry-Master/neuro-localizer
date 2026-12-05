@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.1",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-cerebellar-left",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.8.0"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Hemisferio cerebeloso izquierdo"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -44,7 +48,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "cb.l.hemisphere",
-        "label": "Hemisferio cerebeloso izquierdo"
+        "label": "Hemisferio cerebeloso izquierdo",
+        "short_label": "Hemisferio cerebeloso izquierdo"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -118,7 +123,8 @@
       "side": "midline",
       "structure": {
         "atlas_id": "bs.pons.m.gross",
-        "label": "Tronco del encéfalo o cerebelo (vías vestibulares centrales)"
+        "label": "Tronco del encéfalo o cerebelo (vías vestibulares centrales)",
+        "short_label": "Tronco del encéfalo o cerebelo"
       },
       "compatibility": "also",
       "specificity": "specific",

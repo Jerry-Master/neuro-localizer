@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.1",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-003-brown-sequard-r-t8",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.8.0"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Hemimédula derecha T8"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -71,7 +75,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "sc.t8.r.hemicord",
-        "label": "Hemimédula derecha T8"
+        "label": "Hemimédula derecha T8",
+        "short_label": "Hemimédula derecha T8"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -137,7 +142,8 @@
       "side": "bilateral",
       "structure": {
         "atlas_id": "sc.t8.m.cord",
-        "label": "Médula T8 (transversa)"
+        "label": "Médula T8 (transversa)",
+        "short_label": "Médula T8"
       },
       "compatibility": "less",
       "specificity": "specific",

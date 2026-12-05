@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.1",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-mca-global-aphasia",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "0.6.0",
+    "ruleset_version": "0.8.0"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Región perisilviana frontotemporal izquierda"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -64,7 +68,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "ctx.l.hemisphere",
-        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)"
+        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)",
+        "short_label": "Región perisilviana frontotemporal izquierda"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -138,7 +143,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "sub.l.putamen",
-        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)",
+        "short_label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna"
       },
       "compatibility": "less",
       "specificity": "specific",
