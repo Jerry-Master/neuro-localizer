@@ -38,7 +38,7 @@ test("Brown-Séquard shortcut WITHOUT sensation (motor + extensor plantar R) →
   assert.ok(a && b); assert.equal(a.side, "L"); assert.equal(b.side, "R");
   for (const h of [a, b]) assert.ok(h.confidence <= 0.6 && h.confidence >= 0.3, `${h.rule_ids[0]} ${h.confidence}`);
   assert.equal(o.summary.confident, null);
-  const ptrs = disc(o).map((s: any) => s.pointer);
+  const ptrs = (o.suggested_exams ?? []).map((s: any) => s.pointer);
   assert.ok(ptrs.some((p: string) => /^\/sensory\/regions\/pain_temp\/.*\/L$/.test(p)), ptrs.join());
   assert.ok(ptrs.some((p: string) => /^\/sensory\/regions\/(proprioception|vibration)\/.*\/R$/.test(p)), ptrs.join());
 });

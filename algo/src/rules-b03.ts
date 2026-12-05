@@ -2,7 +2,7 @@
 // Minimal rules for confident errors found on the 81 textbook cases: medial medulla (Dejerine), locked-in (bilateral
 // ventral pons), Lambert-Eaton pattern (presynaptic NMJ), facial + distal myopathy (myotonic dystrophy pattern) and
 // hemiparesis without pyramidal signs (acute UMN can be flaccid/areflexic: central, not radicular).
-import { fn, sign, type Cond, type LocRule } from "./dsl.ts";
+import { fn, sign, ISO_ARM, ISO_ARM_UMN, ISO_ARM_STRUCT, type Cond, type LocRule } from "./dsl.ts";
 import { PN } from "./families/pn.ts";
 import { CN } from "./families/cn.ts";
 
@@ -78,7 +78,7 @@ export const B03_RULES: LocRule[] = [
         { when: { all: [{ val: "/cranial_nerves/VII/eye_closure/L", in: ["weak"] }, { val: "/cranial_nerves/VII/eye_closure/R", in: ["weak"] }, { not: UMN_ANY }, GAZE_BILAT] }, kind: "soft" }],
       highlight: [{ atlas_id: "bs.pons.l.corticospinal_tract", role: "lesion" }, { atlas_id: "bs.pons.r.corticospinal_tract", role: "lesion" }, { atlas_id: "terr.vb.m.basilar", role: "territory" }],
       camera: { focus: "bs.pons.m.gross", view: "anterior" }, layers: ["brainstem", "vessels"],
-      suggest: [{ pointer: "/cranial_nerves/eom", es: "Mirada vertical y parpadeo: suelen estar conservados y son la vía de comunicación.", en: "Vertical gaze and blinking are usually spared and are the communication channel." }] }),
+      suggest: [{ pointer: "/cranial_nerves/eom/vertical_gaze_palsy", always: true, es: "Explorar los movimientos oculares verticales y el parpadeo voluntario: conservados = enclaustramiento (lesión protuberancial ventral, su canal de comunicación); también afectados = afectación flácida arrefléxica de raíces y nervios o de la unión neuromuscular.", en: "Examine vertical eye movements and voluntary blinking: spared = locked-in syndrome (ventral pontine lesion, the communication channel); also lost = flaccid areflexic polyneuropathy/NMJ." }] }),
 
   // P0 #7 (M03): symmetric proximal leg weakness + hypo/areflexia + sensation examined normal = presynaptic NMJ pattern.
   L("LOC-NMJ-002", "none", { all: [fn("proximalSym"), fn("areflexia", { min: 2 }), { not: UMN_ANY }, { not: abn("/sensory/**") }] },
@@ -171,7 +171,9 @@ export const B03_RULES: LocRule[] = [
       discriminators: [{ id: "DSC-SERRATUS_SPARED", weight: 1.5 }, { id: "DSC-SERRATUS_WEAK", weight: -2 }], // MedBot PR #8 #18
       highlight: [{ atlas_id: "pns.brachial.{s}.upper_trunk", role: "lesion" }, { atlas_id: "pns.brachial.{s}.long_thoracic", role: "spared", when: fn("mus", { group: "scapular_protraction", is: "normal" }) }],
       camera: { focus: "pns.brachial.{s}.upper_trunk", view: "anterior" }, layers: ["peripheral_nerves"],
-      suggest: [{ pointer: "/motor/groups/scapular_protraction", es: "Serrato anterior (escápula alada) y romboides: respetados = tronco superior; débiles = raíces C5–C6.", en: "Serratus anterior (winging) and rhomboids: spared = upper trunk; weak = C5–C6 roots." }] }),
+      suggest: [{ pointer: "/motor/groups/scapular_protraction", es: "Serrato anterior (escápula alada) y romboides: respetados = tronco superior; débiles = raíces C5–C6.", en: "Serratus anterior (winging) and rhomboids: spared = upper trunk; weak = C5–C6 roots." }] },
+    [{ when: { all: [sign("SIGN.MONOPARESIS_ARM"), { not: { all: [fn("abn", { items: [{ g: "/reflexes/deep_tendon/biceps/{S}" }, { g: "/reflexes/deep_tendon/brachioradialis/{S}" }] }), fn("abn", { items: [{ g: "/sensory/regions/*/C5/{S}" }, { g: "/sensory/regions/*/C6/{S}" }, { g: "/sensory/regions/*/n.axillary/{S}" }, { g: "/sensory/regions/*/n.musculocutaneous/{S}" }] })] } }] }, set: { cap: 0.8 } },
+      { when: ISO_ARM, set: { cap: 0.55, approximate: true, structure: { ...ISO_ARM_STRUCT, atlas_id: "pns.brachial.{s}.upper_trunk" }, highlight: [{ atlas_id: "pns.brachial.{s}.upper_trunk", role: "candidate" }] } }]), // 0.9.2: isolated arm monoparesis → root / plexus / cortex undifferentiated
 
   // B16: Horner (miosis + partial ptosis, anisocoria greater in the dark). MedBot PR #8 #19: (a) the level of the
   // oculosympathetic pathway cannot be set from the exam → no segment marked as lesion (all candidates), height open;
@@ -185,7 +187,7 @@ export const B03_RULES: LocRule[] = [
     // 0.9.0 MedBot (AUT-001 a–c): own level «autonomic» (additive enum, localization 0.4.2): the summary says «vía oculosimpática, lado X (nivel no
     // determinado)», never «sistema nervioso central»; no highlight and no camera (no brainstem focus).
     { level: "autonomic", lesionSide: "ipsi", prior: 1, cap: 0.35, lesion_pattern: "focal",
-      structure: { atlas_id: "bs.medulla.{s}.descending_sympathetic", es: "Vía oculosimpática {s_f} (nivel no determinable)", en: "{s} oculosympathetic pathway (level undetermined)" },
+      structure: { atlas_id: "", es: "Vía oculosimpática {s_f} (nivel no determinable)", en: "{s} oculosympathetic pathway (level undetermined)" },
       syndrome: { code: "SYN.HORNER", es: "Síndrome de Horner", en: "Horner syndrome" }, territory: null,
       explains: ["/cranial_nerves/pupils/size/{S}", "/cranial_nerves/pupils/anisocoria_greater_in", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/light_reaction/{S}"],
       contradicts: [{ when: { val: "/cranial_nerves/pupils/light_reaction/{S}", in: ["nonreactive", "sluggish"] }, kind: "soft" }, { when: C8T1("S"), kind: "incompatible" }],
@@ -195,21 +197,58 @@ export const B03_RULES: LocRule[] = [
   // 0.9.0 NeuroQA (pending MedBot): isolated crural monoparesis with UMN signs: ipsilateral thoracic hemicord is the other half of
   // the differential with the paracentral cortex (LOC-CTX-005 variant). Height open: T1–T12 when both arms are normal.
   L("LOC-SC-008", "side", { all: [sign("SIGN.MONOPARESIS_LEG"), sign("SIGN.UMN_PATTERN"),
-      { not: abn("/sensory/**", "/reflexes/frontal_release/**", "/mental_status/**", "/sphincters/**", "/cranial_nerves/**", "/speech/**", "/coordination/**") }] },
+      { not: abn("/sensory/**", "/reflexes/frontal_release/**", "/mental_status/**", "/cranial_nerves/**", "/speech/**", "/coordination/**") }] }, // 0.9.2: a sphincter finding alone does not exclude the cord
     "Monoparesia crural {S_f} con signos de primera motoneurona, sin otros hallazgos: hemimédula torácica {s_f} (haz corticoespinal lateral; altura no determinada, brazos normales → por debajo de T1 y por encima de L1), a distinguir de la corteza paracentral contralateral; la sensibilidad por niveles y disociada decide.",
     "{S} leg monoparesis with UMN signs and nothing else: {s} thoracic hemicord (lateral corticospinal tract; height undetermined, arms normal → below T1 and above L1), to be told apart from the contralateral paracentral cortex; sensation by level and dissociated sensation decide.",
     { level: "spinal_cord", lesionSide: "ipsi", span: "hemicord", prior: 0, cap: 0.55, approximate: true, lesion_pattern: "hemisection",
       structure: { atlas_id: "sc.{from}.{s}.hemicord", es: "Hemimédula {s_f} torácica {range} (altura por determinar)", en: "{s} thoracic hemicord {range} (height to be determined)" },
       syndrome: null, territory: null,
-      explains: ["/motor/**/{S}", "/reflexes/**/{S}", "/gait/**"], contradicts: [],
+      explains: ["/motor/**/{S}", "/reflexes/**/{S}", "/gait/**", "/sphincters/**"], contradicts: [],
       highlight: [{ atlas_id: "sc.t6.{s}.lateral_corticospinal", role: "candidate" }],
       spans: [{ tract: "hemicord", side: "s", role: "lesion" }],
       camera: { focus: "sc.t6.m.cord", view: "posterior" }, layers: ["spinal_cord"],
       suggest: [{ pointer: "/sensory/regions/pain_temp/L4/{O}", es: "Dolor y temperatura por niveles en el lado opuesto: la pérdida contralateral con propiocepción ipsilateral perdida (disociación cruzada) apoya hemimédula (Brown-Séquard).", en: "Pain/temperature by level on the opposite side: contralateral loss with ipsilateral proprioception loss (crossed dissociation) supports a hemicord (Brown-Séquard)." },
         { pointer: "/sensory/regions/proprioception/L4/{S}", es: "Propiocepción y vibración por dermatomas en el lado débil: pérdida ipsilateral = hemimédula; pérdida cortical o ninguna = corteza.", en: "Proprioception and vibration by dermatome on the weak side: ipsilateral loss = hemicord; cortical loss or none = cortex." }] }),
 
+  // 0.9.2 NeuroQA overconfidence round (ALL pending MedBot). Isolated arm monoparesis: root, plexus and motor cortex cannot be separated.
+  L("LOC-CTX-009", "side", { all: [sign("SIGN.MONOPARESIS_ARM"), { not: sign("SIGN.LMN_PATTERN") },
+      { not: abn("/sensory/**", "/reflexes/frontal_release/**", "/mental_status/**", "/sphincters/**", "/cranial_nerves/**", "/speech/**", "/coordination/**", "/motor/atrophy/**", "/motor/fasciculations/**") }] },
+    "Monoparesia braquial {S_f} aislada: corteza motora de la mano/brazo contralateral (precentral, «hand knob», territorio de la ACM) como alternativa a raíz o plexo; sin signos de primera ni de segunda motoneurona no se puede separar. Reflejos, sensibilidad por dermatomas y signos piramidales deciden.",
+    "{S} isolated arm monoparesis: contralateral motor cortex of hand/arm (precentral hand knob, MCA territory) as an alternative to root or plexus; with neither UMN nor LMN signs they cannot be told apart. Reflexes, dermatomal sensation and pyramidal signs decide.",
+    { level: "cortex", lesionSide: "contra", prior: 0, cap: 0.55, approximate: true, lesion_pattern: "focal",
+      structure: { atlas_id: "ctx.{s}.precentral", es: "Corteza motora precentral {s_f} (área de mano/brazo)", en: "{s} precentral motor cortex (hand/arm area)" },
+      syndrome: null, territory: { atlas_id: "terr.mca.{s}.main", es: "ACM {s_f} (rama frontal) — territorio compatible (no implica etiología)", en: "{s} MCA (frontal branch) — compatible territory (does not imply etiology)" },
+      explains: ["/motor/**/{S}", "/reflexes/**/{S}", "/gait/**"], contradicts: [],
+      highlight: [{ atlas_id: "ctx.{s}.precentral", role: "candidate" }, { atlas_id: "terr.mca.{s}.main", role: "territory" }],
+      camera: { focus: "ctx.{s}.precentral", view: "lateral_{s}" }, layers: ["cortex"],
+      suggest: [{ pointer: "/reflexes/deep_tendon/biceps/{S}", es: "Reflejos del brazo (bíceps, tríceps, estilorradial): ausentes o disminuidos = raíz/plexo; vivos = vía piramidal (corteza o médula cervical).", en: "Arm reflexes (biceps, triceps, brachioradialis): absent/reduced = root/plexus; brisk = pyramidal pathway (cortex or cervical cord)." },
+        { pointer: "/sensory/regions/light_touch/C6/{S}", es: "Sensibilidad por dermatomas C5–T1: hipoestesia en un dermatoma = raíz; en territorio de un tronco = plexo; ninguna = corteza motora.", en: "Dermatomal sensation C5–T1: loss in a dermatome = root; in a trunk territory = plexus; none = motor cortex." }] },
+    // MedBot 0.9.1 §4b: arm + pyramidal signs and nothing else → cortex/white matter, capsule and cervical cord are each ≤ 0.4.
+    [{ when: ISO_ARM, set: { structure: { ...ISO_ARM_STRUCT, atlas_id: "ctx.{s}.precentral" } } }, { when: ISO_ARM_UMN, set: { cap: 0.4, approximate: true } }]),
+  // Arm weakness + UMN signs without face, leg, cortical, sensory or cranial findings: ipsilateral cervical hemicord is the other half of the
+  // differential with the contralateral capsule/corticospinal tract (LOC-SUB-001 variant). Cap 0.55 when nothing else separates them.
+  L("LOC-SC-010", "side", { all: [sign("SIGN.UMN_PATTERN"), { any: [sign("SIGN.MONOPARESIS_ARM"), sign("SIGN.HEMIPARESIS_ARM_GT_LEG")] },
+      { not: fn("anyVal", { pointers: ["/cranial_nerves/VII/lower_face/L", "/cranial_nerves/VII/lower_face/R", "/cranial_nerves/VII/forehead/L", "/cranial_nerves/VII/forehead/R"], in: ["weak"] }) },
+      { not: sign("SIGN.APHASIA", "any") }, { not: sign("SIGN.NEGLECT", "any") }, { not: fn("gazeRel", { rel: "toward" }) }, { not: fn("gazeRel", { rel: "away" }) },
+      { not: { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_hemianopia", "homonymous_superior_quadrantanopia", "homonymous_inferior_quadrantanopia"] } },
+      { not: abn("/mental_status/**", "/reflexes/frontal_release/**", "/speech/**", "/cranial_nerves/XII/**") }] },
+    "Debilidad del brazo {S_lado} con signos de primera motoneurona y sin afectación de cara, cortical ni del campo visual: hemimédula cervical {s_f} (C5–T1; mielopatía cervical, haz corticoespinal lateral), a distinguir de la cápsula interna/tracto corticoespinal contralateral; la cara, la pierna y el nivel sensitivo (dolor y temperatura contralateral, propiocepción ipsilateral) deciden.",
+    "{S} arm weakness with UMN signs and no face, cortical or visual field involvement: {s} cervical hemicord (C5–T1; cervical myelopathy, lateral corticospinal tract), to be told apart from the contralateral internal capsule/corticospinal tract; face, leg and sensory level (contralateral pain/temperature, ipsilateral proprioception) decide.",
+    { level: "spinal_cord", lesionSide: "ipsi", span: { from: "C5", to: "T1" }, prior: 0, cap: 0.7, lesion_pattern: "hemisection",
+      structure: { atlas_id: "sc.{from}.{s}.hemicord", es: "Hemimédula cervical {s_f} C5–T1 (mielopatía cervical)", en: "{s} cervical hemicord C5–T1 (cervical myelopathy)" },
+      syndrome: null, territory: null,
+      explains: ["/motor/**/{S}", "/reflexes/**/{S}", "/gait/**", "/sensory/regions/*/*/{S}"],
+      contradicts: [{ when: sign("SIGN.HEMISENSORY_FACE_BODY_SAME_SIDE", "any"), kind: "incompatible" }],
+      highlight: [{ atlas_id: "sc.c6.{s}.hemicord", role: "candidate" }],
+      spans: [{ tract: "hemicord", side: "s", role: "lesion" }],
+      camera: { focus: "sc.c6.m.cord", view: "posterior" }, layers: ["spinal_cord"],
+      suggest: [{ pointer: "/cranial_nerves/VII/lower_face/{O}", es: "Cara inferior: débil en el lado del brazo débil = lesión encefálica (cápsula/corteza); normal es compatible con médula cervical.", en: "Lower face: weak on the weak side = brain lesion (capsule/cortex); normal fits cervical cord." },
+        { pointer: "/motor/groups/hip_flexion/{S}", es: "Pierna del mismo lado: débil o con piramidalismo = hemimédula cervical o cápsula; la ausencia no separa.", en: "Same-side leg: weak or pyramidal = cervical hemicord or capsule; absence does not separate." },
+        { pointer: "/sensory/regions/pain_temp/C5/{O}", es: "Nivel sensitivo: dolor/temperatura contralateral por niveles y propiocepción ipsilateral perdida = hemimédula (Brown-Séquard); sin nivel = cápsula.", en: "Sensory level: contralateral pain/temperature by level and ipsilateral proprioception loss = hemicord (Brown-Séquard); no level = capsule." }] },
+    [{ when: ISO_ARM_UMN, set: { cap: 0.4, approximate: true } }]),
+
   // MedBot PR #8 #19 (c): Horner + ipsilateral C8–T1 motor/sensory deficit = second-order neuron at the T1 exit / lung apex.
-  L("LOC-AUT-002", "side", { all: [sign("SIGN.HORNER"), C8T1("S"), { not: UMN_ANY }] },
+  L("LOC-AUT-002", "side", { all: [sign("SIGN.HORNER"), C8T1("S"), { not: UMN_ANY }, { not: fn("anyPyramidal") }] }, // 0.9.2: ANY pyramidal sign (with or without paresis) → cervical cord, not lung apex
     "Síndrome de Horner {S_f} con déficit C8–T1 del mismo lado (mano y borde cubital): lesión preganglionar, p. ej. en la salida de T1 / vértice pulmonar {s_f} (tumor de Pancoast); una sola lesión explica ambos. Diferencial: lesión intramedular C8–T2 (centro ciliospinal).",
     "{S} Horner syndrome with same-side C8–T1 deficit (hand and ulnar border): preganglionic lesion at the {s} T1 exit / lung apex (e.g. Pancoast tumour); one lesion explains both.",
     // MedBot 0.9.0 AUT-002: cap ≤ 0.8 (one C8 sensory finding must not give 0.95), «p. ej.» in label/structure (the atlas only has the lower trunk),
@@ -272,7 +311,7 @@ export const B03_RULES: LocRule[] = [
 
   // MedBot 0.9.0 AUT-002 (ii): intramedullary C8–T2 (ciliospinal centre; syringomyelia / intramedullary tumour) as the differential of the
   // preganglionic explanation, also without pyramidal signs (early syringomyelia). Dissociated sensory loss favours it. Pending MedBot.
-  L("LOC-SC-009", "side", { all: [sign("SIGN.HORNER"), C8T1("S"), { not: UMN_ANY }] },
+  L("LOC-SC-009", "side", { all: [sign("SIGN.HORNER"), C8T1("S")] }, // 0.9.2: pyramidal signs no longer exclude it: they RAISE it (variant below)
     "Síndrome de Horner {S_f} con déficit C8–T1 del mismo lado y sin signos piramidales: lesión intramedular C8–T2 (centro ciliospinal; p. ej. siringomielia o tumor intramedular), diferencial de la lesión preganglionar periférica; la pérdida disociada (dolor y temperatura sin tacto) la apoya.",
     "{S} Horner syndrome with same-side C8–T1 deficit and no pyramidal signs: intramedullary C8–T2 lesion (ciliospinal centre; e.g. syringomyelia or intramedullary tumour), differential of the peripheral preganglionic lesion; dissociated loss (pain/temperature without touch) supports it.",
     { level: "spinal_cord", lesionSide: "ipsi", span: { from: "C8", to: "T2" }, prior: 0.5, cap: 0.5, lesion_pattern: "focal",
@@ -284,7 +323,9 @@ export const B03_RULES: LocRule[] = [
       contradicts: [], discriminators: [{ id: "DSC-DISSOCIATED_SENSORY", weight: 1.5 }],
       highlight: [{ atlas_id: "sc.c8.{s}.hemicord", role: "candidate" }],
       spans: [{ tract: "hemicord", side: "s", role: "lesion" }],
-      camera: { focus: "sc.c8.m.cord", view: "posterior" }, layers: ["spinal_cord"] }),
+      camera: { focus: "sc.c8.m.cord", view: "posterior" }, layers: ["spinal_cord"] },
+    // 0.9.2 (MedBot 0.9.1): Horner + C8 + any pyramidal sign points to the cervical cord: SC-009 becomes the principal hypothesis (AUT-002 is excluded).
+    [{ when: fn("anyPyramidal"), set: { prior: 2, cap: 0.55, approximate: true } }]),
 
   // MedBot PR #8 (M01b criterion): ptosis and/or binocular diplopia with normal pupils, no single-nerve pattern and no
   // fatigability examined = NMJ (ocular myasthenia) with LOW confidence («approximate», 0.3–0.6); localized ≥0.5 only with
@@ -293,7 +334,7 @@ export const B03_RULES: LocRule[] = [
   L("LOC-NMJ-003", "none", { all: [{ any: [fn("anyVal", { pointers: ["/cranial_nerves/eyelids/ptosis/L", "/cranial_nerves/eyelids/ptosis/R"], in: ["partial", "complete"] }), { all: [{ val: "/cranial_nerves/eom/diplopia", in: ["binocular_horizontal", "binocular_vertical", "binocular"] }, { any: [{ val: "/cranial_nerves/VII/eye_closure/L", in: ["weak"] }, { val: "/cranial_nerves/VII/eye_closure/R", in: ["weak"] }] }] }] },
       { not: abn("/cranial_nerves/pupils/**") }, { not: sign("SIGN.HORNER", "any") }, { not: abn("/fatigability/**") },
       { not: fn("anyVal", { pointers: ["/cranial_nerves/eom/cn3_palsy/L", "/cranial_nerves/eom/cn3_palsy/R", "/cranial_nerves/eom/cn4_palsy/L", "/cranial_nerves/eom/cn4_palsy/R", "/cranial_nerves/eom/cn6_palsy/L", "/cranial_nerves/eom/cn6_palsy/R", "/cranial_nerves/eom/ino/L", "/cranial_nerves/eom/ino/R"], in: ["partial", "complete", "present"] }) },
-      { not: UMN_ANY }, { not: abn("/sensory/**") }] },
+      { not: UMN_ANY }, { not: fn("anyPyramidal") }, { not: abn("/sensory/**") }] },
     "Ptosis y/o diplopía binocular con pupilas normales y sin patrón de un solo nervio: unión neuromuscular (miastenia ocular) con baja certeza; la fluctuación y la fatigabilidad (no exploradas) la confirmarían.",
     "Ptosis and/or binocular diplopia with normal pupils and no single-nerve pattern: neuromuscular junction (ocular myasthenia), low certainty; fluctuation and fatigability (not examined) would confirm it.",
     { level: "nmj", lesionSide: "bilateral", prior: 0.5, cap: 0.55, approximate: true, lesion_pattern: "diffuse",

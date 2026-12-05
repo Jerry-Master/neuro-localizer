@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.4.2",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-brown_sequard",
   "engine": {
     "version": "0.6.0",
-    "ruleset_version": "0.9.1"
+    "ruleset_version": "0.9.2"
   },
   "status": "localized",
   "headline": {
@@ -126,12 +126,12 @@
       },
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 11,
+      "score": 8,
       "prior": 0,
       "score_breakdown": {
         "explained": 13,
         "unexplained": 2,
-        "hard": 0,
+        "hard": 1,
         "incompatible": 0,
         "soft": 0,
         "discriminators": 0
@@ -316,7 +316,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-SC-002:15:0:0.95,LOC-CTX-005:11:0:0"
+        "ranking": "LOC-SC-002:15:0:0.95,LOC-CTX-005:8:0:0"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],

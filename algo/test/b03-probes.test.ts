@@ -42,13 +42,40 @@ const WANT: Record<string, (o: any) => void> = {
   // ---- MedBot ruleset-0.9.0 review (§4)
   PR23: (o) => { assert.ok(conf(o, "LOC-NMJ-003") < 0.9); assert.equal(top(o).rule_ids[0], "LOC-MUS-002"); notMulti(o); },
   PR24: (o) => assert.equal(top(o).rule_ids[0], "LOC-MUS-002"),
-  PR25: (o) => { assert.ok(conf(o, "LOC-BS-040") >= 0.3); assert.ok(conf(o, "LOC-PNP-002") <= 0.6); },
+  PR25: (o) => { assert.ok(conf(o, "LOC-BS-040") >= 0.3); assert.ok(conf(o, "LOC-PNP-002") <= 0.6);
+    // 0.9.2 (MedBot 0.9.1 §4c): a tie (|c1 − c2| < 0.10) is low_confidence, names both, no most_likely, and asks for vertical eye movements / blinking.
+    assert.equal(o.status, "low_confidence"); assert.equal(o.headline.alternatives.length, 2); assert.equal(o.summary.most_likely, null);
+    assert.ok(o.suggested_exams.some((s: any) => s.pointer === "/cranial_nerves/eom/vertical_gaze_palsy"), "vertical gaze / blinking"); },
   PR26: (o) => { assert.ok(rule(o, "LOC-AUT-002")); assert.ok(conf(o, "LOC-AUT-002") <= 0.8); assert.ok(rule(o, "LOC-SC-009")); },
   PR27: (o) => { assert.ok(!(top(o).level === "nmj" && ["localized", "low_confidence"].includes(o.status))); assert.doesNotMatch(o.headline.label ?? "", /neuromuscular/i); },
   PR28: (o) => { assert.doesNotMatch(JSON.stringify(o.summary), /sistema nervioso central/i); assert.equal(top(o).level, "autonomic");
     assert.equal(o.summary.confident?.scope, "system_side"); assert.match(o.summary.confident.label, /oculosimpática, lado derecho \(nivel no determinado\)/);
     assert.ok(!o.highlight.regions.some((r: any) => /^bs\./.test(r.atlas_id))); assert.equal(o.camera, undefined);
-    assert.ok(o.suggested_exams.length > 0, "the suggestion appears even without a headline"); },
+    assert.ok(o.suggested_exams.length > 0, "the suggestion appears even without a headline");
+    assert.ok(!top(o).structure.atlas_id, "AUT-001: empty structure.atlas_id (MedBot 0.9.1 §2)"); },
+  // ---- 0.9.2 NeuroQA overconfidence round
+  PR29: (o) => { assert.equal(o.status, "low_confidence"); assert.ok(top(o).confidence <= 0.6, "no C6 at 0.91");
+    assert.ok(o.hypotheses.some((h: any) => h.level === "cortex") && o.hypotheses.some((h: any) => /^LOC-RAD-/.test(h.rule_ids[0])), "cortex + root alternatives");
+    assert.equal(o.summary.confident, null); assert.ok(o.suggested_exams.some((s: any) => /\/(reflexes|sensory)\//.test(s.pointer)), "reflexes / dermatomal sensation"); },
+  PR30: (o) => { assert.equal(o.status, "low_confidence"); for (const h of o.hypotheses) assert.ok(h.confidence <= 0.4, `${h.rule_ids[0]} ${h.confidence}`); // MedBot 0.9.1 §4b: each ≤ 0.4
+    assert.ok(rule(o, "LOC-SC-010")?.side === "R", "ipsilateral cervical hemicord is an alternative"); assert.ok(conf(o, "LOC-SC-010") >= 0.25);
+    assert.equal(o.summary.confident, null);
+    assert.ok(o.suggested_exams.some((s: any) => /VII\/lower_face/.test(s.pointer)) || o.suggested_exams.some((s: any) => /\/motor\/groups\/hip/.test(s.pointer)) || o.suggested_exams.some((s: any) => /\/sensory\//.test(s.pointer)), "face / leg / sensory level"); },
+  PR31: (o) => { assert.deepEqual(new Set(o.hypotheses.slice(0, 2).map((h: any) => h.rule_ids[0])), new Set(["LOC-CTX-005", "LOC-SC-008"]));
+    assert.ok(Math.abs(o.hypotheses[0].confidence - o.hypotheses[1].confidence) <= 0.05);
+    assert.match(o.headline.label, /^Corteza frontal medial izquierda o hemimédula derecha/); assert.equal(o.headline.alternatives.length, 2); assert.equal(o.summary.confident, null);
+    assert.equal(o.summary.most_likely, null); assert.ok(!o.highlight.regions.some((r: any) => r.role === "lesion"), "tied hypotheses are candidates, none «lesion»"); },
+  // ---- 0.9.2 round, MedBot ruleset-0.9.1 review (each point one probe)
+  PR32: (o) => { notMulti(o); assert.equal(o.status, "low_confidence"); assert.ok(top(o).confidence <= 0.55); assert.equal(o.headline.label, "Debilidad aislada del brazo derecho"); assert.equal(o.summary.confident, null);
+    assert.ok(!o.hypotheses.filter((h: any) => /^LOC-RAD-/.test(h.rule_ids[0]) && h.confidence >= 0.3).length, "no two-root answer"); },
+  PR33: (o) => { assert.equal(top(o).rule_ids[0], "LOC-RAD-016"); assert.ok(top(o).confidence > 0.55 && top(o).confidence <= 0.8, String(top(o).confidence)); },
+  PR34: (o) => { assert.equal(top(o).rule_ids[0], "LOC-RAD-016"); assert.ok(top(o).confidence >= 0.9); assert.equal(o.status, "localized"); },
+  PR35: (o) => { assert.equal(top(o).rule_ids[0], "LOC-SUB-001"); assert.ok(top(o).confidence >= 0.8); assert.ok(!rule(o, "LOC-SC-010")); },
+  PR36: (o) => { assert.ok(!rule(o, "LOC-AUT-002") || conf(o, "LOC-AUT-002") === 0); assert.equal(top(o).rule_ids[0], "LOC-SC-009"); assert.ok(top(o).confidence >= 0.3); },
+  PR37: (o) => { assert.ok(!rule(o, "LOC-NMJ-003") || conf(o, "LOC-NMJ-003") === 0); assert.doesNotMatch(o.headline.label ?? "", /neuromuscular/i); },
+  PR38: (o) => { assert.ok(conf(o, "LOC-CTX-005") < 0.2, "contralateral pain/temperature loss: not the cortex"); assert.equal(top(o).rule_ids[0], "LOC-SC-002"); assert.ok(top(o).confidence <= 0.8); },
+  PR39: (o) => { assert.ok(conf(o, "LOC-CTX-005") <= 0.55); assert.ok(conf(o, "LOC-SC-008") >= 0.3); assert.equal(o.status, "low_confidence"); assert.equal(o.summary.confident, null); },
+  PR40: (o) => { assert.equal(top(o).rule_ids[0], "LOC-SC-002"); assert.ok(top(o).confidence <= 0.8); assert.ok((o.summary.confident?.probability ?? 0) <= 0.8, "no «seguro 0.99» next to a 0.80 cap"); },
 };
-test("28 probes defined, one assertion each", () => { assert.equal((PROBES as any[]).length, 28); assert.equal(Object.keys(WANT).length, 28); });
+test("40 probes defined, one assertion each", () => { assert.equal((PROBES as any[]).length, 40); assert.equal(Object.keys(WANT).length, 40); });
 for (const [id, want] of Object.entries(WANT)) test(`MedBot PR #8 overcorrection probe ${id}`, () => { const o = out(id); want(o); assert.ok(validateOut(o), JSON.stringify(validateOut.errors)); });

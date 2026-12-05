@@ -10,7 +10,7 @@ import { COARSE_RULES } from "./rules-coarse.ts";
 import { COGNITION_RULES } from "./rules-cognition.ts";
 import { SYNDROME_RULES } from "./rules-syndromes.ts";
 import { CALIBRATION } from "./calibration.ts";
-import { MB, fn, sign, type Cond, type Text, type Validation, type DeriveRule, type HL, type HypTemplate, type LocRule, type Rule } from "./dsl.ts";
+import { MB, ISO_ARM, ISO_ARM_UMN, ISO_ARM_STRUCT, fn, sign, type Cond, type Text, type Validation, type DeriveRule, type HL, type HypTemplate, type LocRule, type Rule } from "./dsl.ts";
 import { PN } from "./families/pn.ts";
 /** 0.9.0 MedBot PR #8: radicular marker in a limb (bound side) = a dermatome with sensory loss, or a SEGMENTAL reflex change (one
  *  root reflex reduced while another reflex of the same limb is normal; uniform hyporeflexia is not segmental). */
@@ -41,6 +41,8 @@ export const DERIVE: DeriveRule[] = [
     text: { es: "Hemiparesia {S_f} proporcionada: brazo y pierna afectados de forma parecida (fuerza distal media: brazo {arm_mean}, pierna {leg_mean}).", en: "{S} proportional hemiparesis arm≈leg (mean distal MRC {arm_mean} vs {leg_mean})." } },
   { id: "DRV-MOT-004", stage: "derive", forEach: "side", when: fn("monoLeg"), code: "SIGN.MONOPARESIS_LEG", bodySide: "S", validation: "corrected_pending_recheck", review: `${MB} DRV-MOT-004`,
     text: { es: "Monoparesia crural {S_f} con brazos y pierna contralateral normales (descriptivo; el tipo de motoneurona lo indican los demás signos).", en: "{S} leg monoparesis with normal arms and contralateral leg (descriptive; inherits UMN/LMN class)." } },
+  { id: "DRV-MOT-006", stage: "derive", forEach: "side", when: fn("monoArm"), code: "SIGN.MONOPARESIS_ARM", bodySide: "S", validation: "pending", review: "0.9.2 NeuroQA overconfidence round (pending MedBot)",
+    text: { es: "Monoparesia braquial {S_f}: debilidad de un brazo sin debilidad en el otro brazo ni en las piernas (descriptivo; los miembros no explorados no cuentan).", en: "{S} arm monoparesis: one arm weak, other arm and both legs not weak (descriptive; unexamined limbs are not counted)." } },
   { id: "DRV-CTX-001", stage: "derive", forEach: "none", when: fn("aphasia"), code: "SIGN.APHASIA", bodySide: "none", validation: "corrected_pending_recheck", review: `${MB} DRV-CTX-001`,
     text: { es: "Afasia {type}: hemisferio dominante para el lenguaje (cortical o perisilviano/subcortical).", en: "{type} aphasia: language-dominant hemisphere (cortical or perisylvian/subcortical)." } },
   { id: "DRV-CTX-002", stage: "derive", forEach: "none", when: fn("gaze"), code: "SIGN.CONJUGATE_GAZE_DEVIATION", bodySide: "none", validation: "corrected_pending_recheck", review: `${MB} DRV-CTX-002`,
@@ -212,7 +214,10 @@ export const LOCALIZE: LocRule[] = [
         { when: sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), kind: "soft" }],
       highlight: [{ atlas_id: "wm.{s}.internal_capsule_posterior_limb", role: "lesion" }, { atlas_id: "wm.{s}.corona_radiata", role: "lesion" }, { atlas_id: "bs.pons.{s}.corticospinal_tract", role: "lesion" }, { atlas_id: "terr.mca.{s}.lenticulostriate", role: "territory" }, { atlas_id: "sub.{s}.vpl", role: "spared" }],
       camera: { focus: "wm.{s}.internal_capsule_posterior_limb", view: "superior" }, layers: ["subcortical", "brainstem"] },
-    variants: [{ when: { val: "/cranial_nerves/VII/lower_face/{S}", in: ["normal"] }, set: {
+    variants: [{ when: ISO_ARM_UMN, set: { cap: 0.4, approximate: true } },
+      // 0.9.2 (MedBot 0.9.1 §4b): the capsule exceeds 0.55 only when ≥ 2 of the 3 territories (lower face, arm, leg) of the same side are affected; otherwise ≤ 0.55 and approximate.
+      { when: { not: { atLeast: 2, of: [{ val: "/cranial_nerves/VII/lower_face/{S}", in: ["weak"] }, fn("weakIn", { side: "S", limb: "arm" }), fn("weakIn", { side: "S", limb: "leg" })] } }, set: { cap: 0.55, approximate: true } }, // 0.9.2: capsule vs ipsilateral cervical hemicord (LOC-SC-010) undecidable without face/leg/sensory findings
+      { when: { val: "/cranial_nerves/VII/lower_face/{S}", in: ["normal"] }, set: {
       structure: { atlas_id: "wm.{s}.internal_capsule_posterior_limb", es: "Tracto corticoespinal {s} (cara respetada: considerar también bulbo caudal/médula cervical alta)", en: "{s} corticospinal tract (face spared: also consider caudal medulla/high cervical cord)" } } }] },
 
   { id: "LOC-SUB-002", stage: "localize", forEach: "side", validation: "pending", review: "medical-review.md §01-v0.2.0 A LOC-CTX-001(1)",
@@ -298,7 +303,9 @@ export const LOCALIZE: LocRule[] = [
     // pattern, never a computed level → second arm: ipsilateral dorsal-column loss + contralateral pain/temperature (level OR pattern).
     when: { any: [{ atLeast: 2, of: [sign("SIGN.UMN_PATTERN"), { fn: "level", args: { modalities: ["vibration", "proprioception"], side: "S" } }, { fn: "level", args: { modalities: ["pain_temp"], side: "O" } }] },
       { all: [fn("abn", { items: [{ g: "/sensory/regions/vibration/**/{S}" }, { g: "/sensory/regions/proprioception/**/{S}" }] }),
-        { any: [{ fn: "level", args: { modalities: ["pain_temp"], side: "O" } }, fn("bodyPain", { side: "O" })] }] }] },
+        { any: [{ fn: "level", args: { modalities: ["pain_temp"], side: "O" } }, fn("bodyPain", { side: "O" })] }] },
+      // 0.9.2 (MedBot 0.9.1 §3 iii): UMN on the weak side + pain/temperature loss on the OTHER side (level or hemibody pattern) is already a hemicord (half of Brown-Séquard), capped 0.80 without the dorsal-column arm.
+      { all: [sign("SIGN.UMN_PATTERN"), { any: [{ fn: "level", args: { modalities: ["pain_temp"], side: "O" } }, fn("bodyPain", { side: "O" })] }] }] },
     text: { es: "Signos de primera motoneurona y cordones posteriores {S_lado} con vía espinotalámica {O_lado}: hemisección medular {s_f}; segmento {range} = intersección de niveles (±1).", en: "{S} UMN and posterior columns with {O} spinothalamic loss: {s} cord hemisection; segment {range} = intersection of levels (±1)." },
     hyp: { level: "spinal_cord", lesionSide: "ipsi", span: "hemicord", prior: 0, lesion_pattern: "hemisection",
       structure: { atlas_id: "sc.{from}.{s}.hemicord", es: "Hemimédula {s_f} {range}", en: "{s} hemicord {range}" },
@@ -309,7 +316,11 @@ export const LOCALIZE: LocRule[] = [
       highlight: [{ atlas_id: "sc.{from}.{s}.lateral_corticospinal", role: "pathway", order: 1 }, { atlas_id: "sc.{from}.{s}.fasciculus_gracilis", role: "pathway", order: 2 }, { atlas_id: "sc.{from}.{s}.lateral_spinothalamic", role: "pathway", order: 3 }],
       spans: [{ tract: "hemicord", side: "s", role: "lesion" }],
       camera: { focus: "sc.{from}.m.cord", view: "posterior" }, layers: ["spinal_cord"],
-      suggest: [{ pointer: "/sensory/regions/pain_temp", es: "Banda ipsilateral de pérdida de todas las modalidades y signos de segunda motoneurona segmentarios precisan el nivel.", en: "Ipsilateral band of all-modality loss and segmental LMN signs refine the level." }] } },
+      suggest: [{ pointer: "/sensory/regions/pain_temp", es: "Banda ipsilateral de pérdida de todas las modalidades y signos de segunda motoneurona segmentarios precisan el nivel.", en: "Ipsilateral band of all-modality loss and segmental LMN signs refine the level." }] },
+    // 0.9.2 (MedBot 0.9.1 §3): crossed sensory findings WITHOUT any motor component (no weakness on the weak side, no UMN pattern) cannot separate cervical cord / brainstem from a
+    // hemisection → cap 0.80.
+    variants: [{ when: { not: { any: [sign("SIGN.UMN_PATTERN"), fn("weakIn", { side: "S", limb: "arm" }), fn("weakIn", { side: "S", limb: "leg" })] } }, set: { cap: 0.8 } },
+      { when: { not: { any: [fn("abn", { items: [{ g: "/sensory/regions/vibration/**/{S}" }, { g: "/sensory/regions/proprioception/**/{S}" }] }), { fn: "level", args: { modalities: ["vibration", "proprioception"], side: "S" } }] } }, set: { cap: 0.8 } }] },
 
   { id: "LOC-SC-001", stage: "localize", forEach: "none", validation: "corrected_pending_recheck", review: `${MB} LOC-SC-001`,
     when: { all: [fn("level"), { any: [sign("SIGN.UMN_PATTERN", "any"), { all: [fn("weakIn", { side: "L", limb: "leg" }), fn("weakIn", { side: "R", limb: "leg" })] }] }] },
@@ -376,6 +387,12 @@ export const LOCALIZE: LocRule[] = [
       camera: { focus: `pns.${r.plexus}.{s}.root_{root}`, view: "posterior" }, layers: ["peripheral_nerves"],
       suggest: r.root === "L5" ? [{ pointer: "/motor/groups/hip_extension", es: "Glúteo mayor (S1) y marcha de puntillas: L5 vs S1.", en: "Gluteus maximus (S1) and toe walking: L5 vs S1." },
         { pointer: "/gait/toe_walk", es: "Marcha de puntillas (S1).", en: "Toe walking (S1)." }] : [] },
+    // 0.9.2 NeuroQA: an isolated arm monoparesis (nothing else) does not single out ONE root (nor root vs plexus vs cortex) → approximate, cap 0.55.
+    variants: r.plexus !== "brachial" ? undefined : [
+      // 0.9.2 (MedBot 0.9.1 §4a): one weak arm WITHOUT both a territory reflex and a dermatome stays ≤ 0.8 (one of them); with neither it is the isolated case: 0.55, approximate,
+      // explicit differential in the label (root / plexus / motor cortex / cervical cord), the candidate root only as a candidate region.
+      { when: { all: [sign("SIGN.MONOPARESIS_ARM"), { not: { all: [fn("abn", { items: r.reflexes.map((x) => ({ g: `/reflexes/deep_tendon/${x}/{S}` })) }), fn("abn", { items: [{ g: `/sensory/regions/*/${r.root}/{S}` }] })] } }] }, set: { cap: 0.8 } },
+      { when: ISO_ARM, set: { cap: 0.55, approximate: true, structure: ISO_ARM_STRUCT, highlight: [{ atlas_id: `pns.${r.plexus}.{s}.root_{root}`, role: "candidate" }] } }],
   })),
 ];
 
@@ -423,5 +440,6 @@ const PR9 = "medical-review.md «ruleset 0.9.0»";
 for (const r of RULES) {
   if (["LOC-AUT-002", "LOC-NMJ-003", "LOC-AUT-001", "LOC-BS-040", "LOC-PNP-002", "LOC-NMJ-002"].includes(r.id)) { r.validation = "corrected_pending_recheck"; r.review = `${PR9} ${r.id} (cambio aplicado en 0.9.1)`; }
   else if (r.id === "LOC-CN-011") { r.validation = "approved"; r.review = `${PR9} ${r.id}`; }
+  else if (["LOC-SUB-001", "LOC-PLX-010", "LOC-CTX-009", "LOC-SC-010", "DRV-MOT-006"].includes(r.id) || RADIC_ROOTS.some((x) => x.locRule === r.id && x.plexus === "brachial")) { r.validation = "pending"; r.review = "0.9.2 NeuroQA overconfidence round (isolated arm monoparesis / arm + UMN signs): new or changed after review, pending MedBot"; }
   else if (["LOC-BS-031", "LOC-SC-002", "LOC-CTX-005", "LOC-SC-008", "LOC-SC-009"].includes(r.id)) { r.validation = "pending"; r.review = `0.9.1 NeuroQA round (Brown-Séquard/Wallenberg shortcuts): changed after review, pending MedBot`; }
 }

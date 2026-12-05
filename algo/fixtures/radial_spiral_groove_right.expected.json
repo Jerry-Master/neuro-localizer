@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.4.2",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-008-radial-sg-r",
   "engine": {
     "version": "0.6.0",
-    "ruleset_version": "0.9.1"
+    "ruleset_version": "0.9.2"
   },
   "status": "localized",
   "headline": {
@@ -37,6 +37,19 @@
     },
     {
       "id": "D3",
+      "code": "SIGN.MONOPARESIS_ARM",
+      "body_side": "R",
+      "supporting_findings": [
+        "/motor/groups/elbow_flexion_brachioradialis/R",
+        "/motor/groups/forearm_supination/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_extension/R",
+        "/motor/groups/thumb_extension/R"
+      ],
+      "rule_id": "DRV-MOT-006"
+    },
+    {
+      "id": "D4",
       "code": "SIGN.WRIST_DROP",
       "body_side": "R",
       "supporting_findings": [
@@ -46,7 +59,7 @@
       "rule_id": "DRV-PN-040"
     },
     {
-      "id": "D4",
+      "id": "D5",
       "code": "SIGN.NERVE_TERRITORY_SENSORY_LOSS",
       "body_side": "R",
       "supporting_findings": [
@@ -103,9 +116,9 @@
       "contradicting": [],
       "reasoning_step_ids": [
         "S1",
-        "S4",
-        "S6",
-        "S8"
+        "S5",
+        "S7",
+        "S9"
       ],
       "rule_ids": [
         "LOC-PN-040",
@@ -165,8 +178,8 @@
       ],
       "reasoning_step_ids": [
         "S1",
-        "S7",
-        "S8"
+        "S8",
+        "S9"
       ],
       "rule_ids": [
         "LOC-RAD-016",
@@ -247,6 +260,29 @@
     {
       "id": "S4",
       "stage": "derive",
+      "template_id": "drv.mot.006",
+      "params": {
+        "side": "R",
+        "opposite_side": "L"
+      },
+      "text": "Monoparesia braquial derecha: debilidad de un brazo sin debilidad en el otro brazo ni en las piernas (descriptivo; los miembros no explorados no cuentan).",
+      "supporting_findings": [
+        "/motor/groups/elbow_flexion_brachioradialis/R",
+        "/motor/groups/forearm_supination/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_extension/R",
+        "/motor/groups/thumb_extension/R"
+      ],
+      "rule_ids": [
+        "DRV-MOT-006"
+      ],
+      "derived_sign_ids": [
+        "D3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "derive",
       "template_id": "drv.pn.040",
       "params": {
         "side": "R",
@@ -261,11 +297,11 @@
         "DRV-PN-040"
       ],
       "derived_sign_ids": [
-        "D3"
+        "D4"
       ]
     },
     {
-      "id": "S5",
+      "id": "S6",
       "stage": "derive",
       "template_id": "drv.pn.011",
       "params": {
@@ -283,11 +319,11 @@
         "DRV-PN-011"
       ],
       "derived_sign_ids": [
-        "D4"
+        "D5"
       ]
     },
     {
-      "id": "S6",
+      "id": "S7",
       "stage": "localize",
       "template_id": "loc.pn.040",
       "params": {
@@ -304,11 +340,11 @@
         "LOC-PN-040"
       ],
       "supporting_steps": [
-        "S4"
+        "S5"
       ]
     },
     {
-      "id": "S7",
+      "id": "S8",
       "stage": "localize",
       "template_id": "loc.rad.016",
       "params": {
@@ -331,7 +367,7 @@
       "supporting_steps": []
     },
     {
-      "id": "S8",
+      "id": "S9",
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
@@ -346,8 +382,8 @@
         "RNK-PARS-001"
       ],
       "supporting_steps": [
-        "S6",
-        "S7"
+        "S7",
+        "S8"
       ]
     }
   ],

@@ -17,6 +17,7 @@ const SIGN: Record<string, L2> = {
   'SIGN.HEMIPARESIS_LEG_GT_ARM': { es: 'hemiparesia de predominio crural', en: 'leg-predominant hemiparesis' },
   'SIGN.HEMIPARESIS_EQUAL': { es: 'hemiparesia proporcionada', en: 'proportionate hemiparesis' },
   'SIGN.MONOPARESIS_LEG': { es: 'monoparesia crural', en: 'leg monoparesis' },
+  'SIGN.MONOPARESIS_ARM': { es: 'monoparesia braquial', en: 'arm monoparesis' },
   'SIGN.APHASIA': { es: 'afasia', en: 'aphasia' },
   'SIGN.CONJUGATE_GAZE_DEVIATION': { es: 'desviación conjugada de la mirada', en: 'conjugate gaze deviation' },
   'SIGN.NEGLECT': { es: 'heminegligencia', en: 'hemineglect' },
@@ -100,6 +101,7 @@ export function predicateText(fn: string, a: Record<string, any>, l: Locale): st
     case 'noPyramidal': return es ? 'fuerza normal y plantares no extensores' : 'normal strength and non-extensor plantars'
     case 'hemiparesis': return es ? `hemiparesia${a.mode === 'arm_gt_leg' ? ' de predominio braquial' : a.mode === 'leg_gt_arm' ? ' de predominio crural' : a.mode === 'equal' ? ' proporcionada' : ''}` : 'hemiparesis'
     case 'monoLeg': return es ? 'monoparesia crural' : 'leg monoparesis'
+    case 'monoArm': return es ? 'monoparesia braquial' : 'arm monoparesis'
     case 'aphasia': return es ? 'afasia' : 'aphasia'
     case 'gaze': case 'gazeRel': return es ? 'desviación conjugada de la mirada' : 'conjugate gaze deviation'
     case 'neglect': return es ? 'heminegligencia o extinción' : 'neglect or extinction'

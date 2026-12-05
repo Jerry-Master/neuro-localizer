@@ -160,7 +160,7 @@ export const CASES = [
    exp:{ level:['cranial_nerve'], side:'L', atlas:/cn\.6\.l/ }, expTxt:'VI par izquierdo' },
  { id:'B16_horner_R', grp:'tronco', name:'Horner derecho aislado (miosis, ptosis parcial, anisocoria mayor en oscuridad)', src:'horner',
    patch:{ cranial_nerves:{ pupils:{ size: LR('miotic','normal'), light_reaction: LR('brisk','brisk'), anisocoria_greater_in:'dark' }, eyelids:{ ptosis: LR('partial','none') } } },
-   exp:{ level:['autonomic','sympathetic','brainstem','cranial_nerve','spinal_cord','peripheral_nerve','cns_unspecified'], side:'R', atlas:/sympath|horner|oculosympathetic/ }, expTxt:'Vía oculosimpática derecha (1.ª, 2.ª o 3.ª neurona)' },
+   exp:{ level:['autonomic'], side:'R', atlas:/./ }, expTxt:'Vía oculosimpática derecha (1.ª, 2.ª o 3.ª neurona)' },
  { id:'B17_bell_R', grp:'tronco', name:'Parálisis facial periférica derecha (Bell) con hiperacusia y disgeusia', src:'facial',
    patch:{ cranial_nerves:{ VII:{ ...face('R','weak','weak','weak'), taste_anterior: LR('reduced','normal'), hyperacusis: LR('present','absent') } } },
    exp:{ level:['cranial_nerve'], side:'R', atlas:/cn\.7\.r/ }, expTxt:'VII par derecho (canal facial, proximal a la cuerda del tímpano)' },

@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.4.2",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-wallenberg",
   "engine": {
     "version": "0.6.0",
-    "ruleset_version": "0.9.1"
+    "ruleset_version": "0.9.2"
   },
   "status": "localized",
   "headline": {
@@ -99,7 +99,6 @@
       "level": "autonomic",
       "side": "R",
       "structure": {
-        "atlas_id": "bs.medulla.r.descending_sympathetic",
         "label": "Vía oculosimpática derecha (nivel no determinable)",
         "short_label": "Vía oculosimpática derecha"
       },

@@ -19,9 +19,11 @@ export const evidenceWeight = (exam: any, ptr: string): number => {
   if (ptr.startsWith("/motor/groups/") || ptr.startsWith("/cranial_nerves/XI/")) { const m = mrc(get(exam, ptr)); return m && !m.definite ? 0.5 : 1; }
   return ptr.startsWith("/mental_status/") && get(exam, ptr) === "mild" ? 0.5 : 1;
 };
-export const SCHEMA_VERSION = "0.4.2";
+/** Two specific hypotheses closer than this are a tie: low_confidence, the headline names both, most_likely null (0.4.3 / 0.9.2). */
+const TIE_EPS = 0.10;
+export const SCHEMA_VERSION = "0.4.3";
 export const ENGINE_VERSION = "0.6.0";
-export const RULESET_VERSION = "0.9.1";
+export const RULESET_VERSION = "0.9.2";
 /** Coarse fallback (0.2.2): confidence cap when only coarse hypotheses exist, and fixed weight of a coarse hypothesis appended after specific ones. */
 export const COARSE_CAP = 0.5;
 export const COARSE_APPENDED = 0.05;
@@ -208,7 +210,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
       const r = evalCond(rule.when, ctx);
       if (!r.ok) return null;
       let tpl: HypTemplate = rule.hyp;
-      for (const v of rule.variants ?? []) if (evalCond(v.when, ctx).ok) { tpl = { ...tpl, ...v.set }; break; }
+      for (const v of rule.variants ?? []) if (evalCond(v.when, ctx).ok) tpl = { ...tpl, ...v.set }; // 0.9.2: ALL matching variants apply, in order (later ones override)
       const lesion: SideCode = tpl.lesionSide === "ipsi" ? S! : tpl.lesionSide === "contra" ? opp(S!) : tpl.lesionSide === "bilateral" ? "bilateral"
         : tpl.lesionSide === "midline" ? "midline" : tpl.lesionSide === "nondominant" ? opp(dom.side) : dom.side;
       if (tpl.lesionSide === "dominant" && S && lesion !== opp(S)) { if (!quiet) warn("CROSSED_APHASIA", {}, r.cites.filter((p) => p.startsWith("/mental_status"))); return null; }
@@ -446,6 +448,19 @@ export const localize = (examIn: any, options: Options = {}): any => {
   // as approximate (low_confidence), not localized; it still abstains below 0.3.
   const approxTop = !mf && !!top?.tpl.approximate && specific.length > 0;
   if (approxTop && c1 >= 0.3) status = "low_confidence";
+  // 0.9.2 (MedBot 0.9.1 §4c): a TIE is not a localization. Two specific hypotheses with c1 − c2 < TIE_EPS (0.10), or c1 < 0.5 with different levels
+  // and a real competitor (c1 < 2·c2, as in DISCRIMINATE's specMode), → low_confidence; the headline names them all; most_likely null.
+  const spec2 = kept.map((k, i) => ({ k, i })).filter((x) => !x.k.coarse);
+  let tieIdx: number[] = [];
+  if (!mf && spec2.length >= 2 && (status === "localized" || status === "low_confidence") && !(abstain && !approxTop)) {
+    const [a, b] = [spec2[0], spec2[1]], d = a.k.c - b.k.c;
+    if (d < TIE_EPS) tieIdx = spec2.slice(0, 3).filter((x) => a.k.c - x.k.c < TIE_EPS).map((x) => x.i);
+    else if (a.k.c < 0.5 && a.k.h.tpl.level !== b.k.h.tpl.level && a.k.c < 2 * b.k.c) tieIdx = [a.i, b.i];
+    if (tieIdx.length > 1 && status === "localized") status = "low_confidence";
+  }
+  // Tied hypotheses are candidates for the 3D view, none of them «lesion».
+  if (tieIdx.length > 1) { const ids = new Set(tieIdx.map((i) => `h${i + 1}`)); for (const r of [...regions, ...spans]) if (ids.has(r.hypothesis) && r.role === "lesion") r.role = "candidate"; }
+  if (approxTop && c1 >= 0.3) { /* status already set */ }
   else if (abstain && !mf) { status = "undetermined"; warn("UNDETERMINED", { p: Math.round(c1 * 100), u: Math.round(unknown * 100) }); }
   // 0.9.0 MedBot PR #8 (AUT-001 d): any Horner → rule out carotid dissection if acute with neck/face pain.
   const horn = signs.filter((x) => x.code === "SIGN.HORNER");
@@ -566,6 +581,18 @@ export const localize = (examIn: any, options: Options = {}): any => {
     if (mf) summary.lesions = mf.members.length;
     // 0.9.0: an approximate (low_confidence) leader never gets the «seguro» rung (NeuroQA: «seguro» 99 % for a leg monoparesis).
     if (approxTop && status === "low_confidence") summary.confident = null;
+    // 0.9.2: the structure rung of a CAPPED leader never claims more than its cap (MedBot 0.9.1: «seguro 0.99» next to a 0.80 cap): clamp it and re-pick the confident rung.
+    if (!mf && !approxTop && top && top.tpl.cap !== undefined && top.tpl.cap < RANK_RULE.maxConfidence) {
+      const st = summary.ladder.find((x: any) => x.scope === "structure");
+      if (st && st.probability > top.tpl.cap) { st.probability = top.tpl.cap; summary.confident = [...summary.ladder].reverse().find((x: any) => x.probability >= CONFIDENT) ?? null; }
+    }
+    // 0.9.2 tie: no single «most likely»; a confident rung that fixes a side/structure the tied hypotheses disagree on is dropped (keeps the shared system).
+    if (tieIdx.length > 1) {
+      summary.most_likely = null;
+      const sides = new Set(tieIdx.map((i) => kept[i].h.lesion));
+      const c = summary.confident;
+      if (c && (sides.size > 1 || tieIdx.some((i) => kept[i].h.tpl.level !== kept[tieIdx[0]].h.tpl.level)) && c.scope !== "system") summary.confident = (summary.ladder ?? []).find((x: any) => x.scope === "system" && x.probability >= CONFIDENT) ?? null;
+    }
     // 0.6.0: abstaining, but a characteristic pattern fixes system + side → say so (height open) instead of «no sé».
     if (status === "undetermined" && !mf) {
       const fr = top?.tpl.frame ? ladder(lh, locale, 0).ladder.find((x: any) => x.scope === "system_side") : null;
@@ -581,9 +608,15 @@ export const localize = (examIn: any, options: Options = {}): any => {
   const view = status === "insufficient_data" ? "insufficient" : status === "multifocal" ? "multifocal"
     : status === "undetermined" || status === "no_rule_matched" ? (summary?.indeterminate === "height" ? "undetermined_height" : "undetermined")
     : status === "low_confidence" ? "approximate" : "localized";
-  const headline = { view, label: view === "localized" || view === "approximate" ? hypotheses[0]?.structure.short_label ?? null
+  // 0.4.3/0.9.2: a TIE (see tieIdx above) must not pick one: label = «A o B» and headline.alternatives = the tied short labels.
+  const tied: string[] = [];
+  if ((view === "localized" || view === "approximate") && tieIdx.length > 1) for (const i of tieIdx) { const lb = hypotheses[i]?.structure?.short_label as string | undefined; if (lb && !tied.includes(lb)) tied.push(lb); }
+  const lcFirst = (t: string) => (/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
+  const tieLabel = tied.length > 1 ? tied.map((t, i) => (i ? lcFirst(t) : t)).reduce((a, b, i, arr) => (i === 0 ? b : `${a}${i === arr.length - 1 ? (locale === "es" ? " o " : " or ") : ", "}${b}`), "") : null;
+  const headline: any = { view, label: view === "localized" || view === "approximate" ? tieLabel ?? hypotheses[0]?.structure.short_label ?? null
     : view === "multifocal" ? hypotheses.slice(0, nLesions).map((h: any) => h.structure.short_label).join(" + ")
-    : view === "undetermined_height" ? summary?.frame?.label ?? null : null };
+    : view === "undetermined_height" ? summary?.frame?.label ?? null : null,
+    ...(tied.length > 1 ? { alternatives: tied } : {}) };
   const registry_version = options.registry?.registry_version ?? DEFAULT_REGISTRY_VERSION;
   const h1 = kept[0];
   const camera = h1 && h1.h.tpl.camera.focus ? { focus: render(h1.h.tpl.camera.focus, tplParams(h1.h).atlas), view: render(h1.h.tpl.camera.view, tplParams(h1.h).atlas) } : undefined;

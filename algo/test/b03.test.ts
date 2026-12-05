@@ -126,7 +126,10 @@ test("headline: consistent with status on fixtures, b03 cases and the single-sig
   const check = (o: any, ctx: string) => {
     assert.ok(VIEW[o.status]?.includes(o.headline.view), `${ctx}: ${o.status} → ${o.headline.view}`);
     if (o.headline.view === "insufficient" || o.headline.view === "undetermined") assert.equal(o.headline.label, null, ctx);
-    if (o.headline.view === "localized" || o.headline.view === "approximate") assert.equal(o.headline.label, o.hypotheses[0].structure.short_label, ctx);
+    if (o.headline.view === "localized" || o.headline.view === "approximate") {
+      // 0.9.2: a tie (c1 − c2 < 0.10 …) names the tied hypotheses, the leader first: «A o B»
+      if (o.headline.alternatives) { assert.equal(o.headline.alternatives[0], o.hypotheses[0].structure.short_label, ctx); assert.equal(o.status, "low_confidence", ctx); } else assert.equal(o.headline.label, o.hypotheses[0].structure.short_label, ctx);
+    }
     if (o.headline.view === "undetermined_height") assert.ok(o.headline.label && !o.headline.label.includes(o.hypotheses[0]?.structure?.short_label ?? "\u0000"), ctx);
     if (o.status === "undetermined") assert.ok(!/no puedo localizar/i.test(o.headline.label ?? ""), ctx);
   };
