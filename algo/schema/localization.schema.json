@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://neuroloc.app/schemas/localization/0.4.1",
-  "title": "NeuroLoc localization result v0.4.1",
+  "$id": "https://neuroloc.app/schemas/localization/0.4.2",
+  "title": "NeuroLoc localization result v0.4.2",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -17,7 +17,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.4.1"
+      "const": "0.4.2"
     },
     "registry_version": {
       "$ref": "#/$defs/semver"
@@ -154,6 +154,7 @@
               "muscle",
               "hemisphere",
               "cns_unspecified",
+              "autonomic",
               "pns_unspecified",
               "cranial_nerve",
               "visual_pathway",

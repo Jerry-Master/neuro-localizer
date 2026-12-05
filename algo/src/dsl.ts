@@ -28,7 +28,8 @@ export interface HypTemplate {
   explains: string[]; contradicts: { when: Cond; kind: "hard" | "incompatible" | "soft"; perFinding?: boolean }[];
   highlight: HL[]; spans?: { tract: string; side: "s" | "o" | "l" | "r"; role: "lesion" | "pathway"; whole?: boolean }[];
   camera: { focus: string; view: string }; layers: string[];
-  suggest?: ({ pointer: string } & Text)[];
+  /** `always`: shown even if the pointer is already in the exam (advice to RE-examine); `with`: only when one of these rules is a non-leading hypothesis ≥ 0.25. */
+  suggest?: ({ pointer: string; always?: boolean; with?: string[] } & Text)[];
   discriminators?: DiscRef[];
 }
 export interface LocRule {

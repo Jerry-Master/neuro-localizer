@@ -87,6 +87,9 @@ New in 0.2.1: `LOC-SUB-002` (dominant striatocapsular), `LOC-CTX-003` (isolated 
 Near-miss tests (8, `engine.test.ts`): peroneal → L5 / sciatic / deep peroneal; ulnar elbow → Guyon; CTS → proximal median; radial → PIN; conus → cauda; conus + extensor plantars stays conus.
 
 ## 8. CHANGELOG
+### localization 0.4.2 / ruleset 0.9.1 — 2026-12-05 (additive enum, output only)
+- `hypotheses[].level` gains `autonomic` (isolated Horner: oculosympathetic pathway, height undetermined). `summary` steps: scope `system` code `ans` («vía oculosimpática») and `system_side` code `ans.L|R` («vía oculosimpática, lado derecho (nivel no determinado)»); no `cns` step. An isolated Horner has empty `highlight.regions` and no `camera`. An approximate (`low_confidence`) leader has `summary.confident = null`. Hemicord hypotheses without a sensory level report the open span `T1–T12` (`span {from:t1,to:t12}`). **NeuroUI / Neuro3D: handle `level:"autonomic"` (no atlas focus) and `summary.confident === null`.** New rules LOC-SC-008, LOC-SC-009; suggestions may carry `pointer` of an already-examined node (advice to re-examine).
+
 ### ruleset 0.9.0 — 2026-12-05 (output values only; schemas unchanged)
 - New warning code `HORNER_CAROTID_DISSECTION` (any Horner sign; text in `algo/src/i18n.ts`, UI WARN map). Rules may set `approximate`: the top hypothesis is then reported as `low_confidence` even if specific (c1 ≥ 0.3). SC-001 label: «Médula a nivel {nivel} o por encima, transversa (con frecuencia …)». New LOC-AUT-002, LOC-NMJ-003, LOC-CN-011.
 

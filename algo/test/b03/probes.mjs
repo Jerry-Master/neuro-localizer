@@ -35,6 +35,19 @@ export const PROBES = [
       sensory:{ overall:{ pain_temp:'abnormal', light_touch:'abnormal', vibration:'normal', proprioception:'normal' }, patterns:{ hemibody:{ side:'R', modalities:['pain_temp','light_touch'], value:'hypo', includes_face:true } } } } },
   { id:'PR13_tetraparesia_piramidal_diplejia_facial_alerta', want:'Enclaustramiento (protuberancia ventral bilateral) — control positivo',
     patch:{ motor:{ groups:set(ALLG,'both','0') }, reflexes:{ deep_tendon:dtrAll('4+'), plantar:{ R:{response:'extensor'}, L:{response:'extensor'} } }, cranial_nerves:{ VII:{ lower_face: LR('weak','weak') }, eom:{ horizontal_gaze_palsy:'bilateral' } } } },
+  // --- PR23–PR28: proposed by MedBot in the ruleset-0.9.0 review (medical-review.md «ruleset 0.9.0» §4); patches from MedBot's hyb.mjs (H1, H2, H8, H12, H4) and B16.
+  { id:'PR23_DM1_con_diplopia', want:'No NMJ-003 ≥ 0,9 (distrofia miotónica con diplopía)',
+    patch:{ cranial_nerves:{ eyelids:{ ptosis: LR('partial','partial') }, VII:{ eye_closure: LR('weak','weak'), lower_face: LR('weak','weak') }, eom:{ diplopia:'binocular_horizontal' } }, motor:{ groups:set(['finger_flexion','wrist_extension','ankle_dorsiflexion'],'both','4') } } },
+  { id:'PR24_DM1_sin_diplopia', want:'MUS-002 primera (distrofia miotónica sin diplopía)',
+    patch:{ cranial_nerves:{ eyelids:{ ptosis: LR('partial','partial') }, VII:{ eye_closure: LR('weak','weak'), lower_face: LR('weak','weak') } }, motor:{ groups:set(['finger_flexion','wrist_extension','ankle_dorsiflexion'],'both','4') } } },
+  { id:'PR25_flacido_arrefl_mirada_horizontal_bilateral', want:'BS-040 sigue en el diferencial con ≥ 0,3; PNP-002 ≤ 0,6',
+    patch:{ mental_status:{ consciousness:'alert' }, cranial_nerves:{ eom:{ horizontal_gaze_palsy:'bilateral' }, VII:{ lower_face: LR('weak','weak'), eye_closure: LR('weak','weak') } }, motor:{ groups:set(['shoulder_abduction','elbow_flexion','hip_flexion','knee_extension'],'both','0') }, reflexes:{ deep_tendon:{ biceps: LR('0','0'), triceps: LR('0','0'), brachioradialis: LR('0','0'), patellar: LR('0','0'), achilles: LR('0','0') } } } },
+  { id:'PR26_Horner_C8_solo_sensitivo', want:'AUT-002 ≤ 0,8 (Horner + un único hallazgo sensitivo C8)',
+    patch:{ cranial_nerves:{ pupils:{ size: LR('miotic','normal') }, eyelids:{ ptosis: LR('partial','none') } }, sensory:{ overall:{ light_touch:'abnormal' }, regions:{ light_touch:{ C8: LR('hypo','normal') } } } } },
+  { id:'PR27_diplopia_binocular_aislada', want:'No titular «Unión neuromuscular» (diplopía aislada)',
+    patch:{ cranial_nerves:{ eom:{ diplopia:'binocular_vertical' } } } },
+  { id:'PR28_B16_resumen_sin_SNC', want:'summary de B16 (Horner aislado) no contiene «sistema nervioso central»; sin cámara ni resaltado de tronco',
+    patch:{ cranial_nerves:{ pupils:{ size: LR('miotic','normal'), light_reaction: LR('brisk','brisk'), anisocoria_greater_in:'dark' }, eyelids:{ ptosis: LR('partial','none') } } } },
 ];
 // ---- 0.8.0 (10 reglas nuevas)
 const hornerR = { pupils:{ size: LR('miotic','normal'), light_reaction: LR('brisk','brisk'), anisocoria_greater_in:'dark' }, eyelids:{ ptosis: LR('partial','none') } };

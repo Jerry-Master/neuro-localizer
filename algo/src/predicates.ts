@@ -245,6 +245,8 @@ const bodyPain = (ctx: Ctx, s: Side): string[] => {
   }
   return out;
 };
+/** 0.9.0: contralateral/ipsilateral body pain-temperature pattern (hemibody / crossed, no face) on side S. */
+const bodyPainFn = (ctx: Ctx, a: any): Res => { const b = bodyPain(ctx, side(ctx, a?.side)); return b.length ? yes(b) : NO; };
 /** DRV-SEN-005 (corrected): face IPSILATERAL to lesion (side S) + body contralateral (O). */
 const crossed = (ctx: Ctx, a: any): Res => {
   const s = side(ctx, a?.side);
@@ -668,7 +670,7 @@ const alsPattern = (ctx: Ctx): Res => {
 export const PREDICATES: Record<string, (ctx: Ctx, args: any) => Res> = {
   bilatUmn, armsGtLegs, centralSpan, areflexia, proximalSym, distalSensoryBilateral, rigidity, alsPattern,
   umn, noUmn, lmn, noPyramidal, hemiparesis, monoLeg, aphasia, gaze, gazeRel, neglect, horner, bulbar,
-  ataxia, midlineAtaxia, level, dissocStt, dissocDc, crossed, sameSideHemi, hemicord, myotome, dermatome,
+  ataxia, midlineAtaxia, bodyPain: bodyPainFn, level, dissocStt, dissocDc, crossed, sameSideHemi, hemicord, myotome, dermatome,
   multiNerve, mainRootWeak, rootListedWeak, multiNerveThisRoot, mainRootSpared, rootReflexNormal, peroneal, deepPeroneal, territoryLoss,
   legNormal, weakIn, flaccid, mus, musBetter, dtrIs, sensIs, sensoryDeficit, legSymmetry, saddle, sphincter,
   polyradicular, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,

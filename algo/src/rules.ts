@@ -114,6 +114,9 @@ const ROOT_DISC: Record<string, { refs: { id: string; weight: number }[]; covers
   C8: { refs: [{ id: "DSC-APB_WEAK", weight: 1 }, { id: "DSC-APB_INTEROSSEI_SPARED", weight: -1 }] },
 };
 
+const BS031_SENS: Cond = { any: [sign("SIGN.CROSSED_SENSORY_FACE_BODY"), fn("anyVal", { pointers: V_PT("{S}"), in: ["hypo", "anesthesia"] }), { fn: "level", args: { modalities: ["pain_temp"], side: "O" } }, fn("bodyPain", { side: "O" })] };
+const BS031_COMP: Cond[] = [sign("SIGN.BULBAR_LMN_IX_X"), sign("SIGN.APPENDICULAR_ATAXIA"), { val: "/cranial_nerves/eom/nystagmus/present", in: ["present"] }, { val: "/gait/lateropulsion", in: ["{S}"] }];
+const BS031_2OF: Cond = { atLeast: 2, of: [sign("SIGN.HORNER"), ...BS031_COMP] };
 export const LOCALIZE: LocRule[] = [
   { id: "LOC-CTX-001", stage: "localize", forEach: "side", validation: "corrected_pending_recheck", review: `${MB} LOC-CTX-001`,
     when: { all: [sign("SIGN.APHASIA", "any"), { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.UMN_PATTERN")] }] },
@@ -249,11 +252,14 @@ export const LOCALIZE: LocRule[] = [
       camera: { focus: "ctx.{s}.lobe_frontal", view: "lateral_{s}" } } }] },
 
   { id: "LOC-BS-031", stage: "localize", forEach: "side", validation: "corrected_pending_recheck", review: `${MB} LOC-BS-031`,
-    when: { all: [
-      { any: [sign("SIGN.CROSSED_SENSORY_FACE_BODY"), fn("anyVal", { pointers: V_PT("{S}"), in: ["hypo", "anesthesia"] }), { fn: "level", args: { modalities: ["pain_temp"], side: "O" } }] },
-      { atLeast: 2, of: [sign("SIGN.HORNER"), sign("SIGN.BULBAR_LMN_IX_X"), sign("SIGN.APPENDICULAR_ATAXIA"), { val: "/cranial_nerves/eom/nystagmus/present", in: ["present"] }, { val: "/gait/lateropulsion", in: ["{S}"] }] }] },
+    // 0.9.0 (NeuroQA Wallenberg): (a) the body pain/temperature PATTERN (the form shortcut sends it without face or level) counts as the
+    // sensory arm; (b) Horner + ≥1 brainstem/cerebellar companion OR a sensory arm is still ONE lateral-medullary hypothesis
+    // (approximate, cap 0.6 unless the syndrome is complete: variant below) so a single lesion exists to beat «Horner + cerebellum».
+    when: { any: [
+      { all: [BS031_SENS, BS031_2OF] },
+      { all: [sign("SIGN.HORNER"), { any: [BS031_SENS, { atLeast: 1, of: BS031_COMP }] }] }] },
     text: { es: "Hipoestesia termoalgésica de la cara {S_f} y del hemicuerpo {O}, con Horner, IX–X, ataxia y/o nistagmo/lateropulsión {S_lado}, sin paresia: compatible con síndrome bulbar lateral {s} (Wallenberg).", en: "{S} face + {O} body (pain/temperature) with {S} Horner, CN IX–X, ataxia and/or nystagmus/lateropulsion, without weakness: {s} lateral medulla (Wallenberg)." },
-    hyp: { level: "brainstem", sublevel: "medulla", lesionSide: "ipsi", prior: 0, lesion_pattern: "focal",
+    hyp: { level: "brainstem", sublevel: "medulla", lesionSide: "ipsi", prior: 0, cap: 0.6, approximate: true, lesion_pattern: "focal",
       structure: { atlas_id: "bs.medulla.{s}.lateral_group", es: "Bulbo lateral {s}", en: "{s} lateral medulla" },
       syndrome: { code: "SYN.LATERAL_MEDULLARY", es: "Síndrome bulbar lateral (Wallenberg)", en: "Lateral medullary syndrome (Wallenberg)" },
       territory: vt("terr.pica.{s}.main", "Arteria vertebral (V4)/PICA (lado {s})", "{s} vertebral artery (V4)/PICA"),
@@ -269,7 +275,9 @@ export const LOCALIZE: LocRule[] = [
         { atlas_id: "bs.medulla.{s}.medial_lemniscus", role: "spared", when: { val: "/sensory/overall/proprioception", in: ["normal"] } }, { atlas_id: "bs.medulla.{s}.spinal_trigeminal_tract", role: "lesion" }],
       camera: { focus: "bs.medulla.{s}.lateral_group", view: "lateral_{s}" }, layers: ["brainstem", "vessels"],
       suggest: [{ pointer: "/cranial_nerves/eom/skew_deviation", es: "Skew / reacción de inclinación ocular: apoya lesión bulbar lateral.", en: "Skew / ocular tilt reaction: supports lateral medullary lesion." },
-        { pointer: "/cranial_nerves/XII/deviation", es: "Lengua y fuerza contralateral: componente bulbar medial.", en: "Tongue and contralateral strength: medial medullary component." }] } },
+        { pointer: "/cranial_nerves/XII/deviation", es: "Lengua y fuerza contralateral: componente bulbar medial.", en: "Tongue and contralateral strength: medial medullary component." }] },
+    // with a sensory deficit (crossed face/body, pain-temperature level or hemibody pattern) the syndrome is complete: no cap.
+    variants: [{ when: { all: [BS031_SENS, BS031_2OF] }, set: { cap: 0.95, approximate: false } }] },
 
   { id: "LOC-BS-021", stage: "localize", forEach: "side", validation: "corrected_pending_recheck", review: `${MB} LOC-BS-021`,
     when: { any: [
@@ -286,7 +294,11 @@ export const LOCALIZE: LocRule[] = [
       camera: { focus: "bs.pons.m.gross", view: "lateral_{s}" }, layers: ["brainstem", "vessels"] } },
 
   { id: "LOC-SC-002", stage: "localize", forEach: "side", validation: "corrected_pending_recheck", review: `${MB} LOC-SC-002`,
-    when: { atLeast: 2, of: [sign("SIGN.UMN_PATTERN"), { fn: "level", args: { modalities: ["vibration", "proprioception"], side: "S" } }, { fn: "level", args: { modalities: ["pain_temp"], side: "O" } }] },
+    // 0.9.0 (NeuroQA Brown-Séquard): the form shortcut sends dorsal-column loss in leg dermatomes and a hemibody pain/temperature
+    // pattern, never a computed level → second arm: ipsilateral dorsal-column loss + contralateral pain/temperature (level OR pattern).
+    when: { any: [{ atLeast: 2, of: [sign("SIGN.UMN_PATTERN"), { fn: "level", args: { modalities: ["vibration", "proprioception"], side: "S" } }, { fn: "level", args: { modalities: ["pain_temp"], side: "O" } }] },
+      { all: [fn("abn", { items: [{ g: "/sensory/regions/vibration/**/{S}" }, { g: "/sensory/regions/proprioception/**/{S}" }] }),
+        { any: [{ fn: "level", args: { modalities: ["pain_temp"], side: "O" } }, fn("bodyPain", { side: "O" })] }] }] },
     text: { es: "Signos de primera motoneurona y cordones posteriores {S_lado} con vía espinotalámica {O_lado}: hemisección medular {s_f}; segmento {range} = intersección de niveles (±1).", en: "{S} UMN and posterior columns with {O} spinothalamic loss: {s} cord hemisection; segment {range} = intersection of levels (±1)." },
     hyp: { level: "spinal_cord", lesionSide: "ipsi", span: "hemicord", prior: 0, lesion_pattern: "hemisection",
       structure: { atlas_id: "sc.{from}.{s}.hemicord", es: "Hemimédula {s_f} {range}", en: "{s} hemicord {range}" },
@@ -403,4 +415,13 @@ const PR8_CORRECTED = ["LOC-CTX-006", "LOC-SUB-006", "LOC-SUB-007", "LOC-BS-032"
 for (const r of RULES) {
   if (PR8_APPROVED.includes(r.id)) { r.validation = "approved"; r.review = `${PR8} ${r.id}`; }
   else if (PR8_CORRECTED.includes(r.id)) { r.validation = "corrected_pending_recheck"; r.review = `${PR8} ${r.id} (cambio aplicado en 0.9.0)`; }
+}
+/** 0.9.1: MedBot ruleset-0.9.0 review (medical-review.md «ruleset 0.9.0»): AUT-002 and NMJ-003 «aprobada con cambio» (applied) and AUT-001, BS-040,
+ *  PNP-002, NMJ-002 changed as asked → corrected_pending_recheck; CN-011 «aprobada» (two precisions applied) → approved.
+ *  Changed or created after the reviews by the NeuroQA Brown-Séquard/Wallenberg round → pending MedBot again. */
+const PR9 = "medical-review.md «ruleset 0.9.0»";
+for (const r of RULES) {
+  if (["LOC-AUT-002", "LOC-NMJ-003", "LOC-AUT-001", "LOC-BS-040", "LOC-PNP-002", "LOC-NMJ-002"].includes(r.id)) { r.validation = "corrected_pending_recheck"; r.review = `${PR9} ${r.id} (cambio aplicado en 0.9.1)`; }
+  else if (r.id === "LOC-CN-011") { r.validation = "approved"; r.review = `${PR9} ${r.id}`; }
+  else if (["LOC-BS-031", "LOC-SC-002", "LOC-CTX-005", "LOC-SC-008", "LOC-SC-009"].includes(r.id)) { r.validation = "pending"; r.review = `0.9.1 NeuroQA round (Brown-Séquard/Wallenberg shortcuts): changed after review, pending MedBot`; }
 }

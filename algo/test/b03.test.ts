@@ -61,6 +61,17 @@ for (const v of ["min", "conf"] as const) test(`b03 #23 M01b ocular MG without f
 for (const id of ["B16_", "M03_"]) test(`b03 ${id} (min+conf): incierto aceptable after MedBot PR #8 (correct structure in the differential)`, () => {
   for (const v of ["min", "conf"] as const) { const c = C(id), j = judge(c, run(b03Exam(c, v))); assert.equal(j.auto, "incierto", `${id} ${v}`); }
 });
+// MedBot ruleset-0.9.0 review §3.1: M03 / PR03 (LEMS vs motor GBS) emit a text suggestion to re-examine reflexes and strength after 10 s of
+// maximal contraction when NMJ-002 is a non-leading hypothesis ≥ 0.25 (no facilitation field in input 0.3.0 → pointer = deep tendon reflexes).
+test("b03 M03 LEMS (min+conf): PNP-002 + NMJ-002 (≤ 0.5) in the differential, none ≥ 0.9, facilitation suggestion", () => {
+  for (const v of ["min", "conf"] as const) {
+    const o = run(b03Exam(C("M03_"), v)), ids = o.hypotheses.map((h: any) => h.rule_ids[0]);
+    assert.deepEqual(ids.slice(0, 2), ["LOC-PNP-002", "LOC-NMJ-002"], v);
+    assert.ok(o.hypotheses[1].confidence >= 0.25 && o.hypotheses[1].confidence <= 0.5); assert.ok(o.hypotheses.every((h: any) => h.confidence < 0.9));
+    const s = o.suggested_exams.find((x: any) => x.pointer === "/reflexes/deep_tendon"); assert.ok(s, v); assert.match(s.reason, /10 s de contracción máxima/);
+    assert.ok(validateOut(o), JSON.stringify(validateOut.errors));
+  }
+});
 test("b03 totals after MedBot PR #8: 69 OK / 12 incierto / 0 incorrecto for both variants", () => {
   for (const v of ["min", "conf"] as const) {
     const n: Record<string, number> = { OK: 0, incierto: 0, incorrecto: 0 };

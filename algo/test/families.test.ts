@@ -19,8 +19,8 @@ const famAll = new Set([...FAMILY_IDS, ...NEW_IDS]);
 
 test("families: every PN/CN table row generates exactly the hand-written rule (canonical form)", () => {
   assert.deepEqual([...PN_TABLE, ...CN_TABLE].map((r) => r.id).sort(), [...FAMILY_IDS, ...NEW_IDS].sort());
-  // MedBot PR #8: PN-023/060/070 + CN-004 approved, PN-061 approved with change; CN-011 (new in 0.9.0) pending.
-  const ST: Record<string, string> = { "LOC-PN-023": "approved", "LOC-PN-060": "approved", "LOC-PN-070": "approved", "LOC-CN-004": "approved", "LOC-PN-061": "corrected_pending_recheck", "LOC-CN-011": "pending" };
+  // MedBot PR #8: PN-023/060/070 + CN-004 approved, PN-061 approved with change; CN-011 approved in the ruleset-0.9.0 review.
+  const ST: Record<string, string> = { "LOC-PN-023": "approved", "LOC-PN-060": "approved", "LOC-PN-070": "approved", "LOC-CN-004": "approved", "LOC-PN-061": "corrected_pending_recheck", "LOC-CN-011": "approved" };
   for (const id of NEW_IDS) assert.equal(LOCALIZE.filter((r) => r.id === id && r.validation === ST[id]).length, 1, `${id} present once, ${ST[id]}`);
   for (const id of FAMILY_IDS) {
     const rules = LOCALIZE.filter((r) => r.id === id);

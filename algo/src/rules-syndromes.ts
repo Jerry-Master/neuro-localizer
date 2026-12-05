@@ -108,7 +108,12 @@ export const SYNDROME_RULES: LocRule[] = [
       discriminators: [{ id: "DSC-FRONTAL_RELEASE", weight: 1 }],
       highlight: [{ atlas_id: "ctx.{s}.paracentral", role: "lesion" }, { atlas_id: "ctx.{s}.superiorfrontal", role: "lesion" }, { atlas_id: "terr.aca.{s}.main", role: "territory" },
         { atlas_id: "wm.{s}.corona_radiata", role: "pathway", order: 1 }, { atlas_id: "wm.{s}.internal_capsule_posterior_limb", role: "pathway", order: 2 }],
-      camera: { focus: "ctx.{s}.paracentral", view: "medial_{s}" }, layers: ["cortex", "vessels"] }),
+      camera: { focus: "ctx.{s}.paracentral", view: "medial_{s}" }, layers: ["cortex", "vessels"] },
+    // 0.9.0 (NeuroQA Brown-Séquard shortcut): an ISOLATED crural monoparesis with UMN signs (no frontal release, mental status,
+    // sphincter, cortical or any sensory finding) cannot separate paracentral cortex from an ipsilateral thoracic hemicord (LOC-SC-006)
+    // → approximate, capped 0.55 (two-way differential; DISCRIMINATE asks for the sensation that decides).
+    [{ when: { all: [sign("SIGN.MONOPARESIS_LEG"), { not: abn("/sensory/**", "/reflexes/frontal_release/**", "/mental_status/**", "/sphincters/**", "/cranial_nerves/**", "/speech/**", "/coordination/**") }] },
+      set: { cap: 0.55, approximate: true } }]),
 
   // ------------------------------------------------------------ brainstem (S = side of the cranial nerve = lesion side)
   L("LOC-BS-011", "side", { all: [{ val: "/cranial_nerves/eom/cn3_palsy/{S}", in: ["partial", "complete"] }, weakAny("O")] },
@@ -296,7 +301,11 @@ export const SYNDROME_RULES: LocRule[] = [
       discriminators: [{ id: "DSC-PROXIMAL_WEAK", weight: 1 }, { id: "DSC-SENSORY_LEVEL", weight: -2 }, { id: "DSC-SENSORY_ALL_NORMAL", weight: -0.5 }], // MedBot PR #8 #10: −1.5 → −0.5 (pure motor GBS, MMN)
       highlight: [...BILAT("pns.brachial.{x}.plexus"), ...BILAT("pns.lumbosacral.{x}.plexus"), { atlas_id: "pns.m.cauda_equina", role: "lesion" }, ...BILAT("cn.7.{x}.nerve").map((h) => ({ ...h, when: abn("/cranial_nerves/VII/**") }))],
       camera: { focus: "pns.m.cauda_equina", view: "posterior" }, layers: ["peripheral_nerves"],
-      suggest: [{ pointer: "/cranial_nerves/IX_X", es: "Deglución, tos y función respiratoria: riesgo de insuficiencia respiratoria.", en: "Swallowing, cough and respiratory function: risk of respiratory failure." }] }),
+      suggest: [{ pointer: "/cranial_nerves/IX_X", es: "Deglución, tos y función respiratoria: riesgo de insuficiencia respiratoria.", en: "Swallowing, cough and respiratory function: risk of respiratory failure." },
+        { pointer: "/reflexes/deep_tendon", always: true, with: ["LOC-NMJ-002", "LOC-PNP-002"], es: "Reexplorar reflejos y fuerza tras 10 s de contracción máxima: la facilitación (aumento) orienta a Lambert-Eaton frente a Guillain-Barré motor.", en: "Re-examine reflexes and strength after 10 s of maximal contraction: facilitation (increase) points to Lambert-Eaton rather than motor Guillain-Barré." }]
+    },
+    // MedBot 0.9.0 BS-040/PNP-002: with bilateral horizontal gaze palsy (pontine sign) the polyradiculoneuropathy is capped 0.6 so the locked-in stays in the differential.
+    [{ when: { val: "/cranial_nerves/eom/horizontal_gaze_palsy", in: ["bilateral"] }, set: { cap: 0.6 } }]),
 
   L("LOC-NMJ-001", "none", abn("/fatigability/**"),
     "Debilidad fatigable (ptosis, diplopía, bulbar o de miembros) con pupilas, sensibilidad y reflejos normales: unión neuromuscular (patrón de miastenia gravis).",

@@ -13,6 +13,7 @@ const L = (id: string, forEach: "side" | "none", when: Cond, es: string, en: str
 const abn = (...g: string[]): Cond => fn("abn", { items: g.map((x) => ({ g: x })) });
 const UMN_ANY: Cond = { any: [sign("SIGN.UMN_PATTERN", "any"), fn("bilatUmn")] };
 const LIMB_WEAK = (limb: "arm" | "leg"): Cond => ({ any: [fn("weakIn", { side: "S", limb, min: 2, definite: false }), fn("weakIn", { side: "S", limb, maxBase: 3 })] });
+const GAZE_BILAT: Cond = { val: "/cranial_nerves/eom/horizontal_gaze_palsy", in: ["bilateral"] };
 const DC_ABN: Cond = { any: [{ val: "/sensory/overall/vibration", in: ["abnormal"] }, { val: "/sensory/overall/proprioception", in: ["abnormal"] }, abn("/sensory/regions/vibration/**", "/sensory/regions/proprioception/**")] };
 const DISTAL_DEFINITE: Cond = { any: (["L", "R"] as const).map((side) => fn("weakIn", { side, groups: ["ankle_dorsiflexion", "ankle_plantarflexion", "finger_abduction", "finger_flexion", "wrist_extension"] })) };
 const C8T1 = (X: "S"): Cond => ({ any: [fn("sensIs", { side: X, regions: ["C8", "T1"], is: "abnormal" }), fn("weakIn", { side: X, groups: ["finger_abduction", "thumb_abduction", "finger_flexion_ulnar"], definite: false })] });
@@ -68,10 +69,13 @@ export const B03_RULES: LocRule[] = [
       territory: { atlas_id: "terr.vb.m.basilar", es: "Arteria basilar — territorio vascular compatible con el patrón (no implica etiología)", en: "Basilar artery — vascular territory compatible with the pattern (does not imply etiology)" },
       explains: ["/motor/**", "/reflexes/**", "/cranial_nerves/VII/**", "/cranial_nerves/IX_X/**", "/cranial_nerves/XII/**", "/cranial_nerves/eom/**", "/cranial_nerves/V/motor/**", "/speech/*", "/gait/**", "/coordination/**"],
       contradicts: [{ when: { val: "/mental_status/consciousness", in: ["drowsy", "stuporous", "comatose"] }, kind: "hard" },
-        { when: { all: [fn("areflexia"), { not: { any: [{ val: "/reflexes/plantar/L/response", in: ["extensor"] }, { val: "/reflexes/plantar/R/response", in: ["extensor"] }] } }] }, kind: "incompatible" },
+        // MedBot 0.9.0 BS-040: with bilateral conjugate horizontal gaze palsy (a pontine sign GBS does not explain) these two exclusions become soft.
+        { when: { all: [fn("areflexia"), { not: { any: [{ val: "/reflexes/plantar/L/response", in: ["extensor"] }, { val: "/reflexes/plantar/R/response", in: ["extensor"] }] } }, { not: GAZE_BILAT }] }, kind: "incompatible" },
+        { when: { all: [fn("areflexia"), { not: { any: [{ val: "/reflexes/plantar/L/response", in: ["extensor"] }, { val: "/reflexes/plantar/R/response", in: ["extensor"] }] } }, GAZE_BILAT] }, kind: "soft" },
         // bilateral eye-closure weakness = peripheral facial diplegia (GBS) only WITHOUT pyramidal signs: in a true locked-in
         // (MedBot's own B12) the face is fully weak and the pyramidal signs are present.
-        { when: { all: [{ val: "/cranial_nerves/VII/eye_closure/L", in: ["weak"] }, { val: "/cranial_nerves/VII/eye_closure/R", in: ["weak"] }, { not: UMN_ANY }] }, kind: "incompatible" }],
+        { when: { all: [{ val: "/cranial_nerves/VII/eye_closure/L", in: ["weak"] }, { val: "/cranial_nerves/VII/eye_closure/R", in: ["weak"] }, { not: UMN_ANY }, { not: GAZE_BILAT }] }, kind: "incompatible" },
+        { when: { all: [{ val: "/cranial_nerves/VII/eye_closure/L", in: ["weak"] }, { val: "/cranial_nerves/VII/eye_closure/R", in: ["weak"] }, { not: UMN_ANY }, GAZE_BILAT] }, kind: "soft" }],
       highlight: [{ atlas_id: "bs.pons.l.corticospinal_tract", role: "lesion" }, { atlas_id: "bs.pons.r.corticospinal_tract", role: "lesion" }, { atlas_id: "terr.vb.m.basilar", role: "territory" }],
       camera: { focus: "bs.pons.m.gross", view: "anterior" }, layers: ["brainstem", "vessels"],
       suggest: [{ pointer: "/cranial_nerves/eom", es: "Mirada vertical y parpadeo: suelen estar conservados y son la vía de comunicación.", en: "Vertical gaze and blinking are usually spared and are the communication channel." }] }),
@@ -89,7 +93,7 @@ export const B03_RULES: LocRule[] = [
       contradicts: [{ when: abn("/sensory/**"), kind: "incompatible" }, { when: UMN_ANY, kind: "incompatible" }],
       discriminators: [{ id: "DSC-SENSORY_ALL_NORMAL", weight: 1 }, { id: "DSC-DISTAL_WEAK", weight: -1 }],
       highlight: [], camera: { focus: "", view: "auto" }, layers: [],
-      suggest: [{ pointer: "/fatigability", es: "Fuerza y reflejos tras 10 s de ejercicio: la facilitación apoya Lambert-Eaton.", en: "Strength and reflexes after 10 s of exercise: facilitation supports Lambert-Eaton." }] }),
+      suggest: [{ pointer: "/reflexes/deep_tendon", always: true, with: ["LOC-NMJ-002", "LOC-PNP-002"], es: "Reexplorar reflejos y fuerza tras 10 s de contracción máxima: la facilitación (aumento) orienta a Lambert-Eaton frente a Guillain-Barré motor.", en: "Re-examine reflexes and strength after 10 s of maximal contraction: facilitation (increase) points to Lambert-Eaton rather than motor Guillain-Barré." }, { pointer: "/fatigability", es: "Fuerza y reflejos tras 10 s de ejercicio: la facilitación apoya Lambert-Eaton.", en: "Strength and reflexes after 10 s of exercise: facilitation supports Lambert-Eaton." }] }),
 
   // P0 #8 (M05): bilateral facial weakness ± ptosis + limb weakness with normal sensation and no UMN = myopathy
   // (facial + distal: myotonic dystrophy pattern).
@@ -178,26 +182,45 @@ export const B03_RULES: LocRule[] = [
   L("LOC-AUT-001", "side", { all: [sign("SIGN.HORNER"), { not: { val: "/cranial_nerves/eom/cn3_palsy/{S}", in: ["partial", "complete"] } }] },
     "Miosis y ptosis parcial {S_f} (anisocoria mayor en la oscuridad): síndrome de Horner, vía oculosimpática {s_f}. La exploración no fija el nivel (central, preganglionar o posganglionar): los signos acompañantes lo deciden.",
     "{S} miosis and partial ptosis (anisocoria greater in the dark): Horner syndrome, {s} oculosympathetic pathway. The exam does not fix the level (central, preganglionic or postganglionic): accompanying signs decide.",
-    { level: "cns_unspecified", lesionSide: "ipsi", prior: 1, cap: 0.35, lesion_pattern: "focal",
+    // 0.9.0 MedBot (AUT-001 a–c): own level «autonomic» (additive enum, localization 0.4.2): the summary says «vía oculosimpática, lado X (nivel no
+    // determinado)», never «sistema nervioso central»; no highlight and no camera (no brainstem focus).
+    { level: "autonomic", lesionSide: "ipsi", prior: 1, cap: 0.35, lesion_pattern: "focal",
       structure: { atlas_id: "bs.medulla.{s}.descending_sympathetic", es: "Vía oculosimpática {s_f} (nivel no determinable)", en: "{s} oculosympathetic pathway (level undetermined)" },
       syndrome: { code: "SYN.HORNER", es: "Síndrome de Horner", en: "Horner syndrome" }, territory: null,
       explains: ["/cranial_nerves/pupils/size/{S}", "/cranial_nerves/pupils/anisocoria_greater_in", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/light_reaction/{S}"],
       contradicts: [{ when: { val: "/cranial_nerves/pupils/light_reaction/{S}", in: ["nonreactive", "sluggish"] }, kind: "soft" }, { when: C8T1("S"), kind: "incompatible" }],
-      highlight: [{ atlas_id: "bs.medulla.{s}.descending_sympathetic", role: "candidate" }, { atlas_id: "bs.pons.{s}.descending_sympathetic", role: "candidate" }, { atlas_id: "bs.midbrain.{s}.descending_sympathetic", role: "candidate" }],
-      camera: { focus: "bs.pons.{s}.descending_sympathetic", view: "lateral_{s}" }, layers: ["brainstem"],
-      suggest: [{ pointer: "/cranial_nerves/V/sensation", es: "Sensibilidad facial, ataxia y pares bajos: Horner central (bulbo lateral).", en: "Facial sensation, ataxia and lower cranial nerves: central Horner (lateral medulla)." },
-        { pointer: "/motor/groups/finger_abduction", es: "Mano (C8–T1) y dolor cervical: Horner preganglionar (Pancoast, disección).", en: "Hand (C8–T1) and neck pain: preganglionic Horner (Pancoast, dissection)." }] }),
+      highlight: [], camera: { focus: "", view: "auto" }, layers: [],
+      suggest: [{ pointer: "/cranial_nerves/V/sensation", always: true, es: "Sensibilidad facial, ataxia y pares bajos: Horner central (bulbo lateral).", en: "Facial sensation, ataxia and lower cranial nerves: central Horner (lateral medulla)." },
+        { pointer: "/motor/groups/finger_abduction", always: true, es: "Mano (C8–T1) y dolor cervical: Horner preganglionar (Pancoast, disección).", en: "Hand (C8–T1) and neck pain: preganglionic Horner (Pancoast, dissection)." }] }),
+  // 0.9.0 NeuroQA (pending MedBot): isolated crural monoparesis with UMN signs: ipsilateral thoracic hemicord is the other half of
+  // the differential with the paracentral cortex (LOC-CTX-005 variant). Height open: T1–T12 when both arms are normal.
+  L("LOC-SC-008", "side", { all: [sign("SIGN.MONOPARESIS_LEG"), sign("SIGN.UMN_PATTERN"),
+      { not: abn("/sensory/**", "/reflexes/frontal_release/**", "/mental_status/**", "/sphincters/**", "/cranial_nerves/**", "/speech/**", "/coordination/**") }] },
+    "Monoparesia crural {S_f} con signos de primera motoneurona, sin otros hallazgos: hemimédula torácica {s_f} (haz corticoespinal lateral; altura no determinada, brazos normales → por debajo de T1 y por encima de L1), a distinguir de la corteza paracentral contralateral; la sensibilidad por niveles y disociada decide.",
+    "{S} leg monoparesis with UMN signs and nothing else: {s} thoracic hemicord (lateral corticospinal tract; height undetermined, arms normal → below T1 and above L1), to be told apart from the contralateral paracentral cortex; sensation by level and dissociated sensation decide.",
+    { level: "spinal_cord", lesionSide: "ipsi", span: "hemicord", prior: 0, cap: 0.55, approximate: true, lesion_pattern: "hemisection",
+      structure: { atlas_id: "sc.{from}.{s}.hemicord", es: "Hemimédula {s_f} torácica {range} (altura por determinar)", en: "{s} thoracic hemicord {range} (height to be determined)" },
+      syndrome: null, territory: null,
+      explains: ["/motor/**/{S}", "/reflexes/**/{S}", "/gait/**"], contradicts: [],
+      highlight: [{ atlas_id: "sc.t6.{s}.lateral_corticospinal", role: "candidate" }],
+      spans: [{ tract: "hemicord", side: "s", role: "lesion" }],
+      camera: { focus: "sc.t6.m.cord", view: "posterior" }, layers: ["spinal_cord"],
+      suggest: [{ pointer: "/sensory/regions/pain_temp/L4/{O}", es: "Dolor y temperatura por niveles en el lado opuesto: la pérdida contralateral con propiocepción ipsilateral perdida (disociación cruzada) apoya hemimédula (Brown-Séquard).", en: "Pain/temperature by level on the opposite side: contralateral loss with ipsilateral proprioception loss (crossed dissociation) supports a hemicord (Brown-Séquard)." },
+        { pointer: "/sensory/regions/proprioception/L4/{S}", es: "Propiocepción y vibración por dermatomas en el lado débil: pérdida ipsilateral = hemimédula; pérdida cortical o ninguna = corteza.", en: "Proprioception and vibration by dermatome on the weak side: ipsilateral loss = hemicord; cortical loss or none = cortex." }] }),
+
   // MedBot PR #8 #19 (c): Horner + ipsilateral C8–T1 motor/sensory deficit = second-order neuron at the T1 exit / lung apex.
   L("LOC-AUT-002", "side", { all: [sign("SIGN.HORNER"), C8T1("S"), { not: UMN_ANY }] },
-    "Síndrome de Horner {S_f} con déficit C8–T1 del mismo lado (mano y borde cubital): lesión preganglionar en la salida de T1 / vértice pulmonar {s_f} (p. ej. tumor de Pancoast); una sola lesión explica ambos.",
+    "Síndrome de Horner {S_f} con déficit C8–T1 del mismo lado (mano y borde cubital): lesión preganglionar, p. ej. en la salida de T1 / vértice pulmonar {s_f} (tumor de Pancoast); una sola lesión explica ambos. Diferencial: lesión intramedular C8–T2 (centro ciliospinal).",
     "{S} Horner syndrome with same-side C8–T1 deficit (hand and ulnar border): preganglionic lesion at the {s} T1 exit / lung apex (e.g. Pancoast tumour); one lesion explains both.",
-    { level: "plexus", lesionSide: "ipsi", prior: 2, lesion_pattern: "focal",
-      structure: { atlas_id: "pns.brachial.{s}.lower_trunk", es: "Salida de T1 / vértice pulmonar {s_f} (Horner preganglionar con C8–T1)", en: "{s} T1 exit / lung apex (preganglionic Horner with C8–T1)" },
+    // MedBot 0.9.0 AUT-002: cap ≤ 0.8 (one C8 sensory finding must not give 0.95), «p. ej.» in label/structure (the atlas only has the lower trunk),
+    // soft contradiction with dissociated sensory loss (all-modality loss is expected for a root/trunk), intramedullary differential LOC-SC-009.
+    { level: "plexus", lesionSide: "ipsi", prior: 2, cap: 0.8, lesion_pattern: "focal",
+      structure: { atlas_id: "pns.brachial.{s}.lower_trunk", es: "Preganglionar C8–T1 {s_f} (p. ej. salida de T1 / vértice pulmonar)", en: "{s} preganglionic C8–T1 (e.g. T1 exit / lung apex)" },
       syndrome: { code: "SYN.HORNER_PREGANGLIONIC", es: "Horner preganglionar con déficit C8–T1", en: "Preganglionic Horner with C8–T1 deficit" }, territory: null,
       explains: ["/cranial_nerves/pupils/size/{S}", "/cranial_nerves/pupils/anisocoria_greater_in", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/light_reaction/{S}",
         "/motor/groups/finger_abduction/{S}", "/motor/groups/thumb_abduction/{S}", "/motor/groups/finger_flexion/{S}", "/motor/groups/finger_flexion_ulnar/{S}", "/motor/groups/wrist_flexion_ulnar/{S}",
         "/sensory/regions/*/C8/{S}", "/sensory/regions/*/T1/{S}", "/sensory/regions/*/n.ulnar/{S}", "/sensory/regions/*/n.medial_antebrachial_cutaneous/{S}", "/sensory/overall/*", "/reflexes/deep_tendon/triceps/{S}"],
-      contradicts: [],
+      contradicts: [{ when: { all: [{ val: "/sensory/overall/pain_temp", in: ["abnormal"] }, { val: "/sensory/overall/light_touch", in: ["normal"] }] }, kind: "soft" }],
       highlight: [{ atlas_id: "pns.brachial.{s}.lower_trunk", role: "lesion" }, { atlas_id: "bs.medulla.{s}.descending_sympathetic", role: "spared" }],
       camera: { focus: "pns.brachial.{s}.lower_trunk", view: "anterior" }, layers: ["peripheral_nerves"],
       suggest: [{ pointer: "/sensory/regions/pain_temp/n.medial_antebrachial_cutaneous", es: "Sensibilidad del borde cubital del antebrazo (T1): apoya el vértice / tronco inferior.", en: "Ulnar forearm sensation (T1): supports the apex / lower trunk." }] }),
@@ -247,11 +270,27 @@ export const B03_RULES: LocRule[] = [
       highlight: [{ atlas_id: "ctx.{s}.inferiorparietal", role: "lesion" }, { atlas_id: "ctx.{s}.supramarginal", role: "candidate" }, { atlas_id: "terr.mca.{s}.territory", role: "territory" }],
       camera: { focus: "ctx.{s}.inferiorparietal", view: "lateral_{s}" }, layers: ["cortex", "vessels"] }),
 
+  // MedBot 0.9.0 AUT-002 (ii): intramedullary C8–T2 (ciliospinal centre; syringomyelia / intramedullary tumour) as the differential of the
+  // preganglionic explanation, also without pyramidal signs (early syringomyelia). Dissociated sensory loss favours it. Pending MedBot.
+  L("LOC-SC-009", "side", { all: [sign("SIGN.HORNER"), C8T1("S"), { not: UMN_ANY }] },
+    "Síndrome de Horner {S_f} con déficit C8–T1 del mismo lado y sin signos piramidales: lesión intramedular C8–T2 (centro ciliospinal; p. ej. siringomielia o tumor intramedular), diferencial de la lesión preganglionar periférica; la pérdida disociada (dolor y temperatura sin tacto) la apoya.",
+    "{S} Horner syndrome with same-side C8–T1 deficit and no pyramidal signs: intramedullary C8–T2 lesion (ciliospinal centre; e.g. syringomyelia or intramedullary tumour), differential of the peripheral preganglionic lesion; dissociated loss (pain/temperature without touch) supports it.",
+    { level: "spinal_cord", lesionSide: "ipsi", span: { from: "C8", to: "T2" }, prior: 0.5, cap: 0.5, lesion_pattern: "focal",
+      structure: { atlas_id: "sc.{from}.{s}.hemicord", es: "Médula C8–T2 {s_f} (centro ciliospinal, p. ej. siringomielia)", en: "{s} C8–T2 cord (ciliospinal centre, e.g. syringomyelia)" },
+      syndrome: null, territory: null,
+      explains: ["/cranial_nerves/pupils/size/{S}", "/cranial_nerves/pupils/anisocoria_greater_in", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/light_reaction/{S}",
+        "/motor/groups/finger_abduction/{S}", "/motor/groups/thumb_abduction/{S}", "/motor/groups/finger_flexion/{S}", "/motor/groups/finger_flexion_ulnar/{S}", "/motor/groups/wrist_flexion_ulnar/{S}",
+        "/sensory/regions/*/C8/{S}", "/sensory/regions/*/T1/{S}", "/sensory/overall/*", "/reflexes/deep_tendon/triceps/{S}"],
+      contradicts: [], discriminators: [{ id: "DSC-DISSOCIATED_SENSORY", weight: 1.5 }],
+      highlight: [{ atlas_id: "sc.c8.{s}.hemicord", role: "candidate" }],
+      spans: [{ tract: "hemicord", side: "s", role: "lesion" }],
+      camera: { focus: "sc.c8.m.cord", view: "posterior" }, layers: ["spinal_cord"] }),
+
   // MedBot PR #8 (M01b criterion): ptosis and/or binocular diplopia with normal pupils, no single-nerve pattern and no
   // fatigability examined = NMJ (ocular myasthenia) with LOW confidence («approximate», 0.3–0.6); localized ≥0.5 only with
   // orbicularis weakness (variant) or objective fatigability (LOC-NMJ-001). ⚑ Differentials: nuclear III, ocular myopathy
   // (CPEO, DM1), orbital disease.
-  L("LOC-NMJ-003", "none", { all: [{ any: [fn("anyVal", { pointers: ["/cranial_nerves/eyelids/ptosis/L", "/cranial_nerves/eyelids/ptosis/R"], in: ["partial", "complete"] }), { val: "/cranial_nerves/eom/diplopia", in: ["binocular_horizontal", "binocular_vertical", "binocular"] }] },
+  L("LOC-NMJ-003", "none", { all: [{ any: [fn("anyVal", { pointers: ["/cranial_nerves/eyelids/ptosis/L", "/cranial_nerves/eyelids/ptosis/R"], in: ["partial", "complete"] }), { all: [{ val: "/cranial_nerves/eom/diplopia", in: ["binocular_horizontal", "binocular_vertical", "binocular"] }, { any: [{ val: "/cranial_nerves/VII/eye_closure/L", in: ["weak"] }, { val: "/cranial_nerves/VII/eye_closure/R", in: ["weak"] }] }] }] },
       { not: abn("/cranial_nerves/pupils/**") }, { not: sign("SIGN.HORNER", "any") }, { not: abn("/fatigability/**") },
       { not: fn("anyVal", { pointers: ["/cranial_nerves/eom/cn3_palsy/L", "/cranial_nerves/eom/cn3_palsy/R", "/cranial_nerves/eom/cn4_palsy/L", "/cranial_nerves/eom/cn4_palsy/R", "/cranial_nerves/eom/cn6_palsy/L", "/cranial_nerves/eom/cn6_palsy/R", "/cranial_nerves/eom/ino/L", "/cranial_nerves/eom/ino/R"], in: ["partial", "complete", "present"] }) },
       { not: UMN_ANY }, { not: abn("/sensory/**") }] },
@@ -261,8 +300,15 @@ export const B03_RULES: LocRule[] = [
       structure: { atlas_id: "", es: "Unión neuromuscular (miastenia ocular, de forma difusa)", en: "Neuromuscular junction (ocular myasthenia, diffuse)" },
       syndrome: { code: "SYN.OCULAR_MYASTHENIC", es: "Patrón miasténico ocular", en: "Ocular myasthenic pattern" }, territory: null,
       explains: ["/cranial_nerves/eyelids/**", "/cranial_nerves/eom/diplopia", "/cranial_nerves/eom/**", "/cranial_nerves/VII/**", "/fatigability/**", "/motor/groups/**"],
-      contradicts: [{ when: abn("/cranial_nerves/pupils/**"), kind: "incompatible" }, { when: UMN_ANY, kind: "incompatible" }],
+      // MedBot 0.9.0 NMJ-003: ocular-MG criteria need NORMAL lower-face, neck and distal limb strength (orbicularis may be weak):
+      // «hard» (a combination with a muscle lesion cannot absorb it) otherwise (myotonic dystrophy must not reach NMJ-003 0.66/0.95); proximal weakness → «placa neuromuscular» label;
+      // orbicular variant capped 0.75 (⚑); diplopia needs ptosis or another sign (above).
+      contradicts: [{ when: abn("/cranial_nerves/pupils/**"), kind: "incompatible" }, { when: UMN_ANY, kind: "incompatible" }, { when: DISTAL_DEFINITE, kind: "hard" },
+        { when: { any: [{ val: "/cranial_nerves/VII/lower_face/L", in: ["weak"] }, { val: "/cranial_nerves/VII/lower_face/R", in: ["weak"] }] }, kind: "hard" },
+        { when: { any: [fn("weakIn", { side: "L", groups: ["neck_flexion", "neck_extension"], definite: false }), fn("weakIn", { side: "R", groups: ["neck_flexion", "neck_extension"], definite: false })] }, kind: "hard" }],
       discriminators: [{ id: "DSC-FATIGABILITY", weight: 1 }, { id: "DSC-ORBICULARIS_WEAK", weight: 1 }],
       highlight: [], camera: { focus: "", view: "auto" }, layers: [] },
-    [{ when: { all: [{ val: "/cranial_nerves/VII/eye_closure/L", in: ["weak"] }, { val: "/cranial_nerves/VII/eye_closure/R", in: ["weak"] }] }, set: { cap: 0.95, approximate: false } }]),
+    [{ when: { all: [{ val: "/cranial_nerves/VII/eye_closure/L", in: ["weak"] }, { val: "/cranial_nerves/VII/eye_closure/R", in: ["weak"] }] }, set: { cap: 0.75, approximate: false } },
+     { when: { any: [fn("weakIn", { side: "L", definite: false }), fn("weakIn", { side: "R", definite: false })] },
+       set: { structure: { atlas_id: "", es: "Unión neuromuscular (placa neuromuscular, de forma difusa)", en: "Neuromuscular junction (end plate, diffuse)" } } }]),
 ];

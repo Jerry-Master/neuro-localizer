@@ -98,6 +98,8 @@ const LIST: Discriminator[] = [
   // ---- 0.7.0 MedBot batch-03 (pending)
   d("DSC-SENSORY_ALL_NORMAL", { all: [{ atLeast: 3, of: ["pain_temp", "light_touch", "vibration", "proprioception"].map((m) => ({ val: `/sensory/overall/${m}`, in: ["normal"] })) }, { not: fn("abn", { items: [{ g: "/sensory/**" }] }) }] },
     "sensibilidad explorada y normal (va en contra de nervio periférico sensitivo-motor)", "sensation examined and normal (argues against a sensorimotor nerve process)"),
+  d("DSC-DISSOCIATED_SENSORY", { all: [{ val: "/sensory/overall/pain_temp", in: ["abnormal"] }, { val: "/sensory/overall/light_touch", in: ["normal"] }] },
+    "pérdida disociada (dolor y temperatura sin tacto): lesión medular intrínseca", "dissociated loss (pain/temperature without touch): intrinsic cord lesion"),
   d("DSC-DISTAL_WEAK", LR((s) => fn("weakIn", { side: s, groups: ["ankle_dorsiflexion", "ankle_plantarflexion", "finger_abduction", "finger_flexion", "wrist_extension"], definite: false })),
     "debilidad distal", "distal weakness"),
   d("DSC-SERRATUS_SPARED", { all: [fn("mus", { group: "scapular_protraction", is: "normal" }), { not: { val: "/motor/scapular_winging/{S}", in: ["present"] } }] },

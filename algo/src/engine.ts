@@ -1,4 +1,4 @@
-// NeuroLoc engine: normalize → derive signs → localize → discriminators → rank → output (localization schema 0.4.1).
+// NeuroLoc engine: normalize → derive signs → localize → discriminators → rank → output (localization schema 0.4.2).
 // Deterministic: rule order, side order (L, R) and stable sorting fix every tie.
 import { normalize, opp, SIDES, get, mrc, type Side, type Fact } from "./normalize.ts";
 import { PREDICATES, dominantHemisphere, type Ctx, type Sign, type Params } from "./predicates.ts";
@@ -19,9 +19,9 @@ export const evidenceWeight = (exam: any, ptr: string): number => {
   if (ptr.startsWith("/motor/groups/") || ptr.startsWith("/cranial_nerves/XI/")) { const m = mrc(get(exam, ptr)); return m && !m.definite ? 0.5 : 1; }
   return ptr.startsWith("/mental_status/") && get(exam, ptr) === "mild" ? 0.5 : 1;
 };
-export const SCHEMA_VERSION = "0.4.1";
+export const SCHEMA_VERSION = "0.4.2";
 export const ENGINE_VERSION = "0.6.0";
-export const RULESET_VERSION = "0.9.0";
+export const RULESET_VERSION = "0.9.1";
 /** Coarse fallback (0.2.2): confidence cap when only coarse hypotheses exist, and fixed weight of a coarse hypothesis appended after specific ones. */
 export const COARSE_CAP = 0.5;
 export const COARSE_APPENDED = 0.05;
@@ -99,6 +99,16 @@ const cordSpan = (ctx: Ctx, dcSides: Side[], sttSides: Side[]): { from: string; 
   if (dc) return { from: dc, to: dc, sens: dc };
   const lt = pick(["light_touch"], ["L", "R"]);
   return lt ? { from: segShift(lt, -1), to: lt, sens: lt } : null;
+};
+
+/** Height-open cord span (0.9.0, NeuroQA Brown-Séquard): no sensory level, but legs affected and BOTH arms examined normal and
+ *  free of sensory change → somewhere T1–T12 (above the conus, below the cervical enlargement). Never claims a segment. */
+const F = (n: string, args: any): Cond => ({ fn: n, args } as Cond);
+const openCordSpan = (ctx: Ctx): { from: string; to: string; sens: string } | null => {
+  const armsOk = evalCond({ all: [{ not: F("weakIn", { side: "L", limb: "arm", definite: false }) }, { not: F("weakIn", { side: "R", limb: "arm", definite: false }) },
+    { not: F("sensIs", { side: "L", regions: ["C5", "C6", "C7", "C8", "T1"], is: "abnormal" }) }, { not: F("sensIs", { side: "R", regions: ["C5", "C6", "C7", "C8", "T1"], is: "abnormal" }) }] }, ctx).ok;
+  const legs = evalCond({ any: [F("weakIn", { side: "L", limb: "leg", definite: false }), F("weakIn", { side: "R", limb: "leg", definite: false }), F("sensIs", { side: "L", regions: ["L2", "L3", "L4", "L5", "S1"], is: "abnormal" }), F("sensIs", { side: "R", regions: ["L2", "L3", "L4", "L5", "S1"], is: "abnormal" })] }, ctx).ok;
+  return armsOk && legs ? { from: "T1", to: "T12", sens: "T12" } : null;
 };
 
 interface DiscHit { id: string; weight: number; label: string; findings: string[]; }
@@ -205,7 +215,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
       let span: Hyp["span"];
       if (typeof tpl.span === "object") span = { ...tpl.span };
       if (tpl.span === "root") span = { from: rule.root!, to: rule.root! };
-      if (tpl.span === "hemicord") span = cordSpan(ctx, [S!], [opp(S!)]) ?? undefined;
+      if (tpl.span === "hemicord") span = cordSpan(ctx, [S!], [opp(S!)]) ?? openCordSpan(ctx) ?? undefined;
       if (tpl.span === "transverse") span = cordSpan(ctx, ["L", "R"], ["L", "R"]) ?? undefined;
       if (tpl.span === "params" && typeof r.params.span_from === "string" && typeof r.params.span_to === "string") span = { from: r.params.span_from, to: r.params.span_to };
       if (tpl.span && !span) return null;
@@ -442,7 +452,10 @@ export const localize = (examIn: any, options: Options = {}): any => {
   if (horn.length) warn("HORNER_CAROTID_DISSECTION", {}, uniq(horn.flatMap((x) => x.cites)));
 
   // ---- suggested exams (h1 only; pointers not present in input)
-  const suggested: any[] = (top?.tpl.suggest ?? []).filter((x) => get(exam, x.pointer) === undefined).map((x) => ({ pointer: x.pointer, reason: x[locale] }));
+  const topS = top?.rule.forEach === "side" ? top.S : undefined;
+  const suggested: any[] = (top?.tpl.suggest ?? []).map((x) => ({ ...x, pointer: subSide(x.pointer, topS) }))
+    .filter((x) => (x.always || get(exam, x.pointer) === undefined) && (!x.with || kept.slice(1).some((k) => x.with!.includes(k.h.rule.id) && k.c >= 0.25)))
+    .map((x) => ({ pointer: x.pointer, reason: x[locale] }));
   // 0.4.1 DISCRIMINATE («evidencia adicional», discriminate.ts): uncertain result → unexamined findings that separate the
   // differential. Candidates are ONLY findings that the competing rules themselves reference (trigger, contradictions,
   // discriminators, suggest, root muscles/reflexes; never the mere «explains» list, never the catch-all), so a suggestion is
@@ -551,6 +564,8 @@ export const localize = (examIn: any, options: Options = {}): any => {
       structure: render(h.tpl.structure[locale], tplParams(h).label), weight: Math.exp((key(h) - kk) / TEMP) }));
     summary = ladder(lh, locale, Math.exp((NULL_KEY - kk) / TEMP));
     if (mf) summary.lesions = mf.members.length;
+    // 0.9.0: an approximate (low_confidence) leader never gets the «seguro» rung (NeuroQA: «seguro» 99 % for a leg monoparesis).
+    if (approxTop && status === "low_confidence") summary.confident = null;
     // 0.6.0: abstaining, but a characteristic pattern fixes system + side → say so (height open) instead of «no sé».
     if (status === "undetermined" && !mf) {
       const fr = top?.tpl.frame ? ladder(lh, locale, 0).ladder.find((x: any) => x.scope === "system_side") : null;
