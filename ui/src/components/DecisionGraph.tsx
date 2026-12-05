@@ -29,8 +29,10 @@ export function buildGraph(out: any, exam: any, l: Locale) {
     for (const p of s.supporting_findings ?? []) if (abn.includes(p)) edges.push({ from: `f:${p}`, to: `s:${s.id}`, kind: 'support' })
   }
   const mf = out.multifocal?.lesions as string[] | undefined
+  // The engine abstains: no hypothesis is the result, so none is drawn as the main one nor joined to the result node.
+  const abstains = !mf && (out.status === 'undetermined' || /^undetermined/.test(String(out.headline?.view ?? '')))
   for (const h of out.hypotheses ?? []) {
-    const main = mf ? mf.includes(h.id) : h.rank === 1
+    const main = mf ? mf.includes(h.id) : h.rank === 1 && !abstains
     nodes.push({ id: `h:${h.id}`, col: 2, label: hypothesisTitle(h, l), sub: `${structureName(h, l)} · ${pct(h.confidence)}`, tone: main ? 'hyp-main' : 'hyp' })
     const signSteps = new Set(h.reasoning_step_ids ?? [])
     for (const s of derive) if (signSteps.has(s.id) && nodes.some((n) => n.id === `s:${s.id}`)) edges.push({ from: `s:${s.id}`, to: `h:${h.id}`, kind: 'support' })
@@ -40,9 +42,9 @@ export function buildGraph(out: any, exam: any, l: Locale) {
       edges.push({ from: `f:${p}`, to: `h:${h.id}`, kind: 'against' })
     }
   }
-  const resLabel = mf ? ux('graph.res.multi', l).replace('{n}', String(mf.length)) : out.status === 'low_confidence' ? ux('graph.res.low', l) : ux('graph.res.main', l)
+  const resLabel = mf ? ux('graph.res.multi', l).replace('{n}', String(mf.length)) : abstains ? ux('graph.res.undetermined', l) : out.status === 'low_confidence' ? ux('graph.res.low', l) : ux('graph.res.main', l)
   nodes.push({ id: 'r', col: 3, label: resLabel, sub: mf ? pct(out.multifocal.confidence) : out.summary?.confident ? `${out.summary.confident.label} · ${pct(out.summary.confident.probability)}` : undefined, tone: 'res' })
-  for (const h of out.hypotheses ?? []) if (mf ? mf.includes(h.id) : h.rank === 1) edges.push({ from: `h:${h.id}`, to: 'r', kind: 'support' })
+  for (const h of out.hypotheses ?? []) if (mf ? mf.includes(h.id) : h.rank === 1 && !abstains) edges.push({ from: `h:${h.id}`, to: 'r', kind: 'support' })
   return { nodes, edges }
 }
 

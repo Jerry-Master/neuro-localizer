@@ -1,8 +1,9 @@
 // Field catalog for exam schema 0.3.0 (algo/schema/exam.schema.json).
 // Every leaf the schema accepts is reachable from here; test/catalog.test.ts checks it against the schema.
-import type { Compound, Field, Group, Section, Txt, Value } from './types'
+import type { Compound, Field, Group, Preset, Section, Txt, Value } from './types'
 import { SEVERITY, SEVERITY_LABELS, t } from './values'
 import schema from '../../../algo/schema/exam.schema.json'
+import { MEDBOT_ENTRIES } from './medbot-lexicon'
 
 /** Taken from the contract itself so a schema bump does not need a code change here. */
 export const SCHEMA_VERSION: string = (schema as any).properties.schema_version.const
@@ -138,13 +139,136 @@ const hasVFDeficit = (get: (p: string) => Value | undefined) => {
   const p = get('/cranial_nerves/II/visual_fields/pattern'); return p !== undefined && p !== 'full'
 }
 
+// ---------- one-word patterns («síndromes») ----------
+// Single list (VII presets included): each one proposes several items «Sin confirmar» for the chosen side; the doctor
+// confirms or removes each item. Only findings that define the pattern: nothing else is inferred (VP / MedBot).
+const UL = (v: string) => Object.fromEntries(UPPER_DEFAULT.map((m) => [`/motor/groups/${m}/{S}`, v]))
+const LL = (v: string) => Object.fromEntries(LOWER_DEFAULT.map((m) => [`/motor/groups/${m}/{S}`, v]))
+const BASE_SYNDROMES: Preset[] = [
+  { id: 'central', group: 'cn.VII', sides: 'lrb', label: t('Central', 'Central'), terms: ['parálisis facial central', 'paresia facial central', 'PFC', 'facial central'],
+    help: t('Tercio inferior débil; frente y cierre ocular normales (lesión del lado opuesto)', 'Lower face weak; forehead and eye closure normal (opposite-side lesion)'),
+    values: { '/cranial_nerves/VII/lower_face/{S}': 'weak', '/cranial_nerves/VII/forehead/{S}': 'normal', '/cranial_nerves/VII/eye_closure/{S}': 'normal' } },
+  { id: 'peripheral', group: 'cn.VII', sides: 'lrb', label: t('Periférica', 'Peripheral'), terms: ['parálisis facial periférica', 'paresia facial periférica', 'PFP', 'facial periférica', 'Bell'],
+    help: t('Frente y tercio inferior débiles (el cierre ocular se deja como está)', 'Forehead and lower face weak (eye closure left as is)'),
+    values: { '/cranial_nerves/VII/lower_face/{S}': 'weak', '/cranial_nerves/VII/forehead/{S}': 'weak' } },
+  { id: 'complete', group: 'cn.VII', sides: 'lrb', label: t('Completa', 'Complete'), terms: ['parálisis facial completa'],
+    help: t('Frente, cierre ocular y tercio inferior débiles', 'Forehead, eye closure and lower face weak'),
+    values: { '/cranial_nerves/VII/lower_face/{S}': 'weak', '/cranial_nerves/VII/forehead/{S}': 'weak', '/cranial_nerves/VII/eye_closure/{S}': 'weak' } },
+  { id: 'neglect', sides: 'lr', label: t('Heminegligencia', 'Hemineglect'), terms: ['negligencia', 'hemiinatención', 'heminegligencia espacial', 'neglect'],
+    help: t('Negligencia del hemiespacio elegido (la extinción, la anosognosia y la desviación de la mirada se marcan aparte si las exploras)', 'Neglect of the chosen hemispace (extinction, anosognosia and gaze deviation are marked separately if examined)'),
+    values: { '/mental_status/neglect/side': '{S}' } },
+  { id: 'hemiparesis', sides: 'lr', label: t('Hemiparesia', 'Hemiparesis'), terms: ['HMP', 'hemiparesia', 'paresia hemicorporal'],
+    help: t('Lado del déficit (contralateral a la lesión): MRC 4 en brazo y pierna, a confirmar o corregir. Sin plantar ni tono.', 'Side of the deficit (opposite the lesion): MRC 4 in arm and leg, to confirm or correct. No plantar or tone.'),
+    grades: ['4', '3', '2', '1', '0'], ask: t('Hemiparesia', 'Hemiparesis'),
+    phrases: ['hemiparesi\\w*', 'hemiplejia', 'debilidad (?:del|en el|de) brazo y (?:de )?(?:la )?pierna', '(?:el )?brazo y (?:la )?pierna(?: izquierd\\w+| derech\\w+)? (?:esta |estan )?(?:flojos?|debiles|sin fuerza|paralizad\\w+)', '(?:la )?mitad del cuerpo (?:floja|flojo|sin fuerza|debil)', 'flojera del lado', 'debilidad de medio cuerpo', 'paresia faciobraquiocrural', 'no mueve el brazo y la pierna'],
+    values: { ...UL('{G}'), ...LL('{G}') } },
+  { id: 'pyramidal', sides: 'lrb', label: t('Síndrome piramidal', 'Pyramidal syndrome'), terms: ['Sd. piramidal', 'sd piramidal', 'piramidalismo', 'signos piramidales', 'neurona motora superior'],
+    help: t('Plantar extensor y ROT vivos (3+) en el lado elegido; Hoffmann, clonus y tono se marcan aparte', 'Extensor plantar and brisk reflexes (3+) on the chosen side; Hoffmann, clonus and tone are marked separately'),
+    phrases: ['sindrome piramidal', 'sd\\.?\\s*piramidal', 'signos piramidales', 'piramidalismo'], ask: t('Síndrome piramidal', 'Pyramidal syndrome'),
+    values: { '/reflexes/plantar/{S}/response': 'extensor', ...Object.fromEntries(DTRS.filter((d) => !d.more).map((d) => [`/reflexes/deep_tendon/${d.id}/{S}`, '3+'])) } },
+
+  { id: 'broca', label: t('Afasia de Broca', 'Broca aphasia'), terms: ['afasia motora', 'afasia no fluente', 'afasia de expresión'],
+    help: t('No fluente, comprensión conservada y repetición alterada (la denominación se marca aparte)', 'Nonfluent, comprehension intact, repetition impaired (naming marked separately)'),
+    phrases: ['afasia (?:no fluente|de expresion)', '(?<!afasia de )\\bbroca\\b'], ask: t('Afasia de Broca', 'Broca aphasia'),
+    values: { '/mental_status/language/fluency': 'nonfluent', '/mental_status/language/comprehension': 'intact', '/mental_status/language/repetition': 'impaired', '/mental_status/language/aphasia_type': 'broca' } },
+  { id: 'wernicke', label: t('Afasia de Wernicke', 'Wernicke aphasia'), terms: ['afasia sensitiva', 'afasia fluente', 'afasia de comprensión'],
+    help: t('Fluente, con comprensión y repetición alteradas (la denominación se marca aparte)', 'Fluent, with impaired comprehension and repetition (naming marked separately)'),
+    phrases: ['jergafasia', 'afasia (?:fluente|de comprension)'], ask: t('Afasia de Wernicke', 'Wernicke aphasia'),
+    values: { '/mental_status/language/fluency': 'fluent', '/mental_status/language/comprehension': 'impaired', '/mental_status/language/repetition': 'impaired', '/mental_status/language/aphasia_type': 'wernicke' } },
+  { id: 'cerebellar', sides: 'lrb', label: t('Síndrome cerebeloso', 'Cerebellar syndrome'), terms: ['Sd. cerebeloso', 'sd cerebeloso', 'ataxia cerebelosa', 'hemiataxia'],
+    phrases: ['sindrome cerebeloso', 'sd\\.?\\s*cerebeloso', 'cerebellar syndrome', 'hemiataxia'], ask: t('Síndrome cerebeloso', 'Cerebellar syndrome'),
+    help: t('Dismetría, talón-rodilla atáxico y disdiadococinesia en el lado elegido', 'Dysmetria, ataxic heel-shin and dysdiadochokinesia on the chosen side'),
+    values: { '/coordination/finger_nose/{S}': 'dysmetria', '/coordination/heel_shin/{S}': 'ataxic', '/coordination/rapid_alternating/{S}': 'dysdiadochokinesia' } },
+  { id: 'meningeal', label: t('Síndrome meníngeo', 'Meningeal syndrome'), terms: ['Sd. meníngeo', 'sd meningeo', 'meningismo', 'irritación meníngea'],
+    phrases: ['sindrome meningeo', 'sd\\.?\\s*meningeo', 'meningismo', 'irritacion meningea', 'signos meningeos'],
+    help: t('Rigidez de nuca, Kernig y Brudzinski presentes', 'Neck stiffness, Kernig and Brudzinski present'),
+    values: { '/meningeal/nuchal_rigidity': 'present', '/meningeal/kernig': 'present', '/meningeal/brudzinski': 'present' } },
+  { id: 'hemihypesthesia', sides: 'lr', label: t('Hemihipoestesia', 'Hemisensory loss'), terms: ['hemihipoestesia', 'hipoestesia hemicorporal', 'hemianestesia', 'déficit sensitivo hemicorporal'],
+    help: t('Patrón hemicorporal hipoestésico del lado elegido; elige después las modalidades', 'Hemibody hypoesthesia on the chosen side; then choose the modalities'),
+    values: { '/sensory/patterns/hemibody/side': '{S}', '/sensory/patterns/hemibody/value': 'hypo' } },
+  // --- Eponyms and named syndromes. Proposals «sin confirmar»: only the DEFINING signs, none invented. Pending MedBot: docs/medbot-batch-03.md. ---
+  { id: 'wallenberg', sides: 'lr', label: t('Síndrome de Wallenberg', 'Wallenberg syndrome'), terms: ['Wallenberg', 'síndrome bulbar lateral', 'síndrome medular lateral', 'infarto bulbar lateral'],
+    phrases: ['wallenberg', 'sindrome (?:bulbar|medular) lateral', 'infarto (?:bulbar|medular) lateral'], ask: t('Wallenberg', 'Wallenberg'),
+    help: t('Lado de la lesión: disfagia, Horner (ptosis parcial y miosis) y dismetría del mismo lado; hipoestesia al dolor y la temperatura del cuerpo del lado contrario', 'Lesion side: dysphagia, Horner (partial ptosis and miosis) and dysmetria on the same side; pain and temperature loss on the opposite body side'),
+    values: {
+      '/cranial_nerves/IX_X/dysphagia': 'present', '/cranial_nerves/eyelids/ptosis/{S}': 'partial', '/cranial_nerves/pupils/size/{S}': 'miotic',
+      '/coordination/finger_nose/{S}': 'dysmetria', '/coordination/heel_shin/{S}': 'ataxic',
+      '/sensory/patterns/hemibody/side': '{O}', '/sensory/patterns/hemibody/modalities': ['pain_temp'], '/sensory/patterns/hemibody/value': 'hypo',
+    } },
+  { id: 'brown_sequard', sides: 'lr', label: t('Síndrome de Brown-Séquard', 'Brown-Séquard syndrome'), terms: ['Brown-Séquard', 'Brown Sequard', 'hemisección medular'],
+    phrases: ['brown[ -]?sequard', 'hemiseccion (?:medular|de la medula)'], ask: t('Brown-Séquard', 'Brown-Séquard'),
+    help: t('Lado de la lesión: pierna con MRC 4 y plantar extensor del mismo lado. La sensibilidad (dolor y temperatura del lado contrario; vibración y posición del mismo lado) se marca aparte', 'Lesion side: leg MRC 4 and extensor plantar on the same side. Sensation (pain and temperature opposite; vibration and position same side) is marked separately'),
+    grades: ['4', '3', '2', '1', '0'], values: { ...LL('{G}'), '/reflexes/plantar/{S}/response': 'extensor' } },
+  { id: 'horner', sides: 'lr', label: t('Síndrome de Horner', 'Horner syndrome'), terms: ['Horner', 'ptosis y miosis'],
+    phrases: ['sindrome de horner', 'horner syndrome', '\\bhorner\\b', 'ptosis y (?:pupila (?:pequena|miotica|contraida|puntiforme)|miosis)', '(?:pupila (?:pequena|miotica|contraida|puntiforme)|miosis) y ptosis'], ask: t('Horner', 'Horner'),
+    help: t('Ptosis parcial y miosis del lado elegido (la anhidrosis no se registra)', 'Partial ptosis and miosis on the chosen side (anhidrosis is not recorded)'),
+    values: { '/cranial_nerves/eyelids/ptosis/{S}': 'partial', '/cranial_nerves/pupils/size/{S}': 'miotic' } },
+  { id: 'carpal_tunnel', sides: 'lr', label: t('Síndrome del túnel carpiano', 'Carpal tunnel syndrome'), terms: ['túnel carpiano', 'STC', 'neuropatía del mediano', 'Phalen'],
+    phrases: ['(?:sindrome del )?tunel carpiano', '\\bstc\\b', 'neuropatia del (?:nervio )?mediano'], ask: t('Túnel carpiano', 'Carpal tunnel'),
+    help: t('Parestesias en el territorio del mediano del lado elegido; añade fuerza o sensibilidad si las exploras', 'Paresthesia in the median nerve territory on the chosen side; add strength or sensation if examined'),
+    values: { '/sensory/positive/n.median/{S}': 'paresthesia' } },
+  { id: 'wrist_drop', sides: 'lr', label: t('Mano caída (nervio radial)', 'Wrist drop (radial nerve)'), terms: ['mano caída', 'neuropatía radial', 'parálisis radial', 'wrist drop', 'mano péndula'],
+    phrases: ['mano caida', 'caida de la mano', 'muneca caida', '(?:no|ni) (?:puede |consigue )?(?:levantar|extender|subir) la muneca', '(?:no|ni) (?:puede |consigue )?(?:estirar|extender) los dedos', 'neuropatia radial', 'paralisis radial'], ask: t('Mano caída', 'Wrist drop'),
+    help: t('Extensión de muñeca y de dedos débil en el lado elegido (MRC 3 a confirmar o corregir)', 'Wrist and finger extension weak on the chosen side (MRC 3 to confirm or correct)'),
+    grades: ['3', '2', '1', '0'], values: { '/motor/groups/wrist_extension/{S}': '{G}', '/motor/groups/finger_extension/{S}': '{G}' } },
+  // --- Colloquial phrasing: single findings, dictation only ---
+  { id: 'q_neglect', hidden: true, sides: 'lr', label: t('Negligencia (coloquial)', 'Neglect (colloquial)'), ask: t('Negligencia', 'Neglect'),
+    phrases: ['no (?:hace|hacen) caso a(?:l| lo de la| la)? (?:lado |mitad |parte )?(?:izquierd\\w+|derech\\w+|lado|mitad)', 'no (?:atiende|presta atencion|mira) a(?:l| lo de la| la)? (?:ese |este )?(?:lado|mitad|parte|izquierd\\w+|derech\\w+)',
+      'ignora (?:todo )?(?:lo (?:de|del) (?:la |el )?|el |la )?(?:lado |mitad )?(?:izquierd\\w+|derech\\w+)', 'le cuesta ver (?:las cosas|lo) (?:de|del) (?:la |el )?(?:lado )?(?:izquierd\\w+|derech\\w+)',
+      'no (?:come|ve|lee) lo (?:del|de la) (?:lado |mitad )?(?:izquierd\\w+|derech\\w+)',
+      'hemiinatencion (?:izquierd\\w+|derech\\w+)', 'ignora el hemiespacio (?:izquierd\\w+|derech\\w+)', 'no atiende a estimulos del lado (?:izquierd\\w+|derech\\w+)', 'negligencia visuoespacial (?:izquierd\\w+|derech\\w+)'],
+    values: { '/mental_status/neglect/side': '{S}' } },
+  { id: 'q_anosognosia', hidden: true, label: t('Anosognosia (coloquial)', 'Anosognosia (colloquial)'),
+    phrases: ['anosognosia', 'no se da cuenta de (?:que )?(?:le pasa|su (?:enfermedad|deficit|problema))(?: algo)?', 'no (?:reconoce|es consciente de) (?:su|que tiene) (?:enfermedad|deficit|problema|debilidad|paralisis)'],
+    values: { '/mental_status/cortical_signs/anosognosia': 'present' } },
+  { id: 'q_dysphagia', hidden: true, label: t('Disfagia (coloquial)', 'Dysphagia (colloquial)'),
+    phrases: ['le cuesta tragar', 'dificultad (?:para|al) tragar', 'se atraganta\\w*', 'se ahoga al (?:comer|beber|tragar)', 'atragantamiento'],
+    values: { '/cranial_nerves/IX_X/dysphagia': 'present' } },
+  { id: 'q_facial_central', hidden: true, sides: 'lr', label: t('Facial central (coloquial)', 'Central facial (colloquial)'), ask: t('Cara caída con frente respetada', 'Drooping face, forehead spared'),
+    // «caída» = the weak side is the dropped one; «torcida / desviada» = the mouth is pulled toward the healthy side.
+    phrases: ['(?:boca|comisura(?: bucal)?|cara|hemicara|rostro) (?:caida|asimetrica)', '(?:boca|comisura(?: bucal)?|cara|hemicara|rostro) (?:torcida|desviada)'], flip: ['(?:boca|comisura(?: bucal)?|cara|hemicara|rostro) (?:torcida|desviada)'],
+    needs: ['frente (?:bien|normal|conservada|respetada|preservada)', '(?:puede|logra|consigue) (?:arrugar|mover|levantar) (?:bien )?la frente', 'arruga (?:bien )?la frente', '(?:respeta|conserva|respetando) la frente'],
+    values: { '/cranial_nerves/VII/lower_face/{S}': 'weak', '/cranial_nerves/VII/forehead/{S}': 'normal' } },
+  { id: 'q_ptosis', hidden: true, sides: 'lr', label: t('Párpado caído (coloquial)', 'Drooping eyelid (colloquial)'), ask: t('Párpado caído', 'Drooping eyelid'), grades: ['partial', 'complete'],
+    phrases: ['parpados? caid[oa]s?(?: de un lado)?'], values: { '/cranial_nerves/eyelids/ptosis/{S}': '{G}' } },
+  { id: 'q_lateropulsion', hidden: true, sides: 'lr', label: t('Lateropulsión (coloquial)', 'Lateropulsion (colloquial)'), ask: t('Se tambalea hacia un lado', 'Sways to one side'),
+    phrases: ['se (?:tambalea|inclina|cae|desvia) (?:hacia|a) (?:la )?(?:izquierd\\w+|derech\\w+)'], values: { '/gait/lateropulsion': '{S}' } },
+  { id: 'q_limb_ataxia', hidden: true, sides: 'lr', label: t('Ataxia de miembros (coloquial)', 'Limb ataxia (colloquial)'), ask: t('Ataxia', 'Ataxia'),
+    phrases: ['ataxia (?:izquierd\\w+|derech\\w+)', 'hemiataxia'], values: { '/coordination/finger_nose/{S}': 'dysmetria', '/coordination/heel_shin/{S}': 'ataxic' } },
+  { id: 'q_arm_incoord', hidden: true, sides: 'lr', label: t('Descoordinación del brazo (coloquial)', 'Arm incoordination (colloquial)'), ask: t('Descoordinación del brazo', 'Arm incoordination'),
+    phrases: ['(?:descoordinacion|torpeza) (?:en|de|del) (?:el )?brazo'], values: { '/coordination/finger_nose/{S}': 'dysmetria' } },
+  { id: 'q_hemibody', hidden: true, sides: 'lr', label: t('Pérdida térmica y dolorosa hemicorporal (coloquial)', 'Hemibody pain and temperature loss (colloquial)'), ask: t('Pérdida de dolor y temperatura en medio cuerpo', 'Pain and temperature loss in half the body'),
+    phrases: ['(?:no (?:siente|nota)|pierde|perdida de|sin sensibilidad (?:a|al))(?: (?:el|la|lo|al))? (?:dolor|pinchazo|temperatura|frio|calor|caliente)(?: (?:y|ni|o)(?: (?:el|la|lo))? (?:dolor|pinchazo|temperatura|frio|calor|caliente))*(?: (?:en|de|del|por))?(?: (?:el|la))? (?:lado|mitad|hemicuerpo|cuerpo)(?: izquierd\\w+| derech\\w+)?(?: del cuerpo)?(?! de la cara)'],
+    values: { '/sensory/patterns/hemibody/side': '{S}', '/sensory/patterns/hemibody/modalities': ['pain_temp'], '/sensory/patterns/hemibody/value': 'hypo' } },
+  { id: 'q_crossed', hidden: true, sides: 'lr', label: t('Sensibilidad cruzada (coloquial)', 'Crossed sensory loss (colloquial)'), ask: t('Cara de un lado y cuerpo del otro: ¿qué lado del cuerpo?', 'Face on one side, body on the other: which body side?'),
+    phrases: ['(?:se le duerme|adormecimiento de|hormigueo en|pierde sensibilidad en|no siente) la cara de un lado y (?:el )?cuerpo del otro', 'cara de un lado y (?:el )?cuerpo (?:del otro|contrario|opuesto)'],
+    values: { '/sensory/patterns/crossed/side': '{S}', '/sensory/patterns/crossed/includes_face': true, '/sensory/patterns/crossed/value': 'hypo' } },
+  { id: 'q_level_navel', hidden: true, label: t('Nivel sensitivo en el ombligo (coloquial)', 'Sensory level at the navel (colloquial)'), ask: t('Nivel sensitivo del ombligo hacia abajo: ¿T10 en ambos lados?', 'Sensory level from the navel down: T10 on both sides?'),
+    phrases: ['(?:no (?:siente|nota)|sin sensibilidad)[^.;]{0,40}?desde (?:el )?ombligo(?: hacia abajo)?'], grades: ['T10'],
+    values: { '/sensory/level/pain_temp/R': '{G}', '/sensory/level/pain_temp/L': '{G}' } },
+  { id: 'q_median_paresthesia', hidden: true, sides: 'lr', label: t('Hormigueo del mediano (coloquial)', 'Median paresthesia (colloquial)'), ask: t('Hormigueo en pulgar, índice y medio', 'Tingling in thumb, index and middle finger'),
+    phrases: ['(?:hormigueo|parestesias?|adormecimiento|se le duermen?) (?:en|de) (?:los dedos )?(?:el |la )?(?:pulgar|indice|medio)(?:(?:,| y| e) (?:el |la )?(?:pulgar|indice|medio|anular))*(?: de la mano)?(?: por (?:la|las) noches?| nocturn\\w+)?'],
+    values: { '/sensory/positive/n.median/{S}': 'paresthesia' } },
+  { id: 'q_dorsum_hand', hidden: true, sides: 'lr', label: t('Dorso de la mano sin sensibilidad (coloquial)', 'Numb dorsum of the hand (colloquial)'), ask: t('Dorso de la mano sin sensibilidad', 'Numb dorsum of the hand'),
+    phrases: ['no (?:siente|nota) (?:el )?dorso de la mano'], values: { '/sensory/regions/light_touch/n.radial_superficial/{S}': 'anesthesia' } },
+  { id: 'q_tingling', hidden: true, label: t('Hormigueo sin territorio (coloquial)', 'Tingling without territory (colloquial)'), ask: t('Hormigueo: indica en el formulario el territorio (dermatoma o nervio), el lado y cuándo aparece', 'Tingling: give the territory (dermatome or nerve), the side and timing in the form'),
+    phrases: ['(?:hormigueos?|parestesias?|se le duermen?|adormecimiento)(?: (?:en|de))?(?: (?:los|las|el|la))? (?:dedos|mano|manos|brazo|pierna|pie|pies|cara)(?: de(?: la| el)? (?:mano|pie|brazo|pierna))?(?: por (?:la|las) noches?| nocturn\\w+)?'], values: {} },
+  { id: 'q_limb_sensory', hidden: true, label: t('Pérdida sensitiva de un miembro (coloquial)', 'Limb sensory loss (colloquial)'), ask: t('Pérdida de sensibilidad en un miembro: indica en el formulario modalidad, territorio y lado', 'Sensory loss in a limb: give modality, territory and side in the form'),
+    phrases: ['(?:no (?:siente|nota)|pierde|perdida de|sin sensibilidad (?:a|al))[^,.;]{0,30}?(?:dolor|pinchazo|temperatura|frio|calor|vibracion|tacto|posicion)[^,.;]{0,30}?(?:pierna|brazo|mano|pie|muslo|antebrazo)\\w*(?: (?:derech|izquierd)\\w+)?'], values: {} },
+  { id: 'q_leg_weak', hidden: true, sides: 'lr', label: t('Pierna sin fuerza (coloquial)', 'Weak leg (colloquial)'), ask: t('Pierna sin fuerza', 'Weak leg'), grades: ['4', '3', '2', '1', '0'],
+    phrases: ['pierna(?: izquierd\\w+| derech\\w+)? (?:sin fuerza|floja|debil)', '(?:la otra|esa|una)(?: pierna)? no la mueve'], values: { ...LL('{G}') } },
+]
+/** Hook for MedBot's lexicon (docs/medbot-batch-03.md, not delivered yet): entries added here become dictation phrases and, unless `hidden`, search results. */
+export const MEDBOT_LEXICON: Preset[] = MEDBOT_ENTRIES
+export const SYNDROMES: Preset[] = [...BASE_SYNDROMES, ...MEDBOT_LEXICON]
+
 // ---------- sections ----------
 const mental: Section = {
   id: 'mental', title: t('Estado mental, lenguaje y habla', 'Mental status, language and speech'),
   shortcut: t('Todo normal en este apartado', 'All normal in this section'),
   groups: [
     {
-      id: 'mental.main', fields: [
+      id: 'mental.main', title: t('Consciencia, orientación y lenguaje', 'Consciousness, orientation and language'), fields: [
         f('/mental_status/consciousness', t('Nivel de consciencia', 'Level of consciousness'), 'seg', ['alert', 'drowsy', 'stupor', 'coma'], { normal: 'alert', severe: ['stupor', 'coma'] }),
         f('/mental_status/orientation/person', t('Orientación en persona', 'Oriented to person'), 'seg', ORIENTED, { normal: 'oriented' }),
         f('/mental_status/orientation/place', t('Orientación en lugar', 'Oriented to place'), 'seg', ORIENTED, { normal: 'oriented' }),
@@ -167,7 +291,7 @@ const mental: Section = {
       ],
     },
     {
-      id: 'mental.more', more: true, fields: [
+      id: 'mental.more', title: t('Glasgow, negligencia y signos corticales', 'Glasgow, neglect and cortical signs'), more: true, fields: [
         f('/mental_status/gcs', t('Glasgow', 'Glasgow Coma Scale'), 'number', undefined, { min: 3, max: 15, normal: 15 }),
         f('/mental_status/orientation/situation', t('Orientación en situación', 'Oriented to situation'), 'seg', ORIENTED, { normal: 'oriented' }),
         f('/mental_status/orientation/count', t('Esferas orientadas (0–4)', 'Orientation count (0–4)'), 'number', undefined, { min: 0, max: 4, neutral: [0, 1, 2, 3, 4] }),
@@ -360,14 +484,7 @@ const cranial: Section = {
     },
     {
       id: 'cn.VII', title: t('VII · Paresia facial', 'VII · Facial palsy'),
-      presets: [
-        { id: 'central', label: t('Central', 'Central'), help: t('Tercio inferior débil; frente y cierre ocular normales (lesión del lado opuesto)', 'Lower face weak; forehead and eye closure normal (opposite-side lesion)'),
-          values: { '/cranial_nerves/VII/lower_face/{S}': 'weak', '/cranial_nerves/VII/forehead/{S}': 'normal', '/cranial_nerves/VII/eye_closure/{S}': 'normal' } },
-        { id: 'peripheral', label: t('Periférica', 'Peripheral'), help: t('Frente y tercio inferior débiles (el cierre ocular se deja como está)', 'Forehead and lower face weak (eye closure left as is)'),
-          values: { '/cranial_nerves/VII/lower_face/{S}': 'weak', '/cranial_nerves/VII/forehead/{S}': 'weak' } },
-        { id: 'complete', label: t('Completa', 'Complete'), help: t('Frente, cierre ocular y tercio inferior débiles', 'Forehead, eye closure and lower face weak'),
-          values: { '/cranial_nerves/VII/lower_face/{S}': 'weak', '/cranial_nerves/VII/forehead/{S}': 'weak', '/cranial_nerves/VII/eye_closure/{S}': 'weak' } },
-      ],
+      presets: SYNDROMES.filter((x) => x.group === 'cn.VII'),
       fields: [
         f('/cranial_nerves/VII/forehead/{S}', t('Frente', 'Forehead'), 'seg', NWEAK, { normal: 'normal' }),
         f('/cranial_nerves/VII/eye_closure/{S}', t('Cierre ocular', 'Eye closure'), 'seg', NWEAK, { normal: 'normal' }),
@@ -397,7 +514,7 @@ const cranial: Section = {
       ],
     },
     {
-      id: 'cn.more', more: true, fields: [
+      id: 'cn.more', title: t('Otros hallazgos de pares craneales', 'Other cranial nerve findings'), more: true, fields: [
         f('/cranial_nerves/pupils/size_mm/{S}', t('Diámetro pupilar', 'Pupil diameter'), 'number', undefined, { min: 1, max: 9, step: 0.5, unit: t('mm', 'mm'), neutral: [] }),
         f('/cranial_nerves/pupils/anisocoria_mm', t('Anisocoria', 'Anisocoria'), 'number', undefined, { min: 0, max: 8, step: 0.5, unit: t('mm', 'mm'), normal: 0 }),
         f('/cranial_nerves/pupils/anisocoria_greater_in', t('Anisocoria mayor con', 'Anisocoria greater in'), 'seg', ['none', 'light', 'dark'],
@@ -577,7 +694,7 @@ const coordination: Section = {
   shortcut: t('Todo normal en este apartado', 'All normal in this section'),
   groups: [
     {
-      id: 'coord.main', fields: [
+      id: 'coord.main', title: t('Pruebas de coordinación', 'Coordination tests'), fields: [
         f('/coordination/finger_nose/{S}', t('Dedo-nariz', 'Finger-nose'), 'seg', ['normal', 'dysmetria', 'intention_tremor', 'limited_by_weakness'],
           { normal: 'normal', neutral: ['limited_by_weakness'], optLabels: { dysmetria: t('Dismetría', 'Dysmetria'), intention_tremor: t('Temblor intencional', 'Intention tremor'), limited_by_weakness: t('No valorable por paresia', 'Limited by weakness') } }),
         f('/coordination/heel_shin/{S}', t('Talón-rodilla', 'Heel-shin'), 'seg', ['normal', 'ataxic', 'limited_by_weakness'],
@@ -587,7 +704,7 @@ const coordination: Section = {
         presence('/coordination/truncal_ataxia', t('Ataxia troncal', 'Truncal ataxia')),
       ],
     },
-    { id: 'coord.more', more: true, fields: [f('/coordination/rebound/{S}', t('Rebote', 'Rebound'), 'seg', ['normal', 'impaired'], { normal: 'normal', optLabels: { impaired: t('Alterado', 'Impaired') } })] },
+    { id: 'coord.more', title: t('Rebote', 'Rebound'), more: true, fields: [f('/coordination/rebound/{S}', t('Rebote', 'Rebound'), 'seg', ['normal', 'impaired'], { normal: 'normal', optLabels: { impaired: t('Alterado', 'Impaired') } })] },
   ],
 }
 
@@ -602,7 +719,7 @@ const gait: Section = {
   shortcut: t('Todo normal en este apartado', 'All normal in this section'),
   groups: [
     {
-      id: 'gait.main', fields: [
+      id: 'gait.main', title: t('Marcha y Romberg', 'Gait and Romberg'), fields: [
         f('/gait/pattern', t('Patrón de marcha', 'Gait pattern'), 'select', Object.keys(gaitPatterns), { normal: 'normal', severe: ['unable'], neutral: ['other'], optLabels: gaitPatterns }),
         f('/gait/tandem', t('Marcha en tándem', 'Tandem gait'), 'seg', WALK, { normal: 'normal', optLabels: { impaired: t('Alterada', 'Impaired'), unable: t('Imposible', 'Unable') } }),
         f('/gait/heel_walk/{S}', t('Marcha de talones', 'Heel walking'), 'seg', WALK, { normal: 'normal', optLabels: { impaired: t('Alterada', 'Impaired'), unable: t('Imposible', 'Unable') } }),
@@ -612,7 +729,7 @@ const gait: Section = {
       ],
     },
     {
-      id: 'gait.more', more: true, fields: [
+      id: 'gait.more', title: t('Detalle del Romberg', 'Romberg details'), more: true, fields: [
         f('/gait/romberg/fall_direction', t('Romberg: dirección de la caída', 'Romberg: fall direction'), 'seg', ['L', 'R', 'forward', 'backward'],
           { requires: 'result', neutral: ['L', 'R', 'forward', 'backward'], optLabels: { L: t('Hacia I', 'Left'), R: t('Hacia D', 'Right'), forward: t('Adelante', 'Forward'), backward: t('Atrás', 'Backward') } }),
         f('/gait/romberg/unsteady_eyes_open', t('Romberg: inestable con ojos abiertos', 'Romberg: unsteady with eyes open'), 'bool', undefined, { requires: 'result', neutral: [true, false] }),

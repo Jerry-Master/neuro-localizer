@@ -22,15 +22,15 @@ const pct = (h: any) => Math.round((h?.confidence ?? 0) * 100)
 const pctText = (h: any) => (pct(h) < 1 ? '<1' : String(pct(h)))
 
 /** Headline, location and the lettered evidence sentence. */
-export function CotaHead({ h, out }: { h: any; out: any }) {
+export function CotaHead({ h, out, label }: { h: any; out: any; label?: string }) {
   const { l } = useT()
   const terr = territoryName(h, l)
   const pro = evidenceOf(h, l).slice(0, 4)
   return (
     <>
       <div className="nl-result-head">
-        <h2 id="res-title" className="nl-result-title">{hypothesisTitle(h, l)}</h2>
-        <p className="nl-result-loc">{structureName(h, l)}{terr ? ` · ${terr}` : ''}</p>
+        <h2 id="res-title" className="nl-result-title">{label ?? hypothesisTitle(h, l)}</h2>
+        <p className="nl-result-loc">{structureName(h, l)}{terr ? ` · ${terr}` : ''}{label ? ` · ${pctText(h)} %` : ''}</p>
       </div>
       {pro.length > 0 && (
         <p className="nl-evsent">

@@ -241,7 +241,42 @@ export function notices(out: any, l: Locale): string[] {
   })
 }
 
+/**
+ * What the head of the result may claim, by engine state, so a located title never sits above «No puedo localizar con seguridad»:
+ *  localized: a title with a place; approximate: the same, flagged «baja confianza»; undetermined: no title, only the closest candidates;
+ *  none: nothing to locate (insufficient_data or no hypotheses).
+ */
+export type Headline = 'localized' | 'approximate' | 'undetermined' | 'undetermined_height' | 'multifocal' | 'none'
+/** Engine headline (localization 0.4.1): {view, label}. Optional: older outputs have none, then the state is derived from `status`. */
+const ENGINE_VIEWS: Record<string, Headline> = { insufficient: 'none', undetermined: 'undetermined', undetermined_height: 'undetermined_height', approximate: 'approximate', localized: 'localized', multifocal: 'multifocal' }
+export function engineHeadline(out: any): { view: Headline; label?: string } | undefined {
+  const v = ENGINE_VIEWS[String(out?.headline?.view ?? '')]
+  return v ? { view: v, label: typeof out.headline.label === 'string' ? out.headline.label : undefined } : undefined
+}
+/** Title text for the head: the engine's own label when it sends one (never rebuilt from the structure), else undefined. */
+/**
+ * Title for the head by engine view. `label` is already written in the language of the exam (meta.locale), never translated here
+ * (a language change re-runs localize()). Only located views get a title from it; an abstention keeps its fixed sentence and
+ * never names a structure (undetermined_height: the label is the system + side frame, shown below the title).
+ */
+export function headlineTitle(out: any, view: Headline, ux: (k: 'headline.approx' | 'headline.multi', p?: Record<string, number>) => string): string | undefined {
+  const lab = out?.headline?.label
+  if (typeof lab !== 'string' || !lab.trim()) return undefined
+  if (view === 'localized') return lab
+  if (view === 'approximate') return ux('headline.approx') + lab
+  if (view === 'multifocal') return ux('headline.multi', { n: out?.multifocal?.lesions?.length ?? lab.split(' + ').length }) + lab
+  return undefined
+}
+/** «Explora esto»: suggested_exams with code DISCRIMINATE (pointer, if_normal, if_abnormal), as the engine orders them. */
+export interface Discriminate { pointer: string; ifNormal?: string; ifAbnormal?: string; reason?: string }
+export function discriminateExams(out: any, l: Locale = 'es'): Discriminate[] {
+  // if_normal / if_abnormal are hypothesis ids (what would rank first); shown as that hypothesis' title. `reason` is the engine's own sentence.
+  const title = (id: unknown) => { const h = (out?.hypotheses ?? []).find((x: any) => x.id === id); return h ? hypothesisTitle(h, l) : undefined }
+  return (out?.suggested_exams ?? []).filter((x: any) => x.code === 'DISCRIMINATE' && x.pointer)
+    .map((x: any) => ({ pointer: String(x.pointer), ifNormal: title(x.if_normal), ifAbnormal: title(x.if_abnormal), reason: typeof x.reason === 'string' ? x.reason : undefined }))
+}
 export interface Presented {
+  headline: Headline
   status: 'ok' | 'none'
   /** Older heuristic (no 0.2.2 status): few findings. */
   low: boolean
@@ -259,19 +294,27 @@ export interface Presented {
   others: any[]
 }
 export function present(out: any): Presented {
+  const p = presentBase(out)
+  const eh = engineHeadline(out)
+  // The engine's view wins; a hypothesis list never turns an abstention into a located title.
+  if (!eh || p.status === 'none') return p
+  const und = eh.view === 'undetermined' || eh.view === 'undetermined_height'
+  return { ...p, headline: eh.view, undetermined: und, lowStatus: eh.view === 'approximate', low: false }
+}
+function presentBase(out: any): Presented {
   const hyps: any[] = out?.hypotheses ?? []
   const lowStatus = out?.status === 'low_confidence'
   const undetermined = out?.status === 'undetermined'
   const unknown = typeof out?.unknown_mass === 'number' ? out.unknown_mass : 0
   const base = { undetermined, unknown }
-  if (!hyps.length || out.status === 'insufficient_data') return { status: 'none', low: false, lowStatus: false, ...base, undetermined: false, others: [], examine: examineSections(out) }
+  if (!hyps.length || out.status === 'insufficient_data') return { headline: 'none', status: 'none', low: false, lowStatus: false, ...base, undetermined: false, others: [], examine: examineSections(out) }
   // v3 multifocal: the lesion set is shown together; «otras posibilidades» are only the remaining hypotheses
   const ids: string[] = out.multifocal?.lesions ?? []
   if (ids.length) {
     const lesions = ids.map((id) => hyps.find((h) => h.id === id)).filter(Boolean)
-    return { status: 'ok', low: false, lowStatus: false, ...base, main: lesions[0], lesions, others: hyps.filter((h) => !ids.includes(h.id)), examine: examineSections(out) }
+    return { headline: 'localized', status: 'ok', low: false, lowStatus: false, ...base, main: lesions[0], lesions, others: hyps.filter((h) => !ids.includes(h.id)), examine: examineSections(out) }
   }
-  return { status: 'ok', low: !lowStatus && !undetermined && (hyps[0].confidence ?? 1) < 0.5, lowStatus, ...base, main: hyps[0], others: hyps.slice(1), examine: examineSections(out) }
+  return { headline: undetermined ? (out?.summary?.indeterminate === 'height' ? 'undetermined_height' : 'undetermined') : lowStatus ? 'approximate' : 'localized', status: 'ok', low: !lowStatus && !undetermined && (hyps[0].confidence ?? 1) < 0.5, lowStatus, ...base, main: hyps[0], others: hyps.slice(1), examine: examineSections(out) }
 }
 
 /** 0.2.2 coarse fallback hypotheses are shown softly as «Localización aproximada». */

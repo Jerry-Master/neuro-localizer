@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { useT } from '../app/ctx'
 import { lookupLeaf, SECTIONS } from '../catalog/catalog'
 import { leafLabel, valueText } from '../model/format'
-import { hypothesisTitle, structureName, unexplainedPhrases } from '../result/present'
+import { discriminateExams, hypothesisTitle, structureName, unexplainedPhrases } from '../result/present'
 import { runNextExams } from '../engine/run'
 import { ux } from '../i18n/ux'
 import { DecisionGraph } from './DecisionGraph'
@@ -118,6 +118,36 @@ export function NextExams({ exam, out, onExamine, bare, lead }: { exam: any; out
       {body}
     </section>
   ) : body
+}
+
+/** «Explora esto»: the engine's own DISCRIMINATE suggestions (ordered, with what each outcome would say); without them, the older next-exam search. */
+export function ExploreThis({ exam, out, onExamine, lead }: { exam: any; out: any; onExamine?: (section: string, ptr?: string) => void; lead: string }) {
+  const { l } = useT()
+  const disc = discriminateExams(out, l)
+  if (!disc.length) return <NextExams exam={exam} out={out} onExamine={onExamine} bare lead={lead} />
+  return (
+    <section className="nl-next-lead" aria-label={lead}>
+      <h3 className="nl-lbl">{lead}</h3>
+      <section className="nl-next">
+        <ul>
+          {disc.map((x) => {
+            const hit = lookupLeaf(x.pointer)
+            const section = hit?.ref.section.id ?? SECTIONS[0].id
+            return (
+              <li key={x.pointer}>
+                <button type="button" className="nl-next-item" data-next={section} onClick={() => onExamine?.(section, hit?.ref.field.ptr)}>
+                  <span className="nl-next-what">{leafLabel(x.pointer, l)}<ChevronRight size={18} aria-hidden="true" /></span>
+                  {!x.ifNormal && !x.ifAbnormal && x.reason && <span className="nl-next-if">{x.reason}</span>}
+                  {x.ifNormal && <span className="nl-next-if"><b>{ux('next.ifNormal', l)}:</b> {x.ifNormal}</span>}
+                  {x.ifAbnormal && <span className="nl-next-if"><b>{ux('next.ifAbnormal', l)}:</b> {x.ifAbnormal}</span>}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+    </section>
+  )
 }
 
 export function GraphEntry({ out, exam }: { out: any; exam: any }) {

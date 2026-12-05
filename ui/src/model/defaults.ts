@@ -151,11 +151,11 @@ export function normalCounts(sectionId: string, entries: Record<string, Entry>) 
   }
   return { confirmed, byDefault }
 }
-/** «N confirmados · M por defecto» (zero parts omitted). */
+/** «N normales confirmados · M normales sin confirmar» (zero parts omitted). */
 export function normalText(c: { confirmed: number; byDefault: number }, l: Locale): string {
   const parts: string[] = []
   if (c.confirmed) parts.push(ux(c.confirmed === 1 ? 'sum.confirmed.one' : 'sum.confirmed.other', l, { count: c.confirmed }))
-  if (c.byDefault) parts.push(ux('sum.byDefault', l, { count: c.byDefault }))
+  if (c.byDefault) parts.push(ux(c.byDefault === 1 ? 'sum.byDefault.one' : 'sum.byDefault.other', l, { count: c.byDefault }))
   return parts.join(' · ') || ux('sec.normal', l)
 }
 /** Default sections the doctor has not touched at all (only untouched defaults inside). */
@@ -175,6 +175,16 @@ export function sectionSummary(sec: Section, entries: Record<string, Entry>, l: 
   const more = phrases.length - 1
   const text = more > 0 ? `${phrases[0]} ${ux(more === 1 ? 'sec.more.one' : 'sec.more.other', l, { count: more })}` : phrases[0]
   return { status: 'abnormal', text, phrases, ...c }
+}
+
+/** One clinical line for a section: «2 alterados · 10 normales confirmados · 4 normales sin confirmar» (zero parts omitted). */
+export function countText(sum: SectionSummary, l: Locale): string {
+  const parts: string[] = []
+  const n = sum.phrases.length
+  if (n) parts.push(ux(n === 1 ? 'sum.abnormal.one' : 'sum.abnormal.other', l, { count: n }))
+  if (sum.confirmed) parts.push(ux(sum.confirmed === 1 ? 'sum.confirmed.one' : 'sum.confirmed.other', l, { count: sum.confirmed }))
+  if (sum.byDefault) parts.push(ux(sum.byDefault === 1 ? 'sum.byDefault.one' : 'sum.byDefault.other', l, { count: sum.byDefault }))
+  return parts.join(' · ')
 }
 
 export const sectionById = (id: string) => SECTIONS.find((s) => s.id === id)

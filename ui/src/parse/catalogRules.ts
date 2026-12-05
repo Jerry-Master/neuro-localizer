@@ -41,7 +41,7 @@ function find(hay: string[], needle: string[], used: Set<number>): number[] | nu
 }
 
 /** Extra spoken names per field template. */
-const NAMES: Record<string, string[]> = {
+export const NAMES: Record<string, string[]> = {
   '/mental_status/consciousness': ['consciencia', 'conciencia', 'nivel de conciencia'],
   '/mental_status/orientation/person': ['orientado en persona'], '/mental_status/orientation/place': ['orientado en lugar', 'orientado en espacio', 'orientacion espacial'],
   '/mental_status/orientation/time': ['orientado en tiempo', 'orientacion temporal'], '/mental_status/orientation/situation': ['orientado en situacion'],

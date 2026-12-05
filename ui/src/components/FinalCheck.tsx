@@ -4,7 +4,7 @@ import { useApp, useT } from '../app/ctx'
 import { ux } from '../i18n/ux'
 import { blockers, softWarnings } from '../model/exam'
 import { pointerLabel, tx } from '../model/format'
-import { sectionSummary, untouchedSections } from '../model/defaults'
+import { countText, sectionSummary, untouchedSections } from '../model/defaults'
 
 /** Final confirmation (03 §6): summary per system + what was not examined. "Localizar" always passes here. */
 export function FinalCheck({ problems, confirmDefaults, setConfirmDefaults }: { problems: string[]; confirmDefaults: boolean; setConfirmDefaults: (v: boolean) => void }) {
@@ -29,7 +29,7 @@ export function FinalCheck({ problems, confirmDefaults, setConfirmDefaults }: { 
         {per.filter((x) => x.n > 0).map(({ s, n, sum }) => (
           <li key={s.id} className={`nl-final-${sum.status}`}>
             <span><span className="nl-final-name">{s.title[l]}</span><span className="nl-final-sum">{sum.text}</span></span>
-            <span className="nl-counter">{tn('final.findings', n)}</span>
+            <span className="nl-counter">{countText(sum, l) || tn('final.findings', n)}</span>
           </li>
         ))}
       </ul>

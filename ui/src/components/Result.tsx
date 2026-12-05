@@ -4,10 +4,10 @@ import type { LesionType } from '../../../viewer3d/src/viewer/types'
 import { useApp, useT } from '../app/ctx'
 import { abnormalCount, hasDefaults, pendingItems } from '../model/defaults'
 import type { Key } from '../i18n/strings'
-import { against, discriminators, hypothesisTitle, isCoarse, notices, present, reasoningSplit, scaleOf, structureName, suggestions, territoryName, unexplainedPhrases } from '../result/present'
+import { against, discriminators, headlineTitle, hypothesisTitle, isCoarse, notices, present, reasoningSplit, scaleOf, structureName, suggestions, territoryName, unexplainedPhrases } from '../result/present'
 import { SECTIONS } from '../catalog/catalog'
 import { ux } from '../i18n/ux'
-import { Ladder, Multifocal, NextExams } from './ResultV3'
+import { ExploreThis, Ladder, Multifocal } from './ResultV3'
 import { Cadena, CotaHead, Doubts, MatrixToggle, Questions, UndeterminedHead } from './ResultCota'
 
 // Optional, entered by the doctor; never inferred by the engine and never changes the ranking.
@@ -102,6 +102,7 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
   const split = reasoningSplit(h, out, l)
   const ScaleTag = ({ hh }: { hh: any }) => <span className={`nl-scale nl-scale-${scaleOf(hh, hyps)}`}>{t(`result.scale.${scaleOf(hh, hyps)}` as Key)}</span>
   const multi = p.lesions && p.lesions.length > 1
+  const title = headlineTitle(out, p.headline, (k, prm) => ux(k, l, prm))
   const extra = (
     <section className="nl-reasoning nl-reasoning-full">
       <h3>{t('result.reasoning')}</h3>
@@ -117,12 +118,12 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
       {p.low && <p className="nl-notice nl-notice-info">{t('result.lowConfidence')}</p>}
       {multi ? (
         <>
-          <div className="nl-result-head"><h2 id="res-title" className="nl-result-title">{ux('graph.res.multi', l, { n: p.lesions?.length ?? 0 })}</h2></div>
+          <div className="nl-result-head"><h2 id="res-title" className="nl-result-title">{title ?? ux('graph.res.multi', l, { n: p.lesions?.length ?? 0 })}</h2></div>
           <Multifocal out={out} lesions={p.lesions ?? []} exam={exam} />
         </>
-      ) : p.undetermined ? <UndeterminedHead out={out} /> : <CotaHead h={h} out={out} />}
+      ) : p.undetermined ? <UndeterminedHead out={out} /> : <CotaHead h={h} out={out} label={title} />}
       {p.undetermined && (
-        <NextExams exam={exam} out={out} onExamine={onExamine} bare lead={ux('undetermined.next', l)} />
+        <ExploreThis exam={exam} out={out} onExamine={onExamine} lead={ux('undetermined.next', l)} />
       )}
       <Ladder out={out} />
       {!multi && <Doubts out={out} others={p.undetermined ? [h, ...p.others] : p.others} exam={exam} onExamine={onExamine} title={p.undetermined ? ux('undetermined.closest', l) : undefined} />}

@@ -1,6 +1,8 @@
 import { Mic, Square } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useApp, useT } from '../app/ctx'
+import { ux } from '../i18n/ux'
+import { DICTATION_EXAMPLES } from '../model/dictation-examples'
 import { parseText } from '../parse/parser'
 import { defaultStt, type SttProvider, type SttSession } from '../providers/stt'
 import type { Source } from '../model/types'
@@ -48,6 +50,12 @@ export function VoiceCapture({ onDone, stt = defaultStt, initialText = '' }: { o
         </button>
       )}
       {listening && <p className="nl-listening" role="status"><span className="nl-dot" aria-hidden="true" />{t('voice.listening')} {interim && <em>{interim}</em>}</p>}
+      {!text.trim() && !listening && (
+        <div className="nl-dict-examples" role="group" aria-label={ux('dict.examples', l)}>
+          <p className="nl-small nl-muted">{ux('dict.examples', l)}</p>
+          {DICTATION_EXAMPLES[l].map((x) => <button type="button" key={x} className="nl-chip nl-dict-example" onClick={() => setText(x)}>{x}</button>)}
+        </div>
+      )}
       <label className="nl-field">
         <span className="nl-field-label">{t('voice.typed')}</span>
         <textarea className="nl-textarea" rows={5} value={text} onChange={(e) => setText(e.target.value)} />
