@@ -1,0 +1,22 @@
+{
+  "id": "LOC-SC-006",
+  "claim": "Pérdida termoalgésica suspendida en capa y/o brazos más débiles que piernas → médula central (comisura blanca anterior, astas anteriores).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
+      "type": "textbook",
+      "page": "291-292",
+      "quote": "In small lesions, damage to spinothalamic fibers crossing in the ventral (anterior) commissure causes bilateral regions of suspended sensory loss to pain and temperature. Lesions of the cervical cord produce the classic cape distribution … With larger lesions, the anterior horn cells are damaged, producing lower motor neuron deficits at the level of the lesion.",
+      "url": null
+    },
+    {
+      "ref": "StatPearls: Central Cord Syndrome",
+      "type": "review",
+      "quote": "motor deficits that are disproportionately greater in the upper extremities than the lower extremities … usually maximal in the distal hand muscles",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK441932/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Blumenfeld (hipoestesia suspendida, segunda motoneurona a nivel) + StatPearls (brazos > piernas, máximo en mano)."
+}

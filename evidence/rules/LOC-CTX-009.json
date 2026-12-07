@@ -1,0 +1,14 @@
+{
+  "id": "LOC-CTX-009",
+  "claim": "Monoparesia braquial aislada → corteza motora contralateral (área de la mano/brazo), como alternativa a raíz/plexo/nervio; aproximada mientras falten reflejos y sensibilidad.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14E (monoparesia braquial)",
+      "type": "textbook",
+      "page": "243",
+      "quote": "LOCATIONS RULED OUT: Unlikely anywhere along the corticospinal tract (internal capsule, brainstem, spinal cord) because in that case the face and/or lower extremity would also likely be involved. Rare cases of foramen magnum tumors may initially affect one arm. LOCATIONS RULED IN: Arm area of the primary motor cortex or peripheral nerves supplying the arm.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

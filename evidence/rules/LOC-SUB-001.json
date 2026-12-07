@@ -1,0 +1,14 @@
+{
+  "id": "LOC-SUB-001",
+  "claim": "Hemiparesia contralateral de cara, brazo y pierna con signos piramidales y sin déficit sensitivo, cortical ni visual → vía corticoespinal (brazo posterior de la cápsula interna o base de la protuberancia; hemiparesia motora pura).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.8 y p. 661",
+      "type": "textbook",
+      "page": "660-661",
+      "quote": "Infarction of the corticospinal and corticobulbar tracts causes a lacunar syndrome of contralateral face, arm, and leg weakness, together with dysarthria, also known as dysarthria hemiparesis or pure motor hemiparesis … also commonly seen with lacunar infarcts of the posterior limb of the internal capsule",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

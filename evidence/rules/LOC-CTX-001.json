@@ -1,0 +1,14 @@
+{
+  "id": "LOC-CTX-001",
+  "claim": "Afasia no fluente (Broca) con debilidad facio-braquial contralateral → corteza frontal perisilviana dominante (división superior de la ACM).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
+      "type": "textbook",
+      "page": "398",
+      "quote": "Left MCA superior division: Right face and arm weakness of the upper motor neuron type and a nonfluent, or Broca's, aphasia.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

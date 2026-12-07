@@ -1,0 +1,15 @@
+{
+  "id": "LOC-CTX-004",
+  "claim": "Hemianopsia homónima contralateral aislada → corteza occipital (calcarina), territorio de la ACP.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
+      "type": "textbook",
+      "page": "399",
+      "quote": "Left PCA: Right homonymous hemianopia. Extension to the splenium of the corpus callosum can …",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Una hemianopsia homónima aislada también puede venir de cintilla óptica o radiaciones; la regla debería sugerir cuadrantanopsia/congruencia para separar (pendiente lote visual)."
+}

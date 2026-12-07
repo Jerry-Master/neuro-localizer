@@ -1,0 +1,15 @@
+{
+  "id": "LOC-SUB-006",
+  "claim": "Hemiparesia sin signos piramidales ni otros hallazgos → vía corticoespinal contralateral, altura no determinable.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14C (hemiparesia que respeta la cara)",
+      "type": "textbook",
+      "page": "241-242",
+      "quote": "LOCATIONS RULED IN: Arm and leg area of the motor cortex; corticospinal tract from the lower medulla to the C5 level of cervical spinal cord … Cervical spinal cord (below the pyramidal decussation): ipsilateral to weakness.",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Blumenfeld: la hemiparesia que respeta la cara puede venir de corteza o de la vía hasta C5; sin más signos la altura queda abierta, como hace la regla."
+}

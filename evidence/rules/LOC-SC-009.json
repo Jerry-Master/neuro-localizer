@@ -1,0 +1,15 @@
+{
+  "id": "LOC-SC-009",
+  "claim": "Horner + déficit C8–T1 ipsilateral ± signos piramidales o pérdida disociada → médula C8–T2 (centro ciliospinal).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.5",
+      "type": "textbook",
+      "page": "582-583",
+      "quote": "Horner's syndrome can be caused by lesions anywhere along the sympathetic pathway … 1. Lateral hypothalamus or brainstem 2. Spinal cord 3. First and second thoracic roots (e.g., apical lung tumor [Pancoast syndrome] …) 4. Sympathetic chain 5. Carotid plexus (e.g., carotid dissection)",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Blumenfeld respalda «médula espinal» como causa; la asociación con siringomielia y pérdida disociada está en KCC 7.4 (central cord). Falta cita explícita del centro ciliospinal C8–T2 (Budge)."
+}

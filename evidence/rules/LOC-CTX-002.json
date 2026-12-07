@@ -1,0 +1,14 @@
+{
+  "id": "LOC-CTX-002",
+  "claim": "Debilidad facio-braquial contralateral con heminegligencia → corteza frontoparietal no dominante (división superior de la ACM derecha).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
+      "type": "textbook",
+      "page": "399",
+      "quote": "Right MCA superior division: Left face and arm weakness of the upper motor neuron type. Left hemineglect is present to a variable extent.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}
