@@ -1,0 +1,22 @@
+{
+  "id": "LOC-SUB-002",
+  "claim": "Afasia no fluente + hemiparesis de predominio braquial sin otros signos corticales → región estriatocapsular dominante.",
+  "sources": [
+    {
+      "ref": "The striatocapsular infarction and its aftermaths (PMC3027325)",
+      "type": "review",
+      "quote": "hemiparesis, usually worse in the arm, with cortical signs such as nonfluent aphasia, neglect, and apraxia",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3027325/",
+      "accessed": "2026-12-07"
+    },
+    {
+      "ref": "Nadeau & Crosson, Subcortical aphasia (Brain Lang 1997; PubMed 9222518)",
+      "type": "review",
+      "quote": "language deficits are mainly tied to cortical hypoperfusion and infarction that standard imaging doesn't show",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9222518/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "partial",
+  "notes": "La literatura atribuye la afasia «subcortical» sobre todo a hipoperfusión o infartos corticales asociados. La etiqueta debería decir «estriatocapsular con probable afectación cortical perisilviana» y no excluir corteza."
+}

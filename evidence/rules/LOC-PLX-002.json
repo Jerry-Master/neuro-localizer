@@ -1,0 +1,22 @@
+{
+  "id": "LOC-PLX-002",
+  "claim": "Pie caído con debilidad de L5 fuera del territorio peroneo (inversión, abducción de cadera) y patrón multirradicular sin dolor lumbar → plexo lumbosacro (tronco lumbosacro).",
+  "sources": [
+    {
+      "ref": "StatPearls: Lumbosacral Plexopathy",
+      "type": "review",
+      "quote": "Lumbosacral plexopathy generally produces a multiroot, multinerve pattern of weakness and sensory abnormality that cannot be explained by a single nerve root or peripheral nerve",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK556030/",
+      "accessed": "2026-12-07"
+    },
+    {
+      "ref": "Foot Drop: An Anatomical, Clinical, and Electrodiagnostic Approach to Localization (PMC)",
+      "type": "review",
+      "quote": "inversion weakness raises concern for a more proximal localization … Hip abduction weakness … not independently diagnostic",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13591402/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Con la exploración clínica sola, tronco lumbosacro y raíz L5 son difíciles de separar (dolor lumbar, signos de tensión y EMG). La regla debería tener confianza moderada y sugerir signos de tensión radicular."
+}

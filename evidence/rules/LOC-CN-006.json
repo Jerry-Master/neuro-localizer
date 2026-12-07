@@ -1,0 +1,14 @@
+{
+  "id": "LOC-CN-006",
+  "claim": "Abducción limitada de un ojo con diplopía horizontal → nervio abducens (VI) ipsilateral.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.8",
+      "type": "textbook",
+      "page": "588",
+      "quote": "Lesions of the abducens nerve cause impaired abduction of the ipsilateral eye … should be distinguished from lesions of the abducens nucleus, which produce an ipsilateral lateral gaze palsy involving both eyes",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

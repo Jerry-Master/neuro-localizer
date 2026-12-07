@@ -1,0 +1,14 @@
+{
+  "id": "LOC-PN-060",
+  "claim": "Debilidad del deltoides con hipoestesia en el hombro y bíceps respetado → nervio axilar.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "362",
+      "quote": "Dislocation or fracture of the proximal humerus can compress the axillary nerve, causing deltoid weakness and numbness in the shoulder … Differential diagnosis includes C5 radiculopathy (although axillary neuropathy does not involve the biceps, while C5 radiculopathy does).",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

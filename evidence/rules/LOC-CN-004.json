@@ -1,0 +1,14 @@
+{
+  "id": "LOC-CN-004",
+  "claim": "Diplopía vertical con hipertropia que mejora inclinando la cabeza al lado contrario → nervio troclear (IV) ipsilateral.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.3",
+      "type": "textbook",
+      "page": "576",
+      "quote": "in trochlear nerve palsy there is vertical diplopia. If the weakness is severe, the affected eye may show hypertropia … Patients … can improve the diplopia by looking up (chin tuck) and by tilting the head away from the affected eye",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

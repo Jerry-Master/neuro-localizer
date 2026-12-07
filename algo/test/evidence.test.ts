@@ -17,7 +17,7 @@ for (const kind of ["rules", "cases", "lexicon"] as const) test(`evidence/${kind
     if (e.verdict === "supported" || e.verdict === "corrected") assert.ok(e.sources.some((s) => TIER1.has(s.type)), `${file}: ${e.verdict} needs a tier-1 source`);
   }
 });
-test("every specific LOC rule has evidence", { todo: "evidence batches in progress (docs/evidence/index.md lists the missing ones)" }, () => {
+test("every specific LOC rule has evidence", () => {
   const have = new Set(loadEvidence("rules").map((e) => e.id));
   assert.deepEqual(LOCALIZE.filter((r: any) => !r.coarse && !have.has(r.id)).map((r: any) => r.id), []);
 });

@@ -17,6 +17,8 @@ export const errs = (v: any) => JSON.stringify(v.errors?.slice(0, 5), null, 1);
 
 /** Versions are masked for golden comparison: registry_version belongs to Neuro3D; engine/ruleset versions live only in
  *  engine.ts constants (docs/versioning.md), so a bump never touches fixtures. Goldens pin behavior, not version strings. */
+/** Goldens store version placeholders, so regenerating never rewrites files just because a version moved (docs/versioning.md). */
+export const pinVersions = (o: any) => ({ ...o, ...(o.engine ? { engine: { version: "<engine>", ruleset_version: "<ruleset>" } } : {}) });
 export const mask = (o: any) => {
   const c = structuredClone(o);
   c.registry_version = "<registry>";

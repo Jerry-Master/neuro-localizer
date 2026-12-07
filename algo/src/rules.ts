@@ -222,7 +222,7 @@ export const LOCALIZE: LocRule[] = [
 
   { id: "LOC-SUB-002", stage: "localize", forEach: "side", validation: "pending", review: "medical-review.md §01-v0.2.0 A LOC-CTX-001(1)",
     when: { all: [sign("SIGN.APHASIA", "any"), { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.HEMIPARESIS_EQUAL"), sign("SIGN.UMN_PATTERN")] }] },
-    text: { es: "Afasia + hemiparesia {S_f} sin signos corticales obligados: alternativa subcortical estriatocapsular del hemisferio dominante ({s}).", en: "Aphasia + {S} hemiparesis without obligatory cortical signs: dominant-hemisphere striatocapsular (subcortical) alternative ({s})." },
+    text: { es: "Afasia + hemiparesia {S_f} sin signos corticales obligados: alternativa subcortical estriatocapsular del hemisferio dominante ({s}); la afasia suele indicar además afectación o hipoperfusión de la corteza perisilviana.", en: "Aphasia + {S} hemiparesis without obligatory cortical signs: dominant-hemisphere striatocapsular (subcortical) alternative ({s}); the aphasia usually also implies perisylvian cortical involvement or hypoperfusion." },
     hyp: { level: "subcortical", lesionSide: "dominant", prior: -1, lesion_pattern: "focal",
       structure: { atlas_id: "sub.{s}.putamen", es: "Región estriatocapsular {s_f} (putamen, caudado, cápsula interna; hemisferio dominante)", en: "{s} striatocapsular region (putamen, caudate, internal capsule; dominant hemisphere)" },
       syndrome: { code: "SYN.DOMINANT_STRIATOCAPSULAR", es: "Afasia subcortical estriatocapsular", en: "Striatocapsular subcortical aphasia" },

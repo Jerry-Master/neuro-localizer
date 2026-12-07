@@ -1,0 +1,14 @@
+{
+  "id": "LOC-SUB-003",
+  "claim": "Pérdida de todas las modalidades sensitivas en cara y cuerpo contralaterales sin déficit motor → tálamo VPL/VPM contralateral (ictus sensitivo puro).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.3",
+      "type": "textbook",
+      "page": "404",
+      "quote": "Pure sensory stroke (thalamic lacune): Sensory loss to all primary modalities in the contralateral face and body; Ventral posterior lateral and medial nuclei of the thalamus (VPL + VPM)",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

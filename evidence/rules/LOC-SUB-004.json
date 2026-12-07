@@ -1,0 +1,15 @@
+{
+  "id": "LOC-SUB-004",
+  "claim": "Bradicinesia + rigidez (± temblor de reposo) asimétricas → vía nigroestriada contralateral.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 16.2",
+      "type": "textbook",
+      "page": "733",
+      "quote": "Parkinson's disease is a common idiopathic neurodegenerative condition caused primarily by loss of dopaminergic neurons in the substantia nigra pars compacta. It is characterized by asymmetrical resting tremor, bradykinesia, rigidity, and postural instability",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Lado: contralateral al predominio (vía nigroestriada cruzada en el control motor); Blumenfeld no lo dice literal en este párrafo."
+}

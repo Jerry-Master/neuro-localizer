@@ -1,0 +1,14 @@
+{
+  "id": "LOC-PN-070",
+  "claim": "Debilidad de flexión de cadera y extensión de rodilla, rotuliano abolido, hipoestesia en cara anterior del muslo con aductores respetados → nervio femoral.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "364",
+      "quote": "Abnormalities include weakness of thigh flexion and knee extension, loss of the patellar reflex, and sensory loss in the anterior thigh … L3 or L4 radiculopathy, however, may include weakness of thigh adduction (obturator nerve), a feature not associated with femoral neuropathy",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

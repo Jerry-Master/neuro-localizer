@@ -1,0 +1,14 @@
+{
+  "id": "LOC-PNP-001",
+  "claim": "Hipoestesia distal simétrica en guante y calcetín con aquíleos disminuidos → polineuropatía dependiente de longitud.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.1",
+      "type": "textbook",
+      "page": "327",
+      "quote": "distal symmetrical polyneuropathy, which results in a characteristic glove and stocking pattern of sensory loss",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

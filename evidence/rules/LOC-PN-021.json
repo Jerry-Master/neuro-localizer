@@ -1,0 +1,14 @@
+{
+  "id": "LOC-PN-021",
+  "claim": "Debilidad de flexión de dedos 1–3, pronación y flexión de muñeca además de la mano tenar → mediano proximal (codo/antebrazo).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "361",
+      "quote": "\"Preacher's hand\" or \"orator's hand\" in proximal median nerve lesions … In an attempt to make a fist, the hand may assume a \"preacher's hand\" … pose",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

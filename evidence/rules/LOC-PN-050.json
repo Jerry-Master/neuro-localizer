@@ -1,0 +1,14 @@
+{
+  "id": "LOC-PN-050",
+  "claim": "Hipoestesia/parestesias en la cara lateral del muslo sin déficit motor ni reflejo → nervio femorocutáneo lateral (meralgia parestésica).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "364",
+      "quote": "The lateral femoral cutaneous nerve can be entrapped as it passes under the inguinal ligament or fascia lata, producing pain, paresthesias, and loss of sensation in the lateral thigh … This entrapment syndrome includes no motor involvement or reflex changes.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

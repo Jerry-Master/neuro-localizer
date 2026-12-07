@@ -1,0 +1,14 @@
+{
+  "id": "LOC-CN-008",
+  "claim": "Síndrome vestibular agudo con impulso cefálico patológico, nistagmo unidireccional y sin skew → nervio vestibular ipsilateral (neuritis vestibular).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 12.6 (HINTS)",
+      "type": "textbook",
+      "page": "530",
+      "quote": "In patients with vertigo, presence of either normal head impulse test, direction-changing nystagmus in eccentric gaze, or skew deviation is highly sensitive and specific for central lesions, particularly stroke.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

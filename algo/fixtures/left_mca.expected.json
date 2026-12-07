@@ -3,8 +3,8 @@
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-001-lmca",
   "engine": {
-    "version": "0.6.0",
-    "ruleset_version": "0.9.2"
+    "version": "<engine>",
+    "ruleset_version": "<ruleset>"
   },
   "status": "localized",
   "headline": {
@@ -394,7 +394,7 @@
         "lesion_side": "L",
         "discriminators": "DSC-CORTICAL_SIGNS:-1"
       },
-      "text": "Afasia + hemiparesia derecha sin signos corticales obligados: alternativa subcortical estriatocapsular del hemisferio dominante (izquierdo). En contra: signos corticales (desviación de la mirada, campo visual, negligencia).",
+      "text": "Afasia + hemiparesia derecha sin signos corticales obligados: alternativa subcortical estriatocapsular del hemisferio dominante (izquierdo); la afasia suele indicar además afectación o hipoperfusión de la corteza perisilviana. En contra: signos corticales (desviación de la mirada, campo visual, negligencia).",
       "supporting_findings": [
         "/mental_status/language/aphasia_type",
         "/mental_status/language/fluency",

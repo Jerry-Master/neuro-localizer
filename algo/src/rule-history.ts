@@ -180,7 +180,7 @@ export const RULE_HISTORY: Record<string, { since: string; changed: string }> = 
   "LOC-SC-009": { since: "0.9.1", changed: "0.9.2" },
   "LOC-SC-010": { since: "0.9.2", changed: "0.9.2" },
   "LOC-SUB-001": { since: "≤0.6.0", changed: "0.9.2" },
-  "LOC-SUB-002": { since: "≤0.6.0", changed: "≤0.6.0" },
+  "LOC-SUB-002": { since: "≤0.6.0", changed: "0.10.0" },
   "LOC-SUB-003": { since: "≤0.6.0", changed: "≤0.6.0" },
   "LOC-SUB-004": { since: "≤0.6.0", changed: "≤0.6.0" },
   "LOC-SUB-005": { since: "≤0.6.0", changed: "≤0.6.0" },
