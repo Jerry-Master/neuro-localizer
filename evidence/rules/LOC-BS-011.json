@@ -1,0 +1,14 @@
+{
+  "id": "LOC-BS-011",
+  "claim": "III par ipsilateral + hemiparesia contralateral → mesencéfalo ventral (Weber); con ataxia/temblor contralateral → Benedikt.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.9",
+      "type": "textbook",
+      "page": "662",
+      "quote": "Midbrain basis, Weber's syndrome … Oculomotor nerve fascicles: Ipsilateral third-nerve palsy; Cerebral peduncle: Contralateral hemiparesis … Benedikt's syndrome … Red nucleus, substantia nigra, superior cerebellar peduncle fibers: Contralateral ataxia, tremor, and involuntary movements",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

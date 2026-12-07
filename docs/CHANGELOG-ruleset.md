@@ -2,6 +2,12 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.10.0 — 2026-12-07
+Evidencia lote 1 (tronco del encéfalo, Blumenfeld 3e cap. 13–14). Lote 03: 69/12/0 (sin cambios). Dorados sin cambios.
+- **Añadidas** (1): `LOC-CTX-010` mirada hacia el lado hemiparético + hemiparesia → corteza frontal contralateral (Blumenfeld KCC 13.10; `evidence/rules/LOC-CTX-010.json`).
+- **Cambiadas** (1): `LOC-BS-023` acepta la paresia de la mirada horizontal hacia el lado de la lesión (Foville; antes solo en el texto). Antes: cápsula 0,95 con la mirada sin explicar; ahora: protuberancia 0,93 (`evidence/rules/LOC-BS-023.json`).
+- Tests: `algo/test/gaze-hemiparesis.test.ts`.
+
 ## 0.9.2 — 2026-12-05 (5bab0e8)
 Sobreconfianza: brazo aislado, brazo+piramidal, empates (D-0.9.2). Lote 03: 69/12/0.
 

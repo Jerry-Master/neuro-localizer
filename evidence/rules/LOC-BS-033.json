@@ -1,0 +1,14 @@
+{
+  "id": "LOC-BS-033",
+  "claim": "III par ipsilateral + ataxia contralateral sin hemiparesia → tegmento mesencefálico (Claude).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.9",
+      "type": "textbook",
+      "page": "662",
+      "quote": "Midbrain tegmentum, Claude's syndrome … Oculomotor nerve fascicles: Ipsilateral third-nerve palsy; Red nucleus, superior cerebellar peduncle fibers: Contralateral ataxia",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

@@ -134,6 +134,19 @@ export const SYNDROME_RULES: LocRule[] = [
         { atlas_id: "terr.pca.{s}.thalamoperforating", role: "territory" }],
       camera: { focus: "bs.midbrain.{s}.cn3_fascicle", view: "anterior" }, layers: ["brainstem", "vessels"] }),
 
+  // Right-way eyes (evidence/rules/LOC-CTX-010.json): horizontal gaze palsy TOWARD the hemiparetic side {S} (eyes look away from the weakness)
+  // = contralateral hemisphere: frontal eye field + motor cortex or their white matter. Mirror of the pontine «wrong-way eyes» in LOC-BS-023.
+  L("LOC-CTX-010", "side", { all: [{ val: "/cranial_nerves/eom/horizontal_gaze_palsy", in: ["{S}"] }, weakAny("S")] },
+    "Paresia de la mirada hacia el lado {S_f} con hemiparesia {S_f} (los ojos miran al lado contrario de la debilidad): hemisferio {s} (campo ocular frontal y corteza motora o su sustancia blanca).",
+    "Gaze palsy toward the {S} side with {S} hemiparesis (eyes look away from the weakness): {s} hemisphere (frontal eye field and motor cortex or their white matter).",
+    { level: "cortex", lesionSide: "contra", prior: 0, lesion_pattern: "focal",
+      structure: { atlas_id: "ctx.{s}.caudalmiddlefrontal", es: "Corteza frontal {s_f} (campo ocular frontal y corteza motora) o sustancia blanca subyacente", en: "{s} frontal cortex (frontal eye field and motor cortex) or underlying white matter" },
+      syndrome: null, territory: vt("terr.mca.{s}.main", "ACM {s_f}", "{s} MCA"),
+      explains: ["/cranial_nerves/eom/horizontal_gaze_palsy", "/cranial_nerves/eom/gaze_deviation", ...hemi("S")],
+      contradicts: [],
+      highlight: [{ atlas_id: "ctx.{s}.caudalmiddlefrontal", role: "lesion" }, { atlas_id: "ctx.{s}.precentral", role: "lesion" }, { atlas_id: "terr.mca.{s}.main", role: "territory" }],
+      camera: { focus: "ctx.{s}.caudalmiddlefrontal", view: "lateral_{s}" }, layers: ["cortex", "vessels"] }),
+
   L("LOC-BS-022", "side", { val: "/cranial_nerves/eom/ino/{S}", in: ["present"] },
     "Oftalmoplejía internuclear {S_f} (aducción {S_f} limitada con nistagmo del ojo abductor y convergencia conservada): fascículo longitudinal medial {s} en la protuberancia o el mesencéfalo.",
     "{S} internuclear ophthalmoplegia (impaired {S} adduction, abducting-eye nystagmus, convergence spared): {s} medial longitudinal fasciculus in the pons or midbrain.",
@@ -147,7 +160,10 @@ export const SYNDROME_RULES: LocRule[] = [
       camera: { focus: "bs.pons.{s}.medial_longitudinal_fasciculus", view: "posterior" }, layers: ["brainstem"],
       suggest: [{ pointer: "/cranial_nerves/eom/ino", es: "Explorar el otro ojo: la OIN bilateral es muy sugestiva de lesión desmielinizante.", en: "Examine the other eye: bilateral INO strongly suggests a demyelinating lesion." }] }),
 
-  L("LOC-BS-023", "side", { all: [{ any: [{ val: "/cranial_nerves/eom/cn6_palsy/{S}", in: ["partial", "complete"] }, { val: "/cranial_nerves/VII/forehead/{S}", in: ["weak"] }] }, weakAny("O")] },
+  L("LOC-BS-023", "side", { all: [{ any: [{ val: "/cranial_nerves/eom/cn6_palsy/{S}", in: ["partial", "complete"] }, { val: "/cranial_nerves/VII/forehead/{S}", in: ["weak"] },
+      // Foville (evidence/rules/LOC-BS-023.json): horizontal gaze palsy TOWARD the lesion with contralateral hemiparesis = «wrong-way eyes» of the pons
+      // (a hemispheric lesion gives a palsy AWAY from the lesion, i.e. toward the hemiparetic side: that is LOC-CRS-061 / CTX rules).
+      { val: "/cranial_nerves/eom/horizontal_gaze_palsy", in: ["{S}"] }] }, weakAny("O")] },
     "VI y/o VII periférico {S_lado} con hemiparesia {O_f}: protuberancia ventrocaudal {s_f} (fascículos del VI/VII y vía corticoespinal; Millard-Gubler). Con paresia de la mirada hacia ese lado: Foville.",
     "{S} CN VI and/or peripheral VII with {O} hemiparesis: {s} ventrocaudal pons (CN VI/VII fascicles and corticospinal tract; Millard-Gubler). With gaze palsy to that side: Foville.",
     { level: "brainstem", sublevel: "pons", lesionSide: "ipsi", prior: 0, lesion_pattern: "focal",

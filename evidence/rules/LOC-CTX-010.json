@@ -1,0 +1,15 @@
+{
+  "id": "LOC-CTX-010",
+  "claim": "Paresia de la mirada horizontal hacia el lado hemiparético (ojos desviados hacia la lesión) + hemiparesia → hemisferio contralateral (campo ocular frontal y vía corticoespinal).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.10 y Figura 13.15",
+      "type": "textbook",
+      "page": "591-592",
+      "quote": "Lesions of the cerebral hemispheres normally impair eye movements in the contralateral direction, often resulting in a gaze preference toward the side of the lesion. This gaze preference is typically accompanied by weakness contralateral to the cortical lesion",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Excepciones descritas (ojos «al revés» de origen hemisférico): crisis epiléptica frontal y hemorragia talámica grande (habitualmente con coma). No modeladas: sin campo de crisis ni de nivel de conciencia que las separe."
+}

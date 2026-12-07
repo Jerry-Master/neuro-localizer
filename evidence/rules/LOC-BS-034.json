@@ -1,0 +1,14 @@
+{
+  "id": "LOC-BS-034",
+  "claim": "Paresia de la mirada vertical (sobre todo hacia arriba) + disociación luz-cerca pupilar ± retracción palpebral → mesencéfalo dorsal / pretecho (Parinaud).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.9",
+      "type": "textbook",
+      "page": "590",
+      "quote": "Parinaud's syndrome is a constellation of eye abnormalities usually seen with lesions compressing the dorsal midbrain and pretectal area … Impairment of vertical gaze, especially upgaze … pupils that do not react to light but sometimes may react to near–far accommodation",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

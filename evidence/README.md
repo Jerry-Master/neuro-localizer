@@ -1,0 +1,28 @@
+# Evidencia clínica
+
+Cada regla del motor (`evidence/rules/<ID>.json`), cada caso dorado (`evidence/cases/<id>.json`) y cada entrada del léxico
+(`evidence/lexicon/<término>.json`) cita sus fuentes. Índice navegable: [`docs/evidence/index.md`](../docs/evidence/index.md)
+(se genera con `node algo/scripts/evidence-index.ts`; no editar a mano).
+
+## Formato (validado por `evidence/schema.json`)
+```json
+{
+  "id": "LOC-BS-031",
+  "claim": "Lo que afirma la regla, en una frase: hallazgos → estructura, lado, nivel.",
+  "sources": [
+    { "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.7", "type": "textbook", "page": "658-659",
+      "quote": "cita literal corta que respalda la afirmación", "url": null }
+  ],
+  "verdict": "supported",
+  "notes": "discrepancias, matices, qué se cambió"
+}
+```
+
+- `type`: `textbook` | `review` (StatPearls/NCBI, revisión con revisores) | `guideline` (ASIA/ISNCSCI, MRC, consenso) | `case_report` | `atlas` (Radiopaedia).
+- `verdict`:
+  - `supported`: al menos una fuente de nivel 1 (`textbook`, `review` o `guideline`) con una cita que coincide en disparador, lado y nivel.
+  - `corrected`: la fuente contradecía la regla y la regla se corrigió en el mismo PR (explicado en `notes`).
+  - `partial`: la fuente respalda el núcleo, pero algún detalle de la regla (peso, tope, signo de apoyo) no tiene cita.
+  - `needs-source`: aún sin fuente de nivel 1.
+- Fuentes locales (PDF de Jose en `~/Desktop/Libros`, no se copian al repo): Blumenfeld 3e (2021) y ten Donkelaar, *Clinical Neuroanatomy* (2020). Las páginas son las impresas en el libro.
+- Las citas son cortas (≤ 2 frases).

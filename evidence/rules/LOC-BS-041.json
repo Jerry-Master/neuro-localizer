@@ -1,0 +1,15 @@
+{
+  "id": "LOC-BS-041",
+  "claim": "OIN bilateral → fascículo longitudinal medial bilateral.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.8",
+      "type": "textbook",
+      "page": "589",
+      "quote": "By definition, the side of the INO is the side of the lesion in the MLF.",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "La bilateralidad se deduce de la definición; falta una cita explícita de OIN bilateral (p. ej. StatPearls «Internuclear Ophthalmoplegia»)."
+}
