@@ -1,0 +1,15 @@
+{
+  "id": "B04_parinaud",
+  "claim": "Parinaud: parálisis de la supraversión + disociación luz-cerca → Mesencéfalo dorsal (pretecho/comisura posterior)",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.9",
+      "type": "textbook",
+      "page": "590",
+      "quote": "Parinaud's syndrome is a constellation of eye abnormalities usually seen with lesions compressing the dorsal midbrain and pretectal area … Impairment of vertical gaze, especially upgaze … pupils that do not react to light but sometimes may react to near–far accommodation",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-BS-034 0.95; LOC-BS-024 0. Fuentes heredadas de: LOC-BS-034."
+}

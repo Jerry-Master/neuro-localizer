@@ -1,0 +1,15 @@
+{
+  "id": "P17_femoral_L",
+  "claim": "Neuropatía femoral izquierda (cuádriceps + psoas, rotuliano abolido, safeno), aductores normales → Nervio femoral izquierdo (aductores respetados lo separan de L3–L4)",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "364",
+      "quote": "Abnormalities include weakness of thigh flexion and knee extension, loss of the patellar reflex, and sensory loss in the anterior thigh … L3 or L4 radiculopathy, however, may include weakness of thigh adduction (obturator nerve), a feature not associated with femoral neuropathy",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-PN-070 0.95. Fuentes heredadas de: LOC-PN-070."
+}

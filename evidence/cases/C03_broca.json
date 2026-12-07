@@ -1,0 +1,15 @@
+{
+  "id": "C03_broca",
+  "claim": "Afasia de Broca + paresia facio-braquial derecha → Giro frontal inferior izquierdo (opercular/triangular), ACM superior",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
+      "type": "textbook",
+      "page": "398",
+      "quote": "Left MCA superior division: Right face and arm weakness of the upper motor neuron type and a nonfluent, or Broca's, aphasia.",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-CTX-001 0.79; LOC-SUB-002 0.21. Fuentes heredadas de: LOC-CTX-001."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "B15_VI_L",
+  "claim": "VI par izquierdo aislado → VI par izquierdo",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.8",
+      "type": "textbook",
+      "page": "588",
+      "quote": "Lesions of the abducens nerve cause impaired abduction of the ipsilateral eye … should be distinguished from lesions of the abducens nucleus, which produce an ipsilateral lateral gaze palsy involving both eyes",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-CN-006 0.66. Fuentes heredadas de: LOC-CN-006."
+}

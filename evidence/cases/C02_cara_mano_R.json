@@ -1,0 +1,15 @@
+{
+  "id": "C02_cara_mano_R",
+  "claim": "Paresia facial central + mano derechas (cara-brazo, cortical) → Corteza precentral izquierda (área cara-mano), territorio ACM superior",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.8 y p. 661",
+      "type": "textbook",
+      "page": "660-661",
+      "quote": "Infarction of the corticospinal and corticobulbar tracts causes a lacunar syndrome of contralateral face, arm, and leg weakness, together with dysarthria, also known as dysarthria hemiparesis or pure motor hemiparesis … also commonly seen with lacunar infarcts of the posterior limb of the internal capsule",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-SUB-001 0.95. Fuentes heredadas de: LOC-SUB-001."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "B07b_wallenberg_R_con_paladar",
+  "claim": "Wallenberg derecho mínimo + paladar derecho débil + nistagmo (sin fuerza explorada) → Bulbo lateral derecho",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.7 y KCC 14.3",
+      "type": "textbook",
+      "page": "658-659",
+      "quote": "Lateral medulla … Wallenberg's syndrome … Ipsilateral ataxia, vertigo, nystagmus, nausea … Ipsilateral facial decreased pain and temperature sense … Contralateral body decreased pain and temperature sense … Ipsilateral Horner's syndrome … Hoarseness, dysphagia",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-BS-031 0.95; LOC-BS-021 0. Fuentes heredadas de: LOC-BS-031."
+}

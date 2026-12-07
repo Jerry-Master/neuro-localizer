@@ -1,0 +1,22 @@
+{
+  "id": "C21_ataxia_hemiparesia",
+  "claim": "Ataxia-hemiparesia derecha (lacunar) → Base de la protuberancia o cápsula interna izquierda",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.8 y p. 661",
+      "type": "textbook",
+      "page": "660-661",
+      "quote": "Involvement of the pontine nuclei and pontocerebellar fibers can cause ataxia, which is usually contralateral (on the same side as the hemiparesis), resulting in the syndrome called ataxic hemiparesis",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.3",
+      "type": "textbook",
+      "page": "404",
+      "quote": "Ataxic hemiparesis: Same as pure motor hemiparesis, but with ataxia on same side as weakness; [locations] Same as pure motor hemiparesis (posterior limb of internal capsule, ventral pons, corona radiata)",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-SUB-007 0.95; LOC-CB-001 0. Fuentes heredadas de: LOC-SUB-007."
+}

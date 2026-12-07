@@ -1,0 +1,15 @@
+{
+  "id": "C05_conduccion",
+  "claim": "Afasia de conducción (fluente, comprende, no repite) → Supramarginal/fascículo arcuato izquierdo",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 19.6",
+      "type": "textbook",
+      "page": "901",
+      "quote": "A patient with normal fluency and normal comprehension, but impaired repetition, has conduction aphasia. This condition is caused by an infarct or other lesions in the peri-Sylvian area that interrupt the arcuate fasciculus or other pathways in the vicinity of the supramarginal gyrus",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-CTX-007 0.75; LOC-CTX-003 0.2. Fuentes heredadas de: LOC-CTX-007."
+}

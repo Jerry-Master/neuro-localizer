@@ -1,0 +1,29 @@
+{
+  "id": "M03_LEMS",
+  "claim": "Lambert-Eaton: debilidad proximal de piernas + arreflexia, sin fatigabilidad ocular (facilitación y disautonomía sin campo) → Unión neuromuscular presináptica (canales de Ca VGCC)",
+  "sources": [
+    {
+      "ref": "StatPearls: Lambert-Eaton Myasthenic Syndrome",
+      "type": "review",
+      "quote": "proximal weakness, autonomic dysfunction, and impaired reflexes … post-exercise facilitation, where reflexes and strength get stronger after repeated contractions",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK507891/",
+      "accessed": "2026-12-07"
+    },
+    {
+      "ref": "StatPearls: Electrodiagnostic Evaluation of Neuromuscular Junction Disorder",
+      "type": "review",
+      "quote": "post-exercise facilitation is observable after a brief 10-second maximum isometric contraction",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562302/",
+      "accessed": "2026-12-07"
+    },
+    {
+      "ref": "StatPearls: Guillain-Barre Syndrome",
+      "type": "review",
+      "quote": "an ascending pattern of weakness is more common, with the lower extremities affected earlier than the upper extremities … deep tendon reflexes are typically absent (areflexia) or reduced",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532254/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Correctamente aproximado (0.10.0): sin evolución temporal ni facilitación post-ejercicio, Lambert-Eaton y GBS motor no se separan (StatPearls LEMS/GBS). Motor (conf): low_confidence, LOC-PNP-002 0.5; LOC-NMJ-002 0.34. Fuentes heredadas de: LOC-NMJ-002, LOC-PNP-002."
+}

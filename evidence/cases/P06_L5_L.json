@@ -1,0 +1,22 @@
+{
+  "id": "P06_L5_L",
+  "claim": "Radiculopatía L5 izquierda (pie caído con inversión y abducción de cadera débiles) → Raíz L5 izquierda",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 8.6",
+      "type": "textbook",
+      "page": "333",
+      "quote": "L4: Iliopsoas, quadriceps; Patellar tendon (knee jerk); Knee, medial lower leg … L5: Foot dorsiflexion, big toe extension, foot eversion, inversion; None; Dorsum of foot, big toe … S1: Foot plantar flexion; Achilles tendon (ankle jerk); Lateral foot, small toe, sole",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "365",
+      "quote": "In fibular nerve palsy, there is foot drop, with weakness of foot dorsiflexion and eversion, and sensory loss over the dorsolateral foot and shin … L5 radiculopathy includes weakness of foot dorsiflexion, eversion, and inversion, while in fibular nerve palsy, foot inversion is spared",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-RAD-051 0.93; LOC-PLX-002 0.06. Fuentes heredadas de: LOC-RAD-051."
+}

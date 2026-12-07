@@ -1,0 +1,15 @@
+{
+  "id": "C10_negligencia_aislada",
+  "claim": "Heminegligencia izquierda aislada → Lóbulo parietal inferior / unión temporoparietal derecha",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
+      "type": "textbook",
+      "page": "399",
+      "quote": "Right MCA inferior division: Profound left hemineglect. Left visual field and somatosensory deficits are often present … Some mild, left-sided weakness may be present.",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-CTX-006 0.66. Fuentes heredadas de: LOC-CTX-006."
+}

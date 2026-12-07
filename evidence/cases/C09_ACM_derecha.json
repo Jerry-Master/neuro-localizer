@@ -1,0 +1,15 @@
+{
+  "id": "C09_ACM_derecha",
+  "claim": "ACM derecha: negligencia izquierda + anosognosia + hemiparesia y hemianopsia izquierdas → Hemisferio derecho (parietal inferior/ACM)",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
+      "type": "textbook",
+      "page": "399",
+      "quote": "Right MCA superior division: Left face and arm weakness of the upper motor neuron type. Left hemineglect is present to a variable extent.",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-CTX-002 0.95; LOC-SUB-001 0. Fuentes heredadas de: LOC-CTX-002."
+}

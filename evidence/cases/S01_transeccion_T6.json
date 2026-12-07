@@ -1,0 +1,15 @@
+{
+  "id": "S01_transeccion_T6",
+  "claim": "Sección medular completa T6 (paraplejía, nivel T6 todas las modalidades, retención) → Médula torácica T6 (transección completa); la lesión está en el nivel o 1–2 segmentos por encima",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
+      "type": "textbook",
+      "page": "290-291",
+      "quote": "All sensory and motor pathways are either partially or completely interrupted. There is often a sensory level, meaning diminished sensation in all pathways … dermatomes below the level of the lesion",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-SC-001 0.95; LOC-CE-001 0. Fuentes heredadas de: LOC-SC-001."
+}

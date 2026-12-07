@@ -1,0 +1,15 @@
+{
+  "id": "S03_cordon_anterior_T8",
+  "claim": "Síndrome medular anterior T8 (paraplejía + nivel termoalgésico, vibración/posición conservadas) → 2/3 anteriores de la médula T8 (arteria espinal anterior)",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
+      "type": "textbook",
+      "page": "292",
+      "quote": "Damage to the anterolateral pathways causes loss of pain and temperature sensation below the level of the lesion, and damage to the anterior horn cells produces lower motor neuron weakness at the level of the lesion. With larger lesions, the lateral corticospinal tracts may also be involved",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-SC-005 0.94; LOC-SC-001 0.06. Fuentes heredadas de: LOC-SC-005."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "C06_transcortical_motora",
+  "claim": "Afasia transcortical motora (no fluente, repite bien) → Frontal dorsolateral/AMS izquierda (anterior a Broca; ACA o frontera ACA-ACM)",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
+      "type": "textbook",
+      "page": "398",
+      "quote": "Left MCA inferior division: Fluent, or Wernicke's, aphasia and a right visual field deficit … Motor findings are usually absent",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Motor (conf): localized, LOC-CTX-003 0.79. Fuentes heredadas de: LOC-CTX-003."
+}

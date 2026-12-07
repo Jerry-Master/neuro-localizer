@@ -1,0 +1,15 @@
+{
+  "id": "C08_anomia_aislada",
+  "claim": "Afasia anómica aislada → Hemisferio dominante, poco localizadora (temporal inferior/angular); incierto es aceptable",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
+      "type": "textbook",
+      "page": "398",
+      "quote": "Left MCA inferior division: Fluent, or Wernicke's, aphasia and a right visual field deficit … Motor findings are usually absent",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Correctamente incierto: la anomia aparece en todos los tipos de afasia y no localiza por sí sola (Blumenfeld KCC 19.6); solo hemisferio dominante. Motor (conf): undetermined, LOC-CTX-003 0.5. Fuentes heredadas de: LOC-CTX-003."
+}

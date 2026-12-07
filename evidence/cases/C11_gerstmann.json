@@ -1,0 +1,15 @@
+{
+  "id": "C11_gerstmann",
+  "claim": "Síndrome de Gerstmann (agrafia, acalculia, agnosia digital, desorientación D-I) → Giro angular izquierdo (parietal inferior dominante)",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 2",
+      "type": "textbook",
+      "page": "43",
+      "quote": "Lesions in the inferior parietal lobule in the left hemisphere can produce … difficulty with calculations, right–left confusion, inability to identify fingers by name (finger agnosia), and difficulties with written language. This group of abnormalities is called Gerstmann's syndrome.",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-CTX-008 0.79. Fuentes heredadas de: LOC-CTX-008."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "P04_C8_R",
+  "claim": "Radiculopatía C8 derecha → Raíz C8 derecha",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 8.1 y KCC 9.1",
+      "type": "textbook",
+      "page": "328-329, 362",
+      "quote": "Differential diagnosis includes ulnar neuropathy or C8–T1 radiculopathies.",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Motor (conf): localized, LOC-RAD-018 0.95. Fuentes heredadas de: LOC-RAD-018."
+}

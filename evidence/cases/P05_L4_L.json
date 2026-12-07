@@ -1,0 +1,15 @@
+{
+  "id": "P05_L4_L",
+  "claim": "Radiculopatía L4 izquierda → Raíz L4 izquierda",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 8.6",
+      "type": "textbook",
+      "page": "333",
+      "quote": "L4: Iliopsoas, quadriceps; Patellar tendon (knee jerk); Knee, medial lower leg … L5: Foot dorsiflexion, big toe extension, foot eversion, inversion; None; Dorsum of foot, big toe … S1: Foot plantar flexion; Achilles tendon (ankle jerk); Lateral foot, small toe, sole",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "El caso usa inversión débil como dato de L4; Blumenfeld Tabla 8.6 pone la inversión en L5 (tibial posterior). El motor localiza L4 por cuádriceps + rotuliano + dermatoma L4, que sí son L4. Motor (conf): localized, LOC-RAD-041 0.66; LOC-PLX-002 0.34. Fuentes heredadas de: LOC-RAD-041."
+}

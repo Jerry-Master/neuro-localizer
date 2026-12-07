@@ -1,0 +1,22 @@
+{
+  "id": "C13_hemianopsia_ACP",
+  "claim": "Hemianopsia homónima derecha con respeto macular (ACP izquierda) → Corteza occipital izquierda (calcarina), ACP",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
+      "type": "textbook",
+      "page": "399",
+      "quote": "Left PCA: Right homonymous hemianopia. Extension to the splenium of the corpus callosum can …",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 11.2 y Figura 11.15",
+      "type": "textbook",
+      "page": "473-474",
+      "quote": "Retrochiasmal lesions … generally cause homonymous visual field defects … Lesions of the temporal lobe therefore cause a contralateral superior quadrantanopia, or \"pie in the sky\" … lesions involving the parietal lobe can interrupt the upper portions of the optic radiations",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-CTX-004 0.95. Fuentes heredadas de: LOC-CTX-004."
+}
