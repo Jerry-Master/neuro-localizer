@@ -529,8 +529,8 @@ export const localize = (examIn: any, options: Options = {}): any => {
       const H0 = entropy(comp.map(({ h }) => key(h)), TEMP);
       const outcome = (p: string, v: unknown) => {
         const e2 = structuredClone(exam); setPtr(e2, p, v);
-        const n2 = normalize(e2);
-        const sc = scorer({ exam: e2, norm: n2, signs }, n2, e2, true);
+        const d2 = deriveSigns(e2); // re-derive signs: a hypothetical finding can create one (e.g. Babinski → UMN)
+        const sc = scorer(d2.base, d2.norm, d2.exam, true);
         const ks = comp.map(({ h }) => { const h2 = sc(h.rule, h.order, h.S); return h2 ? key(h2) : -Infinity; });
         const best = ks.reduce((bi, k, i) => (k > ks[bi] ? i : bi), 0);
         return { H: entropy(ks, TEMP), top: Number.isFinite(ks[best]) ? comp[best].id : null };
