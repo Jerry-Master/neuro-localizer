@@ -252,12 +252,17 @@ html, body { font-family: var(--nl-font-sans); }
 .nl-viewer .nl-vctl .nl-vbtn { border-radius: 0 !important; width: 48px; height: 48px; background: var(--nl-surface-2); color: var(--nl-text); border: 0 !important; }
 .nl-viewer .nl-vctl .nl-vbtn.is-on { background: var(--nl-primary); color: #fff; }
 .nl-viewer .nl-vpanel { left: 68px !important; right: auto !important; top: 12px !important; bottom: auto !important; position: absolute; }
-.nl-viewer.is-full .nl-vpanel { position: fixed; }
+.nl-viewer.is-full .nl-vpanel { position: fixed; top: calc(64px + var(--nl-safe-top)) !important; }
 .nl-viewer .nl-vseg button, .nl-viewer .nl-vseg { border-radius: 0 !important; }
 .nl-viewer .nl-vseg button.is-on { color: #fff; }
-.nl-viewer .nl-vpanel-head { display: none; }
+.nl-viewer .nl-vpanel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.nl-viewer .nl-vclose, .nl-viewer .nl-vpanel-head .nl-vpanel-x {
+  width: auto !important; height: 44px !important; min-height: 44px; padding: 0 14px;
+  background: var(--nl-surface) !important; color: var(--nl-text) !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none; clip-path: var(--nl-cut); }
+.nl-viewer .nl-vpill { max-width: calc(100% - 232px); background: var(--nl-surface); box-shadow: none; border-radius: 0; clip-path: var(--nl-cut); }
 .nl-viewer .nl-vctl, .nl-viewer.is-full .nl-vctl { flex-direction: column !important; left: 12px !important; right: auto !important; top: 12px !important; bottom: auto !important; }
-/* below the Cerrar button (44 px + 8 px gap): both used to sit at 12,12 and the rail covered Cerrar */
+/* below the Cerrar pill (44 px + 8 px gap): both used to sit at 12,12 and the rail covered Cerrar */
 .nl-viewer.is-full .nl-vctl { top: calc(64px + var(--nl-safe-top)) !important; }
 .nl-vinsp, .nl-vinsp.is-full { right: 12px !important; left: auto !important; top: auto !important; bottom: 72px; width: 280px; max-height: 50%; }
 .nl-vinsp .nl-btn[aria-pressed="true"] { background: var(--nl-primary); color: #fff; }

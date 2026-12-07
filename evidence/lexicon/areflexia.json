@@ -1,0 +1,14 @@
+{
+  "id": "areflexia",
+  "claim": "Arreflexia generalizada = segunda motoneurona difusa (p. ej. Guillain-Barré).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.1",
+      "type": "textbook",
+      "page": "327",
+      "quote": "Presentation is with ascending progressive weakness, areflexia, and tingling paresthesias of the hands and feet",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

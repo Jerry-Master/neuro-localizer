@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["id", "claim", "sources", "verdict"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "claim": { "type": "string", "minLength": 10 },
+    "sources": { "type": "array", "items": {
+      "type": "object", "required": ["ref", "type", "quote"], "additionalProperties": false,
+      "properties": {
+        "ref": { "type": "string" }, "type": { "enum": ["textbook", "review", "guideline", "case_report", "atlas"] },
+        "page": { "type": "string" }, "quote": { "type": "string", "minLength": 10 }, "url": { "type": ["string", "null"] },
+        "accessed": { "type": "string" } } } },
+    "verdict": { "enum": ["supported", "corrected", "partial", "needs-source"] },
+    "notes": { "type": "string" }
+  }
+}

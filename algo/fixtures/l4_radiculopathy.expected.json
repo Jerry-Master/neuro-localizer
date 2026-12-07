@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-012-l4-radic-l",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "<engine>",
+    "ruleset_version": "<ruleset>"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Raíz L4 izquierda"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -60,7 +64,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "pns.lumbosacral.l.root_l4",
-        "label": "Raíz L4 izquierda"
+        "label": "Raíz L4 izquierda",
+        "short_label": "Raíz L4 izquierda"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -110,7 +115,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "pns.lumbosacral.l.plexus",
-        "label": "Plexo lumbosacro izquierdo (tronco lumbosacro)"
+        "label": "Plexo lumbosacro izquierdo (tronco lumbosacro)",
+        "short_label": "Plexo lumbosacro izquierdo"
       },
       "compatibility": "less",
       "specificity": "specific",

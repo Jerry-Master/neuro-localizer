@@ -1,0 +1,15 @@
+{
+  "id": "B09_INO_R",
+  "claim": "Oftalmoplejía internuclear derecha (no aduce OD, nistagmo del OI en abducción) → FLM derecho",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.8",
+      "type": "textbook",
+      "page": "589",
+      "quote": "By definition, the side of the INO is the side of the lesion in the MLF … In an INO, eye adduction on the affected side is impaired with horizontal gaze but is often spared during convergence",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-BS-022 0.88. Fuentes heredadas de: LOC-BS-022."
+}

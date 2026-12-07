@@ -1,0 +1,14 @@
+{
+  "id": "tinel",
+  "claim": "Tinel en el túnel carpiano: apoya mediano en la muñeca; poco sensible/específico.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1, túnel carpiano",
+      "type": "textbook",
+      "page": "363",
+      "quote": "they are not very sensitive or specific. These include Tinel’s sign, in which the median nerve is percussed in the carpal tunnel",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

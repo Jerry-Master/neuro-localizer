@@ -1,0 +1,22 @@
+{
+  "id": "LOC-SUB-007",
+  "claim": "Hemiparesia con ataxia del mismo lado → cápsula interna posterior, corona radiata o base de la protuberancia contralateral (ataxia-hemiparesia).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.8 y p. 661",
+      "type": "textbook",
+      "page": "660-661",
+      "quote": "Involvement of the pontine nuclei and pontocerebellar fibers can cause ataxia, which is usually contralateral (on the same side as the hemiparesis), resulting in the syndrome called ataxic hemiparesis",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.3",
+      "type": "textbook",
+      "page": "404",
+      "quote": "Ataxic hemiparesis: Same as pure motor hemiparesis, but with ataxia on same side as weakness; [locations] Same as pure motor hemiparesis (posterior limb of internal capsule, ventral pons, corona radiata)",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Tabla 10.3: mismas localizaciones que la hemiparesia motora pura (cápsula interna posterior, base de la protuberancia, corona radiata)."
+}

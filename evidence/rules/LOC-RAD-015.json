@@ -1,0 +1,14 @@
+{
+  "id": "LOC-RAD-015",
+  "claim": "Debilidad de deltoides/infraespinoso/bíceps, reflejo bicipital disminuido e hipoestesia en hombro → raíz C5.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 8.5",
+      "type": "textbook",
+      "page": "332",
+      "quote": "C5: Deltoid, infraspinatus, biceps; Biceps, pectoralis reflex; Shoulder, upper lateral arm … C6: Wrist extensors, biceps; Biceps, brachioradialis; First and second fingers, lateral forearm … C7: Triceps; Triceps; Third finger",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

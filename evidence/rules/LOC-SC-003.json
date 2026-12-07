@@ -1,0 +1,22 @@
+{
+  "id": "LOC-SC-003",
+  "claim": "Anestesia en silla de montar + disfunción esfinteriana precoz, simétrica, con rotulianos conservados → cono medular (S2–Co1).",
+  "sources": [
+    {
+      "ref": "StatPearls: Conus and Cauda Equina Tumors (tabla de historia clínica)",
+      "type": "review",
+      "quote": "bladder dysfunction and impotence early in CMS … later in CES; symmetric weakness and saddle anesthesia in conus, asymmetric in cauda equina",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK441878/",
+      "accessed": "2026-12-07"
+    },
+    {
+      "ref": "StatPearls: Neuroanatomy, Conus Medullaris",
+      "type": "review",
+      "quote": "conus medullaris syndrome causes both upper and lower motor neuron features, whereas cauda equina syndrome causes predominantly lower motor neuron features",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK545227/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Simetría y esfínter precoz respaldados. Reflejos: las fuentes discrepan (StatPearls Conus Medullaris menciona rasgos de primera y segunda motoneurona; la revisión de tumores lista arreflexia en ambos). La regla ya no exige reflejos: correcto."
+}

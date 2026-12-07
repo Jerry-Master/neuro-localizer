@@ -1,0 +1,22 @@
+{
+  "id": "LOC-CTX-004",
+  "claim": "Hemianopsia homónima contralateral → vía retroquiasmática; con respeto macular → corteza occipital; cuadrantanopsia superior → asa de Meyer (temporal); inferior → radiación parietal.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
+      "type": "textbook",
+      "page": "399",
+      "quote": "Left PCA: Right homonymous hemianopia. Extension to the splenium of the corpus callosum can …",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 11.2 y Figura 11.15",
+      "type": "textbook",
+      "page": "473-474",
+      "quote": "Retrochiasmal lesions … generally cause homonymous visual field defects … Lesions of the temporal lobe therefore cause a contralateral superior quadrantanopia, or \"pie in the sky\" … lesions involving the parietal lobe can interrupt the upper portions of the optic radiations",
+      "url": null
+    }
+  ],
+  "verdict": "corrected",
+  "notes": "Corregido en 0.10.0: el patrón del campo era un único hallazgo y el motor se abstenía (0,34). Ahora respeto macular y cuadrantanopsia suman como discriminadores (+3). Sin respeto macular la hemianopsia sigue indeterminada (cintilla, radiación o corteza), como en Blumenfeld."
+}

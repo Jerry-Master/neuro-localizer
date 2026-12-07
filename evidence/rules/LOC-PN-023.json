@@ -1,0 +1,15 @@
+{
+  "id": "LOC-PN-023",
+  "claim": "Hipoestesia/parestesias en territorio del mediano sin debilidad → mediano, probablemente en el túnel carpiano (patrón sensitivo).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "361",
+      "quote": "the abductor pollicis brevis, which abducts the thumb perpendicular to the plane of the palm … Symptoms often include sensory loss in the first, second, and third digits, as well as prominent paresthesias that are most bothersome at night",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Blumenfeld describe el túnel carpiano con síntomas sensitivos dominantes; la ausencia de comparador cubital deja la confianza baja (como hace la regla)."
+}

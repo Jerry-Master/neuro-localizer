@@ -1,0 +1,21 @@
+{
+  "id": "chorea",
+  "claim": "Corea = ganglios basales (contralateral si focal).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 16.1",
+      "type": "textbook",
+      "page": "758",
+      "quote": "caused by focal basal ganglia lesions such as, infarct, hemorrhage ... the movement disorder is con- tralateral to the basal ganglia lesion",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 16.1, corea",
+      "type": "textbook",
+      "page": "760",
+      "quote": "A major cause of chorea is Huntington’s disease",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

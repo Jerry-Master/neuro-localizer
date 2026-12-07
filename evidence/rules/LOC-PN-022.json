@@ -1,0 +1,14 @@
+{
+  "id": "LOC-PN-022",
+  "claim": "Imposibilidad de flexionar la falange distal de pulgar e índice (signo del OK) sin pérdida sensitiva → nervio interóseo anterior.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "361",
+      "quote": "The anterior interosseous nerve is a purely motor branch of the median nerve that can occasionally become entrapped or injured in the forearm, causing forearm pain and difficulty forming the first two fingers into the \"OK sign.\"",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

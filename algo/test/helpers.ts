@@ -15,10 +15,14 @@ export const validateExam = ajv.compile(load("schema/exam.schema.json"));
 export const validateOut = ajv.compile(load("schema/localization.schema.json"));
 export const errs = (v: any) => JSON.stringify(v.errors?.slice(0, 5), null, 1);
 
-/** registry_version belongs to Neuro3D and moves independently: masked for golden comparison. */
+/** Versions are masked for golden comparison: registry_version belongs to Neuro3D; engine/ruleset versions live only in
+ *  engine.ts constants (docs/versioning.md), so a bump never touches fixtures. Goldens pin behavior, not version strings. */
+/** Goldens store version placeholders, so regenerating never rewrites files just because a version moved (docs/versioning.md). */
+export const pinVersions = (o: any) => ({ ...o, ...(o.engine ? { engine: { version: "<engine>", ruleset_version: "<ruleset>" } } : {}) });
 export const mask = (o: any) => {
   const c = structuredClone(o);
   c.registry_version = "<registry>";
+  if (c.engine) c.engine = { version: "<engine>", ruleset_version: "<ruleset>" };
   c.highlight.registry_version = "<registry>";
   return c;
 };
@@ -74,7 +78,7 @@ export const EXPECTED_TOP: Record<string, string> = {
   cerebellar_left: "LOC-CB-001", cervical_myelopathy: "LOC-SC-004", cn3_pupil_right: "LOC-CN-003", cn6_palsy_left: "LOC-CN-006",
   diabetic_polyneuropathy: "LOC-PNP-001", guillain_barre: "LOC-PNP-002", ino_right: "LOC-BS-022", lacunar_pure_motor_right: "LOC-SUB-001",
   mca_global_aphasia: "LOC-CTX-001", meralgia_paresthetica_left: "LOC-PN-050", millard_gubler_left: "LOC-BS-023", myasthenia_gravis: "LOC-NMJ-001",
-  parkinsonism_right: "LOC-SUB-004", pca_hemianopia_right: "LOC-CTX-004", right_mca_neglect: "LOC-CTX-002", s1_radiculopathy_left: "LOC-RAD-061",
+  parkinsonism_right: "LOC-SUB-004", pca_hemianopia_right: "LOC-CTX-004", right_mca_neglect: "LOC-CTX-002", neglect_isolated_left: "LOC-CTX-006", s1_radiculopathy_left: "LOC-RAD-061",
   subacute_combined_degeneration: "LOC-SC-007", thalamic_pure_sensory_left: "LOC-SUB-003", transverse_myelitis_t6: "LOC-SC-001", vestibular_neuritis_right: "LOC-CN-008",
   weber_left: "LOC-BS-011", wernicke_left_temporal: "LOC-CTX-003",
 };

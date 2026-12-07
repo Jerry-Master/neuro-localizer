@@ -1,0 +1,14 @@
+{
+  "id": "LOC-CTX-008",
+  "claim": "Acalculia, confusión derecha-izquierda, agnosia digital y agrafia → lobulillo parietal inferior dominante (giro angular; Gerstmann).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 2",
+      "type": "textbook",
+      "page": "43",
+      "quote": "Lesions in the inferior parietal lobule in the left hemisphere can produce … difficulty with calculations, right–left confusion, inability to identify fingers by name (finger agnosia), and difficulties with written language. This group of abnormalities is called Gerstmann's syndrome.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

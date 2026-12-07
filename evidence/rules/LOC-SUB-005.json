@@ -1,0 +1,14 @@
+{
+  "id": "LOC-SUB-005",
+  "claim": "Déficit sensitivo + hemiparesia contralaterales sin signos corticales → región talamocapsular contralateral (ictus sensitivomotor).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.3",
+      "type": "textbook",
+      "page": "404",
+      "quote": "Sensorimotor stroke (thalamocapsular lacune): Combination of thalamic lacune and pure motor hemiparesis; Posterior limb of the internal capsule, and either thalamic VPL",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

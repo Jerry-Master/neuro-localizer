@@ -1,0 +1,15 @@
+{
+  "id": "LOC-SC-004",
+  "claim": "Signos de primera motoneurona en ambas piernas + afectación de manos (debilidad, Hoffmann, hipoestesia o reflejos invertidos) → médula cervical (mielopatía).",
+  "sources": [
+    {
+      "ref": "StatPearls: Cervical Myelopathy",
+      "type": "review",
+      "quote": "A positive Hoffmann sign points to an upper motor neuron lesion and corticospinal dysfunction, usually from cervical cord compression; hand numbness and paresthesias are the most frequent symptoms",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482312/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Hoffmann aislado no basta (hasta 3 % de la población sana lo tiene); la regla exige además signos piramidales en piernas."
+}

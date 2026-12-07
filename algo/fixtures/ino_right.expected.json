@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-ino-right",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "<engine>",
+    "ruleset_version": "<ruleset>"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Fascículo longitudinal medial derecho"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -31,7 +35,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "bs.pons.r.medial_longitudinal_fasciculus",
-        "label": "Fascículo longitudinal medial derecho"
+        "label": "Fascículo longitudinal medial derecho",
+        "short_label": "Fascículo longitudinal medial derecho"
       },
       "compatibility": "most",
       "specificity": "specific",

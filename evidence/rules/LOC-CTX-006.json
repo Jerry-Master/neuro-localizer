@@ -1,0 +1,14 @@
+{
+  "id": "LOC-CTX-006",
+  "claim": "Heminegligencia aislada → corteza parietal inferior no dominante contralateral (división inferior de la ACM).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
+      "type": "textbook",
+      "page": "399",
+      "quote": "Right MCA inferior division: Profound left hemineglect. Left visual field and somatosensory deficits are often present … Some mild, left-sided weakness may be present.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

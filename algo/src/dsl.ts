@@ -19,12 +19,17 @@ export interface HypTemplate {
   span?: "root" | "hemicord" | "transverse" | "params" | { from: string; to: string };
   /** Per-rule confidence cap (low-certainty rules, MedBot ronda 3 ≈0.5 ⚑). */
   cap?: number;
+  /** 0.9.0 (MedBot PR #8): «aproximado» — when this hypothesis leads, the status is low_confidence (view «approximate»), never
+   *  localized; DISCRIMINATE then looks for the findings its differential references (LEMS without facilitation, ocular MG
+   *  without fatigability). */
+  approximate?: boolean;
   structure: { atlas_id: string } & Text; syndrome: ({ code: string } & Text) | null;
   territory: ({ atlas_id: string } & Text) | null; lesion_pattern: string; prior: number;
   explains: string[]; contradicts: { when: Cond; kind: "hard" | "incompatible" | "soft"; perFinding?: boolean }[];
   highlight: HL[]; spans?: { tract: string; side: "s" | "o" | "l" | "r"; role: "lesion" | "pathway"; whole?: boolean }[];
   camera: { focus: string; view: string }; layers: string[];
-  suggest?: ({ pointer: string } & Text)[];
+  /** `always`: shown even if the pointer is already in the exam (advice to RE-examine); `with`: only when one of these rules is a non-leading hypothesis ≥ 0.25. */
+  suggest?: ({ pointer: string; always?: boolean; with?: string[] } & Text)[];
   discriminators?: DiscRef[];
 }
 export interface LocRule {
@@ -38,4 +43,13 @@ export type Rule = DeriveRule | LocRule;
 export const MB = "medical-review.md §01-v0 A";
 export const fn = (name: string, args?: Record<string, unknown>): Cond => ({ fn: name, ...(args ? { args } : {}) });
 export const sign = (code: string, side: "S" | "O" | "any" = "S"): Cond => ({ sign: code, side });
+const ABN = (...g: string[]): Cond => fn("abn", { items: g.map((x) => ({ g: x })) });
+const NON_MOTOR = ["/sensory/**", "/mental_status/**", "/sphincters/**", "/cranial_nerves/**", "/speech/**", "/coordination/**", "/reflexes/frontal_release/**"];
+/** 0.9.2 NeuroQA overconfidence round: ISOLATED arm monoparesis = one weak arm and NO corroboration (no sensory, reflex, pyramidal, LMN-motor, cranial, cortical,
+ *  sphincter or coordination finding). Root/plexus/cortex cannot be told apart → approximate, capped (see rules.ts RADIC, PLX-010, LOC-CTX-009). */
+export const ISO_ARM: Cond = { all: [sign("SIGN.MONOPARESIS_ARM"), { not: ABN(...NON_MOTOR, "/reflexes/**", "/motor/atrophy/**", "/motor/fasciculations/**", "/motor/tone/**", "/motor/ashworth/**", "/motor/maintenance/**", "/motor/scapular_winging/**") }] };
+/** Label of an isolated arm monoparesis (MedBot 0.9.1 §4a): never «raíz C6» / «sistema nervioso periférico»; the differential is explicit. */
+export const ISO_ARM_STRUCT = { atlas_id: "pns.brachial.{s}.root_{root}", es: "Debilidad aislada del brazo {S}; raíz cervical, plexo, corteza motora de la mano o médula cervical (faltan reflejos y sensibilidad)", en: "Isolated {S} arm weakness; cervical root, plexus, hand motor cortex or cervical cord (reflexes and sensation missing)" };
+/** Arm monoparesis + UMN signs and nothing to separate capsule from cervical cord / cortex (no face, leg, cortical, sensory or cranial finding). */
+export const ISO_ARM_UMN: Cond = { all: [sign("SIGN.MONOPARESIS_ARM"), sign("SIGN.UMN_PATTERN"), { not: ABN(...NON_MOTOR) }] };
 

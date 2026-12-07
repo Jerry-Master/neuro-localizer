@@ -1,0 +1,14 @@
+{
+  "id": "LOC-BS-022",
+  "claim": "Aducción limitada de un ojo con nistagmo del ojo abductor y convergencia conservada → fascículo longitudinal medial del mismo lado (OIN).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.8",
+      "type": "textbook",
+      "page": "589",
+      "quote": "By definition, the side of the INO is the side of the lesion in the MLF … In an INO, eye adduction on the affected side is impaired with horizontal gaze but is often spared during convergence",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

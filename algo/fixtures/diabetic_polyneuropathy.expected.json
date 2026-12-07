@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-diabetic-polyneuropathy",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "<engine>",
+    "ruleset_version": "<ruleset>"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Nervios periféricos, de forma difusa y dependiente de longitud"
+  },
   "derived_signs": [],
   "hypotheses": [
     {
@@ -15,7 +19,8 @@
       "level": "peripheral_nerve",
       "side": "bilateral",
       "structure": {
-        "label": "Nervios periféricos, de forma difusa y dependiente de longitud (los más largos primero)"
+        "label": "Nervios periféricos, de forma difusa y dependiente de longitud (los más largos primero)",
+        "short_label": "Nervios periféricos, de forma difusa y dependiente de longitud"
       },
       "compatibility": "most",
       "specificity": "specific",

@@ -1,0 +1,22 @@
+{
+  "id": "LOC-NMJ-002",
+  "claim": "Debilidad proximal con hipo/arreflexia y síntomas autonómicos (boca seca), con facilitación tras contracción → unión neuromuscular presináptica (Lambert-Eaton).",
+  "sources": [
+    {
+      "ref": "StatPearls: Lambert-Eaton Myasthenic Syndrome",
+      "type": "review",
+      "quote": "proximal weakness, autonomic dysfunction, and impaired reflexes … post-exercise facilitation, where reflexes and strength get stronger after repeated contractions",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK507891/",
+      "accessed": "2026-12-07"
+    },
+    {
+      "ref": "StatPearls: Electrodiagnostic Evaluation of Neuromuscular Junction Disorder",
+      "type": "review",
+      "quote": "post-exercise facilitation is observable after a brief 10-second maximum isometric contraction",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562302/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Sin campo de facilitación en el examen, la regla queda «aproximada» (correcto). La facilitación refleja se describe solo en ~40 %; un estudio (Odabasi 2002) la considera poco frecuente."
+}

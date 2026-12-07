@@ -1,0 +1,15 @@
+{
+  "id": "B17_bell_R",
+  "claim": "Parálisis facial periférica derecha (Bell) con hiperacusia y disgeusia → VII par derecho (canal facial, proximal a la cuerda del tímpano)",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14G,H",
+      "type": "textbook",
+      "page": "244",
+      "quote": "LOCATIONS RULED IN: Common—peripheral facial nerve (CN VII). Uncommon—lesions in the face area of the primary motor cortex or in the genu of the internal capsule … Facial nerve or nucleus lesions (lower motor neuron): The forehead and orbicularis oculi are not spared",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-CN-007 0.95. Fuentes heredadas de: LOC-CN-007."
+}

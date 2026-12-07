@@ -1,0 +1,15 @@
+{
+  "id": "P03_C7_R",
+  "claim": "Radiculopatía C7 derecha (la cervical más frecuente) → Raíz C7 derecha",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 8.5",
+      "type": "textbook",
+      "page": "332",
+      "quote": "C5: Deltoid, infraspinatus, biceps; Biceps, pectoralis reflex; Shoulder, upper lateral arm … C6: Wrist extensors, biceps; Biceps, brachioradialis; First and second fingers, lateral forearm … C7: Triceps; Triceps; Third finger",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-RAD-017 0.95; LOC-PN-041 0. Fuentes heredadas de: LOC-RAD-017."
+}

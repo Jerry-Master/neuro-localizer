@@ -1,0 +1,15 @@
+{
+  "id": "B18_cerebelo_R",
+  "claim": "Síndrome hemisférico cerebeloso derecho → Hemisferio cerebeloso derecho",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 15.2",
+      "type": "textbook",
+      "page": "717",
+      "quote": "lesions of the cerebellar hemispheres cause ataxia in the extremities ipsilateral to the side of the lesion. Similarly, in lesions of the cerebellar peduncles, the ataxia is ipsilateral to the lesion.",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-CB-001 0.66; LOC-BS-024 0.34. Fuentes heredadas de: LOC-CB-001."
+}

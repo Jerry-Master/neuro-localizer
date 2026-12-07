@@ -1,0 +1,14 @@
+{
+  "id": "ageusia",
+  "claim": "Gusto de los 2/3 anteriores de la lengua = VII (cuerda del tímpano).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 12.1, CN VII",
+      "type": "textbook",
+      "page": "515",
+      "quote": "Visceral sensory (special) Taste from anterior two-thirds of tongue",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

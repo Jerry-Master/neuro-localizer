@@ -1,0 +1,21 @@
+{
+  "id": "LOC-CN-011",
+  "claim": "Debilidad del trapecio (hombro caído, elevación débil) ± esternocleidomastoideo → nervio accesorio (XI).",
+  "sources": [
+    {
+      "ref": "StatPearls: Anatomy, Back, Trapezius",
+      "type": "review",
+      "quote": "Shoulder drop comes from partial trapezius paralysis, while SCM paralysis makes it hard to turn the head against force",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK518994/",
+      "accessed": "2026-12-07"
+    },
+    {
+      "ref": "StatPearls: Anatomy, Head and Neck, Posterior Neck Triangle",
+      "type": "review",
+      "quote": "Injury inside the posterior triangle of the neck affects only the trapezius, as the SCM is supplied higher up",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537289/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "supported"
+}

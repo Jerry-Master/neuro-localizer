@@ -1,0 +1,15 @@
+{
+  "id": "LOC-CTX-003",
+  "claim": "Afasia aislada → corteza perisilviana del hemisferio dominante.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
+      "type": "textbook",
+      "page": "398",
+      "quote": "Left MCA inferior division: Fluent, or Wernicke's, aphasia and a right visual field deficit … Motor findings are usually absent",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Respaldado para afasia fluente (Wernicke) y no fluente (Broca, división superior); la regla no distingue el tipo."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "B12_locked_in",
+  "claim": "Enclaustramiento: tetraplejía + anartria + diplejía facial + parálisis de mirada horizontal bilateral, consciente → Base de la protuberancia bilateral (basilar)",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 14.1",
+      "type": "textbook",
+      "page": "627",
+      "quote": "The usual cause is an infarct in the ventral pons affecting the bilateral corticospinal and corticobulbar tracts … locked-in syndrome often spares vertical eye movements and eye opening.",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-BS-040 0.95; LOC-SC-004 0. Fuentes heredadas de: LOC-BS-040."
+}

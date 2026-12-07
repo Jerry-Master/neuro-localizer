@@ -1,0 +1,22 @@
+{
+  "id": "LOC-CN-009",
+  "claim": "Debilidad del tercio inferior facial con frente respetada → corteza motora facial o rodilla de la cápsula interna contralateral (parálisis facial central).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14G,H",
+      "type": "textbook",
+      "page": "244",
+      "quote": "LOCATIONS RULED IN: Common—peripheral facial nerve (CN VII). Uncommon—lesions in the face area of the primary motor cortex or in the genu of the internal capsule … Facial nerve or nucleus lesions (lower motor neuron): The forehead and orbicularis oculi are not spared",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), caso 10.x",
+      "type": "textbook",
+      "page": "430",
+      "quote": "the facial weakness is of the upper motor neuron type, since the forehead is spared",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Blumenfeld: aislada es poco frecuente; suele acompañarse de brazo/pierna. La regla deja la altura con confianza moderada."
+}

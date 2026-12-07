@@ -1,0 +1,15 @@
+{
+  "id": "S09_mielopatia_cervical",
+  "claim": "Mielopatía cervical espondilótica: Hoffmann bilateral, hiperreflexia, marcha espástica, manos torpes → Médula cervical (C3–C6)",
+  "sources": [
+    {
+      "ref": "StatPearls: Cervical Myelopathy",
+      "type": "review",
+      "quote": "A positive Hoffmann sign points to an upper motor neuron lesion and corticospinal dysfunction, usually from cervical cord compression; hand numbness and paresthesias are the most frequent symptoms",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482312/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-SC-004 0.95. Fuentes heredadas de: LOC-SC-004."
+}

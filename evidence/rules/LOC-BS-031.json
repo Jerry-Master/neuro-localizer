@@ -1,0 +1,15 @@
+{
+  "id": "LOC-BS-031",
+  "claim": "Ataxia ipsilateral, vértigo/nistagmo, hipoalgesia facial ipsilateral y corporal contralateral, Horner ipsilateral, disfagia/disfonía → bulbo lateral ipsilateral (Wallenberg).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.7 y KCC 14.3",
+      "type": "textbook",
+      "page": "658-659",
+      "quote": "Lateral medulla … Wallenberg's syndrome … Ipsilateral ataxia, vertigo, nystagmus, nausea … Ipsilateral facial decreased pain and temperature sense … Contralateral body decreased pain and temperature sense … Ipsilateral Horner's syndrome … Hoarseness, dysphagia",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Blumenfeld: la ronquera o la pérdida de gusto localizan en bulbo y no en protuberancia; la hipoacusia ipsilateral orienta a AICA. Variante con hipoalgesia facial contralateral descrita (fibras cruzadas)."
+}

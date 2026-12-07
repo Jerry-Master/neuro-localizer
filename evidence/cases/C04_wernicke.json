@@ -1,0 +1,15 @@
+{
+  "id": "C04_wernicke",
+  "claim": "Afasia de Wernicke sin paresia → Giro temporal superior posterior izquierdo, ACM inferior",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
+      "type": "textbook",
+      "page": "398",
+      "quote": "Left MCA inferior division: Fluent, or Wernicke's, aphasia and a right visual field deficit … Motor findings are usually absent",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Motor (conf): localized, LOC-CTX-003 0.95. Fuentes heredadas de: LOC-CTX-003."
+}

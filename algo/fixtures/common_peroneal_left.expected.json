@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-005-peroneal-l",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "<engine>",
+    "ruleset_version": "<ruleset>"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "N. peroneo común izquierdo"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -56,7 +60,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "pns.lumbosacral.l.common_peroneal",
-        "label": "N. peroneo común izquierdo (región más frecuente: cabeza del peroné)"
+        "label": "N. peroneo común izquierdo (región más frecuente: cabeza del peroné)",
+        "short_label": "N. peroneo común izquierdo"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -116,7 +121,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "pns.lumbosacral.l.root_l5",
-        "label": "Raíz L5 izquierda"
+        "label": "Raíz L5 izquierda",
+        "short_label": "Raíz L5 izquierda"
       },
       "compatibility": "less",
       "specificity": "specific",
@@ -189,7 +195,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "pns.lumbosacral.l.sciatic",
-        "label": "N. ciático izquierdo, división peronea"
+        "label": "N. ciático izquierdo, división peronea",
+        "short_label": "N. ciático izquierdo, división peronea"
       },
       "compatibility": "less",
       "specificity": "specific",

@@ -1,0 +1,22 @@
+{
+  "id": "S08_cola_caballo",
+  "claim": "Cola de caballo: paraparesia flácida asimétrica + arreflexia + silla de montar + retención → Cola de caballo (raíces lumbosacras)",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.4",
+      "type": "textbook",
+      "page": "332",
+      "quote": "Impaired function of multiple nerve roots below L1 or L2 is called cauda equina syndrome … Sensory loss in an S2 to S5 distribution is sometimes called saddle anesthesia.",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 6 (paraparesia)",
+      "type": "textbook",
+      "page": "246",
+      "quote": "Cauda equina syndrome is associated with sphincter and erectile dysfunction, sensory loss in lumbar or sacral dermatomes, and lower motor neuron signs",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-CE-001 0.95; LOC-SC-003 0. Fuentes heredadas de: LOC-CE-001."
+}

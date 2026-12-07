@@ -1,0 +1,15 @@
+{
+  "id": "LOC-PN-010",
+  "claim": "Pie caído con debilidad de dorsiflexión y eversión, inversión conservada, hipoestesia dorsolateral del pie → nervio peroneo común (cabeza del peroné).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "365",
+      "quote": "In fibular nerve palsy, there is foot drop, with weakness of foot dorsiflexion and eversion, and sensory loss over the dorsolateral foot and shin … L5 radiculopathy includes weakness of foot dorsiflexion, eversion, and inversion, while in fibular nerve palsy, foot inversion is spared",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "La inversión conservada es el discriminador clave frente a L5."
+}

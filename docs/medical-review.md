@@ -1032,3 +1032,218 @@ Reglas de reserva: CRS-011 (patrones no hemisféricos), CRS-025 (IV nuclear cont
 Cambios: CRS-011 solo hemicorporal y CRS-013 cruzado (bulbar); CRS-025 IV con núcleo contralateral candidato; CRS-024 dividida (III, 037 Horner, 038 anisocoria aislada, 039 ptosis parcial); CRS-027 solo INO + 060/061 (mirada) + 062 (lateropulsión); CRS-028 acotada + 063 Weber, 064 campo visual, 065 disartria, 066 mandibular; CRS-035 + 067/068 (desviación lingual sin atrofia); CRS-052 fatigabilidad, CRS-053 meníngeos + aviso `MENINGEAL_SIGNS`; CRS-001/002 prior −0.4 y rótulos. Nuevo `summary.frame`/`summary.indeterminate` (parálisis facial central: lado y sistema claros, altura abierta). UI: preajuste VII Central/Periférica/Completa, indicador «Normal sin confirmar», re-pulsar un ✓ pre-rellenado lo confirma.
 Preguntas abiertas: definición de Periférica vs Completa (¿cierre ocular en Periférica?); 024 y 038 disparan ambas con midriasis simple; empate 067/068; empate 060/061; meníngeos −0.8; olfatorio −0.3 vs −0.5; probabilidad del marco calculada sin término nulo; reflejo mandibular 0/1+.
 Nota: `ui/scripts/export-catalog.mjs` no existe en el repo.
+
+## Revisión médica MedBot · PR #8 (f3/engine) · ruleset 0.8.0 · 2026-12-05 17:20 CET
+
+**Alcance.** Rama f3/engine en el commit `1ca96d7`: ruleset 0.8.0, engine 0.6.0. Reviso las 22 reglas nuevas de 0.7.0 y 0.8.0, las 4 reglas aprobadas que han cambiado, las 2 penalizaciones nuevas y los 2 criterios abiertos (S01b y M01b).
+- No he hecho ningún commit. No he modificado ninguna regla.
+- Todo lo que sigue es una propuesta: necesita la validación de un neurólogo.
+- ⚑ marca un punto incierto o sin una fuente que yo haya podido abrir.
+
+### Cifras comprobadas
+Ejecuté los 81 casos de batch-03 (`/workspace/medbot-notes/batch-03/cases.mjs`, idéntico a `algo/test/b03/cases.mjs`) sobre copias exactas de cada commit, extraídas con `git archive`.
+
+| Motor | conf (OK / incierto / incorrecto) | min (OK / incierto / incorrecto) |
+|---|---|---|
+| main 0.6.0 (`d24e2d3`) | 51 / 11 / 19 | 48 / 11 / 22 |
+| 0.7.0 (`6ea36e1`) | 60 / 10 / 11 | 59 / 10 / 12 |
+| **0.8.0 (`1ca96d7`)** | **70 / 9 / 2** | **70 / 9 / 2** |
+
+- **La cifra que declara NeuroAlgo (70/9/2) es correcta.**
+- **Ninguno de los 81 casos empeora** respecto a 0.6.0 ni a 0.7.0.
+- **Lo que mejora en 0.8.0:** B04, B14, B16, C05, C11, P08 (solo en min), P08b, P15, P16, P17 y P18.
+- **Lo que sigue incorrecto:** M01b y S01b (ver los criterios más abajo).
+- **Lo que sigue incierto (conf):** B01c, C01, C08, C13, C15, C16, C17, C18 y C19.
+
+### Pruebas de sobrecorrección
+Las 22 pruebas están en `/workspace/medbot-notes/batch-03/f3-verify/probes.mjs`.
+
+**Siguen fallando en 0.8.0, y ya fallaban en 0.7.0:**
+- **PR01**, Guillain-Barré (SGB) con diplejía facial: antes salía SGB a 0.95; ahora sale miopatía facial-distal (MUS-002) a 0.85, con enclaustramiento (BS-040) a 0.12.
+- **PR03**, AMAN de predominio proximal: antes salía SGB a 0.95; ahora sale Lambert-Eaton (NMJ-002) a 0.88.
+- **PR04**, miastenia con afectación facial y sin campo de fatigabilidad: sale MUS-002 a 0.95.
+- **PR05**, distrofia facioescapulohumeral (FSHD): la etiqueta dice «distal».
+- **PR06**, raíces C7 y L5 del mismo lado: antes salía la raíz C7 a 0.95; ahora el motor no localiza (`undetermined`).
+
+**Problemas nuevos en 0.8.0:**
+- **PR14**, Horner con déficit C8–T1 (patrón Pancoast): el resultado es `multifocal`, raíz C8 más «bulbo» como lesión del Horner. Debería ser una sola lesión preganglionar.
+- **PR19**, escápula alada por debilidad del trapecio (XI): sale el nervio torácico largo, a 0.34.
+- **PR20**, nistagmo vertical hacia arriba con parálisis de la supraversión, sin disociación luz-cerca: sale Parinaud a 0.65 con estado `localized`.
+
+**Controles correctos en 0.8.0:**
+- PR15: Horner con Wallenberg da bulbo lateral.
+- PR16 y PR17: la raíz C5 gana al tronco superior.
+- PR18: con los aductores débiles sale L4 y no femoral.
+- PR22: el patrón C6 no se confunde con un túnel carpiano.
+- PR21: la conducción sin fluencia explorada queda en 0.5, que es razonable.
+
+**Casos que aciertan por una razón equivocada:**
+- **M03 (Lambert-Eaton):** el motor da exactamente lo mismo que con un AMAN proximal (PR03).
+- **M05 (distrofia miotónica):** MUS-002 no exige debilidad distal ni miotonía.
+- **B16 (Horner):** aparece «localizado» a 0.94, con el bulbo resaltado como lesión, cuando la exploración no permite fijar el nivel.
+
+### Veredictos de las 22 reglas nuevas
+
+| # | Regla | Veredicto | Cambio exacto |
+|---|---|---|---|
+| 1 | LOC-CTX-006 heminegligencia aislada | APROBADA CON CAMBIO | `contradicts` de mirada hacia el lado negligido (`gazeRel toward`): pasarlo de `hard` a `incompatible`. Es atípica, pero no imposible ⚑. |
+| 2 | LOC-SUB-006 hemiparesia sin signos piramidales | APROBADA CON CAMBIO | (a) Exigir ≥2 grupos débiles por miembro o debilidad `definite`. (b) Añadir un `contradicts` soft con `SIGN.APPENDICULAR_ATAXIA` del mismo lado; si no, PR07 da multifocal cerebelo + SUB-006. (c) Cambiar `{s}` por `{s_f}` en la etiqueta y el texto («vía corticoespinal izquierda»). |
+| 3 | LOC-SUB-007 ataxia-hemiparesia | APROBADA CON CAMBIO | Cambiar `{s}` por `{s_f}` en «base de la protuberancia {s}». Opcional: añadir «o corona radiata». |
+| 4 | LOC-BS-032 bulbar medial (Dejerine) | APROBADA CON CAMBIO | `contradicts` por debilidad facial inferior contralateral: pasarlo de `hard` a `soft`. Motivo: debilidad facial en 9 de 27 infartos bulbares mediales, casi siempre contralateral y supranuclear (Akimoto 2017, PMID 28642018; Ahdab 2013, PMID 23849262). Además, el lemnisco medial debe resaltarse con `candidate` si la vibración y la posición son normales. |
+| 5 | LOC-BS-033 Claude | APROBADA | — Coincide con la anatomía descrita (fascículo del III, núcleo rojo medial, pedúnculo cerebeloso superior decusado; fuerza conservada; PMC12334073). |
+| 6 | LOC-BS-040 enclaustramiento | APROBADA CON CAMBIO | Exigir `UMN_ANY` o parálisis bilateral de la mirada horizontal (la diplejía facial sola no basta). Añadir un `contradicts` incompatible con arreflexia generalizada sin plantar extensor, o con debilidad bilateral al cerrar los ojos (facial periférico; SGB con diplejía facial, PMC6821638). ⚑ No `hard`: en la oclusión basilar hiperaguda puede no haber signos piramidales todavía. |
+| 7 | LOC-BS-041 OIN bilateral | APROBADA CON CAMBIO | (a) `syndrome.code` debe ser `SYN.BILATERAL_INO`. WEBINO exige exotropia y orienta al mesencéfalo (PMC13588707, PMC13555602). (b) `structure.atlas_id` apunta solo al FLM izquierdo: usar `bs.pons.m.gross`, que es de línea media. ⚑ El prior 2 vale de forma provisional. |
+| 8 | LOC-NMJ-002 patrón Lambert-Eaton | APROBADA CON CAMBIO | (a) Prior de 0 a −1 (es raro; PMC13655152). (b) Confianza máxima de 0.5 («aproximado») sin un hallazgo discriminante. (c) Discriminante nuevo de facilitación tras el ejercicio, con su campo. (d) SGB siempre en el diferencial: el SGB motor puro supone el 5–15 % (PMC6821638), y PR03 sale igual que M03. |
+| 9 | LOC-MUS-002 miopatía facial y distal | APROBADA CON CAMBIO | (a) La etiqueta «facial y distal (patrón de distrofia miotónica)» solo si se cumple `DSC-DISTAL_WEAK` con debilidad `definite`; si no, usar «miopatía con afectación facial». (b) `DSC-AREFLEXIA` −2. (c) Discriminante nuevo de diplopía u oftalmoparesia −1.5 (orienta a la placa). (d) Confianza por debajo de 0.9 sin miotonía. Arregla PR01, PR04 y PR05. ⚑ La DM1 puede cursar con hiporreflexia, por eso −2 y no `incompatible`. |
+| 10 | DSC-SENSORY_ALL_NORMAL | APROBADA CON CAMBIO | La definición está bien. El peso en LOC-PNP-002 (SGB) baja de −1.5 a −0.5 o se quita. Motivos: SGB motor puro (PMC6821638) y la neuropatía motora multifocal, que no tiene alteración sensitiva (PMID 32119411). El +1 en NMJ-002 y MUS-002 se mantiene. |
+| 11 | DSC-DISTAL_WEAK | APROBADA | — El −1 contra Lambert-Eaton está bien. No hay que subirlo: puede haber debilidad distal (PMC13655152). |
+| 12 | DSC-THORACIC_LEVEL | APROBADA | — Un nivel por encima de L1 no puede ser cola de caballo. S07 y S08 siguen correctos. |
+| 13 | LOC-PN-023 túnel carpiano solo sensitivo | APROBADA | — La afectación de los dedos I–III más la mitad radial del IV es el inicio típico (PMID 28846321). El prior 1 queda por debajo del patrón completo, y PR22 (C6) no se confunde. |
+| 14 | LOC-PN-060 nervio axilar | APROBADA | — Deltoides y redondo menor, con el parche sensitivo lateral del hombro (PMID 30969717). |
+| 15 | LOC-PN-061 nervio torácico largo | APROBADA CON CAMBIO | Añadir un `contradicts` incompatible con trapecio débil (`/cranial_nerves/XI/trapezius/{S}` <5) y una sugerencia de explorar el trapecio. La escápula alada también se debe al trapecio (XI) (PMID 31082049), y PR19 da torácico largo. |
+| 16 | LOC-PN-070 nervio femoral | APROBADA | — Con los aductores (obturador) explorados y normales, se separa de L3–L4: PR18 da L4 y no femoral. El femoral sale de L2–L4 (PMID 32310525). |
+| 17 | LOC-CN-004 IV par | APROBADA | — El núcleo es contralateral porque las fibras se cruzan (PMID 33351409), y la regla lo resalta como vía. |
+| 18 | LOC-PLX-010 tronco superior | APROBADA CON CAMBIO | (a) `DSC-SERRATUS_SPARED`: el peso baja de +2.5 a +1.5. ⚑ El torácico largo recibe ramas de C5–C7, así que un serrato conservado no descarta del todo la raíz C5. (b) Añadir un discriminante `DSC-SERRATUS_WEAK` −2 (serrato débil = raíz, proximal al tronco). PR16 y PR17 están bien hoy. Erb = C5–C6 (PMID 30020632). |
+| 19 | LOC-AUT-001 Horner, nivel sin determinar | APROBADA CON CAMBIO | (a) No resaltar el bulbo como `lesion`: usar `candidate` en todos los segmentos y el frame `system_side`, con la altura abierta como en SUB-006. (b) Si el Horner está aislado, estado `low_confidence` o `undetermined_height`, nunca `localized` ≥0.9. (c) Regla nueva o variante: Horner con déficit C8–T1 del mismo lado = lesión preganglionar en la salida de T1 o el vértice pulmonar, en una sola hipótesis. Hoy PR14 da multifocal raíz C8 + bulbo. Base anatómica: la segunda neurona sale en T1 y asciende por la cadena cervical (PMID 29763176). (d) Sugerencia explícita: un Horner agudo con dolor cervical o facial obliga a descartar una disección carotídea (PMID 37929475, título ⚑). |
+| 20 | LOC-BS-034 Parinaud | APROBADA CON CAMBIO | Quitar `vertical_upbeat` del disparo y dejar `convergence_retraction` y la disociación luz-cerca. La tríada es supraversión, nistagmo de convergencia-retracción y disociación luz-cerca (PMID 28722922). PR20 da Parinaud 0.65 solo con el nistagmo hacia arriba. B04 sigue pasando por la disociación luz-cerca. |
+| 21 | LOC-CTX-007 afasia de conducción | APROBADA | — Expresión y comprensión relativamente conservadas, con fallos al repetir; fascículo arcuato o área parietotemporal (PMID 30725691). Lado dominante, correcto. |
+| 22 | LOC-CTX-008 Gerstmann | APROBADA | — Tétrada clásica (PMID 30137813). La diana parietal inferior dominante es la aproximación correcta al giro angular en el atlas. |
+
+### Veredictos de las 4 reglas aprobadas que han cambiado
+
+| Regla | Cambio | Veredicto | Cambio exacto o comentario |
+|---|---|---|---|
+| DRV-CRB-001 (aprobada) | La ataxia ya no exige fuerza explorada | APROBADA | B18_min pasa a correcto. Una fuerza <4 sigue bloqueando la ataxia. Opcional: sugerencia DISCRIMINATE para explorar la fuerza. |
+| DRV-PN-030 | Patrón cubital con interóseos más sensibilidad cubital, sin pulgar | APROBADA | P09 correcto. C8 se mantiene: P04 y PR11 dan C8 0.83 frente a cubital 0.11. Base: PMID 32310389. |
+| Familia LOC-RAD | Las raíces no se disparan con debilidad de brazo y pierna del mismo lado | APROBADA CON CAMBIO | Excluir solo si **ningún** miembro tiene un marcador radicular (dermatoma, reflejo de esa raíz o miotomo de ≥2 nervios). Si los dos lo tienen, permitir dos raíces o multifocal. Motivo: PR06, C7 + L5, queda sin localizar ⚑ (radiculopatía doble). |
+| LOC-SUB-001 | Incompatible con atrofia lingual | APROBADA | B08 correcto. Con un proceso coexistente (PR08), SUB-001 se mantiene en 0.95. |
+
+**Penalizaciones añadidas a reglas pendientes:**
+- **LOC-CE-001** (−4 con nivel por encima de L1): APROBADA.
+- **LOC-PNP-002** (SENSORY_ALL_NORMAL −1.5): APROBADA CON CAMBIO. Ver la regla 10.
+
+**Resumen:** de 22 reglas nuevas, 9 APROBADAS, 13 APROBADAS CON CAMBIO y 0 RECHAZADAS. De 4 reglas aprobadas que han cambiado, 3 APROBADAS y 1 APROBADA CON CAMBIO.
+
+### Criterios pendientes, con un único test para cada uno
+**S01b** (nivel T6 en shock medular). El nivel sensitivo marca el dermatoma más alto alterado, y la lesión está en ese segmento o por encima:
+- Las fibras espinotalámicas cruzan unos dos segmentos por encima de su entrada (PMID 29939601).
+- Una lesión cervical puede dar un nivel torácico (PMC13236685, PMC13203997).
+- Por eso el «T4–T5» del motor es defendible. Lo que estaba mal era mi expectativa, que solo admitía T5–T6.
+
+> **Test S01b (min y conf):** top-1 `LOC-SC-001`, `level === "spinal_cord"`, `side === "bilateral"`, `structure.atlas_id` coincide con `/^sc\.(c[1-8]|t[1-6])\./`, `status === "localized"` y `confidence ≥ 0.5`.
+
+Recomendación al motor, fuera del test: que la etiqueta diga «Médula a nivel T6 o por encima (con frecuencia T4–T6)» en lugar de «T4–T5».
+
+**M01b** (miastenia ocular sin campo de fatigabilidad). Debe localizar en la placa con confianza baja:
+- La fluctuación es característica.
+- La fatigabilidad aparece «typically, but not always».
+- Las pupilas son normales y se admite debilidad del orbicular (Kupersmith 2025, PMC12620256).
+
+> **Test M01b (min y conf):** top-1 `level === "nmj"`, `status === "low_confidence"`, `0.3 ≤ confidence < 0.6`, y al menos una sugerencia DISCRIMINATE con `pointer` que empiece por `/fatigability` o sea `/cranial_nerves/VII/eye_closure`.
+
+Debe pasar a `localized` ≥0.5 solo con fatigabilidad objetiva o debilidad del orbicular. ⚑ Diferenciales que hay que mantener: III nuclear, miopatía ocular (CPEO o DM1) y causa orbitaria.
+
+**Proyección con mi criterio automático** si se aplican estos tests y el cambio de AUT-001 (B16 pasa a «incierto aceptable»): 70 / 11 / 0.
+
+### Fuentes
+- **StatPearls:** NCBI Bookshelf no se puede abrir desde mi máquina (reCAPTCHA con curl, 403 con el lector web). De esos capítulos cito el **resumen de PubMed** (E-utilities): PMID 32965855, 28846241, 30480945, 32809425, 32644452, 32644454, 32119411, 32310389, 29939601, 28846321, 30969717, 31082049, 32310525, 33351409, 30020632, 29763176, 28722922, 30725691 y 30137813.
+- **Artículos abiertos en texto completo (PMC):** PMC6821638 (Leonhard 2019, SGB), PMC12334073, PMC12620256, PMC13792914, PMC13655152, PMC13588707, PMC13555602, PMC13793378, PMC13823590, PMC13236685 y PMC13203997.
+- **Otros resúmenes de PubMed:** PMID 28642018, 23849262, 38691500 y 37929475 (este último, solo el título ⚑).
+- **Reproducción:** `/workspace/medbot-notes/batch-03/f3-verify/` (`verify.mjs`, `probes.mjs`, `res-*.json`).
+
+## Revisión médica MedBot · PR #8 (f3/engine) · ruleset 0.9.0 · 2026-12-05 17:52 CET
+
+**Alcance.** Ruleset 0.9.0 / engine 0.6.0, commit `d4ed380` (D-0.9.0 de `docs/decisions.md`). Revisión de las 14 peticiones de MedBot, los 6 puntos de NeuroAlgo y las reglas nuevas AUT-002, NMJ-003 y CN-011. Solo lectura sobre el código; este es el único cambio mío en el worktree.
+
+### 1. Cifras verificadas (arnés propio, snapshot `git archive` de `d4ed380`)
+
+| Medida | Afirmación | Verificado |
+|---|---|---|
+| batch-03 (81 casos, OK/incierto/incorrecto) | 69/12/0 | **69/12/0** en `conf` y en `min` (confirmado) |
+| Sondas de sobrecorrección | 22/22 | **22/22** según `want` de cada sonda; `node --test` de NeuroAlgo: 70/70 |
+| Evolución | — | 0.6.0 51/11/19 → 0.7.0 60/10/11 → 0.8.0 70/9/2 → 0.9.0 69/12/0 |
+
+Cambios 0.8.0→0.9.0 (mismos en `min` y `conf`): S01b incorrecto→OK y M01b incorrecto→incierto (las dos disputas, resueltas como acordado); B16 (Horner) y M03 (LEMS) OK→incierto, que es el coste buscado de los topes de los puntos 1 y 5. Los 12 «incierto» son C01, C08, C13, C15, C16, C17, C18, C19, B01c, B16, M01b y M03.
+
+Detalle de las sondas: PR01, PR03, PR05, PR14, PR19, PR20 corregidas; PR04, PR06 y PR07 pasan su `want` literal pero **con matiz** (ver §4: PR04 0,95 con etiqueta «ocular»; PR06 `inconsistent_findings` con C7 0,95 y sin segunda raíz propuesta; PR07 cerebelo derecho primero pero `undetermined` a 0,50).
+
+### 2. Comprobación de mis 14 peticiones
+
+Las 14 están aplicadas. Desviaciones: (a) marcador de raíces: falta el criterio «miotoma de ≥2 nervios» que pedí (solo se usa el criterio sensitivo/reflejo); (b) BS-040: excepción de cierre ocular con signos piramidales (justificada por B12, punto 3); (c) AUT-001 no usa marco `system_side` (punto 5; pero ver la fuga en `summary`); (d) los discriminadores de facilitación y miotonía son imposibles sin campos (punto 2); (e) SUB-007: el texto EN no recoge «corona radiata» (cosmético); (f) BS-034: la rama `convergence_retraction` es código muerto porque ese valor no existe en el enum de nistagmo.
+
+### 3. Veredicto de los 6 puntos
+
+1. **M03 (LEMS) incierta con NMJ-002 ≤ 0,5 — ACEPTO el tope; CON CAMBIO en la expectativa del test.** Sin campo de facilitación, una debilidad proximal arrefléxica pura es clínicamente un Guillain-Barré/AMAN más probable que un LEMS (LEMS raro; GBS motor puro 5–15 %, PMC6821638), pero perder un LEMS tiene coste alto (síndrome paraneoplásico, PMC13792914). Subir el tope no es defendible. Expectativa: *top-2 = LOC-PNP-002 y LOC-NMJ-002; NMJ-002 ≤ 0,50; ninguna ≥ 0,90; M03 cuenta como «incierto» aceptable*. Cambio: hoy M03 y PR03 no emiten ninguna `suggested_exams`; añadir una sugerencia de texto («reexplorar reflejos y fuerza tras 10 s de contracción máxima: la facilitación orienta a LEMS») cuando NMJ-002 ≥ 0,25 sea segunda hipótesis.
+2. **Campos nuevos de examen (fase posterior, no 3) — ACEPTO como diferido. Prioridad:** (P1) facilitación post-esfuerzo, por miembro: {aumento, sin cambio, no explorado}; es el único dato que separa LEMS de GBS/AMAN y desbloquea NMJ-002; (P1–P2) miotonía de agarre y de percusión (tenar/lengua), {presente, ausente}: separa distrofia miotónica de miastenia/miopatía (NBK557446, PMC13793378) y permitiría subir MUS-002 de 0,85 a ~0,95; (P3) nistagmo de convergencia-retracción: no es campo nuevo, basta **añadir el valor al enum** de `nystagmus/type` (tríada de Parinaud, NBK441892); hoy BS-034 depende solo de disociación luz-cerca. Opcional (⚑): prueba del hielo para NMJ-003 (sensibilidad 86 %, especificidad 79 %, PMC12620256). Topes actuales confirmados: NMJ-002 0,5; MUS-002 0,85; BS-034 solo por disociación luz-cerca. NMJ-003 0,55 sin cap alto con ptosis aislada, pero **0,95 en la variante orbicular (ver punto 6)**.
+3. **BS-040: incompatibilidad con debilidad bilateral del cierre ocular solo sin signos piramidales — ACEPTO (⚑).** Clínicamente razonable: en el síndrome de enclaustramiento por lesión pontina ventral, la debilidad facial bilateral inferior/frontal acompaña a la tetraplejía piramidal; la diplejía facial periférica del GBS (con arreflexia) no. Con signos piramidales el cierre ocular débil no excluye protuberancia. Cambio relacionado (⚑, sin fuente abierta sobre el tetraparético flácido hiperagudo): mi sonda H8 (flácido, arrefléxico, parálisis horizontal conjugada bilateral y cierre ocular débil) pasa de BS-040 0,63 (0.8.0) a **PNP-002 0,88** (0.9.0). La parálisis de la mirada horizontal conjugada bilateral es un signo pontino que el GBS no explica bien (oftalmoparesia en Miller-Fisher es otra cosa); no debería quedar BS-040 casi descartada. Propuesta: la incompatibilidad por arreflexia/cierre ocular pasa a *soft* cuando hay parálisis horizontal bilateral, y PNP-002 se limita a ≤ 0,6 en ese caso.
+4. **SUB-006 «debilidad franca» = ≥2 grupos débiles en un miembro, o 1 grupo con MRC ≤ 3 — ACEPTO (⚑ variabilidad interobservador del 4/5).** Verificado en mis variantes: hemiparesia D 3/5 brazo+pierna → SUB-006 0,94; un solo grupo 4/5 por miembro → no localiza (CRS 0,27, honesto). Es una definición operativa razonable; el 4/5 es el grado más variable del MRC, de ahí el ⚑.
+5. **AUT-001 con tope 0,35, indeterminada y sin resaltar el bulbo — CON CAMBIO.** El tope y el no resaltar el bulbo son correctos (un Horner aislado no fija nivel: central, preganglionar o posganglionar; la neurona de primer orden termina en las columnas intermediolaterales C8–T2, la de segundo orden sale por T1, StatPearls Horner, PMID 29763176). **Pero el nivel interno sigue siendo `cns_unspecified`:** en B16 `summary.confident` dice «sistema nervioso central, lado derecho» con probabilidad 0,94 (fuga idéntica al problema que se quería evitar), y la cámara/`highlight` siguen enfocando protuberancia y tronco. Cambios: (a) nivel propio (p. ej. `oculosympathetic`/`autonomic`) que el resumen traduzca a «vía oculosimpática, lado derecho (nivel no determinado)» sin escalón «SNC»; (b) sin cámara en tronco cuando status = `undetermined`, o vista neutra; (c) que la sugerencia aparezca aunque no haya titular.
+6. **Reglas nuevas.**
+   - **LOC-AUT-002 (Horner + C8–T1 homolateral) — APROBADA CON CAMBIO.** Concepto correcto (Pancoast/preganglionar). Cambios: (i) cap ≤ 0,80: hoy llega a 0,95 con un único hallazgo sensitivo C8 (sonda H12); (ii) añadir como diferencial la lesión **intramedular C8–T2** (centro ciliospinal; siringomielia/tumor intramedular) cuando no hay signos piramidales, porque el contrapeso `not UMN_ANY` la excluye pero una siringomielia precoz puede no tenerlos; (iii) `contradicts` soft si hay pérdida disociada (dolor/temperatura sí, tacto no); (iv) el texto «vértice pulmonar» debe llevar «p. ej.» en etiqueta y estructura (el atlas solo tiene tronco inferior).
+   - **LOC-NMJ-003 (MG ocular sin fatigabilidad, para M01b) — APROBADA CON CAMBIO.** *Criterio M01b cumplido:* NMJ primera, `low_confidence`, confianza 0,55 (dentro de 0,3–0,6), sugerencia de fatigabilidad en ambos modos. *Problema nuevo:* los criterios de MG ocular exigen **fuerza normal facial inferior, cervical y de miembros** (se admite debilidad del orbicular; PMC12620256), y NMJ-003 no lo exige. Resultado: ptosis + cierre ocular débil + facial inferior débil + debilidad distal (distrofia miotónica sin campo de miotonía) sale **NMJ-003 0,66 / MUS-002 0,34 «localized»** (H2), o 0,95 NMJ-003 si añade diplopía (H1), cuando en 0.8.0 salía MUS-002 0,95. Cambios: contradicción *incompatible* con debilidad distal definida, facial inferior bilateral o cuello (y renombrar «ocular» → «placa neuromuscular» si hay debilidad proximal, como PR04); tope 0,75 en la variante orbicular (⚑); en diplopía binocular aislada (H4, 0,34) subir el umbral: ptosis, o diplopía + otro signo (⚑).
+   - **LOC-CN-011 (nervio accesorio, para PR19) — APROBADA.** PR19 queda en 0,71 y se distingue del torácico largo con el serrato. Dos precisiones: (i) bilateralidad: trapecio/ECM débiles de ambos lados es patrón miopático/NMJ/ELA, no «dos XI»; añadir contradicción soft; (ii) quitar o poner ⚑ la frase causal de cirugía cervical posterior (solo hay fuente abierta para «iatrogénica», PMID 31082049).
+
+### 4. Hallazgos adicionales para el siguiente ciclo (sondas propuestas PR23–PR28)
+
+PR23 DM1 con diplopía → no NMJ-003 ≥ 0,9; PR24 DM1 sin diplopía → MUS-002 primera; PR25 flácido arrefléxico + mirada horizontal bilateral → BS-040 sigue en el diferencial ≥ 0,3; PR26 Horner + solo C8 sensitivo → AUT-002 ≤ 0,8; PR27 diplopía binocular aislada → no titular «Unión neuromuscular»; PR28 `summary` de B16 no contiene «sistema nervioso central». Menores: PR04 con etiqueta «ocular» y 0,95 (debería ser «placa neuromuscular»); PR06 sin segunda raíz propuesta; PR07 cerebelo `undetermined` 0,50 (⚑ la astenia homolateral cerebelosa es un signo clásico, no abierta fuente específica); 6 advertencias `MRC_SUBGRADE_NORMALIZED` duplicadas en C21 (ruido de UI).
+
+### 5. Fuentes realmente abiertas
+
+PMC6821638, PMC12620256, PMC13792914, PMC13793378, PMC13361235, PMC13655152, PMC13588707 (texto completo); PubMed: PMID 28722922 (Parinaud, NBK441892), 31082049 (escápula alada), 29763176 (Horner) y StatPearls de miotonía (NBK557446). NCBI Bookshelf bloquea la automatización: StatPearls citado vía resumen PubMed. Lo marcado ⚑ no tiene fuente abierta específica y debe validarlo un neurólogo humano. Reproducción: `/workspace/medbot-notes/batch-03/f3-verify/` (`verify.mjs`, `hyb.mjs`, `res-v090.json`).
+
+## Revisión médica MedBot · PR #8 (f3/engine) · ruleset 0.9.1 · 2026-12-05 18:26 CET
+
+**Alcance.** Ruleset 0.9.1 / localization 0.4.2, commit `6a50e07` (D-0.9.1 de `docs/decisions.md`). Verificado sobre un `git archive` de ese commit (el worktree tiene además cambios **sin commitear** de una ronda 0.9.2 —ISO_ARM, LOC-CTX-009, LOC-SC-010—; no los he revisado y nada de lo que sigue depende de ellos). Solo lectura sobre el código; este es el único cambio mío en el worktree.
+
+### 1. Cifras verificadas (arnés propio)
+
+| Medida | Afirmación | Verificado |
+|---|---|---|
+| batch-03 (81 casos) | — | **69/12/0** en `conf` y en `min` (igual que 0.9.0; sin regresión; los mismos 12 «incierto») |
+| Sondas PR01–PR28 | 28/28 | **28/28** según el `want` de cada sonda |
+| Tests de NeuroAlgo sobre el snapshot (`ui-shortcuts`, `b03`, `b03-probes`, `multifocal`) | — | 101/101 |
+
+Cambios de comportamiento en sondas respecto a 0.9.0: PR04 pasa de NMJ-003 0,95 a 0,75; PR23/PR24 (distrofia miotónica) → MUS-002 0,85 y NMJ-003 ≤ 0,02; PR25 pasa de PNP-002 0,88 a **PNP-002 0,47 / BS-040 0,47**; PR26 y PR14 → AUT-002 0,80; PR27 → `undetermined`; PR28 → resumen «vía oculosimpática, lado derecho (nivel no determinado)». Siguen pasando con matiz PR04 (etiqueta, ver §2), PR06 (sin segunda raíz propuesta), PR07 (cerebelo `undetermined` 0,50) y PR25 (empate, ver §4c).
+
+### 2. Veredicto de las reglas que pediste volver a mirar
+
+- **LOC-AUT-001 — APROBADA.** Confirmado en B16 (`min` y `conf`) y PR28: `summary.confident` = «vía oculosimpática, lado derecho (nivel no determinado)» (scope `system_side`, código `ans.R`), ya no «sistema nervioso central»; `highlight.regions` vacío; sin `camera`; nivel `autonomic`; sugerencias y aviso de disección carotídea presentes. ⚑ Para NeuroUI/Neuro3D: `hypotheses[0].structure.atlas_id` sigue siendo `bs.medulla.r.descending_sympathetic`; si alguien enfoca con ese id, vuelve el bulbo. Mejor `""` (como NMJ-003).
+- **LOC-AUT-002 — APROBADA CON CAMBIO.** Verificado: cap 0,80, «p. ej.», y SC-009 sube con pérdida disociada (Horner + C8 solo dolor/temperatura en `conf`: SC-009 0,50 > AUT-002 0,34). Cambio: el exclusor `not UMN_ANY` usa `SIGN.UMN_PATTERN`, que **exige debilidad piramidal**. Horner + C8 + Babinski o hiperreflexia o Hoffmann *sin debilidad* sigue dando AUT-002 0,71–0,80 (Z1–Z3; en Z1 incluso con `inconsistent_findings` y escalón «seguro» 0,71). Un signo piramidal con Horner + C8 apunta a médula cervical, no a vértice pulmonar. Pedir: cualquier signo piramidal (Babinski, Hoffmann, ROT ≥ 3+ asimétricos, clonus, espasticidad), con o sin paresia, hace *incompatible* AUT-002 y SC-009 sube a hipótesis principal (misma corrección para SC-009 y NMJ-003).
+- **LOC-NMJ-003 — APROBADA CON CAMBIO (menor).** Incompatibilidades *hard* correctas: distrofia miotónica ya no va a NMJ-003 (PR23/PR24/H1/H2: MUS-002 0,85, NMJ-003 ≤ 0,02) y PR04 conserva NMJ-003 (0,75). Criterio M01b intacto: NMJ-003 primera, `low_confidence`, 0,55, con sugerencias de fatigabilidad en `min` y `conf`. Fallo: `engine.ts:211` aplica **solo la primera variante que cumple** (`break`), y en PR04 (cierre ocular débil bilateral + proximal 4/5) gana la variante «orbicular» (cap 0,75), por lo que la etiqueta «placa neuromuscular» nunca se aplica y sigue diciendo «miastenia ocular». Pedir: variante combinada (o fusionar todas las que cumplan). Además PR04 sale `localized` 0,75 sin ninguna sugerencia de fatigabilidad no explorada.
+- **LOC-BS-040 — APROBADA CON CAMBIO (solo el empate).** B12, H7 (enclaustramiento sin signos piramidales) y PR13 correctos. En PR25/H8 (flácido, arrefléxico, parálisis horizontal bilateral, cierre ocular débil) queda PNP-002 0,47 / BS-040 0,47: cumple lo que pedí (BS-040 ≥ 0,3, PNP-002 ≤ 0,6), pero el estado es `localized` con titular «Raíces y nervios periféricos» y los plexos como «lesión»; ver §4c. Falta el discriminador de la fuente: en el enclaustramiento se conservan los movimientos oculares verticales y el parpadeo (StatPearls Locked-in, NBK559026); hoy PR25 no emite ninguna sugerencia.
+- **LOC-NMJ-002 y LOC-PNP-002 — APROBADAS.** M03/PR03: PNP-002 0,66 / NMJ-002 0,34 con la sugerencia de reexplorar reflejos tras 10 s de contracción (puntero `/reflexes/deep_tendon`, `always`). PNP-002 ≤ 0,6 solo con parálisis horizontal bilateral (PR25). Sin cambios.
+
+### 3. Reglas nuevas o cambiadas por QA
+
+- **LOC-SC-008 (monoparesia crural piramidal → hemimédula torácica ipsilateral, cap 0,55) — APROBADA.** Es la contrapartida correcta: una lesión del tracto corticoespinal lateral produce paresia **ipsilateral** bajo el nivel (StatPearls Corticospinal Tract Lesion, PMID 31194358; Brown-Séquard, PMID 30844162). Verificado en ambos lados (K1, X6): CTX-005 0,50 / SC-008 0,50, `low_confidence`, sin «seguro», con DISCRIMINATE de sensibilidad.
+- **LOC-CTX-005 aproximada en monoparesia crural aislada — APROBADA CON CAMBIO.** (i) Con abulia sigue en 0,95 (K4), bien: el ACA da hipobulia/mutismo, reflejo de presión y afasia transcortical (Toyoda, PMID 22377877). (ii) **La incontinencia sola sale de «aislada»**: pierna 2/5 + Babinski + incontinencia da CTX-005 0,95 y «seguro» 0,99 (X7). Toyoda cita la incontinencia como frecuente en el ACA, pero también es esperable en una mielopatía (⚑ sin fuente abierta); por sí sola no debe levantar el tope, hacen falta signos frontales. (iii) CTX-005 no se contradice con pérdida de dolor/temperatura **contralateral a la paresia** (pierna D débil + Babinski D + dolor/temperatura perdido a la izquierda: CTX-005 0,94 `localized`, X5): una lesión hemisférica izquierda no explica la hipoestesia izquierda; es un patrón de hemimédula derecha. Pedir contradicción *hard* o, como mínimo, que SC-002 acepte «UMN + patrón hemicorporal contralateral» (hoy la primera rama exige un *nivel* calculado, que el formulario no envía).
+- **LOC-SC-002 con rama sensitiva cruzada completa — APROBADA CON CAMBIO.** Fixture de NeuroQA y X1 correctos (hemimédula D, 0,95). Cambios: (i) la sensibilidad cruzada completa **sin ninguna debilidad ni signo piramidal** (X2) da 0,95 y «seguro» 0,99; sin componente motor, tope 0,80 (⚑ criterio mío). (ii) La etiqueta «T1–T12» con un patrón *hemicorporal* de dolor/temperatura: un hemicuerpo completo es compatible con médula cervical o tronco; «altura abierta» solo está justificada si brazos y sensibilidad de brazos son normales (⚑ no sé si el patrón `hemibody` incluye el brazo en el formulario).
+- **LOC-BS-031 con patrón hemicorporal y Horner + acompañante (aproximada, cap 0,6) — APROBADA CON CAMBIO (prioridad baja).** Fixtures verificados: completo 0,95, `body_only` 0,95, sin sensibilidad 0,60 `low_confidence`, nunca multifocal. La constelación clásica es hipoestesia facial ipsilateral + dolor/temperatura corporal contralateral + Horner + ataxia + disfagia (StatPearls Wallenberg, PMID 31869134). Cambio: Horner + dolor/temperatura de cara D y cuerpo I (el cruzado, sin ataxia ni IX–X) sale solo 0,60 (Z5), pese a ser casi patognomónico; `SIGN.CROSSED_SENSORY_FACE_BODY` debería contar como acompañante en la regla «2 de». ⚑ Horner + hemicuerpo contralateral sin datos de cara también cabe en hemimédula cervical C8–T1; hoy falta un análogo cervical de SC-008/SC-002: Horner + dolor/temperatura I + mano D débil + Babinski (Z6) sale `multifocal` BS-031 + SUB-001 0,95 cada una, que no es una buena respuesta.
+- **LOC-SC-009 (intramedular C8–T2, cap 0,5) — APROBADA CON CAMBIO.** Concepto y discriminador DSC-DISSOCIATED_SENSORY correctos (el centro ciliospinal está en las columnas intermediolaterales C8–T2: StatPearls Horner, PMID 29763176). Mismo cambio que AUT-002 (excluir con cualquier signo piramidal, no solo con patrón con paresia, y en ese caso subirla, no anularla).
+
+### 4. Criterios para los tres casos que NeuroAlgo no ha tocado
+
+**a) Monoparesia braquial aislada sin sensibilidad.** No reproduzco exactamente el 0,91 de NeuroAlgo (mi parche difiere), pero sí el patrón: flexión de codo + extensión de muñeca 4/5 D da C6 0,65 (`conf`) / 0,75 con «seguro» (`min`); abducción de hombro + flexión de codo da C5 0,65 con resumen «sistema nervioso periférico, lado derecho 0,83»; los **seis** grupos del brazo al 4/5 dan `multifocal` «C6 + C8» (`min`) o «C8 + tronco superior» (`conf`), que es clínicamente absurdo (todo el brazo débil no es dos raíces). Criterio:
+ - *Diferencial real:* raíz C5–C8; plexo (tronco); corteza motora de la mano (*hand knob*); sustancia blanca/cápsula; médula cervical; motoneurona (brazo flácido). Pesos: el 82 % (71/87) de las debilidades aisladas de brazo por ictus tenían infarto en el área motora y solo 16/87 otra localización (6 de sustancia blanca subcortical, 9 bihemisféricos, 1 de tronco; PMID 30033098; el denominador es de ictus, ⚑ no extrapolable a toda la población). La monoparesia motora pura por ictus es sobre todo cortical (precentral/*knob* para el brazo, ACA para la pierna), con predominio distal y **sin signos piramidales** (PMID 22045279), y puede imitar una neuropatía mediana, cubital o radial (PMID 38399606, 33623273). La parte periférica y medular del diferencial incluye el síndrome de brazo flácido (7–8 % de las ELA, debilidad proximal predominantemente de motoneurona inferior, signos piramidales variables; PMID 42261056) y la enfermedad de Hirayama (atrofia distal asimétrica del brazo por mielopatía por flexión cervical; PMID 41964125).
+ - *Qué datos hacen falta antes de pasar el tope (0,55, aproximada):* (1) **un reflejo o un dermatoma** en el territorio de la raíz: ≥ 2 músculos de la misma raíz y distinto nervio **más** reflejo reducido (bíceps C5–C6, estilorradial C6, tríceps C7) *o* hipoestesia dermatomal → hasta 0,8; ambos → hasta 0,95 (con reflejo reducido, Y5: 0,95; con dermatoma C6, Y8: 0,95, correcto). (2) Reflejos normales y sensibilidad normal **no excluyen** raíz, cortex ni cordón: se queda en 0,55. (3) Un reflejo bajo no es raíz en una fase aguda: el ictus agudo puede ser flácido y arrefléxico (el motor ya emite `ACUTE_PHASE_UMN_MAY_BE_FLACCID`); ⚑ el examen no recoge tiempo de evolución. (4) Atrofia o fasciculaciones **no** suben la raíz (Y6/Y7 bajan a 0,34–0,48, bien) y además deberían añadir «asta anterior/motoneurona» (hoy no existe como hipótesis). (5) Con signos piramidales en el brazo deja de ser un caso periférico (ver b). Si todos los grupos del brazo están débiles, ni siquiera un par de raíces es plausible: plexo completo, médula, corteza.
+ - *Título:* nunca «raíz C6» ni «sistema nervioso periférico»; «Debilidad del brazo derecho: raíz cervical, plexo, corteza motora de la mano o médula cervical — falta reflejos y sensibilidad». DISCRIMINATE por este orden: reflejos del brazo, dermatomas, signos piramidales (Hoffmann, Babinski, tono, deriva pronadora), atrofia/fasciculaciones, serrato anterior (raíz frente a tronco).
+
+**b) Brazo + signos piramidales → cápsula interna 0,95.** Acuerdo con tu planteamiento. Reproducido: 6 grupos del brazo 4/5 + Babinski D (Y9, `conf`) → SUB-001 0,95 con «seguro» 0,99; en `min` solo CRS-001 con resumen «sistema nervioso central, lado izquierdo» 0,93. La etiqueta de SUB-001 ya dice «considerar también médula cervical alta», pero **no hay hipótesis medular**. Criterio:
+ - SUB-001 (brazo posterior de la cápsula interna) solo supera 0,55 si hay **afectación de ≥ 2 de 3 territorios** (cara, brazo, pierna) del mismo lado; la compacidad de las fibras en la rodilla/brazo posterior hace que la cápsula dé cara-brazo-pierna a la vez (⚑ enseñanza clásica; **no tengo abierta una fuente que lo afirme**: el resumen de «Lacunar Syndromes», PMID 30480945, solo dice que la hemiparesia motora pura es el síndrome lacunar más frecuente y sitúa las lesiones en cápsula interna, corona radiata, protuberancia; la revisión PMID 22045279 admite que la monoparesia puede deberse a cápsula, pero menos que a corteza).
+ - Brazo con signos piramidales y nada más: tres candidatos con ≤ 0,4 cada uno: corteza motora (*hand knob*) / sustancia blanca contralateral, **médula cervical ipsilateral** (Hoffmann, ROT del brazo, nivel segmentario) y, si hay afectación de pierna, hemimédula cervical. Hoy falta la médula cervical como hipótesis (la ronda 0.9.2 sin commitear parece añadir LOC-SC-010; no la he evaluado).
+ - Hemiparesia brazo + pierna con cara normal (Y12): hoy SUB-001 0,95 «seguro» 0,99. Una hemiparesia que respeta la cara obliga a considerar médula cervical alta o bulbo caudal: tope 0,80 con ese segundo candidato (⚑ criterio mío; no he abierto fuente que cuantifique el respeto facial en la cápsula).
+ - Título para brazo aislado piramidal: «Vía motora del brazo derecho (central): corteza/sustancia blanca izquierda o médula cervical derecha».
+
+**c) Empate 0,5 ACA / hemimédula.** Reproducido (K1/X6 `conf`; fixture `brown_sequard_R_motor_only`): `low_confidence`, CTX-005 0,50 (lado **L**) / SC-008 0,50 (lado **R**), titular «Corteza frontal medial izquierda» y `most_likely` «lóbulo paracentral». Criterio:
+ - **No existe lado común**: la corteza es izquierda y la médula derecha. Lo común es el *lado de la paresia* y el sistema (central). Nombrar el lado de la lesión o elegir la primera hipótesis de la lista es inventar un dato.
+ - Titular recomendado: «Monoparesia de la pierna derecha de origen central: corteza paracentral izquierda (ACA) o hemimédula torácica derecha» (ambos niveles, con sus lados, mismo orden en cualquier orden de reglas), o el marco compartido «vía motora central que mueve la pierna derecha (nivel por determinar)», que el motor grueso ya genera en `min` («Vía motora central hacia el hemicuerpo derecho»). `most_likely = null` en el empate; ambos resaltados como *candidate*, ninguno como *lesion*.
+ - Resumen: **no** usar «sistema nervioso central, lado izquierdo» (así sale hoy en `min`, 0,84–0,94, para K1, X6, Y9 y A9) mientras la médula esté en el diferencial, porque «lado izquierdo» solo vale para lesiones por encima de la decusación; dejar «sistema nervioso central» sin lado, o «vía motora central, hemicuerpo derecho».
+ - Regla general: si `c1 − c2 < 0,10` o `c1 < 0,5` y los niveles difieren, el estado es `low_confidence` y el titular nombra los dos. Hoy PR25 (PNP-002 0,47 / BS-040 0,47) sale `localized` con titular «Raíces y nervios periféricos».
+
+### 5. Resumen para NeuroAlgo
+
+Sin regresión numérica (69/12/0, 28/28). Cambios que pido, por prioridad: (1) tratar cualquier signo piramidal como exclusor de AUT-002/SC-009/NMJ-003 (no solo `UMN_PATTERN`); (2) CTX-005: contradicción con dolor/temperatura contralateral a la paresia, e incontinencia sola no levanta el tope; (3) brazo aislado y brazo + piramidal: tope 0,55 con diferencial explícito (corteza, cápsula, médula cervical, plexo, raíz, motoneurona) y sin «sistema nervioso periférico» ni «cápsula» como titular; (4) empates: titular con ambos niveles, sin lado inventado, `most_likely = null`, estado `low_confidence`; (5) variantes de NMJ-003 combinadas; (6) SC-002 sin componente motor: 0,80; (7) `structure.atlas_id` de AUT-001 vacío; (8) BS-031: cruzado cara-cuerpo cuenta como acompañante.
+
+### 6. Fuentes realmente abiertas
+
+PMC12620256 (criterios de miastenia ocular); PubMed: PMID 31869134 (Wallenberg), 30844162 (Brown-Séquard), 31194358 (tracto corticoespinal), 22377877 (ACA y arteria de Heubner), 22045279 (monoparesia motora pura), 30033098 (debilidad aislada de brazo por ictus), 38399606 y 33623273 (*hand knob*), 42261056 (síndrome de miembro flácido), 41964125 (Hirayama), 30480945 (síndromes lacunares), 29763176 (Horner); StatPearls Locked-in (NBK559026). NCBI Bookshelf bloquea la automatización: StatPearls citado vía resumen de PubMed. Lo marcado ⚑ no tiene fuente abierta específica y debe validarlo un neurólogo humano. Reproducción: `/workspace/medbot-notes/batch-03/f3-verify/` (`verify.mjs`, `hyb2.mjs`, `fx.mjs`, `res-v091.json`).

@@ -1,0 +1,22 @@
+{
+  "id": "S05_siringomielia",
+  "claim": "Siringomielia cervical: pérdida termoalgésica suspendida en esclavina + atrofia de manos + arreflexia de brazos → Sustancia gris central/comisura anterior cervical (C4–T2)",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
+      "type": "textbook",
+      "page": "291-292",
+      "quote": "In small lesions, damage to spinothalamic fibers crossing in the ventral (anterior) commissure causes bilateral regions of suspended sensory loss to pain and temperature. Lesions of the cervical cord produce the classic cape distribution … With larger lesions, the anterior horn cells are damaged, producing lower motor neuron deficits at the level of the lesion.",
+      "url": null
+    },
+    {
+      "ref": "StatPearls: Central Cord Syndrome",
+      "type": "review",
+      "quote": "motor deficits that are disproportionately greater in the upper extremities than the lower extremities … usually maximal in the distal hand muscles",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK441932/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-SC-006 0.95; LOC-RAD-018 0. Fuentes heredadas de: LOC-SC-006."
+}

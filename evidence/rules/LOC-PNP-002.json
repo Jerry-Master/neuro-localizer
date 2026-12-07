@@ -1,0 +1,15 @@
+{
+  "id": "LOC-PNP-002",
+  "claim": "Debilidad ascendente difusa con arreflexia → raíces y nervios periféricos difusos (Guillain-Barré).",
+  "sources": [
+    {
+      "ref": "StatPearls: Guillain-Barre Syndrome",
+      "type": "review",
+      "quote": "an ascending pattern of weakness is more common, with the lower extremities affected earlier than the upper extremities … deep tendon reflexes are typically absent (areflexia) or reduced",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532254/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "corrected",
+  "notes": "Excepciones: AMAN y Bickerstaff pueden conservar reflejos. Corregido en 0.10.0: con sensibilidad explorada y normal (patrón motor puro) GBS motor y Lambert-Eaton no se separan sin evolución temporal ni facilitación → tope 0,5 y «aproximada» (antes «localized» 0,66 en el caso M03)."
+}

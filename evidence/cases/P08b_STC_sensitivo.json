@@ -1,0 +1,15 @@
+{
+  "id": "P08b_STC_sensitivo",
+  "claim": "Túnel carpiano derecho solo sensitivo (lo más frecuente en consulta) → Mediano derecho en el carpo",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "361",
+      "quote": "the abductor pollicis brevis, which abducts the thumb perpendicular to the plane of the palm … Symptoms often include sensory loss in the first, second, and third digits, as well as prominent paresthesias that are most bothersome at night",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Motor (conf): localized, LOC-PN-023 0.79. Fuentes heredadas de: LOC-PN-023."
+}

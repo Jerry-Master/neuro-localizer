@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-central-cord",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "<engine>",
+    "ruleset_version": "<ruleset>"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Médula central C5–T1"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -76,7 +80,8 @@
       "side": "bilateral",
       "structure": {
         "atlas_id": "sc.c5.m.cord",
-        "label": "Médula central C5–T1"
+        "label": "Médula central C5–T1",
+        "short_label": "Médula central C5–T1"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -171,7 +176,8 @@
       "side": "bilateral",
       "structure": {
         "atlas_id": "sc.c4.m.cord",
-        "label": "Médula cervical C4–C6 (mielopatía)"
+        "label": "Médula cervical C4–C6 (mielopatía)",
+        "short_label": "Médula cervical C4–C6"
       },
       "compatibility": "less",
       "specificity": "specific",
@@ -639,8 +645,8 @@
       },
       {
         "scope": "system_side",
-        "code": "cns.R",
-        "label": "sistema nervioso central, lado derecho",
+        "code": "cns.L",
+        "label": "sistema nervioso central, lado izquierdo",
         "probability": 0
       },
       {

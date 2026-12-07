@@ -1,0 +1,15 @@
+{
+  "id": "P13_SGB",
+  "claim": "Guillain-Barré: tetraparesia flácida simétrica + arreflexia + diplejía facial → Polirradiculoneuropatía aguda (raíces y nervios difusos)",
+  "sources": [
+    {
+      "ref": "StatPearls: Guillain-Barre Syndrome",
+      "type": "review",
+      "quote": "an ascending pattern of weakness is more common, with the lower extremities affected earlier than the upper extremities … deep tendon reflexes are typically absent (areflexia) or reduced",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532254/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-PNP-002 0.95; LOC-BS-023 0. Fuentes heredadas de: LOC-PNP-002."
+}

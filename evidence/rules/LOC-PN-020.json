@@ -1,0 +1,14 @@
+{
+  "id": "LOC-PN-020",
+  "claim": "Debilidad del abductor corto del pulgar + hipoestesia en dedos 1–3 → nervio mediano en el túnel carpiano.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "361",
+      "quote": "the abductor pollicis brevis, which abducts the thumb perpendicular to the plane of the palm … Symptoms often include sensory loss in the first, second, and third digits, as well as prominent paresthesias that are most bothersome at night",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

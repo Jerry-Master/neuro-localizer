@@ -1,0 +1,21 @@
+{
+  "id": "LOC-CTX-005",
+  "claim": "Debilidad de predominio crural contralateral (± signos frontales, prensión) → corteza frontal medial / lóbulo paracentral (territorio de la ACA).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14F (monoparesia crural)",
+      "type": "textbook",
+      "page": "243",
+      "quote": "LOCATIONS RULED IN: Leg area of the primary motor cortex along the medial surface of the frontal lobe, lateral corticospinal tract below T1 in the spinal cord, or peripheral nerves supplying the leg. SIDE OF LESION: Motor cortex: contralateral to weakness. Spinal cord or peripheral nerves: ipsilateral to weakness.",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
+      "type": "textbook",
+      "page": "399",
+      "quote": "Left ACA: Right leg weakness of the upper motor neuron type and right leg cortical-type sensory loss … Larger infarcts may cause right hemiplegia.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

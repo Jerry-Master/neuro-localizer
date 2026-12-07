@@ -1,0 +1,14 @@
+{
+  "id": "LOC-CN-003",
+  "claim": "Ptosis, ojo «abajo y afuera» con aducción, elevación y depresión limitadas ± midriasis arreactiva → nervio oculomotor (III) ipsilateral.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.2",
+      "type": "textbook",
+      "page": "574",
+      "quote": "oculomotor nerve function causes paralysis of all extraocular muscles except for the lateral rectus and superior oblique … the eye may come to lie in a \"down and out\" position … complete ptosis … The pupil is dilated and unresponsive to light",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

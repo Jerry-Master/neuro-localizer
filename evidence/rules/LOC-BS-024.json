@@ -1,0 +1,14 @@
+{
+  "id": "LOC-BS-024",
+  "claim": "Síndrome vestibular agudo con impulso cefálico normal, nistagmo que cambia de dirección o skew → origen central (tronco/cerebelo).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 12.6 (HINTS)",
+      "type": "textbook",
+      "page": "530",
+      "quote": "presence of either normal head impulse test, direction-changing nystagmus in eccentric gaze, or skew deviation is highly sensitive and specific for central lesions, particularly stroke.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

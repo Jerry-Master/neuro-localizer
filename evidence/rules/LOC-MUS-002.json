@@ -1,0 +1,15 @@
+{
+  "id": "LOC-MUS-002",
+  "claim": "Miopatía con debilidad facial → músculo (distrofia miotónica, FSH u otras).",
+  "sources": [
+    {
+      "ref": "StatPearls: Myopathy",
+      "type": "review",
+      "quote": "myopathies typically involve motor impairment without sensory symptoms",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562290/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Falta cita específica de afectación facial (distrofia miotónica tipo 1, FSH). Diferencial: miastenia (fatigable, ocular)."
+}

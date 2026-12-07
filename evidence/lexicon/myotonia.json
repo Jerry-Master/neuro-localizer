@@ -1,0 +1,15 @@
+{
+  "id": "myotonia",
+  "claim": "Miotonía de percusión = músculo (distrofia miotónica, canalopatías).",
+  "sources": [
+    {
+      "ref": "StatPearls: Muscular Dystrophy",
+      "type": "review",
+      "quote": "myotonia ... can be seen by percussing the thenar eminence, jaw, and forearm muscles",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK560582/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Cita parafraseada por el buscador; verificar texto literal."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "LOC-BS-021",
+  "claim": "Ataxia ipsilateral, vértigo, hipoalgesia facial ipsilateral y corporal contralateral, Horner, con hipoacusia o paresia facial ipsilateral → protuberancia lateral inferior (AICA).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.8",
+      "type": "textbook",
+      "page": "660-661",
+      "quote": "Lateral caudal pons, AICA syndrome … Middle cerebellar peduncle: Ipsilateral ataxia … Inner ear: Ipsilateral hearing loss … the presence of ipsilateral hearing loss suggests AICA involvement rather than lateral medullary syndrome",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "LOC-BS-032",
+  "claim": "Lengua desviada hacia el lado de la lesión (XII) + hemiparesia contralateral que respeta la cara ± pérdida propioceptiva contralateral → bulbo medial (Dejerine).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.7",
+      "type": "textbook",
+      "page": "658-659",
+      "quote": "Medial medulla … Pyramidal tract: Contralateral arm or leg weakness; Medial lemniscus: Contralateral decreased position and vibration sense; Hypoglossal nucleus and exiting CN XII fascicles: Ipsilateral tongue weakness",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Blumenfeld: la cara contralateral a veces está afectada, menos que brazo y pierna; sin XII puede parecer lesión cervical."
+}

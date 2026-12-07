@@ -1,0 +1,14 @@
+{
+  "id": "athetosis",
+  "claim": "Atetosis = ganglios basales.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 16.1",
+      "type": "textbook",
+      "page": "758",
+      "quote": "caused by focal basal ganglia lesions such as, infarct, hemorrhage ... the movement disorder is con- tralateral to the basal ganglia lesion",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

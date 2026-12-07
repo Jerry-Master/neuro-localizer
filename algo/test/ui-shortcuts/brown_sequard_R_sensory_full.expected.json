@@ -1,0 +1,455 @@
+{
+  "schema_version": "0.4.3",
+  "registry_version": "0.4.3-draft",
+  "exam_id": "ex-brown_sequard",
+  "engine": {
+    "version": "<engine>",
+    "ruleset_version": "<ruleset>"
+  },
+  "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Hemimédula derecha T1–T12"
+  },
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.UMN_PATTERN",
+      "body_side": "R",
+      "supporting_findings": [
+        "/reflexes/plantar/R"
+      ],
+      "rule_id": "DRV-UMN-001"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.MONOPARESIS_LEG",
+      "body_side": "R",
+      "supporting_findings": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/hallux_extension/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L"
+      ],
+      "rule_id": "DRV-MOT-004"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "spinal_cord",
+      "span": {
+        "from": "t1",
+        "to": "t12"
+      },
+      "side": "R",
+      "structure": {
+        "atlas_id": "sc.t1.r.hemicord",
+        "label": "Hemimédula derecha T1–T12",
+        "short_label": "Hemimédula derecha T1–T12"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.BROWN_SEQUARD",
+        "label": "Síndrome de Brown-Séquard (hemisección medular)"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "hemisection",
+      "lesion_type": "unspecified",
+      "score": 15,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 15,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.95,
+      "explains": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/hallux_extension/R",
+        "/reflexes/plantar/R",
+        "/sensory/overall/pain_temp",
+        "/sensory/regions/vibration/L4/R",
+        "/sensory/regions/vibration/L5/R",
+        "/sensory/regions/vibration/S1/R",
+        "/sensory/regions/proprioception/L4/R",
+        "/sensory/regions/proprioception/L5/R",
+        "/sensory/regions/proprioception/S1/R",
+        "/sensory/patterns/hemibody"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "rule_ids": [
+        "LOC-SC-002",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "cortex",
+      "side": "L",
+      "structure": {
+        "atlas_id": "ctx.l.paracentral",
+        "label": "Corteza frontal medial izquierda (lóbulo paracentral)",
+        "short_label": "Corteza frontal medial izquierda"
+      },
+      "compatibility": "less",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.ACA",
+        "label": "Síndrome de la arteria cerebral anterior"
+      },
+      "vascular_territory": {
+        "atlas_id": "terr.aca.l.main",
+        "label": "ACA izquierda — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 8,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 13,
+        "unexplained": 2,
+        "hard": 1,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0,
+      "explains": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/hallux_extension/R",
+        "/reflexes/plantar/R",
+        "/sensory/regions/vibration/L4/R",
+        "/sensory/regions/vibration/L5/R",
+        "/sensory/regions/vibration/S1/R",
+        "/sensory/regions/proprioception/L4/R",
+        "/sensory/regions/proprioception/L5/R",
+        "/sensory/regions/proprioception/S1/R"
+      ],
+      "unexplained": [
+        "/sensory/overall/pain_temp",
+        "/sensory/patterns/hemibody"
+      ],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S3",
+        "S2",
+        "S5",
+        "S6"
+      ],
+      "rule_ids": [
+        "LOC-CTX-005",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 15,
+        "n_head": 0,
+        "n_L": 0,
+        "n_R": 13,
+        "n_global": 2
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/hallux_extension/R",
+        "/reflexes/plantar/R",
+        "/sensory/overall/pain_temp",
+        "/sensory/regions/vibration/L4/R",
+        "/sensory/regions/vibration/L5/R",
+        "/sensory/regions/vibration/S1/R",
+        "/sensory/regions/proprioception/L4/R",
+        "/sensory/regions/proprioception/L5/R",
+        "/sensory/regions/proprioception/S1/R",
+        "/sensory/patterns/hemibody"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.umn.001",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "n_strong": 1,
+        "n_support": 0
+      },
+      "text": "Debilidad del lado derecho con signos de primera motoneurona: compatible con afectación de la vía corticoespinal.",
+      "supporting_findings": [
+        "/reflexes/plantar/R"
+      ],
+      "rule_ids": [
+        "DRV-UMN-001"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.mot.004",
+      "params": {
+        "side": "R",
+        "opposite_side": "L"
+      },
+      "text": "Monoparesia crural derecha con brazos y pierna contralateral normales (descriptivo; el tipo de motoneurona lo indican los demás signos).",
+      "supporting_findings": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/hallux_extension/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L"
+      ],
+      "rule_ids": [
+        "DRV-MOT-004"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "localize",
+      "template_id": "loc.sc.002",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "lesion_side": "R",
+        "from": "T1",
+        "to": "T12"
+      },
+      "text": "Signos de primera motoneurona y cordones posteriores del lado derecho con vía espinotalámica del lado izquierdo: hemisección medular derecha; segmento T1–T12 = intersección de niveles (±1).",
+      "supporting_findings": [
+        "/sensory/regions/vibration/L4/R",
+        "/sensory/regions/vibration/L5/R",
+        "/sensory/regions/vibration/S1/R",
+        "/sensory/regions/proprioception/L4/R",
+        "/sensory/regions/proprioception/L5/R",
+        "/sensory/regions/proprioception/S1/R",
+        "/sensory/patterns/hemibody"
+      ],
+      "rule_ids": [
+        "LOC-SC-002"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S5",
+      "stage": "localize",
+      "template_id": "loc.ctx.005",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "n_strong": 1,
+        "n_support": 0,
+        "lesion_side": "L"
+      },
+      "text": "Paresia derecha de predominio crural con signos de primera motoneurona: corteza frontal medial (paracentral) izquierda, territorio de la arteria cerebral anterior; apoyan la liberación frontal, la abulia y la incontinencia urinaria.",
+      "supporting_findings": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/hallux_extension/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/reflexes/plantar/R"
+      ],
+      "rule_ids": [
+        "LOC-CTX-005"
+      ],
+      "supporting_steps": [
+        "S3",
+        "S2"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-SC-002:15:0:0.95,LOC-CTX-005:8:0:0"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S4",
+        "S5"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.3-draft",
+    "case_id": "ex-brown_sequard",
+    "regions": [
+      {
+        "atlas_id": "sc.t1.r.lateral_corticospinal",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 1
+      },
+      {
+        "atlas_id": "sc.t1.r.fasciculus_gracilis",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 2
+      },
+      {
+        "atlas_id": "sc.t1.r.lateral_spinothalamic",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 3
+      },
+      {
+        "atlas_id": "ctx.l.paracentral",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Corteza frontal medial izquierda (lóbulo paracentral)"
+      },
+      {
+        "atlas_id": "ctx.l.superiorfrontal",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Corteza frontal medial izquierda (lóbulo paracentral)"
+      },
+      {
+        "atlas_id": "terr.aca.l.main",
+        "role": "territory",
+        "hypothesis": "h2"
+      }
+    ],
+    "spans": [
+      {
+        "atlas_id": "sc.r.hemicord",
+        "from": "t1",
+        "to": "t12",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "hypothesis": "h1"
+      }
+    ],
+    "camera_hint": {
+      "focus": "sc.t1.m.cord",
+      "view": "posterior"
+    },
+    "layers_hint": [
+      "spinal_cord"
+    ]
+  },
+  "suggested_exams": [
+    {
+      "pointer": "/sensory/regions/pain_temp",
+      "reason": "Banda ipsilateral de pérdida de todas las modalidades y signos de segunda motoneurona segmentarios precisan el nivel."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "SEGMENT_NOT_VERTEBRAL",
+      "text": "Segmento medular T1–T12 ≠ nivel vertebral: ≈ cuerpo vertebral C7–T9, ±1 nivel (variable entre individuos; no confundir con la apófisis espinosa)."
+    }
+  ],
+  "unknown_mass": 0.05,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Hemimédula derecha T1–T12",
+      "probability": 0.99
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.99
+      },
+      {
+        "scope": "system_side",
+        "code": "cns.R",
+        "label": "sistema nervioso central, lado derecho",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "spinal_cord",
+        "label": "médula espinal",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "spinal_cord.R",
+        "label": "médula espinal derecha",
+        "probability": 0.99
+      },
+      {
+        "scope": "region",
+        "code": "spinal_cord.R.T",
+        "label": "médula espinal torácica derecha",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Hemimédula derecha T1–T12",
+        "probability": 0.99
+      }
+    ]
+  }
+}

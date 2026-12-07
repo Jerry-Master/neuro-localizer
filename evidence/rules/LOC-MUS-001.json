@@ -1,0 +1,14 @@
+{
+  "id": "LOC-MUS-001",
+  "claim": "Debilidad simétrica proximal con sensibilidad y reflejos normales → músculo (miopatía).",
+  "sources": [
+    {
+      "ref": "StatPearls: Myopathy",
+      "type": "review",
+      "quote": "myopathies typically involve motor impairment without sensory symptoms … sensory nerve conduction studies fall within the normal range",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562290/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "B13_III_pupila_R",
+  "claim": "III par derecho completo con midriasis (compresivo) → III par derecho (descartar aneurisma de comunicante posterior)",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.2",
+      "type": "textbook",
+      "page": "574",
+      "quote": "oculomotor nerve function causes paralysis of all extraocular muscles except for the lateral rectus and superior oblique … the eye may come to lie in a \"down and out\" position … complete ptosis … The pupil is dilated and unresponsive to light",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-CN-003 0.95. Fuentes heredadas de: LOC-CN-003."
+}

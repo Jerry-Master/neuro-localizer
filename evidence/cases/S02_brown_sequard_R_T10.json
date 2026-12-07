@@ -1,0 +1,15 @@
+{
+  "id": "S02_brown_sequard_R_T10",
+  "claim": "Brown-Séquard derecho T10 → Hemimédula derecha T10",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
+      "type": "textbook",
+      "page": "291",
+      "quote": "Damage to the lateral corticospinal tract causes ipsilateral upper motor neuron–type weakness. Interruption of the posterior columns causes ipsilateral loss of vibration and joint position sense. Interruption of the anterolateral systems, however, causes contralateral loss of pain and temperature sensation.",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-SC-002 0.95; LOC-SC-001 0.02. Fuentes heredadas de: LOC-SC-002."
+}

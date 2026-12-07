@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://neuroloc.app/schemas/localization/0.2.2",
-  "title": "NeuroLoc localization result v0.2.0",
+  "$id": "https://neuroloc.app/schemas/localization/0.4.3",
+  "title": "NeuroLoc localization result v0.4.3",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -17,7 +17,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.4.0"
+      "const": "0.4.3"
     },
     "registry_version": {
       "$ref": "#/$defs/semver"
@@ -53,6 +53,41 @@
         "undetermined"
       ],
       "description": "0.4.0: undetermined = «no lo sé» (top hypothesis below abstainBelow or not above the unmodelled alternative)."
+    },
+    "headline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "view",
+        "label"
+      ],
+      "properties": {
+        "view": {
+          "enum": [
+            "insufficient",
+            "undetermined",
+            "undetermined_height",
+            "approximate",
+            "localized",
+            "multifocal"
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "description": "0.4.3 (additive, optional): when the top hypotheses are TIED (confidence difference ≤ 0.05; specific, up to 3) the label names all of them («A o B») and alternatives lists their structure.short_labels in rank order. Absent when there is no tie."
+        }
+      },
+      "description": "0.4.1: what the result title may say (status → display table, docs/decisions.md). label is null for insufficient/undetermined (never a structure next to «no puedo localizar»); undetermined_height = system + side frame only; approximate/localized = h1 structure.short_label; multifocal = member short labels joined by « + »."
     },
     "derived_signs": {
       "type": "array",
@@ -127,6 +162,7 @@
               "muscle",
               "hemisphere",
               "cns_unspecified",
+              "autonomic",
               "pns_unspecified",
               "cranial_nerve",
               "visual_pathway",
@@ -620,9 +656,51 @@
           },
           "code": {
             "enum": [
-              "EXAMINE_SECTION"
+              "EXAMINE_SECTION",
+              "DISCRIMINATE"
             ],
-            "description": "0.2.2: typed reason; EXAMINE_SECTION = section not examined (or only form defaults) when no abnormal finding."
+            "description": "0.2.2 EXAMINE_SECTION = section not examined (or only form defaults) when no abnormal finding. 0.4.1 DISCRIMINATE = unexamined finding that separates the differential of an uncertain result («evidencia adicional»); always cites rule_ids of the differential."
+          },
+          "template_id": {
+            "type": "string",
+            "pattern": "^EXAM\\.[A-Z_]+$",
+            "description": "0.4.1 i18n exam template: EXAM.MUSCLE|REFLEX|PLANTAR|SENSORY_AREA|CRANIAL_NERVE|FINDING."
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "0.4.1 template params (codes only, side ∈ L|R)."
+          },
+          "rule_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/ruleId"
+            },
+            "description": "0.4.1 rules of the differential that reference this finding."
+          },
+          "discriminates": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "$ref": "#/$defs/hypId"
+            },
+            "description": "0.4.1 competing hypotheses (specific mode)."
+          },
+          "expected_gain": {
+            "type": "number",
+            "minimum": 0,
+            "description": "0.4.1 expected entropy reduction (bits) over the competing hypotheses, outcomes ½ normal / ½ abnormal. PENDING clinical review."
+          },
+          "if_normal": {
+            "$ref": "#/$defs/hypId",
+            "description": "0.4.1 hypothesis that would rank first if the finding is normal."
+          },
+          "if_abnormal": {
+            "$ref": "#/$defs/hypId",
+            "description": "0.4.1 hypothesis that would rank first if the finding is abnormal."
           }
         }
       }
@@ -709,8 +787,17 @@
       ],
       "description": "0.3.0 certainty ladder: relative weights of all fired hypotheses summed up system → level → side → region → structure. confident = most specific step ≥ 0.7. PENDING clinical review.",
       "properties": {
-        "frame": { "$ref": "#/$defs/ladderStep", "description": "0.6.0: system+side step when the best hypothesis is a characteristic pattern whose height stays open (status undetermined)." },
-        "indeterminate": { "enum": ["height", "side_system"], "description": "0.6.0: what is undetermined when status is undetermined." },
+        "frame": {
+          "$ref": "#/$defs/ladderStep",
+          "description": "0.6.0: system+side step when the best hypothesis is a characteristic pattern whose height stays open (status undetermined)."
+        },
+        "indeterminate": {
+          "enum": [
+            "height",
+            "side_system"
+          ],
+          "description": "0.6.0: what is undetermined when status is undetermined."
+        },
         "confident": {
           "oneOf": [
             {
@@ -823,6 +910,10 @@
         },
         "label": {
           "type": "string"
+        },
+        "short_label": {
+          "type": "string",
+          "description": "0.4.1 short label for titles (structure only): label up to the first «;», without long parenthetical asides, capitalized."
         }
       }
     },

@@ -1,0 +1,15 @@
+{
+  "id": "dystonia",
+  "claim": "Distonía = ganglios basales.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 16.1, distonía",
+      "type": "textbook",
+      "page": "759",
+      "quote": "Dystonia can also be seen in other disorders known to involve the basal ganglia, such as tumor, abscess",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "El texto de la app dice «putamen»: el libro dice ganglios basales en general."
+}

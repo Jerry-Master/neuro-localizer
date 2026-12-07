@@ -1,0 +1,15 @@
+{
+  "id": "LOC-AUT-002",
+  "claim": "Horner + déficit C8–T1 ipsilateral sin signos piramidales → preganglionar C8–T1 (raíz T1 / vértice pulmonar, Pancoast).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.5",
+      "type": "textbook",
+      "page": "582-583",
+      "quote": "Horner's syndrome can be caused by lesions anywhere along the sympathetic pathway … 1. Lateral hypothalamus or brainstem 2. Spinal cord 3. First and second thoracic roots (e.g., apical lung tumor [Pancoast syndrome] …) 4. Sympathetic chain 5. Carotid plexus (e.g., carotid dissection)",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Localización 3 de la lista."
+}

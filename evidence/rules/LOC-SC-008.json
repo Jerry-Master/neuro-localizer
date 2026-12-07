@@ -1,0 +1,14 @@
+{
+  "id": "LOC-SC-008",
+  "claim": "Monoparesia crural con signos de primera motoneurona sin otros hallazgos → hemimédula torácica ipsilateral (por debajo de T1), a distinguir de la corteza paracentral contralateral.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14F (monoparesia crural)",
+      "type": "textbook",
+      "page": "243",
+      "quote": "LOCATIONS RULED IN: Leg area of the primary motor cortex along the medial surface of the frontal lobe, lateral corticospinal tract below T1 in the spinal cord, or peripheral nerves supplying the leg. SIDE OF LESION: Motor cortex: contralateral to weakness. Spinal cord or peripheral nerves: ipsilateral to weakness.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

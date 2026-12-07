@@ -1,0 +1,14 @@
+{
+  "id": "vertigo",
+  "claim": "Vértigo: síntoma; maniobras separan central de periférico.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Cap. 3, CN VIII",
+      "type": "textbook",
+      "page": "62",
+      "quote": "Patients with vertigo. Certain maneuvers can help distinguish central from peripheral lesions",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-broca-isolated",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "<engine>",
+    "ruleset_version": "<ruleset>"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Corteza frontal perisilviana izquierda (área de Broca"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -41,7 +45,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "ctx.l.lobe_frontal",
-        "label": "Corteza frontal perisilviana izquierda (área de Broca; hemisferio dominante)"
+        "label": "Corteza frontal perisilviana izquierda (área de Broca; hemisferio dominante)",
+        "short_label": "Corteza frontal perisilviana izquierda (área de Broca"
       },
       "compatibility": "most",
       "specificity": "specific",

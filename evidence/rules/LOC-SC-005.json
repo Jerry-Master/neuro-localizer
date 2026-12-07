@@ -1,0 +1,14 @@
+{
+  "id": "LOC-SC-005",
+  "claim": "Paraparesia con nivel termoalgésico y vibración/posición conservadas ± incontinencia → médula anterior (dos tercios anteriores).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
+      "type": "textbook",
+      "page": "292",
+      "quote": "Damage to the anterolateral pathways causes loss of pain and temperature sensation below the level of the lesion, and damage to the anterior horn cells produces lower motor neuron weakness at the level of the lesion. With larger lesions, the lateral corticospinal tracts may also be involved",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

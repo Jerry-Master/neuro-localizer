@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-millard-gubler-left",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "<engine>",
+    "ruleset_version": "<ruleset>"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Protuberancia ventrocaudal izquierda"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -44,7 +48,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "bs.pons.l.cn6_fascicle",
-        "label": "Protuberancia ventrocaudal izquierda (fascículos del VI/VII + vía corticoespinal)"
+        "label": "Protuberancia ventrocaudal izquierda (fascículos del VI/VII + vía corticoespinal)",
+        "short_label": "Protuberancia ventrocaudal izquierda"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -110,7 +115,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "wm.l.internal_capsule_posterior_limb",
-        "label": "Tracto corticoespinal izquierdo (cara respetada: considerar también bulbo caudal/médula cervical alta)"
+        "label": "Tracto corticoespinal izquierdo (cara respetada: considerar también bulbo caudal/médula cervical alta)",
+        "short_label": "Tracto corticoespinal izquierdo"
       },
       "compatibility": "less",
       "specificity": "specific",

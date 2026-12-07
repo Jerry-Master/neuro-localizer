@@ -1,0 +1,15 @@
+{
+  "id": "generalized-hyperreflexia",
+  "claim": "Hiperreflexia = signo de primera motoneurona.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Cap. 3, motor",
+      "type": "textbook",
+      "page": "64",
+      "quote": "Signs of upper motor neuron lesions include weakness, hyperreflexia (increased reflex- es), and increased tone.",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Se propone 3+ en los 8 reflejos solo como opción a confirmar."
+}

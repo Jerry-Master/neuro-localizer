@@ -1,0 +1,15 @@
+{
+  "id": "palilalia",
+  "claim": "Palilalia = circuito frontal–ganglios basales; no localiza con precisión.",
+  "sources": [
+    {
+      "ref": "StatPearls: Frontal Lobe Syndrome",
+      "type": "review",
+      "quote": "caudate, thalamic, or basal ganglia lesions may mimic primary frontal cortical damage",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532981/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Sin fuente tier-1 específica de palilalia; serie de casos en PMC6081963."
+}

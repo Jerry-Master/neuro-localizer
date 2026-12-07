@@ -1,0 +1,21 @@
+{
+  "id": "LOC-SC-007",
+  "claim": "Pérdida vibratoria/propioceptiva (Romberg) + signos piramidales bilaterales en piernas con termoalgesia conservada → cordones posteriores y laterales (degeneración combinada subaguda).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
+      "type": "textbook",
+      "page": "292",
+      "quote": "Lesions of the posterior columns cause loss of vibration and position sense below the level of the lesion. With larger lesions, there may also be encroachment on the lateral corticospinal tracts, causing upper motor neuron–type weakness … vitamin B12 deficiency and tabes dorsalis preferentially affect the posterior cord.",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 19 (causas metabólicas)",
+      "type": "textbook",
+      "page": "939",
+      "quote": "Vitamin B12 deficiency causes megaloblastic anemia, along with subacute combined degeneration of the spinal cord (posterior columns more than corticospinal tracts).",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

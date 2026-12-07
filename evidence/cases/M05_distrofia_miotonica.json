@@ -1,0 +1,15 @@
+{
+  "id": "M05_distrofia_miotonica",
+  "claim": "Distrofia miotónica tipo 1: debilidad facial bilateral + ptosis + debilidad distal + cuello, miotonía (sin campo) → Músculo (distrofia miotónica, patrón distal + facial)",
+  "sources": [
+    {
+      "ref": "StatPearls: Myopathy",
+      "type": "review",
+      "quote": "myopathies typically involve motor impairment without sensory symptoms",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562290/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Motor (conf): localized, LOC-MUS-002 0.85; LOC-PNP-002 0.01. Fuentes heredadas de: LOC-MUS-002."
+}

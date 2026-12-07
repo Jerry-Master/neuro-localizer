@@ -1,0 +1,22 @@
+{
+  "id": "B01c_weber_R_con_VI_erroneo",
+  "claim": "Weber derecho + VI derecho marcado por error («ojo abajo y afuera») → Mesencéfalo ventral derecho; el VI no encaja (el formulario debería avisar)",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.9",
+      "type": "textbook",
+      "page": "662",
+      "quote": "Midbrain basis, Weber's syndrome … Oculomotor nerve fascicles: Ipsilateral third-nerve palsy; Cerebral peduncle: Contralateral hemiparesis … Benedikt's syndrome … Red nucleus, substantia nigra, superior cerebellar peduncle fibers: Contralateral ataxia, tremor, and involuntary movements",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.8",
+      "type": "textbook",
+      "page": "588",
+      "quote": "Lesions of the abducens nerve cause impaired abduction of the ipsilateral eye … should be distinguished from lesions of the abducens nucleus, which produce an ipsilateral lateral gaze palsy involving both eyes",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Correctamente multifocal: un VI añadido al Weber no lo explica la lesión mesencefálica; el motor propone dos lesiones. Motor (conf): multifocal, LOC-BS-011 0.64; LOC-CN-006 0.64. Fuentes heredadas de: LOC-BS-011, LOC-CN-006."
+}

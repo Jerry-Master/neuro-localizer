@@ -1,0 +1,14 @@
+{
+  "id": "froment",
+  "claim": "Froment = debilidad del aductor del pulgar (cubital).",
+  "sources": [
+    {
+      "ref": "StatPearls: Ulnar Nerve Entrapment",
+      "type": "review",
+      "quote": "grip paper between the thumb and index finger to isolate adductor pollicis",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK555929/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "supported"
+}

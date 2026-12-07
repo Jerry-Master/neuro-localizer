@@ -1,0 +1,15 @@
+{
+  "id": "LOC-PN-012",
+  "claim": "Pie caído con afectación peronea + bíceps femoral (cabeza corta) o reflejo aquíleo → nervio ciático, división peronea.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "364",
+      "quote": "There is weakness of all foot and ankle muscles and of knee flexion, loss of the Achilles tendon reflex, and sensory loss in the foot and lateral leg below the knee",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Cita del ciático completo; la división peronea aislada (lesión parcial que imita peroneo común) necesita otra fuente."
+}

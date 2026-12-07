@@ -1,0 +1,14 @@
+{
+  "id": "LOC-PN-030",
+  "claim": "Debilidad de interóseos, flexión de dedos 4–5 (y flexión-aducción de muñeca) con hipoestesia cubital → nervio cubital en el codo.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "362",
+      "quote": "A common cause of ulnar neuropathy is entrapment at the elbow in the cubital tunnel … Findings include weakness of wrist flexion and adduction, finger adduction and abduction, and flexion of the fourth and fifth digits, together with sensory loss and paresthesias in an ulnar distribution",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

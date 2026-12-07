@@ -1,0 +1,15 @@
+{
+  "id": "LOC-PN-011",
+  "claim": "Debilidad de dorsiflexión y extensión del dedo gordo con eversión conservada → nervio peroneo profundo.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "365",
+      "quote": "In fibular nerve palsy, there is foot drop, with weakness of foot dorsiflexion and eversion, and sensory loss over the dorsolateral foot and shin … L5 radiculopathy includes weakness of foot dorsiflexion, eversion, and inversion, while in fibular nerve palsy, foot inversion is spared",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Blumenfeld describe el peroneo común; la rama profunda (eversión conservada, hipoestesia en el primer espacio) necesita otra fuente."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "LOC-MN-001",
+  "claim": "Signos de primera y segunda motoneurona combinados (fasciculaciones, atrofia, hiperreflexia) sin déficit sensitivo → motoneuronas superior e inferior (ELA).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.7",
+      "type": "textbook",
+      "page": "252",
+      "quote": "ALS is characterized by gradual degeneration of both upper motor neurons and lower motor neurons … Initial symptoms are usually weakness or clumsiness, which often begins focally and then spreads to adjacent muscle groups. Painful muscle cramping and fasciculations are also common.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

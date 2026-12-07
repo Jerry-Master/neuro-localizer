@@ -1,0 +1,14 @@
+{
+  "id": "LOC-PN-040",
+  "claim": "Mano caída (extensores de muñeca y dedos) + supinación débil con hipoestesia radial, tríceps respetado → nervio radial en el canal de torsión.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "363",
+      "quote": "fracture of the humerus damaging the nerve as it travels in the spiral groove. There is weakness of all extensors of the arm, hand, and fingers below the shoulder, weakness of forearm supination … The triceps may be spared, depending on how distal the lesion is in the arm.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

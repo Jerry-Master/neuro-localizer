@@ -1,0 +1,21 @@
+{
+  "id": "LOC-CE-001",
+  "claim": "Debilidad de segunda motoneurona polirradicular asimétrica en piernas con anestesia en silla de montar o disfunción esfinteriana → cola de caballo.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.4",
+      "type": "textbook",
+      "page": "332",
+      "quote": "Impaired function of multiple nerve roots below L1 or L2 is called cauda equina syndrome … Sensory loss in an S2 to S5 distribution is sometimes called saddle anesthesia.",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 6 (paraparesia)",
+      "type": "textbook",
+      "page": "246",
+      "quote": "Cauda equina syndrome is associated with sphincter and erectile dysfunction, sensory loss in lumbar or sacral dermatomes, and lower motor neuron signs",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

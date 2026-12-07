@@ -1,0 +1,14 @@
+{
+  "id": "LOC-PLX-010",
+  "claim": "Debilidad de deltoides, bíceps, infraespinoso y extensores de muñeca (C5–C6) con mano respetada → tronco superior del plexo braquial (Erb).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "362",
+      "quote": "Damage to the upper trunk of the brachial plexus causes loss of function in C5- and C6-innervated muscles, resulting in prominent weakness of the deltoid, biceps, infraspinatus, and wrist extensors … Finger and hand movements are relatively spared.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

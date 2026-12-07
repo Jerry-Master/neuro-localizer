@@ -1,0 +1,15 @@
+{
+  "id": "LOC-RAD-041",
+  "claim": "Debilidad de iliopsoas/cuádriceps, rotuliano disminuido, hipoestesia en rodilla y cara medial de la pierna → raíz L4.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 8.6",
+      "type": "textbook",
+      "page": "333",
+      "quote": "L4: Iliopsoas, quadriceps; Patellar tendon (knee jerk); Knee, medial lower leg … L5: Foot dorsiflexion, big toe extension, foot eversion, inversion; None; Dorsum of foot, big toe … S1: Foot plantar flexion; Achilles tendon (ankle jerk); Lateral foot, small toe, sole",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Blumenfeld incluye la inversión del pie en L5, no en L4 (ver evidence/cases/P05_L4_L.json)."
+}

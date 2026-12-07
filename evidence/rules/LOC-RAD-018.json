@@ -1,0 +1,15 @@
+{
+  "id": "LOC-RAD-018",
+  "claim": "Debilidad de músculos intrínsecos de la mano y flexores de los dedos con hipoestesia en dedos 4–5 y borde cubital del antebrazo → raíz C8.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 8.1 y KCC 9.1",
+      "type": "textbook",
+      "page": "328-329, 362",
+      "quote": "Differential diagnosis includes ulnar neuropathy or C8–T1 radiculopathies.",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "La tabla 8.1 (miotomas C8) no se extrae bien del PDF; verificar literal."
+}

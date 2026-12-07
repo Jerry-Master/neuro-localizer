@@ -34,6 +34,7 @@ export const test = base.extend<{ collected: Collected }>({
       proto.tap = function (this: typeof proto, o?: object) { return TOUCH ? orig.call(this, o) : this.click(o) }
       proto.__nlTap = true
     }
+    await cheapWebGL(page)   // every spec: software WebGL without MSAA (see cheapWebGL)
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`))
     page.on('console', (m) => { if (m.type() === 'error') errors.push(`console.error: ${m.text()}`) })
@@ -50,6 +51,20 @@ export const test = base.extend<{ collected: Collected }>({
   }, { auto: true }],
 })
 export { expect }
+
+/**
+ * Cheaper software WebGL for tests that do not check how the 3D looks (applied to every test by the `collected` fixture, before the first goto): the context is created
+ * without MSAA. On CI (SwiftShader, 2 CPUs) every fullscreen toggle/resize otherwise blocks the main thread for ~3 s per
+ * frame, which makes every later page call (evaluate, expect, tap) wait that long (see CI run 47545618727 trace).
+ */
+export async function cheapWebGL(page: Page) {
+  await page.addInitScript(() => {
+    const orig = HTMLCanvasElement.prototype.getContext as (this: HTMLCanvasElement, id: string, o?: unknown) => unknown
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, id: string, o?: unknown) {
+      return /webgl/.test(id) ? orig.call(this, id, { ...(o as object), antialias: false }) : orig.call(this, id, o)
+    } as typeof HTMLCanvasElement.prototype.getContext
+  })
+}
 
 /** Tap (phones) or click (desktop) at viewport coordinates. */
 export async function tapAt(page: Page, x: number, y: number) {

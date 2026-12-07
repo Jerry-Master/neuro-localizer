@@ -1,12 +1,16 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.3",
   "registry_version": "0.4.3-draft",
   "exam_id": "ex-009-cauda-equina",
   "engine": {
-    "version": "0.5.0",
-    "ruleset_version": "0.6.0"
+    "version": "<engine>",
+    "ruleset_version": "<ruleset>"
   },
   "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Cola de caballo"
+  },
   "derived_signs": [
     {
       "id": "D1",
@@ -107,7 +111,8 @@
       "side": "midline",
       "structure": {
         "atlas_id": "pns.m.cauda_equina",
-        "label": "Cola de caballo"
+        "label": "Cola de caballo",
+        "short_label": "Cola de caballo"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -228,7 +233,8 @@
       "side": "bilateral",
       "structure": {
         "atlas_id": "sc.l4.m.cord",
-        "label": "Médula L4–L5 (transversa)"
+        "label": "Médula a nivel S1 o por encima, transversa (con frecuencia L4–S1)",
+        "short_label": "Médula a nivel S1 o por encima, transversa"
       },
       "compatibility": "less",
       "specificity": "specific",
@@ -681,7 +687,7 @@
         "lesion_type": "unspecified",
         "confidence": 0,
         "hypothesis": "h2",
-        "label": "Médula L4–L5 (transversa)"
+        "label": "Médula a nivel S1 o por encima, transversa (con frecuencia L4–S1)"
       }
     ],
     "camera_hint": {

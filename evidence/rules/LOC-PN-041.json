@@ -1,0 +1,14 @@
+{
+  "id": "LOC-PN-041",
+  "claim": "Debilidad de extensores de los dedos sin pérdida sensitiva ni del tríceps → nervio interóseo posterior.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "363",
+      "quote": "The posterior interosseous nerve is a purely motor branch of the radial nerve. Trauma or entrapment of the posterior interosseous nerve results in weakness of radial nerve–innervated muscles, sparing the triceps",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

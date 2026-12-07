@@ -1,0 +1,15 @@
+{
+  "id": "LOC-SC-002",
+  "claim": "Debilidad de primera motoneurona y pérdida vibratoria/propioceptiva ipsilaterales con pérdida termoalgésica contralateral → hemimédula ipsilateral (Brown-Séquard).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
+      "type": "textbook",
+      "page": "291",
+      "quote": "Damage to the lateral corticospinal tract causes ipsilateral upper motor neuron–type weakness. Interruption of the posterior columns causes ipsilateral loss of vibration and joint position sense. Interruption of the anterolateral systems, however, causes contralateral loss of pain and temperature sensation.",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "La pérdida termoalgésica empieza 2–3 segmentos por debajo de la lesión; puede haber una franja ipsilateral de 1–2 segmentos."
+}

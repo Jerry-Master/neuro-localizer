@@ -1,0 +1,14 @@
+{
+  "id": "LOC-PN-031",
+  "claim": "Debilidad de interóseos sin pérdida sensitiva → nervio cubital en la muñeca (canal de Guyon).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
+      "type": "textbook",
+      "page": "362",
+      "quote": "Guyon's canal can occur from prolonged leaning forward while cycling. The result is weakness of finger adduction and abduction without sensory loss because the cutaneous branches of the ulnar nerve are given off more proximally.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

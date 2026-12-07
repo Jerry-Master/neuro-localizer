@@ -1,0 +1,22 @@
+{
+  "id": "LOC-SC-010",
+  "claim": "Debilidad de un brazo con signos de primera motoneurona y sin cara → hemimédula cervical ipsilateral, como alternativa de baja probabilidad.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14E (monoparesia braquial)",
+      "type": "textbook",
+      "page": "243",
+      "quote": "LOCATIONS RULED OUT: Unlikely anywhere along the corticospinal tract (internal capsule, brainstem, spinal cord) because in that case the face and/or lower extremity would also likely be involved. Rare cases of foramen magnum tumors may initially affect one arm. LOCATIONS RULED IN: Arm area of the primary motor cortex or peripheral nerves supplying the arm.",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14C (hemiparesia que respeta la cara)",
+      "type": "textbook",
+      "page": "241-242",
+      "quote": "LOCATIONS RULED IN: Arm and leg area of the motor cortex; corticospinal tract from the lower medulla to the C5 level of cervical spinal cord … Cervical spinal cord (below the pyramidal decussation): ipsilateral to weakness.",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Blumenfeld considera la médula improbable para un brazo aislado (salvo tumor del foramen magno). El motor ya la deja por detrás de la corteza (CTX-009 0,55; SC-010 no aparece en el sondeo brazo + Hoffmann/hiperreflexia). Mantener solo como diferencial lejano."
+}

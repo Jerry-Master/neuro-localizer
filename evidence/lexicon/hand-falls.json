@@ -1,0 +1,14 @@
+{
+  "id": "hand-falls",
+  "claim": "Mano/muñeca caída = extensores de muñeca y dedos (radial, C7 o central).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1, radial",
+      "type": "textbook",
+      "page": "363",
+      "quote": "A wrist drop is often present (Figure 9.8A). The triceps may be spared, depending on how distal the lesion is in the arm.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

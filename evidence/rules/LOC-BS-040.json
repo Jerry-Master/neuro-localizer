@@ -1,0 +1,14 @@
+{
+  "id": "LOC-BS-040",
+  "claim": "Tetraparesia con afectación bulbar/facial bilateral y mirada horizontal abolida, con mirada vertical y conciencia conservadas → base de la protuberancia bilateral (enclaustramiento).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 14.1",
+      "type": "textbook",
+      "page": "627",
+      "quote": "The usual cause is an infarct in the ventral pons affecting the bilateral corticospinal and corticobulbar tracts … locked-in syndrome often spares vertical eye movements and eye opening.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

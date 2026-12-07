@@ -1,0 +1,15 @@
+{
+  "id": "C22_talamo_sensitivo",
+  "claim": "Síndrome sensitivo puro izquierdo (hemicuerpo y cara) → Tálamo derecho (VPL/VPM)",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.3",
+      "type": "textbook",
+      "page": "404",
+      "quote": "Pure sensory stroke (thalamic lacune): Sensory loss to all primary modalities in the contralateral face and body; Ventral posterior lateral and medial nuclei of the thalamus (VPL + VPM)",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Motor (conf): localized, LOC-SUB-003 0.88. Fuentes heredadas de: LOC-SUB-003."
+}

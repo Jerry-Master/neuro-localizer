@@ -1,0 +1,7 @@
+{
+  "id": "C19_balint",
+  "claim": "Síndrome de Bálint (simultanagnosia, ataxia óptica, apraxia oculomotora) → Parieto-occipital dorsal bilateral",
+  "sources": [],
+  "verdict": "partial",
+  "notes": "Incierto por regla cognitiva aproximada (COG-VIS-BALINT 0,5). Bálint = parieto-occipital bilateral; falta regla con fuente (pendiente lote cognitivo). Motor (conf): low_confidence, COG-VIS-BALINT 0.5; LOC-CRS-042 0.24. Fuentes heredadas de: —."
+}

@@ -38,8 +38,31 @@ export interface Field {
   visibleIf?: (get: (ptr: string) => Value | undefined) => boolean
 }
 
-/** One-tap preset: pointer templates (with {S}) → value, written as confirmed form values for the chosen side(s). */
-export interface Preset { id: string; label: Txt; help?: Txt; values: Record<string, string> }
+/** One-tap pattern («síndrome» or VII preset): pointer templates (with {S}) → value ('{S}' as a value = the chosen side).
+ *  Applied as a proposal «Sin confirmar» (like dictation) for the chosen side(s); the doctor confirms or removes each item. */
+export interface Preset {
+  id: string; label: Txt; help?: Txt; values: Record<string, Value>
+  /** Side choice: 'lr' = D or I; 'lrb' = D, I or Bilateral; absent = no side. */
+  sides?: 'lr' | 'lrb'
+  /** Extra search terms (normalized when indexed): synonyms and abbreviations. */
+  terms?: string[]
+  /** Group whose quick-pattern bar shows it (e.g. 'cn.VII'); every pattern is also found by the search. */
+  group?: string
+  /** Dictionary of the dictation: regular expressions (on accent-folded lowercase text) that name this pattern. Unconfirmed proposal only. */
+  phrases?: string[]
+  /** Regular expressions that must ALSO appear in the sentence (not consumed as the pattern itself), e.g. «frente respetada». */
+  needs?: string[]
+  /** Dictation-only entry: not offered in the search or the pattern bars. */
+  hidden?: boolean
+  /** Subset of `phrases` that name the side where something DEVIATES (mouth deviated to the left): the affected side is the opposite one. */
+  flip?: string[]
+  /** Question shown when the dictation gives the pattern with no side (or, with no values, the whole question). */
+  ask?: Txt
+  /** Grades the dictation cannot know (MRC, ptosis…): '{G}' in a value is replaced by each one → one option per grade. The first is the button default. */
+  grades?: string[]
+  /** Concrete options when the phrase leaves territory or side open. If absent and values are empty, the phrase is not shown as a mute card. */
+  offers?: { label: Txt; values: Record<string, Value> }[]
+}
 export interface Group {
   id: string
   presets?: Preset[]

@@ -1,0 +1,14 @@
+{
+  "id": "LOC-CB-001",
+  "claim": "Ataxia apendicular (dismetría, disdiadococinesia) de un hemicuerpo → hemisferio cerebeloso ipsilateral.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 15.2",
+      "type": "textbook",
+      "page": "717",
+      "quote": "lesions of the cerebellar hemispheres cause ataxia in the extremities ipsilateral to the side of the lesion. Similarly, in lesions of the cerebellar peduncles, the ataxia is ipsilateral to the lesion.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

@@ -72,7 +72,7 @@ function GroupView({ g, showMoreFields }: { g: Group; showMoreFields: boolean })
   const { state, l } = useApp()
   const get = (p: string) => state.entries[p]?.v
   if (g.kind === 'regions') return (
-    <div className="nl-group">
+    <div className="nl-group" id={`grp-${g.id}`} data-group={g.id}>
       {g.title && <h4 className="nl-group-title">{g.title[l]}</h4>}
       <RegionsGroup g={g} />
     </div>
@@ -80,7 +80,7 @@ function GroupView({ g, showMoreFields }: { g: Group; showMoreFields: boolean })
   const fields = g.fields.filter((fl) => !inPicker(fl) && visible(fl, get) && (!fl.more || showMoreFields || fieldHasValue(fl, state.entries)))
   if (!fields.length) return null
   return (
-    <div className="nl-group">
+    <div className="nl-group" id={`grp-${g.id}`} data-group={g.id}>
       {g.title && <h4 className="nl-group-title">{g.title[l]}</h4>}
       {g.presets && <PresetBar presets={g.presets} />}
       <div className="nl-group-grid">{fields.map((fl) => <FieldRow key={fl.ptr} fl={fl} />)}</div>
@@ -99,6 +99,8 @@ export function SectionView({ sec, open, onToggle }: { sec: Section; open: boole
   const stats = useMemo(() => sectionStats(sec, state.entries, openMore), [sec, state.entries, openMore])
   const sum = useMemo(() => sectionSummary(sec, state.entries, l), [sec, state.entries, l])
   const byDefault = isDefaultSection(sec.id)
+  // Second level: the groups actually shown now (titled, with something to show) are jump links.
+  const groupNav = sec.groups.filter((g) => g.title && g.id !== 'sens.more.level' && (!g.more || moreOpen || g.fields.some((fl) => fieldHasValue(fl, state.entries))))
   const shortcut = () => {
     const mrcOnly = sec.id === 'motor'
     dispatch({ type: 'shortcut', patches: shortcutPatches(sec.id, openMore, mrcOnly) })
@@ -140,6 +142,13 @@ export function SectionView({ sec, open, onToggle }: { sec: Section; open: boole
               <button type="button" className="nl-btn nl-btn-tertiary nl-shortcut" onClick={shortcut}><Sparkles size={16} aria-hidden="true" />{sec.shortcut[l]}</button>
             )}
           </div>
+          {groupNav.length >= 3 && (
+            <nav className="nl-group-nav" aria-label={ux('groups.label', l)}>
+              {groupNav.map((g) => (
+                <button key={g.id} type="button" className="nl-chip" onClick={() => document.getElementById(`grp-${g.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>{g.title![l]}</button>
+              ))}
+            </nav>
+          )}
           {sec.groups.filter((g) => !g.more).map((g) => (
             <div key={g.id}>
               <GroupView g={g} showMoreFields={moreOpen} />

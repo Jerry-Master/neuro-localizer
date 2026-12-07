@@ -1,0 +1,14 @@
+{
+  "id": "rest-tremor",
+  "claim": "Temblor de reposo = parkinsonismo (vía nigroestriada).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 16.4",
+      "type": "textbook",
+      "page": "763",
+      "quote": "Resting tremor a Parkinson’s disease, Holmes tremor, palatal tremor",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

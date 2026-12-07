@@ -1,0 +1,14 @@
+{
+  "id": "LOC-RAD-061",
+  "claim": "Debilidad de flexión plantar, aquíleo disminuido, hipoestesia del borde lateral del pie y planta → raíz S1.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 8.6",
+      "type": "textbook",
+      "page": "333",
+      "quote": "L4: Iliopsoas, quadriceps; Patellar tendon (knee jerk); Knee, medial lower leg … L5: Foot dorsiflexion, big toe extension, foot eversion, inversion; None; Dorsum of foot, big toe … S1: Foot plantar flexion; Achilles tendon (ankle jerk); Lateral foot, small toe, sole",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

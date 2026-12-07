@@ -1,0 +1,15 @@
+{
+  "id": "LOC-SC-001",
+  "claim": "Nivel sensitivo + paraparesia o signos de primera motoneurona en piernas → médula transversa a la altura del nivel o por encima.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
+      "type": "textbook",
+      "page": "290-291",
+      "quote": "All sensory and motor pathways are either partially or completely interrupted. There is often a sensory level, meaning diminished sensation in all pathways … dermatomes below the level of the lesion",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "La lesión suele estar 1–2 segmentos por encima del nivel termoalgésico (las fibras ascienden 2–3 segmentos al cruzar)."
+}
