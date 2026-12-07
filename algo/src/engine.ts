@@ -10,8 +10,7 @@ import { MUSCLES } from "./data/muscles.ts";
 import { segIndex, segShift, segToken } from "./segments.ts";
 import { findMultifocal, type MfHyp } from "./multifocal.ts";
 import { ladder, CONFIDENT } from "./summary.ts";
-import { DISC_MAX, DISC_CANDIDATES, DISC_MIN_GAIN, DISC_COMPETE, clueGlobs, globRe, examTemplate, shortLabel, entropy } from "./discriminate.ts";
-import { LEAVES } from "./data/leaves.ts";
+import { discriminate, setPtr, shortLabel } from "./discriminate.ts";
 import { APHASIA_NAME, NERVE_NAME, SIDE_F, SIDE_LADO, SIDE_WORD, TOWARD, T, W, render, type Locale } from "./i18n.ts";
 
 /** Weight of one abnormal finding as evidence: weak evidence counts half. MedBot ronda 3 (RNK-PARS-001): MRC 4+/5−; 0.3.0: "mild" cognitive severity. */
@@ -24,6 +23,16 @@ const TIE_EPS = 0.10;
 export const SCHEMA_VERSION = "0.4.3";
 export const ENGINE_VERSION = "0.6.1";
 export const RULESET_VERSION = "0.9.2";
+/** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
+ *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
+const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string } } }[]): number[] => {
+  const spec = kept.map((k, i) => ({ k, i })).filter((x) => !x.k.coarse);
+  if (spec.length < 2) return [];
+  const [a, b] = spec;
+  if (a.k.c - b.k.c < TIE_EPS) return spec.slice(0, 3).filter((x) => a.k.c - x.k.c < TIE_EPS).map((x) => x.i);
+  if (a.k.c < 0.5 && a.k.h.tpl.level !== b.k.h.tpl.level && a.k.c < 2 * b.k.c) return [a.i, b.i];
+  return [];
+};
 /** Coarse fallback (0.2.2): confidence cap when only coarse hypotheses exist, and fixed weight of a coarse hypothesis appended after specific ones. */
 export const COARSE_CAP = 0.5;
 export const COARSE_APPENDED = 0.05;
@@ -450,14 +459,8 @@ export const localize = (examIn: any, options: Options = {}): any => {
   if (approxTop && c1 >= 0.3) status = "low_confidence";
   // 0.9.2 (MedBot 0.9.1 §4c): a TIE is not a localization. Two specific hypotheses with c1 − c2 < TIE_EPS (0.10), or c1 < 0.5 with different levels
   // and a real competitor (c1 < 2·c2, as in DISCRIMINATE's specMode), → low_confidence; the headline names them all; most_likely null.
-  const spec2 = kept.map((k, i) => ({ k, i })).filter((x) => !x.k.coarse);
-  let tieIdx: number[] = [];
-  if (!mf && spec2.length >= 2 && (status === "localized" || status === "low_confidence") && !(abstain && !approxTop)) {
-    const [a, b] = [spec2[0], spec2[1]], d = a.k.c - b.k.c;
-    if (d < TIE_EPS) tieIdx = spec2.slice(0, 3).filter((x) => a.k.c - x.k.c < TIE_EPS).map((x) => x.i);
-    else if (a.k.c < 0.5 && a.k.h.tpl.level !== b.k.h.tpl.level && a.k.c < 2 * b.k.c) tieIdx = [a.i, b.i];
-    if (tieIdx.length > 1 && status === "localized") status = "low_confidence";
-  }
+  const tieIdx = !mf && (status === "localized" || status === "low_confidence") && !(abstain && !approxTop) ? findTie(kept) : [];
+  if (tieIdx.length > 1 && status === "localized") status = "low_confidence";
   // Tied hypotheses are candidates for the 3D view, none of them «lesion».
   if (tieIdx.length > 1) { const ids = new Set(tieIdx.map((i) => `h${i + 1}`)); for (const r of [...regions, ...spans]) if (ids.has(r.hypothesis) && r.role === "lesion") r.role = "candidate"; }
   if (approxTop && c1 >= 0.3) { /* status already set */ }
@@ -479,92 +482,16 @@ export const localize = (examIn: any, options: Options = {}): any => {
   //    scorer on the exam plus that finding (normal / abnormal); expected_gain = entropy reduction (bits), ½ / ½.
   //  · coarse mode (only coarse rules fired): the differential = the specific rules that would explain the current abnormal
   //    findings but did not fire (near-misses); candidates are ranked by how many of them reference the finding.
-  const ids = kept.map((k, i) => ({ ...k, id: `h${i + 1}` }));
-  const comp = ids.filter((k) => !k.coarse && k.h.rule.id !== CATCH_ALL).slice(0, DISC_COMPETE);
-  const boundOf = (h: { rule: LocRule; S?: Side }) => (h.rule.forEach !== "side" ? undefined : h.S);
-  const specMode = !mf && comp.length >= 2 && (comp[0].c < 2 * comp[1].c || status === "undetermined");
-  const coarseMode = !mf && (!specific.length || (approxTop && status === "low_confidence")) && norm.abnormal.length > 0;
-  if (specMode || coarseMode) {
-    // the differential: (rule, template, bound side, hypothesis id if it fired)
-    let diff: { rule: LocRule; tpl: HypTemplate; S?: Side; id?: string }[];
-    if (specMode) diff = comp.map((k) => ({ rule: k.h.rule, tpl: k.h.tpl, S: boundOf(k.h), id: k.id }));
-    // approximate leader: its own differential (fired specific rules) says which unexamined finding would confirm it
-    else if (specific.length) diff = comp.map((k) => ({ rule: k.h.rule, tpl: k.h.tpl, S: boundOf(k.h), id: k.id }));
-    else {
-      const ab = norm.abnormal.map((f) => f.pointer);
-      const near: { rule: LocRule; tpl: HypTemplate; S?: Side; n: number; order: number }[] = [];
-      LOCALIZE.forEach((rule, order) => {
-        if (rule.coarse) return;
-        for (const S of (rule.forEach === "side" ? [...SIDES] : [undefined]) as (Side | undefined)[]) {
-          const globs = rule.hyp.explains.filter((g) => !g.includes("{ROOT_MUSCLES}") && g !== "/**").map((g) => subSide(g, S));
-          const n = ab.filter((p) => matches(globs, p)).length;
-          if (n) near.push({ rule, tpl: rule.hyp, S, n, order });
-        }
-      });
-      near.sort((x, y) => y.n - x.n || y.tpl.prior - x.tpl.prior || x.order - y.order || (x.S ?? "").localeCompare(y.S ?? ""));
-      diff = near.slice(0, DISC_COMPETE);
-    }
-    const clues = diff.map((d) => clueGlobs(d.rule, d.tpl, d.S)).map((m) => [...m].map(([g, w]) => ({ re: globRe(g), w })));
-    const refs = (p: string) => diff.map((d, i) => ({ d, w: clues[i].reduce((a, c) => Math.max(a, c.re.test(p) ? c.w : 0), 0) })).filter((x) => x.w > 0);
-    const already = new Set(suggested.map((x) => x.pointer));
-    const cands = LEAVES.filter((x) => get(exam, x.p) === undefined && !already.has(x.p))
-      .map((x) => { const r = refs(x.p); const by = new Map<string, number>(); for (const y of r) by.set(y.d.rule.id, Math.max(by.get(y.d.rule.id) ?? 0, y.w));
-        return { x, r, s: [...by.values()].reduce((a, w) => a + w, 0) }; })
-      .filter((c) => c.s > 0).sort((a, b) => b.s - a.s || (a.x.p < b.x.p ? -1 : 1)).slice(0, DISC_CANDIDATES);
-    const setPtr = (o: any, ptr: string, v: unknown) => {
-      const ks = ptr.split("/").slice(1); let c = o;
-      for (const k of ks.slice(0, -1)) c = c[k] = c[k] && typeof c[k] === "object" ? c[k] : {};
-      c[ks[ks.length - 1]] = structuredClone(v);
-    };
-    const lab = (rule: LocRule, tpl: HypTemplate, S?: Side) => {
-      const lesion: SideCode = tpl.lesionSide === "ipsi" ? S! : tpl.lesionSide === "contra" ? opp(S!) : tpl.lesionSide === "bilateral" ? "bilateral" : tpl.lesionSide === "midline" ? "midline" : S ? opp(S) : "midline";
-      const L: Params = { s: sw[lesion], s_f: SIDE_F[locale][lesion], s_lado: SIDE_LADO[locale][lesion], ...(rule.root ? { root: rule.root } : {}), ...(S ? { S: sw[S], S_f: SIDE_F[locale][S], S_lado: SIDE_LADO[locale][S], O: sw[opp(S)], O_f: SIDE_F[locale][opp(S)] } : {}) };
-      // near-miss templates may need span/root params that only exist once the rule fires: drop unresolved placeholders
-      return shortLabel(render(tpl.structure[locale], L).replace(/\s*\{[A-Za-z_]+\}/g, ""));
-    };
-    const hlab = (id: string | null) => { const k = comp.find((x) => x.id === id); return k ? shortLabel(render(k.h.tpl.structure[locale], tplParams(k.h).label)) : "—"; };
-    const es = locale === "es";
-    const picks: any[] = [];
-    if (specMode) {
-      const H0 = entropy(comp.map(({ h }) => key(h)), TEMP);
-      const outcome = (p: string, v: unknown) => {
-        const e2 = structuredClone(exam); setPtr(e2, p, v);
-        const d2 = deriveSigns(e2); // re-derive signs: a hypothetical finding can create one (e.g. Babinski → UMN)
-        const sc = scorer(d2.base, d2.norm, d2.exam, true);
-        const ks = comp.map(({ h }) => { const h2 = sc(h.rule, h.order, h.S); return h2 ? key(h2) : -Infinity; });
-        const best = ks.reduce((bi, k, i) => (k > ks[bi] ? i : bi), 0);
-        return { H: entropy(ks, TEMP), top: Number.isFinite(ks[best]) ? comp[best].id : null };
-      };
-      for (const c of cands) {
-        const on = outcome(c.x.p, c.x.n), oa = outcome(c.x.p, c.x.a[0]);
-        const gain = r2(H0 - 0.5 * on.H - 0.5 * oa.H);
-        if (gain >= DISC_MIN_GAIN) picks.push({ ...c, gain, on, oa });
-      }
-      picks.sort((a, b) => b.gain - a.gain || (a.x.p < b.x.p ? -1 : 1));
-    } else picks.push(...cands);
-    // diversity (as next.ts): one per finding family (other side adds little); first pass at most one per kind of test
-    const fam = (p: string) => p.replace(/\/(L|R)$/, "");
-    const kind = (p: string) => p.split("/").slice(0, 3).join("/");
-    const seen = new Set<string>(), kinds = new Set<string>(), chosen: any[] = [];
-    for (const pass of [0, 1]) for (const pk of picks) {
-      if (chosen.length >= DISC_MAX || seen.has(fam(pk.x.p)) || (pass === 0 && kinds.has(kind(pk.x.p)))) continue;
-      seen.add(fam(pk.x.p)); kinds.add(kind(pk.x.p)); chosen.push(pk);
-    }
-    chosen.sort((a, b) => picks.indexOf(a) - picks.indexOf(b));
-    for (const pk of chosen) {
-      const rule_ids = uniq(pk.r.map((y: any) => y.d.rule.id as string));
-      const base = { pointer: pk.x.p, code: "DISCRIMINATE", ...examTemplate(pk.x.p), rule_ids };
-      if (specMode) suggested.push({ ...base,
-        reason: es ? `Ayuda a distinguir «${hlab(comp[0].id)}» de «${hlab(comp[1].id)}»: si es normal → ${hlab(pk.on.top)}; si está alterado → ${hlab(pk.oa.top)}.`
-          : `Helps tell «${hlab(comp[0].id)}» from «${hlab(comp[1].id)}»: if normal → ${hlab(pk.on.top)}; if abnormal → ${hlab(pk.oa.top)}.`,
-        discriminates: comp.map((k) => k.id), expected_gain: pk.gain,
-        ...(pk.on.top ? { if_normal: pk.on.top } : {}), ...(pk.oa.top ? { if_abnormal: pk.oa.top } : {}) });
-      else {
-        const names = uniq(pk.r.map((y: any) => lab(y.d.rule, y.d.tpl, y.d.S) as string)).slice(0, 2).map((x) => `«${x}»`).join(es ? " o " : " or ");
-        suggested.push({ ...base, reason: es ? `Hallazgo que la exploración aún no permite localizar: esta prueba orienta hacia ${names} o lo descarta.` : `The exam cannot localize yet: this test points towards ${names} or argues against it.` });
-      }
-    }
-  }
+  suggested.push(...discriminate({
+    kept, nSpecific: specific.length, status, multifocal: !!mf, approxTop, abnormal: norm.abnormal.map((f) => f.pointer), exam,
+    already: new Set(suggested.map((x) => x.pointer)), locale, sw, key, temp: TEMP, subSide, matches,
+    hypLabel: (h) => shortLabel(render(h.tpl.structure[locale], tplParams(h as Hyp).label)),
+    rescore: (p, v) => { // re-derive signs: a hypothetical finding can create one (e.g. Babinski → UMN)
+      const e2 = structuredClone(exam); setPtr(e2, p, v);
+      const d2 = deriveSigns(e2); const sc = scorer(d2.base, d2.norm, d2.exam, true);
+      return (h) => { const h2 = sc(h.rule, h.order, h.S); return h2 ? key(h2) : -Infinity; };
+    },
+  }));
   // 0.2.2: zero abnormal findings → what to examine next (sections not examined, or only form defaults).
   if (!norm.abnormal.length) for (const sec of SECTIONS) if (exam?.[sec] === undefined)
     suggested.push({ pointer: `/${sec}`, reason: T[`sec.${sec}`][locale], code: "EXAMINE_SECTION" });
