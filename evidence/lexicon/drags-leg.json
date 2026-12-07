@@ -1,0 +1,15 @@
+{
+  "id": "drags-leg",
+  "claim": "«Arrastra la pierna» = paresia de la pierna (expresión coloquial).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Cap. 3, marcha",
+      "type": "textbook",
+      "page": "64",
+      "quote": "Signs of upper motor neuron lesions include weakness, hyperreflexia (increased reflex- es), and increased tone.",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Sinónimo coloquial; la fuente respalda el significado motor, no la expresión."
+}

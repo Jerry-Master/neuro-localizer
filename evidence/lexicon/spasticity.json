@@ -1,0 +1,14 @@
+{
+  "id": "spasticity",
+  "claim": "Espasticidad = tono aumentado de primera motoneurona.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.1",
+      "type": "textbook",
+      "page": "239",
+      "quote": "Signs of upper motor neuron lesions include muscle weakness and a combination of increased tone ... and hyperreflexia sometimes referred to as spasticity.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

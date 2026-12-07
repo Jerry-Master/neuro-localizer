@@ -1,0 +1,22 @@
+{
+  "id": "tromner",
+  "claim": "Trömner = variante del Hoffmann (flexión del pulgar/índice al percutir la falange distal del medio): signo piramidal.",
+  "sources": [
+    {
+      "ref": "ten Donkelaar, Clinical Neuroanatomy (2020), Fig. 4 (síndromes radiculares cervicales)",
+      "type": "textbook",
+      "page": "pdf 201",
+      "quote": "TR Trömner reflex",
+      "url": null
+    },
+    {
+      "ref": "StatPearls: Neuroanatomy, Upper Motor Neuron Lesion",
+      "type": "review",
+      "quote": "The Hoffman sign is an analog of the Babinski reflex for the upper limbs.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537305/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Ningún tier-1 describe el Trömner por separado; se registra como Hoffmann (mismo significado piramidal). Estudios (PMC3099157) lo tratan como alternativa al Hoffmann."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "lasegue",
+  "claim": "Lasègue (elevación de la pierna recta) = irritación radicular lumbosacra.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Fig. 8.5",
+      "type": "textbook",
+      "page": "331",
+      "quote": "Straight leg raising or crossed straight leg raising may reproduce typical radicular symptoms.",
+      "url": null
+    },
+    {
+      "ref": "StatPearls: Straight Leg Raise Test (Lasegue sign)",
+      "type": "review",
+      "quote": "The examiner raises the affected leg with the knee extended",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK545299/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "supported"
+}

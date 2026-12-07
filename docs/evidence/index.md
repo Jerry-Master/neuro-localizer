@@ -184,10 +184,36 @@ Cobertura de reglas específicas: **83 / 83**.
 
 ## Léxico
 
-0 entradas · ✅ 0 · 🛠️ 0 · 🟡 0 · ❌ 0
+26 entradas · ✅ 21 · 🛠️ 0 · 🟡 5 · ❌ 0
 
 | | ID | Afirmación | Fuentes | Notas |
 |---|---|---|---|---|
+| ✅ | [ageusia](../../evidence/lexicon/ageusia.json) | Gusto de los 2/3 anteriores de la lengua = VII (cuerda del tímpano). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 12.1, CN VII p. 515 |  |
+| ✅ | [areflexia](../../evidence/lexicon/areflexia.json) | Arreflexia generalizada = segunda motoneurona difusa (p. ej. Guillain-Barré). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.1 p. 327 |  |
+| ✅ | [asterixis](../../evidence/lexicon/asterixis.json) | Asterixis = encefalopatía tóxico-metabólica; bilateral no localiza. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 16.1 p. 762 |  |
+| ✅ | [athetosis](../../evidence/lexicon/athetosis.json) | Atetosis = ganglios basales. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 16.1 p. 758 |  |
+| ✅ | [bragard](../../evidence/lexicon/bragard.json) | Bragard = Lasègue con dorsiflexión del pie; refuerza el estiramiento ciático. | [StatPearls: Straight Leg Raise Test (Lasegue sign)](https://www.ncbi.nlm.nih.gov/books/NBK545299/) |  |
+| ✅ | [central-scotoma](../../evidence/lexicon/central-scotoma.json) | Escotoma central monocular → nervio óptico. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 11.2 / caso 11.1 p. 480<br>Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Neuritis óptica p. 477 |  |
+| ✅ | [chorea](../../evidence/lexicon/chorea.json) | Corea = ganglios basales (contralateral si focal). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 16.1 p. 758<br>Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 16.1, corea p. 760 |  |
+| 🟡 | [drags-leg](../../evidence/lexicon/drags-leg.json) | «Arrastra la pierna» = paresia de la pierna (expresión coloquial). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Cap. 3, marcha p. 64 | Sinónimo coloquial; la fuente respalda el significado motor, no la expresión. |
+| ✅ | [dystonia](../../evidence/lexicon/dystonia.json) | Distonía = ganglios basales. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 16.1, distonía p. 759 | El texto de la app dice «putamen»: el libro dice ganglios basales en general. |
+| ✅ | [fatigability](../../evidence/lexicon/fatigability.json) | Fatigabilidad (empeora con la actividad, mejora con reposo) = unión neuromuscular; se pregunta dónde. | [StatPearls: Myasthenia Gravis](https://www.ncbi.nlm.nih.gov/books/NBK559331/) |  |
+| ✅ | [froment](../../evidence/lexicon/froment.json) | Froment = debilidad del aductor del pulgar (cubital). | [StatPearls: Ulnar Nerve Entrapment](https://www.ncbi.nlm.nih.gov/books/NBK555929/) |  |
+| ✅ | [generalized-hyperreflexia](../../evidence/lexicon/generalized-hyperreflexia.json) | Hiperreflexia = signo de primera motoneurona. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Cap. 3, motor p. 64 | Se propone 3+ en los 8 reflejos solo como opción a confirmar. |
+| ✅ | [hand-falls](../../evidence/lexicon/hand-falls.json) | Mano/muñeca caída = extensores de muñeca y dedos (radial, C7 o central). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1, radial p. 363 |  |
+| ✅ | [lasegue](../../evidence/lexicon/lasegue.json) | Lasègue (elevación de la pierna recta) = irritación radicular lumbosacra. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Fig. 8.5 p. 331<br>[StatPearls: Straight Leg Raise Test (Lasegue sign)](https://www.ncbi.nlm.nih.gov/books/NBK545299/) |  |
+| ✅ | [lhermitte](../../evidence/lexicon/lhermitte.json) | Lhermitte = lesión cervical (cordones posteriores). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.3 p. 286 |  |
+| 🟡 | [myotonia](../../evidence/lexicon/myotonia.json) | Miotonía de percusión = músculo (distrofia miotónica, canalopatías). | [StatPearls: Muscular Dystrophy](https://www.ncbi.nlm.nih.gov/books/NBK560582/) | Cita parafraseada por el buscador; verificar texto literal. |
+| 🟡 | [nasal-voice](../../evidence/lexicon/nasal-voice.json) | Voz nasal = disartria flácida (segunda motoneurona bulbar). | [StatPearls: Dysarthria](https://www.ncbi.nlm.nih.gov/books/NBK592453/) | Cita resumida del buscador; la hipernasalidad marcada también aparece en disartria mixta (ELA, EM). |
+| 🟡 | [palilalia](../../evidence/lexicon/palilalia.json) | Palilalia = circuito frontal–ganglios basales; no localiza con precisión. | [StatPearls: Frontal Lobe Syndrome](https://www.ncbi.nlm.nih.gov/books/NBK532981/) | Sin fuente tier-1 específica de palilalia; serie de casos en PMC6081963. |
+| ✅ | [papilledema](../../evidence/lexicon/papilledema.json) | Papiledema = edema de papila por hipertensión intracraneal. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Cap. 3, exploración de CN II p. 76 |  |
+| ✅ | [phalen](../../evidence/lexicon/phalen.json) | Phalen: apoya túnel carpiano; poco sensible/específico. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1, túnel carpiano p. 363 |  |
+| ✅ | [rest-tremor](../../evidence/lexicon/rest-tremor.json) | Temblor de reposo = parkinsonismo (vía nigroestriada). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 16.4 p. 763 |  |
+| ✅ | [spasticity](../../evidence/lexicon/spasticity.json) | Espasticidad = tono aumentado de primera motoneurona. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.1 p. 239 |  |
+| ✅ | [tinel](../../evidence/lexicon/tinel.json) | Tinel en el túnel carpiano: apoya mediano en la muñeca; poco sensible/específico. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1, túnel carpiano p. 363 |  |
+| 🟡 | [tromner](../../evidence/lexicon/tromner.json) | Trömner = variante del Hoffmann (flexión del pulgar/índice al percutir la falange distal del medio): signo piramidal. | ten Donkelaar, Clinical Neuroanatomy (2020), Fig. 4 (síndromes radiculares cervicales) p. pdf 201<br>[StatPearls: Neuroanatomy, Upper Motor Neuron Lesion](https://www.ncbi.nlm.nih.gov/books/NBK537305/) | Ningún tier-1 describe el Trömner por separado; se registra como Hoffmann (mismo significado piramidal). Estudios (PMC3099157) lo tratan como alternativa al Hoffmann. |
+| ✅ | [urinary-incontinence](../../evidence/lexicon/urinary-incontinence.json) | Incontinencia por rebosamiento (vejiga atónica, lesión periférica/sacra) vs de urgencia (lesión suprasacra): hay que preguntar. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.5, Fig. 7.13 p. 294 |  |
+| ✅ | [vertigo](../../evidence/lexicon/vertigo.json) | Vértigo: síntoma; maniobras separan central de periférico. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Cap. 3, CN VIII p. 62 |  |
 
 ## Reglas sin evidencia todavía
 

@@ -15,6 +15,7 @@ import { correctText, type Correction } from './correct'
 import { deniesClause, negatedBefore } from './negation'
 import { splitDictation } from './split'
 import { lexiconPass } from './lexicon'
+import lexiconData from './lexicon-data.json'
 
 export type Side = 'L' | 'R'
 export type SideInfo = { sides?: Side[]; limb?: 'upper' | 'lower'; ambiguousMII?: boolean }
@@ -119,6 +120,38 @@ class Out {
     if (si.sides) { si.sides.forEach((s) => tpls(s).forEach((p) => this.add(p.ptr, p.v, raw))); return }
     this.ask(raw, t(`${what.es}: ¿qué lado?`, `${what.en}: which side?`), SIDE_OPTS.map((o) => ({ label: o.label, patch: o.sides.flatMap(tpls) })))
   }
+}
+
+// ---------- textbook / clinical terms (lexicon-data.json; consulted only when no rule read the clause) ----------
+type TermPatch = { ptr: string; v: unknown }
+type Term = { id: string; re: string; kind: 'patch' | 'alias' | 'note'; sided?: boolean; limb?: boolean; objSide?: string; to?: string
+  label?: Txt; optionLabels?: Txt[]; options?: TermPatch[][] }
+const TERMS: (Term & { rx: RegExp })[] = (lexiconData as { entries: Term[] }).entries.map((e) => ({ ...e, rx: new RegExp(e.re) }))
+const fillTerm = (p: TermPatch, side: Side | 'bilateral', limb: string): Patch => {
+  const ptr = p.ptr.replace('{S}', side).replace('{LIMB}', limb)
+  const v = typeof p.v === 'string' ? p.v : JSON.parse(JSON.stringify(p.v).replace('"{S}"', JSON.stringify(side)))
+  return { ptr, v } as Patch
+}
+/** Term notes: recognized (no field to write), so they are not sent to the language model as unknown. */
+const TERM_NOTES = new WeakSet<Question>()
+const noteTerm = (o: Out, raw: string, label: Txt) => { o.ask(raw, label, []); TERM_NOTES.add(o.pending[o.pending.length - 1]) }
+function termRule(seg: Seg, o: Out): boolean {
+  const e = TERMS.find((x) => x.rx.test(seg.low))
+  if (!e) return false
+  if (e.kind === 'alias') return parseClause({ ...seg, low: seg.low.replace(e.rx, e.to!), fold: seg.low.replace(e.rx, e.to!) }, o) || (noteTerm(o, seg.raw, t(`Entendido como «${e.to}»: complétalo en el formulario`, `Read as «${e.to}»: complete it in the form`)), true)
+  if (e.kind === 'note' || NEG.test(seg.low)) { noteTerm(o, seg.raw, e.label ?? t('Término reconocido', 'Recognized term')); return true }
+  const si = sideInfo(seg)
+  const limbs = !e.limb ? [''] : /\b(pierna|piernas|miembros? inferior|mi[id]?|leg)\b/.test(seg.low) ? ['lower_limb'] : /\b(brazo|brazos|miembros? superior|ms[id]?|arm)\b/.test(seg.low) ? ['upper_limb'] : ['upper_limb', 'lower_limb']
+  const sideSets: (Side[] | null)[] = !e.sided ? [null] : si.sides ? [si.sides] : SIDE_OPTS.map((x) => x.sides)
+  const opts: PendingOption[] = []
+  for (const ss of sideSets) e.options!.forEach((group, gi) => {
+    const sides: (Side | 'bilateral')[] = !ss ? ['R'] : e.objSide ? [ss.length === 2 ? 'bilateral' : ss[0]] : ss
+    const patch = sides.flatMap((sd) => limbs.flatMap((lb) => group.map((p) => fillTerm(p, sd, lb))))
+    const base = e.optionLabels?.[gi] ?? e.label!
+    opts.push({ label: ss ? t(`${base.es} (${sideTxt(ss).es})`, `${base.en} (${sideTxt(ss).en})`) : base, patch })
+  })
+  o.ask(seg.raw, e.label!, opts)
+  return true
 }
 
 // ---------- rules ----------
@@ -873,7 +906,7 @@ export function parseText(text: string): ParseOutput {
       const fold = stripAccents(raw)
       const seg: Seg = { raw: raw.trim(), fold, low: fold.toLowerCase() }
       if (!seg.raw) continue
-      const hit = parseClause(seg, o)
+      const hit = parseClause(seg, o) || termRule(seg, o)
       if (!hit && /[a-z]{3,}/i.test(seg.raw)) { unparsed.push(seg.raw); unresolved.push(seg.raw) }
       else {
         const tail = unreadTail(seg.raw)
@@ -883,7 +916,7 @@ export function parseText(text: string): ParseOutput {
     }
     if (face.mode && !applyFace(o, f0, p0, face.mode, face.raw)) { unparsed.push(face.raw); unresolved.push(face.raw) }
   }
-  for (const q of o.pending) if (!q.options.length && !unresolved.includes(q.raw)) unresolved.push(q.raw)
+  for (const q of o.pending) if (!q.options.length && !TERM_NOTES.has(q) && !unresolved.includes(q.raw)) unresolved.push(q.raw)
   // De-duplicate identical findings (same pointer, same value).
   const seen = new Set<string>()
   const findings = o.findings.filter((f) => { const k = `${f.ptr}=${JSON.stringify(f.v)}`; if (seen.has(k)) return false; seen.add(k); return true })

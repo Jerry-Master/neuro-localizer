@@ -1,0 +1,14 @@
+{
+  "id": "fatigability",
+  "claim": "Fatigabilidad (empeora con la actividad, mejora con reposo) = unión neuromuscular; se pregunta dónde.",
+  "sources": [
+    {
+      "ref": "StatPearls: Myasthenia Gravis",
+      "type": "review",
+      "quote": "fluctuating muscle weakness that varies in severity, worsens with physical activity, and improves with rest",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK559331/",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "verdict": "supported"
+}

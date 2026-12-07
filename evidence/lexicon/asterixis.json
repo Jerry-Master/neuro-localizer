@@ -1,0 +1,14 @@
+{
+  "id": "asterixis",
+  "claim": "Asterixis = encefalopatía tóxico-metabólica; bilateral no localiza.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 16.1",
+      "type": "textbook",
+      "page": "762",
+      "quote": "Asterixis ... is another form of brief rapid movement that is often seen in toxic or metabolic encepha- lopathies, particularly in hepatic failure",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}
