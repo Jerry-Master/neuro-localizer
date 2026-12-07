@@ -5,6 +5,7 @@
 import { fn, sign, type Cond, type HL, type LocRule } from "./dsl.ts";
 import { CN } from "./families/cn.ts";
 import { PN } from "./families/pn.ts";
+import { DISCRIMINATORS } from "./discriminators.ts";
 
 const REV = "0.4.0 syndromes (pending human clinical review)";
 type Hyp = LocRule["hyp"];
@@ -351,7 +352,10 @@ export const SYNDROME_RULES: LocRule[] = [
         { pointer: "/reflexes/deep_tendon", always: true, with: ["LOC-NMJ-002", "LOC-PNP-002"], es: "Reexplorar reflejos y fuerza tras 10 s de contracción máxima: la facilitación (aumento) orienta a Lambert-Eaton frente a Guillain-Barré motor.", en: "Re-examine reflexes and strength after 10 s of maximal contraction: facilitation (increase) points to Lambert-Eaton rather than motor Guillain-Barré." }]
     },
     // MedBot 0.9.0 BS-040/PNP-002: with bilateral horizontal gaze palsy (pontine sign) the polyradiculoneuropathy is capped 0.6 so the locked-in stays in the differential.
-    [{ when: { val: "/cranial_nerves/eom/horizontal_gaze_palsy", in: ["bilateral"] }, set: { cap: 0.6 } }]),
+    [{ when: { val: "/cranial_nerves/eom/horizontal_gaze_palsy", in: ["bilateral"] }, set: { cap: 0.6 } },
+     // 0.10.0 (evidence/rules/LOC-PNP-002.json): areflexic weakness with an examined, entirely normal sensory exam is pure motor: motor GBS (AMAN)
+     // and Lambert-Eaton both fit, and without timing or post-exercise facilitation they cannot be told apart → approximate, not localized.
+     { when: DISCRIMINATORS["DSC-SENSORY_ALL_NORMAL"].when, set: { cap: 0.5, approximate: true } }]),
 
   L("LOC-NMJ-001", "none", abn("/fatigability/**"),
     "Debilidad fatigable (ptosis, diplopía, bulbar o de miembros) con pupilas, sensibilidad y reflejos normales: unión neuromuscular (patrón de miastenia gravis).",

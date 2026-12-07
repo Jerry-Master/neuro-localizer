@@ -6,7 +6,7 @@ Cobertura de reglas específicas: **83 / 83**.
 
 ## Reglas
 
-83 entradas · ✅ 69 · 🛠️ 2 · 🟡 12 · ❌ 0
+83 entradas · ✅ 68 · 🛠️ 3 · 🟡 12 · ❌ 0
 
 | | ID | Afirmación | Fuentes | Notas |
 |---|---|---|---|---|
@@ -66,7 +66,7 @@ Cobertura de reglas específicas: **83 / 83**.
 | ✅ | [LOC-PN-061](../../evidence/rules/LOC-PN-061.json)<br><sub>Afectación del nervio torácico largo</sub> | Escápula alada medial (serrato anterior), peor al empujar con el brazo extendido → nervio torácico largo. | [StatPearls: Winging of the Scapula](https://www.ncbi.nlm.nih.gov/books/NBK541005/) | Escápula alada lateral = trapecio (XI) o romboides (dorsal escapular). |
 | ✅ | [LOC-PN-070](../../evidence/rules/LOC-PN-070.json)<br><sub>Afectación del nervio femoral</sub> | Debilidad de flexión de cadera y extensión de rodilla, rotuliano abolido, hipoestesia en cara anterior del muslo con aductores respetados → nervio femoral. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1 p. 364 |  |
 | ✅ | [LOC-PNP-001](../../evidence/rules/LOC-PNP-001.json)<br><sub>Afectación de nervios periféricos dependiente de longitud (patrón polineuropático)</sub> | Hipoestesia distal simétrica en guante y calcetín con aquíleos disminuidos → polineuropatía dependiente de longitud. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.1 p. 327 |  |
-| ✅ | [LOC-PNP-002](../../evidence/rules/LOC-PNP-002.json)<br><sub>Afectación difusa de raíces y nervios (Guillain-Barré)</sub> | Debilidad ascendente difusa con arreflexia → raíces y nervios periféricos difusos (Guillain-Barré). | [StatPearls: Guillain-Barre Syndrome](https://www.ncbi.nlm.nih.gov/books/NBK532254/) | Excepciones: AMAN y Bickerstaff pueden conservar reflejos. |
+| 🛠️ | [LOC-PNP-002](../../evidence/rules/LOC-PNP-002.json)<br><sub>Afectación difusa de raíces y nervios (Guillain-Barré)</sub> | Debilidad ascendente difusa con arreflexia → raíces y nervios periféricos difusos (Guillain-Barré). | [StatPearls: Guillain-Barre Syndrome](https://www.ncbi.nlm.nih.gov/books/NBK532254/) | Excepciones: AMAN y Bickerstaff pueden conservar reflejos. Corregido en 0.10.0: con sensibilidad explorada y normal (patrón motor puro) GBS motor y Lambert-Eaton no se separan sin evolución temporal ni facilitación → tope 0,5 y «aproximada» (antes «localized» 0,66 en el caso M03). |
 | ✅ | [LOC-RAD-015](../../evidence/rules/LOC-RAD-015.json)<br><sub>Afectación de la raíz C5</sub> | Debilidad de deltoides/infraespinoso/bíceps, reflejo bicipital disminuido e hipoestesia en hombro → raíz C5. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 8.5 p. 332 |  |
 | ✅ | [LOC-RAD-016](../../evidence/rules/LOC-RAD-016.json)<br><sub>Afectación de la raíz C6</sub> | Debilidad de extensores de muñeca/bíceps, reflejos bicipital y estilorradial disminuidos, hipoestesia en dedos 1–2 → raíz C6. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 8.5 p. 332 |  |
 | ✅ | [LOC-RAD-017](../../evidence/rules/LOC-RAD-017.json)<br><sub>Afectación de la raíz C7</sub> | Debilidad del tríceps, reflejo tricipital disminuido, hipoestesia del tercer dedo → raíz C7. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 8.5 p. 332 |  |

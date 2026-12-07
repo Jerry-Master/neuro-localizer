@@ -161,7 +161,7 @@ export const RULE_HISTORY: Record<string, { since: string; changed: string }> = 
   "LOC-PN-061": { since: "0.8.0", changed: "0.9.0" },
   "LOC-PN-070": { since: "0.8.0", changed: "0.9.0" },
   "LOC-PNP-001": { since: "≤0.6.0", changed: "≤0.6.0" },
-  "LOC-PNP-002": { since: "≤0.6.0", changed: "0.9.2" },
+  "LOC-PNP-002": { since: "≤0.6.0", changed: "0.10.0" },
   "LOC-RAD-015": { since: "≤0.6.0", changed: "0.9.2" },
   "LOC-RAD-016": { since: "≤0.6.0", changed: "0.9.2" },
   "LOC-RAD-017": { since: "≤0.6.0", changed: "0.9.2" },
