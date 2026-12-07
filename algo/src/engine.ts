@@ -1,4 +1,4 @@
-// NeuroLoc engine: normalize → derive signs → localize → discriminators → rank → output (localization schema 0.4.2).
+// NeuroLoc engine: normalize → derive signs → localize → discriminators → rank → output.
 // Deterministic: rule order, side order (L, R) and stable sorting fix every tie.
 import { normalize, opp, SIDES, get, mrc, type Side, type Fact } from "./normalize.ts";
 import { PREDICATES, dominantHemisphere, type Ctx, type Sign, type Params } from "./predicates.ts";
@@ -22,7 +22,7 @@ export const evidenceWeight = (exam: any, ptr: string): number => {
 /** Two specific hypotheses closer than this are a tie: low_confidence, the headline names both, most_likely null (0.4.3 / 0.9.2). */
 const TIE_EPS = 0.10;
 export const SCHEMA_VERSION = "0.4.3";
-export const ENGINE_VERSION = "0.6.0";
+export const ENGINE_VERSION = "0.6.1";
 export const RULESET_VERSION = "0.9.2";
 /** Coarse fallback (0.2.2): confidence cap when only coarse hypotheses exist, and fixed weight of a coarse hypothesis appended after specific ones. */
 export const COARSE_CAP = 0.5;

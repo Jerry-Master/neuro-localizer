@@ -15,10 +15,12 @@ export const validateExam = ajv.compile(load("schema/exam.schema.json"));
 export const validateOut = ajv.compile(load("schema/localization.schema.json"));
 export const errs = (v: any) => JSON.stringify(v.errors?.slice(0, 5), null, 1);
 
-/** registry_version belongs to Neuro3D and moves independently: masked for golden comparison. */
+/** Versions are masked for golden comparison: registry_version belongs to Neuro3D; engine/ruleset versions live only in
+ *  engine.ts constants (docs/versioning.md), so a bump never touches fixtures. Goldens pin behavior, not version strings. */
 export const mask = (o: any) => {
   const c = structuredClone(o);
   c.registry_version = "<registry>";
+  if (c.engine) c.engine = { version: "<engine>", ruleset_version: "<ruleset>" };
   c.highlight.registry_version = "<registry>";
   return c;
 };

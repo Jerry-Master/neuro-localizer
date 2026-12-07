@@ -1,0 +1,35 @@
+# Changelog del ruleset
+
+Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
+
+## 0.9.2 — 2026-12-05 (5bab0e8)
+Sobreconfianza: brazo aislado, brazo+piramidal, empates (D-0.9.2). Lote 03: 69/12/0.
+
+- **Añadidas** (3): `DRV-MOT-006`, `LOC-CTX-009`, `LOC-SC-010`
+- **Cambiadas** (15): `LOC-AUT-001`, `LOC-AUT-002`, `LOC-BS-040`, `LOC-CTX-005`, `LOC-NMJ-003`, `LOC-PLX-010`, `LOC-PNP-002`, `LOC-RAD-015`, `LOC-RAD-016`, `LOC-RAD-017`, `LOC-RAD-018`, `LOC-SC-002`, `LOC-SC-008`, `LOC-SC-009`, `LOC-SUB-001`
+
+## 0.9.1 — 2026-12-05 (6a50e07)
+NeuroQA Brown-Séquard/Wallenberg + revisión MedBot 0.9.0 (D-0.9.1). Lote 03: 69/12/0.
+
+- **Añadidas** (2): `LOC-SC-008`, `LOC-SC-009`
+- **Cambiadas** (10): `LOC-AUT-001`, `LOC-AUT-002`, `LOC-BS-031`, `LOC-BS-040`, `LOC-CN-011`, `LOC-CTX-005`, `LOC-NMJ-002`, `LOC-NMJ-003`, `LOC-PNP-002`, `LOC-SC-002`
+
+## 0.9.0 — 2026-12-05 (d4ed380)
+Revisión MedBot de PR #8 (D-0.9.0). Lote 03: → 69/12/0.
+
+- **Añadidas** (3): `LOC-AUT-002`, `LOC-CN-011`, `LOC-NMJ-003`
+- **Cambiadas** (31): `DRV-CRB-001`, `DRV-PN-030`, `LOC-AUT-001`, `LOC-BS-032`, `LOC-BS-033`, `LOC-BS-034`, `LOC-BS-040`, `LOC-BS-041`, `LOC-CN-004`, `LOC-CTX-006`, `LOC-CTX-007`, `LOC-CTX-008`, `LOC-MUS-002`, `LOC-NMJ-002`, `LOC-PLX-010`, `LOC-PN-023`, `LOC-PN-060`, `LOC-PN-061`, `LOC-PN-070`, `LOC-PNP-002`, `LOC-RAD-015`, `LOC-RAD-016`, `LOC-RAD-017`, `LOC-RAD-018`, `LOC-RAD-041`, `LOC-RAD-051`, `LOC-RAD-061`, `LOC-SC-001`, `LOC-SUB-001`, `LOC-SUB-006`, `LOC-SUB-007`
+
+## 0.8.0 — 2026-12-05 (1ca96d7)
+Casos del lote 03 aún incorrectos (D-0.8.0). Lote 03: → 70/9/2.
+
+- **Añadidas** (10): `LOC-AUT-001`, `LOC-BS-034`, `LOC-CN-004`, `LOC-CTX-007`, `LOC-CTX-008`, `LOC-PLX-010`, `LOC-PN-023`, `LOC-PN-060`, `LOC-PN-061`, `LOC-PN-070`
+
+## 0.7.0 — 2026-12-05 (6ea36e1)
+MedBot lote 03: DISCRIMINATE, familias PN/CN, reglas nuevas (D-0.7.0). Lote 03: 51/11/19 → 60/10/11.
+
+- **Añadidas** (9): `LOC-BS-032`, `LOC-BS-033`, `LOC-BS-040`, `LOC-BS-041`, `LOC-CTX-006`, `LOC-MUS-002`, `LOC-NMJ-002`, `LOC-SUB-006`, `LOC-SUB-007`
+- **Cambiadas** (18): `DRV-PN-030`, `LOC-CE-001`, `LOC-PN-020`, `LOC-PN-021`, `LOC-PN-022`, `LOC-PN-030`, `LOC-PN-031`, `LOC-PN-040`, `LOC-PN-041`, `LOC-PNP-002`, `LOC-RAD-015`, `LOC-RAD-016`, `LOC-RAD-017`, `LOC-RAD-018`, `LOC-RAD-041`, `LOC-RAD-051`, `LOC-RAD-061`, `LOC-SUB-001`
+
+## ≤0.6.0 — base (d24e2d3)
+Reglas anteriores al historial; `since: "≤0.6.0"`.
