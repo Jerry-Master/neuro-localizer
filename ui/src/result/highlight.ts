@@ -3,6 +3,7 @@
 // must be expanded to concrete IDs (`sc.t8.r.hemicord`). A span with role `lesion` is the main
 // localization — never a candidate. We do not change the engine payload; this is a UI view of it.
 import type { HighlightPayload, RegionEntry, Role, SpanEntry } from '../../../viewer3d/src/viewer/types'
+import { headlineAlternatives, present } from './present'
 
 const LEVELS = [
   ...Array.from({ length: 8 }, (_, i) => `c${i + 1}`),
@@ -33,7 +34,7 @@ function hypothesisLabel(span: SpanEntry, hypotheses: any[] | undefined): string
 /** Engine highlight → viewer payload: lesion spans become concrete `role: 'lesion'` regions. */
 export function mapHighlight(raw: HighlightPayload | null | undefined, hypotheses?: any[]): HighlightPayload | null {
   if (!raw) return null
-  const regions: RegionEntry[] = [...(raw.regions ?? [])]
+  const regions: RegionEntry[] = [...(raw.regions ?? [])].filter((r) => typeof r.atlas_id === 'string' && r.atlas_id)
   const leftover: SpanEntry[] = []
   for (const span of raw.spans ?? []) {
     const ids = expandSpan(span)
@@ -73,4 +74,26 @@ function withZone(p: HighlightPayload, hypotheses?: any[]): HighlightPayload {
   const zone = zoneFor(h1)
   if (!zone.length) return p
   return { ...p, regions: [...p.regions, ...zone.map((atlas_id) => ({ atlas_id, role: 'candidate' as Role, hypothesis: h1.id, lesion_type: 'unspecified' as const }))] }
+}
+
+function dropCamera(p: HighlightPayload): HighlightPayload {
+  if (!p.camera_hint) return p
+  const { camera_hint: _drop, ...rest } = p
+  return rest
+}
+
+/** Highlight the viewer should paint. A tie: every alternative or none, never a single camera focus. Missing atlas_id is dropped (Viewer assumes a string). */
+export function viewerPayload(out: any | null | undefined): HighlightPayload | null {
+  if (!out) return null
+  const view = present(out).headline
+  if (/^undetermined/.test(view)) return null
+  const mapped = mapHighlight(out.highlight, out.hypotheses)
+  if (!mapped) return null
+  const regions = (mapped.regions ?? []).filter((r) => typeof r.atlas_id === 'string' && r.atlas_id)
+  let payload: HighlightPayload = { ...mapped, regions }
+  const focus = payload.camera_hint?.focus
+  if (typeof focus !== 'string' || !focus) payload = dropCamera(payload)
+  const alts = headlineAlternatives(out)
+  if (alts.length >= 2) payload = dropCamera(payload)
+  return payload
 }

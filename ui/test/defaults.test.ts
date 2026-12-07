@@ -26,7 +26,7 @@ describe('normal por defecto', () => {
     for (const id of DEFAULT_SECTIONS) {
       const sum = sectionSummary(sec(id), st.entries, 'es')
       expect(sum).toMatchObject({ status: 'normal', confirmed: 0 })
-      expect(sum.text).toBe(`${sum.byDefault} por defecto`)
+      expect(sum.text).toBe(`${sum.byDefault} normales sin confirmar`)
     }
     expect(Object.values(st.entries).every(isDefault)).toBe(true)
     expect(sectionSummary(sec('mental'), st.entries, 'es').text).toBe('No explorado · no se envía')
@@ -114,10 +114,10 @@ describe('provenance de los valores por defecto (exam 0.3.0)', () => {
     expect(validateExam(confirmed).raw).toEqual([])
     expect(new Set(Object.values(confirmed.meta.provenance))).toEqual(new Set(['form']))
   })
-  it('summary «N confirmados · M por defecto» and the untouched list of the final check', () => {
+  it('summary «N normales confirmados · M normales sin confirmar» and the untouched list of the final check', () => {
     const st = reducer(initialState(), { type: 'set', ptr: '/motor/groups/elbow_flexion/R', v: '5' })
     const m = sectionSummary(sec('motor'), st.entries, 'es')
-    expect(m.text).toBe(`1 confirmado · ${m.byDefault} por defecto`)
+    expect(m.text).toBe(`1 normal confirmado · ${m.byDefault} normales sin confirmar`)
     const names = untouchedSections(st.entries).map((s) => s.id)
     expect(names).not.toContain('motor')
     expect(names).toEqual(expect.arrayContaining(['cranial', 'reflexes', 'sensory', 'coordination']))

@@ -7,6 +7,7 @@ import { last, parent } from './pointer'
 import type { Entry, ExamState, Pending, Patch, Source } from './types'
 import { emptyState } from './types'
 import { defaultEntry, defaultPatches, initialState, isDefaultSection, reconcile, sectionOf, withReplace } from './defaults'
+import { ungradedLabel } from './presets'
 
 export type Action =
   | { type: 'set'; ptr: string; v: Value; src?: Source }
@@ -16,6 +17,8 @@ export type Action =
   | { type: 'discard'; ptr: string }
   | { type: 'restore'; ptr: string; entry: Entry }
   | { type: 'shortcut'; patches: Patch[] }
+  /** One-word pattern / VII preset: proposed «Sin confirmar», same flow as dictation (conflicts become a question). */
+  | { type: 'propose'; patches: Patch[]; raw?: string }
   | { type: 'import'; src: Source; text: string; findings: (Patch & { raw?: string })[]; pending: Omit<Pending, 'src' | 'id'>[]; unparsed: string[] }
   | { type: 'resolve'; id: string; option: number }
   | { type: 'dismiss'; id: string }
@@ -47,12 +50,15 @@ export function prune(entries: Record<string, Entry>): Record<string, Entry> {
   return reconcile(out)
 }
 
-function applyPatches(state: ExamState, patches: Patch[], src: Source, ok: boolean, raw?: string): ExamState {
+function applyPatches(state: ExamState, patches: Patch[], src: Source, ok: boolean, raw?: string, propose = false): ExamState {
   const entries = { ...state.entries }
   const pending = [...state.pending]
   for (const p of patches) {
     const cur = entries[p.ptr]
-    if (cur && cur.ok && cur.src !== 'default' && String(cur.v) !== String(p.v) && src !== 'form' && src !== 'shortcut') {
+    const same = !!cur && String(cur.v) === String(p.v)
+    // A proposal never downgrades what the doctor already set to the same value.
+    if (propose && same && cur.ok && cur.src !== 'default') continue
+    if (cur && cur.ok && cur.src !== 'default' && !same && src !== 'form' && (src !== 'shortcut' || propose)) {
       // Conflict between input paths: both values offered, the doctor must choose (03 §2).
       pending.push({
         id: nextId(), src, raw: raw ?? '', question: t('Hay dos valores distintos: elige uno', 'Two different values: choose one'),
@@ -60,9 +66,28 @@ function applyPatches(state: ExamState, patches: Patch[], src: Source, ok: boole
       })
       continue
     }
-    entries[p.ptr] = withReplace(cur, { v: p.v, src, ok, raw }, p.ptr)
+    const next = withReplace(cur, { v: p.v, src, ok, raw }, p.ptr)
+    entries[p.ptr] = propose && same && cur?.src === 'default' ? { ...next, wasDefault: true } : next
   }
   return { ...state, entries: prune(entries), pending }
+}
+
+
+/** Grade fields held in a pending question must not travel as the default MRC 5: leave them unexplored until a grade is chosen. */
+function omitDefaultGrades(state: ExamState): ExamState {
+  const entries = { ...state.entries }
+  let changed = false
+  for (const p of state.pending) {
+    const ungraded = p.options.find((o) => o.label?.es === ungradedLabel.es)
+    if (!ungraded) continue
+    const keep = new Set(ungraded.patch.map((x) => x.ptr))
+    const ptrs = new Set(p.options.flatMap((o) => o.patch.map((x) => x.ptr)))
+    for (const ptr of ptrs) {
+      if (keep.has(ptr)) continue
+      if (entries[ptr]?.src === 'default') { delete entries[ptr]; changed = true }
+    }
+  }
+  return changed ? { ...state, entries: prune(reconcile(entries)) } : state
 }
 
 export function reducer(state: ExamState, a: Action): ExamState {
@@ -81,6 +106,7 @@ export function reducer(state: ExamState, a: Action): ExamState {
       // Discarding a proposal that had replaced a default normal brings the default back.
       const entries = { ...state.entries }; const prev = entries[a.ptr]; delete entries[a.ptr]
       if (prev?.replacedDefault !== undefined) entries[a.ptr] = defaultEntry(prev.replacedDefault)
+      else if (prev?.wasDefault) entries[a.ptr] = defaultEntry(prev.v)
       return { ...state, entries: prune(entries) }
     }
     case 'restore':
@@ -98,11 +124,13 @@ export function reducer(state: ExamState, a: Action): ExamState {
       const fresh = a.patches.filter((p) => !state.entries[p.ptr])
       return applyPatches(state, fresh, 'shortcut', false)
     }
+    case 'propose':
+      return applyPatches(state, a.patches, 'shortcut', false, a.raw, true)
     case 'import': {
       let s: ExamState = { ...state, sources: [...state.sources, { src: a.src, text: a.text }], unparsed: [...state.unparsed, ...a.unparsed.map((text) => ({ src: a.src, text }))] }
       for (const fi of a.findings) s = applyPatches(s, [{ ptr: fi.ptr, v: fi.v }], a.src, false, fi.raw)
       s = { ...s, pending: [...s.pending, ...a.pending.map((p) => ({ ...p, id: nextId(), src: a.src }))] }
-      return s
+      return omitDefaultGrades(s)
     }
     case 'resolve': {
       const p = state.pending.find((x) => x.id === a.id); if (!p) return state

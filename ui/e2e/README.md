@@ -1,10 +1,10 @@
 # neurospot · e2e críticos (Playwright)
 
-Flujos cubiertos (`critical.spec.ts`): rellenar el formulario («No explorado» + un hallazgo) y Localizar; resultado con cero hallazgos; En cada test fallan también los errores de consola, `pageerror` y HTTP ≥ 400.
+Flujos cubiertos: `critical.spec.ts` (rellenar el formulario con «No explorado» + un hallazgo y Localizar; resultado con cero hallazgos), `fullscreen.spec.ts` (Localizar un caso de ejemplo, Ampliar y salir con un ciclo por cada vía: Cerrar, Reducir, Esc —solo escritorio— y atrás; Cerrar/Reducir pulsables de verdad y sin overlay ni body bloqueado; en táctil, clic fantasma ×3 tras Cerrar y tras Reducir, `E2E_GHOST_REPEAT` cambia las repeticiones), `pathway.spec.ts` (vía completa en el visor, a DPR 1 y con reintento idempotente del toque en «Buscar estructura»; en móvil recorre 3 estaciones, en escritorio las 6) y `v3.spec.ts`. Los ficheros `_*.spec.ts` son auxiliares de capturas y no entran en la suite. En cada test fallan también los errores de consola, `pageerror` y HTTP ≥ 400.
 
 Proyectos: `webkit-iphone15` y `chromium-pixel7` (táctil, `tap()`), `desktop-chrome` (ratón: `tap()` se convierte en `click()`).
 
-**Requisitos:** Node 22; `npm ci` en `viewer3d/` y `ui/`; `npx playwright install --with-deps chromium webkit` (en `ui/`).
+**Requisitos:** Node 22+ (24 en el job `checks` por `algo`); `npm ci` en `viewer3d/` y `ui/`; en local, `npx playwright install --with-deps chromium webkit` (en `ui/`). En CI no hace falta: usa la imagen oficial de Playwright. Sin las librerías de WebKit del sistema: `PW_WEBKIT_LD_LIBRARY_PATH=<dir con libs>` o `PW_WEBKIT_EXECUTABLE=<script que arranca WebKit>`.
 
 **Comando (todo: build + servidor + 3 proyectos):**
 

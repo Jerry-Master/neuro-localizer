@@ -111,9 +111,9 @@ export function SensoryLevel() {
 }
 
 /** D · I · Bilateral, one tap. */
-export function SidePicker({ value, onChange }: { value: Target; onChange: (t: Target) => void }) {
+export function SidePicker({ value, onChange, options }: { value: Target; onChange: (t: Target) => void; options?: Target[] }) {
   const { l } = useApp()
-  const opts: Target[] = ['R', 'L', 'both']
+  const opts: Target[] = options ?? ['R', 'L', 'both']
   return (
     <div className="nl-sidepick" role="radiogroup" aria-label={ux('side.label', l)}>
       {opts.map((o) => (

@@ -7,6 +7,8 @@ export interface Entry {
   v: Value; src: Source; ok: boolean; raw?: string
   /** An abnormal value that replaced (or contradicts) a default normal: the default it replaced. Shown as «Sustituye el normal por defecto». */
   replacedDefault?: Value
+  /** A proposal written over an identical default normal: discarding it brings the default back. */
+  wasDefault?: boolean
 }
 export interface Patch { ptr: string; v: Value }
 export interface PendingOption { label?: Txt; patch: Patch[] }

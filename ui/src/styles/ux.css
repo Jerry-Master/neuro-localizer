@@ -160,3 +160,58 @@
 .nl-prefilled { display: inline-flex; align-items: center; margin-left: var(--nl-space-1); padding: 0 var(--nl-space-1); border: 1px dashed currentColor; border-radius: var(--nl-radius-sm, 4px); font-size: var(--nl-text-sm); color: var(--nl-text-muted, inherit); }
 .nl-vb .is-n.is-prefilled { border-style: dashed; }
 .nl-presets { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-2); margin: var(--nl-space-1) 0 var(--nl-space-2); }
+
+/* ---------- fase 3: buscador, grupos, patrones ---------- */
+.nl-search { position: relative; margin-bottom: var(--nl-space-3); }
+.nl-search-field { display: flex; align-items: center; gap: var(--nl-space-2); min-height: var(--nl-hit); padding: 0 var(--nl-space-3); background: var(--nl-surface); border: 1px solid var(--nl-border-strong); border-radius: var(--nl-radius-md); }
+.nl-search-field:focus-within { outline: 3px solid var(--nl-focus); outline-offset: 1px; }
+.nl-search-input { flex: 1; min-width: 0; min-height: var(--nl-hit); border: 0; background: none; outline: 0; font-size: var(--nl-text-md); }
+.nl-search-results { list-style: none; margin: var(--nl-space-1) 0 0; padding: var(--nl-space-1); display: flex; flex-direction: column; gap: 2px; background: var(--nl-surface); border: 1px solid var(--nl-border-strong); border-radius: var(--nl-radius-md); box-shadow: var(--nl-shadow-1); max-height: 60vh; overflow: auto; }
+.nl-search-hit { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: var(--nl-hit); padding: var(--nl-space-2) var(--nl-space-3); text-align: left; border: 0; border-radius: var(--nl-radius-sm); background: none; }
+.nl-search-hit:hover, .nl-search-hit:focus-visible { background: var(--nl-surface-2); }
+.nl-search-hit-label { display: inline-flex; align-items: center; gap: var(--nl-space-1); font-weight: var(--nl-weight-semibold); }
+.nl-search-empty { padding: var(--nl-space-3); }
+.nl-group-nav { display: flex; flex-wrap: wrap; gap: var(--nl-space-2); margin: 0 0 var(--nl-space-3); }
+.nl-found { outline: 3px solid var(--nl-focus); outline-offset: 2px; border-radius: var(--nl-radius-md); transition: outline-color var(--nl-dur) var(--nl-ease); }
+.nl-syndrome { display: flex; flex-direction: column; gap: var(--nl-space-3); }
+.nl-syndrome-side { display: flex; flex-direction: column; gap: var(--nl-space-1); align-items: flex-start; }
+.nl-syndrome-items { margin: 0; padding-left: var(--nl-space-4); display: flex; flex-direction: column; gap: var(--nl-space-1); }
+
+/* ---------- fase 3: objetivos táctiles ≥44 px y safe-area ---------- */
+.nl-icon-btn.sm { width: var(--nl-hit); height: var(--nl-hit); }
+.nl-btn.sm { min-height: var(--nl-hit); }
+@media (min-width: 1100px) { .nl-btn { min-height: var(--nl-hit); } .nl-chip { min-height: var(--nl-hit); } }
+/* en modo app (viewport-fit=cover) el inset superior se SUMA a la altura de la cabecera */
+.nl-header { height: calc(var(--nl-header-h) + var(--nl-safe-top)); }
+.nl-level-fig { top: calc(var(--nl-header-h) + var(--nl-safe-top) + var(--nl-space-2)); }
+.nl-app .nl-tile-foot, .nl-app .nl-tile-foot .nl-btn { min-height: var(--nl-hit); }
+
+/* The fixed bar never covers content: bottom room = the bar's real height (+ safe area is inside it) and the same room when scrolling to a field. */
+.nl-main-mobile { padding-bottom: calc(max(var(--nl-actionbar-h), var(--nl-actionbar-real, 0px)) + var(--nl-space-6, 32px)); }
+html { scroll-padding-bottom: calc(max(var(--nl-actionbar-h), var(--nl-actionbar-real, 0px)) + var(--nl-space-4, 16px)); scroll-padding-top: calc(var(--nl-header-h) + var(--nl-safe-top) + var(--nl-space-3, 12px)); }
+.nl-sheet-body { min-height: 0; padding-bottom: calc(var(--nl-space-4) + var(--nl-safe-bottom)); }
+/* Every tappable control is at least 44 px */
+.nl-dict-examples { display: flex; flex-wrap: wrap; gap: var(--nl-space-2); margin: var(--nl-space-3) 0; }
+.nl-dict-examples p { flex: 1 0 100%; margin: 0; }
+.nl-dict-example { min-height: var(--nl-hit); text-align: left; white-space: normal; }
+.nl-app .nl-btn, .nl-app .nl-chip, .nl-app .nl-link, .nl-app .nl-fold-btn, .nl-app .nl-example, .nl-app .nl-seg button, .nl-app .nl-icon-btn { min-height: var(--nl-hit); }
+.nl-app .nl-icon-btn { min-width: var(--nl-hit); }
+.nl-app .nl-link { display: inline-flex; align-items: center; }
+
+/* Cota (NeuroDesign f3/input): footer, search, toast, review, type sizes */
+.nl-capture .nl-textarea { max-height: 8.5rem; }
+.nl-search-input::-webkit-search-cancel-button { display: none; }
+.nl-origin { font-size: 13px; }
+.nl-sheet-body > .nl-sheet-foot { position: sticky; bottom: 0; margin-top: auto; background: var(--nl-surface); }
+.nl-toast { top: calc(var(--nl-header-h) + var(--nl-safe-top) + 120px); bottom: auto; z-index: 20; }
+.nl-review-foot { display: flex; flex-direction: column; align-items: stretch; gap: var(--nl-space-2); width: 100%; }
+.nl-review-foot .nl-btn { width: 100%; white-space: nowrap; justify-content: center; }
+
+
+/* Cota confirm (replaces window.confirm): above sheets, 44 px actions, Esc via the component. */
+.nl-confirm-wrap { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: var(--nl-space-4); }
+.nl-confirm { position: relative; z-index: 1; width: min(28rem, 100%); background: var(--nl-surface); color: var(--nl-text); padding: var(--nl-space-5); box-shadow: var(--nl-shadow, 0 8px 28px rgba(0,0,0,.18)); }
+.nl-confirm h2 { margin: 0 0 var(--nl-space-3); font: 700 1.15rem var(--nl-font-display, inherit); }
+.nl-confirm p { margin: 0 0 var(--nl-space-4); }
+.nl-confirm-actions { display: flex; gap: var(--nl-space-3); justify-content: flex-end; flex-wrap: wrap; }
+.nl-confirm-actions .nl-btn { min-height: var(--nl-hit); min-width: var(--nl-hit); }

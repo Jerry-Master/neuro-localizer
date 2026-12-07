@@ -1,9 +1,10 @@
 /* Viewer controls and full-screen view (#/visor). Imported by components/Viewer.tsx.
    Controls: 3 round buttons (Ampliar/Reducir, Estructuras, Recentrar). Mobile: column bottom-right; desktop (>=1100): row top-right. */
-.nl-viewer-canvas { touch-action: none; }
+.nl-viewer-canvas { touch-action: none; background: linear-gradient(var(--nl-viewer-bg-top), var(--nl-viewer-bg-bottom)); }
+.nl-viewer:not(.is-full) { isolation: isolate; position: relative; }
 
-.nl-vctl { position: absolute; z-index: 1200; pointer-events: auto; right: var(--nl-space-3); bottom: var(--nl-space-3); display: flex; flex-direction: column; gap: var(--nl-space-2); }
-.nl-vbtn { position: relative; z-index: 1200; pointer-events: auto; touch-action: manipulation; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; display: inline-grid; place-items: center; width: var(--nl-hit); height: var(--nl-hit); padding: 0; border-radius: 50%; cursor: pointer;
+.nl-vctl { position: absolute; z-index: 4; pointer-events: auto; right: var(--nl-space-3); bottom: var(--nl-space-3); display: flex; flex-direction: column; gap: var(--nl-space-2); }
+.nl-vbtn { position: relative; z-index: 4; pointer-events: auto; touch-action: manipulation; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; display: inline-grid; place-items: center; width: var(--nl-hit); height: var(--nl-hit); padding: 0; border-radius: 50%; cursor: pointer;
   border: 1px solid var(--nl-viewer-label-border); color: var(--nl-viewer-label-fg); box-shadow: var(--nl-shadow-2);
   background: color-mix(in srgb, var(--nl-surface) 90%, transparent); -webkit-tap-highlight-color: transparent; }
 .nl-vbtn:focus-visible, .nl-vpanel button:focus-visible, .nl-vpanel input:focus-visible { outline: 3px solid var(--nl-focus); outline-offset: 2px; }
@@ -13,12 +14,21 @@
 }
 
 /* Estructuras panel: bottom sheet on mobile, popover under the button on desktop */
-.nl-vpanel { position: fixed; z-index: 1300; left: 0; right: 0; bottom: 0; max-height: 80dvh; overflow-y: auto; overscroll-behavior: contain;
+.nl-vpanel { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; max-height: 80dvh; overflow-y: auto; overscroll-behavior: contain;
   padding: var(--nl-space-3) var(--nl-space-4) calc(var(--nl-space-4) + var(--nl-safe-bottom)); background: var(--nl-surface); color: var(--nl-text);
   border-radius: var(--nl-radius-xl) var(--nl-radius-xl) 0 0; box-shadow: var(--nl-shadow-sheet); display: flex; flex-direction: column; gap: var(--nl-space-1); }
 .nl-vpanel-head { display: flex; align-items: center; justify-content: space-between; }
 .nl-vpanel-head h3 { font-size: var(--nl-text-md); font-weight: var(--nl-weight-semibold); }
+/* 44 px «← Cerrar» pill (Estructuras sheet). Full-screen Cerrar shares the same look via .nl-vclose. */
+.nl-vclose, .nl-vpanel-head .nl-vpanel-x {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 44px; min-height: 44px; width: auto; min-width: 44px; padding: 0 14px; margin: 0;
+  border: 0; border-radius: 0; box-shadow: none; cursor: pointer;
+  background: var(--nl-surface); color: var(--nl-text); clip-path: var(--nl-cut);
+  font: inherit; font-size: var(--nl-text-sm); font-weight: var(--nl-weight-semibold);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .nl-vpanel-x { display: grid; place-items: center; width: var(--nl-hit); height: var(--nl-hit); margin-right: calc(-1 * var(--nl-space-2)); border: 0; background: none; color: var(--nl-text); border-radius: 50%; cursor: pointer; }
+
 .nl-vswitch { display: flex; align-items: center; justify-content: space-between; gap: var(--nl-space-3); min-height: var(--nl-hit); font-size: var(--nl-text-md); cursor: pointer; }
 .nl-vswitch input { appearance: none; -webkit-appearance: none; flex-shrink: 0; position: relative; width: 44px; height: 26px; margin: 0; border-radius: var(--nl-radius-pill);
   background: var(--nl-border-strong); cursor: pointer; transition: background var(--nl-dur) var(--nl-ease); }
@@ -35,7 +45,7 @@
 @media (min-width: 1100px) {
   .nl-vpanel { position: absolute; left: auto; right: var(--nl-space-3); bottom: auto; top: calc(var(--nl-space-3) + var(--nl-hit) + var(--nl-space-2)); width: 320px;
     max-height: calc(100% - var(--nl-hit) - 2 * var(--nl-space-3) - var(--nl-space-2)); border-radius: var(--nl-radius-lg); box-shadow: var(--nl-shadow-3); padding: var(--nl-space-2) var(--nl-space-3); z-index: 4; }
-  .nl-vpanel-head { display: none; }
+  .nl-vpanel-head { display: flex; }
   .nl-vswitch { min-height: 40px; }
   .nl-vseg button { min-height: 36px; }
 }
@@ -46,17 +56,21 @@
 
 /* ---------- #/visor: fixed overlay, 100dvh, safe areas (iPhone Safari has no Fullscreen API) ---------- */
 html.nl-viewer-lock, body.nl-viewer-lock { overflow: hidden; overscroll-behavior: none; }
-.nl-viewer.is-full { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; border: 0;
+.nl-viewer.is-full { position: fixed; inset: 0; z-index: 1000; isolation: isolate; display: flex; flex-direction: column; border: 0;
   background: linear-gradient(var(--nl-viewer-bg-top), var(--nl-viewer-bg-bottom)); touch-action: none; }
-.nl-viewer.is-full .nl-viewer-canvas { flex: 1; min-height: 0; height: auto; border-radius: 0; background: none; }
-.nl-viewer.is-full .nl-vctl { right: calc(var(--nl-space-3) + env(safe-area-inset-right, 0px)); bottom: calc(var(--nl-space-3) + var(--nl-safe-bottom)); }
+.nl-viewer.is-full .nl-viewer-canvas { flex: 1; min-height: 0; height: auto; border-radius: 0;
+  background: linear-gradient(var(--nl-viewer-bg-top), var(--nl-viewer-bg-bottom)); }
+.nl-viewer.is-full .nl-vctl { z-index: 1200; right: calc(var(--nl-space-3) + env(safe-area-inset-right, 0px)); bottom: calc(var(--nl-space-3) + var(--nl-safe-bottom)); }
+.nl-viewer.is-full .nl-vbtn, .nl-viewer.is-full .nl-vclose { z-index: 1200; }
+.nl-viewer.is-full .nl-vpanel { z-index: 1300; }
 @media (min-width: 1100px) {
   .nl-viewer.is-full .nl-vctl { bottom: auto; top: calc(var(--nl-space-3) + var(--nl-safe-top)); }
   .nl-viewer.is-full .nl-vpanel { top: calc(var(--nl-space-3) + var(--nl-safe-top) + var(--nl-hit) + var(--nl-space-2)); position: fixed; right: var(--nl-space-3); }
 }
-.nl-vclose { position: absolute; z-index: 1200; top: calc(var(--nl-space-3) + var(--nl-safe-top)); left: calc(var(--nl-space-3) + env(safe-area-inset-left, 0px)); }
+.nl-vclose { position: absolute; z-index: 4; top: calc(12px + var(--nl-safe-top)); left: calc(12px + env(safe-area-inset-left, 0px)); }
+.nl-viewer.is-full .nl-vclose { z-index: 1200; }
 .nl-vpill { position: absolute; z-index: 2; top: calc(var(--nl-space-3) + var(--nl-safe-top)); left: 50%; transform: translateX(-50%); height: var(--nl-hit); display: flex; align-items: center;
-  max-width: calc(100% - 2 * (var(--nl-hit) + var(--nl-space-3) + var(--nl-space-2) + env(safe-area-inset-left, 0px))); padding: 0 var(--nl-space-4); border-radius: var(--nl-radius-pill);
+  max-width: calc(100% - 232px); padding: 0 var(--nl-space-4); border-radius: var(--nl-radius-pill);
   background: color-mix(in srgb, var(--nl-surface) 90%, transparent); border: 1px solid var(--nl-viewer-label-border); box-shadow: var(--nl-shadow-2); color: var(--nl-viewer-label-fg);
   font-size: var(--nl-text-sm); font-weight: var(--nl-weight-semibold); pointer-events: none; }
 .nl-vpill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -13,10 +13,17 @@ describe('VII presets', () => {
     expect(p).toContainEqual({ ptr: '/cranial_nerves/VII/eye_closure/R', v: 'normal' })
     expect(p.every((x) => x.ptr.endsWith('/R'))).toBe(true)
   })
+  it('Peripheral includes weak eye closure together with forehead and lower face', () => {
+    const p = presetPatches(P('peripheral'), 'L')
+    expect(p).toContainEqual({ ptr: '/cranial_nerves/VII/eye_closure/L', v: 'weak' })
+    expect(p).toContainEqual({ ptr: '/cranial_nerves/VII/forehead/L', v: 'weak' })
+    expect(p).toContainEqual({ ptr: '/cranial_nerves/VII/lower_face/L', v: 'weak' })
+  })
   it('both sides doubles the patches; the active preset is the matching one', () => {
     expect(presetPatches(P('complete'), 'both')).toHaveLength(6)
     const entries = Object.fromEntries(presetPatches(P('complete'), 'L').map((x) => [x.ptr, { v: x.v }]))
-    expect(activePreset(vii.presets!, 'L', entries)?.id).toBe('complete')
+    // Peripheral and Complete now share the same three values (eye closure included).
+    expect(['complete', 'peripheral']).toContain(activePreset(vii.presets!, 'L', entries)?.id)
     expect(activePreset(vii.presets!, 'R', entries)).toBeUndefined()
   })
 })

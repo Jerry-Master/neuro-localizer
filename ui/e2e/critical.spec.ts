@@ -39,6 +39,10 @@ test('parálisis facial central: preajuste «Central» D da lado y sistema claro
   const pre = section(page, 'cranial').locator('.nl-presets').first()
   await pre.getByRole('radio', { name: /D|Der/ }).first().tap()
   await pre.getByRole('button', { name: 'Central' }).tap()
+  // f3: the pattern is only a proposal («sin confirmar»): the doctor confirms it before Localizar.
+  await page.locator('.nl-review-banner').first().tap()
+  await page.locator('.nl-sheet-foot .nl-btn-primary, .nl-sidepanel-foot .nl-btn-primary').first().tap()
+  await expect(page.locator('.nl-review-banner')).toHaveCount(0)
   await localize(page)
   await expect(resultCard(page)).toContainText('Lado y sistema claros')
   await expect(resultCard(page)).toContainText(/izquierd/i)

@@ -89,7 +89,7 @@ describe('catalog covers the schema', () => {
   })
   it('text → review → confirm → valid payload with provenance', () => {
     let s = reducer(emptyState(), { type: 'import', src: 'voice', text: 'x', ...parseText('fuerza 4 sobre 5 en bíceps derecho, ROT exaltados a la izquierda, Babinski izquierdo extensor') })
-    expect(blockers(s).length).toBeGreaterThan(0)
+    expect(s.pending.length + Object.values(s.entries).filter((e) => !e.ok).length).toBeGreaterThan(0)
     const q = s.pending.find((p) => p.question.es.includes('3+'))!
     s = reducer(s, { type: 'resolve', id: q.id, option: 0 })
     s = reducer(s, { type: 'confirmAll' })
