@@ -3,10 +3,12 @@
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
 ## 0.10.0 — 2026-12-07
-Evidencia lote 1 (tronco del encéfalo, Blumenfeld 3e cap. 13–14). Lote 03: 69/12/0 (sin cambios). Dorados sin cambios.
+Evidencia para las 81 reglas específicas (`docs/evidence/index.md`). Lote 03: 69/12/0 → **74/7/0**.
 - **Añadidas** (1): `LOC-CTX-010` mirada hacia el lado hemiparético + hemiparesia → corteza frontal contralateral (Blumenfeld KCC 13.10; `evidence/rules/LOC-CTX-010.json`).
-- **Cambiadas** (1): `LOC-BS-023` acepta la paresia de la mirada horizontal hacia el lado de la lesión (Foville; antes solo en el texto). Antes: cápsula 0,95 con la mirada sin explicar; ahora: protuberancia 0,93 (`evidence/rules/LOC-BS-023.json`).
-- Tests: `algo/test/gaze-hemiparesis.test.ts`.
+- **Añadidas**: `LOC-VIS-001` nervio óptico (pérdida monocular / DPAR), `LOC-VIS-002` quiasma (bitemporal) (Blumenfeld KCC 11.2).
+- **Cambiadas**: `LOC-CTX-004` respeto macular y cuadrantanopsias como discriminadores (antes se abstenía a 0,34; ahora 0,95). `LOC-SUB-002` texto (afectación cortical probable). `LOC-BS-023` acepta la paresia de la mirada horizontal hacia el lado de la lesión (Foville; antes solo en el texto). Antes: cápsula 0,95 con la mirada sin explicar; ahora: protuberancia 0,93 (`evidence/rules/LOC-BS-023.json`).
+- Discriminadores nuevos: `DSC-VF_MACULAR_SPARING`, `DSC-VF_QUADRANTANOPIA`, `DSC-VF_BITEMPORAL`, `DSC-VF_MONOCULAR`, `DSC-RAPD_SAME`.
+- Tests: `algo/test/gaze-hemiparesis.test.ts`; totales del lote 03 actualizados.
 
 ## 0.9.2 — 2026-12-05 (5bab0e8)
 Sobreconfianza: brazo aislado, brazo+piramidal, empates (D-0.9.2). Lote 03: 69/12/0.

@@ -114,5 +114,15 @@ const LIST: Discriminator[] = [
     "debilidad del orbicular de los ojos", "orbicularis oculi weakness"),
   d("DSC-THORACIC_LEVEL", fn("level", { above: "L1" }), "nivel sensitivo por encima de L1 (médula, no cola de caballo)", "sensory level above L1 (cord, not cauda equina)"),
   d("DSC-ROMBERG", { val: "/gait/romberg/result", in: ["positive"] }, "Romberg positivo (ataxia sensitiva)", "positive Romberg (sensory ataxia)"),
+  // ---- visual pathway (Blumenfeld 3e KCC 11.2, Figure 11.15; evidence/rules/LOC-VIS-*.json, LOC-CTX-004.json)
+  d("DSC-VF_MACULAR_SPARING", { val: "/cranial_nerves/II/visual_fields/macular_sparing", in: [true] },
+    "hemianopsia con respeto macular (corteza occipital)", "hemianopia with macular sparing (occipital cortex)"),
+  d("DSC-VF_QUADRANTANOPIA", { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_superior_quadrantanopia", "homonymous_inferior_quadrantanopia"] },
+    "cuadrantanopsia homónima (radiación óptica: temporal si superior, parietal si inferior)", "homonymous quadrantanopia (optic radiation: temporal if upper, parietal if lower)"),
+  d("DSC-VF_BITEMPORAL", { val: "/cranial_nerves/II/visual_fields/pattern", in: ["bitemporal_hemianopia"] },
+    "hemianopsia bitemporal (quiasma)", "bitemporal hemianopia (chiasm)"),
+  d("DSC-VF_MONOCULAR", { all: [{ val: "/cranial_nerves/II/visual_fields/pattern", in: ["monocular_loss", "central_scotoma", "altitudinal_superior", "altitudinal_inferior"] }, { val: "/cranial_nerves/II/visual_fields/eye", in: ["{S}"] }] },
+    "defecto monocular del campo (nervio óptico o retina)", "monocular field defect (optic nerve or retina)"),
+  d("DSC-RAPD_SAME", { val: "/cranial_nerves/II/rapd", in: ["{S}"] }, "defecto pupilar aferente relativo del mismo ojo (nervio óptico)", "relative afferent pupillary defect in the same eye (optic nerve)"),
 ];
 export const DISCRIMINATORS: Record<string, Discriminator> = Object.fromEntries(LIST.map((x) => [x.id, x]));

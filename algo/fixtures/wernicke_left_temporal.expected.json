@@ -115,7 +115,7 @@
       },
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": -3,
+      "score": 0,
       "prior": 0.5,
       "score_breakdown": {
         "explained": 1,
@@ -123,9 +123,18 @@
         "hard": 0,
         "incompatible": 0,
         "soft": 0,
-        "discriminators": 0
+        "discriminators": 3
       },
-      "discriminators": [],
+      "discriminators": [
+        {
+          "id": "DSC-VF_QUADRANTANOPIA",
+          "weight": 3,
+          "label": "cuadrantanopsia homónima (radiación óptica: temporal si superior, parietal si inferior)",
+          "findings": [
+            "/cranial_nerves/II/visual_fields"
+          ]
+        }
+      ],
       "confidence": 0,
       "explains": [
         "/cranial_nerves/II/visual_fields"
@@ -144,7 +153,8 @@
       ],
       "rule_ids": [
         "LOC-CTX-004",
-        "RNK-PARS-001"
+        "RNK-PARS-001",
+        "RNK-DISC-001"
       ]
     }
   ],
@@ -243,9 +253,10 @@
       "params": {
         "side": "R",
         "opposite_side": "L",
-        "lesion_side": "L"
+        "lesion_side": "L",
+        "discriminators": "DSC-VF_QUADRANTANOPIA:3"
       },
-      "text": "Hemianopsia homónima derecha sin déficit motor: corteza occipital (calcarina) izquierda; las cuadrantanopsias orientan a radiación óptica temporal (superior) o parietal (inferior).",
+      "text": "Hemianopsia homónima derecha sin déficit motor: corteza occipital (calcarina) izquierda; las cuadrantanopsias orientan a radiación óptica temporal (superior) o parietal (inferior). A favor: cuadrantanopsia homónima (radiación óptica: temporal si superior, parietal si inferior).",
       "supporting_findings": [
         "/cranial_nerves/II/visual_fields"
       ],
@@ -259,12 +270,13 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-CTX-003:5:0:0.95,LOC-CTX-004:-3:0.5:0"
+        "ranking": "LOC-CTX-003:5:0:0.95,LOC-CTX-004:0:0.5:0"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
       "rule_ids": [
-        "RNK-PARS-001"
+        "RNK-PARS-001",
+        "RNK-DISC-001"
       ],
       "supporting_steps": [
         "S4",

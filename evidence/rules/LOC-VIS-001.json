@@ -1,0 +1,15 @@
+{
+  "id": "LOC-VIS-001",
+  "claim": "Pérdida visual monocular (escotoma, defecto altitudinal o agudeza reducida con DPAR) → nervio óptico ipsilateral.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 11.2 y Figura 11.15",
+      "type": "textbook",
+      "page": "473",
+      "quote": "Lesions of the optic nerve cause monocular visual loss or monocular scotomas, which may be partial or incomplete … Common causes include glaucoma, optic neuritis, elevated intracranial pressure, anterior ischemic optic neuropathy",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Sin DPAR, un defecto monocular puede ser retiniano («A lesion of the retina causes a monocular scotoma»); la regla lo dice en el texto."
+}

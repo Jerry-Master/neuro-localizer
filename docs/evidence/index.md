@@ -2,11 +2,11 @@
 
 Generado por `algo/scripts/evidence-index.ts` desde `evidence/`. Formato y criterios: [`evidence/README.md`](../../evidence/README.md).
 
-Cobertura de reglas específicas: **81 / 81**.
+Cobertura de reglas específicas: **83 / 83**.
 
 ## Reglas
 
-81 entradas · ✅ 67 · 🛠️ 1 · 🟡 13 · ❌ 0
+83 entradas · ✅ 69 · 🛠️ 2 · 🟡 12 · ❌ 0
 
 | | ID | Afirmación | Fuentes | Notas |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ Cobertura de reglas específicas: **81 / 81**.
 | ✅ | [LOC-CTX-001](../../evidence/rules/LOC-CTX-001.json)<br><sub>Síndrome frontal perisilviano dominante</sub> | Afasia no fluente (Broca) con debilidad facio-braquial contralateral → corteza frontal perisilviana dominante (división superior de la ACM). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1 p. 398 |  |
 | ✅ | [LOC-CTX-002](../../evidence/rules/LOC-CTX-002.json)<br><sub>Síndrome hemisférico no dominante</sub> | Debilidad facio-braquial contralateral con heminegligencia → corteza frontoparietal no dominante (división superior de la ACM derecha). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1 p. 399 |  |
 | 🟡 | [LOC-CTX-003](../../evidence/rules/LOC-CTX-003.json)<br><sub>Afasia aislada</sub> | Afasia aislada → corteza perisilviana del hemisferio dominante. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1 p. 398 | Respaldado para afasia fluente (Wernicke) y no fluente (Broca, división superior); la regla no distingue el tipo. |
-| 🟡 | [LOC-CTX-004](../../evidence/rules/LOC-CTX-004.json)<br><sub>Hemianopsia homónima occipital</sub> | Hemianopsia homónima contralateral aislada → corteza occipital (calcarina), territorio de la ACP. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1 p. 399 | Una hemianopsia homónima aislada también puede venir de cintilla óptica o radiaciones; la regla debería sugerir cuadrantanopsia/congruencia para separar (pendiente lote visual). |
+| 🛠️ | [LOC-CTX-004](../../evidence/rules/LOC-CTX-004.json)<br><sub>Hemianopsia homónima occipital</sub> | Hemianopsia homónima contralateral → vía retroquiasmática; con respeto macular → corteza occipital; cuadrantanopsia superior → asa de Meyer (temporal); inferior → radiación parietal. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1 p. 399<br>Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 11.2 y Figura 11.15 p. 473-474 | Corregido en 0.10.0: el patrón del campo era un único hallazgo y el motor se abstenía (0,34). Ahora respeto macular y cuadrantanopsia suman como discriminadores (+3). Sin respeto macular la hemianopsia sigue indeterminada (cintilla, radiación o corteza), como en Blumenfeld. |
 | ✅ | [LOC-CTX-005](../../evidence/rules/LOC-CTX-005.json)<br><sub>Síndrome de la arteria cerebral anterior</sub> | Debilidad de predominio crural contralateral (± signos frontales, prensión) → corteza frontal medial / lóbulo paracentral (territorio de la ACA). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14F (monoparesia crural) p. 243<br>Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1 p. 399 |  |
 | ✅ | [LOC-CTX-006](../../evidence/rules/LOC-CTX-006.json)<br><sub>Heminegligencia</sub> | Heminegligencia aislada → corteza parietal inferior no dominante contralateral (división inferior de la ACM). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1 p. 399 |  |
 | ✅ | [LOC-CTX-007](../../evidence/rules/LOC-CTX-007.json)<br><sub>Afasia de conducción</sub> | Lenguaje fluente con comprensión conservada y repetición alterada → giro supramarginal / fascículo arcuato dominante (afasia de conducción). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 19.6 p. 901 |  |
@@ -91,6 +91,8 @@ Cobertura de reglas específicas: **81 / 81**.
 | ✅ | [LOC-SUB-005](../../evidence/rules/LOC-SUB-005.json)<br><sub>Síndrome sensitivomotor</sub> | Déficit sensitivo + hemiparesia contralaterales sin signos corticales → región talamocapsular contralateral (ictus sensitivomotor). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.3 p. 404 |  |
 | ✅ | [LOC-SUB-006](../../evidence/rules/LOC-SUB-006.json)<br><sub>Hemiparesia sin signos piramidales</sub> | Hemiparesia sin signos piramidales ni otros hallazgos → vía corticoespinal contralateral, altura no determinable. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14C (hemiparesia que respeta la cara) p. 241-242 | Blumenfeld: la hemiparesia que respeta la cara puede venir de corteza o de la vía hasta C5; sin más signos la altura queda abierta, como hace la regla. |
 | ✅ | [LOC-SUB-007](../../evidence/rules/LOC-SUB-007.json)<br><sub>Ataxia-hemiparesia</sub> | Hemiparesia con ataxia del mismo lado → cápsula interna posterior, corona radiata o base de la protuberancia contralateral (ataxia-hemiparesia). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.8 y p. 661 p. 660-661<br>Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.3 p. 404 | Tabla 10.3: mismas localizaciones que la hemiparesia motora pura (cápsula interna posterior, base de la protuberancia, corona radiata). |
+| ✅ | [LOC-VIS-001](../../evidence/rules/LOC-VIS-001.json)<br><sub>Afectación del nervio óptico</sub> | Pérdida visual monocular (escotoma, defecto altitudinal o agudeza reducida con DPAR) → nervio óptico ipsilateral. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 11.2 y Figura 11.15 p. 473 | Sin DPAR, un defecto monocular puede ser retiniano («A lesion of the retina causes a monocular scotoma»); la regla lo dice en el texto. |
+| ✅ | [LOC-VIS-002](../../evidence/rules/LOC-VIS-002.json)<br><sub>Síndrome quiasmático</sub> | Hemianopsia bitemporal → quiasma óptico. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 11.2 y Figura 11.15 p. 473 |  |
 
 ## Casos dorados
 

@@ -72,11 +72,11 @@ test("b03 M03 LEMS (min+conf): PNP-002 + NMJ-002 (≤ 0.5) in the differential, 
     assert.ok(validateOut(o), JSON.stringify(validateOut.errors));
   }
 });
-test("b03 totals after MedBot PR #8: 69 OK / 12 incierto / 0 incorrecto for both variants", () => {
+test("b03 totals (ruleset 0.10.0): 74 OK / 7 incierto / 0 incorrecto for both variants", () => {
   for (const v of ["min", "conf"] as const) {
     const n: Record<string, number> = { OK: 0, incierto: 0, incorrecto: 0 };
     for (const c of CASES_B03) n[judge(c, run(b03Exam(c, v))).auto]++;
-    assert.deepEqual(n, { OK: 69, incierto: 12, incorrecto: 0 }, v);
+    assert.deepEqual(n, { OK: 74, incierto: 7, incorrecto: 0 }, v);
   }
 });
 // P2 (24–32): «incierto, aceptable» per MedBot: correct structure present + any DISCRIMINATE suggestion is relevant.
