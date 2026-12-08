@@ -14,7 +14,8 @@ import {
   allItems, discriminatorUsers, groupsOf, groupTitle, itemOfSign, KIND_ES, LEVEL_ES, nextPending, REVIEW_KEY, reviewed, signUsers, statsOf, STATUS_ES, STATUS_LONG,
   type Group, type Item, type Review, type Stats, type Tab, type Verdict,
 } from './model'
-import { Legend, LevelMap, Sq, SegBar } from './parts'
+import { Evidence, Legend, LevelMap, Sq, SegBar } from './parts'
+import { citationsFor } from './evidence'
 import { ViewerPanel } from '../components/Viewer'
 import { Ctx } from '../app/ctx'
 import { mapHighlight } from '../result/highlight'
@@ -335,6 +336,7 @@ function Detail({ item, rev, traces, exName, names, onJump, onBack, onPick, onCo
         {r.forEach === 'side' && item.kind === 'loc' && <p className="rv-mu rv-small">Se evalúa por separado para cada lado; «del lado estudiado» es ese lado.</p>}
       </div>}
       {blocks}{used}
+      <Evidence c={citationsFor(item.id)} />
       {quote && <details className="rv-quote"><summary>Texto que ve el médico</summary><p>{quote}</p></details>}
       </div>
       <Verdicts v={rev?.verdict} onPick={onPick} comment={rev?.comment ?? ''} onComment={onComment} />

@@ -3,7 +3,6 @@
 Ver [README](README.md) para el formato y el flujo.
 
 ## Bug
-- [ ] ALG-B-01 · Reflejo mandibular 0/1+ sin regla — `algo/src/normalize.ts:79` trata cualquier valor distinto de 2+ como anormal, pero CRS-066 solo acepta 3+/4+. Un 0/1+ cuenta como anormal y ninguna regla lo explica.
 - [ ] ALG-B-02 · Midriasis simple dispara CRS-024 y CRS-038 a la vez — 024 se dispara con `mydriatic` y 038 solo se excluye con ptosis, parálisis del III o reflejo fotomotor alterado (`rules-coarse.ts` ~72-83). El test solo cubre la pupila perezosa y la miosis.
 - [ ] ALG-B-03 · Cola de caballo al 99 % en la paraplejia aguda por infarto de la arteria espinal anterior — piernas 0/5, ROT 0, plantar mudo, retención + incontinencia fecal, termoalgésica alterada con vibración y posición normales, sin nivel: LOC-CE-001 0,95 y `nextExams` no propone nada. La disociación termoalgésica es medular (la cola afecta todas las modalidades): falta `DSC-DC_SPARED` negativo en LOC-CE-001 (`rules-pns.ts` ~70). Además la etiqueta dice «polirradicular y asimétrica», pero se dispara con debilidad simétrica (prior +0,5).
 - [ ] ALG-B-04 · LOC-CE-001 no explica la hipotonía — `explains` no incluye `/motor/tone/**`, así que «tono MMII hipotonía» deja a la cola «sin explicar» y gana la médula anterior (0,95). Ese resultado es correcto, pero por un fallo. Arreglarlo junto con ALG-B-03, porque si no la cola vuelve a ganar.
