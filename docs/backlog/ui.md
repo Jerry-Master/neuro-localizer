@@ -18,7 +18,6 @@ Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d
 - [ ] UI-F-08 · Marcha y sistema autonómico: Trendelenburg, congelación de la marcha (freezing) y una sección autonómica.
 - [ ] UI-F-09 · Sensibilidad: patrones sensitivos visibles sin abrir «Más», hemicara y Sölder.
 - [ ] UI-F-10 · Revisión de la navegación desde el punto de vista del usuario: recorrer la app con 6 tareas clínicas, en escritorio y móvil, contando clics (antiguo «PR G»).
-- [ ] UI-F-11 · Comprobar que el texto del chequeo final («secciones no tocadas») dice lo que hace, que es confirmar todos los valores por defecto (`FinalCheck.tsx`).
 
 ## Refactor
 
