@@ -523,6 +523,9 @@ export const localize = (examIn: any, options: Options = {}): any => {
     }
     // 0.6.0: abstaining, but a characteristic pattern fixes system + side → say so (height open) instead of «no sé».
     if (status === "undetermined" && !mf) {
+      // ALG-R-01: the frame leaves the null out ON PURPOSE. We only get here because the null won; the frame asks whether the
+      // fired patterns agree on system + side. With the null it can never be reached (bench: 2 → 0 frames; central facial
+      // palsy loses its frame). The cap keeps it from reading as certain. Pinned in test/frame-null.test.ts.
       const fr = top?.tpl.frame ? ladder(lh, locale, 0).ladder.find((x: any) => x.scope === "system_side") : null;
       if (fr && fr.probability >= CONFIDENT) {
         summary.frame = { ...fr, probability: Math.min(RANK_RULE.maxConfidence, fr.probability) };
