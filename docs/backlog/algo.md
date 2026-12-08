@@ -12,9 +12,9 @@ Ver [README](README.md) para el formato y el flujo.
 - [ ] ALG-F-07 · Reglas para los campos nuevos del formulario (UI-F-02 a UI-F-08), cuando existan.
 
 ## Refactor
-- [ ] ALG-R-01 · Probabilidad del marco sin término nulo — `ladder(lh, locale, 0)` en `engine.ts` (~445) quita el nulo y lo compensa con un tope (`RANK_RULE.maxConfidence`). Revisar si debe competir con el nulo.
 
 ## Bloqueado: validación clínica
+- [ ] ALG-R-01 · Tope del marco (`RANK_RULE.maxConfidence` 0.95) — decidido mantener el marco sin término nulo (con nulo desaparece: banco 2→0 marcos, parálisis facial central pierde el suyo; ECE 0.076 y precisión 0.849 sin cambio). Queda por validar clínicamente si 0.95 es un tope razonable para «sistema + lado» o debe ser menor.
 - [ ] ALG-C-01 · Empate entre CRS-067 y CRS-068 (desviación lingual sin atrofia): las dos con prior −0,5 y el mismo disparador.
 - [ ] ALG-C-02 · Empate entre CRS-060 y CRS-061 (mirada): las dos con prior −0,3.
 - [ ] ALG-C-03 · Prior de los signos meníngeos (CRS-053): ¿−0,8?
