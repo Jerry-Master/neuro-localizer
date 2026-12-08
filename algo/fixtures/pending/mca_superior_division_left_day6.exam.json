@@ -1,0 +1,155 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "pending-mca-sup-div-left-day6",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "provenance": {
+      "/cranial_nerves": "form",
+      "/mental_status": "form",
+      "/motor": "form",
+      "/sensory": "form",
+      "/speech": "form"
+    }
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "language": {
+      "fluency": "nonfluent",
+      "comprehension": "intact",
+      "repetition": "impaired",
+      "aphasia_type": "broca"
+    },
+    "praxis": {
+      "overall": "absent"
+    }
+  },
+  "cranial_nerves": {
+    "II": {
+      "visual_fields": {
+        "pattern": "full"
+      }
+    },
+    "pupils": {
+      "size": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "light_reaction": {
+        "R": "brisk",
+        "L": "brisk"
+      }
+    },
+    "eom": {
+      "diplopia": "absent"
+    },
+    "V": {
+      "sensation": {
+        "light_touch": {
+          "V1": {
+            "R": "hypo"
+          },
+          "V2": {
+            "R": "hypo"
+          },
+          "V3": {
+            "R": "hypo"
+          }
+        }
+      }
+    },
+    "VII": {
+      "forehead": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "eye_closure": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "lower_face": {
+        "R": "weak",
+        "L": "normal"
+      }
+    }
+  },
+  "motor": {
+    "groups": {
+      "shoulder_abduction": {
+        "R": "0",
+        "L": "5"
+      },
+      "elbow_flexion": {
+        "R": "0",
+        "L": "5"
+      },
+      "elbow_extension": {
+        "R": "0",
+        "L": "5"
+      },
+      "wrist_extension": {
+        "R": "0",
+        "L": "5"
+      },
+      "finger_flexion": {
+        "R": "0",
+        "L": "5"
+      },
+      "hip_flexion": {
+        "R": "4",
+        "L": "5"
+      },
+      "knee_extension": {
+        "R": "4",
+        "L": "5"
+      },
+      "ankle_dorsiflexion": {
+        "R": "4",
+        "L": "5"
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "pain_temp": "normal",
+      "light_touch": "abnormal",
+      "proprioception": "abnormal"
+    },
+    "regions": {
+      "light_touch": {
+        "C5": {
+          "R": "hypo"
+        },
+        "C6": {
+          "R": "hypo"
+        },
+        "C7": {
+          "R": "hypo"
+        },
+        "C8": {
+          "R": "hypo"
+        },
+        "T1": {
+          "R": "hypo"
+        }
+      },
+      "proprioception": {
+        "C6": {
+          "R": "hypo"
+        },
+        "C7": {
+          "R": "hypo"
+        },
+        "C8": {
+          "R": "hypo"
+        }
+      }
+    }
+  },
+  "speech": {
+    "dysarthria": "present"
+  }
+}

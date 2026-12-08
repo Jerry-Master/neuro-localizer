@@ -1,0 +1,165 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "pending-brown-sequard-incomplete-left-sphincters",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "provenance": {
+      "/coordination": "form",
+      "/cranial_nerves": "form",
+      "/gait": "form",
+      "/mental_status": "form",
+      "/motor": "form",
+      "/sensory": "form",
+      "/sphincters": "form"
+    }
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "language": {
+      "aphasia_type": "none"
+    }
+  },
+  "cranial_nerves": {
+    "II": {
+      "visual_fields": {
+        "pattern": "full"
+      }
+    },
+    "VII": {
+      "forehead": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "eye_closure": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "lower_face": {
+        "R": "normal",
+        "L": "normal"
+      }
+    }
+  },
+  "motor": {
+    "groups": {
+      "shoulder_abduction": {
+        "R": "5",
+        "L": "5"
+      },
+      "elbow_flexion": {
+        "R": "5",
+        "L": "5"
+      },
+      "elbow_extension": {
+        "R": "5",
+        "L": "5"
+      },
+      "finger_abduction": {
+        "R": "5",
+        "L": "5"
+      },
+      "hip_flexion": {
+        "R": "4",
+        "L": "3"
+      },
+      "knee_extension": {
+        "R": "4",
+        "L": "3"
+      },
+      "knee_flexion": {
+        "R": "4",
+        "L": "3"
+      },
+      "ankle_dorsiflexion": {
+        "R": "4",
+        "L": "3"
+      },
+      "ankle_plantarflexion": {
+        "R": "4",
+        "L": "3"
+      }
+    },
+    "tone": {
+      "upper_limb": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "lower_limb": {
+        "R": "normal",
+        "L": "spastic"
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "pain_temp": "abnormal",
+      "light_touch": "abnormal",
+      "vibration": "abnormal",
+      "proprioception": "abnormal"
+    },
+    "level": {
+      "pain_temp": {
+        "R": "T10"
+      }
+    },
+    "level_convention": "first_abnormal",
+    "regions": {
+      "vibration": {
+        "L4": {
+          "L": "hypo"
+        },
+        "L5": {
+          "L": "hypo"
+        },
+        "S1": {
+          "L": "hypo"
+        }
+      },
+      "proprioception": {
+        "L4": {
+          "L": "hypo"
+        },
+        "L5": {
+          "L": "hypo"
+        },
+        "S1": {
+          "L": "hypo"
+        }
+      },
+      "light_touch": {
+        "L4": {
+          "L": "hypo"
+        },
+        "L5": {
+          "L": "hypo"
+        },
+        "S1": {
+          "L": "hypo"
+        }
+      }
+    }
+  },
+  "coordination": {
+    "finger_nose": {
+      "R": "normal",
+      "L": "normal"
+    },
+    "heel_shin": {
+      "R": "normal",
+      "L": "ataxic"
+    }
+  },
+  "gait": {
+    "pattern": "spastic_paraparetic"
+  },
+  "sphincters": {
+    "anal_tone": "normal",
+    "voluntary_anal_contraction": "absent",
+    "bladder": "urgency_incontinence",
+    "bowel": "constipation"
+  }
+}
