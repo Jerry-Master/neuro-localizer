@@ -1,3 +1,5 @@
+> **Superado por el ruleset 0.6.0.** Q1 (priors) y Q2 (dividir CRS-024) están respondidas en código (−0,4 / −0,4; CRS-024 → 037/038/039). Lo pendiente está en [`docs/backlog/`](backlog/README.md).
+
 # Lote MedBot 02 — red de seguridad (reglas gruesas `LOC-CRS-*`, 0.2.2, todas `pending`)
 Solo se usan si no se dispara ninguna regla específica (estas siempre van por delante). Confianza ≤0,5; texto «hallazgo poco específico → nivel X». Prior = desempate (log-odds). Sin discriminadores.
 
