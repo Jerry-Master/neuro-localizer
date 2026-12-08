@@ -38,6 +38,7 @@ Una entrada por línea:
 ## Decisiones (no son tareas)
 
 - **Sensibilidad termoalgésica:** `pain_temp` sigue siendo una sola modalidad. Dolor y temperatura van por la misma vía y en la clínica se exploran juntos. Si algún día se separan, deben quedar uno al lado del otro en la UI.
+- **Signos que cambian con el tiempo** (José, 2026-12-08): no hay campo de tiempo ni varias exploraciones fechadas. Se separan dos clases. (a) Hallazgos cuyo *sentido* cambia con el tiempo: primera motoneurona que tarda en aparecer por shock medular o de un ictus agudo (flácido y arrefléxico → espástico), y segunda motoneurona que tarda en aparecer (atrofia, fasciculaciones, palidez papilar, arreflexia del Guillain-Barré). Se leen sin presuponer el tiempo; la confianza baja y sale un aviso de reevaluar pasado un plazo. (b) Hallazgos que solo *aparecen o desaparecen*: signos que se compensan (nistagmo vestibular, desviación de la mirada, heminegligencia, afasia), regeneración aberrante (sincinesias del VII, III) y progresión. No necesitan tratamiento especial. Fuentes: Blumenfeld 3e pp. 63, 239, 286, 326, 520, 908. Tareas: ALG-F-09 y UI-F-15.
 
 ## Transversal
 

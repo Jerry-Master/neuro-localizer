@@ -4,12 +4,13 @@ import { describe, expect, it } from 'vitest'
 import { mapHighlight, zoneFor } from '../src/result/highlight'
 import { present } from '../src/result/present'
 import { globLabel, nodeText, predicateText, signLabel, templateText } from '../src/result/explain'
-import { blurbOf, explodeGroup, functionalUnit, isSchematic, pathStations, pathwayOf } from '../../viewer3d/src/viewer/anatomy'
+import { blurbOf, explodeGroup, fidelityOf, functionalUnit, isSchematic, isSchematicByPattern, pathStations, pathwayOf, stationName } from '../../viewer3d/src/viewer/anatomy'
 import RENDERABLE from '../../viewer3d/pipeline/renderable-ids.json'
 import { buildGraph } from '../src/components/DecisionGraph'
 import { localize } from '../../algo/src/index.ts'
 import reg from '../../docs/atlas-registry-draft.json'
 import mf from '../../algo/fixtures/multifocal/wallenberg_right__peroneal_left.input.json'
+import { fullName } from '../src/result/caption'
 import mca from '../../algo/fixtures/left_mca.input.json'
 
 const TECH = [/\b[a-z]{2,}_[a-z0-9]+\b/, /\/(motor|sensory|reflexes|cranial_nerves)\//, /\bLOC-|SIGN\.|\{[A-Za-z_]+\}/, /undefined|NaN/]
@@ -101,6 +102,41 @@ describe('3D anatomy helpers', () => {
     expect(sy.key).toBe('sympathetic'); expect(sy.ids).toEqual(['bs.midbrain.r.descending_sympathetic', 'bs.pons.r.descending_sympathetic', 'bs.medulla.r.descending_sympathetic', 'sc.t1.r.intermediolateral_column', 'sc.t2.r.intermediolateral_column'])
     expect(pathwayOf('bs.pons.l.corticobulbar_tract', ids)!.ids).toEqual(['ctx.l.precentral', 'wm.l.internal_capsule_genu', 'bs.midbrain.l.corticobulbar_tract', 'bs.pons.l.corticobulbar_tract', 'bs.medulla.l.corticobulbar_tract'])
     for (const id of ['bs.pons.l.locus_coeruleus', 'sub.r.subthalamic_nucleus', 'sub.l.medial_geniculate', 'bs.medulla.m.area_postrema', 'sc.t3.l.intermediolateral_column']) expect(ids).toContain(id)
+  })
+  it('fidelity badge comes from the registry `fidelity` field, with heuristic fallback', async () => {
+    const reg = (await import('../../docs/atlas-registry-draft.json')).default as any
+    // ID rows
+    expect(fidelityOf('sub.l.thalamus', reg)).toBe('atlas')
+    expect(fidelityOf('ctx.l.hemisphere', reg)).toBe('atlas')
+    const schem = reg.regions.find((r: any) => r.fidelity === 'schematic').id
+    expect(fidelityOf(schem, reg)).toBe('schematic')
+    // spinal-cord pattern tracts (not listed as rows)
+    expect(fidelityOf('sc.c5.l.lateral_corticospinal', reg)).toBe('atlas')
+    expect(fidelityOf('sc.t3.r.intermediolateral_column', reg)).toBe('schematic')
+    expect(fidelityOf('sc.l2.l.anterior_spinothalamic', reg)).toBe('schematic')
+    // registry wins over the old regex when they disagree
+    const synthetic = { regions: [{ id: 'pns.brachial.l.median', fidelity: 'atlas' }, { id: 'sub.l.thalamus', fidelity: 'schematic' }] }
+    expect(fidelityOf('pns.brachial.l.median', synthetic)).toBe('atlas')
+    expect(isSchematic('sub.l.thalamus', synthetic)).toBe(true)
+    // fallback: no registry, or ID missing / without fidelity
+    expect(fidelityOf('pns.brachial.l.median')).toBe('schematic')
+    expect(fidelityOf('pns.brachial.l.median', { regions: [{ id: 'pns.brachial.l.median' }] })).toBe('schematic')
+    expect(fidelityOf('unknown.id', { regions: [] })).toBe('atlas')
+    expect(isSchematicByPattern('sub.l.thalamus')).toBe(false)
+  })
+  it('station names: multi-piece stations get a clinical name, not a piece name (3D-F-03)', () => {
+    const ids = (RENDERABLE as { ids: string[] }).ids
+    const lab = (id: string) => fullName(reg as never, id)
+    const names = (id: string, l: 'es' | 'en' = 'es') => pathStations(pathwayOf(id, ids)!.ids).map((st) => stationName(st, lab, l))
+    expect(names('sc.c5.l.fasciculus_gracilis')).toEqual(expect.arrayContaining([expect.stringMatching(/^Cordones posteriores C\d+–S\d+$/), 'Núcleos grácil y cuneiforme', 'Lemnisco medial (tronco del encéfalo)']))
+    expect(names('wm.l.optic_tract')).toContain('Radiación óptica')
+    expect(names('wm.l.optic_tract', 'en')).toContain('Optic radiation')
+    const med = names('pns.brachial.l.median')
+    expect(med).toEqual(expect.arrayContaining(['Raíces del plexo braquial C6–T1', 'Troncos del plexo braquial', 'Fascículos del plexo braquial', 'Nervio mediano']))
+    expect(names('pns.lumbosacral.l.tibial')[0]).toMatch(/^Raíces del plexo lumbosacro L4–S\d$/)
+    for (const n of [...med, ...names('sc.c5.l.fasciculus_gracilis'), ...names('wm.l.optic_tract')]) expect(n).not.toMatch(/izquierd|derech|asa de Meyer|Raíz C|^Fascículo (lateral|medial)|^Tronco superior|^$/)
+    // single pieces and cord series keep the registry label (side dropped) and the segmental range
+    expect(stationName({ key: 'x', ids: ['sc.c1.r.lateral_corticospinal', 'sc.s5.r.lateral_corticospinal', 'sc.t4.r.lateral_corticospinal'] }, () => 'Haz corticoespinal lateral C1 der.')).toBe('Haz corticoespinal lateral C1–S5')
   })
   it('schematic flags, explode groups and clinical blurbs', () => {
     expect(isSchematic('pns.brachial.l.median')).toBe(true)

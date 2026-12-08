@@ -1,0 +1,15 @@
+{
+  "id": "LOC-CRS-070",
+  "claim": "Rinne negativo (conducción ósea > aérea) en un oído → hipoacusia de conducción: oído externo o medio ipsilateral, no nervio VIII.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 12.5 (Rinne y Weber)",
+      "type": "textbook",
+      "page": "528",
+      "quote": "In conductive hearing loss, bone conduction is greater than air conduction because bone conduction bypasses problems in the external or middle ear.",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "ALG-F-03 (batch-02). Regla nueva de reserva (prior −0,3)."
+}

@@ -21,8 +21,8 @@ export const evidenceWeight = (exam: any, ptr: string): number => {
 /** Two specific hypotheses closer than this are a tie: low_confidence, the headline names both, most_likely null (0.4.3 / 0.9.2). */
 const TIE_EPS = 0.10;
 export const SCHEMA_VERSION = "0.4.3";
-export const ENGINE_VERSION = "0.6.1";
-export const RULESET_VERSION = "0.10.0";
+export const ENGINE_VERSION = "0.6.3";
+export const RULESET_VERSION = "0.12.0";
 /** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
  *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
 const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string } } }[]): number[] => {
@@ -482,15 +482,16 @@ export const localize = (examIn: any, options: Options = {}): any => {
   //    scorer on the exam plus that finding (normal / abnormal); expected_gain = entropy reduction (bits), ½ / ½.
   //  · coarse mode (only coarse rules fired): the differential = the specific rules that would explain the current abnormal
   //    findings but did not fire (near-misses); candidates are ranked by how many of them reference the finding.
+  const scoreOn = (e2: any) => { // re-derive signs: a hypothetical finding can create one (e.g. Babinski → UMN)
+    const d2 = deriveSigns(e2); const sc = scorer(d2.base, d2.norm, d2.exam, true);
+    return (h: { rule: any; order: number; S?: Side }) => { const h2 = sc(h.rule, h.order, h.S); return h2 ? key(h2) : -Infinity; };
+  };
   suggested.push(...discriminate({
     kept, nSpecific: specific.length, status, multifocal: !!mf, approxTop, abnormal: norm.abnormal.map((f) => f.pointer), exam,
     already: new Set(suggested.map((x) => x.pointer)), locale, sw, key, temp: TEMP, subSide, matches,
     hypLabel: (h) => shortLabel(render(h.tpl.structure[locale], tplParams(h as Hyp).label)),
-    rescore: (p, v) => { // re-derive signs: a hypothetical finding can create one (e.g. Babinski → UMN)
-      const e2 = structuredClone(exam); setPtr(e2, p, v);
-      const d2 = deriveSigns(e2); const sc = scorer(d2.base, d2.norm, d2.exam, true);
-      return (h) => { const h2 = sc(h.rule, h.order, h.S); return h2 ? key(h2) : -Infinity; };
-    },
+    rescore: (p, v) => { const e2 = structuredClone(exam); setPtr(e2, p, v); return scoreOn(e2); },
+    scoreOnly: (set) => { const e2 = {}; for (const [p, v] of set) setPtr(e2, p, v); return scoreOn(e2); },
   }));
   // 0.2.2: zero abnormal findings → what to examine next (sections not examined, or only form defaults).
   if (!norm.abnormal.length) for (const sec of SECTIONS) if (exam?.[sec] === undefined)
@@ -522,6 +523,9 @@ export const localize = (examIn: any, options: Options = {}): any => {
     }
     // 0.6.0: abstaining, but a characteristic pattern fixes system + side → say so (height open) instead of «no sé».
     if (status === "undetermined" && !mf) {
+      // ALG-R-01: the frame leaves the null out ON PURPOSE. We only get here because the null won; the frame asks whether the
+      // fired patterns agree on system + side. With the null it can never be reached (bench: 2 → 0 frames; central facial
+      // palsy loses its frame). The cap keeps it from reading as certain. Pinned in test/frame-null.test.ts.
       const fr = top?.tpl.frame ? ladder(lh, locale, 0).ladder.find((x: any) => x.scope === "system_side") : null;
       if (fr && fr.probability >= CONFIDENT) {
         summary.frame = { ...fr, probability: Math.min(RANK_RULE.maxConfidence, fr.probability) };

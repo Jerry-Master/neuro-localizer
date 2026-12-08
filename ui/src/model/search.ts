@@ -42,7 +42,7 @@ function docs(): Doc[] {
   SYNDROMES.filter((p) => !p.hidden).forEach((p) => out.push({ hit: { kind: 'syndrome', preset: p, label: p.group === 'cn.VII' ? { es: `Parálisis facial ${p.label.es.toLowerCase()}`, en: `${p.label.en} facial palsy` } : p.label, order: order++ },
     labels: [], exact: [p.label.es, p.label.en, ...(p.group === 'cn.VII' ? [`paralisis facial ${p.label.es}`] : [])], syn: p.terms ?? [], weak: [p.help?.es ?? ''] }))
   for (const section of SECTIONS) {
-    out.push({ hit: { kind: 'section', section, label: section.title, order: order++ }, labels: [section.title.es, section.title.en], exact: [], syn: [], weak: [] })
+    out.push({ hit: { kind: 'section', section, label: section.title, order: order++ }, labels: [section.title.es, section.title.en], exact: [], syn: section.terms ?? [], weak: [] })
     for (const group of section.groups) {
       if (group.title) out.push({ hit: { kind: 'group', section, group, label: group.title, order: order++ }, labels: [group.title.es, group.title.en], exact: [], syn: [], weak: [] })
     }
@@ -64,7 +64,7 @@ function rankOf(d: Doc, q: string): number | null {
   const has = (s: string) => words.every((w) => s.split(' ').some((t) => t.startsWith(w)))
   if (d.labels.includes(q) || d.exact.includes(q)) return 0
   if (d.syn.includes(q) || d.labels.some((l) => l.startsWith(q)) || d.exact.some((l) => l.startsWith(q) && q.length >= 3)) return 1
-  if (d.hit.kind === 'group' || d.hit.kind === 'section') return d.labels.some(has) ? 2 : null
+  if (d.hit.kind === 'group' || d.hit.kind === 'section') return [...d.labels, ...d.syn].some(has) ? 2 : null
   if ([...d.labels, ...d.syn].some(has)) return 3
   if (q.length >= 3 && [...d.weak, ...d.exact].some(has)) return 4
   return null

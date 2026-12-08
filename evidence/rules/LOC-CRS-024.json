@@ -1,0 +1,22 @@
+{
+  "id": "LOC-CRS-024",
+  "claim": "Pupila dilatada con reflejo fotomotor disminuido/abolido, ptosis o paresia del III ipsilateral → III par ipsilateral. Una midriasis con reflejo normal y sin ptosis ni oftalmoparesia no basta: es anisocoria aislada (LOC-CRS-038).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.5, Tabla 13.3",
+      "type": "textbook",
+      "page": "582",
+      "quote": "There is a decreased or absent direct response when light is shone in the affected eye, as well as a decreased or absent consensual response when light is shone in the opposite eye.",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.5",
+      "type": "textbook",
+      "page": "584",
+      "quote": "Pupillary dilation may be unilateral if topical exposure occurs in one eye only, mimicking uncal herniation.",
+      "url": null
+    }
+  ],
+  "verdict": "corrected",
+  "notes": "ALG-B-02: antes la midriasis sola disparaba a la vez CRS-024 y CRS-038. Ahora CRS-024 exige reflejo fotomotor alterado, acomodación alterada, paresia del III, ptosis completa, o midriasis + ptosis (parcial)."
+}

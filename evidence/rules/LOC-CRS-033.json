@@ -1,0 +1,22 @@
+{
+  "id": "LOC-CRS-033",
+  "claim": "Paladar débil de un lado (con o sin reflejo nauseoso disminuido) → nervios IX–X ipsilaterales o su núcleo. El reflejo nauseoso disminuido aislado va a LOC-CRS-071.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 12, CN IX–X",
+      "type": "textbook",
+      "page": "539",
+      "quote": "The gag reflex is mediated by sensory and motor fibers from both CN IX and X, although CN IX may be more important for the afferent limb, while CN X provides primarily the efferent limb.",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 3, paladar y reflejo nauseoso (CN IX, X)",
+      "type": "textbook",
+      "page": "62",
+      "quote": "Palate elevation and the gag reflex are impaired in lesions involving CN IX, CN X, the neuromuscular junction, or the pharyngeal muscles.",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "ALG-F-03 (batch-02): el reflejo nauseoso solo ya no dispara esta regla."
+}

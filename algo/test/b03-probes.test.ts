@@ -79,3 +79,16 @@ const WANT: Record<string, (o: any) => void> = {
 };
 test("40 probes defined, one assertion each", () => { assert.equal((PROBES as any[]).length, 40); assert.equal(Object.keys(WANT).length, 40); });
 for (const [id, want] of Object.entries(WANT)) test(`MedBot PR #8 overcorrection probe ${id}`, () => { const o = out(id); want(o); assert.ok(validateOut(o), JSON.stringify(validateOut.errors)); });
+
+// ALG-F-05 (MedBot 0.9.0 §3 point 3): bilateral conjugate horizontal gaze palsy turns BS-040's areflexia / weak eye-closure
+// exclusions from incompatible to soft, and caps PNP-002 at 0.6. Same flaccid areflexic exam with and without the gaze palsy.
+test("ALG-F-05: horizontal gaze palsy softens BS-040 exclusions and caps PNP-002", () => {
+  const p = (PROBES as any[]).find((x) => x.id.startsWith("PR25_"));
+  const withGaze = localize(b03Exam({ id: p.id, patch: p.patch }, "conf"), { registry: REGISTRY });
+  const noGazePatch = structuredClone(p.patch); delete noGazePatch.cranial_nerves.eom;
+  const noGaze = localize(b03Exam({ id: p.id + "_nogaze", patch: noGazePatch }, "conf"), { registry: REGISTRY });
+  assert.ok(conf(withGaze, "LOC-BS-040") >= 0.3, String(conf(withGaze, "LOC-BS-040")));
+  assert.ok(conf(withGaze, "LOC-PNP-002") <= 0.6, String(conf(withGaze, "LOC-PNP-002")));
+  assert.equal(conf(noGaze, "LOC-BS-040"), 0, "without the pontine sign the GBS-type exclusions stay incompatible");
+  assert.equal(top(noGaze).rule_ids[0], "LOC-PNP-002"); // (≤ 0.5 here by the separate 0.10.0 pure-motor cap)
+});

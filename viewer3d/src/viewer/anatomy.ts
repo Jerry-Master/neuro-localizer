@@ -33,10 +33,46 @@ export function explodeGroup(id: string): string {
 export const FIXED_GROUPS = new Set(['pns', 'vasc', 'terr'])
 
 /** Structures drawn as schematic geometry (no registered anatomical source). */
-export const isSchematic = (id: string) =>
+/** Legacy ID heuristic; only used when the registry has no `fidelity` for an ID (or is not loaded yet). */
+export const isSchematicByPattern = (id: string) =>
   id.startsWith('pns.') || /optic_radiation|corona_radiata|dentate_nucleus/.test(id) || id.startsWith('cn.1.') ||
   /^bs\.[a-z]+\.[lrm]\.(locus_coeruleus|pprf|rimlf|spinal_trigeminal_nucleus|trigeminal_(principal_sensory|motor)_nucleus|nucleus_(gracilis|cuneatus)|descending_sympathetic|corticobulbar_tract|ventral_trigeminothalamic_tract|pyramidal_decussation|medial_lemniscus_decussation|area_postrema|raphe_nuclei|cn(3|6|7|12)_fascicle)$/.test(id) ||
   /^bs\.medulla\.[lr]\.medial_longitudinal_fasciculus$/.test(id) || /^sc\.[a-z0-9]+\.[lr]\.intermediolateral_column$/.test(id)
+
+export type Fidelity = 'atlas' | 'schematic'
+type FidRow = { id?: string; fidelity?: string }
+type FidPattern = { id_template?: string; fidelity?: string; tracts?: { key: string; fidelity?: string }[] }
+/** Registry shape needed here (docs/atlas-registry-draft.json): object rows with `fidelity`, plus spinal-cord `patterns`. */
+export type FidelityRegistry = { regions?: FidRow[] | Record<string, unknown>; patterns?: Record<string, FidPattern> }
+const fidCache = new WeakMap<object, Map<string, Fidelity>>()
+const asFid = (f: unknown): Fidelity | null => (f === 'atlas' || f === 'schematic' ? f : null)
+function fidIndex(reg: FidelityRegistry): Map<string, Fidelity> {
+  const hit = fidCache.get(reg); if (hit) return hit
+  const m = new Map<string, Fidelity>()
+  const rows = Array.isArray(reg.regions) ? reg.regions : Object.entries(reg.regions ?? {}).map(([id, r]) => (r && typeof r === 'object' && !Array.isArray(r) ? { id, ...(r as FidRow) } : { id }))
+  for (const r of rows) { const f = asFid(r.fidelity); if (r.id && f) m.set(r.id, f) }
+  for (const p of Object.values(reg.patterns ?? {})) {
+    const t = p.id_template ?? ''
+    for (const tr of p.tracts ?? []) {
+      const f = asFid(tr.fidelity) ?? asFid(p.fidelity); if (!f) continue
+      // sc.{level}.{lat}.{tract} → key "*:tract" (level/lat-independent); midline templates have a literal tract.
+      const key = t.includes('{tract}') ? tr.key : t.split('.').pop()!
+      m.set(`sc:*:${key}`, f)
+    }
+  }
+  fidCache.set(reg, m); return m
+}
+/** Fidelity of one structure from the registry's `fidelity` field (ID row, else the spinal-cord pattern's tract);
+ *  falls back to the ID heuristic when the registry is missing or lacks the ID. */
+export function fidelityOf(id: string, reg?: FidelityRegistry | null): Fidelity {
+  if (reg) {
+    const m = fidIndex(reg)
+    const f = m.get(id) ?? (/^sc\.[a-z0-9]+\.[lrm]\./.test(id) ? m.get(`sc:*:${id.split('.').slice(3).join('.')}`) : undefined)
+    if (f) return f
+  }
+  return isSchematicByPattern(id) ? 'schematic' : 'atlas'
+}
+export const isSchematic = (id: string, reg?: FidelityRegistry | null) => fidelityOf(id, reg) === 'schematic'
 
 const LEVELS = [...'12345678'].map((n) => `c${n}`).concat([...Array(12)].map((_, i) => `t${i + 1}`), [...'12345'].map((n) => `l${n}`), [...'12345'].map((n) => `s${n}`), ['co1'])
 
@@ -173,6 +209,38 @@ export function pathStations(ids: string[]): { key: string; ids: string[]; serie
 }
 
 type L = { es: string; en: string }
+/** Names of the stations that pathStations builds from several different pieces (its grouping keys above). Every other
+ *  station is named from the registry label of its first piece. */
+const GROUP_NAMES: [RegExp, L][] = [
+  [/^sc\.\*\.[lr]\.dorsal_columns$/, { es: 'Cordones posteriores', en: 'Dorsal columns' }],
+  [/^bs\.medulla\.[lr]\.dorsal_column_nuclei$/, { es: 'Núcleos grácil y cuneiforme', en: 'Gracile and cuneate nuclei' }],
+  [/^wm\.[lr]\.optic_radiation$/, { es: 'Radiación óptica', en: 'Optic radiation' }],
+  [/^cn\.2\.nerves$/, { es: 'Nervios ópticos', en: 'Optic nerves' }],
+  [/^pns\.brachial\.[lr]\.roots$/, { es: 'Raíces del plexo braquial', en: 'Brachial plexus roots' }],
+  [/^pns\.lumbosacral\.[lr]\.roots$/, { es: 'Raíces del plexo lumbosacro', en: 'Lumbosacral plexus roots' }],
+  [/^pns\.brachial\.[lr]\.trunks$/, { es: 'Troncos del plexo braquial', en: 'Brachial plexus trunks' }],
+  [/^pns\.brachial\.[lr]\.cords$/, { es: 'Fascículos del plexo braquial', en: 'Brachial plexus cords' }],
+]
+const LV_RANK = (lv: string) => { const m = lv.match(/^(CO|[CTLS])(\d*)$/); return m ? 'CTLSCO'.indexOf(m[1]) * 100 + Number(m[2] || 0) : 999 }
+/** Segmental range of the pieces (cord segments `sc.c5.*`, plexus roots `*.root_c5`), e.g. «C1–S5»; '' if none. */
+function levelRange(ids: string[]): string {
+  const lvs = [...new Set(ids.map((id) => (id.match(/^sc\.([a-z0-9]+)\./) ?? id.match(/\.root_([a-z0-9]+)$/))?.[1]?.toUpperCase()).filter((x): x is string => !!x))]
+  if (!lvs.length) return ''
+  lvs.sort((p, q) => LV_RANK(p) - LV_RANK(q))
+  return lvs.length > 1 ? `${lvs[0]}–${lvs[lvs.length - 1]}` : lvs[0]
+}
+/** Tour name of a station («Vía completa»): multi-piece groups get a clinical name (plus their segmental range), a series
+ *  along the cord its tract and range, a series through the brainstem its tract; single pieces their registry label
+ *  without the side. `label` is the registry label of an id (Spanish only, so single pieces stay in Spanish). */
+export function stationName(st: { key: string; ids: string[] }, label: (id: string) => string | null, l: 'es' | 'en' = 'es'): string {
+  const lv = st.ids.length > 1 ? levelRange(st.ids) : ''
+  const g = st.ids.length > 1 ? GROUP_NAMES.find(([re]) => re.test(st.key)) : undefined
+  if (g) return lv ? `${g[1][l]} ${lv}` : g[1][l]
+  const a = label(st.ids[0]); if (!a) return ''
+  const bare = a.replace(/ (izq|der)\.$/, '').replace(/ (izquierd[oa]|derech[oa])$/, '').replace(/ \(lado (izquierdo|derecho)\)$/, '')
+  if (st.ids.length > 1 && /^sc\./.test(st.ids[0])) return `${bare.replace(/ [CTLS]\d+$/, '')} ${lv}`
+  return bare.replace(/ \((base pontina|pedúnculo|pirámide)[^)]*\)/, '') + (st.ids.length > 1 && /^bs\./.test(st.ids[0]) ? (l === 'en' ? ' (brainstem)' : ' (tronco del encéfalo)') : '')
+}
 /** Inspector blurb: what the structure does and what a lesion there typically produces (orientation, pending review). */
 const BLURBS: [RegExp, L][] = [
   [/^ctx\.[lr]\.(precentral|paracentral)$/, { es: 'Corteza motora primaria. Lesión: debilidad contralateral de primera motoneurona (cara y mano si es lateral; pierna si es medial/paracentral).', en: 'Primary motor cortex. Lesion: contralateral upper motor neuron weakness (face/hand laterally, leg medially).' }],

@@ -1,0 +1,22 @@
+{
+  "id": "LOC-CRS-069",
+  "claim": "Papiledema bilateral → hipertensión intracraneal; no localiza una lesión focal del nervio óptico.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 3, exploración en coma (CN II)",
+      "type": "textbook",
+      "page": "76",
+      "quote": "Examine both retinas carefully with an ophthalmoscope, looking especially for papilledema, which suggests elevated intracranial pressure.",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 5.3, Figura 5.17",
+      "type": "textbook",
+      "page": "144",
+      "quote": "Papilledema in a patient with elevated intracranial pressure (left eye).",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "ALG-F-03 (batch-02). Regla nueva de reserva (prior −0,3, difusa). Antes el papiledema bilateral daba CRS-021 izquierda y derecha."
+}

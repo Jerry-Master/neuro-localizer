@@ -1,0 +1,14 @@
+{
+  "id": "LOC-CTX-011",
+  "claim": "Síndrome de Bálint completo (simultanagnosia + ataxia óptica + apraxia ocular) → corteza de asociación parieto-occipital dorsolateral bilateral (vía visual dorsal), con frecuencia infarto limítrofe ACM–ACP bilateral.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 19.12",
+      "type": "textbook",
+      "page": "925",
+      "quote": "In Balint's syndrome, caused by bilateral lesions of the dorsolateral parieto-occipital association cortex, there is a clinical triad consisting of (1) simultanagnosia, (2) optic ataxia, and (3) ocular apraxia.",
+      "url": null
+    }
+  ],
+  "verdict": "supported"
+}

@@ -3,7 +3,7 @@ import type { PointerEvent as RPointerEvent, TouchEvent as RTouchEvent } from 'r
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ClipState, HighlightPayload, LayerUiState, LesionType, Neuro3DViewerHandle, ResolvedEntry, ViewName } from '../../../viewer3d/src/viewer/types'
 import type { RegionPick } from '../../../viewer3d/src/viewer/Neuro3DViewer'
-import { blurbOf, isSchematic, pathStations, pathwayOf, SYSTEM_ES } from '../../../viewer3d/src/viewer/anatomy'
+import { blurbOf, fidelityOf, type FidelityRegistry, pathStations, pathwayOf, stationName, SYSTEM_ES } from '../../../viewer3d/src/viewer/anatomy'
 import RENDERABLE from '../../../viewer3d/pipeline/renderable-ids.json'   // every id with geometry, loaded or not (a pathway may cross layers not yet shown)
 import { ux, type UxKey } from '../i18n/ux'
 import { findingText } from '../model/format'
@@ -183,17 +183,8 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
       for (const k of need) next[k] = { visible: true, opacity: cur[k]?.opacity ?? defaults[k]?.opacity ?? 1 }
       setLayers(next)
     }
-    const name = (xs: string[]) => {
-      if (xs.length > 1 && xs.every((x) => /^bs\.medulla\.[lr]\.nucleus_(gracilis|cuneatus)$/.test(x))) return 'Núcleos grácil y cuneiforme'
-      const a = ref.current?.getLabel(xs[0]) ?? (reg ? fullName(reg, xs[0]) : null); if (!a) return ''
-      if (xs.length < 2 || !/^sc\./.test(xs[0])) return a.replace(/ (izq|der)\.$/, '').replace(/ \((base pontina|pedúnculo|pirámide)[^)]*\)/, '')
-        + (xs.length > 1 && /^bs\./.test(xs[0]) ? ' (tronco del encéfalo)' : '')
-      const lv = (id: string) => id.split('.')[1].toUpperCase()
-      const rank = (id: string) => { const m = lv(id).match(/^([CTLS]|CO)(\d*)$/); return m ? 'CTLSCO'.indexOf(m[1]) * 100 + Number(m[2] || 0) : 999 }
-      const ord = [...xs].sort((p, q) => rank(p) - rank(q))
-      return `${a.replace(/ [CTLS]\d+ (izq|der)\.$/, '').replace(/ (izq|der)\.$/, '')} ${lv(ord[0])}–${lv(ord[ord.length - 1])}`
-    }
-    const stations = pathStations(ids).map((st) => ({ ids: st.ids, name: name(st.ids) }))
+    const lab = (id: string) => ref.current?.getLabel(id) ?? (reg ? fullName(reg, id) : null)
+    const stations = pathStations(ids).map((st) => ({ ids: st.ids, name: stationName(st, lab, l) }))
     ref.current?.selectIds(ids, true, label, { path: true, line })
     setIsolate(true)
     setPath({ ids, stations, i: 0, label })
@@ -314,7 +305,7 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
           </div>
         )}
       </div>
-      {pick && <Inspector pick={pick} full={full} resolved={resolved} out={out} exam={exam} viewer={ref} isolated={isolate} onIsolate={() => setIsolate((x) => !x)}
+      {pick && <Inspector pick={pick} reg={reg} full={full} resolved={resolved} out={out} exam={exam} viewer={ref} isolated={isolate} onIsolate={() => setIsolate((x) => !x)}
         path={path} onPath={showPath} onStep={stepPath}
         onClose={() => { setIsolate(false); setPick(null); setPath(null); ref.current?.selectIds([], false) }} />}
       {noModel && <p className="nl-notice nl-notice-info nl-viewer-note" role="status"><Info size={16} aria-hidden="true" />{t('viewer.noModel', { name: noModel.charAt(0).toLowerCase() + noModel.slice(1) })}</p>}
@@ -348,7 +339,7 @@ function StructureSearch({ viewer, reg, query, setQuery, onPick }: { viewer: Rea
 }
 
 /** v3 inspector: what was tapped, its role in THIS result, the patient's findings it explains, and what a lesion there causes. */
-function Inspector({ pick, full, resolved, out, exam, viewer, isolated, onIsolate, onClose, path: sel, onPath, onStep }: { pick: RegionPick; full: boolean; resolved: ResolvedEntry[]; out?: any; exam?: any;
+function Inspector({ pick, reg, full, resolved, out, exam, viewer, isolated, onIsolate, onClose, path: sel, onPath, onStep }: { pick: RegionPick; reg: Reg | null; full: boolean; resolved: ResolvedEntry[]; out?: any; exam?: any;
   viewer: React.RefObject<Neuro3DViewerHandle | null>; isolated: boolean; onIsolate: () => void; onClose: () => void
   path: PathSel | null; onPath: (ids: string[], label: string, line?: boolean) => void; onStep: (d: number) => void }) {
   const { t, l } = useT()
@@ -367,7 +358,9 @@ function Inspector({ pick, full, resolved, out, exam, viewer, isolated, onIsolat
       <header className="nl-vinsp-head">
         <div>
           <h3>{pick.label}</h3>
-          <p className="nl-small nl-muted">{SYSTEM_ES[pick.layer ?? ''] ?? ''}{isSchematic(pick.id) && <span className="nl-vinsp-schem"> · {ux('v3.insp.schematic', l)}</span>}</p>
+          <p className="nl-small nl-muted">{SYSTEM_ES[pick.layer ?? ''] ?? ''}{fidelityOf(pick.id, reg as FidelityRegistry | null) === 'schematic'
+            ? <span className="nl-vinsp-schem" data-fidelity="schematic"> · {ux('v3.insp.schematic', l)}</span>
+            : <span className="nl-vinsp-atlas" data-fidelity="atlas"> · {ux('v3.insp.atlas', l)}</span>}</p>
         </div>
         <button type="button" className="nl-vpanel-x" {...tapProps(onClose)} aria-label={t('common.action.close')} title={t('common.action.close')}><X size={18} aria-hidden="true" /></button>
       </header>

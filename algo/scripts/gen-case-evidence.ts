@@ -10,7 +10,6 @@ import { ROOT } from "./evidence-lib.ts";
 const UNCERTAIN: Record<string, { verdict: string; rules: string[]; notes: string }> = {
   C01_facial_central_R: { verdict: "supported", rules: ["LOC-CN-009"], notes: "Correctamente incierto: Blumenfeld (Fig. 6.14H) sitúa la parálisis facial central aislada en corteza motora facial o rodilla de la cápsula interna; el lado (hemisferio contralateral) es seguro, la altura no." },
   C08_anomia_aislada: { verdict: "supported", rules: ["LOC-CTX-003"], notes: "Correctamente incierto: la anomia aparece en todos los tipos de afasia y no localiza por sí sola (Blumenfeld KCC 19.6); solo hemisferio dominante." },
-  C19_balint: { verdict: "partial", rules: [], notes: "Incierto por regla cognitiva aproximada (COG-VIS-BALINT 0,5). Bálint = parieto-occipital bilateral; falta regla con fuente (pendiente lote cognitivo)." },
   B01c_weber_R_con_VI_erroneo: { verdict: "supported", rules: ["LOC-BS-011", "LOC-CN-006"], notes: "Correctamente multifocal: un VI añadido al Weber no lo explica la lesión mesencefálica; el motor propone dos lesiones." },
   B16_horner_R: { verdict: "supported", rules: ["LOC-AUT-001"], notes: "Correctamente incierto: Blumenfeld KCC 13.5 enumera 7 localizaciones posibles para un Horner aislado." },
   M01b_MG_ocular_sin_fatig: { verdict: "supported", rules: ["LOC-NMJ-003"], notes: "Correctamente aproximado: sin fatigabilidad la miastenia ocular no se confirma; el motor sugiere explorarla." },

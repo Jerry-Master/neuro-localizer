@@ -8,7 +8,15 @@
       "page": "627",
       "quote": "The usual cause is an infarct in the ventral pons affecting the bilateral corticospinal and corticobulbar tracts … locked-in syndrome often spares vertical eye movements and eye opening.",
       "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.8",
+      "type": "textbook",
+      "page": "588",
+      "quote": "In the pontine tegmentum near the abducens nucleus, an additional important horizontal gaze center called the paramedian pontine reticular formation (PPRF) provides inputs from the cortex and other pathways to the abducens nucleus, resulting in lateral horizontal gaze.",
+      "url": null
     }
   ],
-  "verdict": "supported"
+  "verdict": "supported",
+  "notes": "Excepción ALG-F-05 (revisión MedBot 0.9.0 §3 punto 3, aplicada desde 0.9.1): con parálisis horizontal conjugada bilateral (signo pontino: centros de la mirada horizontal en el tegmento pontino, Blumenfeld p. 588) la arreflexia sin plantar extensor y el cierre ocular débil bilateral pasan de «incompatible» a «soft»; la oftalmoparesia del Miller Fisher es otra cosa (variante periférica con diplopía y ataxia, Blumenfeld p. 327). Sonda PR25."
 }
