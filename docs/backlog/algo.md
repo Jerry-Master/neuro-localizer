@@ -7,7 +7,6 @@ Ver [README](README.md) para el formato y el flujo.
 ## Feature
 - [ ] ALG-F-01 · Hipótesis separadas en la parálisis facial central — hoy LOC-CN-009 es un solo cajón. Separar corteza facial (`ctx.{o}.precentral.face` / opérculo), corona radiada y cápsula, y tronco alto en filas distintas (P3 de MedBot).
 - [ ] ALG-F-02 · Contradictores en el resto de reglas gruesas (P1 de MedBot). Sin tocar: exclusiones de CRS-001/002 y CRS-010/012/021/026/029/032/033.
-- [ ] ALG-F-04 · Caso de Bálint del lote 03 sigue «incierto» — es el único de los 7 inciertos que la bibliografía no justifica (`docs/medbot-batch-03.md`).
 - [ ] ALG-F-08 · «Liberación frontal −1» de la revisión batch-02 sin aplicar (ALG-F-03): la redacción original se perdió (carpeta local `neurospot-pulir/`) y no está claro si es bajar el prior de LOC-CRS-042 de −0,8 a −1 o una regla aparte solo para los reflejos de liberación. Blumenfeld p. 68 los asocia a lesión frontal y p. 921 dice que otros trastornos imitan la patología frontal; falta decidir el alcance antes de cambiar nada.
 - [ ] ALG-F-07 · Reglas para los campos nuevos del formulario (UI-F-02 a UI-F-08), cuando existan.
 
