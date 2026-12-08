@@ -9,6 +9,7 @@ Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d
 - [ ] UI-B-05 · Hipótesis con el mismo título — médula anterior y médula transversa salen las dos como «Afectación medular bilateral» en «En duda», «¿Por qué no afectación medular bilateral?» y la matriz (94 / 6), y no se distinguen. `hypothesisTitle` (`present.ts:149`) usa solo nivel y lado: añadir el patrón (anterior, transversa…). Caso: ejemplo «anterior_cord_t10».
 - [ ] UI-B-06 · La escalera muestra «Sistema nervioso central, lado izquierdo 0 %» en una lesión bilateral (ejemplo «anterior_cord_t10»). Ocultar el peldaño de lado cuando el lado es bilateral.
 - [ ] UI-B-07 · El buscador no encuentra búsquedas con lado: «codo derecho» no da nada, solo «codo». Debería entender lado (derecho/izquierdo/bilateral) y llevar al campo de ese lado (`ui/src/model/search.ts`). Visto al probar ALG-B-01.
+- [ ] UI-B-08 · El buscador no encuentra «anestesia» ni «vértigo», y «hipoestesia» solo da síndromes, no la sección de sensibilidad. Se pueden añadir como `terms` de la sección (`ui/src/catalog/catalog.ts`, mecanismo de UI-B-02).
 
 - [ ] UI-B-04 · Tras resolver la última pregunta, la revisión dice «119 hallazgos añadidos»: cuenta también los normales por defecto (`ui/src/components/Review.tsx`, `review.added`). Debería contar solo lo añadido/confirmado en esta revisión.
 ## Feature
