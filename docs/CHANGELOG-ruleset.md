@@ -2,8 +2,8 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
-## 0.10.2 — 2026-12-08
-ALG-F-03: sugerencias de la revisión batch-02 sobre las reglas de reserva (`LOC-CRS-*`). Sin cambios en el top-1 de los casos dorados; única salida esperada distinta: `cognition/abulia_medial_frontal` (CRS-045 sigue primera, 0,41 → 0,42, porque CRS-044 baja). Lote 03 sin cambios.
+## 0.11.0 — 2026-12-08
+ALG-F-03: sugerencias de la revisión batch-02 sobre las reglas de reserva (`LOC-CRS-*`). Subida menor porque se añaden tres reglas (`docs/versioning.md`). Sin cambios en el top-1 de los casos dorados; única salida esperada distinta: `cognition/abulia_medial_frontal` (CRS-045 sigue primera, 0,41 → 0,42, porque CRS-044 baja). Lote 03 sin cambios.
 - **Añadidas** (3):
   - `LOC-CRS-069` papiledema bilateral → hipertensión intracraneal (difusa, prior −0,3). Antes: CRS-021 izquierda y derecha (nervio óptico de cada lado); ahora: solo CRS-069 (Blumenfeld cap. 3 p. 76, KCC 5.3 p. 144; `evidence/rules/LOC-CRS-069.json`).
   - `LOC-CRS-070` Rinne negativo → oído externo o medio ipsilateral (hipoacusia de conducción). Antes: CRS-032 (nervio VIII); ahora: CRS-070 (Blumenfeld KCC 12.5 p. 528; `evidence/rules/LOC-CRS-070.json`).

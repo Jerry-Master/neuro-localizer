@@ -76,7 +76,7 @@ test("ALG-B-01: jaw jerk 0/1+/2+ is normal (not an unexplained finding); 3+ is a
   for (const v of ["0", "1+"]) assert.equal(localize(exam("j", [s("/reflexes/jaw_jerk", v, "reflex")])).status, localize(exam("j", [])).status);
 });
 
-// ALG-F-03 (batch-02 suggestions, ruleset 0.10.2)
+// ALG-F-03 (batch-02 suggestions, ruleset 0.11.0)
 test("ALG-F-03 CRS-069: bilateral papilledema is raised ICP, not two optic nerves; one-sided papilledema keeps CRS-021", () => {
   const both = fired([s("/cranial_nerves/II/fundus/L", "papilledema", "cranial"), s("/cranial_nerves/II/fundus/R", "papilledema", "cranial")]);
   assert.ok(has(both, "LOC-CRS-069") && !has(both, "LOC-CRS-021"));
