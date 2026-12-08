@@ -5,6 +5,7 @@ Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d
 ## Bug
 - [ ] UI-B-01 · En la ventana de revisión del dictado, pulsar el propio término (no «Confirmar») lo marca como confirmado sin aplicar nada. Reproducir: dictar «Trömner positivo izquierdo» y pulsar el chip del término.
 - [ ] UI-B-02 · El buscador no encuentra «debilidad» (`ui/src/model/search.ts`). Hay que poder llegar a la fuerza por ese nombre.
+- [ ] UI-B-03 · El atajo «nivel en el ombligo» pone T10 en los dos lados (`ui/src/catalog/catalog.ts:263`) — en un Brown-Séquard el nivel termoalgésico es unilateral. Debe preguntar el lado.
 
 ## Feature
 - [ ] UI-F-01 · Página de revisión de reglas con referencias — `ui/revision.html` (`ui/src/review/ReviewApp.tsx`) ya tiene el rediseño Cota: 3 pestañas (Localización / Signos derivados / Discriminadores), mapa por niveles, familias, «Se activa si…» con caso, veredicto C/O/D, «Siguiente pendiente», «La usan» y export. Falta mostrar en el detalle de cada regla sus citas de `evidence/rules/<id>` (estado confirmada/parcial/corregida, fuente, página). Depende de ALG-F-06 para el formato.
@@ -19,6 +20,8 @@ Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d
 - [ ] UI-F-09 · Sensibilidad: patrones sensitivos visibles sin abrir «Más», hemicara y Sölder.
 - [ ] UI-F-10 · Revisión de la navegación desde el punto de vista del usuario: recorrer la app con 6 tareas clínicas, en escritorio y móvil, contando clics (antiguo «PR G»).
 - [ ] UI-F-11 · Comprobar que el texto del chequeo final («secciones no tocadas») dice lo que hace, que es confirmar todos los valores por defecto (`FinalCheck.tsx`).
+- [ ] UI-F-13 · Zonas corporales en Sensibilidad — chips o silueta (cara, brazo, mano, tronco, pierna, pie) sin abrir «Más»; se une con UI-F-09. El dictado debe pasar «hipoestesia en cara y brazo derechos» a zonas: hoy exige un dermatomo o manda al formulario (`ui/src/parse/parser.ts:723`). Depende de ALG-F-08.
+- [ ] UI-F-14 · Hallazgos graduados que hoy son binarios — comprensión parcial (solo órdenes axiales, imita gestos), respuesta al dolor (retirada, decorticación, descerebración), topognosia (localizar el pinchazo) y parpadeo a la amenaza como campo visual grueso en el paciente que no colabora. Requiere reglas (ALG-F-07). Caso: `algo/fixtures/pending/mca_superior_division_left_day0.exam.json`.
 
 ## Refactor
 
