@@ -51,6 +51,6 @@ ui/e2e/local.config.ts
 Claude outputs/
 *.fig
 
-# Capturas temporales (antiguas rutas; las nuevas viven en ui/e2e/build/, ya ignorado)
+# Capturas temporales en rutas antiguas. Las nuevas (ui/e2e/build/) las cubre `build/` de arriba.
 docs/screenshots-qa/
 docs/screenshots-ui/
