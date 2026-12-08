@@ -8,11 +8,11 @@ Ver [README](README.md) para el formato y el flujo.
 - [ ] ALG-F-01 · Hipótesis separadas en la parálisis facial central — hoy LOC-CN-009 es un solo cajón. Separar corteza facial (`ctx.{o}.precentral.face` / opérculo), corona radiada y cápsula, y tronco alto en filas distintas (P3 de MedBot).
 - [ ] ALG-F-02 · Contradictores en el resto de reglas gruesas (P1 de MedBot). Sin tocar: exclusiones de CRS-001/002 y CRS-010/012/021/026/029/032/033.
 - [ ] ALG-F-08 · «Liberación frontal −1» de la revisión batch-02 sin aplicar (ALG-F-03): la redacción original se perdió (carpeta local `neurospot-pulir/`) y no está claro si es bajar el prior de LOC-CRS-042 de −0,8 a −1 o una regla aparte solo para los reflejos de liberación. Blumenfeld p. 68 los asocia a lesión frontal y p. 921 dice que otros trastornos imitan la patología frontal; falta decidir el alcance antes de cambiar nada.
+- [ ] ALG-F-09 · Decisión clínica: un solo signo focal aislado (INO, parálisis del III/IV/VI sin diplopía anotada) queda «undetermined» ≈ 0,34 con nullKey 2 (fuente: ALG-R-02, `algo/test/nullkey-single-finding.test.ts`). Bajar nullKey a 1,25 lo localiza (≈ 0,58) pero rompe 36 tests (PR21, facial central, b03) y sube ECE 0,076→0,096; alternativa: prior/flag por regla con cita de Blumenfeld.
 - [ ] ALG-F-07 · Reglas para los campos nuevos del formulario (UI-F-02 a UI-F-08), cuando existan.
 
 ## Refactor
 - [ ] ALG-R-01 · Probabilidad del marco sin término nulo — `ladder(lh, locale, 0)` en `engine.ts` (~445) quita el nulo y lo compensa con un tope (`RANK_RULE.maxConfidence`). Revisar si debe competir con el nulo.
-- [ ] ALG-R-02 · `nullKey 2` con reglas patognomónicas de un solo hallazgo — comprobar que el nulo no las aplana (`algo/src/calibration.ts`).
 
 ## Bloqueado: validación clínica
 - [ ] ALG-C-01 · Empate entre CRS-067 y CRS-068 (desviación lingual sin atrofia): las dos con prior −0,5 y el mismo disparador.
