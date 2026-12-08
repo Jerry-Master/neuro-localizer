@@ -5,7 +5,7 @@ Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d
 ## Bug
 - [ ] UI-B-02 · El buscador no encuentra «debilidad» (`ui/src/model/search.ts`). Hay que poder llegar a la fuerza por ese nombre.
 
-- [ ] UI-B-03 · Tras resolver la última pregunta, la revisión dice «119 hallazgos añadidos»: cuenta también los normales por defecto (`ui/src/components/Review.tsx`, `review.added`). Debería contar solo lo añadido/confirmado en esta revisión.
+- [ ] UI-B-04 · Tras resolver la última pregunta, la revisión dice «119 hallazgos añadidos»: cuenta también los normales por defecto (`ui/src/components/Review.tsx`, `review.added`). Debería contar solo lo añadido/confirmado en esta revisión.
 ## Feature
 - [ ] UI-F-01 · Página de revisión de reglas con referencias — `ui/revision.html` (`ui/src/review/ReviewApp.tsx`) ya tiene el rediseño Cota: 3 pestañas (Localización / Signos derivados / Discriminadores), mapa por niveles, familias, «Se activa si…» con caso, veredicto C/O/D, «Siguiente pendiente», «La usan» y export. Falta mostrar en el detalle de cada regla sus citas de `evidence/rules/<id>` (estado confirmada/parcial/corregida, fuente, página). Depende de ALG-F-06 para el formato.
 - [ ] UI-F-12 · Revisar la página de revisión en móvil contra el diseño original (una tarea por pantalla: mapa compacto + lista, detalle con veredicto fijo abajo, familias). Diseño: canvas «★ Revisión final» https://claude.ai/artifact/1mNG5bsa39LiBezW768r4y (la carpeta `design-exploration/` con las capturas se borró en 2026-12; están en el historial de git).
