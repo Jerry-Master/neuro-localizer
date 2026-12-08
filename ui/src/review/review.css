@@ -148,3 +148,13 @@
 .rv-lv { position: relative; } .rv-lv { clip-path: none; border-radius: 0; }
 .rv-badge { position: absolute; top: -7px; right: -6px; min-width: 20px; height: 20px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; background: var(--nl-accent); color: var(--nl-accent-contrast); border-radius: 10px; font: 700 11px "JetBrains Mono", monospace; box-shadow: 0 0 0 2px var(--nl-surface); z-index: 1; }
 .rv-levels { padding-top: 8px; }
+/* Evidencia (UI-F-01): citas de evidence/rules/<id>.json */
+.rv-ev { background: var(--nl-surface-2); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rv-evhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rv-evv { background: var(--nl-surface-3); } .rv-evv.is-supported { background: var(--nl-primary); color: var(--nl-primary-contrast); }
+.rv-evv.is-partial { background: var(--nl-text); color: var(--nl-bg); } .rv-evv.is-corrected { background: var(--nl-accent); color: var(--nl-accent-contrast); }
+.rv-evclaim { font-size: 15px; line-height: 1.35; }
+.rv-evsrc { border-left: 3px solid var(--nl-surface-3); padding-left: 10px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rv-evref { display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; } .rv-evref a { color: var(--nl-primary); }
+.rv-evsrc blockquote { margin: 0; font-size: 13px; line-height: 1.35; color: var(--nl-text-muted); font-style: italic; overflow-wrap: anywhere; }
+.rv-evnotes { font-size: 13px; line-height: 1.35; display: flex; flex-direction: column; gap: 4px; }
