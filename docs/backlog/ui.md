@@ -5,7 +5,7 @@ Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d
 ## Bug
 - [ ] UI-B-01 · En la ventana de revisión del dictado, pulsar el propio término (no «Confirmar») lo marca como confirmado sin aplicar nada. Reproducir: dictar «Trömner positivo izquierdo» y pulsar el chip del término.
 - [ ] UI-B-02 · El buscador no encuentra «debilidad» (`ui/src/model/search.ts`). Hay que poder llegar a la fuerza por ese nombre.
-- [ ] UI-B-03 · La hoja «Comprobar antes de localizar» sigue marcando el reflejo mandibular 0/1+ como alterado (✗) porque `dtrF` en `ui/src/catalog/catalog.ts` usa normal 2+; el motor ya solo trata 3+/4+ como anormal (ALG-B-01).
+- [ ] UI-B-05 · La hoja «Comprobar antes de localizar» sigue marcando el reflejo mandibular 0/1+ como alterado (✗) porque `dtrF` en `ui/src/catalog/catalog.ts` usa normal 2+; el motor ya solo trata 3+/4+ como anormal (ALG-B-01).
 
 ## Feature
 - [ ] UI-F-01 · Página de revisión de reglas con referencias — `ui/revision.html` (`ui/src/review/ReviewApp.tsx`) ya tiene el rediseño Cota: 3 pestañas (Localización / Signos derivados / Discriminadores), mapa por niveles, familias, «Se activa si…» con caso, veredicto C/O/D, «Siguiente pendiente», «La usan» y export. Falta mostrar en el detalle de cada regla sus citas de `evidence/rules/<id>` (estado confirmada/parcial/corregida, fuente, página). Depende de ALG-F-06 para el formato.
