@@ -3,7 +3,6 @@
 Ver [README](README.md) para el formato y el flujo.
 
 ## Bug
-- [ ] ALG-B-02 · Midriasis simple dispara CRS-024 y CRS-038 a la vez — 024 se dispara con `mydriatic` y 038 solo se excluye con ptosis, parálisis del III o reflejo fotomotor alterado (`rules-coarse.ts` ~72-83). El test solo cubre la pupila perezosa y la miosis.
 
 ## Feature
 - [ ] ALG-F-01 · Hipótesis separadas en la parálisis facial central — hoy LOC-CN-009 es un solo cajón. Separar corteza facial (`ctx.{o}.precentral.face` / opérculo), corona radiada y cápsula, y tronco alto en filas distintas (P3 de MedBot).
