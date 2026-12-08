@@ -1,0 +1,15 @@
+{
+  "id": "LOC-CRS-044",
+  "claim": "Disfunción ejecutiva aislada → corteza prefrontal, con prior −0,3: otros trastornos alejados del lóbulo frontal la imitan.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 19.11, Tabla 19.12",
+      "type": "textbook",
+      "page": "921",
+      "quote": "Other disorders, some of which have lesions located remotely from the frontal lobes, may also mimic frontal lobe pathology (see Table 19.12, part III).",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "ALG-F-03 (batch-02): prior de 0 a −0,3. La fuente respalda la poca especificidad; el valor exacto es de la revisión."
+}

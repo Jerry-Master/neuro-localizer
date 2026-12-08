@@ -1,0 +1,22 @@
+{
+  "id": "LOC-CRS-071",
+  "claim": "Reflejo nauseoso disminuido aislado de un lado → IX–X ipsilaterales, con baja confianza (prior −0,6): también unión neuromuscular o músculo faríngeo.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 3, paladar y reflejo nauseoso (CN IX, X)",
+      "type": "textbook",
+      "page": "62",
+      "quote": "Palate elevation and the gag reflex are impaired in lesions involving CN IX, CN X, the neuromuscular junction, or the pharyngeal muscles.",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 12, CN IX–X",
+      "type": "textbook",
+      "page": "539",
+      "quote": "The gag reflex is mediated by sensory and motor fibers from both CN IX and X, although CN IX may be more important for the afferent limb, while CN X provides primarily the efferent limb.",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "ALG-F-03 (batch-02). La fuente respalda la poca especificidad; el valor −0,6 es la propuesta de la revisión batch-02, sin cita numérica."
+}

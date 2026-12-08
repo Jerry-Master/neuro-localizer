@@ -1,0 +1,15 @@
+{
+  "id": "LOC-CRS-021",
+  "claim": "Visión alterada de un ojo (agudeza, DPAR, defecto monocular o fondo) → ojo o nervio óptico ipsilateral. El papiledema bilateral no cuenta: es hipertensión intracraneal (LOC-CRS-069).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 3, exploración en coma (CN II)",
+      "type": "textbook",
+      "page": "76",
+      "quote": "Examine both retinas carefully with an ophthalmoscope, looking especially for papilledema, which suggests elevated intracranial pressure.",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "ALG-F-03 (batch-02): el papiledema en los dos ojos ya no dispara una lesión del nervio óptico en cada lado. El núcleo de la regla (ojo/nervio óptico ipsilateral) sigue sin cita propia en este archivo."
+}
