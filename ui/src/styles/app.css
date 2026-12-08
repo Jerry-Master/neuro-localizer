@@ -203,6 +203,7 @@ p { margin: 0; }
 .nl-rrow-head { display: flex; justify-content: space-between; align-items: center; gap: var(--nl-space-2); flex-wrap: wrap; }
 .nl-rrow-label { font-weight: var(--nl-weight-semibold); }
 .nl-rrow-q { font-weight: var(--nl-weight-medium); }
+.nl-rrow-proposal { margin: 0; font-weight: var(--nl-weight-semibold, 600); }
 .nl-rrow-actions { display: flex; gap: var(--nl-space-2); }
 .nl-rrow-discarded { flex-direction: row; justify-content: space-between; align-items: center; border: 1px solid var(--nl-border); color: var(--nl-text-muted); }
 .nl-quote { margin: var(--nl-space-1) 0 0; padding: var(--nl-space-2) var(--nl-space-3); border-left: 3px solid var(--nl-state-unconfirmed-border); background: var(--nl-surface); font-size: var(--nl-text-sm); white-space: pre-wrap; }

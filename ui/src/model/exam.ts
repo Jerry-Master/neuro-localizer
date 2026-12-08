@@ -18,7 +18,7 @@ export const method = (s: Source, confirmDefaults = false, acceptsDefault = SCHE
 
 export interface SerializeOpts {
   locale: Locale; examId?: string; createdAt?: string
-  /** «Confirmo como normales las secciones no tocadas» (final check): untouched defaults are sent as 'form'. */
+  /** Final-check checkbox «Confirmo como normales todos los valores por defecto…»: every untouched default (any section) is sent as 'form'. */
   confirmDefaults?: boolean
   /** Test hook; defaults to what the schema on disk accepts. */
   acceptsDefault?: boolean

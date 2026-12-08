@@ -81,6 +81,8 @@ export interface Section {
   shortcut?: Txt
   /** Whole section folded into "Más" by default (still visible as a section). */
   folded?: boolean
+  /** Search synonyms for the whole section (e.g. «debilidad» → motor). */
+  terms?: string[]
 }
 
 /** Object nodes whose keys are required as soon as the object exists (schema `required`). */

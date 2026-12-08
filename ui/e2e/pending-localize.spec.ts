@@ -12,6 +12,9 @@ async function leaveReviewWithoutGrading(page: import('@playwright/test').Page) 
   // Accept a unique non-grade option (e.g. facial already specified in the phrase). Never tap MRC / «Débil, sin graduar».
   // Re-query: resolving a question removes its row.
   for (let i = 0; i < 5; i++) {
+    // Single proposals (UI-B-01) have their own «Confirmar» button instead of a term chip.
+    const single = page.locator('.nl-review .nl-row-review').filter({ has: page.locator('.nl-rrow-proposal') })
+    if (await single.count()) { await single.first().getByRole('button', { name: 'Confirmar', exact: true }).tap(); continue }
     const groups = page.locator('.nl-review .nl-row-review .nl-chips')
     let tapped = false
     const n = await groups.count()

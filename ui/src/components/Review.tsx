@@ -4,7 +4,7 @@ import { allLeaves, lookupLeaf, SECTIONS } from '../catalog/catalog'
 import { useApp, useT } from '../app/ctx'
 import { leafLabel, tx } from '../model/format'
 import { describePatch } from '../model/store'
-import type { Entry } from '../model/types'
+import type { Entry, Pending } from '../model/types'
 import { LeafControl, OriginChip, ReplacedNotice } from './FieldRow'
 import { StateBadge } from './StateBadge'
 
@@ -23,6 +23,9 @@ function Original({ raw }: { raw?: string }) {
     </div>
   )
 }
+
+/** A question with a single answer is a proposal to confirm, not a choice: its term must not act as a hidden confirm button. */
+export const isSingleProposal = (p: Pending) => p.options.length === 1 && p.options[0].patch.length > 0
 
 /** "Revisar y confirmar": nothing reaches the engine until the doctor confirms it here or in the form. */
 export function ReviewBody() {
@@ -51,14 +54,25 @@ export function ReviewBody() {
               </div>
               <p className="nl-rrow-q">{tx(p.question, l)}</p>
               {p.note && <p className="nl-muted nl-small">{p.note}</p>}
-              <div className="nl-chips">
-                {p.options.map((o, i) => (
-                  <button key={i} type="button" className="nl-chip" onClick={() => { dispatch({ type: 'resolve', id: p.id, option: i }); toast(t('review.confirmedToast')) }}>
-                    {o.label ? tx(o.label, l) : o.patch.map((x) => describePatch(x, l)).join(' · ')}
-                  </button>
-                ))}
-                <button type="button" className="nl-btn nl-btn-tertiary nl-danger" onClick={() => dispatch({ type: 'dismiss', id: p.id })}><X size={16} aria-hidden="true" />{t('common.action.discard')}</button>
-              </div>
+              {isSingleProposal(p) ? (
+                <>
+                  {/* One proposal (e.g. a lexicon term): show what will be written; only «Confirmar» applies it (UI-B-01). */}
+                  <p className="nl-rrow-proposal">{p.options[0].patch.map((x) => describePatch(x, l)).join(' · ')}</p>
+                  <div className="nl-rrow-actions">
+                    <button type="button" className="nl-btn nl-btn-primary sm" onClick={() => { dispatch({ type: 'resolve', id: p.id, option: 0 }); toast(t('review.confirmedToast')) }}><Check size={16} aria-hidden="true" />{t('common.action.confirm')}</button>
+                    <button type="button" className="nl-btn nl-btn-tertiary nl-danger sm" onClick={() => dispatch({ type: 'dismiss', id: p.id })}><X size={16} aria-hidden="true" />{t('common.action.discard')}</button>
+                  </div>
+                </>
+              ) : (
+                <div className="nl-chips">
+                  {p.options.map((o, i) => (
+                    <button key={i} type="button" className="nl-chip" onClick={() => { dispatch({ type: 'resolve', id: p.id, option: i }); toast(t('review.confirmedToast')) }}>
+                      {o.label ? tx(o.label, l) : o.patch.map((x) => describePatch(x, l)).join(' · ')}
+                    </button>
+                  ))}
+                  <button type="button" className="nl-btn nl-btn-tertiary nl-danger" onClick={() => dispatch({ type: 'dismiss', id: p.id })}><X size={16} aria-hidden="true" />{t('common.action.discard')}</button>
+                </div>
+              )}
               {p.options.length === 0 && <p className="nl-hint">{t('review.chooseValue')}</p>}
               <Original raw={p.raw} />
             </div>
