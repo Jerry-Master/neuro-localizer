@@ -1,4 +1,4 @@
-import { expect, shot, test } from './fixtures'
+import { expect, lightViewer, shot, test } from './fixtures'
 import type { Page } from '@playwright/test'
 
 async function openRule(page: Page, id: string) {
@@ -13,6 +13,9 @@ async function openRule(page: Page, id: string) {
 
 test('revisión: bloque «Evidencia» con veredicto, fuente y página, o «Sin evidencia todavía»', async ({ page }) => {
   test.slow()
+  // The review page draws the whole neuraxis in 3D; on software WebGL the full meshes keep the worker's browser busy
+  // after the test and starve the next spec (CI pixel7: review-proposal timed out on «Dictar»). Same light mode as v3.spec.
+  await lightViewer(page)
   await page.goto('./revision.html', { waitUntil: 'networkidle' })
   let ev = await openRule(page, 'LOC-BS-031')
   await expect(ev.locator('.rv-evv')).toHaveText('Confirmada')
