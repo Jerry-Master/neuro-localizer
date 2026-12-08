@@ -71,6 +71,10 @@ export const COARSE_RULES: LocRule[] = [
     level: "visual_pathway", sublevel: "chiasm", lesionSide: "midline", prior: 0, atlas: "cn.2.m.chiasm", label: ["quiasma óptico", "optic chiasm"] }),
   C({ id: "LOC-CRS-024", side: true, items: [{ g: "/cranial_nerves/pupils/size/{S}", v: ["mydriatic"] }, { g: "/cranial_nerves/pupils/light_reaction/{S}", v: ["sluggish", "nonreactive"] },
     { g: "/cranial_nerves/pupils/accommodation/{S}" }, { g: "/cranial_nerves/eom/cn3_palsy/{S}" }, { g: "/cranial_nerves/eyelids/ptosis/{S}", v: ["complete"] }],
+    // ALG-B-02: a dilated pupil alone (normal light reaction, no lid/EOM signs) is isolated anisocoria (CRS-038), not CN III.
+    when: { any: [abn([{ g: "/cranial_nerves/pupils/light_reaction/{S}", v: ["sluggish", "nonreactive"] }, { g: "/cranial_nerves/pupils/accommodation/{S}" },
+      { g: "/cranial_nerves/eom/cn3_palsy/{S}" }, { g: "/cranial_nerves/eyelids/ptosis/{S}", v: ["complete"] }]),
+      { all: [abn([{ g: "/cranial_nerves/pupils/size/{S}", v: ["mydriatic"] }]), abn([{ g: "/cranial_nerves/eyelids/ptosis/{S}" }])] }] },
     explains: ["/cranial_nerves/pupils/*/{S}", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/eom/cn3_palsy/{S}"],
     fam: ["pupila dilatada o arreactiva, o III par", "dilated or unreactive pupil, or CN III"], level: "cranial_nerve", lesionSide: "ipsi", prior: -0.3, atlas: "cn.3.{s}.nerve",
     label: ["III par {s_lado} (núcleo, fascículo o nervio; con pupila afectada, valorar compresión de forma urgente)", "{s} CN III (nucleus, fascicle or nerve; with pupil involvement consider compression urgently)"] }),

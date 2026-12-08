@@ -48,13 +48,19 @@ test("CRS-065/066: dysarthria and brisk jaw jerk get their own non-lateralizing 
   assert.ok(!has(fired([s("/speech/apraxia_of_speech", "present", "speech")]), "LOC-CRS-065"));
   assert.ok(has(fired([s("/reflexes/jaw_jerk", "3+", "reflex")]), "LOC-CRS-066"));
 });
-test("CRS-024/037/038/039: pupil and eyelid findings are split by what they can mean", () => {
+test("CRS-024/037/038/039 (ALG-B-02: plain mydriasis -> 038 only): pupil and eyelid findings are split by what they can mean", () => {
   const horner = fired([s("/cranial_nerves/pupils/size/R", "miotic", "cranial"), s("/cranial_nerves/eyelids/ptosis/R", "partial", "cranial")]);
   assert.ok(horner.has("LOC-CRS-037:R") && !has(horner, "LOC-CRS-024") && !has(horner, "LOC-CRS-039"));
   const sluggish = fired([s("/cranial_nerves/pupils/light_reaction/R", "sluggish", "cranial")]);
   assert.ok(sluggish.has("LOC-CRS-024:R") && !has(sluggish, "LOC-CRS-038"));
   const miosis = fired([s("/cranial_nerves/pupils/size/R", "miotic", "cranial")]);
   assert.ok(has(miosis, "LOC-CRS-038") && !has(miosis, "LOC-CRS-024"));
+  const mydriasis = fired([s("/cranial_nerves/pupils/size/R", "mydriatic", "cranial")]);
+  assert.ok(has(mydriasis, "LOC-CRS-038") && !has(mydriasis, "LOC-CRS-024"));
+  const blown = fired([s("/cranial_nerves/pupils/size/R", "mydriatic", "cranial"), s("/cranial_nerves/pupils/light_reaction/R", "nonreactive", "cranial")]);
+  assert.ok(blown.has("LOC-CRS-024:R") && !has(blown, "LOC-CRS-038"));
+  const partial3 = fired([s("/cranial_nerves/pupils/size/R", "mydriatic", "cranial"), s("/cranial_nerves/eyelids/ptosis/R", "partial", "cranial")]);
+  assert.ok(partial3.has("LOC-CRS-024:R") && !has(partial3, "LOC-CRS-038"));
   const ptosis = fired([s("/cranial_nerves/eyelids/ptosis/R", "partial", "cranial")]);
   assert.ok(ptosis.has("LOC-CRS-039:R") && !has(ptosis, "LOC-CRS-024"));
 });
