@@ -58,3 +58,14 @@ test("CRS-024/037/038/039: pupil and eyelid findings are split by what they can 
   const ptosis = fired([s("/cranial_nerves/eyelids/ptosis/R", "partial", "cranial")]);
   assert.ok(ptosis.has("LOC-CRS-039:R") && !has(ptosis, "LOC-CRS-024"));
 });
+test("ALG-B-01: jaw jerk 0/1+/2+ is normal (not an unexplained finding); 3+ is abnormal and explained by CRS-066; DTR 1+ stays abnormal", async () => {
+  const { normalize } = await import("../src/normalize.ts");
+  const ab = (ptr: string, v: string) => normalize(exam("j", [s(ptr, v, "reflex")])).abnormal.some((f) => f.pointer === ptr);
+  for (const v of ["0", "1+", "2+"]) assert.equal(ab("/reflexes/jaw_jerk", v), false, `jaw ${v}`);
+  for (const v of ["3+", "4+"]) assert.equal(ab("/reflexes/jaw_jerk", v), true, `jaw ${v}`);
+  for (const v of ["0", "1+"]) assert.ok(!has(fired([s("/reflexes/jaw_jerk", v, "reflex")]), "LOC-CRS-066"));
+  assert.ok(has(fired([s("/reflexes/jaw_jerk", "3+", "reflex")]), "LOC-CRS-066"));
+  assert.equal(ab("/reflexes/deep_tendon/biceps/R", "1+"), true);
+  assert.equal(ab("/reflexes/deep_tendon/biceps/R", "0"), true);
+  for (const v of ["0", "1+"]) assert.equal(localize(exam("j", [s("/reflexes/jaw_jerk", v, "reflex")])).status, localize(exam("j", [])).status);
+});

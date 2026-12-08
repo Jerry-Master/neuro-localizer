@@ -76,7 +76,9 @@ const leafAbnormal = (p: string, v: unknown): boolean => {
   const last = keys[keys.length - 1];
   const field = last === "L" || last === "R" ? keys[keys.length - 2] : last;
   if (p.startsWith("/motor/groups/") || p.startsWith("/cranial_nerves/XI/")) return isWeak(mrc(v));
-  if (p.startsWith("/reflexes/deep_tendon/") || p === "/reflexes/jaw_jerk") return v !== "2+";
+  if (p.startsWith("/reflexes/deep_tendon/")) return v !== "2+";
+  // Jaw jerk: minimal or absent in normal people (Blumenfeld 3e KCC 12.4, p. 520), so only brisk (3+/4+) is abnormal.
+  if (p === "/reflexes/jaw_jerk") return v === "3+" || v === "4+";
   if (p.startsWith("/reflexes/superficial/")) return v !== "present";
   if (p.startsWith("/motor/ashworth/")) return v !== "0";
   if (p === "/mental_status/gcs") return Number(v) < 15;
