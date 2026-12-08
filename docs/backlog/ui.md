@@ -17,6 +17,7 @@ Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d
 - [ ] UI-F-06 · VII con nombre clínico: signo de Bell, lagoftalmos, sincinesias, House-Brackmann, VII bilateral e hipomimia.
 - [ ] UI-F-07 · Pupilas y pares craneales: pupila tónica, Argyll-Robertson, parosmia, desaturación de color, fuerza lingual, palilalia.
 - [ ] UI-F-08 · Marcha y sistema autonómico: Trendelenburg, congelación de la marcha (freezing) y una sección autonómica.
+- [ ] UI-F-13 · El dictado no reconoce el Rinne: «hipoacusia derecha, Rinne negativo derecho» solo rellena la audición (y como `absent`). Hace falta para que la regla LOC-CRS-070 (hipoacusia de conducción) se pueda alcanzar dictando; hoy solo desde el formulario (VIII · Rinne).
 - [ ] UI-F-09 · Sensibilidad: patrones sensitivos visibles sin abrir «Más», hemicara y Sölder.
 - [ ] UI-F-10 · Revisión de la navegación desde el punto de vista del usuario: recorrer la app con 6 tareas clínicas, en escritorio y móvil, contando clics (antiguo «PR G»).
 - [ ] UI-F-11 · Comprobar que el texto del chequeo final («secciones no tocadas») dice lo que hace, que es confirmar todos los valores por defecto (`FinalCheck.tsx`).
