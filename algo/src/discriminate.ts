@@ -20,6 +20,7 @@ export const DISC_MAX = 3;            // suggestions returned
 export const DISC_CANDIDATES = 12;    // findings re-scored (cost bound: 2 outcomes × ≤3 hypotheses each)
 export const DISC_MIN_GAIN = 0.1;     // bits
 export const DISC_COMPETE = 3;        // competing hypotheses considered
+export const DISC_REACH = 2 * DISC_COMPETE; // coarse near-misses checked for compatibility (ALG-B-02)
 
 const condPointers = (c: Cond, out: string[]) => {
   if ("all" in c) c.all.forEach((x) => condPointers(x, out));
@@ -111,6 +112,8 @@ export interface DiscInput {
   hypLabel: (h: Fired["h"]) => string;
   /** score function for the exam plus `p = v` (signs re-derived); returns −∞ when the rule no longer fires */
   rescore: (p: string, v: unknown) => (h: Fired["h"]) => number;
+  /** score function for a fresh exam holding only the findings `[p, v]` (signs derived); −∞ when the rule does not fire */
+  scoreOnly: (set: [string, unknown][]) => (h: Fired["h"]) => number;
 }
 
 export const setPtr = (o: any, ptr: string, v: unknown) => {
@@ -121,8 +124,27 @@ export const setPtr = (o: any, ptr: string, v: unknown) => {
 const uniq = <X>(xs: X[]): X[] => [...new Set(xs)];
 const r2 = (x: number) => Math.round(x * 100) / 100;
 
+/** ALG-B-02: is the finding `p = v` compatible with this rule binding? It is when the rule fires on a fresh exam holding
+ *  only that finding plus every finding the rule is triggered by or explains set abnormal (those it excludes, under «not»
+ *  or in its contradictions, left out). Exam-independent, so cached for the process: one derivation per (rule, side, p, v). */
+const COMPAT = new Map<string, boolean>();
+function compatible(d: { rule: LocRule; tpl: HypTemplate; S?: Side; order: number }, p: string, v: unknown, scoreOnly: DiscInput["scoreOnly"]): boolean {
+  const k = `${d.rule.id}|${d.S ?? ""}|${p}|${JSON.stringify(v)}`;
+  let ok = COMPAT.get(k);
+  if (ok === undefined) {
+    const sub = (gs: string[]) => gs.filter((g) => !g.includes("{ROOT_MUSCLES}") && !g.endsWith("/**")).map((g) => globRe(d.S ? g.replaceAll("{S}", d.S).replaceAll("{O}", opp(d.S)) : g));
+    const trig: string[] = [], neg: string[] = [];
+    const negs = (c: Cond): void => { if ("all" in c) c.all.forEach(negs); else if ("any" in c) c.any.forEach(negs); else if ("atLeast" in c) c.of.forEach(negs); else if ("not" in c) condPointers(c.not, neg); };
+    condPointers(d.rule.when, trig); negs(d.rule.when); for (const c of d.tpl.contradicts) condPointers(c.when, neg);
+    const res = sub([...trig, ...d.tpl.explains]), no = sub(neg);
+    const set: [string, unknown][] = [[p, v], ...LEAVES.filter((x) => x.p !== p && res.some((re) => re.test(x.p)) && !no.some((re) => re.test(x.p))).map((x): [string, unknown] => [x.p, x.a[0]])];
+    COMPAT.set(k, (ok = Number.isFinite(scoreOnly(set)(d))));
+  }
+  return ok;
+}
+
 export function discriminate(i: DiscInput): any[] {
-  const { kept, nSpecific, status, multifocal, approxTop, abnormal, exam, already, locale, sw, key, temp, subSide, matches, hypLabel, rescore } = i;
+  const { kept, nSpecific, status, multifocal, approxTop, abnormal, exam, already, locale, sw, key, temp, subSide, matches, hypLabel, rescore, scoreOnly } = i;
   const out: any[] = [];
   const ids = kept.map((k, i) => ({ ...k, id: `h${i + 1}` }));
   const comp = ids.filter((k) => !k.coarse && k.h.rule.id !== CATCH_ALL).slice(0, DISC_COMPETE);
@@ -137,17 +159,27 @@ export function discriminate(i: DiscInput): any[] {
     else if (nSpecific) diff = comp.map((k) => ({ rule: k.h.rule, tpl: k.h.tpl, S: boundOf(k.h), id: k.id }));
     else {
       const ab = abnormal;
-      const near: { rule: LocRule; tpl: HypTemplate; S?: Side; n: number; order: number }[] = [];
+      const near: { rule: LocRule; tpl: HypTemplate; S?: Side; n: number; order: number; hit: string[] }[] = [];
       LOCALIZE.forEach((rule, order) => {
         if (rule.coarse) return;
         for (const S of (rule.forEach === "side" ? [...SIDES] : [undefined]) as (Side | undefined)[]) {
-          const globs = rule.hyp.explains.filter((g) => !g.includes("{ROOT_MUSCLES}") && g !== "/**").map((g) => subSide(g, S));
-          const n = ab.filter((p) => matches(globs, p)).length;
-          if (n) near.push({ rule, tpl: rule.hyp, S, n, order });
+          const raw = rule.hyp.explains.filter((g) => !g.includes("{ROOT_MUSCLES}") && g !== "/**");
+          // ALG-B-02: a side-free glob («/cranial_nerves/pupils/**») must not tie a finding on one side to this rule bound to the other
+          const sided = raw.filter((g) => /\{[SO]\}/.test(g)).map((g) => subSide(g, S));
+          const free = raw.filter((g) => !/\{[SO]\}/.test(g));
+          const other = (p: string) => S !== undefined && /\/(L|R)$/.test(p) && !p.endsWith("/" + S);
+          const hit = ab.filter((p) => matches(sided, p) || (!other(p) && matches(free, p)));
+          if (hit.length) near.push({ rule, tpl: rule.hyp, S, n: hit.length, order, hit });
         }
       });
       near.sort((x, y) => y.n - x.n || y.tpl.prior - x.tpl.prior || x.order - y.order || (x.S ?? "").localeCompare(y.S ?? ""));
-      diff = near.slice(0, DISC_COMPETE);
+      // ALG-B-02: matching by pointer alone let a VALUE that rules the rule out count (mydriasis → Horner, which needs miosis):
+      // a near-miss is kept only if each finding it matched is compatible with it (lazy, cached across calls).
+      diff = [];
+      for (const d of near.slice(0, DISC_REACH)) {
+        if (diff.length >= DISC_COMPETE) break;
+        if (d.hit.every((p) => compatible(d, p, get(exam, p), scoreOnly))) diff.push(d);
+      }
     }
     const clues = diff.map((d) => clueGlobs(d.rule, d.tpl, d.S)).map((m) => [...m].map(([g, w]) => ({ re: globRe(g), w })));
     const refs = (p: string) => diff.map((d, i) => ({ d, w: clues[i].reduce((a, c) => Math.max(a, c.re.test(p) ? c.w : 0), 0) })).filter((x) => x.w > 0);
