@@ -594,6 +594,7 @@ const toneLabels: Record<string, Txt> = {
 const motor: Section = {
   id: 'motor', title: t('Fuerza y tono (motor)', 'Strength and tone (motor)'),
   shortcut: t('Fuerza 5 en todos los grupos visibles', 'Strength 5 in all visible groups'),
+  terms: ['debilidad', 'paresia', 'plejia', 'flojera', 'balance muscular', 'weakness', 'paresis'],
   groups: [
     { id: 'motor.upper', title: t('Miembros superiores (MRC)', 'Upper limbs (MRC)'), fields: MUSCLES.filter((m) => UPPER_DEFAULT.includes(m.id)).map((m) => mrcF(`/motor/groups/${m.id}/{S}`, m.label)) },
     { id: 'motor.lower', title: t('Miembros inferiores (MRC)', 'Lower limbs (MRC)'), fields: MUSCLES.filter((m) => LOWER_DEFAULT.includes(m.id)).map((m) => mrcF(`/motor/groups/${m.id}/{S}`, m.label)) },

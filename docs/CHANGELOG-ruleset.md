@@ -21,7 +21,7 @@ ALG-F-03: sugerencias de la revisión batch-02 sobre las reglas de reserva (`LOC
   - `LOC-CRS-033` exige paladar débil; el reflejo nauseoso solo pasa a CRS-071 (`evidence/rules/LOC-CRS-033.json`).
   - `LOC-CRS-050` excluida si hay debilidad < 4/5 en el mismo lado (como DRV-CRB-001) (Blumenfeld cap. 3 p. 70; `evidence/rules/LOC-CRS-050.json`).
   - `LOC-CRS-044` prior 0 → −0,3 (la disfunción ejecutiva la imitan lesiones alejadas del lóbulo frontal; Blumenfeld KCC 19.11, Tabla 19.12, p. 921; `evidence/rules/LOC-CRS-044.json`).
-- **Sin aplicar**: «liberación frontal −1» (redacción original perdida; no está claro si es el prior de CRS-042 o una regla aparte) → ALG-F-08 en el backlog.
+- **Sin aplicar**: «liberación frontal −1» (redacción original perdida; no está claro si es el prior de CRS-042 o una regla aparte) → ALG-F-12 en el backlog.
 - Tests: `algo/test/coarse.test.ts` (5 tests ALG-F-03).
 
 ## 0.10.1 — 2026-12-08

@@ -46,6 +46,15 @@ describe('f3 · buscador', () => {
   it('un grupo se encuentra por su título', () => {
     expect(search('Pupilas y párpados').some((h) => h.kind === 'group')).toBe(true)
   })
+  it('UI-B-02: «debilidad» y variantes llevan a la sección de fuerza', () => {
+    for (const q of ['debilidad', 'Debilidad', 'debil', 'débil', 'weakness']) {
+      const motor = search(q).find((h) => h.kind === 'section' && h.section.id === 'motor')
+      expect(motor, q).toBeDefined()
+    }
+    expect(search('debilidad')[0]).toMatchObject({ kind: 'section', section: { id: 'motor' } })
+    // «paresia» ya llegaba a los músculos (lista de abreviaturas): se mantiene.
+    expect(search('paresia')[0]).toMatchObject({ kind: 'item', section: { id: 'motor' } })
+  })
 })
 
 describe('f3 · «frente normal» = facial central', () => {
