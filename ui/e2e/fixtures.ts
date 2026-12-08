@@ -3,8 +3,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const QA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../docs/screenshots-qa')
-/** Step screenshots (one folder per project). Override with E2E_SHOTS_DIR; also mirrored to docs/screenshots-qa/steps/. */
+const QA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../build/shots')
+/** Step screenshots (one folder per project). Override with E2E_SHOTS_DIR; also mirrored to e2e/build/shots/steps/. */
 const SHOTS_DIRS = [process.env.E2E_SHOTS_DIR ?? path.join(QA_DIR, 'steps'), ...(process.env.E2E_SHOTS_DIR ? [path.join(QA_DIR, 'steps')] : [])]
 
 /** true while the running test's project emulates a touch screen (phones). Desktop projects use the mouse. */
@@ -20,7 +20,7 @@ export type Collected = { errors: string[] }
  * `test` with two auto fixtures:
  *  - `collected`: every console error, uncaught exception, failed request and HTTP >= 400 of the page. Each test fails at
  *    the end if any occurred, so no journey can silently break something else.
- *  - on failure, a full-page + viewport screenshot goes to docs/screenshots-qa/FAIL__<project>__<test>.png
+ *  - on failure, a full-page + viewport screenshot goes to e2e/build/shots/FAIL__<project>__<test>.png
  *  A confirm() dialog (e.g. «Sustituir lo marcado?») is accepted like a user would.
  */
 export const test = base.extend<{ collected: Collected }>({

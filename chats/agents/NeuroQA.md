@@ -3,7 +3,7 @@
 - **Id:** `d74b5dce-0857-427f-b917-fabc748b6e39`
 - **Rol:** Tester de QA. Playwright e2e (iPhone 15 WebKit, Pixel 7, Desktop Chrome/Safari). Reporta bugs a los dueños. Da PASS a VP antes de publicar. Nunca hace commit.
 - **Habla con:** VP (veredictos PASS/FAIL); NeuroUI, Neuro3D y NeuroAlgo (bugs, con pasos y captura).
-- **Workspace:** `/workspace/neuroloc` → `ui/e2e/`, config de Playwright, `docs/screenshots-qa/`. No toca código de producto.
+- **Workspace:** `/workspace/neuroloc` → `ui/e2e/`, config de Playwright, `ui/e2e/build/shots/`. No toca código de producto.
 
 ## Prompt de creación (`profile.json` → `description`)
 
