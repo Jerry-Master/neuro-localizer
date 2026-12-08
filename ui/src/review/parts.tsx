@@ -1,6 +1,29 @@
 import { Check, X } from 'lucide-react'
 import type { Stats, Verdict } from './model'
 import { MAP_CHIPS, MAP_PINS, reviewed } from './model'
+import { EVIDENCE_ES, shortQuote } from './evidence'
+import type { RuleCitations } from '../../../algo/src/evidence.ts'
+
+/** «Evidencia»: verdict of the clinical check, claim, cited sources (evidence/rules/<id>.json) and notes. */
+export function Evidence({ c }: { c?: RuleCitations }) {
+  return (
+    <section className="rv-ev" aria-label="Evidencia">
+      <div className="rv-evhead"><span className="rv-lbl rv-ink">Evidencia</span>
+        {c ? <span className={`rv-chip rv-evv is-${c.verdict}`}>{EVIDENCE_ES[c.verdict]}</span> : <span className="rv-chip rv-evv is-none">Sin evidencia todavía</span>}</div>
+      {c ? <>
+        <p className="rv-evclaim">{c.claim}</p>
+        {c.sources.map((s, i) => (
+          <div key={i} className="rv-evsrc">
+            <div className="rv-evref">{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.ref}</a> : <span>{s.ref}</span>}{s.page && <span className="rv-mono rv-mu">p. {s.page}</span>}</div>
+            {s.quote && <blockquote>«{shortQuote(s.quote)}»</blockquote>}
+          </div>
+        ))}
+        {!c.sources.length && <p className="rv-mu rv-small">Ninguna fuente citada.</p>}
+        {c.notes && <p className="rv-evnotes"><span className="rv-lbl">Notas</span>{c.notes}</p>}
+      </> : <p className="rv-mu rv-small">Esta regla aún no tiene fichero en evidence/rules/.</p>}
+    </section>
+  )
+}
 
 export function SegBar({ s, h = 8 }: { s: Stats; h?: number }) {
   const rest = Math.max(s.total - s.n - s.a - s.q, 0)
