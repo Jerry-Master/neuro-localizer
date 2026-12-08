@@ -17,6 +17,7 @@ Ver [README](README.md) para el formato y el flujo.
 ## Refactor
 - [ ] ALG-R-01 · Probabilidad del marco sin término nulo — `ladder(lh, locale, 0)` en `engine.ts` (~445) quita el nulo y lo compensa con un tope (`RANK_RULE.maxConfidence`). Revisar si debe competir con el nulo.
 - [ ] ALG-R-02 · `nullKey 2` con reglas patognomónicas de un solo hallazgo — comprobar que el nulo no las aplana (`algo/src/calibration.ts`).
+- [ ] ALG-R-03 · Revisar reglas que no aportan: LOC-CRS-099 (comodín «hallazgo aislado», prior −3, `algo/src/rules-coarse.ts:188`) y otras gruesas parecidas que solo dicen «no localiza». Decidir si se quitan de la página de revisión, se fusionan o se eliminan, sin romper los usos del comodín en `engine.ts`, `next.ts` y `discriminate.ts`. Visto al probar UI-F-01.
 
 ## Bloqueado: validación clínica
 - [ ] ALG-C-01 · Empate entre CRS-067 y CRS-068 (desviación lingual sin atrofia): las dos con prior −0,5 y el mismo disparador.
