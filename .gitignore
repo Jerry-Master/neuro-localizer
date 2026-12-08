@@ -50,3 +50,7 @@ ui/e2e/local.config.ts
 # Temporales: capturas de comprobación y salidas de agentes (nunca al repo)
 Claude outputs/
 *.fig
+
+# Capturas temporales (antiguas rutas; las nuevas viven en ui/e2e/build/, ya ignorado)
+docs/screenshots-qa/
+docs/screenshots-ui/
