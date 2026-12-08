@@ -33,6 +33,8 @@ const LMN_ITEMS: Item[] = [{ g: "/motor/groups/*/{S}" }, { g: "/reflexes/deep_te
   { g: "/gait/heel_walk/{S}" }, { g: "/gait/toe_walk/{S}" }];
 const CST: HL[] = [{ atlas_id: "wm.{s}.internal_capsule_posterior_limb", role: "pathway", order: 1 }, { atlas_id: "bs.pons.{s}.corticospinal_tract", role: "pathway", order: 2 },
   { atlas_id: "bs.medulla.{s}.corticospinal_tract", role: "pathway", order: 3 }];
+const WEAK_LT4 = ["0", "1", "2", "2+", "3-", "3", "3+"];
+const PAPILL = (s: "L" | "R"): Cond => ({ val: `/cranial_nerves/II/fundus/${s}`, in: ["papilledema"] });
 const cn = (id: string, n: string, items: Item[], es: string, en: string): LocRule => C({ id, side: true, items, fam: [es, en], level: "cranial_nerve", lesionSide: "ipsi", prior: -0.3,
   atlas: `cn.${n}.{s}.nerve`, label: [`nervio ${es} {s_lado} o su núcleo en el tronco`, `{s} ${en} nerve or its brainstem nucleus`] });
 
@@ -63,7 +65,13 @@ export const COARSE_RULES: LocRule[] = [
     label: ["bulbo o tracto olfatorio {s_lado} (fosa craneal anterior) o causa nasal", "{s} olfactory bulb or tract (anterior fossa) or nasal cause"] }),
   C({ id: "LOC-CRS-021", side: true, items: [{ g: "/cranial_nerves/II/acuity/{S}" }, { g: "/cranial_nerves/II/acuity_measured/{S}" }, { g: "/cranial_nerves/II/fundus/{S}" },
     { g: "/cranial_nerves/II/rapd", v: ["{S}"] }, { g: "/cranial_nerves/II/visual_fields", obj: { eye: "{S}" } }], fam: ["visión de un ojo", "monocular vision"],
+    // ALG-F-03: bilateral papilledema is raised intracranial pressure (CRS-069), not an optic-nerve lesion of each eye.
+    when: { any: [abn([{ g: "/cranial_nerves/II/acuity/{S}" }, { g: "/cranial_nerves/II/acuity_measured/{S}" }, { g: "/cranial_nerves/II/rapd", v: ["{S}"] }, { g: "/cranial_nerves/II/visual_fields", obj: { eye: "{S}" } }]),
+      { all: [abn([{ g: "/cranial_nerves/II/fundus/{S}" }]), { not: { all: [PAPILL("L"), PAPILL("R")] } }] }] },
     level: "cranial_nerve", sublevel: "optic_nerve", lesionSide: "ipsi", prior: -0.3, atlas: "cn.2.{s}.nerve", label: ["ojo o nervio óptico {s_lado}", "{s} eye or optic nerve"] }),
+  C({ id: "LOC-CRS-069", side: false, items: [{ g: "/cranial_nerves/II/fundus/*", v: ["papilledema"] }], when: { all: [PAPILL("L"), PAPILL("R")] },
+    explains: ["/cranial_nerves/II/fundus/*"], fam: ["papiledema bilateral", "bilateral papilledema"], level: "undetermined", lesionSide: "bilateral", prior: -0.3, pattern: "diffuse",
+    label: ["hipertensión intracraneal (papiledema bilateral: no localiza una lesión del nervio óptico; valoración urgente)", "raised intracranial pressure (bilateral papilledema: not an optic nerve lesion; urgent assessment)"] }),
   C({ id: "LOC-CRS-022", side: true, items: [{ g: "/cranial_nerves/II/visual_fields", obj: { hemifield: "{S}" } }], fam: ["defecto homónimo del campo visual", "homonymous field defect"],
     level: "visual_pathway", sublevel: "retrochiasmal", lesionSide: "contra", prior: 0, atlas: "wm.{s}.optic_radiation",
     label: ["vía visual retroquiasmática {s_f}", "{s} retrochiasmal visual pathway"] }),
@@ -138,8 +146,20 @@ export const COARSE_RULES: LocRule[] = [
     level: "cranial_nerve", lesionSide: "ipsi", prior: -0.8, atlas: "cn.7.{s}.nerve",
     contradicts: [{ when: { all: [{ val: "/cranial_nerves/VII/forehead/{S}", in: ["normal"] }, { val: "/cranial_nerves/VII/eye_closure/{S}", in: ["normal"] }] }, kind: "incompatible" }],
     label: ["nervio facial (VII) {s_lado} (parálisis periférica parcial o incipiente: poco probable si la frente y el cierre ocular son normales)", "{s} facial nerve (VII) (partial or incipient peripheral palsy: unlikely if forehead and eye closure are normal)"] }),
-  cn("LOC-CRS-032", "8", [{ g: "/cranial_nerves/VIII/*/{S}" }], "vestibulococlear (VIII) u oído", "vestibulocochlear (VIII) or ear"),
-  cn("LOC-CRS-033", "10", [{ g: "/cranial_nerves/IX_X/*/{S}" }], "glosofaríngeo/vago (IX–X)", "glossopharyngeal/vagus (IX–X)"),
+  // ALG-F-03: a negative Rinne (bone > air) is conductive loss → external/middle ear (CRS-070), not CN VIII; hearing loss with a
+  // negative Rinne on that side no longer fires CRS-032 (a vestibular sign still does).
+  { ...cn("LOC-CRS-032", "8", [{ g: "/cranial_nerves/VIII/*/{S}" }], "vestibulococlear (VIII) u oído", "vestibulocochlear (VIII) or ear"),
+    when: { any: [abn([{ g: "/cranial_nerves/VIII/*/{S}" }], ["/cranial_nerves/VIII/hearing/{S}", "/cranial_nerves/VIII/rinne/{S}"]),
+      { all: [abn([{ g: "/cranial_nerves/VIII/hearing/{S}" }]), { not: { val: "/cranial_nerves/VIII/rinne/{S}", in: ["negative"] } }] }] } },
+  C({ id: "LOC-CRS-070", side: true, items: [{ g: "/cranial_nerves/VIII/rinne/{S}", v: ["negative"] }], explains: ["/cranial_nerves/VIII/rinne/{S}", "/cranial_nerves/VIII/hearing/{S}"],
+    fam: ["Rinne negativo", "negative Rinne"], level: "undetermined", lesionSide: "ipsi", prior: -0.3,
+    label: ["oído externo o medio {s_lado} (hipoacusia de conducción: no es una lesión del nervio VIII)", "{s} external or middle ear (conductive hearing loss: not a CN VIII lesion)"] }),
+  // ALG-F-03: a reduced gag reflex alone is weak evidence (CN IX, X, NMJ or pharyngeal muscle) → CRS-071 at −0.6; palate weakness keeps CRS-033.
+  { ...cn("LOC-CRS-033", "10", [{ g: "/cranial_nerves/IX_X/*/{S}" }], "glosofaríngeo/vago (IX–X)", "glossopharyngeal/vagus (IX–X)"),
+    when: abn([{ g: "/cranial_nerves/IX_X/*/{S}" }], ["/cranial_nerves/IX_X/gag/{S}"]) },
+  C({ id: "LOC-CRS-071", side: true, items: [{ g: "/cranial_nerves/IX_X/gag/{S}" }], when: { all: [abn([{ g: "/cranial_nerves/IX_X/gag/{S}" }]), { not: abn([{ g: "/cranial_nerves/IX_X/*/{S}" }], ["/cranial_nerves/IX_X/gag/{S}"]) }] },
+    fam: ["reflejo nauseoso disminuido aislado", "isolated reduced gag reflex"], level: "cranial_nerve", lesionSide: "ipsi", prior: -0.6, atlas: "cn.10.{s}.nerve",
+    label: ["nervios glosofaríngeo/vago (IX–X) {s_lado} (reflejo nauseoso aislado: poco específico; también unión neuromuscular o músculo faríngeo)", "{s} glossopharyngeal/vagus nerves (IX–X) (isolated gag reflex: non-specific; also neuromuscular junction or pharyngeal muscle)"] }),
   C({ id: "LOC-CRS-034", side: true, items: [{ g: "/cranial_nerves/XI/*/{S}" }], fam: ["accesorio (XI)", "accessory (XI)"], level: "cranial_nerve", lesionSide: "ipsi", prior: -0.3, atlas: "cn.11.{s}.nerve",
     label: ["nervio accesorio (XI) {s_lado} o su núcleo en la médula cervical alta (C1–C5)", "{s} accessory nerve (XI) or its nucleus in the upper cervical cord (C1–C5)"] }),
   C({ id: "LOC-CRS-067", side: true, items: [{ g: "/cranial_nerves/XII/deviation", v: ["{S}"] }],
@@ -166,7 +186,7 @@ export const COARSE_RULES: LocRule[] = [
     level: "cortex", sublevel: "medial_temporal", lesionSide: "bilateral", prior: -0.3, atlas: "sub.l.hippocampus", hl: [{ atlas_id: "sub.l.hippocampus", role: "lesion" }, { atlas_id: "sub.r.hippocampus", role: "lesion" }, { atlas_id: "sub.l.thalamus", role: "lesion" }, { atlas_id: "sub.r.thalamus", role: "lesion" }],
     label: ["lóbulo temporal medial o circuito de Papez (hipocampo, tálamo)", "medial temporal lobe or Papez circuit (hippocampus, thalamus)"] }),
   C({ id: "LOC-CRS-044", side: false, items: [{ g: "/mental_status/executive/overall" }], fam: ["funciones ejecutivas", "executive functions"],
-    level: "cortex", sublevel: "prefrontal", lesionSide: "bilateral", prior: 0, atlas: "ctx.l.rostralmiddlefrontal", hl: [{ atlas_id: "ctx.l.rostralmiddlefrontal", role: "lesion" }, { atlas_id: "ctx.r.rostralmiddlefrontal", role: "lesion" }, { atlas_id: "ctx.l.lateralorbitofrontal", role: "lesion" }, { atlas_id: "ctx.r.lateralorbitofrontal", role: "lesion" }],
+    level: "cortex", sublevel: "prefrontal", lesionSide: "bilateral", prior: -0.3, atlas: "ctx.l.rostralmiddlefrontal", hl: [{ atlas_id: "ctx.l.rostralmiddlefrontal", role: "lesion" }, { atlas_id: "ctx.r.rostralmiddlefrontal", role: "lesion" }, { atlas_id: "ctx.l.lateralorbitofrontal", role: "lesion" }, { atlas_id: "ctx.r.lateralorbitofrontal", role: "lesion" }],
     label: ["corteza prefrontal (dorsolateral u orbitofrontal)", "prefrontal cortex (dorsolateral or orbitofrontal)"] }),
   C({ id: "LOC-CRS-045", side: false, items: [{ g: "/mental_status/executive/abulia" }], explains: ["/mental_status/executive/abulia", "/mental_status/executive/overall"], fam: ["abulia o apatía", "abulia or apathy"],
     level: "cortex", sublevel: "medial_frontal", lesionSide: "bilateral", prior: 0, atlas: "ctx.l.superiorfrontal", hl: [{ atlas_id: "ctx.l.superiorfrontal", role: "lesion" }, { atlas_id: "ctx.r.superiorfrontal", role: "lesion" }, { atlas_id: "ctx.l.caudalanteriorcingulate", role: "lesion" }, { atlas_id: "ctx.r.caudalanteriorcingulate", role: "lesion" }],
@@ -184,7 +204,8 @@ export const COARSE_RULES: LocRule[] = [
     label: ["unión neuromuscular (debilidad fatigable: miastenia o Lambert-Eaton)", "neuromuscular junction (fatigable weakness: myasthenia or Lambert-Eaton)"] }),
   C({ id: "LOC-CRS-053", side: false, items: [{ g: "/meningeal/*" }], fam: ["signos meníngeos", "meningeal signs"], level: "undetermined", lesionSide: "bilateral", prior: -0.8, pattern: "diffuse",
     label: ["meninges (irritación meníngea; no es una lesión focal; valoración urgente)", "meninges (meningeal irritation; not a focal lesion; urgent assessment)"] }),
-  C({ id: "LOC-CRS-050", side: true, items: [{ g: "/coordination/*/{S}" }], fam: ["coordinación", "coordination"], level: "cerebellum", lesionSide: "ipsi", prior: 0,
+  // ALG-F-03: incoordination in a limb that is weak (MRC < 4) on the same side cannot be read as cerebellar.
+  C({ id: "LOC-CRS-050", side: true, items: [{ g: "/coordination/*/{S}" }], when: { all: [abn([{ g: "/coordination/*/{S}" }]), { not: abn([{ g: "/motor/groups/*/{S}", v: WEAK_LT4 }]) }] }, fam: ["coordinación", "coordination"], level: "cerebellum", lesionSide: "ipsi", prior: 0,
     atlas: "cb.{s}.hemisphere", label: ["hemisferio cerebeloso {s_lado} o sus vías (ataxia sensitiva no excluida; dismetría poco valorable si el mismo miembro está débil)", "{s} cerebellar hemisphere or its pathways (sensory ataxia not excluded)"] }),
   C({ id: "LOC-CRS-051", side: false, items: [{ g: "/coordination/*" }, { g: "/gait/*" }],
     fam: ["marcha o equilibrio", "gait or balance"], level: "undetermined", lesionSide: "midline", prior: -0.8,

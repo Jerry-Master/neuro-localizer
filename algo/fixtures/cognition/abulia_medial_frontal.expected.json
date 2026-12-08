@@ -41,7 +41,7 @@
         "discriminators": 0
       },
       "discriminators": [],
-      "confidence": 0.41,
+      "confidence": 0.42,
       "explains": [
         "/mental_status/executive/overall",
         "/mental_status/executive/abulia"
@@ -161,7 +161,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-CRS-045:2:0:0.41,LOC-CRS-042:2:-0.8:0.14"
+        "ranking": "LOC-CRS-045:2:0:0.42,LOC-CRS-042:2:-0.8:0.14"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
@@ -183,7 +183,7 @@
         "atlas_id": "ctx.l.superiorfrontal",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.41,
+        "confidence": 0.42,
         "hypothesis": "h1",
         "label": "corteza frontal medial o cíngulo anterior"
       },
@@ -191,7 +191,7 @@
         "atlas_id": "ctx.r.superiorfrontal",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.41,
+        "confidence": 0.42,
         "hypothesis": "h1",
         "label": "corteza frontal medial o cíngulo anterior"
       },
@@ -199,7 +199,7 @@
         "atlas_id": "ctx.l.caudalanteriorcingulate",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.41,
+        "confidence": 0.42,
         "hypothesis": "h1",
         "label": "corteza frontal medial o cíngulo anterior"
       },
@@ -207,7 +207,7 @@
         "atlas_id": "ctx.r.caudalanteriorcingulate",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.41,
+        "confidence": 0.42,
         "hypothesis": "h1",
         "label": "corteza frontal medial o cíngulo anterior"
       }
@@ -230,7 +230,7 @@
     },
     {
       "code": "UNDETERMINED",
-      "text": "No lo sé: con estos hallazgos ninguna localización es claramente más probable (la mejor alcanza 41 %; 42 % corresponde a localizaciones no modeladas o a falta de datos). Conviene completar la exploración."
+      "text": "No lo sé: con estos hallazgos ninguna localización es claramente más probable (la mejor alcanza 42 %; 42 % corresponde a localizaciones no modeladas o a falta de datos). Conviene completar la exploración."
     }
   ],
   "unknown_mass": 0.42,
