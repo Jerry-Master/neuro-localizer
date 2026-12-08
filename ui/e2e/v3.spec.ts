@@ -1,4 +1,4 @@
-import { expect, markElbowFlexion, localize, openApp, resultCard, shot, technicalLeaks, test, waitForCanvas, type Page } from './fixtures'
+import { expect, lightViewer, markElbowFlexion, localize, openApp, resultCard, shot, technicalLeaks, test, waitForCanvas, type Page } from './fixtures'
 
 // v3 journeys (multi-lesion result, decision graph, certainty ladder, next exam, 3D inspector / separate / slice, rule review).
 // Same guards as critical.spec.ts: any console error, page error or HTTP >= 400 fails the test (fixtures.ts), and no screen
@@ -94,7 +94,7 @@ test('visor 3D: buscar una estructura, ficha clínica, separar estructuras y cor
 })
 
 test('revisión clínica de las reglas: tres familias, prueba con un caso, árbol con ✓/✗ y veredicto guardado', async ({ page }) => {
-  test.slow()   // rule tree + embedded 3D viewer; on CI the mobile project needs more than the default 90 s
+  await lightViewer(page)
   await page.goto('./revision.html', { waitUntil: 'networkidle' })
   // three families (localization · derived signs · discriminators), each with its own count
   await expect(page.locator('.rv-tabs .rv-tg')).toHaveCount(3)
