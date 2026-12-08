@@ -8,6 +8,18 @@ import { RADIC_ROOTS } from "../src/data/roots.ts";
 import { RULESET_VERSION, ENGINE_VERSION, COARSE_CAP, COARSE_APPENDED, TESTED_REGISTRY_VERSION } from "../src/engine.ts";
 import { MF_PARSIMONY, MF_MARGIN, MF_MAX_LESIONS } from "../src/multifocal.ts";
 import { ROOT, load } from "./helpers.ts";
+import { loadRuleCitations } from "../scripts/evidence-lib.ts";
+
+// ---------------------------------------------------------------- citations (evidence/rules/<ID>.json)
+const CITES = loadRuleCitations();
+const citeMd = (id: string): string => {
+  const c = CITES[id];
+  if (!c) return "- Evidence: none — no file `evidence/rules/" + id + ".json` yet (no cited source).";
+  const L = [`- Evidence (\`evidence/rules/${id}.json\`): **${c.verdict.toUpperCase()}** — ${c.claim}`];
+  for (const s of c.sources) L.push(`  - ${s.ref}${s.page ? `, p. ${s.page}` : ""} (${s.type})${s.url ? ` <${s.url}>` : ""}: “${s.quote.replace(/\s+/g, " ")}”`);
+  if (c.notes) L.push(`  - Notes: ${c.notes.replace(/\s+/g, " ")}`);
+  return L.join("\n");
+};
 
 type Cond = any;
 const q = (v: unknown): string => (typeof v === "string" ? v : JSON.stringify(v));
@@ -110,6 +122,7 @@ const deriveMd = (r: any): string => [
   `- Evaluated: ${r.forEach === "none" ? "once" : r.forEach === "side" ? "once per body side S ∈ {L,R}" : "once per side S and per root"}. Sign is about body side: ${r.bodySide === "S" ? "S" : r.bodySide === "O" ? "OPPOSITE of S" : "none/global"}.`,
   `- Fires when:${block(r.when)}`,
   `- Clinical text (es): ${r.text.es}`,
+  citeMd(r.id),
 ].join("\n");
 
 const locMd = (r: any): string => {
@@ -128,6 +141,7 @@ const locMd = (r: any): string => {
   }
   if (h.discriminators?.length) L.push(`- Discriminators (weight added to fit; + supports, − against): ${h.discriminators.map((d: any) => `${d.id.replace("DSC-", "")} ${d.weight > 0 ? "+" : ""}${d.weight}`).join(", ")}`);
   for (const v of r.variants ?? []) L.push(`- Variant: when${block(v.when).replace(/\n/g, "\n  ")} → overrides ${Object.keys(v.set).join(", ")}${v.set.structure ? ` (structure \`${v.set.structure.atlas_id}\` “${v.set.structure.es}”)` : ""}${v.set.prior !== undefined ? ` prior=${v.set.prior}` : ""}${v.set.lesionSide ? ` lesion side=${v.set.lesionSide}` : ""}${v.set.level ? ` level=${v.set.level}` : ""}`);
+  L.push(citeMd(r.id));
   return L.join("\n");
 };
 
@@ -200,6 +214,7 @@ Rules you checked and found fine do not need to be listed. At the end give: (a) 
 - **MRC strength** 0–5 with sub-grades; engine uses base grade: *definite weakness* = ≤4− (i.e. 4−, 4, 3…); *weak evidence* = 4+ or 5− (counts 0.5 in scoring). "Weak" in predicates = any weakness incl. 4+/5−.
 - Sensory levels are the **first abnormal segment**. Reflex scale 0, 1+, 2+ (normal), 3+, 4+.
 - Pointer globs: \`*\` = one path segment, \`**\` = any number.
+- **Evidence** line under each rule: citations from \`evidence/rules/<ID>.json\` — verdict SUPPORTED (a tier-1 source matches trigger, side and level), PARTIAL (core supported, some detail uncited), CORRECTED (the source contradicted the rule and it was fixed), NEEDS-SOURCE; then each source with page and a short quote. "none" = no evidence file yet (treat as unsourced).
 - Validation status tags: **APPROVED-BY-DOCTOR** (a medical advisor reviewed and accepted — still check, but lower priority), **CORRECTED-AWAITING-RECHECK**, **PENDING-NO-DOCTOR-REVIEW** (highest value to review). ⚑ = order-of-magnitude judgement.
 
 ## 2. Scoring and ranking (RNK-PARS-001, RNK-DISC-001) — engine-wide
