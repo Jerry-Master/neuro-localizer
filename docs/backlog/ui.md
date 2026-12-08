@@ -3,7 +3,6 @@
 Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d.md).
 
 ## Bug
-- [ ] UI-B-01 · En la ventana de revisión del dictado, pulsar el propio término (no «Confirmar») lo marca como confirmado sin aplicar nada. Reproducir: dictar «Trömner positivo izquierdo» y pulsar el chip del término.
 - [ ] UI-B-02 · El buscador no encuentra «debilidad» (`ui/src/model/search.ts`). Hay que poder llegar a la fuerza por ese nombre.
 - [ ] UI-B-03 · Filas con lado: «Normal» solo confirma D — la fila arranca en «D». Pulsar Normal confirma el lado derecho, y el izquierdo sigue prerrellenado (`src: default`) aunque se ve igual («I: Normal», sin «sin confirmar»). El motor lo quita (`stripDefaults`) y «Explora esto» lo sigue pidiendo. Reproducir: Pares craneales → «XII · Atrofia lingual» → Normal (con D) → Localizar. Pasa igual con el tono («Espástico» solo en D si no se elige Bilateral). `FieldRow.tsx` ~170/233. Además, al pulsar una sugerencia, abrir la fila con su lado ya elegido.
 - [ ] UI-B-04 · Buscador y espasticidad — «espasticidad» lleva a Ashworth («Espasticidad y otros»), no a «Tono MMII → Espástico», que es lo que usa DRV-UMN-001. «hipertonía» no encuentra nada. «espástico» sí lo encuentra. Relacionado con UI-B-02.
@@ -11,6 +10,7 @@ Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d
 - [ ] UI-B-06 · La escalera muestra «Sistema nervioso central, lado izquierdo 0 %» en una lesión bilateral (ejemplo «anterior_cord_t10»). Ocultar el peldaño de lado cuando el lado es bilateral.
 - [ ] UI-B-07 · El buscador no encuentra búsquedas con lado: «codo derecho» no da nada, solo «codo». Debería entender lado (derecho/izquierdo/bilateral) y llevar al campo de ese lado (`ui/src/model/search.ts`). Visto al probar ALG-B-01.
 
+- [ ] UI-B-04 · Tras resolver la última pregunta, la revisión dice «119 hallazgos añadidos»: cuenta también los normales por defecto (`ui/src/components/Review.tsx`, `review.added`). Debería contar solo lo añadido/confirmado en esta revisión.
 ## Feature
 - [ ] UI-F-01 · Página de revisión de reglas con referencias — `ui/revision.html` (`ui/src/review/ReviewApp.tsx`) ya tiene el rediseño Cota: 3 pestañas (Localización / Signos derivados / Discriminadores), mapa por niveles, familias, «Se activa si…» con caso, veredicto C/O/D, «Siguiente pendiente», «La usan» y export. Falta mostrar en el detalle de cada regla sus citas de `evidence/rules/<id>` (estado confirmada/parcial/corregida, fuente, página). Depende de ALG-F-06 para el formato.
 - [ ] UI-F-12 · Revisar la página de revisión en móvil contra el diseño original (una tarea por pantalla: mapa compacto + lista, detalle con veredicto fijo abajo, familias). Diseño: canvas «★ Revisión final» https://claude.ai/artifact/1mNG5bsa39LiBezW768r4y (la carpeta `design-exploration/` con las capturas se borró en 2026-12; están en el historial de git).
