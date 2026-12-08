@@ -173,6 +173,22 @@ export const SYNDROME_RULES: LocRule[] = [
       highlight: [{ atlas_id: "ctx.{s}.caudalmiddlefrontal", role: "lesion" }, { atlas_id: "ctx.{s}.precentral", role: "lesion" }, { atlas_id: "terr.mca.{s}.main", role: "territory" }],
       camera: { focus: "ctx.{s}.caudalmiddlefrontal", view: "lateral_{s}" }, layers: ["cortex", "vessels"] }),
 
+  // Bálint (evidence/rules/LOC-CTX-011.json, Blumenfeld 3e KCC 19.12 p. 925): the full triad — simultanagnosia, optic ataxia and ocular apraxia —
+  // = bilateral dorsolateral parieto-occipital association cortex (dorsal «where?» stream), most often MCA–PCA watershed. Partial features stay
+  // with the coarse COG-VIS-BALINT (Blumenfeld: isolated features occur without the full syndrome).
+  L("LOC-CTX-011", "none", { all: [abn("/mental_status/visuospatial/simultanagnosia"), abn("/mental_status/visuospatial/optic_ataxia"), abn("/mental_status/visuospatial/ocular_apraxia")] },
+    "Síndrome de Bálint completo (simultanagnosia, ataxia óptica y apraxia ocular): corteza de asociación parieto-occipital dorsolateral bilateral (vía visual dorsal «¿dónde?»).",
+    "Full Bálint syndrome (simultanagnosia, optic ataxia and ocular apraxia): bilateral dorsolateral parieto-occipital association cortex (dorsal «where?» visual stream).",
+    { level: "cortex", sublevel: "parieto_occipital", lesionSide: "bilateral", prior: 0, lesion_pattern: "focal",
+      structure: { atlas_id: "ctx.l.superiorparietal", es: "Corteza parieto-occipital dorsolateral bilateral", en: "Bilateral dorsolateral parieto-occipital cortex" },
+      syndrome: { code: "SYN.BALINT", es: "Síndrome de Bálint", en: "Bálint syndrome" },
+      territory: null,
+      explains: ["/mental_status/visuospatial/**", "/cranial_nerves/II/visual_fields/**"],
+      contradicts: [],
+      highlight: [...BILAT("ctx.{x}.superiorparietal"), ...BILAT("ctx.{x}.inferiorparietal"), ...BILAT("ctx.{x}.lateraloccipital"),
+        ...["l", "r"].map((x) => ({ atlas_id: `ctx.${x}.precuneus`, role: "candidate" as const }))],
+      camera: { focus: "ctx.l.superiorparietal", view: "superior" }, layers: ["cortex"] }),
+
   L("LOC-BS-022", "side", { val: "/cranial_nerves/eom/ino/{S}", in: ["present"] },
     "Oftalmoplejía internuclear {S_f} (aducción {S_f} limitada con nistagmo del ojo abductor y convergencia conservada): fascículo longitudinal medial {s} en la protuberancia o el mesencéfalo.",
     "{S} internuclear ophthalmoplegia (impaired {S} adduction, abducting-eye nystagmus, convergence spared): {s} medial longitudinal fasciculus in the pons or midbrain.",

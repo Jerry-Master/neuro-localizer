@@ -2,11 +2,11 @@
 
 Generado por `algo/scripts/evidence-index.ts` desde `evidence/`. Formato y criterios: [`evidence/README.md`](../../evidence/README.md).
 
-Cobertura de reglas específicas: **83 / 83**.
+Cobertura de reglas específicas: **84 / 84**.
 
 ## Reglas
 
-92 entradas · ✅ 72 · 🛠️ 4 · 🟡 16 · ❌ 0
+93 entradas · ✅ 73 · 🛠️ 4 · 🟡 16 · ❌ 0
 
 | | ID | Afirmación | Fuentes | Notas |
 |---|---|---|---|---|
@@ -51,6 +51,7 @@ Cobertura de reglas específicas: **83 / 83**.
 | ✅ | [LOC-CTX-008](../../evidence/rules/LOC-CTX-008.json)<br><sub>Síndrome de Gerstmann</sub> | Acalculia, confusión derecha-izquierda, agnosia digital y agrafia → lobulillo parietal inferior dominante (giro angular; Gerstmann). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 2 p. 43 |  |
 | ✅ | [LOC-CTX-009](../../evidence/rules/LOC-CTX-009.json)<br><sub>Corteza motora precentral {s_f} (área de mano/brazo)</sub> | Monoparesia braquial aislada → corteza motora contralateral (área de la mano/brazo), como alternativa a raíz/plexo/nervio; aproximada mientras falten reflejos y sensibilidad. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14E (monoparesia braquial) p. 243 |  |
 | ✅ | [LOC-CTX-010](../../evidence/rules/LOC-CTX-010.json)<br><sub>Corteza frontal {s_f} (campo ocular frontal y corteza motora) o sustancia blanca subyacente</sub> | Paresia de la mirada horizontal hacia el lado hemiparético (ojos desviados hacia la lesión) + hemiparesia → hemisferio contralateral (campo ocular frontal y vía corticoespinal). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.10 y Figura 13.15 p. 591-592 | Excepciones descritas (ojos «al revés» de origen hemisférico): crisis epiléptica frontal y hemorragia talámica grande (habitualmente con coma). No modeladas: sin campo de crisis ni de nivel de conciencia que las separe. |
+| ✅ | [LOC-CTX-011](../../evidence/rules/LOC-CTX-011.json)<br><sub>Síndrome de Bálint</sub> | Síndrome de Bálint completo (simultanagnosia + ataxia óptica + apraxia ocular) → corteza de asociación parieto-occipital dorsolateral bilateral (vía visual dorsal), con frecuencia infarto limítrofe ACM–ACP bilateral. | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 19.12 p. 925 |  |
 | ✅ | [LOC-MN-001](../../evidence/rules/LOC-MN-001.json)<br><sub>Síndrome de motoneurona superior e inferior (ELA)</sub> | Signos de primera y segunda motoneurona combinados (fasciculaciones, atrofia, hiperreflexia) sin déficit sensitivo → motoneuronas superior e inferior (ELA). | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.7 p. 252 |  |
 | ✅ | [LOC-MUS-001](../../evidence/rules/LOC-MUS-001.json)<br><sub>Síndrome miopático</sub> | Debilidad simétrica proximal con sensibilidad y reflejos normales → músculo (miopatía). | [StatPearls: Myopathy](https://www.ncbi.nlm.nih.gov/books/NBK562290/) |  |
 | 🟡 | [LOC-MUS-002](../../evidence/rules/LOC-MUS-002.json)<br><sub>Síndrome miopático con afectación facial</sub> | Miopatía con debilidad facial → músculo (distrofia miotónica, FSH u otras). | [StatPearls: Myopathy](https://www.ncbi.nlm.nih.gov/books/NBK562290/) | Falta cita específica de afectación facial (distrofia miotónica tipo 1, FSH). Diferencial: miastenia (fatigable, ocular). |
@@ -105,7 +106,7 @@ Cobertura de reglas específicas: **83 / 83**.
 
 ## Casos dorados
 
-81 entradas · ✅ 72 · 🛠️ 0 · 🟡 9 · ❌ 0
+81 entradas · ✅ 73 · 🛠️ 0 · 🟡 8 · ❌ 0
 
 | | ID | Afirmación | Fuentes | Notas |
 |---|---|---|---|---|
@@ -148,7 +149,7 @@ Cobertura de reglas específicas: **83 / 83**.
 | ✅ | [C16_cuadrantanopsia_inf](../../evidence/cases/C16_cuadrantanopsia_inf.json) | Cuadrantanopsia homónima inferior derecha → Radiaciones ópticas parietales izquierdas o labio superior calcarino (cuneus) | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1 p. 399<br>Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 11.2 y Figura 11.15 p. 473-474 | Motor (conf): localized, LOC-CTX-004 0.95. Fuentes heredadas de: LOC-CTX-004. |
 | ✅ | [C17_bitemporal](../../evidence/cases/C17_bitemporal.json) | Hemianopsia bitemporal → Quiasma óptico | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 11.2 y Figura 11.15 p. 473 | Motor (conf): localized, LOC-VIS-002 0.95. Fuentes heredadas de: LOC-VIS-002. |
 | ✅ | [C18_neuritis_optica](../../evidence/cases/C18_neuritis_optica.json) | Pérdida visual monocular derecha + DPAR derecho (nervio óptico) → Nervio óptico derecho | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 11.2 y Figura 11.15 p. 473 | Motor (conf): localized, LOC-VIS-001 0.95. Fuentes heredadas de: LOC-VIS-001. |
-| 🟡 | [C19_balint](../../evidence/cases/C19_balint.json) | Síndrome de Bálint (simultanagnosia, ataxia óptica, apraxia oculomotora) → Parieto-occipital dorsal bilateral |  | Incierto por regla cognitiva aproximada (COG-VIS-BALINT 0,5). Bálint = parieto-occipital bilateral; falta regla con fuente (pendiente lote cognitivo). Motor (conf): low_confidence, COG-VIS-BALINT 0.5; LOC-CRS-042 0.24. Fuentes heredadas de: —. |
+| ✅ | [C19_balint](../../evidence/cases/C19_balint.json) | Síndrome de Bálint (simultanagnosia, ataxia óptica, apraxia oculomotora) → Parieto-occipital dorsal bilateral | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 19.12 p. 925 | Motor (conf): localized, LOC-CTX-011 0.94. Fuentes heredadas de: LOC-CTX-011. |
 | ✅ | [C20_lacunar_motor_pura](../../evidence/cases/C20_lacunar_motor_pura.json) | Hemiparesia motora pura derecha proporcionada (cara-brazo-pierna), sin signos corticales → Brazo posterior de la cápsula interna izquierda (o base de la protuberancia) | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.8 y p. 661 p. 660-661 | Motor (conf): localized, LOC-SUB-001 0.95. Fuentes heredadas de: LOC-SUB-001. |
 | ✅ | [C21_ataxia_hemiparesia](../../evidence/cases/C21_ataxia_hemiparesia.json) | Ataxia-hemiparesia derecha (lacunar) → Base de la protuberancia o cápsula interna izquierda | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.8 y p. 661 p. 660-661<br>Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.3 p. 404 | Motor (conf): localized, LOC-SUB-007 0.95; LOC-CB-001 0. Fuentes heredadas de: LOC-SUB-007. |
 | ✅ | [C22_talamo_sensitivo](../../evidence/cases/C22_talamo_sensitivo.json) | Síndrome sensitivo puro izquierdo (hemicuerpo y cara) → Tálamo derecho (VPL/VPM) | Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.3 p. 404 | Motor (conf): localized, LOC-SUB-003 0.88. Fuentes heredadas de: LOC-SUB-003. |

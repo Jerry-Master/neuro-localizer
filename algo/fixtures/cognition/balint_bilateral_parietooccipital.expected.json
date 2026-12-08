@@ -6,10 +6,10 @@
     "version": "<engine>",
     "ruleset_version": "<ruleset>"
   },
-  "status": "low_confidence",
+  "status": "localized",
   "headline": {
-    "view": "approximate",
-    "label": "Síndrome de Bálint: región parieto-occipital bilateral"
+    "view": "localized",
+    "label": "Corteza parieto-occipital dorsolateral bilateral"
   },
   "derived_signs": [],
   "hypotheses": [
@@ -21,14 +21,17 @@
       "side": "bilateral",
       "structure": {
         "atlas_id": "ctx.l.superiorparietal",
-        "label": "síndrome de Bálint: región parieto-occipital bilateral",
-        "short_label": "Síndrome de Bálint: región parieto-occipital bilateral"
+        "label": "Corteza parieto-occipital dorsolateral bilateral",
+        "short_label": "Corteza parieto-occipital dorsolateral bilateral"
       },
       "compatibility": "most",
-      "specificity": "coarse",
-      "syndrome": null,
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.BALINT",
+        "label": "Síndrome de Bálint"
+      },
       "vascular_territory": null,
-      "lesion_pattern": "network",
+      "lesion_pattern": "focal",
       "lesion_type": "unspecified",
       "score": 4,
       "prior": 0,
@@ -41,7 +44,7 @@
         "discriminators": 0
       },
       "discriminators": [],
-      "confidence": 0.5,
+      "confidence": 0.94,
       "explains": [
         "/mental_status/visuospatial/overall",
         "/mental_status/visuospatial/simultanagnosia",
@@ -53,55 +56,10 @@
       "reasoning_step_ids": [
         "S1",
         "S2",
-        "S4"
+        "S3"
       ],
       "rule_ids": [
-        "COG-VIS-BALINT",
-        "RNK-PARS-001"
-      ]
-    },
-    {
-      "id": "h2",
-      "rank": 2,
-      "level": "undetermined",
-      "side": "bilateral",
-      "structure": {
-        "label": "afectación cerebral difusa o bihemisférica (no localiza una lesión focal)",
-        "short_label": "Afectación cerebral difusa o bihemisférica"
-      },
-      "compatibility": "also",
-      "specificity": "coarse",
-      "syndrome": null,
-      "vascular_territory": null,
-      "lesion_pattern": "diffuse",
-      "lesion_type": "unspecified",
-      "score": 4,
-      "prior": -0.8,
-      "score_breakdown": {
-        "explained": 4,
-        "unexplained": 0,
-        "hard": 0,
-        "incompatible": 0,
-        "soft": 0,
-        "discriminators": 0
-      },
-      "discriminators": [],
-      "confidence": 0.24,
-      "explains": [
-        "/mental_status/visuospatial/overall",
-        "/mental_status/visuospatial/simultanagnosia",
-        "/mental_status/visuospatial/optic_ataxia",
-        "/mental_status/visuospatial/ocular_apraxia"
-      ],
-      "unexplained": [],
-      "contradicting": [],
-      "reasoning_step_ids": [
-        "S1",
-        "S3",
-        "S4"
-      ],
-      "rule_ids": [
-        "LOC-CRS-042",
+        "LOC-CTX-011",
         "RNK-PARS-001"
       ]
     }
@@ -132,46 +90,27 @@
     {
       "id": "S2",
       "stage": "localize",
-      "template_id": "cog.vis.balint",
+      "template_id": "loc.ctx.011",
       "params": {
         "lesion_side": "bilateral"
       },
-      "text": "Patrón de visuoespacial → síndrome de Bálint: región parieto-occipital bilateral.",
+      "text": "Síndrome de Bálint completo (simultanagnosia, ataxia óptica y apraxia ocular): corteza de asociación parieto-occipital dorsolateral bilateral (vía visual dorsal «¿dónde?»).",
       "supporting_findings": [
         "/mental_status/visuospatial/simultanagnosia",
         "/mental_status/visuospatial/optic_ataxia",
         "/mental_status/visuospatial/ocular_apraxia"
       ],
       "rule_ids": [
-        "COG-VIS-BALINT"
+        "LOC-CTX-011"
       ],
       "supporting_steps": []
     },
     {
       "id": "S3",
-      "stage": "localize",
-      "template_id": "loc.crs.042",
-      "params": {
-        "lesion_side": "bilateral"
-      },
-      "text": "Hallazgo poco específico (estado mental o liberación frontal) → nivel más concreto que permite la exploración: afectación cerebral difusa o bihemisférica (no localiza una lesión focal).",
-      "supporting_findings": [
-        "/mental_status/visuospatial/overall",
-        "/mental_status/visuospatial/simultanagnosia",
-        "/mental_status/visuospatial/optic_ataxia",
-        "/mental_status/visuospatial/ocular_apraxia"
-      ],
-      "rule_ids": [
-        "LOC-CRS-042"
-      ],
-      "supporting_steps": []
-    },
-    {
-      "id": "S4",
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "COG-VIS-BALINT:4:0:0.5,LOC-CRS-042:4:-0.8:0.24"
+        "ranking": "LOC-CTX-011:4:0:0.94"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
@@ -179,8 +118,7 @@
         "RNK-PARS-001"
       ],
       "supporting_steps": [
-        "S2",
-        "S3"
+        "S2"
       ]
     }
   ],
@@ -193,77 +131,84 @@
         "atlas_id": "ctx.l.superiorparietal",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.5,
+        "confidence": 0.94,
         "hypothesis": "h1",
-        "label": "síndrome de Bálint: región parieto-occipital bilateral"
+        "label": "Corteza parieto-occipital dorsolateral bilateral"
       },
       {
         "atlas_id": "ctx.r.superiorparietal",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.5,
+        "confidence": 0.94,
         "hypothesis": "h1",
-        "label": "síndrome de Bálint: región parieto-occipital bilateral"
+        "label": "Corteza parieto-occipital dorsolateral bilateral"
+      },
+      {
+        "atlas_id": "ctx.l.inferiorparietal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.94,
+        "hypothesis": "h1",
+        "label": "Corteza parieto-occipital dorsolateral bilateral"
+      },
+      {
+        "atlas_id": "ctx.r.inferiorparietal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.94,
+        "hypothesis": "h1",
+        "label": "Corteza parieto-occipital dorsolateral bilateral"
+      },
+      {
+        "atlas_id": "ctx.l.lateraloccipital",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.94,
+        "hypothesis": "h1",
+        "label": "Corteza parieto-occipital dorsolateral bilateral"
+      },
+      {
+        "atlas_id": "ctx.r.lateraloccipital",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.94,
+        "hypothesis": "h1",
+        "label": "Corteza parieto-occipital dorsolateral bilateral"
       },
       {
         "atlas_id": "ctx.l.precuneus",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.5,
+        "confidence": 0.94,
         "hypothesis": "h1",
-        "label": "síndrome de Bálint: región parieto-occipital bilateral"
+        "label": "Corteza parieto-occipital dorsolateral bilateral"
       },
       {
         "atlas_id": "ctx.r.precuneus",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.5,
+        "confidence": 0.94,
         "hypothesis": "h1",
-        "label": "síndrome de Bálint: región parieto-occipital bilateral"
-      },
-      {
-        "atlas_id": "ctx.l.lateraloccipital",
-        "role": "candidate",
-        "lesion_type": "unspecified",
-        "confidence": 0.5,
-        "hypothesis": "h1",
-        "label": "síndrome de Bálint: región parieto-occipital bilateral"
-      },
-      {
-        "atlas_id": "ctx.r.lateraloccipital",
-        "role": "candidate",
-        "lesion_type": "unspecified",
-        "confidence": 0.5,
-        "hypothesis": "h1",
-        "label": "síndrome de Bálint: región parieto-occipital bilateral"
+        "label": "Corteza parieto-occipital dorsolateral bilateral"
       }
     ],
     "camera_hint": {
       "focus": "ctx.l.superiorparietal",
-      "view": "auto"
+      "view": "superior"
     },
-    "layers_hint": []
+    "layers_hint": [
+      "cortex"
+    ]
   },
   "suggested_exams": [],
-  "warnings": [
-    {
-      "code": "COARSE_LOCALIZATION_ONLY",
-      "text": "Hallazgos poco específicos: solo se puede localizar de forma aproximada; la incertidumbre es alta.",
-      "pointers": [
-        "/mental_status/visuospatial/overall",
-        "/mental_status/visuospatial/simultanagnosia",
-        "/mental_status/visuospatial/optic_ataxia",
-        "/mental_status/visuospatial/ocular_apraxia"
-      ]
-    }
-  ],
-  "unknown_mass": 0.26,
+  "warnings": [],
+  "unknown_mass": 0.06,
   "summary": {
     "confident": {
-      "scope": "side",
-      "code": "cortex.bilateral",
-      "label": "corteza cerebral bilateral",
-      "probability": 0.71
+      "scope": "structure",
+      "code": "structure",
+      "label": "Corteza parieto-occipital dorsolateral bilateral",
+      "probability": 0.94
     },
     "most_likely": null,
     "ladder": [
@@ -271,25 +216,25 @@
         "scope": "system",
         "code": "cns",
         "label": "sistema nervioso central",
-        "probability": 0.71
-      },
-      {
-        "scope": "system_side",
-        "code": "cns.R",
-        "label": "sistema nervioso central, lado derecho",
-        "probability": 0
+        "probability": 0.94
       },
       {
         "scope": "level",
         "code": "cortex",
         "label": "corteza cerebral",
-        "probability": 0.71
+        "probability": 0.94
       },
       {
         "scope": "side",
         "code": "cortex.bilateral",
         "label": "corteza cerebral bilateral",
-        "probability": 0.71
+        "probability": 0.94
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Corteza parieto-occipital dorsolateral bilateral",
+        "probability": 0.94
       }
     ]
   }

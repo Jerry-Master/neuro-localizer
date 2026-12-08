@@ -2,6 +2,13 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.12.0 — 2026-12-08
+ALG-F-04: el caso de Bálint del lote 03 (C19) deja de ser «incierto». Subida menor porque se añade una regla (`docs/versioning.md`).
+- **Añadida** (1):
+  - `LOC-CTX-011` tríada de Bálint completa (simultanagnosia + ataxia óptica + apraxia ocular) → corteza parieto-occipital dorsolateral bilateral, regla específica (Blumenfeld 3e KCC 19.12 p. 925; `evidence/rules/LOC-CTX-011.json`). Los rasgos sueltos siguen en la regla aproximada `COG-VIS-BALINT` (Blumenfeld: pueden aparecer aislados sin el síndrome completo).
+- **Dorados**: única salida esperada distinta, `cognition/balint_bilateral_parietooccipital`: antes `low_confidence`, COG-VIS-BALINT 0,50 (CRS-042 difusa 0,24); ahora `localized`, LOC-CTX-011 0,94, con ambos hemisferios resaltados. Resto de top-1 sin cambios.
+- **Lote 03**: C19 incierto → OK.
+
 ## 0.11.0 — 2026-12-08
 ALG-F-03: sugerencias de la revisión batch-02 sobre las reglas de reserva (`LOC-CRS-*`). Subida menor porque se añaden tres reglas (`docs/versioning.md`). Sin cambios en el top-1 de los casos dorados; única salida esperada distinta: `cognition/abulia_medial_frontal` (CRS-045 sigue primera, 0,41 → 0,42, porque CRS-044 baja). Lote 03 sin cambios.
 - **Añadidas** (3):

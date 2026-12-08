@@ -28,7 +28,7 @@ const TOP: Record<string, string> = { attention_isolated: "LOC-CRS-042", att_sus
   att_divided_executive: "COG-ATT-EXEC", amnesic_medial_temporal: "COG-MEM-MTL", memory_retrieval_frontosubcortical: "COG-MEM-RETR",
   verbal_memory_left_mtl: "COG-MEM-MTL-VERBAL", semantic_anterior_temporal: "COG-MEM-SEM", dysexecutive_prefrontal: "COG-EXE-DLPFC",
   orbitofrontal_disinhibition: "COG-EXE-OFC", abulia_medial_frontal: "LOC-CRS-045", callosal_left_hand_apraxia: "COG-PRX-CALLOSAL",
-  ideomotor_dominant_parietal: "COG-PRX-LIMB", balint_bilateral_parietooccipital: "COG-VIS-BALINT", prosopagnosia_ventral: "COG-VIS-VENTRAL",
+  ideomotor_dominant_parietal: "COG-PRX-LIMB", balint_bilateral_parietooccipital: "LOC-CTX-011", prosopagnosia_ventral: "COG-VIS-VENTRAL",
   right_parietal_neglect_dressing: "LOC-CTX-006" }; // 0.7.0: isolated neglect rule (NeuroQA F3 + MedBot batch-03 #13), was the coarse CRS-046
 for (const f of readdirSync(ROOT + "fixtures/cognition").filter((x) => x.endsWith(".input.json")).sort()) {
   const n = f.replace(".input.json", "");
@@ -43,7 +43,7 @@ for (const f of readdirSync(ROOT + "fixtures/cognition").filter((x) => x.endsWit
 
 const rules = (e: any) => localize(e, { registry: REGISTRY }).hypotheses.map((h: any) => h.rule_ids[0]);
 test("network rules highlight >= 3 regions, with one lesion and candidates", () => {
-  for (const n of ["att_sustained_alerting", "att_selective_orienting", "att_divided_executive", "balint_bilateral_parietooccipital", "amnesic_medial_temporal"]) {
+  for (const n of ["att_sustained_alerting", "att_selective_orienting", "att_divided_executive", "amnesic_medial_temporal"]) {
     const out: any = localize(load(`fixtures/cognition/${n}.input.json`), { registry: REGISTRY });
     assert.equal(out.hypotheses[0].lesion_pattern, "network", n);
     const rs = out.highlight.regions.filter((r: any) => r.hypothesis === "h1");
@@ -62,4 +62,13 @@ test("overall-only findings fall back to the generic domain rule; attention over
   assert.equal(rules(exam({ attention: { overall: "impaired" } }))[0], "LOC-CRS-042");
   assert.equal(rules(exam({ memory: { overall: "impaired" } }))[0], "LOC-CRS-043");
   assert.equal(rules(exam({ executive: { overall: "impaired" } }))[0], "LOC-CRS-044");
+});
+test("ALG-F-04: full Bálint triad → LOC-CTX-011 localized, bilateral; a single feature stays with coarse COG-VIS-BALINT", () => {
+  const full: any = localize(load("fixtures/cognition/balint_bilateral_parietooccipital.input.json"), { registry: REGISTRY });
+  assert.equal(full.status, "localized");
+  assert.equal(full.hypotheses[0].rule_ids[0], "LOC-CTX-011");
+  assert.equal(full.hypotheses[0].side, "bilateral");
+  const ids = full.highlight.regions.filter((r: any) => r.hypothesis === "h1" && r.role === "lesion").map((r: any) => r.atlas_id);
+  assert.ok(ids.includes("ctx.l.superiorparietal") && ids.includes("ctx.r.superiorparietal"));
+  assert.equal(rules(exam({ visuospatial: { overall: "impaired", simultanagnosia: "present" } }))[0], "COG-VIS-BALINT");
 });

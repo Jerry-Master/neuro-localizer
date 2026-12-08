@@ -22,7 +22,7 @@ export const evidenceWeight = (exam: any, ptr: string): number => {
 const TIE_EPS = 0.10;
 export const SCHEMA_VERSION = "0.4.3";
 export const ENGINE_VERSION = "0.6.3";
-export const RULESET_VERSION = "0.11.0";
+export const RULESET_VERSION = "0.12.0";
 /** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
  *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
 const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string } } }[]): number[] => {
