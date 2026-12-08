@@ -9,7 +9,6 @@ Ver [README](README.md) para el formato y el flujo.
 - [ ] ALG-F-02 · Contradictores en el resto de reglas gruesas (P1 de MedBot). Sin tocar: exclusiones de CRS-001/002 y CRS-010/012/021/026/029/032/033.
 - [ ] ALG-F-03 · Sugerencias de batch-02 sin aplicar: papiledema bilateral, Rinne hacia oído (CRS-032), reflejo nauseoso −0,6, exclusión de debilidad en CRS-050, CRS-044 −0,3, liberación frontal −1 (fuente: revisión de batch-02, antes en la carpeta local `neurospot-pulir/`).
 - [ ] ALG-F-04 · Caso de Bálint del lote 03 sigue «incierto» — es el único de los 7 inciertos que la bibliografía no justifica (`docs/medbot-batch-03.md`).
-- [ ] ALG-F-05 · BS-040 frente a PNP-002 — con parálisis horizontal conjugada bilateral, la incompatibilidad por arreflexia o cierre ocular débil debería ser *soft* y PNP-002 quedarse en ≤ 0,6. Revisión 0.9.0, §3 punto 3 (`docs/medical-review.md`).
 - [ ] ALG-F-07 · Reglas para los campos nuevos del formulario (UI-F-02 a UI-F-08), cuando existan.
 
 ## Refactor
