@@ -12,3 +12,6 @@ export const loadEvidence = (kind: Kind): Evidence[] => {
     .map((f) => ({ ...JSON.parse(readFileSync(dir + f, "utf8")), file: `evidence/${kind}/${f}` }));
 };
 export const TIER1 = new Set(["textbook", "review", "guideline"]);
+import { toRuleCitations, type RuleCitations } from "../src/evidence.ts";
+/** evidence/rules/*.json → map rule ID → citations (see src/evidence.ts). */
+export const loadRuleCitations = (): Record<string, RuleCitations> => toRuleCitations(loadEvidence("rules"));
