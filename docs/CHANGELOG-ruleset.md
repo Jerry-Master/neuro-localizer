@@ -2,6 +2,11 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.10.1 — 2026-12-08
+ALG-B-02: la midriasis aislada ya no dispara a la vez CRS-024 y CRS-038. Sin cambios en el top-1 de los casos dorados (salidas esperadas idénticas).
+- **Cambiadas** (1): `LOC-CRS-024` (III par grosero) exige reflejo fotomotor/acomodación alterados, paresia del III, ptosis completa o midriasis + ptosis; la midriasis con reflejo normal queda solo en `LOC-CRS-038` (anisocoria aislada) (Blumenfeld KCC 13.5, Tabla 13.3; `evidence/rules/LOC-CRS-024.json`).
+- Tests: `algo/test/coarse.test.ts` (midriasis sola, midriasis arreactiva, midriasis + ptosis parcial).
+
 ## 0.10.0 — 2026-12-07
 Evidencia para las 81 reglas específicas (`docs/evidence/index.md`). Lote 03: 69/12/0 → **74/7/0**.
 - **Añadidas** (1): `LOC-CTX-010` mirada hacia el lado hemiparético + hemiparesia → corteza frontal contralateral (Blumenfeld KCC 13.10; `evidence/rules/LOC-CTX-010.json`).
