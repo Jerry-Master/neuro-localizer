@@ -1,0 +1,15 @@
+{
+  "id": "LOC-CRS-050",
+  "claim": "Incoordinación de un lado → hemisferio cerebeloso ipsilateral o sus vías, salvo que haya debilidad < 4/5 en ese mismo lado (la dismetría no es valorable).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 3, coordinación apendicular",
+      "type": "textbook",
+      "page": "70",
+      "quote": "This test can help distinguish between irregular, wavering movements caused by limb weakness and abnormal movements caused by ataxia.",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "ALG-F-03 (batch-02): exclusión por debilidad < 4, como en DRV-CRB-001. El resto de la regla no cambia."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "LOC-CRS-032",
+  "claim": "Hipoacusia neurosensorial o signo vestibular de un lado → nervio VIII u oído ipsilateral. Con Rinne negativo en ese oído la hipoacusia es de conducción (LOC-CRS-070) y no dispara esta regla.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 12.5 (Rinne y Weber)",
+      "type": "textbook",
+      "page": "528",
+      "quote": "In sensorineural hearing loss, air conduction is greater than bone conduction in both ears (as in normal hearing); however, hearing is decreased in the affected ear.",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 12.5 (Rinne y Weber)",
+      "type": "textbook",
+      "page": "528",
+      "quote": "In conductive hearing loss, bone conduction is greater than air conduction because bone conduction bypasses problems in the external or middle ear.",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "ALG-F-03 (batch-02): Rinne negativo dirige al oído externo/medio."
+}

@@ -48,13 +48,19 @@ test("CRS-065/066: dysarthria and brisk jaw jerk get their own non-lateralizing 
   assert.ok(!has(fired([s("/speech/apraxia_of_speech", "present", "speech")]), "LOC-CRS-065"));
   assert.ok(has(fired([s("/reflexes/jaw_jerk", "3+", "reflex")]), "LOC-CRS-066"));
 });
-test("CRS-024/037/038/039: pupil and eyelid findings are split by what they can mean", () => {
+test("CRS-024/037/038/039 (ALG-B-02: plain mydriasis -> 038 only): pupil and eyelid findings are split by what they can mean", () => {
   const horner = fired([s("/cranial_nerves/pupils/size/R", "miotic", "cranial"), s("/cranial_nerves/eyelids/ptosis/R", "partial", "cranial")]);
   assert.ok(horner.has("LOC-CRS-037:R") && !has(horner, "LOC-CRS-024") && !has(horner, "LOC-CRS-039"));
   const sluggish = fired([s("/cranial_nerves/pupils/light_reaction/R", "sluggish", "cranial")]);
   assert.ok(sluggish.has("LOC-CRS-024:R") && !has(sluggish, "LOC-CRS-038"));
   const miosis = fired([s("/cranial_nerves/pupils/size/R", "miotic", "cranial")]);
   assert.ok(has(miosis, "LOC-CRS-038") && !has(miosis, "LOC-CRS-024"));
+  const mydriasis = fired([s("/cranial_nerves/pupils/size/R", "mydriatic", "cranial")]);
+  assert.ok(has(mydriasis, "LOC-CRS-038") && !has(mydriasis, "LOC-CRS-024"));
+  const blown = fired([s("/cranial_nerves/pupils/size/R", "mydriatic", "cranial"), s("/cranial_nerves/pupils/light_reaction/R", "nonreactive", "cranial")]);
+  assert.ok(blown.has("LOC-CRS-024:R") && !has(blown, "LOC-CRS-038"));
+  const partial3 = fired([s("/cranial_nerves/pupils/size/R", "mydriatic", "cranial"), s("/cranial_nerves/eyelids/ptosis/R", "partial", "cranial")]);
+  assert.ok(partial3.has("LOC-CRS-024:R") && !has(partial3, "LOC-CRS-038"));
   const ptosis = fired([s("/cranial_nerves/eyelids/ptosis/R", "partial", "cranial")]);
   assert.ok(ptosis.has("LOC-CRS-039:R") && !has(ptosis, "LOC-CRS-024"));
 });
@@ -68,4 +74,39 @@ test("ALG-B-01: jaw jerk 0/1+/2+ is normal (not an unexplained finding); 3+ is a
   assert.equal(ab("/reflexes/deep_tendon/biceps/R", "1+"), true);
   assert.equal(ab("/reflexes/deep_tendon/biceps/R", "0"), true);
   for (const v of ["0", "1+"]) assert.equal(localize(exam("j", [s("/reflexes/jaw_jerk", v, "reflex")])).status, localize(exam("j", [])).status);
+});
+
+// ALG-F-03 (batch-02 suggestions, ruleset 0.11.0)
+test("ALG-F-03 CRS-069: bilateral papilledema is raised ICP, not two optic nerves; one-sided papilledema keeps CRS-021", () => {
+  const both = fired([s("/cranial_nerves/II/fundus/L", "papilledema", "cranial"), s("/cranial_nerves/II/fundus/R", "papilledema", "cranial")]);
+  assert.ok(has(both, "LOC-CRS-069") && !has(both, "LOC-CRS-021"));
+  const one = fired([s("/cranial_nerves/II/fundus/R", "papilledema", "cranial")]);
+  assert.ok(one.has("LOC-CRS-021:R") && !has(one, "LOC-CRS-069"));
+  const plus = fired([s("/cranial_nerves/II/fundus/L", "papilledema", "cranial"), s("/cranial_nerves/II/fundus/R", "papilledema", "cranial"), s("/cranial_nerves/II/rapd", "R", "cranial")]);
+  assert.ok(plus.has("LOC-CRS-021:R") && !plus.has("LOC-CRS-021:L") && has(plus, "LOC-CRS-069"));
+});
+test("ALG-F-03 CRS-070: negative Rinne points to the ear; sensorineural loss keeps CRS-032", () => {
+  const cond = fired([s("/cranial_nerves/VIII/hearing/R", "reduced", "cranial"), s("/cranial_nerves/VIII/rinne/R", "negative", "cranial")]);
+  assert.ok(cond.has("LOC-CRS-070:R") && !has(cond, "LOC-CRS-032"));
+  const sn = fired([s("/cranial_nerves/VIII/hearing/R", "reduced", "cranial")]);
+  assert.ok(sn.has("LOC-CRS-032:R") && !has(sn, "LOC-CRS-070"));
+  const vest = fired([s("/cranial_nerves/VIII/head_impulse/R", "abnormal", "cranial"), s("/cranial_nerves/VIII/rinne/R", "negative", "cranial")]);
+  assert.ok(vest.has("LOC-CRS-032:R") && vest.has("LOC-CRS-070:R"));
+});
+test("ALG-F-03 CRS-071: isolated reduced gag is IX–X at prior −0.6; weak palate keeps CRS-033", () => {
+  const gag = fired([s("/cranial_nerves/IX_X/gag/R", "reduced", "cranial")]);
+  assert.ok(gag.has("LOC-CRS-071:R") && !has(gag, "LOC-CRS-033"));
+  assert.equal(COARSE_RULES.find((r) => r.id === "LOC-CRS-071")!.hyp.prior, -0.6);
+  const pal = fired([s("/cranial_nerves/IX_X/palate_elevation/R", "weak", "cranial"), s("/cranial_nerves/IX_X/gag/R", "reduced", "cranial")]);
+  assert.ok(pal.has("LOC-CRS-033:R") && !has(pal, "LOC-CRS-071"));
+});
+test("ALG-F-03 CRS-050: same-side weakness < 4 blocks the cerebellar fallback; 4/5 does not", () => {
+  const coord = s("/coordination/finger_nose/R", "dysmetria", "coordination");
+  assert.ok(fired([coord]).has("LOC-CRS-050:R"));
+  assert.ok(!has(fired([coord, s("/motor/groups/elbow_flexion/R", "3", "motor")]), "LOC-CRS-050"));
+  assert.ok(fired([coord, s("/motor/groups/elbow_flexion/R", "4", "motor")]).has("LOC-CRS-050:R"));
+  assert.ok(fired([coord, s("/motor/groups/elbow_flexion/L", "3", "motor")]).has("LOC-CRS-050:R"));
+});
+test("ALG-F-03 CRS-044: executive dysfunction fallback prior is −0.3", () => {
+  assert.equal(COARSE_RULES.find((r) => r.id === "LOC-CRS-044")!.hyp.prior, -0.3);
 });
