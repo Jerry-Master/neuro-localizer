@@ -1025,13 +1025,12 @@ Cambios (todos `pending`):
 2. ¿Tronco alto como candidato sin otros signos de tronco, o solo cuando los haya?
 3. ¿Frente normal pero cierre ocular no explorado: central probable (CRS-030) o dejar abierto?
 
-### Pendiente (backlog de la revisión, sin aplicar)
-Reglas de reserva: CRS-011 (patrones no hemisféricos), CRS-025 (IV nuclear contralateral), CRS-024 (separar Horner/III/anisocoria/ptosis), CRS-027/028 (dividir), CRS-035 (desviación lingual supranuclear), rótulos CRS-001/002/050/051/042/020/034 y priors CRS-001/002 (−0,4). Huecos de formulario: movimientos anormales/parkinsonismo, Dix-Hallpike y nistagmo posicional, sacadas/persecución/convergencia, dolor y temperatura separados, maniobras radiculares, cognición (MMSE/MoCA), buscador de hallazgos, preajuste central/periférica. Detalle en `neurospot-pulir/` (local).
+### Pendiente
+Movido a [`docs/backlog/`](backlog/README.md).
 
 ## Ruleset 0.6.0 — reglas de reserva batch-02 y altura indeterminada · PENDIENTE de validación por neurólogo
 Cambios: CRS-011 solo hemicorporal y CRS-013 cruzado (bulbar); CRS-025 IV con núcleo contralateral candidato; CRS-024 dividida (III, 037 Horner, 038 anisocoria aislada, 039 ptosis parcial); CRS-027 solo INO + 060/061 (mirada) + 062 (lateropulsión); CRS-028 acotada + 063 Weber, 064 campo visual, 065 disartria, 066 mandibular; CRS-035 + 067/068 (desviación lingual sin atrofia); CRS-052 fatigabilidad, CRS-053 meníngeos + aviso `MENINGEAL_SIGNS`; CRS-001/002 prior −0.4 y rótulos. Nuevo `summary.frame`/`summary.indeterminate` (parálisis facial central: lado y sistema claros, altura abierta). UI: preajuste VII Central/Periférica/Completa, indicador «Normal sin confirmar», re-pulsar un ✓ pre-rellenado lo confirma.
-Preguntas abiertas: definición de Periférica vs Completa (¿cierre ocular en Periférica?); 024 y 038 disparan ambas con midriasis simple; empate 067/068; empate 060/061; meníngeos −0.8; olfatorio −0.3 vs −0.5; probabilidad del marco calculada sin término nulo; reflejo mandibular 0/1+.
-Nota: `ui/scripts/export-catalog.mjs` no existe en el repo.
+Preguntas abiertas: en [`docs/backlog/`](backlog/README.md) (ALG-B-01/02, ALG-C-01..04, ALG-R-01, UI-C-01).
 
 ## Revisión médica MedBot · PR #8 (f3/engine) · ruleset 0.8.0 · 2026-12-05 17:20 CET
 

@@ -46,3 +46,9 @@ Thumbs.db
 # Do not commit individual files larger than 50 MB
 atlas/
 ui/e2e/local.config.ts
+
+# Temporales: capturas de comprobación y salidas de agentes (nunca al repo)
+docs/screenshots-qa/
+docs/screenshots-ui/
+Claude outputs/
+*.fig
