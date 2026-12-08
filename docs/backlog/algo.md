@@ -3,7 +3,6 @@
 Ver [README](README.md) para el formato y el flujo.
 
 ## Bug
-- [ ] ALG-B-01 · Reflejo mandibular 0/1+ sin regla — `algo/src/normalize.ts:79` trata cualquier valor distinto de 2+ como anormal, pero CRS-066 solo acepta 3+/4+. Un 0/1+ cuenta como anormal y ninguna regla lo explica.
 - [ ] ALG-B-02 · Midriasis simple dispara CRS-024 y CRS-038 a la vez — 024 se dispara con `mydriatic` y 038 solo se excluye con ptosis, parálisis del III o reflejo fotomotor alterado (`rules-coarse.ts` ~72-83). El test solo cubre la pupila perezosa y la miosis.
 
 ## Feature
