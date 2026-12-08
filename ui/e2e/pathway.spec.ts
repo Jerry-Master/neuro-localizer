@@ -1,4 +1,4 @@
-import { canvasLooksRendered, expect, isTouch, resultCard, shot, tapAt, technicalLeaks, test, waitForCanvas, type Locator, type Page } from './fixtures'
+import { canvasLooksRendered, expect, isTouch, lightViewer, resultCard, shot, tapAt, technicalLeaks, test, waitForCanvas, type Locator, type Page } from './fixtures'
 
 // 0.4.0 «Vía completa»: from one structure to the whole pathway — the layers it crosses are shown, it is isolated (the rest
 // goes faint), a line is drawn through it and the inspector offers a station-by-station tour. Corticospinal: cortex →
@@ -29,13 +29,14 @@ async function tapOnTop(page: Page, target: Locator) {
 }
 
 async function openCase(page: Page, id: string) {
+  await lightViewer(page)
   await page.goto(`./?example=${id}&localize=1`, { waitUntil: 'networkidle' })
   await expect(resultCard(page)).toBeVisible({ timeout: 30_000 })
   await waitForCanvas(page)
 }
 
 test('vía completa: aislada, trazada y con recorrido estación a estación', async ({ page }) => {
-  test.setTimeout(150_000)   // whole-neuraxis WebGL (cortex + deep + brainstem + cord) on software rendering; DPR 1 keeps it ~30 s
+  test.setTimeout(150_000)   // whole-neuraxis WebGL (cortex + deep + brainstem + cord) on software rendering; DPR 1 + lightViewer keep it ~20-30 s locally
   await openCase(page, 'lacunar_pure_motor_right')
   await tapOnTop(page, page.locator('.nl-viewer:not(.is-full) .nl-vctl button[aria-label="Ampliar"]'))
   await expect(page.locator('.nl-viewer.is-full')).toBeVisible()

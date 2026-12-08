@@ -338,3 +338,9 @@ export async function eachSection(page: Page, fn: (id: string) => Promise<void>)
   for (const id of ids) { await openSection(page, id); await fn(id) }
   return ids
 }
+
+/** Opt into the viewer's test-only light mode (low meshes, DPR 1, no antialias) for whole-neuraxis scenes on software
+ *  WebGL. Call before page.goto. The app never sets this key, so production keeps full detail. */
+export async function lightViewer(page: Page) {
+  await page.addInitScript(() => { try { localStorage.setItem('nl.viewer.e2eLight', '1') } catch { /* no storage */ } })
+}

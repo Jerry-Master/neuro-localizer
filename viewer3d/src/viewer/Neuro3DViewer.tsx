@@ -44,7 +44,13 @@ export interface Neuro3DViewerProps {
 const ZERO: LayerUiState = { visible: false, opacity: 1 }
 export { layerDefaults }
 
+/** Test-only light mode (e2e on software WebGL): low meshes, DPR 1, no antialias. Opt-in via
+ *  localStorage 'nl.viewer.e2eLight' = '1' (set by the Playwright specs); never set by the app, so production is unchanged. */
+const e2eLight = (() => { try { return localStorage.getItem('nl.viewer.e2eLight') === '1' } catch { return false } })()
+const maxDpr = () => e2eLight ? 1 : Math.min(2, window.devicePixelRatio || 1)
+
 function pickLod(lod: Neuro3DViewerProps['lod']): 'high' | 'low' {
+  if (e2eLight) return 'low'
   if (lod && lod !== 'auto') return lod
   const nav = navigator as Navigator & { deviceMemory?: number }
   return (nav.deviceMemory ?? 8) < 4 ? 'low' : 'high'
@@ -668,7 +674,7 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
   const onMoved = useCallback(() => setStatsVersion(v => v + 1), [])
   const [pinVisible, setPinVisible] = useState(false)
   const [hiddenHemi, setHiddenHemi] = useState<'l' | 'r' | null>(null)
-  const [dpr, setDpr] = useState(() => Math.min(2, window.devicePixelRatio || 1))
+  const [dpr, setDpr] = useState(maxDpr)
   const [hint, setHint] = useState(() => { try { return !localStorage.getItem('nl.viewer.hint.v1') } catch { return true } })
   const lod = useMemo(() => pickLod(props.lod), [props.lod])
   const navRef = useRef<NavApi | null>(null)
@@ -844,9 +850,9 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
   return (
     <div className="n3d" style={props.style} tabIndex={0} onKeyDown={onKey} aria-label="Visor 3D del sistema nervioso. Arrastra para rotar, pellizca o usa la rueda para acercar.">
       <Canvas camera={{ fov: 35, position: [-250, 120, 180], near: 1, far: 6000 }} dpr={dpr} performance={{ min: 0.5 }}
-        gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }} frameloop="demand"
+        gl={{ antialias: !e2eLight, alpha: true, preserveDrawingBuffer: true }} frameloop="demand"
         onCreated={st => { if (exposeHooks) (window as unknown as Record<string, unknown>).__n3d = st }}>
-        <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(Math.min(2, window.devicePixelRatio || 1))} />
+        <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(maxDpr())} />
         <AdaptiveDpr />
         <hemisphereLight args={['#ffffff', '#445566', 1.1]} />
         <directionalLight position={[-200, 300, 200]} intensity={1.1} />

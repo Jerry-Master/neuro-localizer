@@ -160,7 +160,7 @@ export const UX = {
   'v3.insp.role.lesion': e('Localización más compatible', 'Most compatible localization'), 'v3.insp.role.candidate': e('Posible afectación', 'Possible involvement'),
   'v3.insp.role.pathway': e('Vía implicada', 'Pathway involved'), 'v3.insp.role.spared': e('Sin signos de afectación', 'No signs of involvement'),
   'v3.insp.role.territory': e('Territorio vascular compatible', 'Compatible vascular territory'), 'v3.insp.role.none': e('No implicada en este resultado', 'Not involved in this result'),
-  'v3.insp.explains': e('Explica en este paciente', 'Explains in this patient'), 'v3.insp.schematic': e('Esquema, no anatomía real', 'Schematic, not real anatomy'),
+  'v3.insp.explains': e('Explica en este paciente', 'Explains in this patient'), 'v3.insp.schematic': e('Esquema, no anatomía real', 'Schematic, not real anatomy'), 'v3.insp.atlas': e('Atlas (anatomía registrada)', 'Atlas (registered anatomy)'),
   'v3.tour.title': e('Recorrido de la vía', 'Pathway tour'), 'v3.tour.prev': e('Estación anterior', 'Previous station'), 'v3.tour.next': e('Estación siguiente', 'Next station'),
   'v3.tour.station': e('Estación {i} de {n}', 'Station {i} of {n}'),
   'v3.insp.center': e('Centrar', 'Centre'), 'v3.insp.pathway': e('Vía completa', 'Whole pathway'), 'v3.insp.isolate': e('Aislar', 'Isolate'),
