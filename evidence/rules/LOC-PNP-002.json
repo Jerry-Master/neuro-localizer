@@ -8,8 +8,15 @@
       "quote": "an ascending pattern of weakness is more common, with the lower extremities affected earlier than the upper extremities … deep tendon reflexes are typically absent (areflexia) or reduced",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532254/",
       "accessed": "2026-12-07"
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.1",
+      "type": "textbook",
+      "page": "327",
+      "quote": "Presentation is with ascending progressive weakness, areflexia, and tingling paresthesias of the hands and feet … Clinical variants of AIDP have been identified with diplopia and ataxia (Miller Fisher variant), vertigo, or sensory more than motor involvement.",
+      "url": null
     }
   ],
   "verdict": "corrected",
-  "notes": "Excepciones: AMAN y Bickerstaff pueden conservar reflejos. Corregido en 0.10.0: con sensibilidad explorada y normal (patrón motor puro) GBS motor y Lambert-Eaton no se separan sin evolución temporal ni facilitación → tope 0,5 y «aproximada» (antes «localized» 0,66 en el caso M03)."
+  "notes": "Excepciones: AMAN y Bickerstaff pueden conservar reflejos. Corregido en 0.10.0: con sensibilidad explorada y normal (patrón motor puro) GBS motor y Lambert-Eaton no se separan sin evolución temporal ni facilitación → tope 0,5 y «aproximada» (antes «localized» 0,66 en el caso M03). Tope 0,6 con parálisis horizontal conjugada bilateral (ALG-F-05, revisión MedBot 0.9.0 §3 punto 3, aplicado desde 0.9.1): es un signo pontino (Blumenfeld p. 588) que el GBS no explica bien (la oftalmoparesia del Miller Fisher es otra variante), así que el enclaustramiento (BS-040) sigue en el diferencial. El tope 0,6 es criterio de revisión, sin cifra en la fuente."
 }

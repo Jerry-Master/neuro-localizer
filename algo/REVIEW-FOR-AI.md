@@ -1207,7 +1207,8 @@ AND centralSpan()
   ``` → overrides cap, approximate
 - Evidence (`evidence/rules/LOC-PNP-002.json`): **CORRECTED** — Debilidad ascendente difusa con arreflexia → raíces y nervios periféricos difusos (Guillain-Barré).
   - StatPearls: Guillain-Barre Syndrome (review) <https://www.ncbi.nlm.nih.gov/books/NBK532254/>: “an ascending pattern of weakness is more common, with the lower extremities affected earlier than the upper extremities … deep tendon reflexes are typically absent (areflexia) or reduced”
-  - Notes: Excepciones: AMAN y Bickerstaff pueden conservar reflejos. Corregido en 0.10.0: con sensibilidad explorada y normal (patrón motor puro) GBS motor y Lambert-Eaton no se separan sin evolución temporal ni facilitación → tope 0,5 y «aproximada» (antes «localized» 0,66 en el caso M03).
+  - Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.1, p. 327 (textbook): “Presentation is with ascending progressive weakness, areflexia, and tingling paresthesias of the hands and feet … Clinical variants of AIDP have been identified with diplopia and ataxia (Miller Fisher variant), vertigo, or sensory more than motor involvement.”
+  - Notes: Excepciones: AMAN y Bickerstaff pueden conservar reflejos. Corregido en 0.10.0: con sensibilidad explorada y normal (patrón motor puro) GBS motor y Lambert-Eaton no se separan sin evolución temporal ni facilitación → tope 0,5 y «aproximada» (antes «localized» 0,66 en el caso M03). Tope 0,6 con parálisis horizontal conjugada bilateral (ALG-F-05, revisión MedBot 0.9.0 §3 punto 3, aplicado desde 0.9.1): es un signo pontino (Blumenfeld p. 588) que el GBS no explica bien (la oftalmoparesia del Miller Fisher es otra variante), así que el enclaustramiento (BS-040) sigue en el diferencial. El tope 0,6 es criterio de revisión, sin cifra en la fuente.
 
 ### LOC-NMJ-001  [PENDING-NO-DOCTOR-REVIEW]
 - Evaluated: once (no side binding).
@@ -1326,6 +1327,8 @@ AND NOT exam[/mental_status/consciousness] ∈ {drowsy, stuporous, comatose}
   ```
 - Evidence (`evidence/rules/LOC-BS-040.json`): **SUPPORTED** — Tetraparesia con afectación bulbar/facial bilateral y mirada horizontal abolida, con mirada vertical y conciencia conservadas → base de la protuberancia bilateral (enclaustramiento).
   - Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 14.1, p. 627 (textbook): “The usual cause is an infarct in the ventral pons affecting the bilateral corticospinal and corticobulbar tracts … locked-in syndrome often spares vertical eye movements and eye opening.”
+  - Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.8, p. 588 (textbook): “In the pontine tegmentum near the abducens nucleus, an additional important horizontal gaze center called the paramedian pontine reticular formation (PPRF) provides inputs from the cortex and other pathways to the abducens nucleus, resulting in lateral horizontal gaze.”
+  - Notes: Excepción ALG-F-05 (revisión MedBot 0.9.0 §3 punto 3, aplicada desde 0.9.1): con parálisis horizontal conjugada bilateral (signo pontino: centros de la mirada horizontal en el tegmento pontino, Blumenfeld p. 588) la arreflexia sin plantar extensor y el cierre ocular débil bilateral pasan de «incompatible» a «soft»; la oftalmoparesia del Miller Fisher es otra cosa (variante periférica con diplopía y ataxia, Blumenfeld p. 327). Sonda PR25.
 
 ### LOC-NMJ-002  [CORRECTED-AWAITING-RECHECK]
 - Evaluated: once (no side binding).
