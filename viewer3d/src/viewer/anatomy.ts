@@ -33,10 +33,46 @@ export function explodeGroup(id: string): string {
 export const FIXED_GROUPS = new Set(['pns', 'vasc', 'terr'])
 
 /** Structures drawn as schematic geometry (no registered anatomical source). */
-export const isSchematic = (id: string) =>
+/** Legacy ID heuristic; only used when the registry has no `fidelity` for an ID (or is not loaded yet). */
+export const isSchematicByPattern = (id: string) =>
   id.startsWith('pns.') || /optic_radiation|corona_radiata|dentate_nucleus/.test(id) || id.startsWith('cn.1.') ||
   /^bs\.[a-z]+\.[lrm]\.(locus_coeruleus|pprf|rimlf|spinal_trigeminal_nucleus|trigeminal_(principal_sensory|motor)_nucleus|nucleus_(gracilis|cuneatus)|descending_sympathetic|corticobulbar_tract|ventral_trigeminothalamic_tract|pyramidal_decussation|medial_lemniscus_decussation|area_postrema|raphe_nuclei|cn(3|6|7|12)_fascicle)$/.test(id) ||
   /^bs\.medulla\.[lr]\.medial_longitudinal_fasciculus$/.test(id) || /^sc\.[a-z0-9]+\.[lr]\.intermediolateral_column$/.test(id)
+
+export type Fidelity = 'atlas' | 'schematic'
+type FidRow = { id?: string; fidelity?: string }
+type FidPattern = { id_template?: string; fidelity?: string; tracts?: { key: string; fidelity?: string }[] }
+/** Registry shape needed here (docs/atlas-registry-draft.json): object rows with `fidelity`, plus spinal-cord `patterns`. */
+export type FidelityRegistry = { regions?: FidRow[] | Record<string, unknown>; patterns?: Record<string, FidPattern> }
+const fidCache = new WeakMap<object, Map<string, Fidelity>>()
+const asFid = (f: unknown): Fidelity | null => (f === 'atlas' || f === 'schematic' ? f : null)
+function fidIndex(reg: FidelityRegistry): Map<string, Fidelity> {
+  const hit = fidCache.get(reg); if (hit) return hit
+  const m = new Map<string, Fidelity>()
+  const rows = Array.isArray(reg.regions) ? reg.regions : Object.entries(reg.regions ?? {}).map(([id, r]) => (r && typeof r === 'object' && !Array.isArray(r) ? { id, ...(r as FidRow) } : { id }))
+  for (const r of rows) { const f = asFid(r.fidelity); if (r.id && f) m.set(r.id, f) }
+  for (const p of Object.values(reg.patterns ?? {})) {
+    const t = p.id_template ?? ''
+    for (const tr of p.tracts ?? []) {
+      const f = asFid(tr.fidelity) ?? asFid(p.fidelity); if (!f) continue
+      // sc.{level}.{lat}.{tract} → key "*:tract" (level/lat-independent); midline templates have a literal tract.
+      const key = t.includes('{tract}') ? tr.key : t.split('.').pop()!
+      m.set(`sc:*:${key}`, f)
+    }
+  }
+  fidCache.set(reg, m); return m
+}
+/** Fidelity of one structure from the registry's `fidelity` field (ID row, else the spinal-cord pattern's tract);
+ *  falls back to the ID heuristic when the registry is missing or lacks the ID. */
+export function fidelityOf(id: string, reg?: FidelityRegistry | null): Fidelity {
+  if (reg) {
+    const m = fidIndex(reg)
+    const f = m.get(id) ?? (/^sc\.[a-z0-9]+\.[lrm]\./.test(id) ? m.get(`sc:*:${id.split('.').slice(3).join('.')}`) : undefined)
+    if (f) return f
+  }
+  return isSchematicByPattern(id) ? 'schematic' : 'atlas'
+}
+export const isSchematic = (id: string, reg?: FidelityRegistry | null) => fidelityOf(id, reg) === 'schematic'
 
 const LEVELS = [...'12345678'].map((n) => `c${n}`).concat([...Array(12)].map((_, i) => `t${i + 1}`), [...'12345'].map((n) => `l${n}`), [...'12345'].map((n) => `s${n}`), ['co1'])
 

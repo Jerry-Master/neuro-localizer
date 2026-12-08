@@ -96,6 +96,7 @@ html.nl-viewer-lock, body.nl-viewer-lock { overflow: hidden; overscroll-behavior
   width: min(360px, calc(100% - 2 * var(--nl-hit) - 4 * var(--nl-space-3))); max-height: 46%; overflow-y: auto; margin: 0; box-shadow: var(--nl-shadow-3); }
 .nl-vinsp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--nl-space-2); }
 .nl-vinsp-head h3 { margin: 0; font-size: var(--nl-text-md); font-weight: var(--nl-weight-semibold); }
+.nl-vinsp-atlas { color: var(--nl-text-muted); }
 .nl-vinsp-schem { color: var(--nl-warning-fg); font-weight: var(--nl-weight-semibold); }
 .nl-vinsp-role { margin: 0; font-size: var(--nl-text-sm); font-weight: var(--nl-weight-semibold); }
 .nl-role-tag-lesion { color: var(--nl-lesion-default, #c2185b); }

@@ -78,7 +78,7 @@ test('visor 3D: buscar una estructura, ficha clínica, separar estructuras y cor
   const insp = page.locator('.nl-vinsp')
   await expect(insp).toBeVisible()
   await expect(insp.locator('.nl-vinsp-role')).toContainText('Localización más compatible')
-  await expect(insp).toContainText('Esquema')
+  await expect(insp.locator('[data-fidelity="schematic"]')).toContainText('Esquema')   // registry fidelity, not ID regex
   expect(await technicalLeaks(page)).toEqual([])
   await shot(page, 'v3-04-ficha')
   await page.locator('.nl-viewer.is-full .nl-vctl button[aria-label="Corte"]').tap()
