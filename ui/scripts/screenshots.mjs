@@ -9,7 +9,7 @@ import { chromium } from 'playwright-core'
 
 const BASE = (process.env.BASE ?? 'http://127.0.0.1:5180/').replace(/\/?$/, '/')
 const MODE = process.env.MODE ?? 'all'
-const OUT = new URL('../../docs/screenshots-ui/', import.meta.url).pathname
+const OUT = new URL('../e2e/build/shots-ui/', import.meta.url).pathname
 fs.mkdirSync(OUT, { recursive: true })
 const exe = process.env.CHROME ?? ['/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => fs.existsSync(p))
 const browser = await chromium.launch({ executablePath: exe, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })

@@ -21,8 +21,6 @@ Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d
 - [ ] UI-F-11 · Comprobar que el texto del chequeo final («secciones no tocadas») dice lo que hace, que es confirmar todos los valores por defecto (`FinalCheck.tsx`).
 
 ## Refactor
-- [ ] UI-R-01 · Capturas de e2e fuera de `docs/` — `QA_DIR` en `ui/e2e/fixtures.ts` y `ui/e2e/global-setup.ts` aún escriben en `docs/screenshots-qa` (ignorado por git desde 2026-12). Pasarlo a `ui/e2e/build/shots` y actualizar la ruta del artifact en `.github/workflows/ci.yml` y `ui/e2e/README.md`.
-- [ ] UI-R-02 · `ui/scripts/screenshots.mjs` y `ui/scripts/e2e-zero.mjs` escriben en `docs/screenshots-ui/` (ignorado por git desde 2026-12). Moverlos a una carpeta de build.
 
 ## Bloqueado: validación clínica
 - [ ] UI-C-01 · Preajuste VII «Periférica» frente a «Completa»: ¿«Periférica» debe marcar el cierre ocular débil? Hoy no lo toca (`ui/src/catalog/catalog.ts`, preajustes VII).
