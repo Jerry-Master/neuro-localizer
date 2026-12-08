@@ -3,7 +3,7 @@ import type { PointerEvent as RPointerEvent, TouchEvent as RTouchEvent } from 'r
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ClipState, HighlightPayload, LayerUiState, LesionType, Neuro3DViewerHandle, ResolvedEntry, ViewName } from '../../../viewer3d/src/viewer/types'
 import type { RegionPick } from '../../../viewer3d/src/viewer/Neuro3DViewer'
-import { blurbOf, fidelityOf, type FidelityRegistry, pathStations, pathwayOf, SYSTEM_ES } from '../../../viewer3d/src/viewer/anatomy'
+import { blurbOf, fidelityOf, type FidelityRegistry, pathStations, pathwayOf, stationName, SYSTEM_ES } from '../../../viewer3d/src/viewer/anatomy'
 import RENDERABLE from '../../../viewer3d/pipeline/renderable-ids.json'   // every id with geometry, loaded or not (a pathway may cross layers not yet shown)
 import { ux, type UxKey } from '../i18n/ux'
 import { findingText } from '../model/format'
@@ -183,17 +183,8 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
       for (const k of need) next[k] = { visible: true, opacity: cur[k]?.opacity ?? defaults[k]?.opacity ?? 1 }
       setLayers(next)
     }
-    const name = (xs: string[]) => {
-      if (xs.length > 1 && xs.every((x) => /^bs\.medulla\.[lr]\.nucleus_(gracilis|cuneatus)$/.test(x))) return 'Núcleos grácil y cuneiforme'
-      const a = ref.current?.getLabel(xs[0]) ?? (reg ? fullName(reg, xs[0]) : null); if (!a) return ''
-      if (xs.length < 2 || !/^sc\./.test(xs[0])) return a.replace(/ (izq|der)\.$/, '').replace(/ \((base pontina|pedúnculo|pirámide)[^)]*\)/, '')
-        + (xs.length > 1 && /^bs\./.test(xs[0]) ? ' (tronco del encéfalo)' : '')
-      const lv = (id: string) => id.split('.')[1].toUpperCase()
-      const rank = (id: string) => { const m = lv(id).match(/^([CTLS]|CO)(\d*)$/); return m ? 'CTLSCO'.indexOf(m[1]) * 100 + Number(m[2] || 0) : 999 }
-      const ord = [...xs].sort((p, q) => rank(p) - rank(q))
-      return `${a.replace(/ [CTLS]\d+ (izq|der)\.$/, '').replace(/ (izq|der)\.$/, '')} ${lv(ord[0])}–${lv(ord[ord.length - 1])}`
-    }
-    const stations = pathStations(ids).map((st) => ({ ids: st.ids, name: name(st.ids) }))
+    const lab = (id: string) => ref.current?.getLabel(id) ?? (reg ? fullName(reg, id) : null)
+    const stations = pathStations(ids).map((st) => ({ ids: st.ids, name: stationName(st, lab, l) }))
     ref.current?.selectIds(ids, true, label, { path: true, line })
     setIsolate(true)
     setPath({ ids, stations, i: 0, label })

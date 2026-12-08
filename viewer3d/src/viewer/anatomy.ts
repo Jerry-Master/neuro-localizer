@@ -209,6 +209,38 @@ export function pathStations(ids: string[]): { key: string; ids: string[]; serie
 }
 
 type L = { es: string; en: string }
+/** Names of the stations that pathStations builds from several different pieces (its grouping keys above). Every other
+ *  station is named from the registry label of its first piece. */
+const GROUP_NAMES: [RegExp, L][] = [
+  [/^sc\.\*\.[lr]\.dorsal_columns$/, { es: 'Cordones posteriores', en: 'Dorsal columns' }],
+  [/^bs\.medulla\.[lr]\.dorsal_column_nuclei$/, { es: 'Núcleos grácil y cuneiforme', en: 'Gracile and cuneate nuclei' }],
+  [/^wm\.[lr]\.optic_radiation$/, { es: 'Radiación óptica', en: 'Optic radiation' }],
+  [/^cn\.2\.nerves$/, { es: 'Nervios ópticos', en: 'Optic nerves' }],
+  [/^pns\.brachial\.[lr]\.roots$/, { es: 'Raíces del plexo braquial', en: 'Brachial plexus roots' }],
+  [/^pns\.lumbosacral\.[lr]\.roots$/, { es: 'Raíces del plexo lumbosacro', en: 'Lumbosacral plexus roots' }],
+  [/^pns\.brachial\.[lr]\.trunks$/, { es: 'Troncos del plexo braquial', en: 'Brachial plexus trunks' }],
+  [/^pns\.brachial\.[lr]\.cords$/, { es: 'Fascículos del plexo braquial', en: 'Brachial plexus cords' }],
+]
+const LV_RANK = (lv: string) => { const m = lv.match(/^(CO|[CTLS])(\d*)$/); return m ? 'CTLSCO'.indexOf(m[1]) * 100 + Number(m[2] || 0) : 999 }
+/** Segmental range of the pieces (cord segments `sc.c5.*`, plexus roots `*.root_c5`), e.g. «C1–S5»; '' if none. */
+function levelRange(ids: string[]): string {
+  const lvs = [...new Set(ids.map((id) => (id.match(/^sc\.([a-z0-9]+)\./) ?? id.match(/\.root_([a-z0-9]+)$/))?.[1]?.toUpperCase()).filter((x): x is string => !!x))]
+  if (!lvs.length) return ''
+  lvs.sort((p, q) => LV_RANK(p) - LV_RANK(q))
+  return lvs.length > 1 ? `${lvs[0]}–${lvs[lvs.length - 1]}` : lvs[0]
+}
+/** Tour name of a station («Vía completa»): multi-piece groups get a clinical name (plus their segmental range), a series
+ *  along the cord its tract and range, a series through the brainstem its tract; single pieces their registry label
+ *  without the side. `label` is the registry label of an id (Spanish only, so single pieces stay in Spanish). */
+export function stationName(st: { key: string; ids: string[] }, label: (id: string) => string | null, l: 'es' | 'en' = 'es'): string {
+  const lv = st.ids.length > 1 ? levelRange(st.ids) : ''
+  const g = st.ids.length > 1 ? GROUP_NAMES.find(([re]) => re.test(st.key)) : undefined
+  if (g) return lv ? `${g[1][l]} ${lv}` : g[1][l]
+  const a = label(st.ids[0]); if (!a) return ''
+  const bare = a.replace(/ (izq|der)\.$/, '').replace(/ (izquierd[oa]|derech[oa])$/, '').replace(/ \(lado (izquierdo|derecho)\)$/, '')
+  if (st.ids.length > 1 && /^sc\./.test(st.ids[0])) return `${bare.replace(/ [CTLS]\d+$/, '')} ${lv}`
+  return bare.replace(/ \((base pontina|pedúnculo|pirámide)[^)]*\)/, '') + (st.ids.length > 1 && /^bs\./.test(st.ids[0]) ? (l === 'en' ? ' (brainstem)' : ' (tronco del encéfalo)') : '')
+}
 /** Inspector blurb: what the structure does and what a lesion there typically produces (orientation, pending review). */
 const BLURBS: [RegExp, L][] = [
   [/^ctx\.[lr]\.(precentral|paracentral)$/, { es: 'Corteza motora primaria. Lesión: debilidad contralateral de primera motoneurona (cara y mano si es lateral; pierna si es medial/paracentral).', en: 'Primary motor cortex. Lesion: contralateral upper motor neuron weakness (face/hand laterally, leg medially).' }],
