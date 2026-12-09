@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { mapHighlight, zoneFor } from '../src/result/highlight'
 import { present } from '../src/result/present'
 import { globLabel, nodeText, predicateText, signLabel, templateText } from '../src/result/explain'
-import { blurbOf, explodeGroup, fidelityOf, functionalUnit, isSchematic, isSchematicByPattern, pathStations, pathwayOf, stationName } from '../../viewer3d/src/viewer/anatomy'
+import { blurbOf, explodeGroup, fidelityOf, functionalUnit, isSchematic, isSchematicByPattern, pathStationLabel, pathStations, pathwayOf, stationName } from '../../viewer3d/src/viewer/anatomy'
 import RENDERABLE from '../../viewer3d/pipeline/renderable-ids.json'
 import { buildGraph } from '../src/components/DecisionGraph'
 import { localize } from '../../algo/src/index.ts'
@@ -137,6 +137,18 @@ describe('3D anatomy helpers', () => {
     for (const n of [...med, ...names('sc.c5.l.fasciculus_gracilis'), ...names('wm.l.optic_tract')]) expect(n).not.toMatch(/izquierd|derech|asa de Meyer|Raíz C|^Fascículo (lateral|medial)|^Tronco superior|^$/)
     // single pieces and cord series keep the registry label (side dropped) and the segmental range
     expect(stationName({ key: 'x', ids: ['sc.c1.r.lateral_corticospinal', 'sc.s5.r.lateral_corticospinal', 'sc.t4.r.lateral_corticospinal'] }, () => 'Haz corticoespinal lateral C1 der.')).toBe('Haz corticoespinal lateral C1–S5')
+  })
+  it('floating label of a pathway station names the station, not its first piece (3D-F-05)', () => {
+    const ids = (RENDERABLE as { ids: string[] }).ids
+    const lab = (id: string) => fullName(reg as never, id)
+    const short = (id: string) => `short:${id}`
+    const sts = pathStations(pathwayOf('pns.brachial.l.median', ids)!.ids)
+    const roots = sts.find((st) => st.key === 'pns.brachial.l.roots')!
+    expect(pathStationLabel(roots, lab, short)).toBe('Raíces del plexo braquial C6–T1')
+    expect(pathStationLabel(roots, lab, short, 'en')).toBe('Brachial plexus roots C6–T1')
+    // a single piece keeps the viewer's short label (with the side)
+    const nerve = sts.find((st) => st.ids.length === 1)!
+    expect(pathStationLabel(nerve, lab, short)).toBe(`short:${nerve.ids[0]}`)
   })
   it('schematic flags, explode groups and clinical blurbs', () => {
     expect(isSchematic('pns.brachial.l.median')).toBe(true)

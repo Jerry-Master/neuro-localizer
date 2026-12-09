@@ -185,7 +185,7 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
     }
     const lab = (id: string) => ref.current?.getLabel(id) ?? (reg ? fullName(reg, id) : null)
     const stations = pathStations(ids).map((st) => ({ ids: st.ids, name: stationName(st, lab, l) }))
-    ref.current?.selectIds(ids, true, label, { path: true, line })
+    ref.current?.selectIds(ids, true, label, { path: true, line, lang: l })
     setIsolate(true)
     setPath({ ids, stations, i: 0, label })
   }

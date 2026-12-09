@@ -68,7 +68,11 @@ test('vía completa: aislada, trazada y con recorrido estación a estación', as
     await tapOnTop(page, tour.locator('button[aria-label="Estación siguiente"]'))
     await expect(tour).toContainText(`Estación ${i} de 6`)
   }
-  if (last === 6) await expect(tour).toContainText('Corticoespinal lateral C1–S2')
+  if (last === 6) {
+    await expect(tour).toContainText('Corticoespinal lateral C1–S2')
+    // 3D-F-05: the floating 3D label names the station (whole tract along the cord), not its first segment
+    await expect(page.locator('.n3d-anchor[role="status"] .n3d-label')).toHaveText('Corticoespinal lateral C1–S2')
+  }
   await expect.poll(() => canvasLooksRendered(page, page.locator('.nl-viewer-canvas canvas').first()), { message: 'canvas drawn at the last station', timeout: 30_000 }).toBe(true)
   await shot(page, 'path-02-medula')
   expect(await technicalLeaks(page)).toEqual([])

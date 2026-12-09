@@ -241,6 +241,11 @@ export function stationName(st: { key: string; ids: string[] }, label: (id: stri
   if (st.ids.length > 1 && /^sc\./.test(st.ids[0])) return `${bare.replace(/ [CTLS]\d+$/, '')} ${lv}`
   return bare.replace(/ \((base pontina|pedúnculo|pirámide)[^)]*\)/, '') + (st.ids.length > 1 && /^bs\./.test(st.ids[0]) ? (l === 'en' ? ' (brainstem)' : ' (tronco del encéfalo)') : '')
 }
+/** Floating 3D label of a «Vía completa» station (3D-F-05): the tour name when the station groups several pieces (so it reads
+ *  «Raíces del plexo braquial C5–T1», not the first root), else the short label of its only piece (`short`, with side). */
+export function pathStationLabel(st: { key: string; ids: string[] }, label: (id: string) => string | null, short: (id: string) => string | null, l: 'es' | 'en' = 'es'): string | null {
+  return (st.ids.length > 1 ? stationName(st, label, l) : '') || short(st.ids[0])
+}
 /** Inspector blurb: what the structure does and what a lesion there typically produces (orientation, pending review). */
 const BLURBS: [RegExp, L][] = [
   [/^ctx\.[lr]\.(precentral|paracentral)$/, { es: 'Corteza motora primaria. Lesión: debilidad contralateral de primera motoneurona (cara y mano si es lateral; pierna si es medial/paracentral).', en: 'Primary motor cortex. Lesion: contralateral upper motor neuron weakness (face/hand laterally, leg medially).' }],
