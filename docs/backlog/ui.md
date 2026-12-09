@@ -3,7 +3,6 @@
 Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d.md).
 
 ## Bug
-- [ ] UI-B-03 · Filas con lado: «Normal» solo confirma D — la fila arranca en «D». Pulsar Normal confirma el lado derecho, y el izquierdo sigue prerrellenado (`src: default`) aunque se ve igual («I: Normal», sin «sin confirmar»). El motor lo quita (`stripDefaults`) y «Explora esto» lo sigue pidiendo. Reproducir: Pares craneales → «XII · Atrofia lingual» → Normal (con D) → Localizar. Pasa igual con el tono («Espástico» solo en D si no se elige Bilateral). `FieldRow.tsx` ~170/233. Además, al pulsar una sugerencia, abrir la fila con su lado ya elegido.
 - [ ] UI-B-04 · Buscador y espasticidad — «espasticidad» lleva a Ashworth («Espasticidad y otros»), no a «Tono MMII → Espástico», que es lo que usa DRV-UMN-001. «hipertonía» no encuentra nada. «espástico» sí lo encuentra. Relacionado con UI-B-02.
 - [ ] UI-B-07 · El buscador no encuentra búsquedas con lado: «codo derecho» no da nada, solo «codo». Debería entender lado (derecho/izquierdo/bilateral) y llevar al campo de ese lado (`ui/src/model/search.ts`). Visto al probar ALG-B-01.
 - [ ] UI-B-08 · El buscador no encuentra «anestesia» ni «vértigo», y «hipoestesia» solo da síndromes, no la sección de sensibilidad. Se pueden añadir como `terms` de la sección (`ui/src/catalog/catalog.ts`, mecanismo de UI-B-02).

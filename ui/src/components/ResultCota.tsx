@@ -2,7 +2,7 @@
 // 3: audited chain (decision graph + full reasoning). Everything comes from the engine output; nothing is invented.
 import { Check, ChevronDown, GitBranch, Minus, X } from 'lucide-react'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { useApp, useT } from '../app/ctx'
+import { useApp, useT, type FocusSide } from '../app/ctx'
 import { against, discriminators, headlineAlternatives, hypothesisTitle, reasoningSplit, renderStep, scaleOf, structureName, suggestions, territoryName } from '../result/present'
 import { pointerLabel } from '../model/format'
 import { runEngine } from '../engine/run'
@@ -67,7 +67,7 @@ export function UndeterminedHead({ out }: { out: any }) {
 
 /** «En duda»: the other hypotheses with their percentage; one opens with for / against and what to examine.
  *  0.4.0: the unmodelled share («otra localización») is listed too, so the percentages add up honestly. */
-export function Doubts({ out, others, exam, onExamine, title }: { out: any; others: any[]; exam: any; onExamine?: (s: string, p?: string) => void; title?: string }) {
+export function Doubts({ out, others, exam, onExamine, title }: { out: any; others: any[]; exam: any; onExamine?: (s: string, p?: string, side?: FocusSide) => void; title?: string }) {
   const { l } = useT()
   const [open, setOpen] = useState<string>('')
   const o = others.find((x) => x.id === open)
