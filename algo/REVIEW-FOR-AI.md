@@ -68,7 +68,7 @@ For every hypothesis (rule × side that fired):
 - A rule with lesion side `dominant` that fires on body side S requires the dominant hemisphere to be opposite S, else it is skipped with warning "crossed aphasia".
 - Engine warnings (informational): acute-phase UMN may look flaccid; spinal shock possible; segment ≠ vertebral level; sensory ataxia not excluded when proprioception/vibration unexamined; conus vs cauda not separable by exam (imaging note); language dominance assumed left; neglect in dominant hemisphere.
 
-Pinned atlas registry: `0.4.3-draft`. Counts — derive rules: 36 (20 approved, 8 corrected_pending_recheck, 8 pending); specific localize rules: 84 (11 approved, 21 corrected_pending_recheck, 52 pending); coarse/cognitive localize rules: 70 (0 approved, 0 corrected_pending_recheck, 70 pending).
+Pinned atlas registry: `0.4.4-draft`. Counts — derive rules: 36 (20 approved, 8 corrected_pending_recheck, 8 pending); specific localize rules: 84 (11 approved, 21 corrected_pending_recheck, 52 pending); coarse/cognitive localize rules: 70 (0 approved, 0 corrected_pending_recheck, 70 pending).
 
 ## 3. Reference tables
 
