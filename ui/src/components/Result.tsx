@@ -1,7 +1,7 @@
 import { ChevronDown, ChevronRight, Info, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import type { LesionType } from '../../../viewer3d/src/viewer/types'
-import { useApp, useT } from '../app/ctx'
+import { useApp, useT, type FocusSide } from '../app/ctx'
 import { abnormalCount, hasDefaults, pendingItems } from '../model/defaults'
 import type { Key } from '../i18n/strings'
 import { against, discriminators, headlineAlternatives, headlineTitle, hypothesisTitle, isCoarse, notices, present, reasoningSplit, scaleOf, structureName, suggestions, territoryName, unexplainedPhrases } from '../result/present'
@@ -40,7 +40,7 @@ function Unexplained({ h, exam }: { h: any; exam: any }) {
 }
 const CoarseTag = ({ h }: { h: any }) => { const { l } = useT(); return isCoarse(h) ? <span className="nl-coarse">{ux('result.coarse', l)}</span> : null }
 
-export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: any; nature: string; setNature: (n: string) => void; exam?: any; onExamine?: (section: string, ptr?: string) => void }) {
+export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: any; nature: string; setNature: (n: string) => void; exam?: any; onExamine?: (section: string, ptr?: string, side?: FocusSide) => void }) {
   const { t, l } = useT()
   const [others, setOthers] = useState(false)
   const [missing, setMissing] = useState(false)

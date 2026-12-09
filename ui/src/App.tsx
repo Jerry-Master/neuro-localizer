@@ -1,8 +1,8 @@
 import { BookOpen, ChevronLeft, Ellipsis, ListChecks, Mic } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
-import { SECTIONS } from './catalog/catalog'
+import { FIELDS, SECTIONS } from './catalog/catalog'
 import type { Locale } from './catalog/types'
-import { Ctx, type AppCtx } from './app/ctx'
+import { Ctx, type AppCtx, type FocusRequest, type FocusSide } from './app/ctx'
 import { EXAMPLES, EXAMPLE_GROUPS } from './app/examples'
 import { tr, trn } from './i18n/strings'
 import { blockers, serialize } from './model/exam'
@@ -42,6 +42,7 @@ export function App() {
   const [l] = useState<Locale>(params.get('lang') === 'en' ? 'en' : 'es')
   const [state, dispatch] = useReducer(reducer, undefined, initialState)
   const [openMore, setOpenMore] = useState<Set<string>>(new Set())
+  const [focus, setFocus] = useState<FocusRequest | null>(null)
   // All sections folded at rest: each header already says what will be sent.
   const [open, setOpen] = useState<string>('')
   const [panel, setPanel] = useState<Panel>(null)
@@ -55,6 +56,7 @@ export function App() {
   const [toastMsg, setToastMsg] = useState<string | null>(null)
   const [menu, setMenu] = useState(false)
   const [syn, setSyn] = useState<Preset | null>(null)
+  const [synSide, setSynSide] = useState<PresetSide | undefined>(undefined)
   const [mobileResult, setMobileResult] = useState(false)
   // The fixed «Localizar» bar can wrap and grow: publish its real height so nothing (checkbox, last cards, Anosognosia) hides under it.
   const barRef = useRef<HTMLDivElement>(null)
@@ -79,7 +81,7 @@ export function App() {
   const toggleMore = useCallback((id: string, on?: boolean) => setOpenMore((s) => {
     const n = new Set(s); const want = on ?? !n.has(id); if (want) n.add(id); else n.delete(id); return n
   }), [])
-  const ctx: AppCtx = useMemo(() => ({ l, state, dispatch, toast, openMore, toggleMore }), [l, state, toast, openMore, toggleMore])
+  const ctx: AppCtx = useMemo(() => ({ l, state, dispatch, toast, openMore, toggleMore, focus }), [l, state, toast, openMore, toggleMore, focus])
 
   const nFindings = Object.keys(state.entries).length
   const nAbnormal = useMemo(() => abnormalCount(state.entries), [state.entries])
@@ -163,19 +165,20 @@ export function App() {
   )
 
   // Search / group jump: open the section (and «Más» when the item lives there), then scroll to the row or group.
-  const goTo = (id: string, ptr?: string, group?: string, more?: boolean) => {
+  const goTo = (id: string, ptr?: string, group?: string, more?: boolean, side?: FocusSide, block: ScrollLogicalPosition = 'center') => {
     setMobileResult(false); setResView(false); setOpen(id)
+    if (ptr && side) setFocus((f) => ({ ptr, side, n: (f?.n ?? 0) + 1 }))
     if (more) { toggleMore(`${id}.more`, true); SECTIONS.find((s) => s.id === id)?.groups.forEach((g) => { if (g.more) toggleMore(g.id, true) }) }
     window.setTimeout(() => {
       const sec = document.querySelector(`section[data-section="${id}"]`)
       const el = (ptr ? sec?.querySelector(`[data-ptr="${ptr}"]`) : null) ?? (group ? sec?.querySelector(`[data-group="${group}"]`) : null) ?? sec
-      el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-      if (ptr && el instanceof HTMLElement) { el.classList.add('nl-found'); window.setTimeout(() => el.classList.remove('nl-found'), 1800) }
+      el?.scrollIntoView({ behavior: 'smooth', block })
+      if (ptr && el instanceof HTMLElement) { el.classList.add('nl-found'); window.setTimeout(() => { el.classList.remove('nl-found'); setFocus(null) }, 1800) }
     }, 80)
   }
   const onPick = (h: Hit) => {
-    if (h.kind === 'syndrome') { setSyn(h.preset); setPanel('syndrome'); return }
-    if (h.kind === 'item') goTo(h.section.id, h.field.ptr, h.group.id, !!h.group.more || !!h.field.more)
+    if (h.kind === 'syndrome') { setSyn(h.preset); setSynSide(h.side); setPanel('syndrome'); return }
+    if (h.kind === 'item') goTo(h.section.id, h.field.ptr, h.group.id, !!h.group.more || !!h.field.more, h.side)
     else if (h.kind === 'group') goTo(h.section.id, undefined, h.group.id, !!h.group.more)
     else goTo(h.section.id)
   }
@@ -203,14 +206,10 @@ export function App() {
     </div>
   )
 
-  const resultBlock = result ? <ResultCard out={result} nature={nature} setNature={setNature} exam={sentExam} onExamine={(id, ptr) => {
-    // Open that section in the form (mobile: back from the result screen), at the field when there is one.
-    setMobileResult(false); setResView(false); setOpen(id)
-    window.setTimeout(() => {
-      const sec = document.querySelector(`section[data-section="${id}"]`)
-      const row = ptr ? sec?.querySelector(`[data-ptr="${ptr}"]`) : null
-      ;(row ?? sec)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }, 50)
+  const resultBlock = result ? <ResultCard out={result} nature={nature} setNature={setNature} exam={sentExam} onExamine={(id, ptr, side) => {
+    // Open that section in the form (mobile: back from the result screen), at the field when there is one, on its side (UI-B-03).
+    const ref = ptr ? FIELDS.find((r) => r.field.ptr === ptr) : undefined
+    goTo(id, ptr, ref?.group.id, !!ref?.group.more || !!ref?.field.more, side, 'start')
   }} /> : <p className="nl-empty">{t('copy.empty.result')}</p>
 
   const localizeBtn = (
@@ -306,7 +305,7 @@ export function App() {
         )}
         {panel === 'syndrome' && syn && (
           <Sheet title={syn.group === 'cn.VII' ? `${ux('syndrome.facial', l)} ${syn.label[l].toLowerCase()}` : syn.label[l]} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
-            <SyndromeBody preset={syn} onApply={(side) => applySyndrome(syn, side)} />
+            <SyndromeBody key={`${syn.id}:${synSide ?? ''}`} preset={syn} initialSide={synSide} onApply={(side) => applySyndrome(syn, side)} />
           </Sheet>
         )}
         {panel === 'final' && (

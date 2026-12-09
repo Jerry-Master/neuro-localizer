@@ -37,6 +37,16 @@ describe('normal por defecto', () => {
     expect(exam.meta.input_methods).toEqual(['form'])
   })
 
+  it('jaw jerk 0 or 1+ is not abnormal; only 3+/4+ are (UI-B-10, ALG-B-01)', () => {
+    for (const v of ['0', '1+']) {
+      const st = reducer(initialState(), { type: 'set', ptr: '/reflexes/jaw_jerk', v })
+      expect(sectionSummary(sec('reflexes'), st.entries, 'es').status).not.toBe('abnormal')
+      expect(abnormalCount(st.entries)).toBe(0)
+    }
+    const brisk = reducer(initialState(), { type: 'set', ptr: '/reflexes/jaw_jerk', v: '3+' })
+    expect(sectionSummary(sec('reflexes'), brisk.entries, 'es').status).toBe('abnormal')
+  })
+
   it('one abnormal tap changes only that value and the one-line summary says it', () => {
     let st = initialState()
     st = reducer(st, { type: 'set', ptr: '/motor/groups/elbow_flexion/R', v: '3' })

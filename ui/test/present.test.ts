@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { runEngineSync } from '../src/engine/run'
-import { against, discriminators, hypothesisTitle, notExplained, notices, present, reasoningFor, scaleOf, structureName, suggestions, territoryName } from '../src/result/present'
+import { against, discriminators, hypothesisTitle, ladderSteps, notExplained, notices, present, reasoningFor, scaleOf, structureName, suggestions, territoryName } from '../src/result/present'
 
 const dir = new URL('../../algo/fixtures/', import.meta.url)
 const cases = readdirSync(dir).filter((f) => f.endsWith('.input.json'))
@@ -40,5 +40,30 @@ describe('result presentation (clinical copy only)', () => {
   it('scale thresholds', () => {
     const hs = [{ confidence: 0.5 }, { confidence: 0.42 }, { confidence: 0.2 }, { confidence: 0.1 }]
     expect(hs.map((h) => scaleOf(h, hs))).toEqual(['most', 'most', 'also', 'less'])
+  })
+})
+
+describe('anterior cord case (UI-B-05, UI-B-06)', () => {
+  const out = runEngineSync(JSON.parse(readFileSync(new URL('anterior_cord_t10.input.json', dir), 'utf8')))
+  it('hypotheses of the same level and side get distinct titles', () => {
+    const titles = out.hypotheses.slice(0, 2).map((h: any) => hypothesisTitle(h, 'es'))
+    expect(titles).toEqual(['Afectación medular anterior', 'Afectación medular transversa'])
+    expect(hypothesisTitle(out.hypotheses[1], 'en')).toBe('Transverse spinal cord involvement')
+  })
+  it('the ladder hides the system-side step in a bilateral lesion', () => {
+    expect(out.summary.ladder.some((st: any) => st.scope === 'system_side')).toBe(true)
+    const steps = ladderSteps(out)
+    expect(steps.some((st: any) => st.scope === 'system_side')).toBe(false)
+    expect(steps.at(-1).scope).toBe('structure')
+  })
+  it('a lateral lesion keeps its system-side step', () => {
+    const lat = { hypotheses: [{ side: 'L' }], summary: { confident: null, ladder: [
+      { scope: 'system', code: 'cns', label: 'sistema nervioso central', probability: 0.99 },
+      { scope: 'system_side', code: 'cns.L', label: 'sistema nervioso central, lado izquierdo', probability: 0.8 },
+    ] } }
+    expect(ladderSteps(lat).map((st: any) => st.scope)).toEqual(['system', 'system_side'])
+  })
+  it('hemisection keeps the side', () => {
+    expect(hypothesisTitle({ level: 'spinal_cord', side: 'R', lesion_pattern: 'hemisection' }, 'es')).toBe('Afectación medular derecha (hemisección)')
   })
 })

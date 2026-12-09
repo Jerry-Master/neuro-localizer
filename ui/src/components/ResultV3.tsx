@@ -2,10 +2,10 @@
 // entry to the decision graph. All copy goes through catalog labels: no pointers, ids or codes on screen.
 import { ChevronRight, GitBranch, Layers, Microscope } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { useT } from '../app/ctx'
+import { useT, type FocusSide } from '../app/ctx'
 import { lookupLeaf, SECTIONS } from '../catalog/catalog'
 import { leafLabel, valueText } from '../model/format'
-import { discriminateExams, hypothesisTitle, structureName, unexplainedPhrases } from '../result/present'
+import { discriminateExams, hypothesisTitle, ladderSteps, structureName, unexplainedPhrases } from '../result/present'
 import { runNextExams } from '../engine/run'
 import { ux } from '../i18n/ux'
 import { DecisionGraph } from './DecisionGraph'
@@ -48,8 +48,7 @@ export function Ladder({ out }: { out: any }) {
       <h3 id="nl-ladder-title">{ux('ladder.title', l)}</h3>
       {!s.confident && <p className="nl-small">{ux('ladder.noStep', l)}</p>}
       <ol>
-        {s.ladder.filter((st: any, i: number, xs: any[]) => !(xs[i + 1] && Math.round(xs[i + 1].probability * 100) === Math.round(st.probability * 100) && !(s.confident && st.label === s.confident.label)))
-          .map((st: any, i: number) => {
+        {ladderSteps(out).map((st: any, i: number) => {
           const sure = s.confident && st.scope === s.confident.scope && st.label === s.confident.label
           const likely = s.most_likely && st.label === s.most_likely.label && st.scope === s.most_likely.scope
           return (
@@ -76,7 +75,7 @@ function outcomeValue(ptr: string, v: unknown, l: 'es' | 'en') {
   return hit ? valueText(hit.ref.field, raw as any, l) : String(raw ?? '')
 }
 
-export function NextExams({ exam, out, onExamine, bare, lead }: { exam: any; out: any; onExamine?: (section: string, ptr?: string) => void; bare?: boolean; lead?: string }) {
+export function NextExams({ exam, out, onExamine, bare, lead }: { exam: any; out: any; onExamine?: (section: string, ptr?: string, side?: FocusSide) => void; bare?: boolean; lead?: string }) {
   const { l } = useT()
   const [items, setItems] = useState<any[] | null>(null)
   useEffect(() => {
@@ -99,7 +98,7 @@ export function NextExams({ exam, out, onExamine, bare, lead }: { exam: any; out
             const normal = x.outcomes.find((o: any) => !o.abnormal); const abn = x.outcomes.filter((o: any) => o.abnormal)
             return (
               <li key={x.pointer}>
-                <button type="button" className="nl-next-item" data-next={section} onClick={() => onExamine?.(section, hit?.ref.field.ptr)}>
+                <button type="button" className="nl-next-item" data-next={section} onClick={() => onExamine?.(section, hit?.ref.field.ptr, hit?.side)}>
                   <span className="nl-next-what">{leafLabel(x.pointer, l)}<ChevronRight size={18} aria-hidden="true" /></span>
                   <span className="nl-next-if"><b>{ux('next.ifNormal', l)}:</b> {outLabel(normal)}</span>
                   {abn.slice(0, 1).map((o: any, i: number) => <span key={i} className="nl-next-if"><b>{ux('next.ifAbnormal', l)} ({outcomeValue(x.pointer, o.value, l)}):</b> {outLabel(o)}</span>)}
@@ -121,7 +120,7 @@ export function NextExams({ exam, out, onExamine, bare, lead }: { exam: any; out
 }
 
 /** «Explora esto»: the engine's own DISCRIMINATE suggestions (ordered, with what each outcome would say); without them, the older next-exam search. */
-export function ExploreThis({ exam, out, onExamine, lead }: { exam: any; out: any; onExamine?: (section: string, ptr?: string) => void; lead: string }) {
+export function ExploreThis({ exam, out, onExamine, lead }: { exam: any; out: any; onExamine?: (section: string, ptr?: string, side?: FocusSide) => void; lead: string }) {
   const { l } = useT()
   const disc = discriminateExams(out, l)
   if (!disc.length) return <NextExams exam={exam} out={out} onExamine={onExamine} bare lead={lead} />
@@ -135,7 +134,7 @@ export function ExploreThis({ exam, out, onExamine, lead }: { exam: any; out: an
             const section = hit?.ref.section.id ?? SECTIONS[0].id
             return (
               <li key={x.pointer}>
-                <button type="button" className="nl-next-item" data-next={section} onClick={() => onExamine?.(section, hit?.ref.field.ptr)}>
+                <button type="button" className="nl-next-item" data-next={section} onClick={() => onExamine?.(section, hit?.ref.field.ptr, hit?.side)}>
                   <span className="nl-next-what">{leafLabel(x.pointer, l)}<ChevronRight size={18} aria-hidden="true" /></span>
                   {!x.ifNormal && !x.ifAbnormal && x.reason && <span className="nl-next-if">{x.reason}</span>}
                   {x.ifNormal && <span className="nl-next-if"><b>{ux('next.ifNormal', l)}:</b> {x.ifNormal}</span>}

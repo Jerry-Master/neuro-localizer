@@ -53,7 +53,11 @@ function LeafControlInner({ fl: fl0, ptr, also, compact, hideNormal }: { fl: Fie
   const v = same ? e?.v : undefined
   const prefilled = targets.some((p) => state.entries[p]?.src === 'default')
   const unconf = targets.some((p) => state.entries[p] && !state.entries[p].ok)
-  const set = (nv: Value | undefined) => { for (const p of targets) dispatch(nv === undefined || nv === '' ? { type: 'clear', ptr: p } : { type: 'set', ptr: p, v: nv }) }
+  // Review card (compact): an edit stays unconfirmed and a tap never clears the proposal; only «Descartar» removes it (UI-B-11).
+  const set = (nv: Value | undefined) => {
+    if (compact && (nv === undefined || nv === '')) return
+    for (const p of targets) dispatch(nv === undefined || nv === '' ? { type: 'clear', ptr: p } : { type: 'set', ptr: p, v: nv, keep: compact })
+  }
   const label = fl.label[l]
   const opt = (o: string, help?: string): SegOption => ({ value: o, label: optionLabel(fl, o, l), state: stateOf(fl, ptr, o, state.entries), help })
 
@@ -151,7 +155,7 @@ function LeafControlInner({ fl: fl0, ptr, also, compact, hideNormal }: { fl: Fie
 
 const BINARY_CONTROLS = ['mrc', 'dtr', 'seg', 'bool', 'select', 'segment']
 /** Cota: ✓ Normal / ✗ Alterado first; the scale (MRC, ROT, options) only appears after ✗. */
-export function LeafControl(props: { fl: Field; ptr: string; also?: string[]; compact?: boolean }) {
+export function LeafControl({ normalAlso, ...props }: { fl: Field; ptr: string; also?: string[]; compact?: boolean; normalAlso?: string[] }) {
   const { fl, ptr, also } = props
   const { state, dispatch, l } = useApp()
   const { t } = useT()
@@ -165,16 +169,23 @@ export function LeafControl(props: { fl: Field; ptr: string; also?: string[]; co
   const isAlt = binary && v !== undefined && !isNormal
   useEffect(() => { if (isNormal) setAlt(false) }, [isNormal])
   if (!binary || fl.direct) return <LeafControlInner {...props} />
-  const clear = () => targets.forEach((p) => dispatch({ type: 'clear', ptr: p }))
+  const { compact } = props
+  const clear = () => { if (!compact) targets.forEach((p) => dispatch({ type: 'clear', ptr: p })) }
+  const write = (ps: string[], v: Value) => ps.forEach((p) => dispatch({ type: 'set', ptr: p, v, keep: compact }))
   const prefilled = targets.some((p) => state.entries[p]?.src === 'default')
-  const pickNormal = () => { if (isNormal && !prefilled) { clear(); return } targets.forEach((p) => dispatch({ type: 'set', ptr: p, v: fl.normal as Value })); setAlt(false) }
+  // `normalAlso`: leaves that ✓ confirms too (the other side, still a default normal, shown as one row with this one: UI-B-03).
+  const normalTargets = [...targets, ...(normalAlso ?? []).filter((p) => state.entries[p]?.src === 'default')]
+  const pickNormal = () => {
+    if (isNormal && !prefilled && normalTargets.length === targets.length) { clear(); return }
+    write(normalTargets, fl.normal as Value); setAlt(false)
+  }
   const altOpts = fl.control === 'bool' ? [!(String(fl.normal) === 'true')] : ['seg', 'select', 'segment'].includes(fl.control) ? (fl.options ?? []).filter((o) => String(o) !== String(fl.normal)) : null
   const single = altOpts && altOpts.length === 1 ? altOpts[0] : undefined
   const pickAlt = () => {
-    if (isAlt) { clear(); setAlt(false); return }
-    if (single !== undefined) { targets.forEach((p) => dispatch({ type: 'set', ptr: p, v: single as Value })); return }
+    if (isAlt) { if (!compact) { clear(); setAlt(false) } return }
+    if (single !== undefined) { write(targets, single as Value); return }
     if (isNormal) clear()
-    setAlt(!(alt && !isNormal))
+    setAlt(compact ? true : !(alt && !isNormal))
   }
   return (
     <div className="nl-verdict">
@@ -208,10 +219,12 @@ export function dtrAsymmetry(fl: Field, r: Value | undefined, li: Value | undefi
 
 /** One finding: label + one control with D · I · Bilateral + state + origin. */
 export function FieldRow({ fl }: { fl: Field }) {
-  const { state, dispatch, l } = useApp()
+  const { state, dispatch, l, focus } = useApp()
   const { t } = useT()
   const [menu, setMenu] = useState(false)
   const [target, setTarget] = useState<'R' | 'L' | 'both' | null>(null)
+  // A search with a side or a suggestion opens this row on that side.
+  useEffect(() => { if (focus && focus.ptr === fl.ptr && isSided(fl)) setTarget(focus.side) }, [focus?.n]) // eslint-disable-line react-hooks/exhaustive-deps
   if (fl.control === 'hidden') return null
   if (fl.visibleIf && !fl.visibleIf((p) => state.entries[p]?.v)) return null
   if (fl.requires) {
@@ -232,6 +245,10 @@ export function FieldRow({ fl }: { fl: Field }) {
   // One control, one tap per side: D, I, or Bilateral (two values, each side can differ). Equal sides start on D
   // with the other side shown below; different sides start on Bilateral so both values are visible.
   const tgt: 'R' | 'L' | 'both' = target ?? (sidesEqual ? 'R' : 'both')
+  // UI-B-03: the row shows one side (the doctor chose none) and the other is still a default normal: ✓ confirms both.
+  const otherPtr = ptrs.length === 2 && tgt !== 'both' ? ptrs[tgt === 'R' ? 1 : 0] : undefined
+  const otherDefault = !!otherPtr && state.entries[otherPtr]?.src === 'default'
+  const normalAlso = target === null && otherDefault ? [otherPtr!] : undefined
   const sidedText = ptrs.length === 2
     ? (sidesEqual ? stateText(fl, ptrs[0], states[0], state.entries, l, t)
       : `${t('finding.side.R')} ${stateText(fl, ptrs[0], states[0], state.entries, l, t)} · ${t('finding.side.L')} ${stateText(fl, ptrs[1], states[1], state.entries, l, t)}`)
@@ -267,7 +284,7 @@ export function FieldRow({ fl }: { fl: Field }) {
               <div key={sd} className={`nl-side nl-side-${states[i]}`}>
                 {tgt === 'both' && <span className="nl-side-tag" aria-label={sd === 'R' ? 'derecho' : 'izquierdo'}>{t(sd === 'R' ? 'finding.side.R' : 'finding.side.L')}</span>}
                 <div className="nl-side-body">
-                  <LeafControl fl={fl} ptr={ptrs[i]} />
+                  <LeafControl fl={fl} ptr={ptrs[i]} normalAlso={normalAlso} />
                   {sd === 'R' && tgt === 'both' && asym && (
                     <span className="nl-asym" title={t('finding.asymHelp', asym)}><ArrowLeftRight size={14} aria-hidden="true" />{t('finding.asym')}</span>
                   )}
@@ -280,7 +297,7 @@ export function FieldRow({ fl }: { fl: Field }) {
           )}
           {tgt !== 'both' && (
             <p className="nl-side-other nl-muted nl-small">
-              {ux(tgt === 'R' ? 'side.other.L' : 'side.other.R', l, { value: stateText(fl, ptrs[tgt === 'R' ? 1 : 0], states[tgt === 'R' ? 1 : 0], state.entries, l, t) ?? '' })}
+              {ux(tgt === 'R' ? 'side.other.L' : 'side.other.R', l, { value: (otherDefault && states[tgt === 'R' ? 1 : 0] === 'normal' ? ux('finding.prefilled', l) : stateText(fl, ptrs[tgt === 'R' ? 1 : 0], states[tgt === 'R' ? 1 : 0], state.entries, l, t)) ?? '' })}
             </p>
           )}
         </div>
