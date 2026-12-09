@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { search, splitSide } from '../src/model/search'
+import { hitLabel, search, splitSide } from '../src/model/search'
 
 const first = (q: string) => search(q)[0]
 const firstPtr = (q: string) => { const h = first(q); return h?.kind === 'item' ? h.field.ptr : h?.kind }
@@ -30,6 +30,11 @@ describe('search with a side (UI-B-07)', () => {
     expect(splitSide('plantar izq')).toEqual({ q: 'plantar', side: 'L' })
     expect(splitSide('rotuliano bilateral')).toEqual({ q: 'rotuliano', side: 'both' })
     expect(splitSide('codo')).toEqual({ q: 'codo', side: undefined })
+    // while typing: a side word with 3+ letters already counts; never the first word
+    expect(splitSide('codo dere')).toEqual({ q: 'codo', side: 'R' })
+    expect(splitSide('codo izqu')).toEqual({ q: 'codo', side: 'L' })
+    expect(splitSide('derecho')).toEqual({ q: '', side: 'R' })
+    expect(splitSide('bilat')).toEqual({ q: 'bilat', side: undefined })
   })
   it('«codo derecho» finds the elbow rows, each carrying the right side', () => {
     const hits = search('codo derecho')
@@ -41,5 +46,7 @@ describe('search with a side (UI-B-07)', () => {
     expect(search('derecho')).toEqual([])
     const h = search('hemiparesia izquierda').find((x) => x.kind === 'syndrome')
     expect(h?.kind === 'syndrome' && h.side).toBe('L')
+    expect(hitLabel(h!, 'es')).toBe('Hemiparesia · lado izquierdo')
+    expect(search('codo der').length).toBeGreaterThan(0)
   })
 })

@@ -82,10 +82,14 @@ const SIDE_WORDS: Record<string, HitSide> = Object.fromEntries([
   ...['izquierdo', 'izquierda', 'izquierdos', 'izquierdas', 'izq', 'izdo', 'izda', 'left'].map((w) => [w, 'L']),
   ...['bilateral', 'bilaterales', 'ambos', 'ambas', 'both'].map((w) => [w, 'both']),
 ])
-/** «codo derecho» → { q: 'codo', side: 'R' }. The last side word wins. */
+const SIDE_KEYS = Object.keys(SIDE_WORDS)
+/** Side of a word, also while it is being typed: «dere», «izqu», «bilat» (≥ 3 letters, after the first word). */
+const sideOfWord = (w: string, i: number): HitSide | undefined =>
+  SIDE_WORDS[w] ?? (i > 0 && w.length >= 3 ? SIDE_WORDS[SIDE_KEYS.find((k) => k.startsWith(w)) ?? ''] : undefined)
+/** «codo derecho» → { q: 'codo', side: 'R' }; «codo dere» too. The last side word wins. */
 export function splitSide(q: string): { q: string; side?: HitSide } {
   let side: HitSide | undefined
-  const rest = q.split(' ').filter((w) => { const s = SIDE_WORDS[w]; if (s) side = s; return !s })
+  const rest = q.split(' ').filter((w, i) => { const s = sideOfWord(w, i); if (s) side = s; return !s })
   return { q: rest.join(' '), side }
 }
 
@@ -109,7 +113,8 @@ export function search(query: string, limit = 12): Hit[] {
   return hits.sort((a, b) => a.rank - b.rank || a.order - b.order).slice(0, limit)
 }
 
-export const hitLabel = (h: Hit, l: Locale) => h.label[l]
+/** Label of a hit; a pattern carries the side asked for («Hemiparesia · lado izquierdo»). */
+export const hitLabel = (h: Hit, l: Locale) => (h.kind === 'syndrome' && h.side ? `${h.label[l]} · ${lado(h.side === 'both' ? 'bilateral' : h.side, l)}` : h.label[l])
 /** Where the hit lives, for the result line («Pares craneales · VII · Paresia facial»), and the side asked for. */
 export function hitPath(h: Hit, l: Locale): string {
   if (h.kind === 'item') return [h.section.title[l], h.group.title?.[l], h.side && lado(h.side === 'both' ? 'bilateral' : h.side, l)].filter(Boolean).join(' · ')
