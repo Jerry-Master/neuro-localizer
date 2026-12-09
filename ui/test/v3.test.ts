@@ -99,9 +99,18 @@ describe('3D anatomy helpers', () => {
     const tg = pathwayOf('bs.medulla.l.spinal_trigeminal_nucleus', ids)!
     expect(tg.side).toBe('r'); expect(pathStations(tg.ids).map((s) => s.key)).toEqual(['cn.5.l.nerve', 'bs.pons.l.trigeminal_principal_sensory_nucleus', 'bs.*.l.spinal_trigeminal_tract', 'bs.medulla.l.spinal_trigeminal_nucleus', 'bs.*.r.ventral_trigeminothalamic_tract', 'sub.r.vpm', 'ctx.r.postcentral'])
     const sy = pathwayOf('bs.medulla.r.descending_sympathetic', ids)!
-    expect(sy.key).toBe('sympathetic'); expect(sy.ids).toEqual(['bs.midbrain.r.descending_sympathetic', 'bs.pons.r.descending_sympathetic', 'bs.medulla.r.descending_sympathetic', 'sc.t1.r.intermediolateral_column', 'sc.t2.r.intermediolateral_column'])
+    expect(sy.key).toBe('sympathetic')
+    // 3D-F-01: the cervical cord (C1–T1) now has its own descending sympathetic geometry between the brainstem and the IML
+    expect(sy.ids).toEqual(['bs.midbrain.r.descending_sympathetic', 'bs.pons.r.descending_sympathetic', 'bs.medulla.r.descending_sympathetic',
+      ...['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 't1'].map((lv) => `sc.${lv}.r.descending_sympathetic`), 'sc.t1.r.intermediolateral_column', 'sc.t2.r.intermediolateral_column'])
+    expect(pathwayOf('sc.c4.l.descending_sympathetic', ids)!.key).toBe('sympathetic')
+    expect(pathStations(sy.ids).map((st) => st.key)).toEqual(['bs.*.r.descending_sympathetic', 'sc.*.r.descending_sympathetic', 'sc.*.r.intermediolateral_column'])
     expect(pathwayOf('bs.pons.l.corticobulbar_tract', ids)!.ids).toEqual(['ctx.l.precentral', 'wm.l.internal_capsule_genu', 'bs.midbrain.l.corticobulbar_tract', 'bs.pons.l.corticobulbar_tract', 'bs.medulla.l.corticobulbar_tract'])
     for (const id of ['bs.pons.l.locus_coeruleus', 'sub.r.subthalamic_nucleus', 'sub.l.medial_geniculate', 'bs.medulla.m.area_postrema', 'sc.t3.l.intermediolateral_column']) expect(ids).toContain(id)
+    // 3D-F-01: structures that used to borrow their parent's geometry now have their own
+    for (const id of ['bs.pons.l.pontine_nuclei', 'bs.pons.r.pontine_nuclei', 'bs.midbrain.m.scp_decussation', 'bs.midbrain.m.trochlear_decussation',
+      'sc.c3.l.descending_sympathetic', 'sc.t1.r.descending_sympathetic', 'sc.c5.l.anterior_spinothalamic', 'sc.t10.r.dorsal_spinocerebellar',
+      'sc.s2.l.sacral_parasympathetic', 'sc.s4.r.sacral_parasympathetic', 'sc.s3.l.onuf', 'sc.s4.r.onuf']) expect(ids, id).toContain(id)
   })
   it('fidelity badge comes from the registry `fidelity` field, with heuristic fallback', async () => {
     const reg = (await import('../../docs/atlas-registry-draft.json')).default as any

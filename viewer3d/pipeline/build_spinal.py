@@ -40,6 +40,13 @@ TRACTS = [  # (clave del registro, índices PAM50 izq., der., peso)
     ("vestibulospinal", [18], [19], 0.7), ("anterior_corticospinal", [22], [23], 0.7),
     ("ventral_horn", [30], [31], 1.4), ("dorsal_horn", [34], [35], 1.4),
     ("intermediolateral_column", [32], [33], 0.5)]                    # 0.4.3: mitad lateral de la zona intermedia (asta lateral, esquema)
+# 3D-F-01: haces y núcleos sin etiqueta propia en PAM50. Máscara esquemática derivada corte a corte de etiquetas vecinas
+# (fidelity schematic en el registro). (clave del registro, peso, niveles con malla (primero, último) o None = todos)
+SCHEM = [("descending_sympathetic", 0.2, ("c1", "t1")),   # hipotalamoespinal: cordón lateral junto a la zona intermedia, hasta la IML
+         ("dorsal_spinocerebellar", 0.4, ("c1", "l2")),   # desde la columna de Clarke (C8–L2) sube por la periferia dorsolateral
+         ("anterior_spinothalamic", 0.3, None),           # cordón anterior, ventromedial al espinotalámico lateral
+         ("sacral_parasympathetic", 0.15, ("s2", "s4")),  # zona intermedia lateral sacra (núcleo parasimpático sacro)
+         ("onuf", 0.15, ("s2", "s4"))]                    # asta ventral, grupo ventrolateral (lámina IX)
 ZF = 0.25           # submuestreo en z de PAM50 (0.5 -> 2 mm) antes de mallar
 PAM_C = np.array([0.0, -45.9])   # centro de la sección de PAM50 (x, y RAS)
 
@@ -137,10 +144,72 @@ def pattern_ids():
         out |= {f"sc.{L[i]}.{s}.{t['key']}" for i in range(a, b + 1) for s in pat["lat"]}
     return out
 
+def pam_labels(idxs):
+    vol = None
+    for i in idxs:
+        d, a = load(PAM / "atlas" / f"PAM50_atlas_{i:02d}.nii.gz"); vol = d if vol is None else np.maximum(vol, d)
+    return np.asarray(vol, np.float32).copy(), a
+
+def lateral_part(vol, a, q):
+    """Deja, corte a corte, la parte de la etiqueta más alejada de la línea media (cuantil q de |x|, ponderado)."""
+    xs = a[0, 0] * np.arange(vol.shape[0]) + a[0, 3]; ax = np.abs(xs - PAM_C[0])
+    for z in range(vol.shape[2]):
+        sl = vol[:, :, z]; wx = sl.sum(1)
+        if wx.sum() <= 0: continue
+        cut = np.quantile(np.repeat(ax, np.maximum(np.rint(wx * 10).astype(int), 0)), q)
+        sl[ax < cut, :] = 0
+    return vol
+
+def ventral_part(vol, a, q):
+    """Igual que lateral_part pero por y (anterior = +y): deja la parte más ventral (cuantil q)."""
+    ys = a[1, 1] * np.arange(vol.shape[1]) + a[1, 3]
+    for z in range(vol.shape[2]):
+        sl = vol[:, :, z]; wy = sl.sum(0)
+        if wy.sum() <= 0: continue
+        cut = np.quantile(np.repeat(ys, np.maximum(np.rint(wy * 10).astype(int), 0)), q)
+        sl[:, ys < cut] = 0
+    return vol
+
+def shift(vol, a, s, lat=0, ant=0):
+    """Desplaza la máscara `lat` vóxeles hacia fuera (lado s) y `ant` hacia delante."""
+    out = vol
+    if lat: out = np.roll(out, int(lat * np.sign(a[0, 0]) * (-1 if s == "l" else 1)), axis=0)
+    if ant: out = np.roll(out, int(ant * np.sign(a[1, 1])), axis=1)
+    return out
+
+def sacral_nucleus(key, s, zbot, ztop):
+    """S2–S4: PAM50 no tiene haces bajo S2. Elipse por corte dentro de la sección del cordón (PAM50_cord), en la zona
+    intermedia lateral (parasimpático sacro) o en la parte ventrolateral del asta ventral (Onuf)."""
+    cord, a = load(PAM / "template" / "PAM50_cord.nii.gz"); vol = np.zeros(cord.shape, np.float32)
+    zs = a[2, 2] * np.arange(cord.shape[2]) + a[2, 3]
+    lat = np.sign(a[0, 0]) * (-1 if s == "l" else 1); ant = np.sign(a[1, 1])
+    I, J = np.ogrid[:cord.shape[0], :cord.shape[1]]
+    for k in np.nonzero((zs >= zbot) & (zs <= ztop))[0]:
+        sl = cord[:, :, k] > 0
+        if not sl.any(): continue
+        ii, jj = np.nonzero(sl); ci, cj = ii.mean(), jj.mean(); hw, hd = (np.ptp(ii) + 1) / 2, (np.ptp(jj) + 1) / 2
+        if key == "sacral_parasympathetic": c, r = (ci + lat * 0.30 * hw, cj), (max(1.5, 0.15 * hw), max(1.5, 0.16 * hd))
+        else: c, r = (ci + lat * 0.45 * hw, cj + ant * 0.40 * hd), (max(1.5, 0.13 * hw), max(1.5, 0.13 * hd))
+        vol[:, :, k] = (((I - c[0]) / r[0]) ** 2 + ((J - c[1]) / r[1]) ** 2 <= 1) & sl
+    return vol, a
+
+def schem_volume(key, s, zbot, ztop):
+    """Máscara esquemática (vol, afín) de un haz/núcleo de SCHEM."""
+    if key == "descending_sympathetic":     # zona intermedia lateral (como la IML) desplazada 1 mm al cordón lateral
+        vol, a = pam_labels([32] if s == "l" else [33]); vol = shift(lateral_part(vol, a, 0.6), a, s, lat=2)
+    elif key == "dorsal_spinocerebellar":   # borde más lateral del corticoespinal lateral, llevado a la superficie
+        vol, a = pam_labels([4] if s == "l" else [5]); vol = shift(lateral_part(vol, a, 0.65), a, s, lat=2)
+    elif key == "anterior_spinothalamic":   # parte ventral del lemnisco espinal, 1 mm medial y 0,5 mm ventral
+        vol, a = pam_labels([12] if s == "l" else [13]); vol = shift(ventral_part(vol, a, 0.6), a, s, lat=-2, ant=1)
+    else:
+        vol, a = sacral_nucleus(key, s, zbot, ztop)
+    zs = a[2, 2] * np.arange(vol.shape[2]) + a[2, 3]; vol[:, :, (zs < zbot - 1) | (zs > ztop + 1)] = 0
+    return vol, a
+
 def build(budget, cmap, k_slice):
     known = registry_ids() | pattern_ids(); cuts = list(cmap.zk[1:-1])
-    p0 = cmap.C[0]; B = Builder(xf=make_xf(p0)); rep = []
-    unit = budget / (7 + sum(w for *_, w in TRACTS) * 2)
+    p0 = cmap.C[0]; B = Builder(xf=make_xf(p0)); B.schem = 0; rep = []
+    unit = budget / (7 + sum(w for *_, w in TRACTS) * 2)   # SCHEM va aparte (B.schem): no recorta los haces de PAM50
     cord, a = load(PAM / "template" / "PAM50_cord.nii.gz")
     c, ca = zdown(ndi.binary_dilation(cord > 0), a)
     v, f = iso(c, ca, sigma=0.8); v, f = largest_parts(v, f)
@@ -149,18 +218,9 @@ def build(budget, cmap, k_slice):
     dropped = set(); have = set()
     for key, li, ri, w in TRACTS:
         for s, idxs in (("l", li), ("r", ri)):
-            vol = None
-            for i in idxs:
-                d, a = load(PAM / "atlas" / f"PAM50_atlas_{i:02d}.nii.gz"); vol = d if vol is None else np.maximum(vol, d)
+            vol, a = pam_labels(idxs)
             if key == "intermediolateral_column":
-                # asta lateral (IML) ≈ tercio lateral de la zona intermedia de cada lado, corte a corte
-                vol = np.asarray(vol, np.float32).copy(); xs = a[0, 0] * np.arange(vol.shape[0]) + a[0, 3]
-                ax = np.abs(xs - PAM_C[0])
-                for z in range(vol.shape[2]):
-                    sl = vol[:, :, z]; wx = sl.sum(1)
-                    if wx.sum() <= 0: continue
-                    cut = np.quantile(np.repeat(ax, np.maximum(np.rint(wx * 10).astype(int), 0)), 0.6)
-                    sl[ax < cut, :] = 0
+                vol = lateral_part(vol, a, 0.6)   # asta lateral (IML) ≈ parte lateral de la zona intermedia de cada lado
             r = iso(*zdown(vol, a), sigma=0.6, level=0.4)
             if r is None: continue
             v, f = largest_parts(*r, keep_frac=0.01); v, f = decimate(v, f, max(200, int(w * unit * k_slice))); n = 0
@@ -170,6 +230,20 @@ def build(budget, cmap, k_slice):
                 hemi = f"sc.{LEVELS[k]}.{s}.hemicord"; assert hemi in known, hemi
                 B.add(cmap(vv), ff, rid, extra={"_HEMI": hemi}); n += len(ff); have.add(hemi)
             rep.append((f"{key}_{s}", n))
+    for key, w, rng in SCHEM:
+        first, last = rng or (LEVELS[0], LEVELS[-1])
+        lo, hi = LEVELS.index(first), LEVELS.index(last)
+        ztop, zbot = cmap.zk[lo], cmap.zk[hi + 1]
+        for s in ("l", "r"):
+            r = iso(*zdown(*schem_volume(key, s, zbot, ztop)), sigma=0.6, level=0.4)
+            if r is None: rep.append((f"{key}_{s} (sin malla)", 0)); continue
+            v2, f2 = largest_parts(*r, keep_frac=0.01); v2, f2 = decimate(v2, f2, max(60, int(w * unit * k_slice))); n = 0
+            for k, vv, ff in slabs(v2, f2, cuts):
+                rid = f"sc.{LEVELS[k]}.{s}.{key}"
+                if not lo <= k <= hi or rid not in known: continue
+                # sin have.add: en S3–S4 la hemimédula sigue siendo la superficie del cordón (bloque siguiente)
+                B.add(cmap(vv), ff, rid, extra={"_HEMI": f"sc.{LEVELS[k]}.{s}.hemicord"}); n += len(ff)
+            rep.append((f"{key}_{s} (esquema)", n)); B.schem += n
     # niveles sin haces en PAM50 (cono, S3–S5): la hemimédula es la propia superficie del cordón PAM50, partida por x
     for k, vv, ff in slabs(v_straight, f_straight, cuts):
         for s, side in (("l", -1), ("r", 1)):
@@ -187,17 +261,19 @@ SRC = ("PAM50 r20250730 (Spinal Cord Toolbox, MIT) curved along the HRA CCF v1.2
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True); cmap = CordMap(junction())
     print("giro sagital en el techo (se disipa en C1–C3): %.1f°  longitud de la médula HRA: %.0f mm" % (cmap.rot_deg, cmap.ks[-1]))
+    # el tope cuenta solo PAM50 + exterior; los esquemas de SCHEM (3D-F-01, ~2–4 k triángulos) van fuera: si entraran en el
+    # tope, k_slice bajaría y los suelos de diezmado harían desaparecer piezas de haces de PAM50 en el LOD bajo
     for lod, budget, cap in (("high", 57000, 60000), ("low", 23500, 25000)):
         k = 0.62
         for _ in range(4):
-            B, rep = build(budget, cmap, k); n = B.tri_count()
+            B, rep = build(budget, cmap, k); n = B.tri_count() - B.schem
             if n <= cap: break
             k *= 0.95 * cap / n
         P, N, R, F = B.arrays()
         write_glb(OUT / f"spinal.{lod}.raw.glb", "spinal", P, N, R, F, B.regions, "spinal", SRC, [0.9, 0.86, 0.78, 1],
                   sets=B.extra_sets(), contexts=B.context_arrays())
-        print(lod, "tris:", n, "(regiones", len(F), "+ exterior", n - len(F), ") regions:", len(B.regions),
-              "+ hemicord:", len(B.sets["_HEMI"]["regions"]), "k_slice=%.2f" % k)
+        print(lod, "tris:", n, "(regiones", len(F) - B.schem, "+ exterior", n - len(F) + B.schem, ") + esquemas", B.schem,
+              "regions:", len(B.regions), "+ hemicord:", len(B.sets["_HEMI"]["regions"]), "k_slice=%.2f" % k)
         assert n <= cap
         if lod == "high":
             for kk, m in rep: print(f"   {m:6d}  {kk}")

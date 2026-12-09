@@ -146,12 +146,14 @@ export function pathwayOf(id: string, all: Iterable<string>): { key: PathwayKey;
     return { key: 'corticobulbar', side: s, ids: [...pick(new RegExp(`^ctx\\.${s}\\.precentral$`)), ...pick(new RegExp(`^wm\\.${s}\\.internal_capsule_genu$`)),
       ...['midbrain', 'pons', 'medulla'].flatMap((l) => pick(new RegExp(`^bs\\.${l}\\.${s}\\.corticobulbar_tract$`)))] }
   }
-  // oculosympathetic (first neuron): hypothalamus → descending sympathetic fibres, uncrossed, through the lateral brainstem →
-  // intermediolateral column C8–T2 (ciliospinal centre). A lesion anywhere along it gives an ipsilateral Horner syndrome.
-  if ((m = id.match(/^(?:bs\.[a-z]+\.(l|r)\.descending_sympathetic|sc\.[a-z0-9]+\.(l|r)\.intermediolateral_column)$/))) {
+  // oculosympathetic (first neuron): hypothalamus → descending sympathetic fibres, uncrossed, through the lateral brainstem and
+  // the lateral column of the cervical cord (C1–T1, 3D-F-01) → intermediolateral column C8–T2 (ciliospinal centre). A lesion
+  // anywhere along it gives an ipsilateral Horner syndrome.
+  if ((m = id.match(/^(?:(?:bs|sc)\.[a-z0-9]+\.(l|r)\.descending_sympathetic|sc\.[a-z0-9]+\.(l|r)\.intermediolateral_column)$/))) {
     const s = (m[1] ?? m[2])!
+    const cord = [...'12345678'].map((n) => `c${n}`).concat('t1').flatMap((lv) => pick(new RegExp(`^sc\\.${lv}\\.${s}\\.descending_sympathetic$`)))
     return { key: 'sympathetic', side: s, ids: [...['midbrain', 'pons', 'medulla'].flatMap((l) => pick(new RegExp(`^bs\\.${l}\\.${s}\\.descending_sympathetic$`))),
-      ...pick(new RegExp(`^sc\\.(t1|t2)\\.${s}\\.intermediolateral_column$`))] }
+      ...cord, ...pick(new RegExp(`^sc\\.(t1|t2)\\.${s}\\.intermediolateral_column$`))] }
   }
   // rubrospinal: red nucleus → crosses in the midbrain (ventral tegmental decussation) → opposite lateral column of the cord
   if ((m = id.match(/^(?:bs\.midbrain\.(l|r)\.red_nucleus|sc\.[a-z0-9]+\.(l|r)\.rubrospinal)$/))) {

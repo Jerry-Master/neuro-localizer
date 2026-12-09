@@ -187,6 +187,15 @@ def build_schematic(ctx, lod):
         add(V, F, by_level(V, F, f"bs.{{lvl}}.{s}.ventral_trigeminothalamic_tract"), f"trigeminotalámico ventral {s}")
         # núcleo motor dorsal del vago (Z-Anatomy, real)
         v, f = ona("bs_n_dorsal_vagal")[s]; add(v, f, f"bs.medulla.{s}.dorsal_motor_nucleus_vagus", f"dorsal del vago {s}")
+        # núcleos pontinos (3D-F-01): base del puente de Allen (PnBa) sin el corticoespinal (HCP, 2.5 mm alrededor):
+        # lo que queda son los grupos de sustancia gris entre los haces. Se dibujan como racimo de elipsoides (k-medias
+        # determinista) para no envolver el corticoespinal que pasa entre ellos.
+        pn = ctx["allen_pts"]("PnBa")
+        if s == "r": pn = pn * [-1, 1, 1]
+        cst_p = ctx["hcp"]("Cortico_Spinal_Tract", s)
+        from scipy.spatial import cKDTree
+        pn = pn[cKDTree(cst_p).query(pn)[0] > 2.5][::4]
+        V, F = _merge([ellipsoid(c, r, EN) for c, r in _clusters(pn, 9)]); add(V, F, f"bs.pons.{s}.pontine_nuclei", f"núcleos pontinos {s}")
 
     # ---- línea media
     # decusación piramidal: de cada pirámide (ventral) al cordón lateral del otro lado (dorsolateral), bulbo caudal
@@ -205,6 +214,29 @@ def build_schematic(ctx, lod):
         g = np.array([sx * 2.8, dors(2.8, z) + 2.4, z])
         parts.append(tube([g, np.array([sx * 2.2, (g[1] + mb[1]) / 2 + 1.5, z + 1.5]), np.array([0.0, (g[1] + mb[1]) / 2 + 3.0, z + 2.5]), mb], 0.6, **T))
     V, F = _merge(parts); add(V, F, "bs.medulla.m.medial_lemniscus_decussation", "decusación del lemnisco medial")
+    # decusación del PCS (3D-F-01): del extremo rostral del pedúnculo cerebeloso superior de Allen (izq. + espejo) cruza
+    # la línea media en el tegmento, ventral al núcleo del IV (nivel del colículo inferior), hacia el núcleo rojo del otro
+    # lado (polo caudal del RN de Allen)
+    scp = ctx["allen_pts"]("scp"); rn = ctx["allen_pts"]("RN")
+    top = scp[scp[:, 2] > scp[:, 2].max() - 3].mean(0); rn_lo = rn[rn[:, 2] < rn[:, 2].min() + 3].mean(0)
+    trn = {k: ona("bs_n_trochlear")[k][0].mean(0) for k in "lr"}
+    xc = np.array([0.0, (trn["l"][1] + trn["r"][1]) / 2 + 3.5, (trn["l"][2] + trn["r"][2]) / 2 + 1.5])   # ventral al IV
+    parts = []
+    for s, sx in (("l", -1.0), ("r", 1.0)):
+        # Allen = hemisferio izq. (x < 0): PCS del lado s (x con el signo de sx) -> núcleo rojo del otro lado
+        a = top * [-sx, 1, 1]; b = rn_lo * [sx, 1, 1]
+        parts.append(tube([a, (a + xc) / 2 + [0, 1.0, -0.5], xc, (xc + b) / 2, b], 0.9, **T))
+    V, F = _merge(parts); add(V, F, "bs.midbrain.m.scp_decussation", "decusación del PCS")
+    # decusación troclear (3D-F-01): del núcleo del IV (Z-Anatomy) las fibras rodean el acueducto hacia atrás y abajo,
+    # cruzan en el velo medular superior (dorsal, línea media) y salen por detrás del colículo inferior del otro lado
+    # (punto de la raíz de Z-Anatomy del otro lado a 4–7 mm de la línea media, el más dorsal)
+    parts = []
+    for s, sx in (("l", -1.0), ("r", 1.0)):
+        o = "r" if s == "l" else "l"; nv = ona("bs_cn_trochlear_nerve")[o][0]
+        near = nv[(np.abs(nv[:, 0]) > 4) & (np.abs(nv[:, 0]) < 7)]; ex = near[np.argmin(near[:, 1])]
+        nuc = trn[s]; zc = nuc[2] - 2.5; vel = np.array([0.0, dors(0, zc) + 0.8, zc])
+        parts.append(tube([nuc, nuc + [sx * 1.8, -3.5, -1.2], vel, ex], 0.5, **T))
+    V, F = _merge(parts); add(V, F, "bs.midbrain.m.trochlear_decussation", "decusación troclear")
     # área postrema: suelo del IV ventrículo en el óbex, línea media
     zo = -57.5; V, F = ellipsoid(np.array([0.0, dors(0, zo) + 0.9, zo]), np.array([1.6, 0.8, 1.5]), EN)
     add(V, F, "bs.medulla.m.area_postrema", "área postrema")
@@ -214,6 +246,14 @@ def build_schematic(ctx, lod):
         d, vv = dors(0, z), vent(0, z); pts.append([0.0, d + fr * (vv - d), z])
     V, F = tube(pts, 0.7, **T); add(V, F, by_level(V, F, "bs.{lvl}.m.raphe_nuclei"), "núcleos del rafe")
     return out, nerves
+
+def _clusters(P, k, it=12):
+    """k-medias determinista (inicio: k puntos repartidos en z) -> [(centro, radios)] con radios = 0.8·desviación (1.2–2.6 mm)."""
+    C = P[np.argsort(P[:, 2])][np.linspace(0, len(P) - 1, k).astype(int)].copy()
+    for _ in range(it):
+        lab = np.argmin(((P[:, None, :] - C[None]) ** 2).sum(2), 1)
+        C = np.array([P[lab == j].mean(0) if (lab == j).any() else C[j] for j in range(k)])
+    return [(C[j], np.clip(0.8 * P[lab == j].std(0), 1.2, 2.6)) for j in range(k) if (lab == j).sum() > 3]
 
 def _merge(parts):
     V, F, off = [], [], 0

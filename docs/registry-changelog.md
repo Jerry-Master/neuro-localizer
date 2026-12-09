@@ -15,6 +15,10 @@ Autor: Neuro3D (backlog 3D). Script idempotente: `viewer3d/pipeline/migrations/r
   - schematic → **atlas**: `sub.{l,r}.lateral_geniculate`, `wm.{l,r}.optic_tract`, `cn.2.m.chiasm` (BodyParts3D 4.0, capa profunda; se quita el `fallback_to` del CGL) y los núcleos de Z-Anatomy/ONA III, IV, Edinger-Westphal, VI, VII, vestibulares, cocleares, ambiguo, XII y solitario, más `bs.midbrain.{l,r}.tectum` (su malla propia es el colículo inferior de Z-Anatomy). Se corrige `sources`.
   - Cápsula interna (3 brazos × 2 lados): sigue **schematic** (malla real de BodyParts3D partida por un corte heurístico); fuente corregida a BodyParts3D.
   - Las otras ~98 diferencias son IDs sin malla propia (subdivisiones corticales FEF/M1–S1 pierna/labios calcarinos/Wernicke, grupos `sc.*.m.cord`, ramas del V y VIII, territorios y vasos sin malla): schematic es correcto y no se ve.
+- **3D-F-01 · geometría propia (esquemática) para IDs que usaban la del padre.** Fidelity schematic; fuentes con la receta de cada esquema.
+  - Tronco (`viewer3d/pipeline/bs_schematic.py`): `bs.pons.{l,r}.pontine_nuclei` (base del puente de Allen sin el corticoespinal de HCP), `bs.midbrain.m.scp_decussation` (PCS de Allen → línea media ventral al núcleo del IV → núcleo rojo contrario), `bs.midbrain.m.trochlear_decussation` (núcleo del IV → velo medular superior → raíz contraria de Z-Anatomy).
+  - Patrón medular (`viewer3d/pipeline/build_spinal.py`, máscaras derivadas de PAM50): `mesh_levels` explícitos — `descending_sympathetic` C1–T1, `dorsal_spinocerebellar` C1–L2, `anterior_spinothalamic` C1–L5, `sacral_parasympathetic` y `onuf` S2–S4 — con `mesh_note`. Se quitan `fallback_to_template`, `fallback_kind` y `beyond_mesh_fallback` del parasimpático sacro y de Onuf (ya tienen malla S2–S4).
+  - `renderable-ids.json`: 969 → 1097 IDs con geometría.
 
 ## 0.4.3-draft — 2026-11-29 (Europe/Madrid)
 
