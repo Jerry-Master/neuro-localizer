@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Pipeline completo, un solo comando:  fetch -> verificación de atlas -> migraciones -> capas -> registry -> verificación de salidas.
-#   bash pipeline/build_all.sh [--raw DIR] [--skip-fetch] [--migrate] [--only cortex,territories,vessels,brainstem,spinal] [--strict] [--nii]
+#   bash pipeline/build_all.sh [--raw DIR] [--skip-fetch] [--migrate] [--only cortex,territories,vessels,deep,brainstem,spinal,pns] [--strict] [--nii]
 # Entorno: RAW_DIR (carpeta de atlas; admite "~" y espacios; relativa => desde viewer3d/; por defecto pipeline/raw),
 #          PYTHON (por defecto python3), SKIP_BS_SC=1 (omite tronco y médula), MIGRATE=1 (= --migrate: ejecuta pipeline/migrations/registry_*.py),
 #          NII=1 (= --nii: al final exporta un NIfTI por atlas a $RAW_DIR/nii con export_nii.py; opcional, no rompe el build).

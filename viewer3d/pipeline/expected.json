@@ -1804,11 +1804,11 @@
    ]
   },
   "assets/vessels.high.glb": {
-   "sha256": "d5026e27b67428684ab7de92aba5b91c89e09a23e6a3a5f66f5ed05628377889",
-   "bytes": 379768,
+   "sha256": "6ac9db2fb42afe7e7d62389152f5532ea20c5a5b5fe01d1efaa0e818fbf16c0f",
+   "bytes": 382512,
    "meshes": 1,
    "triangles": 35954,
-   "vertices": 32209,
+   "vertices": 32340,
    "regions": [
     "vasc.aca.l.a1",
     "vasc.aca.l.a2",
@@ -1861,11 +1861,11 @@
    ]
   },
   "assets/vessels.low.glb": {
-   "sha256": "b7930b2e0f6ba8bd0dcd56761892fa382ace08cb06171c466ed9452543e8795d",
-   "bytes": 214676,
+   "sha256": "8370c4812ca7d3fdecdcef34e0460429e5a042118e84788eef1ff8ff09f5473b",
+   "bytes": 223424,
    "meshes": 1,
-   "triangles": 13730,
-   "vertices": 18850,
+   "triangles": 14610,
+   "vertices": 19530,
    "regions": [
     "vasc.aca.l.a1",
     "vasc.aca.l.a2",

@@ -17,10 +17,9 @@ Núcleos talámicos y subtálamo de Allen (atlas): VPL, VPM, geniculado medial, 
 -> out/deep.raw.glb (_REGION). Uso: RAW_DIR=../atlas python3 pipeline/build_deep.py"""
 import json, pathlib, numpy as np, nibabel as nb
 from scipy import ndimage as ndi
-from scipy.spatial import cKDTree
 from glb_lib import normals, write_glb
 from paths import raw_dir, OUT
-from build_vessels import obj, bp_to_ras, align
+from bp3d_lib import ALLEN_FILE, Allen, align, ras, refine_to_allen
 
 RAW = raw_dir(); OUT.mkdir(exist_ok=True)
 EL = {  # region -> BodyParts3D element files (isa tree)
@@ -34,46 +33,7 @@ EL = {  # region -> BodyParts3D element files (isa tree)
 CAPSULE = {"l": "FJ1750", "r": "FJ1751"}
 CEREBELLUM = {"l": "FJ1781", "r": "FJ1830"}   # BP3D +x = izquierda: FJ1781 está a la izquierda
 
-ALLEN_PAIRS = [("THM", {"l": ["FJ1782"], "r": ["FJ1827"]}), ("Ca", {"l": ["FJ1754"], "r": ["FJ1802"]}),
-               ("Pu", {"l": ["FJ1776"], "r": ["FJ1823"]}), ("GP", {"l": ["FJ1757"], "r": ["FJ1805"]}),
-               ("cc", {"m": ["FJ1742"]}), ("CB", {"l": ["FJ1781"], "r": ["FJ1830"]})]
 ALLEN_NUCLEI = {"VPL": "sub.{s}.vpl", "VPM": "sub.{s}.vpm", "MG": "sub.{s}.medial_geniculate", "STH": "sub.{s}.subthalamic_nucleus"}
-# FreeSurfer: MNI305 -> MNI152 (su inversa lleva Allen/ICBM al espacio de la corteza), como en build_brainstem.py
-M152_305 = np.linalg.inv(np.array([[1.0022, 0.0071, -0.0177, 0.0528], [-0.0146, 0.9990, 0.0027, -1.5519],
-                                   [0.0129, 0.0094, 1.0027, -1.2012], [0, 0, 0, 1]]))
-
-class Allen:
-    def __init__(self):
-        im = nb.load(RAW / "bs_sc" / "allen_annotation.nii.gz"); self.a = im.affine; self.d = np.asarray(im.dataobj)
-        self.S = json.load(open(RAW / "bs_sc" / "allen_structures.json"))["msg"]; self.st = {s["acronym"]: s["id"] for s in self.S}
-    def mask(self, acr, tree=True):
-        sid = self.st[acr]
-        return np.isin(self.d, [s["id"] for s in self.S if f"/{sid}/" in s["structure_id_path"]]) if tree else self.d == sid
-    def to305(self, ijk):
-        x = (self.a[:3, :3] @ np.asarray(ijk, float).T).T + self.a[:3, 3]
-        return (M152_305 @ np.c_[x, np.ones(len(x))].T).T[:, :3]
-
-def refine_to_allen(A, al):
-    """Afín R (RAS fsaverage -> RAS MNI305 de Allen) por ICP simétrico estructura a estructura. Devuelve R @ A."""
-    src, dst = [], []
-    for acr, sides in ALLEN_PAIRS:
-        m = al.mask(acr); b = np.argwhere(m & ~ndi.binary_erosion(m))[::3]; x = al.to305(b); both = {"l": x, "r": x * [-1, 1, 1]}
-        for s, els in sides.items():
-            q = np.concatenate([ras(e, A)[0] for e in els])[::2]; t = np.vstack([both["l"], both["r"]]) if s == "m" else both[s]
-            if acr == "CB": q, t = q[::4], t[::6]
-            src.append(q); dst.append(t)
-    R = np.eye(4)
-    for _ in range(30):
-        P, Q = [], []
-        for q, t in zip(src, dst):
-            p = q @ R[:3, :3].T + R[:3, 3]
-            _, j = cKDTree(t).query(p); P.append(q); Q.append(t[j])
-            _, k = cKDTree(p).query(t); P.append(q[k]); Q.append(t)
-        M, *_ = np.linalg.lstsq(np.c_[np.vstack(P), np.ones(sum(len(p) for p in P))], np.vstack(Q), rcond=None); R[:3, :] = M.T
-    err = [cKDTree(t).query(q @ R[:3, :3].T + R[:3, 3])[0].mean() for q, t in zip(src, dst)]
-    print("afín profundas -> Allen: error medio por estructura (mm)", np.round(err, 1))
-    return R @ A
-
 def allen_nuclei(al):
     """VPL/VPM/CGM/subtalámico de Allen (hemisferio izq. etiquetado; el der. por espejo x -> -x). RAS MNI305."""
     from skimage import measure
@@ -89,12 +49,6 @@ def allen_nuclei(al):
         v, f = np.asarray(tm.vertices), np.asarray(tm.faces)
         out.append((tpl.format(s="l"), v, f)); out.append((tpl.format(s="r"), v * [-1, 1, 1], f[:, ::-1]))
     return out
-
-def ras(e, A):
-    v, f, _ = obj(e)
-    q = bp_to_ras(v) @ A[:3, :3].T + A[:3, 3]
-    if np.linalg.det(A[:3, :3]) < 0: f = f[:, ::-1]
-    return q, f
 
 def tube(pts, r, n=14, seg=10):
     """Tubo suave (Catmull-Rom) por una polilínea en RAS; r escalar o lista por punto de control."""
@@ -150,7 +104,7 @@ def cortex_landmarks():
 
 if __name__ == "__main__":
     A = align()
-    al = Allen() if (RAW / "bs_sc" / "allen_annotation.nii.gz").exists() else None
+    al = Allen() if ALLEN_FILE.exists() else None
     if al: A = refine_to_allen(A, al)
     else: print("AVISO: sin Allen (RAW/bs_sc): capa profunda solo con el ICP cortical (estructuras ~15 mm bajas)")
     parts = []                                  # (region id, verts RAS, faces)
