@@ -34,13 +34,14 @@ Orden de prioridad: `--raw DIR` → variable `RAW_DIR` → por defecto `viewer3d
 4. **Capas** (cada una → `pipeline/out/*.raw.glb` → `gltf-transform` → `public/assets/`):
    - `build_cortex.py` → `cortex.{41k,10k}.glb` (fsaverage pial + Desikan-Killiany + `_TERR`, meshopt).
    - `build_territories_deep.py` → `territories_deep.glb` (Liu 2023, marching cubes, `simplify 0.15/0.01`, meshopt).
-   - `build_vessels.py` → `vessels.{high,low}.glb` (BodyParts3D, ICP afín a fsaverage, `simplify 0.21/0.02` y `0.07/0.05`, meshopt).
+   - `build_vessels.py` → `vessels.{high,low}.glb` (BodyParts3D, ICP afín a fsaverage + afín a Allen ponderado por profundidad, `simplify 0.21/0.02` y `0.07/0.05`, meshopt).
+   - `build_deep.py` → `deep.{high,low}.glb` (BodyParts3D + Allen + esquemas). `build_pns.py` → `pns.glb` (SNP procedural, apoyado en `spinal.high.glb`). Lectura de BodyParts3D y afines: `bp3d_lib.py`.
    - `build_brainstem.py` → `brainstem.{high,low}.glb`; `build_spinal.py` → `spinal.{high,low}.glb` (proceso del tronco/médula; meshopt `--level medium`). `SKIP_BS_SC=1` los omite.
 5. **`build_registry.py`** → `public/registry.json` derivado **solo** del registro canónico (sin parches paralelos).
 6. **`verify.py outputs`** — compara con `pipeline/expected.json` (ver «Determinismo»).
 7. *(opcional, `--nii` / `NII=1`)* **`export_nii.py`** → `$RAW_DIR/nii/` (un NIfTI por atlas; ver abajo). Si falla, avisa y el build sigue.
 
-Opciones: `--skip-fetch`, `--migrate`, `--only cortex,territories,vessels,brainstem,spinal`, `--strict`, `--raw DIR`, `--nii`.
+Opciones: `--skip-fetch`, `--migrate`, `--only cortex,territories,vessels,deep,brainstem,spinal,pns`, `--strict`, `--raw DIR`, `--nii`.
 Aparte: `npm run build && npm run preview` y luego `npm run shots` / `npm run perf` (capturas y rendimiento; no forman parte de `build_all`).
 
 ## NIfTI por atlas (`export_nii.py`, `make nii`)

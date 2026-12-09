@@ -30,7 +30,8 @@ PROTOTIPO — NO APTO PARA USO CLÍNICO. Atlas promedio poblacional; no represen
   (https://creativecommons.org/licenses/by-sa/2.1/jp/). https://lifesciencedb.jp/bp3d/ ·
   https://dbarchive.biosciencedbc.jp/data/bodyparts3d/
 - Modificaciones: selección de elementos arteriales por concepto FMA, reflejo izq./der. donde BP3D solo publica un
-  lado, alineación afín (ICP) de los hemisferios BP3D a la pial de fsaverage, ejes a Y-up, etiquetas -> `_REGION` con
+  lado, alineación afín (ICP) de los hemisferios BP3D a la pial de fsaverage, segundo afín contra las etiquetas del
+  Allen Human Reference Atlas 3D 2020 (ver «Tronco») mezclado por vértice según la profundidad, ejes a Y-up, etiquetas -> `_REGION` con
   IDs neurospot, decimación y compresión meshopt. Se comparten bajo la misma licencia.
 
 ## Tronco del encéfalo y pares craneales (assets/brainstem.high.glb, assets/brainstem.low.glb)

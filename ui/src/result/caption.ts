@@ -6,7 +6,8 @@ import { tr, trn } from '../i18n/strings'
 
 type CompactRow = [string | null, string, string[]?]
 type ObjRow = { id?: string; parent?: string | null; name_es: string }
-export type Reg = { regions: Record<string, CompactRow> | ObjRow[] | Record<string, ObjRow> }
+type Pattern = { id_template?: string; parent_template?: string; levels?: string[]; tracts?: { key: string; name_es?: string }[] }
+export type Reg = { regions: Record<string, CompactRow> | ObjRow[] | Record<string, ObjRow>; patterns?: Record<string, Pattern> }
 
 // Grammatical gender of the head noun, by dictionary (never by word ending) — medical-review §2.3.
 const FEM = new Set(['Corteza', 'Raíz', 'Médula', 'Hemimédula', 'Protuberancia', 'Arteria', 'Cápsula', 'Asta', 'Oliva', 'Ínsula', 'Radiación', 'Decusación', 'Sustancia', 'Formación', 'Comisura', 'Amígdala', 'Columna', 'Corona', 'Cola', 'Porción', 'Área', 'Vía'])
@@ -20,11 +21,26 @@ function adjective(side: 'L' | 'R', gender: 'm' | 'f') {
   return (side === 'L' ? 'izquierd' : 'derech') + (gender === 'm' ? 'o' : 'a')
 }
 
+/** Spinal-cord pattern ids (sc.{level}.{lat}.{tract}) are not rows of the draft registry: name them from its patterns, as
+ *  viewer3d/pipeline/build_registry.py does («Núcleo de Onuf (S2–S4) S3»). Without this the structure search and captions
+ *  had no name for any cord tract. */
+function patternRow(reg: Reg, id: string): { parent: string | null; name: string } | null {
+  for (const p of Object.values(reg.patterns ?? {})) {
+    const t = p.id_template ?? ''
+    for (const tr of p.tracts ?? []) {
+      const re = new RegExp('^' + t.replace(/\./g, '\\.').replace('{level}', '([a-z0-9]+)').replace('{lat}', '([lrm])').replace('{tract}', tr.key) + '$')
+      const m = id.match(re)
+      if (m && tr.name_es && (!p.levels || p.levels.includes(m[1]))) return { parent: p.parent_template?.replace('{level}', m[1]).replace('{lat}', m[2] ?? 'm') ?? null, name: `${tr.name_es} ${m[1].toUpperCase()}` }
+    }
+  }
+  return null
+}
+
 function lookup(reg: Reg, id: string): { parent: string | null; name: string } | null {
   const regions = reg.regions as any
   if (Array.isArray(regions)) {
     const row = regions.find((r: any) => r.id === id)
-    return row?.name_es ? { parent: row.parent ?? null, name: row.name_es } : null
+    return row?.name_es ? { parent: row.parent ?? null, name: row.name_es } : patternRow(reg, id)
   }
   const row = regions[id]
   if (!row) return null

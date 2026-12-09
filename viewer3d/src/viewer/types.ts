@@ -51,8 +51,9 @@ export interface Neuro3DViewerHandle {
   focusRegion: (atlasId: string | string[]) => void
   /** v3: select a set of structures from outside (structure tree, «whole pathway») — same as a tap, without the tap. */
   /** Selecciona (y opcionalmente encuadra) una unidad. Con `path`, los ids están en el orden de la vía: se dibuja una línea
-   *  que la recorre estación a estación y la selección se completa sola cuando se cargan las capas que faltaban (0.4.0). */
-  selectIds: (ids: string[], focus?: boolean, label?: string, opts?: { path?: boolean; line?: boolean }) => void
+   *  que la recorre estación a estación y la selección se completa sola cuando se cargan las capas que faltaban (0.4.0).
+   *  `lang`: idioma del nombre de estación en la etiqueta flotante (el mismo que el recorrido). */
+  selectIds: (ids: string[], focus?: boolean, label?: string, opts?: { path?: boolean; line?: boolean; lang?: 'es' | 'en' }) => void
   /** Nombre (registro del visor) de un id, o null. */
   getLabel: (id: string) => string | null
   /** Recorrido de la vía seleccionada: encuadra la estación i (pathStations) y ancla la etiqueta en ella. */

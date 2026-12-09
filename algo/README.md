@@ -49,6 +49,6 @@ Explains globs: `*` matches one pointer segment and `**` any number. `{ROOT_MUSC
 - ≥ 3 unexplained in h1 → `MULTIFOCAL_OR_UNEXPLAINED`, status `inconsistent_findings`.
 
 ## Registry and highlight
-- Pinned registry: `TESTED_REGISTRY_VERSION = DEFAULT_REGISTRY_VERSION = "0.4.3-draft"` (`src/engine.ts`); bump only with green tests. Ancestor walks follow `parent`, never `fallback_to` (`display_approx`). IDs are checked against `docs/atlas-registry-draft.json` and `viewer3d/public/registry.json`.
+- Pinned registry: `TESTED_REGISTRY_VERSION = DEFAULT_REGISTRY_VERSION = "0.4.4-draft"` (`src/engine.ts`); bump only with green tests. Ancestor walks follow `parent`, never `fallback_to` (`display_approx`). IDs are checked against `docs/atlas-registry-draft.json` and `viewer3d/public/registry.json`.
 - Contract sides `L|R|bilateral|midline` map to highlight `l|r|m` via `toAtlasLat` (bilateral → both sides).
 - Highlight by rank: h1 lesion/pathway/spared/territory; lower ranks lesion → `candidate`, keep territory, drop pathway/spared. Cord tracts as `spans {atlas_id: sc.<lat>.<tract>, from, to}`. Accepted 02 §3 extensions: role `territory`, `fallback_atlas_id`, `lesion_pattern`, prerelease `registry_version`.

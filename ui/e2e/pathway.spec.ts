@@ -68,8 +68,33 @@ test('vía completa: aislada, trazada y con recorrido estación a estación', as
     await tapOnTop(page, tour.locator('button[aria-label="Estación siguiente"]'))
     await expect(tour).toContainText(`Estación ${i} de 6`)
   }
-  if (last === 6) await expect(tour).toContainText('Corticoespinal lateral C1–S2')
+  if (last === 6) {
+    await expect(tour).toContainText('Corticoespinal lateral C1–S2')
+    // 3D-F-05: the floating 3D label names the station (whole tract along the cord), not its first segment
+    await expect(page.locator('.n3d-anchor[role="status"] .n3d-label')).toHaveText('Corticoespinal lateral C1–S2')
+  }
   await expect.poll(() => canvasLooksRendered(page, page.locator('.nl-viewer-canvas canvas').first()), { message: 'canvas drawn at the last station', timeout: 30_000 }).toBe(true)
   await shot(page, 'path-02-medula')
   expect(await technicalLeaks(page)).toEqual([])
+})
+
+// The structure search covers every structure with geometry, not only the loaded layers: in a brain case the nerve and cord
+// layers are not loaded, yet «mediano» and «Onuf» must be found, and picking one shows its layer and selects it.
+test('buscador: encuentra nervios y médula aunque su capa no esté cargada', async ({ page }) => {
+  test.setTimeout(150_000)
+  await openCase(page, 'lacunar_pure_motor_right')
+  await tapOnTop(page, page.locator('.nl-viewer:not(.is-full) .nl-vctl button[aria-label="Ampliar"]'))
+  const search = page.locator('.nl-viewer.is-full .nl-vctl button[aria-label="Buscar estructura"]')
+  const panel = page.locator('.nl-vpanel'); const find = panel.locator('.nl-vfind input')
+  for (const [q, name] of [['mediano', /mediano/], ['Onuf', /Onuf/]] as const) {
+    await expect(async () => {
+      if ((await search.getAttribute('aria-expanded')) !== 'true') await tapOnTop(page, search)
+      await expect(find).toBeVisible({ timeout: 6000 })
+    }).toPass({ timeout: 60_000, intervals: [500, 1000, 2000] })
+    await find.fill(q, { timeout: 30_000 })
+    const hit = panel.locator('.nl-vfind-list button', { hasText: name }).first()
+    await expect(hit).toBeVisible()
+    await tapOnTop(page, hit)
+    await expect(page.locator('.nl-vinsp')).toContainText(name, { timeout: 60_000 })
+  }
 })

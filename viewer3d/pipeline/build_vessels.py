@@ -1,58 +1,66 @@
 #!/usr/bin/env python3
 """Capa de vasos (vasc.*) desde BodyParts3D 4.0 (OBJ por elemento FJ; conceptos FMA en el registro canónico).
-1) Alineación BP3D -> fsaverage: ICP afín entre la corteza BP3D (FMA242182/FMA242180) y la pial fsaverage 10k.
-2) Cada elemento FJ -> atlas_id vasc.* (sources[atlas=bodyparts3d_4.0].elements del registro canónico).
+1) Alineación BP3D -> fsaverage: ICP afín entre la corteza BP3D (FMA61819/FMA67292) y la pial fsaverage 10k (A).
+2) Refinamiento Allen ponderado por profundidad (3D-B-01). Con solo A, la basilar, las vertebrales y el polígono de Willis
+   quedaban ~15–20 mm bajos y por delante del tronco (como la capa profunda antes de 0.4.3). La capa profunda usa R·A
+   (R = afín contra Allen HRA, bp3d_lib.refine_to_allen). Aquí cada vértice mezcla las dos: p' = (1−w)·A·p + w·R·A·p, con
+   w = dp² / (dp² + dd²), dp = distancia a la pial fsaverage y dd = distancia al tronco y a las profundas de BP3D (tálamo,
+   estriado, pálido, vía óptica), ambas medidas tras A. Sobre la corteza w ≈ 0 (las ramas corticales no se mueven);
+   pegado al tronco o al quiasma w ≈ 1 (basilar, vertebrales, AICA/SCA, Willis y lenticuloestriadas siguen a la capa
+   profunda y al tronco). w es continuo, así que cada vaso se deforma sin cortes.
+3) Cada elemento FJ -> atlas_id vasc.* (sources[atlas=bodyparts3d_4.0].elements del registro canónico).
 -> out/vessels.raw.glb (1 primitiva, _REGION). Los elementos solo derechos (sin espejo 'M') se reflejan."""
-import json, pathlib, numpy as np, nibabel as nb
+import json, numpy as np, nibabel as nb
 from scipy.spatial import cKDTree
 from glb_lib import normals, write_glb
+from bp3d_lib import ALLEN_FILE, Allen, obj, bp_to_ras, align, ras, refine_to_allen  # noqa: F401  (export_nii.py usa obj/bp_to_ras vía build_vessels)
 from paths import raw_dir, REGISTRY, OUT
-RAW = raw_dir(); BP = RAW / "bp3d"; OUT.mkdir(exist_ok=True)
+RAW = raw_dir(); OUT.mkdir(exist_ok=True)
 BP3D = "bodyparts3d_4.0"
+# Anclas «profundas» (BodyParts3D, espacio A): tronco (FMA79876) y estructuras de la capa profunda que R lleva a Allen
+BRAINSTEM = ["FJ1738", "FJ1762", "FJ1769", "FJ1770", "FJ1775", "FJ1779", "FJ1810", "FJ1817", "FJ1822", "FJ1826", "FJ1831"]
+DEEP = ["FJ1782", "FJ1827", "FJ1754", "FJ1802", "FJ1776", "FJ1823", "FJ1757", "FJ1805", "FJ1771", "FJ1818", "FJ1773", "FJ1820"]
+REPORT = ["vasc.basilar.m.group", "vasc.vertebral.l.group", "vasc.aica.l.main", "vasc.acomm.m.main", "vasc.pcomm.l.main",
+          "vasc.mca.l.m1", "vasc.mca.l.m4_cortical", "vasc.aca.l.callosomarginal", "vasc.pca.l.calcarine_branch"]
 
-def obj(e):
-    mirror = False
-    p = next((d / f"{e}.obj" for d in (BP / "isa_BP3D_4.0_obj_99", BP / "partof_BP3D_4.0_obj_99") if (d / f"{e}.obj").exists()), None)
-    if p is None and e.endswith("M"):  # sin espejo publicado: reflejamos el derecho
-        return obj(e[:-1])[0] * [-1, 1, 1], obj(e[:-1])[1][:, ::-1], True
-    v, f = [], []
-    for l in open(p):
-        if l.startswith("v "): v.append(l.split()[1:4])
-        elif l.startswith("f "): f.append([int(t.split("/")[0]) - 1 for t in l.split()[1:4]])
-    return np.array(v, float), np.array(f, np.int64), mirror
 
-def bp_to_ras(v):  # BP3D: +x = izquierda, +y = posterior, +z = craneal (mm)
-    return np.c_[-v[:, 0], -v[:, 1], v[:, 2]]
+def depth_weight(A):
+    """w(q) para puntos q en el espacio A: 0 sobre la pial fsaverage, 1 pegado al tronco o a las profundas."""
+    pial = cKDTree(np.concatenate([nb.load(RAW / f"tpl-fsaverage_hemi-{h}_den-10k_pial.surf.gii").darrays[0].data
+                                   for h in "LR"]).astype(float))
+    deep = cKDTree(np.concatenate([ras(e, A)[0][::3] for e in BRAINSTEM + DEEP]))
+    def w(q):
+        dp, dd = pial.query(q)[0], deep.query(q)[0]
+        return dp ** 2 / (dp ** 2 + dd ** 2 + 1e-9)
+    return w
 
-def align():
-    els = [l.split("\t")[2] for l in open(BP / "partof_element_parts.txt").read().splitlines()[1:]
-           if l.split("\t")[0] in ("FMA61819", "FMA67292")]  # hemisferios cerebrales BP3D
-    src = bp_to_ras(np.concatenate([obj(e)[0] for e in els]))[::2]
-    dst = np.concatenate([nb.load(RAW / f"tpl-fsaverage_hemi-{h}_den-10k_pial.surf.gii").darrays[0].data for h in "LR"]).astype(float)
-    A = np.eye(4); s = np.ptp(dst, 0) / np.ptp(src, 0)  # init: cajas envolventes
-    A[:3, :3] = np.diag(s); A[:3, 3] = (dst.min(0) + dst.max(0)) / 2 - s * (src.min(0) + src.max(0)) / 2
-    td = cKDTree(dst)
-    for it in range(40):  # ICP afín en un sentido (pial fsaverage -> punto BP3D más cercano): ignora la sustancia blanca interior
-        p = src @ A[:3, :3].T + A[:3, 3]
-        _, j = cKDTree(p).query(dst)
-        M, *_ = np.linalg.lstsq(np.c_[src[j], np.ones(len(dst))], dst, rcond=None); A[:3, :] = M.T
-    p = src @ A[:3, :3].T + A[:3, 3]; d, _ = cKDTree(p).query(dst)
-    print("ICP afín: dist media %.2f mm, p95 %.2f mm" % (d.mean(), np.percentile(d, 95)))
-    return A
 
 if __name__ == "__main__":
     reg = json.load(open(REGISTRY))
     elmap = [(r["id"], e) for r in reg["regions"] for s in r.get("sources", []) if s.get("atlas") == BP3D for e in s["elements"]]
     A = align()
-    P, N, T, R, ids, off = [], [], [], [], [], 0
+    if ALLEN_FILE.exists():
+        R = refine_to_allen(A, Allen()) @ np.linalg.inv(A); weight = depth_weight(A)
+        src = "BodyParts3D 4.0 (DBCLS), ICP afín a fsaverage + afín a Allen HRA ponderado por profundidad"
+    else:
+        R, weight = np.eye(4), None
+        src = "BodyParts3D 4.0 (DBCLS), ICP afín a fsaverage"
+        print("AVISO: sin Allen (RAW/bs_sc): vasos solo con el ICP cortical (basilar y Willis ~15–20 mm bajos)")
+    P, N, T, Rg, ids, off, rep = [], [], [], [], [], 0, {}
     for rid, e in elmap:
-        v, f, _ = obj(e)
-        q = bp_to_ras(v) @ A[:3, :3].T + A[:3, 3]
+        q, f = ras(e, A)
+        if weight is not None:
+            w = weight(q)[:, None]; qr = q @ R[:3, :3].T + R[:3, 3]; q2 = (1 - w) * q + w * qr
+            if rid in REPORT: rep.setdefault(rid, []).append((w[:, 0], np.linalg.norm(q2 - q, axis=1)))
+            q = q2
         pos = np.c_[q[:, 0], q[:, 2], -q[:, 1]].astype(np.float32)
-        if np.linalg.det(A[:3, :3]) < 0: f = f[:, ::-1]
         if rid not in ids: ids.append(rid)
-        P.append(pos); N.append(normals(pos, f)); T.append(f + off); R.append(np.full(len(pos), ids.index(rid), np.uint16)); off += len(pos)
+        P.append(pos); N.append(normals(pos, f)); T.append(f + off); Rg.append(np.full(len(pos), ids.index(rid), np.uint16)); off += len(pos)
+    for rid in REPORT:
+        if rid in rep:
+            w, d = (np.concatenate(x) for x in zip(*rep[rid]))
+            print(f"  {rid:30s} w mediana {np.median(w):.2f}  desplazamiento mediana {np.median(d):4.1f} mm, máx {d.max():4.1f} mm")
     m = dict(name="vessels", pos=np.concatenate(P), nrm=np.concatenate(N), tri=np.concatenate(T).astype(np.uint32),
-             region_attrs={"_REGION": (np.concatenate(R), ids)})
-    write_glb(OUT / "vessels.raw.glb", [m], "vessels", "BodyParts3D 4.0 (DBCLS), ICP afín a fsaverage", color=(0.75, 0.3, 0.3, 1))
+             region_attrs={"_REGION": (np.concatenate(Rg), ids)})
+    write_glb(OUT / "vessels.raw.glb", [m], "vessels", src, color=(0.75, 0.3, 0.3, 1))
     print("vessels tris:", len(m["tri"]), "verts:", len(m["pos"]), "ids:", len(ids))

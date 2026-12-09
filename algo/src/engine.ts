@@ -36,10 +36,10 @@ const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string }
 /** Coarse fallback (0.2.2): confidence cap when only coarse hypotheses exist, and fixed weight of a coarse hypothesis appended after specific ones. */
 export const COARSE_CAP = 0.5;
 export const COARSE_APPENDED = 0.05;
-/** Fallback when no registry is passed (= pinned version; explicit bump to 0.4.3-draft). */
-export const DEFAULT_REGISTRY_VERSION = "0.4.3-draft";
+/** Fallback when no registry is passed (= pinned version; explicit bump to 0.4.4-draft). */
+export const DEFAULT_REGISTRY_VERSION = "0.4.4-draft";
 /** Registry version the test suite is pinned to. Bump only with an explicit change and green tests (VP P3). */
-export const TESTED_REGISTRY_VERSION = "0.4.3-draft";
+export const TESTED_REGISTRY_VERSION = "0.4.4-draft";
 export interface Options { registry?: { registry_version: string; regions: any[] }; }
 
 /** Normalized side code shared across the contract (01 §2). */

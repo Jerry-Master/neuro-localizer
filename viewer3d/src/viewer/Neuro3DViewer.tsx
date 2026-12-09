@@ -8,7 +8,7 @@ import { Registry, type RegistryJson } from './registry'
 import { lesionColor, ROLE_MIX, SYS_COLORS, territoryTint } from './styles'
 import { computeStats, cssVar, filteredIndex, makeRegionMaterial, type RegionMesh, type RegionSet } from './scene'
 import type { ClipState, ContextMode, HighlightPayload, LayerUiState, LesionType, Neuro3DViewerHandle, ResolvedEntry, Role, ViewName } from './types'
-import { explodeGroup, FIXED_GROUPS, functionalUnit, pathStations } from './anatomy'
+import { explodeGroup, FIXED_GROUPS, functionalUnit, pathStationLabel, pathStations } from './anatomy'
 import { assetUrl } from './assetUrl'
 import { Icon } from './icons'
 import './viewer.css'
@@ -586,15 +586,15 @@ function centerOf(meshes: RegionMesh[], ids: string[]): THREE.Vector3 | null {
 }
 /** Puntos de la vía en orden de recorrido: un punto por estación, o uno por segmento a lo largo de un tracto (médula, niveles
  *  del tronco), orientados para que la línea sea continua (descendente o ascendente). */
-export function pathPoints(meshes: RegionMesh[], ids: string[]): { points: THREE.Vector3[]; stations: { ids: string[]; at: THREE.Vector3 }[] } {
+export function pathPoints(meshes: RegionMesh[], ids: string[]): { points: THREE.Vector3[]; stations: { key: string; ids: string[]; at: THREE.Vector3 }[] } {
   const sts = pathStations(ids).map(st => {
-    if (!st.series) { const c = centerOf(meshes, st.ids); return c ? { ids: st.ids, pts: [c] } : null }
+    if (!st.series) { const c = centerOf(meshes, st.ids); return c ? { key: st.key, ids: st.ids, pts: [c] } : null }
     const byLevel = new Map<string, string[]>()
     for (const id of st.ids) { const lv = id.split('.')[1]; byLevel.set(lv, [...(byLevel.get(lv) ?? []), id]) }
     const pts = [...byLevel.values()].map(xs => centerOf(meshes, xs)).filter((x): x is THREE.Vector3 => !!x).sort((a, b) => b.y - a.y)
-    return pts.length ? { ids: st.ids, pts } : null
-  }).filter((x): x is { ids: string[]; pts: THREE.Vector3[] } => !!x)
-  const points: THREE.Vector3[] = []; const stations: { ids: string[]; at: THREE.Vector3 }[] = []
+    return pts.length ? { key: st.key, ids: st.ids, pts } : null
+  }).filter((x): x is { key: string; ids: string[]; pts: THREE.Vector3[] } => !!x)
+  const points: THREE.Vector3[] = []; const stations: { key: string; ids: string[]; at: THREE.Vector3 }[] = []
   sts.forEach((st, i) => {
     let pts = st.pts
     if (pts.length > 1) {
@@ -602,7 +602,7 @@ export function pathPoints(meshes: RegionMesh[], ids: string[]): { points: THREE
       const startNear = ref ? pts[0].distanceTo(ref) <= pts[pts.length - 1].distanceTo(ref) : true
       if (points.length ? !startNear : startNear) pts = [...pts].reverse()   // sin anterior: acabar cerca de la siguiente
     }
-    points.push(...pts); stations.push({ ids: st.ids, at: pts[0] })
+    points.push(...pts); stations.push({ key: st.key, ids: st.ids, at: pts[0] })
   })
   return { points, stations }
 }
@@ -666,7 +666,7 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
   const [layerMeshes, setLayerMeshes] = useState<Record<string, RegionMesh[]>>({})
   const [failed, setFailed] = useState<string[]>([])
   const [attempt, setAttempt] = useState(0)
-  const [selected, setSelected] = useState<{ id: string; point: THREE.Vector3; touch: boolean; unit?: string[]; follow?: THREE.Object3D; base?: THREE.Vector3; path?: string[]; label?: string; station?: number; line?: boolean } | null>(null)
+  const [selected, setSelected] = useState<{ id: string; point: THREE.Vector3; touch: boolean; unit?: string[]; follow?: THREE.Object3D; base?: THREE.Vector3; path?: string[]; label?: string; station?: number; stop?: { key: string; ids: string[] }; lang?: 'es' | 'en'; line?: boolean } | null>(null)
   const effRef = useRef<Record<string, number>>({})
   const selRef = useRef(selected); selRef.current = selected
   const [statsVersion, setStatsVersion] = useState(0)
@@ -742,7 +742,7 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
     if (!statsVersion) return
     setSelected(sel => {
       if (!sel) return sel
-      if (sel.path) { const st = pathPoints(allMeshes, sel.unit ?? []).stations[sel.station ?? 0]; return st ? { ...sel, point: st.at } : sel }
+      if (sel.path) { const st = pathPoints(allMeshes, sel.unit ?? []).stations[sel.station ?? 0]; return st ? { ...sel, point: st.at, stop: st } : sel }
       const box = new THREE.Box3()
       for (const m of allMeshes) for (const id of sel.unit ?? [sel.id]) { const st = m.stats.get(id); if (st) { m.mesh.updateWorldMatrix(true, false); box.union(st.box.clone().applyMatrix4(m.mesh.matrixWorld)) } }
       return box.isEmpty() ? sel : { ...sel, point: box.getCenter(new THREE.Vector3()), follow: undefined, base: undefined }
@@ -758,7 +758,7 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
     setSelected(sel => {
       if (!sel?.path) return sel
       const st = pathPoints(allMeshes, pathIds).stations[sel.station ?? 0]
-      return { ...sel, unit: pathIds, ...(st ? { id: st.ids[0], point: st.at, follow: undefined, base: undefined } : {}) }
+      return { ...sel, unit: pathIds, ...(st ? { id: st.ids[0], stop: st, point: st.at, follow: undefined, base: undefined } : {}) }
     })
     if (grew) navRef.current?.focusIds(pathIds)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -803,7 +803,7 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
       if (opts?.path) {
         // la vía puede incluir capas aún no cargadas: se guarda entera y se completa al cargarse (efecto de arriba)
         const first = pathPoints(allMeshes, unit).stations[0]
-        setSelected({ id: first?.ids[0] ?? unit[0] ?? ids[0], point: first?.at ?? new THREE.Vector3(), touch: false, unit, path: ids, label, station: 0, line: opts.line !== false }); setPinVisible(true)
+        setSelected({ id: first?.ids[0] ?? unit[0] ?? ids[0], stop: first, point: first?.at ?? new THREE.Vector3(), touch: false, unit, path: ids, label, station: 0, lang: opts.lang, line: opts.line !== false }); setPinVisible(true)
         pathLen.current = unit.length
         onRegionSelected?.({ id: ids[ids.length - 1], label: label ?? registry.label(ids[0]), unit: ids, layer: allMeshes.find(m => m.regions.includes(unit[0]))?.layer })
         if (focus && unit.length) navRef.current?.focusIds(unit)
@@ -820,7 +820,7 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
       const sel = selRef.current; if (!sel?.path) return
       const st = pathPoints(allMeshes, sel.path.filter(id => renderable.has(id))).stations[i]
       if (!st) return
-      setSelected({ ...sel, id: st.ids[0], point: st.at, station: i, follow: undefined, base: undefined }); setPinVisible(true)
+      setSelected({ ...sel, id: st.ids[0], stop: st, point: st.at, station: i, follow: undefined, base: undefined }); setPinVisible(true)
       navRef.current?.focusIds(st.ids)
     },
     getRenderable: () => [...renderable],
@@ -844,7 +844,10 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
 
   const loading = !regError && !failed.includes('cortex') && (!registry || !baseReady)
   const error = regError || failed.length > 0
-  const pinName = selected && registry ? registry.shortLabel(selected.id) : null
+  // «Vía completa»: the pin names the whole station the camera is on (3D-F-05), like the tour, not its first piece
+  const pinName = !selected || !registry ? null : selected.path && selected.stop
+    ? pathStationLabel(selected.stop, id => registry.label(id), id => registry.shortLabel(id), selected.lang)
+    : registry.shortLabel(selected.id)
   const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches
 
   return (

@@ -40,7 +40,7 @@ for (const p of Object.values<any>(REGISTRY.patterns)) {
     }
   }
 }
-/** Viewer's expanded ID set (viewer3d/public/registry.json, 1763 IDs at 0.4.3-draft): must agree with the draft. */
+/** Viewer's expanded ID set (viewer3d/public/registry.json, 1763 IDs at 0.4.4-draft): must agree with the draft. */
 export const VIEWER_REGISTRY = load("../viewer3d/public/registry.json");
 const viewerIds = new Set(Object.keys(VIEWER_REGISTRY.regions));
 /** Ancestors via `parent` only — never `fallback_to` (fallback_kind display_approx is not anatomical, registry 0.4.2). */
