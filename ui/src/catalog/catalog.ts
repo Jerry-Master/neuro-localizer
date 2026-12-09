@@ -643,7 +643,8 @@ const reflexes: Section = {
     {
       id: 'rfx.more.dtr', title: t('Otros reflejos osteotendinosos', 'Other deep tendon reflexes'), more: true, fields: [
         ...DTRS.filter((d) => d.more).map((d) => dtrF(`/reflexes/deep_tendon/${d.id}/{S}`, d.label)),
-        dtrF('/reflexes/jaw_jerk', t('Mandibular (maseterino)', 'Jaw jerk')),
+        // Jaw jerk: absent or trace is common in healthy people; only 3+/4+ are abnormal (ALG-B-01, UI-B-10).
+        dtrF('/reflexes/jaw_jerk', t('Mandibular (maseterino)', 'Jaw jerk'), { neutral: ['0', '1+'], severe: ['4+'] }),
       ],
     },
     {
