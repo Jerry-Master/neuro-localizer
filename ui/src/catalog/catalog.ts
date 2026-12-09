@@ -260,9 +260,10 @@ const BASE_SYNDROMES: Preset[] = [
   { id: 'q_crossed', hidden: true, sides: 'lr', label: t('Sensibilidad cruzada (coloquial)', 'Crossed sensory loss (colloquial)'), ask: t('Cara de un lado y cuerpo del otro: ¿qué lado del cuerpo?', 'Face on one side, body on the other: which body side?'),
     phrases: ['(?:se le duerme|adormecimiento de|hormigueo en|pierde sensibilidad en|no siente) la cara de un lado y (?:el )?cuerpo del otro', 'cara de un lado y (?:el )?cuerpo (?:del otro|contrario|opuesto)'],
     values: { '/sensory/patterns/crossed/side': '{S}', '/sensory/patterns/crossed/includes_face': true, '/sensory/patterns/crossed/value': 'hypo' } },
-  { id: 'q_level_navel', hidden: true, label: t('Nivel sensitivo en el ombligo (coloquial)', 'Sensory level at the navel (colloquial)'), ask: t('Nivel sensitivo del ombligo hacia abajo: ¿T10 en ambos lados?', 'Sensory level from the navel down: T10 on both sides?'),
+  // UI-B-12: the side is asked (a Brown-Séquard has a one-sided pain and temperature level), unless the phrase says it.
+  { id: 'q_level_navel', hidden: true, sides: 'lrb', label: t('Nivel sensitivo en el ombligo (coloquial)', 'Sensory level at the navel (colloquial)'), ask: t('Nivel sensitivo T10 (del ombligo hacia abajo)', 'T10 sensory level (from the navel down)'),
     phrases: ['(?:no (?:siente|nota)|sin sensibilidad)[^.;]{0,40}?desde (?:el )?ombligo(?: hacia abajo)?'], grades: ['T10'],
-    values: { '/sensory/level/pain_temp/R': '{G}', '/sensory/level/pain_temp/L': '{G}' } },
+    values: { '/sensory/level/pain_temp/{S}': '{G}' } },
   { id: 'q_median_paresthesia', hidden: true, sides: 'lr', label: t('Hormigueo del mediano (coloquial)', 'Median paresthesia (colloquial)'), ask: t('Hormigueo en pulgar, índice y medio', 'Tingling in thumb, index and middle finger'),
     phrases: ['(?:hormigueo|parestesias?|adormecimiento|se le duermen?) (?:en|de) (?:los dedos )?(?:el |la )?(?:pulgar|indice|medio)(?:(?:,| y| e) (?:el |la )?(?:pulgar|indice|medio|anular))*(?: de la mano)?(?: por (?:la|las) noches?| nocturn\\w+)?'],
     values: { '/sensory/positive/n.median/{S}': 'paresthesia' } },

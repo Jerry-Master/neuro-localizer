@@ -3,7 +3,6 @@
 Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d.md).
 
 ## Bug
-- [ ] UI-B-12 · El atajo «nivel en el ombligo» pone T10 en los dos lados (`ui/src/catalog/catalog.ts`, `q_level_navel`) — en un Brown-Séquard el nivel termoalgésico es unilateral. Debe preguntar el lado.
 
 ## Feature
 - [ ] UI-F-12 · Revisar la página de revisión en móvil contra el diseño original (una tarea por pantalla: mapa compacto + lista, detalle con veredicto fijo abajo, familias). Diseño: canvas «★ Revisión final» https://claude.ai/artifact/1mNG5bsa39LiBezW768r4y (la carpeta `design-exploration/` con las capturas se borró en 2026-12; están en el historial de git).
