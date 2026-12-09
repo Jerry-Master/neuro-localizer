@@ -1918,10 +1918,10 @@
    ]
   },
   "registry.json": {
-   "sha256": "1cd9f5416f63c3de64411758f19082385c8bb3247c13596ce0e101064018c367",
+   "sha256": "f10e0152c2d307dca97fe5d3e3bf12b7eb9209828fab1702f63a375d3077b278",
    "bytes": 147617,
    "ids": 1763,
-   "registry_version": "0.4.3-draft"
+   "registry_version": "0.4.4-draft"
   }
  }
 }

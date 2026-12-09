@@ -1,7 +1,7 @@
 {
   "schema": "neuroloc.atlas-registry/0.1",
-  "registry_version": "0.4.3-draft",
-  "status": "0.4.3-draft — geometría nueva del visor: VPL/VPM/subtalámico/CGM (Allen), fascículos III/VI/VII/XII y tracto espinal del V (Z-Anatomy intraaxial), esquemas anclados del tronco (locus coeruleus, PPRF, riMLF, simpática descendente, corticobulbar, trigeminotalámico, grácil/cuneiforme, decusaciones, rafe, área postrema) e IML medular. Pendiente de revisión clínica humana.",
+  "registry_version": "0.4.4-draft",
+  "status": "0.4.4-draft — fidelity alineada con la geometría real del visor (3D-F-04). Pendiente de revisión clínica humana.",
   "id_grammar": "[a-z0-9_]+ segmentos separados por '.'; lat in {l,r,m} en posición fija por dominio; jerarquía en parent/members (no inferida del ID); IDs inmutables (renombrar = nuevo ID + deprecated/replaced_by); registry_version semver, cambio incompatible = major",
   "fidelity_values": [
     "atlas",
@@ -2367,18 +2367,18 @@
       "parent": "sub.l.thalamus",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "contra",
       "priority": "visual",
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "lateral_geniculate"
+          "atlas": "bodyparts3d",
+          "note": "Malla de BodyParts3D 4.0 (DBCLS, CC BY-SA 2.1 JP), capa profunda (pipeline/build_deep.py): ICP afín a fsaverage + afín a Allen HRA",
+          "label": "lateral_geniculate (FJ1766/FJ1813)"
         }
       ],
-      "fallback_to": "sub.l.thalamus",
-      "note": "MedBot r2. Estación talámica de la vía visual. Fallback al tálamo.",
+      "note": "MedBot r2. Estación talámica de la vía visual.",
       "label_short": "CGL"
     },
     {
@@ -2525,8 +2525,9 @@
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "hcp1065_yeh_2022_or_inhouse",
-          "label": "internal_capsule_anterior_limb"
+          "atlas": "bodyparts3d",
+          "label": "internal_capsule_anterior_limb",
+          "note": "Malla de cápsula interna de BodyParts3D 4.0 (FJ1750/FJ1751) partida en brazo anterior/rodilla/brazo posterior por un corte axial heurístico (pipeline/build_deep.py); límites aproximados"
         }
       ],
       "label_short": "C. int. ant."
@@ -2544,8 +2545,9 @@
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "hcp1065_yeh_2022_or_inhouse",
-          "label": "internal_capsule_genu"
+          "atlas": "bodyparts3d",
+          "label": "internal_capsule_genu",
+          "note": "Malla de cápsula interna de BodyParts3D 4.0 (FJ1750/FJ1751) partida en brazo anterior/rodilla/brazo posterior por un corte axial heurístico (pipeline/build_deep.py); límites aproximados"
         }
       ],
       "note": "Rodilla: corticobulbar. Frente con inervación bilateral; cara inferior sobre todo contralateral (R1b).",
@@ -2564,8 +2566,9 @@
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "hcp1065_yeh_2022_or_inhouse",
-          "label": "internal_capsule_posterior_limb"
+          "atlas": "bodyparts3d",
+          "label": "internal_capsule_posterior_limb",
+          "note": "Malla de cápsula interna de BodyParts3D 4.0 (FJ1750/FJ1751) partida en brazo anterior/rodilla/brazo posterior por un corte axial heurístico (pipeline/build_deep.py); límites aproximados"
         }
       ],
       "label_short": "C. int. post."
@@ -2653,18 +2656,18 @@
       "parent": "sub.r.thalamus",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "contra",
       "priority": "visual",
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "lateral_geniculate"
+          "atlas": "bodyparts3d",
+          "note": "Malla de BodyParts3D 4.0 (DBCLS, CC BY-SA 2.1 JP), capa profunda (pipeline/build_deep.py): ICP afín a fsaverage + afín a Allen HRA",
+          "label": "lateral_geniculate (FJ1766/FJ1813)"
         }
       ],
-      "fallback_to": "sub.r.thalamus",
-      "note": "MedBot r2. Estación talámica de la vía visual. Fallback al tálamo.",
+      "note": "MedBot r2. Estación talámica de la vía visual.",
       "label_short": "CGL"
     },
     {
@@ -2811,8 +2814,9 @@
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "hcp1065_yeh_2022_or_inhouse",
-          "label": "internal_capsule_anterior_limb"
+          "atlas": "bodyparts3d",
+          "label": "internal_capsule_anterior_limb",
+          "note": "Malla de cápsula interna de BodyParts3D 4.0 (FJ1750/FJ1751) partida en brazo anterior/rodilla/brazo posterior por un corte axial heurístico (pipeline/build_deep.py); límites aproximados"
         }
       ],
       "label_short": "C. int. ant."
@@ -2830,8 +2834,9 @@
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "hcp1065_yeh_2022_or_inhouse",
-          "label": "internal_capsule_genu"
+          "atlas": "bodyparts3d",
+          "label": "internal_capsule_genu",
+          "note": "Malla de cápsula interna de BodyParts3D 4.0 (FJ1750/FJ1751) partida en brazo anterior/rodilla/brazo posterior por un corte axial heurístico (pipeline/build_deep.py); límites aproximados"
         }
       ],
       "note": "Rodilla: corticobulbar. Frente con inervación bilateral; cara inferior sobre todo contralateral (R1b).",
@@ -2850,8 +2855,9 @@
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "hcp1065_yeh_2022_or_inhouse",
-          "label": "internal_capsule_posterior_limb"
+          "atlas": "bodyparts3d",
+          "label": "internal_capsule_posterior_limb",
+          "note": "Malla de cápsula interna de BodyParts3D 4.0 (FJ1750/FJ1751) partida en brazo anterior/rodilla/brazo posterior por un corte axial heurístico (pipeline/build_deep.py); límites aproximados"
         }
       ],
       "label_short": "C. int. post."
@@ -3200,14 +3206,14 @@
       "parent": "bs.midbrain.m.gross",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "oculomotor_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_oculomotor"
         }
       ],
       "note": "Criterio MedBot R1b: el núcleo del III no tiene un único body_side. Subnúcleo del recto superior → contralateral; núcleo del elevador es único central (ptosis bilateral en lesión nuclear); el resto del III es ipsilateral. Fascículo y nervio extraaxial: todo ipsilateral (incl. pupila).",
@@ -3221,15 +3227,15 @@
       "parent": "bs.midbrain.m.gross",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "contra",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "trochlear_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_trochlear"
         }
       ],
       "label_short": "Núcleo del IV"
@@ -3302,15 +3308,15 @@
       "parent": "bs.pons.m.gross",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "ipsi",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "abducens_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_abducens"
         }
       ],
       "label_short": "Núcleo del VI"
@@ -3323,15 +3329,15 @@
       "parent": "bs.pons.m.gross",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "ipsi",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "facial_motor_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_facial"
         }
       ],
       "label_short": "Núcleo facial"
@@ -3384,14 +3390,14 @@
       "parent": "bs.pons.m.gross",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "vestibular_nuclei",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_vestibular"
         }
       ],
       "note": "MedBot r2. Tramo rostral (sobre todo núcleo superior; medial y lateral/Deiters también aquí) del mismo complejo que bs.medulla.l.vestibular_nuclei. No deprecar ni alias. v1 no subdivide los 4 núcleos. Wallenberg usa el ID bulbar.",
@@ -3425,15 +3431,15 @@
       "parent": "bs.medulla.m.gross",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "ipsi",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "nucleus_ambiguus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_ambiguus"
         }
       ],
       "label_short": "Núcleo ambiguo"
@@ -3446,15 +3452,15 @@
       "parent": "bs.medulla.m.gross",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "ipsi",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "hypoglossal_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_hypoglossal"
         }
       ],
       "label_short": "Núcleo del XII"
@@ -3467,14 +3473,14 @@
       "parent": "bs.medulla.m.gross",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "solitary_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_solitary"
         }
       ],
       "label_short": "Solitario"
@@ -3867,14 +3873,14 @@
       "parent": "bs.midbrain.m.gross",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "oculomotor_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_oculomotor"
         }
       ],
       "note": "Criterio MedBot R1b: el núcleo del III no tiene un único body_side. Subnúcleo del recto superior → contralateral; núcleo del elevador es único central (ptosis bilateral en lesión nuclear); el resto del III es ipsilateral. Fascículo y nervio extraaxial: todo ipsilateral (incl. pupila).",
@@ -3888,15 +3894,15 @@
       "parent": "bs.midbrain.m.gross",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "contra",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "trochlear_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_trochlear"
         }
       ],
       "label_short": "Núcleo del IV"
@@ -3969,15 +3975,15 @@
       "parent": "bs.pons.m.gross",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "ipsi",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "abducens_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_abducens"
         }
       ],
       "label_short": "Núcleo del VI"
@@ -3990,15 +3996,15 @@
       "parent": "bs.pons.m.gross",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "ipsi",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "facial_motor_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_facial"
         }
       ],
       "label_short": "Núcleo facial"
@@ -4051,14 +4057,14 @@
       "parent": "bs.pons.m.gross",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "vestibular_nuclei",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_vestibular"
         }
       ],
       "note": "MedBot r2. Tramo rostral (sobre todo núcleo superior; medial y lateral/Deiters también aquí) del mismo complejo que bs.medulla.r.vestibular_nuclei. No deprecar ni alias. v1 no subdivide los 4 núcleos. Wallenberg usa el ID bulbar.",
@@ -4092,15 +4098,15 @@
       "parent": "bs.medulla.m.gross",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "ipsi",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "nucleus_ambiguus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_ambiguus"
         }
       ],
       "label_short": "Núcleo ambiguo"
@@ -4113,15 +4119,15 @@
       "parent": "bs.medulla.m.gross",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "ipsi",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "hypoglossal_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_hypoglossal"
         }
       ],
       "label_short": "Núcleo del XII"
@@ -4134,14 +4140,14 @@
       "parent": "bs.medulla.m.gross",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "solitary_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_solitary"
         }
       ],
       "label_short": "Solitario"
@@ -4533,12 +4539,13 @@
       "name_en": "Olfactory nerve (I) left",
       "laterality": "l",
       "granularity": "medium",
-      "fidelity": "atlas",
+      "fidelity": "schematic",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "dundee_cahid_cranial_nerves_or_inhouse",
-          "label": "olfactory"
+          "atlas": "inhouse_schematic",
+          "label": "olfactory",
+          "note": "Tubo bajo el giro recto (orbitofrontal medial de Desikan), pipeline/build_deep.py; posición aproximada"
         }
       ],
       "label_short": "N. olfatorio"
@@ -4550,12 +4557,13 @@
       "name_en": "Olfactory nerve (I) right",
       "laterality": "r",
       "granularity": "medium",
-      "fidelity": "atlas",
+      "fidelity": "schematic",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "dundee_cahid_cranial_nerves_or_inhouse",
-          "label": "olfactory"
+          "atlas": "inhouse_schematic",
+          "label": "olfactory",
+          "note": "Tubo bajo el giro recto (orbitofrontal medial de Desikan), pipeline/build_deep.py; posición aproximada"
         }
       ],
       "label_short": "N. olfatorio"
@@ -5275,10 +5283,17 @@
       "name_en": "Optic chiasm",
       "laterality": "m",
       "granularity": "medium",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "priority": "visual",
       "status": "reviewed_medbot",
-      "label_short": "Quiasma óptico"
+      "label_short": "Quiasma óptico",
+      "sources": [
+        {
+          "atlas": "bodyparts3d",
+          "note": "Malla de BodyParts3D 4.0 (DBCLS, CC BY-SA 2.1 JP), capa profunda (pipeline/build_deep.py): ICP afín a fsaverage + afín a Allen HRA",
+          "label": "optic_chiasm (FJ1771/FJ1818)"
+        }
+      ]
     },
     {
       "id": "sc.cord",
@@ -9251,7 +9266,7 @@
       "name_en": "Brachial plexus left",
       "laterality": "l",
       "granularity": "coarse",
-      "fidelity": "atlas",
+      "fidelity": "schematic",
       "status": "reviewed_medbot",
       "label_short": "Plexo braquial"
     },
@@ -9508,7 +9523,7 @@
       "name_en": "Lumbosacral plexus left",
       "laterality": "l",
       "granularity": "coarse",
-      "fidelity": "atlas",
+      "fidelity": "schematic",
       "status": "reviewed_medbot",
       "label_short": "P. lumbosacro"
     },
@@ -9677,7 +9692,7 @@
       "name_en": "Brachial plexus right",
       "laterality": "r",
       "granularity": "coarse",
-      "fidelity": "atlas",
+      "fidelity": "schematic",
       "status": "reviewed_medbot",
       "label_short": "Plexo braquial"
     },
@@ -9934,7 +9949,7 @@
       "name_en": "Lumbosacral plexus right",
       "laterality": "r",
       "granularity": "coarse",
-      "fidelity": "atlas",
+      "fidelity": "schematic",
       "status": "reviewed_medbot",
       "label_short": "P. lumbosacro"
     },
@@ -10396,15 +10411,15 @@
       "parent": "bs.midbrain.m.gross",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "ipsi",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "edinger_westphal_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_edinger_westphal"
         }
       ],
       "note": "MedBot r2. Núcleos pareados paramedianos (l/r, no m). El impar es el subnúcleo caudal central del elevador, en el III somático. body_side ipsi para la pupila (el III lleva las fibras preganglionares ipsilaterales). Están muy cerca de la línea media: muchas lesiones mesencefálicas los afectan a ambos, y el reflejo es consensual, así que la lateralidad aislada es difícil de demostrar. v1: núcleo parasimpático pupilar emparejado.",
@@ -10418,15 +10433,15 @@
       "parent": "bs.midbrain.m.gross",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "ipsi",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "edinger_westphal_nucleus",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_edinger_westphal"
         }
       ],
       "note": "MedBot r2. Núcleos pareados paramedianos (l/r, no m). El impar es el subnúcleo caudal central del elevador, en el III somático. body_side ipsi para la pupila (el III lleva las fibras preganglionares ipsilaterales). Están muy cerca de la línea media: muchas lesiones mesencefálicas los afectan a ambos, y el reflejo es consensual, así que la lateralidad aislada es difícil de demostrar. v1: núcleo parasimpático pupilar emparejado.",
@@ -10530,14 +10545,14 @@
       ],
       "laterality": "l",
       "granularity": "medium",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "tectum",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py). La malla propia del grupo es el colículo inferior; el superior y el pretectum tienen la suya",
+          "label": "bs_inferior_colliculus"
         }
       ],
       "note": "MedBot r2. Grupo v1: colículo superior + pretectal (Parinaud / mirada vertical). body_side vacío: la mirada vertical no es un lado corporal. Colículo inferior = v2.",
@@ -10597,14 +10612,14 @@
       ],
       "laterality": "r",
       "granularity": "medium",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "tectum",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py). La malla propia del grupo es el colículo inferior; el superior y el pretectum tienen la suya",
+          "label": "bs_inferior_colliculus"
         }
       ],
       "note": "MedBot r2. Grupo v1: colículo superior + pretectal (Parinaud / mirada vertical). body_side vacío: la mirada vertical no es un lado corporal. Colículo inferior = v2.",
@@ -10836,14 +10851,14 @@
       "parent": "bs.medulla.m.gross",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "cochlear_nuclei",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_cochlear_ant + bs_n_cochlear_post"
         }
       ],
       "note": "MedBot r2. Hipoacusia nuclear o del VIII es ipsilateral. Las vías se hacen bilaterales después (cuerpo trapezoide / oliva superior); una lesión central por encima casi nunca ensordece un solo oído. Unión bulbo-protuberancia; un solo grupo en v1 (dorsal/ventral).",
@@ -10858,14 +10873,14 @@
       "parent": "bs.medulla.m.gross",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "cochlear_nuclei",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "z_anatomy_ona",
+          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
+          "label": "bs_n_cochlear_ant + bs_n_cochlear_post"
         }
       ],
       "note": "MedBot r2. Hipoacusia nuclear o del VIII es ipsilateral. Las vías se hacen bilaterales después (cuerpo trapezoide / oliva superior); una lesión central por encima casi nunca ensordece un solo oído. Unión bulbo-protuberancia; un solo grupo en v1 (dorsal/ventral).",
@@ -12402,17 +12417,18 @@
       "name_en": "Optic tract left",
       "laterality": "l",
       "granularity": "medium",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "contra",
       "priority": "visual",
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "optic_tract"
+          "atlas": "bodyparts3d",
+          "note": "Malla de BodyParts3D 4.0 (DBCLS, CC BY-SA 2.1 JP), capa profunda (pipeline/build_deep.py): ICP afín a fsaverage + afín a Allen HRA",
+          "label": "optic_tract (FJ1773/FJ1820)"
         }
       ],
-      "note": "MedBot r2. Tras el quiasma; no es un par craneal (no va en cn). Lesión: hemianopsia homónima contralateral. Capa wm (profundas) aún sin malla.",
+      "note": "MedBot r2. Tras el quiasma; no es un par craneal (no va en cn). Lesión: hemianopsia homónima contralateral.",
       "label_short": "Tracto óptico"
     },
     {
@@ -12510,17 +12526,18 @@
       "name_en": "Optic tract right",
       "laterality": "r",
       "granularity": "medium",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "body_side": "contra",
       "priority": "visual",
       "status": "draft",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "optic_tract"
+          "atlas": "bodyparts3d",
+          "note": "Malla de BodyParts3D 4.0 (DBCLS, CC BY-SA 2.1 JP), capa profunda (pipeline/build_deep.py): ICP afín a fsaverage + afín a Allen HRA",
+          "label": "optic_tract (FJ1773/FJ1820)"
         }
       ],
-      "note": "MedBot r2. Tras el quiasma; no es un par craneal (no va en cn). Lesión: hemianopsia homónima contralateral. Capa wm (profundas) aún sin malla.",
+      "note": "MedBot r2. Tras el quiasma; no es un par craneal (no va en cn). Lesión: hemianopsia homónima contralateral.",
       "label_short": "Tracto óptico"
     },
     {

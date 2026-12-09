@@ -114,6 +114,13 @@ describe('3D anatomy helpers', () => {
     expect(fidelityOf('sc.c5.l.lateral_corticospinal', reg)).toBe('atlas')
     expect(fidelityOf('sc.t3.r.intermediolateral_column', reg)).toBe('schematic')
     expect(fidelityOf('sc.l2.l.anterior_spinothalamic', reg)).toBe('schematic')
+    // 3D-F-04: fidelity matches the geometry actually drawn (procedural nerves/plexuses schematic; BodyParts3D and Z-Anatomy meshes atlas)
+    for (const id of ['cn.1.l.nerve', 'pns.brachial.r.plexus', 'pns.lumbosacral.l.plexus', 'wm.l.internal_capsule_genu']) expect(fidelityOf(id, reg), id).toBe('schematic')
+    for (const id of ['sub.l.lateral_geniculate', 'wm.r.optic_tract', 'cn.2.m.chiasm', 'bs.pons.l.abducens_nucleus', 'bs.medulla.r.hypoglossal_nucleus', 'bs.midbrain.l.tectum']) expect(fidelityOf(id, reg), id).toBe('atlas')
+    // every drawn structure whose fidelity still differs from the old regex is listed and justified in registry_0_4_4.py
+    const drawn = new Set((RENDERABLE as { ids: string[] }).ids)
+    const differ = reg.regions.filter((r: any) => drawn.has(r.id) && (r.fidelity === 'schematic') !== isSchematicByPattern(r.id)).map((r: any) => r.id).sort()
+    expect(differ.every((id: string) => /^(wm\.[lr]\.internal_capsule_|sub\.[lr]\.lateral_geniculate|wm\.[lr]\.optic_tract|cn\.2\.m\.chiasm|bs\.)/.test(id)), differ.join()).toBe(true)
     // registry wins over the old regex when they disagree
     const synthetic = { regions: [{ id: 'pns.brachial.l.median', fidelity: 'atlas' }, { id: 'sub.l.thalamus', fidelity: 'schematic' }] }
     expect(fidelityOf('pns.brachial.l.median', synthetic)).toBe('atlas')
