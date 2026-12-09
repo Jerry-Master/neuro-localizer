@@ -511,7 +511,7 @@ const cranial: Section = {
         presence('/cranial_nerves/eom/skew_deviation', t('Desviación oblicua (skew)', 'Skew deviation')),
         f('/cranial_nerves/eom/diplopia', t('Diplopía', 'Diplopia'), 'select', ['absent', 'binocular_horizontal', 'binocular_vertical', 'monocular'],
           { normal: 'absent', optLabels: { absent: t('No', 'None'), binocular_horizontal: t('Binocular horizontal', 'Binocular horizontal'), binocular_vertical: t('Binocular vertical', 'Binocular vertical'), monocular: t('Monocular', 'Monocular') } }),
-        presence('/cranial_nerves/eom/nystagmus/present', t('Nistagmo', 'Nystagmus')),
+        presence('/cranial_nerves/eom/nystagmus/present', t('Nistagmo', 'Nystagmus'), { terms: ['vértigo', 'mareo', 'vertigo', 'dizziness'] }),
         f('/cranial_nerves/eom/nystagmus/type', t('Tipo de nistagmo', 'Nystagmus type'), 'select', ['horizontal', 'horizontal_torsional', 'vertical_upbeat', 'vertical_downbeat', 'torsional', 'gaze_evoked'],
           {
             requires: 'present', visibleIf: (g) => g('/cranial_nerves/eom/nystagmus/present') === 'present', optLabels: {
@@ -582,7 +582,7 @@ const cranial: Section = {
         presence('/cranial_nerves/VII/automatic_voluntary_dissociation/{S}', t('Disociación automático-voluntaria (VII)', 'Automatic-voluntary dissociation (VII)')),
         f('/cranial_nerves/VII/taste_anterior/{S}', t('Gusto (2/3 anteriores)', 'Taste (anterior 2/3)'), 'seg', GRADE3, { normal: 'normal' }),
         presence('/cranial_nerves/VII/hyperacusis/{S}', t('Hiperacusia', 'Hyperacusis')),
-        f('/cranial_nerves/VIII/head_impulse/{S}', t('Impulso cefálico', 'Head impulse test'), 'seg', ['normal', 'abnormal'], { normal: 'normal', optLabels: { abnormal: t('Patológico', 'Abnormal') } }),
+        f('/cranial_nerves/VIII/head_impulse/{S}', t('Impulso cefálico', 'Head impulse test'), 'seg', ['normal', 'abnormal'], { normal: 'normal', optLabels: { abnormal: t('Patológico', 'Abnormal') }, terms: ['vértigo', 'mareo', 'vertigo', 'dizziness'] }),
       ],
     },
   ],
@@ -600,8 +600,8 @@ const motor: Section = {
     { id: 'motor.lower', title: t('Miembros inferiores (MRC)', 'Lower limbs (MRC)'), fields: MUSCLES.filter((m) => LOWER_DEFAULT.includes(m.id)).map((m) => mrcF(`/motor/groups/${m.id}/{S}`, m.label)) },
     {
       id: 'motor.tone', title: t('Tono y maniobras', 'Tone and drift'), fields: [
-        f('/motor/tone/upper_limb/{S}', t('Tono MMSS', 'Tone, upper limb'), 'select', TONE, { normal: 'normal', optLabels: toneLabels }),
-        f('/motor/tone/lower_limb/{S}', t('Tono MMII', 'Tone, lower limb'), 'select', TONE, { normal: 'normal', optLabels: toneLabels }),
+        f('/motor/tone/upper_limb/{S}', t('Tono MMSS', 'Tone, upper limb'), 'select', TONE, { normal: 'normal', optLabels: toneLabels, terms: ['espasticidad', 'espástico', 'espástica', 'hipertonía', 'spasticity', 'hypertonia'] }),
+        f('/motor/tone/lower_limb/{S}', t('Tono MMII', 'Tone, lower limb'), 'select', TONE, { normal: 'normal', optLabels: toneLabels, terms: ['espasticidad', 'espástico', 'espástica', 'hipertonía', 'spasticity', 'hypertonia'] }),
         f('/motor/maintenance/arm/{S}', t('Barré / pronación (MMSS)', 'Arm drift'), 'select', ['none', 'pronator_drift', 'downward_drift', 'upward_lateral_drift'],
           { normal: 'none', optLabels: { none: t('Sin claudicación', 'No drift'), pronator_drift: t('Pronación', 'Pronator drift'), downward_drift: t('Claudica hacia abajo', 'Downward drift'), upward_lateral_drift: t('Hacia arriba y fuera', 'Upward-lateral drift') } }),
         f('/motor/maintenance/leg/{S}', t('Mingazzini (MMII)', 'Leg drift'), 'seg', ['none', 'downward_drift'],
@@ -692,6 +692,7 @@ const PATTERNS: [string, Txt][] = [
 const segOpts = SEGMENTS as readonly string[]
 const sensory: Section = {
   id: 'sensory', title: t('Sensibilidad', 'Sensation'),
+  terms: ['anestesia', 'hipoestesia', 'hiperestesia', 'parestesias', 'disestesia', 'hormigueo', 'acorchamiento', 'numbness', 'paresthesia'],
   shortcut: t('Todo normal en este apartado', 'All normal in this section'),
   groups: [
     {

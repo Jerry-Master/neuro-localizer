@@ -43,10 +43,11 @@ export function SearchBox({ onPick }: { onPick: (h: Hit) => void }) {
 }
 
 /** «Patrón»: what a one-word pattern will propose, with the side. Applied «Sin confirmar» (same flow as dictation). */
-export function SyndromeBody({ preset, onApply }: { preset: Preset; onApply: (side: PresetSide) => void }) {
+export function SyndromeBody({ preset, onApply, initialSide }: { preset: Preset; onApply: (side: PresetSide) => void; initialSide?: PresetSide }) {
   const { l } = useApp()
   const opts = presetSides(preset)
-  const defaultSide: PresetSide = (preset.id === 'neglect' || preset.id === 'q_neglect') ? 'L' : 'R'
+  // A side typed in the search («hemiparesia derecha») preselects it.
+  const defaultSide: PresetSide = initialSide && opts.includes(initialSide) ? initialSide : (preset.id === 'neglect' || preset.id === 'q_neglect') ? 'L' : 'R'
   const [side, setSide] = useState<PresetSide>(defaultSide)
   const patches = presetPatches(preset, side)
   return (

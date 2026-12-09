@@ -56,6 +56,7 @@ export function App() {
   const [toastMsg, setToastMsg] = useState<string | null>(null)
   const [menu, setMenu] = useState(false)
   const [syn, setSyn] = useState<Preset | null>(null)
+  const [synSide, setSynSide] = useState<PresetSide | undefined>(undefined)
   const [mobileResult, setMobileResult] = useState(false)
   // The fixed «Localizar» bar can wrap and grow: publish its real height so nothing (checkbox, last cards, Anosognosia) hides under it.
   const barRef = useRef<HTMLDivElement>(null)
@@ -176,8 +177,8 @@ export function App() {
     }, 80)
   }
   const onPick = (h: Hit) => {
-    if (h.kind === 'syndrome') { setSyn(h.preset); setPanel('syndrome'); return }
-    if (h.kind === 'item') goTo(h.section.id, h.field.ptr, h.group.id, !!h.group.more || !!h.field.more)
+    if (h.kind === 'syndrome') { setSyn(h.preset); setSynSide(h.side); setPanel('syndrome'); return }
+    if (h.kind === 'item') goTo(h.section.id, h.field.ptr, h.group.id, !!h.group.more || !!h.field.more, h.side)
     else if (h.kind === 'group') goTo(h.section.id, undefined, h.group.id, !!h.group.more)
     else goTo(h.section.id)
   }
@@ -304,7 +305,7 @@ export function App() {
         )}
         {panel === 'syndrome' && syn && (
           <Sheet title={syn.group === 'cn.VII' ? `${ux('syndrome.facial', l)} ${syn.label[l].toLowerCase()}` : syn.label[l]} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
-            <SyndromeBody preset={syn} onApply={(side) => applySyndrome(syn, side)} />
+            <SyndromeBody key={`${syn.id}:${synSide ?? ''}`} preset={syn} initialSide={synSide} onApply={(side) => applySyndrome(syn, side)} />
           </Sheet>
         )}
         {panel === 'final' && (

@@ -24,3 +24,16 @@ test('fila con lado: un valor alterado va solo al lado elegido y el otro sigue �
   await expect(row.locator('.nl-side')).toHaveCount(2)
   await expect(row.locator('.nl-side').nth(1).locator('.nl-prefilled')).toHaveText('Normal sin confirmar')
 })
+
+test('buscador con lado: «codo izquierdo» abre la fila en I y «codo bilateral» en Bilateral (UI-B-07)', async ({ page }) => {
+  await openApp(page)
+  const box = page.locator('.nl-search-input')
+  const row = page.locator('[data-ptr="/motor/groups/elbow_flexion/{S}"]')
+  await box.fill('codo izquierdo')
+  await page.locator('.nl-search-hit').filter({ hasText: 'Flexión de codo' }).first().tap()
+  await expect(row.locator('.nl-sidepick-btn[aria-checked="true"]')).toHaveText('I')
+  await expect(row.locator('.nl-side-other')).toContainText('D:')
+  await box.fill('codo bilateral')
+  await page.locator('.nl-search-hit').filter({ hasText: 'Flexión de codo' }).first().tap()
+  await expect(row.locator('.nl-side')).toHaveCount(2)
+})

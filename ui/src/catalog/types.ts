@@ -36,6 +36,8 @@ export interface Field {
   requires?: string
   /** Only shown when this predicate holds (reads current values by pointer). */
   visibleIf?: (get: (ptr: string) => Value | undefined) => boolean
+  /** Extra search terms (search only, not dictation): «espasticidad» → tone, «vértigo» → head impulse. */
+  terms?: string[]
 }
 
 /** One-tap pattern («síndrome» or VII preset): pointer templates (with {S}) → value ('{S}' as a value = the chosen side).
