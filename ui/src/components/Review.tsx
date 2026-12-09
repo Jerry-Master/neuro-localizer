@@ -32,6 +32,9 @@ export function ReviewBody() {
   const { state, dispatch, l, toast } = useApp()
   const { t, tn } = useT()
   const [undo, setUndo] = useState<{ ptr: string; entry: Entry } | null>(null)
+  // Entries as they were when the review opened: the closing count says what this review added (UI-B-09).
+  const [opened] = useState(() => state.entries)
+  const [hadWork] = useState(() => state.pending.length > 0 || Object.values(state.entries).some((e) => !e.ok))
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(timer.current), [])
   const rows = Object.entries(state.entries).filter(([, e]) => !e.ok).sort((a, b) => (ORDER.get(a[0]) ?? 0) - (ORDER.get(b[0]) ?? 0))
@@ -115,10 +118,15 @@ export function ReviewBody() {
         </details>
       )}
       {rows.length === 0 && state.pending.length === 0 && (
-        <p className="nl-muted">{Object.keys(state.entries).length ? tn('review.added', Object.keys(state.entries).length) : t('review.empty')}</p>
+        <p className="nl-muted">{(() => { const n = addedSince(opened, state.entries); return n ? tn('review.added', n) : hadWork ? t('review.nothingAdded') : t('review.empty') })()}</p>
       )}
     </div>
   )
+}
+
+/** Findings confirmed since `before`: confirmed now, not a default, and new, unconfirmed before, or changed. */
+export function addedSince(before: Record<string, Entry>, now: Record<string, Entry>): number {
+  return Object.entries(now).filter(([p, e]) => e.ok && e.src !== 'default' && (!before[p] || !before[p].ok || String(before[p].v) !== String(e.v))).length
 }
 
 export function reviewCounts(entries: Record<string, Entry>, pending: number) {

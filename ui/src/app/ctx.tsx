@@ -13,7 +13,11 @@ export interface AppCtx {
   /** Groups of "Más" opened by the doctor (their fields become visible). */
   openMore: Set<string>
   toggleMore: (id: string, on?: boolean) => void
+  /** Open a sided row on one side (search «codo derecho», a suggestion for the left plantar). `n` makes each request new. */
+  focus?: FocusRequest | null
 }
+export type FocusSide = 'R' | 'L' | 'both'
+export interface FocusRequest { ptr: string; side: FocusSide; n: number }
 export const Ctx = createContext<AppCtx>(null as unknown as AppCtx)
 export const useApp = () => useContext(Ctx)
 export function useT() {

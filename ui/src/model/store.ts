@@ -10,7 +10,8 @@ import { defaultEntry, defaultPatches, initialState, isDefaultSection, reconcile
 import { ungradedLabel } from './presets'
 
 export type Action =
-  | { type: 'set'; ptr: string; v: Value; src?: Source }
+  /** `keep`: an edit inside the review card stays a proposal until «Confirmar» (UI-B-11). */
+  | { type: 'set'; ptr: string; v: Value; src?: Source; keep?: boolean }
   | { type: 'clear'; ptr: string }
   | { type: 'confirm'; ptr: string }
   | { type: 'confirmAll' }
@@ -50,7 +51,8 @@ export function prune(entries: Record<string, Entry>): Record<string, Entry> {
   return reconcile(out)
 }
 
-function applyPatches(state: ExamState, patches: Patch[], src: Source, ok: boolean, raw?: string, propose = false): ExamState {
+/** `chosen`: the doctor picked these values in a question, so they replace what is there (never a new conflict). */
+function applyPatches(state: ExamState, patches: Patch[], src: Source, ok: boolean, raw?: string, propose = false, chosen = false): ExamState {
   const entries = { ...state.entries }
   const pending = [...state.pending]
   for (const p of patches) {
@@ -58,7 +60,7 @@ function applyPatches(state: ExamState, patches: Patch[], src: Source, ok: boole
     const same = !!cur && String(cur.v) === String(p.v)
     // A proposal never downgrades what the doctor already set to the same value.
     if (propose && same && cur.ok && cur.src !== 'default') continue
-    if (cur && cur.ok && cur.src !== 'default' && !same && src !== 'form' && (src !== 'shortcut' || propose)) {
+    if (!chosen && cur && cur.ok && cur.src !== 'default' && !same && src !== 'form' && (src !== 'shortcut' || propose)) {
       // Conflict between input paths: both values offered, the doctor must choose (03 §2).
       pending.push({
         id: nextId(), src, raw: raw ?? '', question: t('Hay dos valores distintos: elige uno', 'Two different values: choose one'),
@@ -96,6 +98,7 @@ export function reducer(state: ExamState, a: Action): ExamState {
       const prev = state.entries[a.ptr]
       // Editing a proposed value keeps its origin but the doctor's edit counts as confirmation.
       const src = a.src ?? (prev && !prev.ok ? prev.src : 'form')
+      if (a.keep && prev && !prev.ok) return { ...state, entries: { ...state.entries, [a.ptr]: { ...prev, v: a.v } } }
       return { ...state, entries: prune({ ...state.entries, [a.ptr]: withReplace(prev, { v: a.v, src, ok: true, raw: prev?.raw }, a.ptr) }) }
     }
     case 'clear': {
@@ -137,7 +140,7 @@ export function reducer(state: ExamState, a: Action): ExamState {
       const opt = p.options[a.option]
       const rest = { ...state, pending: state.pending.filter((x) => x.id !== a.id) }
       // Choosing an option is an explicit decision: the chosen values are confirmed.
-      return applyPatches(rest, opt.patch, p.src === 'shortcut' ? 'form' : p.src, true, p.raw)
+      return applyPatches(rest, opt.patch, p.src === 'shortcut' ? 'form' : p.src, true, p.raw, false, true)
     }
     case 'dismiss':
       return { ...state, pending: state.pending.filter((x) => x.id !== a.id) }

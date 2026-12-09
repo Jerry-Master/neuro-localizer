@@ -105,3 +105,17 @@ describe('facial palsy without central/peripheral (MedBot)', () => {
     expect(o.findings.some((x) => x.ptr.includes('/VII/') && x.v === 'weak')).toBe(false)
   })
 })
+
+describe('UI-B-12: «desde el ombligo» asks the side of the T10 level', () => {
+  it('without a side: one question, D · I · Ambos lados', () => {
+    const r = parseText('no siente desde el ombligo hacia abajo')
+    expect(r.findings.filter((f) => f.ptr.startsWith('/sensory/level/'))).toEqual([])
+    const q = r.pending.find((p) => /T10/.test(p.question.es))!
+    expect(q.options.map((o) => o.patch.map((x) => x.ptr))).toEqual([
+      ['/sensory/level/pain_temp/R'], ['/sensory/level/pain_temp/L'], ['/sensory/level/pain_temp/R', '/sensory/level/pain_temp/L']])
+  })
+  it('with a side: only that side', () => {
+    const r = parseText('no siente desde el ombligo hacia abajo en el lado derecho')
+    expect(r.findings.filter((f) => f.ptr.startsWith('/sensory/level/')).map((f) => [f.ptr, f.v])).toEqual([['/sensory/level/pain_temp/R', 'T10']])
+  })
+})

@@ -260,9 +260,10 @@ const BASE_SYNDROMES: Preset[] = [
   { id: 'q_crossed', hidden: true, sides: 'lr', label: t('Sensibilidad cruzada (coloquial)', 'Crossed sensory loss (colloquial)'), ask: t('Cara de un lado y cuerpo del otro: ¿qué lado del cuerpo?', 'Face on one side, body on the other: which body side?'),
     phrases: ['(?:se le duerme|adormecimiento de|hormigueo en|pierde sensibilidad en|no siente) la cara de un lado y (?:el )?cuerpo del otro', 'cara de un lado y (?:el )?cuerpo (?:del otro|contrario|opuesto)'],
     values: { '/sensory/patterns/crossed/side': '{S}', '/sensory/patterns/crossed/includes_face': true, '/sensory/patterns/crossed/value': 'hypo' } },
-  { id: 'q_level_navel', hidden: true, label: t('Nivel sensitivo en el ombligo (coloquial)', 'Sensory level at the navel (colloquial)'), ask: t('Nivel sensitivo del ombligo hacia abajo: ¿T10 en ambos lados?', 'Sensory level from the navel down: T10 on both sides?'),
+  // UI-B-12: the side is asked (a Brown-Séquard has a one-sided pain and temperature level), unless the phrase says it.
+  { id: 'q_level_navel', hidden: true, sides: 'lrb', label: t('Nivel sensitivo en el ombligo (coloquial)', 'Sensory level at the navel (colloquial)'), ask: t('Nivel sensitivo T10 (del ombligo hacia abajo)', 'T10 sensory level (from the navel down)'),
     phrases: ['(?:no (?:siente|nota)|sin sensibilidad)[^.;]{0,40}?desde (?:el )?ombligo(?: hacia abajo)?'], grades: ['T10'],
-    values: { '/sensory/level/pain_temp/R': '{G}', '/sensory/level/pain_temp/L': '{G}' } },
+    values: { '/sensory/level/pain_temp/{S}': '{G}' } },
   { id: 'q_median_paresthesia', hidden: true, sides: 'lr', label: t('Hormigueo del mediano (coloquial)', 'Median paresthesia (colloquial)'), ask: t('Hormigueo en pulgar, índice y medio', 'Tingling in thumb, index and middle finger'),
     phrases: ['(?:hormigueo|parestesias?|adormecimiento|se le duermen?) (?:en|de) (?:los dedos )?(?:el |la )?(?:pulgar|indice|medio)(?:(?:,| y| e) (?:el |la )?(?:pulgar|indice|medio|anular))*(?: de la mano)?(?: por (?:la|las) noches?| nocturn\\w+)?'],
     values: { '/sensory/positive/n.median/{S}': 'paresthesia' } },
@@ -511,7 +512,7 @@ const cranial: Section = {
         presence('/cranial_nerves/eom/skew_deviation', t('Desviación oblicua (skew)', 'Skew deviation')),
         f('/cranial_nerves/eom/diplopia', t('Diplopía', 'Diplopia'), 'select', ['absent', 'binocular_horizontal', 'binocular_vertical', 'monocular'],
           { normal: 'absent', optLabels: { absent: t('No', 'None'), binocular_horizontal: t('Binocular horizontal', 'Binocular horizontal'), binocular_vertical: t('Binocular vertical', 'Binocular vertical'), monocular: t('Monocular', 'Monocular') } }),
-        presence('/cranial_nerves/eom/nystagmus/present', t('Nistagmo', 'Nystagmus')),
+        presence('/cranial_nerves/eom/nystagmus/present', t('Nistagmo', 'Nystagmus'), { terms: ['vértigo', 'mareo', 'vertigo', 'dizziness'] }),
         f('/cranial_nerves/eom/nystagmus/type', t('Tipo de nistagmo', 'Nystagmus type'), 'select', ['horizontal', 'horizontal_torsional', 'vertical_upbeat', 'vertical_downbeat', 'torsional', 'gaze_evoked'],
           {
             requires: 'present', visibleIf: (g) => g('/cranial_nerves/eom/nystagmus/present') === 'present', optLabels: {
@@ -582,7 +583,7 @@ const cranial: Section = {
         presence('/cranial_nerves/VII/automatic_voluntary_dissociation/{S}', t('Disociación automático-voluntaria (VII)', 'Automatic-voluntary dissociation (VII)')),
         f('/cranial_nerves/VII/taste_anterior/{S}', t('Gusto (2/3 anteriores)', 'Taste (anterior 2/3)'), 'seg', GRADE3, { normal: 'normal' }),
         presence('/cranial_nerves/VII/hyperacusis/{S}', t('Hiperacusia', 'Hyperacusis')),
-        f('/cranial_nerves/VIII/head_impulse/{S}', t('Impulso cefálico', 'Head impulse test'), 'seg', ['normal', 'abnormal'], { normal: 'normal', optLabels: { abnormal: t('Patológico', 'Abnormal') } }),
+        f('/cranial_nerves/VIII/head_impulse/{S}', t('Impulso cefálico', 'Head impulse test'), 'seg', ['normal', 'abnormal'], { normal: 'normal', optLabels: { abnormal: t('Patológico', 'Abnormal') }, terms: ['vértigo', 'mareo', 'vertigo', 'dizziness'] }),
       ],
     },
   ],
@@ -600,8 +601,8 @@ const motor: Section = {
     { id: 'motor.lower', title: t('Miembros inferiores (MRC)', 'Lower limbs (MRC)'), fields: MUSCLES.filter((m) => LOWER_DEFAULT.includes(m.id)).map((m) => mrcF(`/motor/groups/${m.id}/{S}`, m.label)) },
     {
       id: 'motor.tone', title: t('Tono y maniobras', 'Tone and drift'), fields: [
-        f('/motor/tone/upper_limb/{S}', t('Tono MMSS', 'Tone, upper limb'), 'select', TONE, { normal: 'normal', optLabels: toneLabels }),
-        f('/motor/tone/lower_limb/{S}', t('Tono MMII', 'Tone, lower limb'), 'select', TONE, { normal: 'normal', optLabels: toneLabels }),
+        f('/motor/tone/upper_limb/{S}', t('Tono MMSS', 'Tone, upper limb'), 'select', TONE, { normal: 'normal', optLabels: toneLabels, terms: ['espasticidad', 'espástico', 'espástica', 'hipertonía', 'spasticity', 'hypertonia'] }),
+        f('/motor/tone/lower_limb/{S}', t('Tono MMII', 'Tone, lower limb'), 'select', TONE, { normal: 'normal', optLabels: toneLabels, terms: ['espasticidad', 'espástico', 'espástica', 'hipertonía', 'spasticity', 'hypertonia'] }),
         f('/motor/maintenance/arm/{S}', t('Barré / pronación (MMSS)', 'Arm drift'), 'select', ['none', 'pronator_drift', 'downward_drift', 'upward_lateral_drift'],
           { normal: 'none', optLabels: { none: t('Sin claudicación', 'No drift'), pronator_drift: t('Pronación', 'Pronator drift'), downward_drift: t('Claudica hacia abajo', 'Downward drift'), upward_lateral_drift: t('Hacia arriba y fuera', 'Upward-lateral drift') } }),
         f('/motor/maintenance/leg/{S}', t('Mingazzini (MMII)', 'Leg drift'), 'seg', ['none', 'downward_drift'],
@@ -643,7 +644,8 @@ const reflexes: Section = {
     {
       id: 'rfx.more.dtr', title: t('Otros reflejos osteotendinosos', 'Other deep tendon reflexes'), more: true, fields: [
         ...DTRS.filter((d) => d.more).map((d) => dtrF(`/reflexes/deep_tendon/${d.id}/{S}`, d.label)),
-        dtrF('/reflexes/jaw_jerk', t('Mandibular (maseterino)', 'Jaw jerk')),
+        // Jaw jerk: absent or trace is common in healthy people; only 3+/4+ are abnormal (ALG-B-01, UI-B-10).
+        dtrF('/reflexes/jaw_jerk', t('Mandibular (maseterino)', 'Jaw jerk'), { neutral: ['0', '1+'], severe: ['4+'] }),
       ],
     },
     {
@@ -691,6 +693,7 @@ const PATTERNS: [string, Txt][] = [
 const segOpts = SEGMENTS as readonly string[]
 const sensory: Section = {
   id: 'sensory', title: t('Sensibilidad', 'Sensation'),
+  terms: ['anestesia', 'hipoestesia', 'hiperestesia', 'parestesias', 'disestesia', 'hormigueo', 'acorchamiento', 'numbness', 'paresthesia'],
   shortcut: t('Todo normal en este apartado', 'All normal in this section'),
   groups: [
     {

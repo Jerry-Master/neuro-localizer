@@ -5,7 +5,7 @@ import { useApp } from '../app/ctx'
 import { ux } from '../i18n/ux'
 import { syndromePhrases } from '../model/syndrome-phrases'
 import { presetPatches, presetSides, type PresetSide } from '../model/presets'
-import { hitPath, search, type Hit } from '../model/search'
+import { hitLabel, hitPath, search, type Hit } from '../model/search'
 import { SidePicker } from './SensoryLevel'
 
 /** One field over every item, group, section and one-word pattern. Picking an item opens its section at that row. */
@@ -31,7 +31,7 @@ export function SearchBox({ onPick }: { onPick: (h: Hit) => void }) {
           {hits.map((h, i) => (
             <li key={i} role="none">
               <button type="button" role="option" aria-selected={false} className={`nl-search-hit is-${h.kind}`} onClick={() => pick(h)}>
-                <span className="nl-search-hit-label">{h.kind === 'syndrome' && <Sparkles size={16} aria-hidden="true" />}{h.label[l]}</span>
+                <span className="nl-search-hit-label">{h.kind === 'syndrome' && <Sparkles size={16} aria-hidden="true" />}{hitLabel(h, l)}</span>
                 <span className="nl-search-hit-path nl-small nl-muted">{h.kind === 'syndrome' ? ux('search.kind.syndrome', l) : h.kind === 'section' ? ux('search.kind.section', l) : hitPath(h, l)}</span>
               </button>
             </li>
@@ -43,10 +43,11 @@ export function SearchBox({ onPick }: { onPick: (h: Hit) => void }) {
 }
 
 /** «Patrón»: what a one-word pattern will propose, with the side. Applied «Sin confirmar» (same flow as dictation). */
-export function SyndromeBody({ preset, onApply }: { preset: Preset; onApply: (side: PresetSide) => void }) {
+export function SyndromeBody({ preset, onApply, initialSide }: { preset: Preset; onApply: (side: PresetSide) => void; initialSide?: PresetSide }) {
   const { l } = useApp()
   const opts = presetSides(preset)
-  const defaultSide: PresetSide = (preset.id === 'neglect' || preset.id === 'q_neglect') ? 'L' : 'R'
+  // A side typed in the search («hemiparesia derecha») preselects it.
+  const defaultSide: PresetSide = initialSide && opts.includes(initialSide) ? initialSide : (preset.id === 'neglect' || preset.id === 'q_neglect') ? 'L' : 'R'
   const [side, setSide] = useState<PresetSide>(defaultSide)
   const patches = presetPatches(preset, side)
   return (
