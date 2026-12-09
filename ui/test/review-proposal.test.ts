@@ -40,3 +40,19 @@ describe('UI-B-09: the closing count only counts what this review added', () => 
     expect(addedSince(before, before)).toBe(0)
   })
 })
+
+describe('conflict «Hay dos valores distintos»: choosing the dictated value applies it', () => {
+  it('pupil normal in the form, «midriasis derecha» dictated: Midriasis replaces it; Normal keeps it', () => {
+    let s = reducer(emptyState(), { type: 'set', ptr: '/cranial_nerves/pupils/size/R', v: 'normal' })
+    const r = parseText('midriasis derecha')
+    s = reducer(s, { type: 'import', src: 'voice', text: 'midriasis derecha', ...r } as any)
+    const q = s.pending.find((p) => /dos valores/.test(p.question.es))!
+    expect(q).toBeTruthy()
+    const mid = reducer(s, { type: 'resolve', id: q.id, option: 1 })
+    expect(mid.pending).toHaveLength(0)
+    expect(mid.entries['/cranial_nerves/pupils/size/R']).toMatchObject({ v: 'mydriatic', ok: true })
+    const nor = reducer(s, { type: 'resolve', id: q.id, option: 0 })
+    expect(nor.pending).toHaveLength(0)
+    expect(nor.entries['/cranial_nerves/pupils/size/R']).toMatchObject({ v: 'normal', ok: true })
+  })
+})
