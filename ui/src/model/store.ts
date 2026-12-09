@@ -10,7 +10,8 @@ import { defaultEntry, defaultPatches, initialState, isDefaultSection, reconcile
 import { ungradedLabel } from './presets'
 
 export type Action =
-  | { type: 'set'; ptr: string; v: Value; src?: Source }
+  /** `keep`: an edit inside the review card stays a proposal until «Confirmar» (UI-B-11). */
+  | { type: 'set'; ptr: string; v: Value; src?: Source; keep?: boolean }
   | { type: 'clear'; ptr: string }
   | { type: 'confirm'; ptr: string }
   | { type: 'confirmAll' }
@@ -96,6 +97,7 @@ export function reducer(state: ExamState, a: Action): ExamState {
       const prev = state.entries[a.ptr]
       // Editing a proposed value keeps its origin but the doctor's edit counts as confirmation.
       const src = a.src ?? (prev && !prev.ok ? prev.src : 'form')
+      if (a.keep && prev && !prev.ok) return { ...state, entries: { ...state.entries, [a.ptr]: { ...prev, v: a.v } } }
       return { ...state, entries: prune({ ...state.entries, [a.ptr]: withReplace(prev, { v: a.v, src, ok: true, raw: prev?.raw }, a.ptr) }) }
     }
     case 'clear': {

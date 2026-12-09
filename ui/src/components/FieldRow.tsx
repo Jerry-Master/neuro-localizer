@@ -53,7 +53,11 @@ function LeafControlInner({ fl: fl0, ptr, also, compact, hideNormal }: { fl: Fie
   const v = same ? e?.v : undefined
   const prefilled = targets.some((p) => state.entries[p]?.src === 'default')
   const unconf = targets.some((p) => state.entries[p] && !state.entries[p].ok)
-  const set = (nv: Value | undefined) => { for (const p of targets) dispatch(nv === undefined || nv === '' ? { type: 'clear', ptr: p } : { type: 'set', ptr: p, v: nv }) }
+  // Review card (compact): an edit stays unconfirmed and a tap never clears the proposal; only «Descartar» removes it (UI-B-11).
+  const set = (nv: Value | undefined) => {
+    if (compact && (nv === undefined || nv === '')) return
+    for (const p of targets) dispatch(nv === undefined || nv === '' ? { type: 'clear', ptr: p } : { type: 'set', ptr: p, v: nv, keep: compact })
+  }
   const label = fl.label[l]
   const opt = (o: string, help?: string): SegOption => ({ value: o, label: optionLabel(fl, o, l), state: stateOf(fl, ptr, o, state.entries), help })
 
@@ -165,21 +169,23 @@ export function LeafControl({ normalAlso, ...props }: { fl: Field; ptr: string; 
   const isAlt = binary && v !== undefined && !isNormal
   useEffect(() => { if (isNormal) setAlt(false) }, [isNormal])
   if (!binary || fl.direct) return <LeafControlInner {...props} />
-  const clear = () => targets.forEach((p) => dispatch({ type: 'clear', ptr: p }))
+  const { compact } = props
+  const clear = () => { if (!compact) targets.forEach((p) => dispatch({ type: 'clear', ptr: p })) }
+  const write = (ps: string[], v: Value) => ps.forEach((p) => dispatch({ type: 'set', ptr: p, v, keep: compact }))
   const prefilled = targets.some((p) => state.entries[p]?.src === 'default')
   // `normalAlso`: leaves that ✓ confirms too (the other side, still a default normal, shown as one row with this one: UI-B-03).
   const normalTargets = [...targets, ...(normalAlso ?? []).filter((p) => state.entries[p]?.src === 'default')]
   const pickNormal = () => {
     if (isNormal && !prefilled && normalTargets.length === targets.length) { clear(); return }
-    normalTargets.forEach((p) => dispatch({ type: 'set', ptr: p, v: fl.normal as Value })); setAlt(false)
+    write(normalTargets, fl.normal as Value); setAlt(false)
   }
   const altOpts = fl.control === 'bool' ? [!(String(fl.normal) === 'true')] : ['seg', 'select', 'segment'].includes(fl.control) ? (fl.options ?? []).filter((o) => String(o) !== String(fl.normal)) : null
   const single = altOpts && altOpts.length === 1 ? altOpts[0] : undefined
   const pickAlt = () => {
-    if (isAlt) { clear(); setAlt(false); return }
-    if (single !== undefined) { targets.forEach((p) => dispatch({ type: 'set', ptr: p, v: single as Value })); return }
+    if (isAlt) { if (!compact) { clear(); setAlt(false) } return }
+    if (single !== undefined) { write(targets, single as Value); return }
     if (isNormal) clear()
-    setAlt(!(alt && !isNormal))
+    setAlt(compact ? true : !(alt && !isNormal))
   }
   return (
     <div className="nl-verdict">

@@ -3,8 +3,6 @@
 Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d.md).
 
 ## Bug
-- [ ] UI-B-09 · Tras resolver la última pregunta, la revisión dice «119 hallazgos añadidos»: cuenta también los normales por defecto (`ui/src/components/Review.tsx`, `review.added`). Debería contar solo lo añadido/confirmado en esta revisión.
-- [ ] UI-B-11 · En la revisión del dictado, pulsar el chip ya seleccionado de una tarjeta con varias opciones lo deselecciona y resuelve la tarjeta sin añadir nada. Reproducir: dictar «midriasis derecha», en «Tamaño pupilar D» pulsar «Midriasis» (ya marcado): la tarjeta desaparece y no queda el hallazgo. Debería mantener la selección (o pedir otra) y aplicar solo con «Confirmar», como UI-B-01 hace con las de una opción (`ui/src/components/Review.tsx`).
 - [ ] UI-B-12 · El atajo «nivel en el ombligo» pone T10 en los dos lados (`ui/src/catalog/catalog.ts`, `q_level_navel`) — en un Brown-Séquard el nivel termoalgésico es unilateral. Debe preguntar el lado.
 
 ## Feature
