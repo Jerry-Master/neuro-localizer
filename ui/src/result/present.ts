@@ -145,11 +145,39 @@ const LEVEL_TITLE: Record<string, { es: string; en: string; g: 'm' | 'f' }> = {
   muscle: { es: 'Afectación muscular', en: 'Muscle involvement', g: 'f' },
   nmj: { es: 'Afectación de la unión neuromuscular', en: 'Neuromuscular junction involvement', g: 'f' },
 }
+/** Certainty ladder steps to show. Hides a step that rounds to the same percentage as the next (unless it is the confident
+ *  one), and the system-side step («SNC, lado izquierdo 0 %») when the lesion is bilateral or midline (UI-B-06). */
+export function ladderSteps(out: any): any[] {
+  const s = out?.summary
+  const steps: any[] = s?.ladder ?? []
+  const top = (out?.hypotheses ?? []).find((h: any) => h.specificity !== 'coarse') ?? out?.hypotheses?.[0]
+  const sideStep = steps.find((st) => st.scope === 'side')
+  const notLateral = (top && top.side !== 'L' && top.side !== 'R') || /\.(bilateral|midline)$/.test(sideStep?.code ?? '')
+  return steps
+    .filter((st) => !(notLateral && st.scope === 'system_side'))
+    .filter((st, i, xs) => !(xs[i + 1] && Math.round(xs[i + 1].probability * 100) === Math.round(st.probability * 100) && !(s.confident && st.label === s.confident.label)))
+}
+
+/** Lesion patterns that tell apart hypotheses of the same level and side (UI-B-05: anterior and transverse cord were both
+ *  «Afectación medular bilateral»). These patterns are bilateral by nature, so the side is left out. */
+const PATTERN_TITLE: Record<string, { es: string; en: string }> = {
+  'spinal_cord:anterior_cord': { es: 'Afectación medular anterior', en: 'Anterior spinal cord involvement' },
+  'spinal_cord:posterior_cord': { es: 'Afectación medular posterior', en: 'Posterior spinal cord involvement' },
+  'spinal_cord:central_cord': { es: 'Afectación medular central', en: 'Central spinal cord involvement' },
+  'spinal_cord:transverse': { es: 'Afectación medular transversa', en: 'Transverse spinal cord involvement' },
+  'peripheral_nerve:length_dependent': { es: 'Afectación de nervios periféricos dependiente de la longitud', en: 'Length-dependent peripheral nerve involvement' },
+  'peripheral_nerve:polyradicular': { es: 'Afectación polirradicular', en: 'Polyradicular involvement' },
+}
 /** Clinical title in one sentence, side as a full word: «Afectación cortical izquierda». */
 export function hypothesisTitle(h: any, l: Locale): string {
   const lt = LEVEL_TITLE[h.level]
   if (!lt) { const n = structureName(h, l); return n.charAt(0).toUpperCase() + n.slice(1) }
   const side = h.side
+  const pt = PATTERN_TITLE[`${h.level}:${h.lesion_pattern}`]
+  if (pt) return pt[l]
+  if (h.level === 'spinal_cord' && h.lesion_pattern === 'hemisection' && (side === 'L' || side === 'R')) {
+    return l === 'es' ? `${lt.es} ${adj(side, 'f', l)} (hemisección)` : `${lt.en} (${lado(side, l)}, hemisection)`
+  }
   if (side === 'L' || side === 'R') {
     if (lt.g === 'f' && l === 'es') return `${lt.es} ${adj(side, 'f', l)}`
     return l === 'es' ? `${lt.es} (${lado(side, l)})` : `${lt.en} (${lado(side, l)})`
