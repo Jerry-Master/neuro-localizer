@@ -189,6 +189,21 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
     setIsolate(true)
     setPath({ ids, stations, i: 0, label })
   }
+  // Search pick: the structure may live in a layer not shown/loaded yet (nerves, cord). Show that layer, then select once
+  // its geometry has loaded (polls the viewer for up to 15 s).
+  const pickRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  useEffect(() => () => { if (pickRef.current) clearInterval(pickRef.current) }, [])
+  const pickId = (id: string) => {
+    const k = layerOf(id)
+    if (k && hasUrl(k) && !cur[k]?.visible) setLayers({ ...cur, [k]: { visible: true, opacity: cur[k]?.opacity ?? defaults[k]?.opacity ?? 1 } })
+    if (pickRef.current) clearInterval(pickRef.current)
+    const t0 = Date.now()
+    const tryPick = () => {
+      if (ref.current?.getRenderable().includes(id)) { ref.current.selectIds([id]); return true }
+      return Date.now() - t0 > 15_000
+    }
+    if (!tryPick()) pickRef.current = setInterval(() => { if (tryPick() && pickRef.current) { clearInterval(pickRef.current); pickRef.current = null } }, 250)
+  }
   const stepPath = (d: number) => setPath((p) => {
     if (!p) return p
     const i = Math.max(0, Math.min(p.stations.length - 1, p.i + d)); if (i === p.i) return p
@@ -295,7 +310,7 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
               </label>
             </>}
             {tab === 'search' && <>
-              <StructureSearch viewer={ref} reg={reg} query={query} setQuery={setQuery} onPick={() => setPanel(false)} />
+              <StructureSearch reg={reg} query={query} setQuery={setQuery} onPick={(id) => { pickId(id); setPanel(false) }} />
               {query.trim().length < 2 && caseList.length > 0 && (
                 <ul className="nl-vfind-list nl-vcase">{caseList.map((c) => (
                   <li key={c.name}><button type="button" onClick={() => { ref.current?.focusRegion(c.ids); setPanel(false) }}><span className={`nl-swatch nl-role-${c.role}`} aria-hidden="true" />{c.name}</button></li>
@@ -314,15 +329,16 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
 }
 
 /** v3 «Buscar estructura»: any structure with geometry, by its clinical name; a tap selects and centres it. */
-function StructureSearch({ viewer, reg, query, setQuery, onPick }: { viewer: React.RefObject<Neuro3DViewerHandle | null>; reg: Reg | null; query: string; setQuery: (q: string) => void; onPick: () => void }) {
+function StructureSearch({ reg, query, setQuery, onPick }: { reg: Reg | null; query: string; setQuery: (q: string) => void; onPick: (id: string) => void }) {
   const { l } = useT()
   const names = useMemo(() => {
-    const ids = viewer.current?.getRenderable() ?? []
+    // every structure with geometry, loaded or not (nerves and cord load lazily: searching only the loaded ones missed them)
+    const ids = ALL_IDS
     const seen = new Map<string, string>()
     for (const id of ids) { const n = reg ? fullName(reg, id) : null; if (n && !seen.has(n)) seen.set(n, id) }
     return [...seen].map(([name, id]) => ({ name, id }))
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reg, query.length > 0])
+  }, [reg])
   const norm = (x: string) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   const hits = query.trim().length >= 2 ? names.filter((n) => norm(n.name).includes(norm(query.trim()))).slice(0, 8) : []
   return (
@@ -331,7 +347,7 @@ function StructureSearch({ viewer, reg, query, setQuery, onPick }: { viewer: Rea
         <input type="search" value={query} placeholder={ux('v3.find.ph', l)} aria-label={ux('v3.find', l)} onChange={(e) => setQuery(e.target.value)} /></label>
       {query.trim().length >= 2 && (hits.length ? (
         <ul className="nl-vfind-list">{hits.map((h) => (
-          <li key={h.id}><button type="button" onClick={() => { viewer.current?.selectIds([h.id]); setQuery(''); onPick() }}>{h.name}</button></li>
+          <li key={h.id}><button type="button" onClick={() => { setQuery(''); onPick(h.id) }}>{h.name}</button></li>
         ))}</ul>
       ) : <p className="nl-small nl-muted">{ux('v3.find.none', l)}</p>)}
     </div>

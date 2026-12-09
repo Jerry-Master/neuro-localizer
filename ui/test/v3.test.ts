@@ -154,6 +154,11 @@ describe('3D anatomy helpers', () => {
     // single pieces and cord series keep the registry label (side dropped) and the segmental range
     expect(stationName({ key: 'x', ids: ['sc.c1.r.lateral_corticospinal', 'sc.s5.r.lateral_corticospinal', 'sc.t4.r.lateral_corticospinal'] }, () => 'Haz corticoespinal lateral C1 der.')).toBe('Haz corticoespinal lateral C1–S5')
   })
+  it('cord pattern ids get a name from the registry patterns (search, captions)', () => {
+    expect(fullName(reg as never, 'sc.s3.l.onuf')).toBe('Núcleo de Onuf S3 izquierdo')
+    expect(fullName(reg as never, 'sc.c5.l.hemicord')).toBe('Hemimédula C5 izquierda')
+    expect(fullName(reg as never, 'sc.t4.m.anterior_white_commissure')).toBe('Comisura blanca anterior T4')
+  })
   it('floating label of a pathway station names the station, not its first piece (3D-F-05)', () => {
     const ids = (RENDERABLE as { ids: string[] }).ids
     const lab = (id: string) => fullName(reg as never, id)
