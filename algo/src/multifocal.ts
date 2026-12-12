@@ -6,12 +6,17 @@
 //   + Σ positive discriminators + Σ negative discriminators whose findings no partner explains
 //   + prior(C) − PARSIMONY·(k − 1)
 // prior(C) = max prior + Σ min(0, other priors): a second lesion never adds frequency weight (Occam).
-// Accepted only if every member explains ≥ 1 finding no other member explains and the combination beats the best single
-// hypothesis by ≥ MARGIN. With the defaults a second lesion needs ≈ 2 findings of its own.
+// Accepted only if every member explains ≥ 1 finding no other member explains, the combination beats the best single
+// hypothesis by ≥ MARGIN and (ALG-B-09) it explains abnormal findings of weight ≥ MF_MIN_GAIN that the best single
+// hypothesis does NOT explain. A single lesion that explains everything never loses to two: the pair could only win on
+// the sum of its members' discriminators and priors, which is not evidence for a second lesion. With the defaults a
+// second lesion needs ≈ 2 findings of its own.
 
 export const MF_PARSIMONY = 2;
 export const MF_MARGIN = 0.5;
 export const MF_MAX_LESIONS = 3;
+/** Minimum weight of abnormal findings the combination explains and the best single hypothesis does not (ALG-B-09). */
+export const MF_MIN_GAIN = 1;
 /** Candidate pool size (by single score and by coverage) — keeps the search O(N²) small and deterministic. */
 const POOL = 14;
 
@@ -74,8 +79,12 @@ export function scoreCombo(hs: MfHyp[], abnormal: string[], wt: (p: string) => n
 
 /** Best multifocal explanation, or null when a single lesion is as good (deterministic: ties → pool order). */
 export function findMultifocal(cands: MfHyp[], abnormal: string[], bestSingleKey: number, wt: (p: string) => number,
-  w: { explained: number; unexplained: number; hard: number; incompatible: number; soft: number }): MfResult | null {
+  w: { explained: number; unexplained: number; hard: number; incompatible: number; soft: number }, bestSingleExplains?: string[]): MfResult | null {
   if (abnormal.length < 2 || cands.length < 2) return null;
+  // ALG-B-09: what the best single lesion leaves open; a combination must explain some of it.
+  const open = bestSingleExplains ? abnormal.filter((p) => !bestSingleExplains.includes(p)) : abnormal;
+  const gain = (s: { explains: string[] }) => s.explains.filter((p) => open.includes(p)).reduce((a, p) => a + wt(p), 0);
+  if (open.reduce((a, p) => a + wt(p), 0) < MF_MIN_GAIN) return null;
   const byKey = [...cands].sort((a, b) => b.key - a.key || a.idx - b.idx);
   const byCov = [...cands].sort((a, b) => b.explains.length - a.explains.length || b.key - a.key || a.idx - b.idx);
   const pool: MfHyp[] = [];
@@ -97,7 +106,7 @@ export function findMultifocal(cands: MfHyp[], abnormal: string[], bestSingleKey
     }
     if (ext) best = ext;
   }
-  if (!best || best.s.key < bestSingleKey + MF_MARGIN) return null;
+  if (!best || best.s.key < bestSingleKey + MF_MARGIN || gain(best.s) < MF_MIN_GAIN) return null;
   // members ordered by how much each explains on its own (then by single score)
   const order = best.hs.map((h, i) => ({ h, u: best!.s.unique[i] })).sort((a, b) => b.u.length - a.u.length || b.h.key - a.h.key || a.h.idx - b.h.idx);
   return { members: order.map((x) => x.h.idx), key: best.s.key, fit: best.s.fit, prior: best.s.prior, explains: best.s.explains,

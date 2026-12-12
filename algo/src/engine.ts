@@ -21,7 +21,7 @@ export const evidenceWeight = (exam: any, ptr: string): number => {
 /** Two specific hypotheses closer than this are a tie: low_confidence, the headline names both, most_likely null (0.4.3 / 0.9.2). */
 const TIE_EPS = 0.10;
 export const SCHEMA_VERSION = "0.4.3";
-export const ENGINE_VERSION = "0.6.3";
+export const ENGINE_VERSION = "0.7.0";
 export const RULESET_VERSION = "0.12.0";
 /** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
  *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
@@ -319,7 +319,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
   if (specific.length >= 2 && kept.length) {
     const cands: MfHyp[] = specific.map((h) => ({ idx: hyps.indexOf(h), key: key(h), prior: h.prior, explains: h.explains, hard: h.breakdown.hard,
       soft: h.breakdown.soft, incClauses: h.incClauses, discs: h.disc, site: `${h.rule.id}:${h.S ?? "-"}` }));
-    mf = findMultifocal(cands, abnormalPtrs, key(kept[0].h), wt, RANK_RULE.weights);
+    mf = findMultifocal(cands, abnormalPtrs, key(kept[0].h), wt, RANK_RULE.weights, kept[0].h.explains);
     if (mf) {
       const k0 = Math.max(mf.key, NULL_KEY);
       const ws = [Math.exp((mf.key - k0) / TEMP), ...specific.map((h) => Math.exp((key(h) - k0) / TEMP))], wNull = Math.exp((NULL_KEY - k0) / TEMP);
@@ -506,7 +506,9 @@ export const localize = (examIn: any, options: Options = {}): any => {
     const lh = pool.map((h) => ({ level: h.tpl.level, sublevel: h.tpl.sublevel, side: h.lesion, span: h.span, coarse: !!h.rule.coarse,
       structure: render(h.tpl.structure[locale], tplParams(h).label), weight: Math.exp((key(h) - kk) / TEMP) }));
     summary = ladder(lh, locale, Math.exp((NULL_KEY - kk) / TEMP));
-    if (mf) summary.lesions = mf.members.length;
+    // ALG-B-10: the ladder ranks single lesions; with a multifocal result no single-lesion rung may claim certainty (the
+    // headline says «A + B» while a «seguro» rung named one structure).
+    if (mf) { summary.lesions = mf.members.length; summary.confident = null; summary.most_likely = null; }
     // 0.9.0: an approximate (low_confidence) leader never gets the «seguro» rung (NeuroQA: «seguro» 99 % for a leg monoparesis).
     if (approxTop && status === "low_confidence") summary.confident = null;
     // 0.9.2: the structure rung of a CAPPED leader never claims more than its cap (MedBot 0.9.1: «seguro 0.99» next to a 0.80 cap): clamp it and re-pick the confident rung.

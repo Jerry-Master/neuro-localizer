@@ -38,6 +38,6 @@ La codificación guardada es la que fuerza la UI actual: V1–V3 y dermatomas. C
 
 **Esperado.** Una sola lesión medular torácica, alrededor de T8–T10, de predominio izquierdo (Brown-Séquard incompleto con afectación bilateral y esfinteriana). Cita pendiente (Blumenfeld 3e).
 
-**Hoy (motor 0.6.3 / reglas 0.12.0).** «Cola de caballo + Hemimédula izquierda T8–T9». A la vez, `summary.confident` dice «Médula a nivel T10 o por encima, transversa» con 0,99.
+**Hoy (motor 0.7.0 / reglas 0.12.0).** «Médula a nivel T10 o por encima, transversa (con frecuencia T8–T10)», una sola lesión. Antes del motor 0.7.0 salía «Cola de caballo + Hemimédula izquierda T8–T9» y el resumen contradecía al titular (ALG-B-09, ALG-B-10).
 
-**Por qué falla.** LOC-SC-002 no explica los esfínteres ni la paresia leve contralateral, y LOC-SC-001 penaliza el nivel unilateral (ALG-B-09). El titular y el resumen se contradicen (ALG-B-10).
+**Falta para pasarlo a dorado.** Ficha en `evidence/cases/` y `expected.json` revisado (ALG-F-16).

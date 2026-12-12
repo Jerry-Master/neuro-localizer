@@ -263,12 +263,6 @@
         "probability": 0.62
       },
       {
-        "scope": "system_side",
-        "code": "cns.R",
-        "label": "sistema nervioso central, lado derecho",
-        "probability": 0
-      },
-      {
         "scope": "level",
         "code": "cortex",
         "label": "corteza cerebral",
