@@ -17,7 +17,7 @@
       "url": null
     },
     {
-      "ref": "Leonhard SE et al., Diagnosis and management of Guillain–Barré syndrome in ten steps. Nat Rev Neurol 2019;15:671–683 (PMC6821638)",
+      "ref": "Leonhard SE et al., Diagnosis and management of Guillain–Barré syndrome in ten steps. Nat Rev Neurol 2019;15:671–683 (PMC6821638), paso 1 (rasgos clínicos típicos)",
       "type": "review",
       "quote": "Reflexes are decreased or absent in most patients at presentation and in almost all patients at nadir",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/",
@@ -29,8 +29,43 @@
       "page": "292",
       "quote": "Damage to the anterolateral pathways causes loss of pain and temperature sensation below the level of the lesion",
       "url": null
+    },
+    {
+      "ref": "Leonhard SE et al., Diagnosis and management of Guillain–Barré syndrome in ten steps. Nat Rev Neurol 2019;15:671–683 (PMC6821638), Box 1 (criterios diagnósticos), rasgos necesarios",
+      "type": "review",
+      "quote": "Absent or decreased tendon reflexes in affected limbs (at some point in clinical course)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/",
+      "accessed": "2026-12-12"
+    },
+    {
+      "ref": "Leonhard SE et al., Diagnosis and management of Guillain–Barré syndrome in ten steps. Nat Rev Neurol 2019;15:671–683 (PMC6821638), paso 1 (presentación atípica)",
+      "type": "review",
+      "quote": "In a minority of patients with atypical GBS, particularly those with only motor signs (pure motor variant) and an AMAN subtype on electrophysiological examination, normal or even exaggerated reflexes might be observed throughout the disease course",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/",
+      "accessed": "2026-12-12"
+    },
+    {
+      "ref": "Leonhard SE et al., Diagnosis and management of Guillain–Barré syndrome in ten steps. Nat Rev Neurol 2019;15:671–683 (PMC6821638), Box 1, rasgos que hacen dudar del diagnóstico",
+      "type": "review",
+      "quote": "Bladder or bowel dysfunction at onset or persistent during disease course",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/",
+      "accessed": "2026-12-12"
+    },
+    {
+      "ref": "Leonhard SE et al., Diagnosis and management of Guillain–Barré syndrome in ten steps. Nat Rev Neurol 2019;15:671–683 (PMC6821638), Box 1, rasgos que hacen dudar del diagnóstico",
+      "type": "review",
+      "quote": "Sharp sensory level indicating spinal cord injury",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/",
+      "accessed": "2026-12-12"
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.4 (síndrome de la cola de caballo)",
+      "type": "textbook",
+      "page": "332",
+      "quote": "Sensory loss in an S2 to S5 distribution (see Figure 8.4) is sometimes called saddle anesthesia.",
+      "url": null
     }
   ],
   "verdict": "corrected",
-  "notes": "Excepciones: AMAN y Bickerstaff pueden conservar reflejos. Corregido en 0.10.0: con sensibilidad explorada y normal (patrón motor puro) GBS motor y Lambert-Eaton no se separan sin evolución temporal ni facilitación → tope 0,5 y «aproximada» (antes «localized» 0,66 en el caso M03). Tope 0,6 con parálisis horizontal conjugada bilateral (ALG-F-05, revisión MedBot 0.9.0 §3 punto 3, aplicado desde 0.9.1): es un signo pontino (Blumenfeld p. 588) que el GBS no explica bien (la oftalmoparesia del Miller Fisher es otra variante), así que el enclaustramiento (BS-040) sigue en el diferencial. El tope 0,6 es criterio de revisión, sin cifra en la fuente. 0.13.0 (ALG-F-09 c): al presentarse, una minoría conserva los reflejos (Leonhard 2019: «la mayoría» al inicio, «casi todos» en el nadir). Debilidad simétrica de las piernas sin signos piramidales ni marcador central y con reflejos de las piernas normales → se propone igual, aproximada, prior −0,5 y tope 0,5; los reflejos conservados cuentan como contradicción blanda. Antes no disparaba y un caso así salía «corteza frontal medial bilateral» multifocal. ALG-B-03: la pérdida termoalgésica con tacto conservado (disociación de la vía anterolateral, p. 292) pesa −2; el peso es criterio de revisión."
+  "notes": "Excepciones: AMAN y Bickerstaff pueden conservar reflejos. Corregido en 0.10.0: con sensibilidad explorada y normal (patrón motor puro) GBS motor y Lambert-Eaton no se separan sin evolución temporal ni facilitación → tope 0,5 y «aproximada» (antes «localized» 0,66 en el caso M03). Tope 0,6 con parálisis horizontal conjugada bilateral (ALG-F-05, revisión MedBot 0.9.0 §3 punto 3, aplicado desde 0.9.1): es un signo pontino (Blumenfeld p. 588) que el GBS no explica bien (la oftalmoparesia del Miller Fisher es otra variante), así que el enclaustramiento (BS-040) sigue en el diferencial. El tope 0,6 es criterio de revisión, sin cifra en la fuente. 0.13.0 (ALG-F-09 c): al presentarse, una minoría conserva los reflejos (Leonhard 2019: «la mayoría» al inicio, «casi todos» en el nadir). Debilidad simétrica de las piernas sin signos piramidales ni marcador central y con reflejos de las piernas normales → se propone igual, aproximada, prior −0,5 y tope 0,5; los reflejos conservados cuentan como contradicción blanda. Antes no disparaba y un caso así salía «corteza frontal medial bilateral» multifocal. ALG-B-03: la pérdida termoalgésica con tacto conservado (disociación de la vía anterolateral, p. 292) pesa −2; el peso es criterio de revisión. Revisado el 2026-12-12 sobre el texto de Leonhard 2019 (PMC). (1) El Box 1 exige reflejos disminuidos o abolidos solo «at some point in clinical course»: apoya que los reflejos conservados al inicio sean contradicción blanda y no incompatible, y el tope 0,5. (2) En la variante motora pura (AMAN) los reflejos pueden ser normales o vivos durante toda la evolución. (3) Silla de montar −1,5 (0.13.0): el Box 1 **no** menciona la silla de montar. Hacen dudar del diagnóstico la disfunción vesical o intestinal al inicio y el nivel sensitivo neto. La silla de montar es la hipoestesia S2–S5 (Blumenfeld p. 332), un patrón de raíces sacras o cono. Restarla al GBS es inferencia propia apoyada en esas dos fuentes, y el peso es criterio de revisión. La cita «Leonhard 2019, Box 1» de 0.13.0 atribuía la silla de montar al Box 1; corregida en el código y en el changelog."
 }

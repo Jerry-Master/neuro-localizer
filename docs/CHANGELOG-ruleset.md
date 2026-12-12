@@ -16,7 +16,7 @@ Médula frente a cola de caballo, primera parte: los marcadores centrales mandan
 - **Dorados existentes**: ningún top-1 cambia. `brown_sequard_right_t8`: LOC-SC-001 0,02 → 0,06 (ya no le resta la «arreflexia» de un rotuliano 2+ frente a 4+). Cambian textos y citas en `cauda_equina`, `conus_medullaris`, `guillain_barre`, `transverse_myelitis_t6`.
 - **Lote 03**: 75 OK / 6 inciertos / 0 incorrectos, sin cambios.
 - **Banco**: la semilla de las perturbaciones es ahora por caso (`algo/test/bench.ts`), así que añadir un dorado ya no cambia las perturbaciones de los demás. `test/frame-null.test.ts` guarda su examen en `test/data/frame-left-mca-partial.json`. Con el banco nuevo y los mismos 43 casos de antes: ECE 0,082 → 0,080, Brier 0,099 → 0,096, precisión al responder 0,874 → 0,876. Con los 46 casos: el ruleset 0.12.0 daría ECE 0,112 (suspende el umbral de 0,10); el 0.13.0 da 0,077, con precisión 0,877.
-- **LOC-CE-001** con marcador central queda aproximada con tope 0,5: sin una regla medular que dispare, la cola llegaba a 0,95 por falta de rival. **LOC-PNP-002**: la silla de montar pesa −1,5 (patrón de raíces sacras o cono; Leonhard 2019, Box 1).
+- **LOC-CE-001** con marcador central queda aproximada con tope 0,5: sin una regla medular que dispare, la cola llegaba a 0,95 por falta de rival. **LOC-PNP-002**: la silla de montar pesa −1,5. Es un patrón de raíces sacras o cono (hipoestesia S2–S5, Blumenfeld p. 332). El Box 1 de Leonhard 2019 no la menciona: lo que cita como motivo de duda es la disfunción vesical o intestinal al inicio y un nivel sensitivo neto. El peso es criterio de revisión.
 
 ## 0.12.0 — 2026-12-08
 ALG-F-04: el caso de Bálint del lote 03 (C19) deja de ser «incierto». Subida menor porque se añade una regla (`docs/versioning.md`).

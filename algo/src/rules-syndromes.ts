@@ -382,8 +382,9 @@ export const SYNDROME_RULES: LocRule[] = [
       discriminators: [{ id: "DSC-PROXIMAL_WEAK", weight: 1 }, { id: "DSC-SENSORY_LEVEL", weight: -2 }, { id: "DSC-SENSORY_ALL_NORMAL", weight: -0.5 }, // MedBot PR #8 #10: −1.5 → −0.5 (pure motor GBS, MMN)
         // ALG-B-03: pain/temperature loss with touch spared is an intrinsic cord sign (anterior cord, Blumenfeld 3e p. 292), not a neuropathy.
         { id: "DSC-DISSOCIATED_SENSORY", weight: -2 },
-        // 0.13.0: saddle (S3–S5) sensory loss is a sacral-root or conus distribution, not the length-dependent or diffuse
-        // pattern of a polyradiculoneuropathy; sphincter dysfunction at onset casts doubt on GBS (Leonhard 2019, Box 1).
+        // 0.13.0: saddle (S2–S5) sensory loss is a sacral-root or conus distribution (Blumenfeld 3e p. 332), not the diffuse pattern of
+        // a polyradiculoneuropathy. Leonhard 2019 Box 1 does not name saddle loss; it lists bladder/bowel dysfunction at onset and a sharp
+        // sensory level as features that cast doubt on GBS. The weight is review judgement.
         { id: "DSC-SADDLE", weight: -1.5 }],
       highlight: [...BILAT("pns.brachial.{x}.plexus"), ...BILAT("pns.lumbosacral.{x}.plexus"), { atlas_id: "pns.m.cauda_equina", role: "lesion" }, ...BILAT("cn.7.{x}.nerve").map((h) => ({ ...h, when: abn("/cranial_nerves/VII/**") }))],
       camera: { focus: "pns.m.cauda_equina", view: "posterior" }, layers: ["peripheral_nerves"],
