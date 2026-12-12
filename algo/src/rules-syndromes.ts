@@ -3,6 +3,7 @@
 // polyneuropathy, Guillain-Barré, myasthenia, myopathy, meralgia). ALL `pending` human clinical review.
 // Priors are log-odds frequency weights (⚑ order of magnitude, outpatient prevalence in Spain); discriminator weights ⚑.
 import { fn, sign, type Cond, type HL, type LocRule } from "./dsl.ts";
+import { ARM } from "./data/muscles.ts";
 import { CN } from "./families/cn.ts";
 import { PN } from "./families/pn.ts";
 import { DISCRIMINATORS } from "./discriminators.ts";
@@ -24,6 +25,10 @@ const CST_BS = (lvl: "midbrain" | "pons"): HL[] => [
   { atlas_id: "bs.medulla.m.pyramidal_decussation", role: "pathway", order: 4 }];
 const BILAT = (id: string): HL[] => ["l", "r"].map((x) => ({ atlas_id: id.replace("{x}", x), role: "lesion" as const }));
 const UMN_ANY: Cond = { any: [sign("SIGN.UMN_PATTERN", "any"), fn("bilatUmn")] };
+/** A leg reflex examined and normal (2+) on either side. */
+const KEPT_LEG_DTR: Cond = { any: (["L", "R"] as const).map((s) => fn("dtrIs", { side: s, reflexes: ["patellar", "achilles"], is: "normal" })) };
+/** Both arms examined and not weak (height-open thoracic cord rules). */
+const ARMS_NORMAL: Cond = { all: (["L", "R"] as const).flatMap((s) => [fn("mus", { side: s, groups: ARM, is: "normal" }), { not: fn("weakIn", { side: s, limb: "arm", definite: false }) }]) };
 
 export const SYNDROME_RULES: LocRule[] = [
   // ------------------------------------------------------------ hemispheres / deep nuclei
@@ -284,7 +289,11 @@ export const SYNDROME_RULES: LocRule[] = [
       suggest: [{ pointer: "/reflexes/deep_tendon/brachioradialis", es: "Reflejo estilorradial invertido: sitúa la lesión en C5–C6.", en: "Inverted brachioradialis reflex: places the lesion at C5–C6." },
         { pointer: "/cranial_nerves/XII", es: "Lengua (atrofia/fasciculaciones) y reflejo maseterino: si están alterados, pensar en enfermedad de motoneurona, no en mielopatía.", en: "Tongue and jaw jerk: if abnormal, think motor neuron disease rather than myelopathy." }] }),
 
-  L("LOC-SC-005", "none", { all: [fn("weakIn", { side: "L", limb: "leg" }), fn("weakIn", { side: "R", limb: "leg" }), sign("SIGN.DISSOCIATED_SENSORY_LOSS", "any"), fn("level", { modalities: ["pain_temp"] })] },
+  // ALG-B-03: an acute anterior spinal artery infarct is often examined before a level is mapped (flaccid, areflexic, mute
+  // plantars: spinal shock). Paraparesis + pain/temperature loss with touch, vibration and position spared + both arms examined
+  // normal → anterior thoracic cord, height open (saddle pain + touch loss with vibration spared is a cauda pattern: not enough).
+  L("LOC-SC-005", "none", { all: [fn("weakIn", { side: "L", limb: "leg" }), fn("weakIn", { side: "R", limb: "leg" }),
+      { any: [{ all: [sign("SIGN.DISSOCIATED_SENSORY_LOSS", "any"), fn("level", { modalities: ["pain_temp"] })] }, { all: [ARMS_NORMAL, fn("sttOnly")] }] }] },
     "Paraparesia con nivel termoalgésico y vibración/posición conservadas: síndrome medular anterior {range} (dos tercios anteriores: vía corticoespinal, espinotalámica y astas anteriores).",
     "Paraparesis with a pain/temperature level and preserved vibration/position: anterior cord syndrome {range} (anterior two thirds: corticospinal, spinothalamic tracts and anterior horns).",
     { level: "spinal_cord", lesionSide: "bilateral", span: "transverse", prior: 0, lesion_pattern: "anterior_cord",
@@ -295,7 +304,12 @@ export const SYNDROME_RULES: LocRule[] = [
       discriminators: [{ id: "DSC-DC_SPARED", weight: 1 }],
       highlight: [...BILAT("sc.{from}.{x}.lateral_corticospinal"), ...BILAT("sc.{from}.{x}.lateral_spinothalamic"), ...BILAT("sc.{from}.{x}.ventral_horn"),
         ...["l", "r"].map((x) => ({ atlas_id: `sc.{from}.${x}.fasciculus_gracilis`, role: "spared" as const }))],
-      camera: { focus: "sc.{from}.m.cord", view: "anterior" }, layers: ["spinal_cord"] }),
+      camera: { focus: "sc.{from}.m.cord", view: "anterior" }, layers: ["spinal_cord"] },
+    [{ when: { not: fn("level", { modalities: ["pain_temp"] }) }, set: { cap: 0.8,
+      structure: { atlas_id: "sc.t6.m.cord", es: "Médula anterior torácica (altura no determinable: falta nivel sensitivo)", en: "Anterior thoracic cord (height undetermined: no sensory level)" },
+      highlight: [...BILAT("sc.t6.{x}.lateral_corticospinal"), ...BILAT("sc.t6.{x}.lateral_spinothalamic"), ...BILAT("sc.t6.{x}.ventral_horn")].map((h) => ({ ...h, role: "candidate" as const })),
+      camera: { focus: "sc.t6.m.cord", view: "anterior" },
+      suggest: [{ pointer: "/sensory/level/pain_temp", es: "Nivel sensitivo de dolor y temperatura en el tronco (pinchazo de abajo arriba): fija la altura de la lesión.", en: "Pain/temperature sensory level on the trunk (pinprick from below upwards): fixes the height of the lesion." }] } }]),
 
   L("LOC-SC-006", "none", { all: [{ any: [fn("patternSpan"), { all: [fn("armsGtLegs"), { any: [sign("SIGN.UMN_PATTERN", "any"), fn("weakIn", { side: "L", limb: "leg", definite: false }), fn("weakIn", { side: "R", limb: "leg", definite: false }), sign("SIGN.SPHINCTER_DYSFUNCTION", "any")] }] }] }, fn("centralSpan")] },
     "Brazos más débiles que piernas y/o hipoestesia suspendida en capa: síndrome centromedular {range} (sustancia gris central y fibras más mediales de los haces).",
@@ -351,16 +365,26 @@ export const SYNDROME_RULES: LocRule[] = [
       highlight: [...BILAT("pns.lumbosacral.{x}.sural"), ...BILAT("pns.lumbosacral.{x}.tibial"), ...BILAT("pns.lumbosacral.{x}.superficial_peroneal")],
       camera: { focus: "", view: "auto" }, layers: ["peripheral_nerves"] }),
 
-  L("LOC-PNP-002", "none", { all: [fn("weakIn", { side: "L", limb: "leg" }), fn("weakIn", { side: "R", limb: "leg" }), fn("areflexia"), { not: UMN_ANY }] },
-    "Debilidad simétrica de las cuatro extremidades o de las piernas, proximal y distal, con arreflexia generalizada y sin nivel sensitivo: afectación difusa de raíces y nervios periféricos (patrón de Guillain-Barré si es aguda).",
-    "Symmetric proximal and distal weakness with generalized areflexia and no sensory level: polyradiculoneuropathy (Guillain-Barré pattern if acute).",
+  // ALG-F-09 (c): reflexes may still be present in the first days of Guillain-Barré; symmetric leg weakness without any central
+  // marker or pyramidal sign keeps the polyradiculoneuropathy in the differential (approximate, capped; variant below).
+  L("LOC-PNP-002", "none", { all: [fn("weakIn", { side: "L", limb: "leg" }), fn("weakIn", { side: "R", limb: "leg" }), { not: UMN_ANY },
+      { any: [fn("areflexia"), { all: [fn("legSymmetry", { is: "symmetric" }), { not: fn("centralMarker") }, KEPT_LEG_DTR] }] }] },
+    "Debilidad simétrica de las cuatro extremidades o de las piernas, proximal y distal, con arreflexia generalizada (al principio los reflejos pueden estar aún conservados) y sin nivel sensitivo: afectación difusa de raíces y nervios periféricos (patrón de Guillain-Barré si es aguda).",
+    "Symmetric proximal and distal weakness with generalized areflexia (reflexes may still be present early on) and no sensory level: polyradiculoneuropathy (Guillain-Barré pattern if acute).",
     { level: "peripheral_nerve", lesionSide: "bilateral", prior: 0, lesion_pattern: "polyradicular",
       structure: { atlas_id: "", es: "Raíces y nervios periféricos, de forma difusa", en: "Roots and peripheral nerves, diffusely (polyradiculoneuropathy)" },
       syndrome: { code: "SYN.POLYRADICULONEUROPATHY", es: "Afectación difusa de raíces y nervios (Guillain-Barré)", en: "Polyradiculoneuropathy (Guillain-Barré)" }, territory: null,
       explains: ["/motor/**", "/reflexes/deep_tendon/**", "/sensory/**", "/cranial_nerves/VII/**", "/cranial_nerves/IX_X/**", "/gait/**", "/coordination/*/*"],
-      contradicts: [{ when: fn("level", { modalities: ["pain_temp", "light_touch"] }), kind: "incompatible" }, { when: sign("SIGN.SPHINCTER_DYSFUNCTION", "any"), kind: "soft" }],
+      contradicts: [{ when: fn("level", { modalities: ["pain_temp", "light_touch"] }), kind: "incompatible" }, { when: sign("SIGN.SPHINCTER_DYSFUNCTION", "any"), kind: "soft" },
+        // ALG-F-09 (c): kept reflexes are expected-finding-absent (soft), never a hard exclusion.
+        { when: KEPT_LEG_DTR, kind: "soft" }],
       // 0.7.0 MedBot batch-03 P0 #7/#8 (pending): normal sensation and bilateral facial weakness with ptosis argue for NMJ/muscle.
-      discriminators: [{ id: "DSC-PROXIMAL_WEAK", weight: 1 }, { id: "DSC-SENSORY_LEVEL", weight: -2 }, { id: "DSC-SENSORY_ALL_NORMAL", weight: -0.5 }], // MedBot PR #8 #10: −1.5 → −0.5 (pure motor GBS, MMN)
+      discriminators: [{ id: "DSC-PROXIMAL_WEAK", weight: 1 }, { id: "DSC-SENSORY_LEVEL", weight: -2 }, { id: "DSC-SENSORY_ALL_NORMAL", weight: -0.5 }, // MedBot PR #8 #10: −1.5 → −0.5 (pure motor GBS, MMN)
+        // ALG-B-03: pain/temperature loss with touch spared is an intrinsic cord sign (anterior cord, Blumenfeld 3e p. 292), not a neuropathy.
+        { id: "DSC-DISSOCIATED_SENSORY", weight: -2 },
+        // 0.13.0: saddle (S3–S5) sensory loss is a sacral-root or conus distribution, not the length-dependent or diffuse
+        // pattern of a polyradiculoneuropathy; sphincter dysfunction at onset casts doubt on GBS (Leonhard 2019, Box 1).
+        { id: "DSC-SADDLE", weight: -1.5 }],
       highlight: [...BILAT("pns.brachial.{x}.plexus"), ...BILAT("pns.lumbosacral.{x}.plexus"), { atlas_id: "pns.m.cauda_equina", role: "lesion" }, ...BILAT("cn.7.{x}.nerve").map((h) => ({ ...h, when: abn("/cranial_nerves/VII/**") }))],
       camera: { focus: "pns.m.cauda_equina", view: "posterior" }, layers: ["peripheral_nerves"],
       suggest: [{ pointer: "/cranial_nerves/IX_X", es: "Deglución, tos y función respiratoria: riesgo de insuficiencia respiratoria.", en: "Swallowing, cough and respiratory function: risk of respiratory failure." },
@@ -371,7 +395,9 @@ export const SYNDROME_RULES: LocRule[] = [
     [{ when: { val: "/cranial_nerves/eom/horizontal_gaze_palsy", in: ["bilateral"] }, set: { cap: 0.6 } },
      // 0.10.0 (evidence/rules/LOC-PNP-002.json): areflexic weakness with an examined, entirely normal sensory exam is pure motor: motor GBS (AMAN)
      // and Lambert-Eaton both fit, and without timing or post-exercise facilitation they cannot be told apart → approximate, not localized.
-     { when: DISCRIMINATORS["DSC-SENSORY_ALL_NORMAL"].when, set: { cap: 0.5, approximate: true } }]),
+     { when: DISCRIMINATORS["DSC-SENSORY_ALL_NORMAL"].when, set: { cap: 0.5, approximate: true } },
+     // ALG-F-09 (c): without areflexia it is only an early-GBS possibility: below the areflexic pattern, approximate, capped.
+     { when: { not: fn("areflexia") }, set: { prior: -0.5, cap: 0.5, approximate: true } }]),
 
   L("LOC-NMJ-001", "none", abn("/fatigability/**"),
     "Debilidad fatigable (ptosis, diplopía, bulbar o de miembros) con pupilas, sensibilidad y reflejos normales: unión neuromuscular (patrón de miastenia gravis).",

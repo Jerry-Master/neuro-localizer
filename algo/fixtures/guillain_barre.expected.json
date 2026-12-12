@@ -109,11 +109,15 @@
         "/motor/groups/knee_flexion/L",
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/ankle_plantarflexion/L",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L",
         "/motor/groups/hip_flexion/R",
         "/motor/groups/knee_extension/R",
         "/motor/groups/knee_flexion/R",
         "/motor/groups/ankle_dorsiflexion/R",
-        "/motor/groups/ankle_plantarflexion/R"
+        "/motor/groups/ankle_plantarflexion/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R"
       ],
       "rule_id": "DRV-RAD-008"
     }
@@ -500,11 +504,15 @@
         "/motor/groups/knee_flexion/L",
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/ankle_plantarflexion/L",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L",
         "/motor/groups/hip_flexion/R",
         "/motor/groups/knee_extension/R",
         "/motor/groups/knee_flexion/R",
         "/motor/groups/ankle_dorsiflexion/R",
-        "/motor/groups/ankle_plantarflexion/R"
+        "/motor/groups/ankle_plantarflexion/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R"
       ],
       "rule_ids": [
         "DRV-RAD-008"
@@ -520,7 +528,7 @@
       "params": {
         "lesion_side": "bilateral"
       },
-      "text": "Debilidad simétrica de las cuatro extremidades o de las piernas, proximal y distal, con arreflexia generalizada y sin nivel sensitivo: afectación difusa de raíces y nervios periféricos (patrón de Guillain-Barré si es aguda).",
+      "text": "Debilidad simétrica de las cuatro extremidades o de las piernas, proximal y distal, con arreflexia generalizada (al principio los reflejos pueden estar aún conservados) y sin nivel sensitivo: afectación difusa de raíces y nervios periféricos (patrón de Guillain-Barré si es aguda).",
       "supporting_findings": [
         "/motor/groups/hip_flexion/L",
         "/motor/groups/knee_extension/L",

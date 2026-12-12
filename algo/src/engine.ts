@@ -21,8 +21,8 @@ export const evidenceWeight = (exam: any, ptr: string): number => {
 /** Two specific hypotheses closer than this are a tie: low_confidence, the headline names both, most_likely null (0.4.3 / 0.9.2). */
 const TIE_EPS = 0.10;
 export const SCHEMA_VERSION = "0.4.3";
-export const ENGINE_VERSION = "0.7.0";
-export const RULESET_VERSION = "0.12.0";
+export const ENGINE_VERSION = "0.7.1";
+export const RULESET_VERSION = "0.13.0";
 /** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
  *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
 const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string } } }[]): number[] => {
@@ -227,7 +227,8 @@ export const localize = (examIn: any, options: Options = {}): any => {
       if (typeof tpl.span === "object") span = { ...tpl.span };
       if (tpl.span === "root") span = { from: rule.root!, to: rule.root! };
       if (tpl.span === "hemicord") span = cordSpan(ctx, [S!], [opp(S!)]) ?? openCordSpan(ctx) ?? undefined;
-      if (tpl.span === "transverse") span = cordSpan(ctx, ["L", "R"], ["L", "R"]) ?? undefined;
+      // ALG-B-03: no sensory level → open thoracic height (T1–T12) when both arms are spared, as for the hemicord.
+      if (tpl.span === "transverse") span = cordSpan(ctx, ["L", "R"], ["L", "R"]) ?? openCordSpan(ctx) ?? undefined;
       if (tpl.span === "params" && typeof r.params.span_from === "string" && typeof r.params.span_to === "string") span = { from: r.params.span_from, to: r.params.span_to };
       if (tpl.span && !span) return null;
       const rootMuscles = rule.root ? MUSCLES.filter((m) => m.roots.includes(rule.root!)).map((m) => m.id) : [];

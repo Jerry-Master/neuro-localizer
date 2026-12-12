@@ -8,11 +8,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { localize } from "../src/index.ts";
 import { RANK_RULE } from "../src/rules.ts";
-import { bench } from "./bench.ts";
+import { load } from "./helpers.ts";
 
 test("frame ignores the null term and is capped at maxConfidence (left MCA, partial exam)", () => {
-  const it = bench().find((i) => i.id === "left_mca~drop0.75#3")!;
-  const o: any = localize(it.exam);
+  // the exam of bench item «left_mca~drop0.75#3» as generated before per-case seeding (0.13.0), frozen here
+  const o: any = localize(load("test/data/frame-left-mca-partial.json"));
   assert.equal(o.status, "undetermined");
   assert.equal(o.summary.indeterminate, "height");
   assert.equal(o.summary.frame.code, "cns.L");

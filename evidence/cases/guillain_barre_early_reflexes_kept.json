@@ -1,0 +1,22 @@
+{
+  "id": "guillain_barre_early_reflexes_kept",
+  "claim": "Tetraparesia simétrica de predominio en piernas, flácida, con reflejos aún normales, plantares flexores, vibración alterada y sin nivel ni esfínteres → raíces y nervios periféricos (Guillain-Barré precoz), aproximada.",
+  "sources": [
+    {
+      "ref": "Leonhard SE et al., Diagnosis and management of Guillain–Barré syndrome in ten steps. Nat Rev Neurol 2019;15:671–683 (PMC6821638)",
+      "type": "review",
+      "quote": "Reflexes are decreased or absent in most patients at presentation and in almost all patients at nadir",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/",
+      "accessed": "2026-12-12"
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.1",
+      "type": "textbook",
+      "page": "327",
+      "quote": "Presentation is with ascending progressive weakness, areflexia, and tingling paresthesias of the hands and feet",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "ALG-F-09 c. Antes de 0.13.0: multifocal «corteza frontal medial derecha + izquierda» 0,95. Ahora: LOC-PNP-002 0,50, low_confidence."
+}

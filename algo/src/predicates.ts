@@ -517,12 +517,38 @@ const sphincter = (ctx: Ctx): Res => {
   for (const r of ["anal", "bulbocavernosus"]) for (const s of ["L", "R"]) if (["reduced", "absent"].includes(String(get(ctx.exam, `/reflexes/superficial/${r}/${s}`)))) c.push(`/reflexes/superficial/${r}/${s}`);
   return c.length ? yes(c) : NO;
 };
-/** LMN weakness in leg muscles of ≥2 non-adjacent main roots (either side), no UMN pattern. */
+/** Pain/temperature loss with touch AND vibration/position spared (none of them abnormal; touch examined): the spinothalamic
+ * tract alone, an intrinsic cord sign. Roots carry every modality (saddle loss is pain + touch), and a large-fibre neuropathy
+ * or root lesion may spare vibration, so DRV-SEN-004 (touch may be impaired) is not enough here. */
+const sttOnly = (ctx: Ctx): Res => {
+  const o = (m: string) => get(ctx.exam, `/sensory/overall/${m}`);
+  if (o("pain_temp") !== "abnormal" || o("light_touch") !== "normal" || DC.some((m) => o(m) === "abnormal")) return NO;
+  return yes(["/sensory/overall/pain_temp", "/sensory/overall/light_touch", ...DC.map((m) => `/sensory/overall/${m}`).filter((p) => get(ctx.exam, p) !== undefined)]);
+};
+/** ALG-F-09 (a): a finding that only a central lesion produces — sensory level above L2 (a cauda equina «level» is L2 or
+ * lower; Blumenfeld 3e p. 332), dissociated sensory loss, any pyramidal sign, central facial palsy or aphasia. With one of
+ * these, flaccidity, hyporeflexia and absent sacral reflexes may be the acute phase of a central lesion (spinal or cerebral
+ * shock; Blumenfeld 3e pp. 239, 286) and must not be read as lower motor neuron evidence. */
+const centralMarker = (ctx: Ctx): Res => {
+  // posterior-column-only loss is left out: a large-fibre neuropathy gives it too.
+  const c: string[] = [];
+  for (const r of [level(ctx, { above: "L2" }), sttOnly(ctx), anyPyramidal(ctx), aphasia(ctx)]) if (r.ok) c.push(...r.cites);
+  for (const s of ["L", "R"] as Side[]) if (get(ctx.exam, `/cranial_nerves/VII/lower_face/${s}`) === "weak" && get(ctx.exam, `/cranial_nerves/VII/forehead/${s}`) === "normal")
+    c.push(`/cranial_nerves/VII/lower_face/${s}`, `/cranial_nerves/VII/forehead/${s}`);
+  return c.length ? yes(c) : NO;
+};
+/** LMN weakness in leg muscles of ≥2 non-adjacent main roots (either side). ALG-B-07/B-09: a leg counts only without UMN
+ * evidence and, when its reflexes were examined, with a reduced one; never with a central marker (weakness alone is not LMN). */
 const polyradicular = (ctx: Ctx): Res => {
   const w: string[] = [], roots = new Set<string>();
+  if (centralMarker(ctx).ok) return NO;
   for (const s of ["L", "R"] as Side[]) {
-    if (hasSign(ctx, "SIGN.UMN_PATTERN", s)) continue;
+    if (hasSign(ctx, "SIGN.UMN_PATTERN", s) || umnEvidence(ctx, s, "legs").length) continue;
+    const examinedDtr = LEG_DTR.filter((r) => dtrRank(get(ctx.exam, `/reflexes/deep_tendon/${r}/${s}`)) >= 0);
+    const reduced = dtrIs(ctx, { side: s, reflexes: LEG_DTR, is: "reduced" });
+    if (examinedDtr.length && !reduced.ok) continue;
     for (const g of weakList(ctx, LEG, s, true)) { w.push(P(g, s)); roots.add(MUSCLE.get(g)!.main); }
+    w.push(...reduced.cites);
   }
   const idx = [...roots].filter((r) => r !== "-").map(segIndex).sort((x, y) => x - y);
   return idx.length >= 2 && idx[idx.length - 1] - idx[0] >= 2 ? yes(w, { roots: [...roots].sort().join(",") }) : NO;
@@ -697,5 +723,5 @@ export const PREDICATES: Record<string, (ctx: Ctx, args: any) => Res> = {
   ataxia, midlineAtaxia, bodyPain: bodyPainFn, level, dissocStt, dissocDc, crossed, sameSideHemi, hemicord, myotome, dermatome,
   multiNerve, mainRootWeak, rootListedWeak, multiNerveThisRoot, mainRootSpared, rootReflexNormal, peroneal, deepPeroneal, territoryLoss,
   legNormal, weakIn, flaccid, mus, musBetter, dtrIs, sensIs, sensoryDeficit, legSymmetry, saddle, sphincter,
-  polyradicular, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
+  polyradicular, centralMarker, sttOnly, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
 };

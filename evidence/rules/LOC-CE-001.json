@@ -1,6 +1,6 @@
 {
   "id": "LOC-CE-001",
-  "claim": "Debilidad de segunda motoneurona polirradicular asimétrica en piernas con anestesia en silla de montar o disfunción esfinteriana → cola de caballo.",
+  "claim": "Debilidad de las piernas de segunda motoneurona (a menudo asimétrica) con anestesia en silla de montar o disfunción esfinteriana → cola de caballo. Sin signos de primera motoneurona y con todas las modalidades afectadas.",
   "sources": [
     {
       "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.4",
@@ -15,7 +15,15 @@
       "page": "246",
       "quote": "Cauda equina syndrome is associated with sphincter and erectile dysfunction, sensory loss in lumbar or sacral dermatomes, and lower motor neuron signs",
       "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 (síndrome medular anterior)",
+      "type": "textbook",
+      "page": "292",
+      "quote": "Damage to the anterolateral pathways causes loss of pain and temperature sensation below the level of the lesion",
+      "url": null
     }
   ],
-  "verdict": "supported"
+  "verdict": "partial",
+  "notes": "0.13.0 (ALG-B-03, B-04, B-07): explica la hipotonía de las piernas (signo de segunda motoneurona, Tabla 6.4 p. 239). Todo signo piramidal (plantar extensor, espasticidad, clono, reflejos vivos asimétricos, Hoffmann) es un hallazgo incompatible, uno por hallazgo: la cola da signos de segunda motoneurona (p. 246). La pérdida termoalgésica con tacto conservado pesa −3: las raíces llevan todas las modalidades y esa disociación es de la vía anterolateral medular (p. 292). No se penaliza la vibración conservada: la silla de montar es de pinchazo y tacto, y la vibración del tobillo suele ser normal. Con un marcador central (nivel por encima de L2, disociación, signo piramidal) la hipo/arreflexia ya no suma a favor (puede ser shock medular, p. 286). Los pesos (−3, incompatible por hallazgo) son criterio de revisión, sin cifra en la fuente: por eso «partial»."
 }

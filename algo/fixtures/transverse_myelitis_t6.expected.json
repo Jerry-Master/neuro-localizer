@@ -148,34 +148,26 @@
       "vascular_territory": null,
       "lesion_pattern": "polyradicular",
       "lesion_type": "unspecified",
-      "score": 15.5,
+      "score": 17.5,
       "prior": 0.5,
       "score_breakdown": {
         "explained": 24,
-        "unexplained": 1,
+        "unexplained": 0,
         "hard": 0,
-        "incompatible": 0,
+        "incompatible": 2,
         "soft": 0,
-        "discriminators": -7.5
+        "discriminators": -4.5
       },
       "discriminators": [
         {
           "id": "DSC-THORACIC_LEVEL",
           "weight": -4,
-          "label": "nivel sensitivo por encima de L1 (médula, no cola de caballo)",
+          "label": "nivel sensitivo en L1 o por encima (médula, no cola de caballo)",
           "findings": [
             "/sensory/level/light_touch/L",
             "/sensory/level/light_touch/R",
             "/sensory/level/pain_temp/L",
             "/sensory/level/pain_temp/R"
-          ]
-        },
-        {
-          "id": "DSC-EXTENSOR_PLANTAR",
-          "weight": -3,
-          "label": "plantar extensor (signo de primera motoneurona: médula/cono, no cola)",
-          "findings": [
-            "/reflexes/plantar/L"
           ]
         },
         {
@@ -223,11 +215,10 @@
         "/gait/pattern",
         "/sphincters/bladder"
       ],
-      "unexplained": [
-        "/reflexes/plantar/R"
-      ],
+      "unexplained": [],
       "contradicting": [
-        "/reflexes/plantar/L"
+        "/reflexes/plantar/L",
+        "/reflexes/plantar/R"
       ],
       "reasoning_step_ids": [
         "S1",
@@ -402,9 +393,9 @@
         "lesion_side": "midline",
         "from": "L2",
         "to": "S5",
-        "discriminators": "DSC-THORACIC_LEVEL:-4,DSC-EXTENSOR_PLANTAR:-3,DSC-LEGS_SYMMETRIC:-0.5"
+        "discriminators": "DSC-THORACIC_LEVEL:-4,DSC-LEGS_SYMMETRIC:-0.5"
       },
-      "text": "Debilidad de segunda motoneurona polirradicular y asimétrica (predominio izquierdo) con silla de montar/esfínteres: cola de caballo (raíces L2–S5 bajo el cono). En contra: nivel sensitivo por encima de L1 (médula, no cola de caballo); plantar extensor (signo de primera motoneurona: médula/cono, no cola); afectación de piernas simétrica.",
+      "text": "Debilidad de las piernas de tipo segunda motoneurona (a menudo asimétrica, predominio izquierdo) con silla de montar/esfínteres: cola de caballo (raíces L2–S5 bajo el cono). En contra: nivel sensitivo en L1 o por encima (médula, no cola de caballo); afectación de piernas simétrica.",
       "supporting_findings": [
         "/sphincters/bladder",
         "/motor/groups/hip_flexion/L",
@@ -416,7 +407,6 @@
         "/sensory/level/light_touch/R",
         "/sensory/level/pain_temp/L",
         "/sensory/level/pain_temp/R",
-        "/reflexes/plantar/L",
         "/motor/groups/ankle_dorsiflexion/R",
         "/motor/groups/ankle_plantarflexion/R",
         "/motor/groups/hip_flexion/R",
@@ -433,11 +423,12 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-SC-001:26:0:0.95,LOC-CE-001:15.5:0.5:0"
+        "ranking": "LOC-SC-001:26:0:0.95,LOC-CE-001:17.5:0.5:0"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [
-        "/reflexes/plantar/L"
+        "/reflexes/plantar/L",
+        "/reflexes/plantar/R"
       ],
       "rule_ids": [
         "RNK-PARS-001",

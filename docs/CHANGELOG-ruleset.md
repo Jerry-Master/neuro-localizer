@@ -2,6 +2,22 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.13.0 — 2026-12-12
+Médula frente a cola de caballo, primera parte: los marcadores centrales mandan sobre la flacidez (ALG-B-03, B-04, B-05, B-07, ALG-F-09 a–c). Subida menor porque cambian disparadores (LOC-SC-005, LOC-PNP-002, DRV-RAD-008) y el significado clínico de LOC-CE-001.
+- **Nuevo predicado** `centralMarker`: nivel sensitivo por encima de L2, pérdida termoalgésica con tacto, vibración y posición no alteradas (`sttOnly`), cualquier signo piramidal, parálisis facial central o afasia. Con él, la hipotonía y la hipo/arreflexia pueden ser shock medular o cerebral (Blumenfeld 3e pp. 239, 286) y no cuentan como segunda motoneurona: `DSC-PATELLAR_REDUCED`, `DSC-LEG_AREFLEXIA` y `DSC-LMN_BILATERAL_NO_UMN` no se disparan, y tampoco el signo polirradicular.
+- **Cambiadas** (4):
+  - `LOC-CE-001` explica la hipotonía de las piernas (B-04). Cada signo piramidal es un hallazgo incompatible (antes solo el plantar extensor, −3) (B-07; p. 246). La pérdida termoalgésica con tacto conservado pesa −3 (B-03; p. 292). El texto ya no dice «asimétrica» siempre (`evidence/rules/LOC-CE-001.json`).
+  - `LOC-SC-005` dispara también sin nivel si el tacto, la vibración y la posición no están alterados y ambos brazos se exploraron sin debilidad: «Médula anterior torácica (altura no determinable)», tope 0,8, pide el nivel (B-03; pp. 245, 286, 292; `evidence/rules/LOC-SC-005.json`). Motor 0.7.1: el tramo «transverse» sin nivel usa la altura abierta T1–T12, como la hemimédula.
+  - `LOC-PNP-002` dispara también con debilidad simétrica de las piernas, reflejos normales y sin marcador central ni signo piramidal: aproximada, prior −0,5, tope 0,5; los reflejos conservados son contradicción blanda (F-09 c; Leonhard 2019). La pérdida termoalgésica con tacto conservado pesa −2 (`evidence/rules/LOC-PNP-002.json`).
+  - `DRV-RAD-008` (signo polirradicular): una pierna solo cuenta sin signos de primera motoneurona y, si se exploraron sus reflejos, con alguno disminuido; nunca con marcador central (B-07).
+- **Discriminadores**: `DSC-THORACIC_LEVEL` pasa de «por encima de L1» a «L1 o por encima» (primer segmento alterado; B-05, p. 332).
+- **F-09 b** comprobado sin cambios: ninguna regla cuenta la atrofia, las fasciculaciones o la palidez papilar *ausentes* en contra (test en `algo/test/spinal.test.ts`).
+- **Dorados nuevos** (3): `asa_infarct_day0_flaccid` (LOC-SC-005 0,80; antes multifocal «cola + nervios periféricos»), `cauda_equina_symmetric_central_disc` (LOC-CE-001 0,95: la cola sigue ganando con debilidad simétrica), `guillain_barre_early_reflexes_kept` (LOC-PNP-002 0,50 aproximada; antes multifocal «corteza frontal medial bilateral» 0,95).
+- **Dorados existentes**: ningún top-1 cambia. `brown_sequard_right_t8`: LOC-SC-001 0,02 → 0,06 (ya no le resta la «arreflexia» de un rotuliano 2+ frente a 4+). Cambian textos y citas en `cauda_equina`, `conus_medullaris`, `guillain_barre`, `transverse_myelitis_t6`.
+- **Lote 03**: 75 OK / 6 inciertos / 0 incorrectos, sin cambios.
+- **Banco**: la semilla de las perturbaciones es ahora por caso (`algo/test/bench.ts`), así que añadir un dorado ya no cambia las perturbaciones de los demás. `test/frame-null.test.ts` guarda su examen en `test/data/frame-left-mca-partial.json`. Con el banco nuevo y los mismos 43 casos de antes: ECE 0,082 → 0,080, Brier 0,099 → 0,096, precisión al responder 0,874 → 0,876. Con los 46 casos: el ruleset 0.12.0 daría ECE 0,112 (suspende el umbral de 0,10); el 0.13.0 da 0,077, con precisión 0,877.
+- **LOC-CE-001** con marcador central queda aproximada con tope 0,5: sin una regla medular que dispare, la cola llegaba a 0,95 por falta de rival. **LOC-PNP-002**: la silla de montar pesa −1,5 (patrón de raíces sacras o cono; Leonhard 2019, Box 1).
+
 ## 0.12.0 — 2026-12-08
 ALG-F-04: el caso de Bálint del lote 03 (C19) deja de ser «incierto». Subida menor porque se añade una regla (`docs/versioning.md`).
 - **Añadida** (1):
