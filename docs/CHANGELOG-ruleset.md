@@ -2,6 +2,32 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.14.0 — 2026-12-12
+Médula frente a cola de caballo, segunda parte: médula sin nivel, paraparesia parasagital y respeto sacro (ALG-B-07, ALG-F-08, ALG-F-10, ALG-B-06 en parte, ALG-F-16 en parte). Motor 0.8.0.
+- **Nuevas** (2):
+  - `LOC-SC-011`: paraparesia con signos de primera motoneurona en ambas piernas (o disfunción de esfínteres), brazos explorados normales y sin nivel → médula torácica, altura abierta T1–T12, tope 0,7; pide el nivel sensitivo. Si hay pérdida termoalgésica con tacto conservado no dispara: eso lo cubre LOC-SC-005. Fuente: Blumenfeld 3e pp. 245–246 (`evidence/rules/LOC-SC-011.json`).
+  - `LOC-CTX-012`: corteza frontal medial bilateral (ambos lóbulos paracentrales), prior −1. La liberación frontal apoya (+1,5); un nivel sensitivo, la pérdida termoalgésica con tacto conservado, la silla de montar o el tono anal reducido son incompatibles. Fuente: Blumenfeld pp. 245–246, 294, 68 (`evidence/rules/LOC-CTX-012.json`).
+- **Cambiadas** (4):
+  - `LOC-CTX-005`: la otra pierna claramente débil es contradicción fuerte; ya no se empareja consigo misma del otro lado como «multifocal».
+  - `LOC-CE-001` y `LOC-SC-003`: respeto sacro −2.
+  - `LOC-SC-006`: respeto sacro +0,5. Fuente: Blumenfeld p. 292.
+- **Discriminadores nuevos**:
+  - `DSC-SACRAL_SPARING`: S3–S5 explorados normales con déficit en las piernas o por debajo de un nivel.
+  - `DSC-BILAT_UMN_LEGS`.
+- **Motor 0.8.0** (ALG-B-06, primera mitad): con una hipótesis bilateral o de línea media, `nextExams` propone también el plantar y el tono de ambas piernas.
+- **Dorados nuevos** (5):
+  - `spastic_paraparesis_no_level`: LOC-SC-011, 0,70. Antes: ninguna regla medular.
+  - `parasagittal_meningioma`: LOC-CTX-012, 0,95. Antes: «corteza frontal medial» de un lado emparejada con la del otro.
+  - `asa_infarct_day7_spastic`: LOC-SC-005, 0,80. Es la pareja del dorado del día 0 y da la misma localización.
+  - `central_cord_sacral_sparing`: LOC-SC-006, 0,77. Sin el respeto sacro daba 0,63.
+  - `brown_sequard_incomplete_left_sphincters`: pasa de pendientes a dorado. LOC-SC-001, una sola lesión transversa.
+- **Dorados existentes**: ningún top-1 cambia. En `guillain_barre` y `guillain_barre_early_reflexes_kept` la segunda opción, LOC-CTX-005, pasa a tener contradicción fuerte. En `cauda_equina_symmetric_central_disc` la segunda opción pasa a ser LOC-SC-011, con confianza 0.
+- **Banco**: sobre los mismos 46 casos, ECE 0,077 → 0,072, Brier 0,100 → 0,098 y precisión al responder 0,877 sin cambios. Sobre las perturbaciones de los 5 dorados nuevos, el ruleset 0.13.0 daba ECE 0,278 y precisión 0,54; el 0.14.0 da 0,089 y 0,67. De los fallos que quedan:
+  - Si la perturbación quita la sensibilidad, el ASA del día 7 sale como «médula torácica»: sin la disociación no se puede saber que es anterior.
+  - Una hipoestesia C8 añadida como ruido lleva la paraparesia a la médula cervical.
+  - Si se borra casi todo el Brown-Séquard, gana la cola.
+- **Lote 03**: 75 OK / 6 inciertos / 0 incorrectos, sin cambios.
+
 ## 0.13.0 — 2026-12-12
 Médula frente a cola de caballo, primera parte: los marcadores centrales mandan sobre la flacidez (ALG-B-03, B-04, B-05, B-07, ALG-F-09 a–c). Subida menor porque cambian disparadores (LOC-SC-005, LOC-PNP-002, DRV-RAD-008) y el significado clínico de LOC-CE-001.
 - **Nuevo predicado** `centralMarker`: nivel sensitivo por encima de L2, pérdida termoalgésica con tacto, vibración y posición no alteradas (`sttOnly`), cualquier signo piramidal, parálisis facial central o afasia. Con él, la hipotonía y la hipo/arreflexia pueden ser shock medular o cerebral (Blumenfeld 3e pp. 239, 286) y no cuentan como segunda motoneurona: `DSC-PATELLAR_REDUCED`, `DSC-LEG_AREFLEXIA` y `DSC-LMN_BILATERAL_NO_UMN` no se disparan, y tampoco el signo polirradicular.

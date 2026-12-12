@@ -1,0 +1,22 @@
+{
+  "id": "LOC-SC-011",
+  "claim": "Paraparesia con signos de primera motoneurona en ambas piernas (o disfunción de esfínteres), brazos explorados normales y sin nivel sensitivo → médula torácica, altura no determinable (tope 0,7); alternativa: ambos lóbulos paracentrales.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3 (paraparesia)",
+      "type": "textbook",
+      "page": "245",
+      "quote": "LOCATIONS RULED IN: Bilateral leg areas of the primary motor cortex along the medial surface of the frontal lobes; lateral corticospinal tracts below T1 in the spinal cord",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3 (paraparesia, causas)",
+      "type": "textbook",
+      "page": "246",
+      "quote": "Bilateral medial frontal lesions: Parasagittal meningioma (see KCC 5.8), bilateral anterior cerebral artery infarcts (see Figure 10.5), cerebral palsy (bilateral periventricular leukomalacia).",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "0.14.0 (ALG-B-07): con brazos normales, la vía corticoespinal está afectada por debajo de T1 o en la cara medial de ambos lóbulos frontales (p. 245); las lesiones medulares son la causa frecuente y grave (p. 246). Sin nivel sensitivo no se fija la altura (T1–T12 abierto) y se pide. Con pérdida termoalgésica y tacto conservado dispara LOC-SC-005, no esta. El tope 0,7 y los pesos de discriminadores son criterio de revisión."
+}

@@ -508,6 +508,20 @@ const saddle = (ctx: Ctx): Res => {
   for (const mod of Object.keys(regs)) for (const r of ["S3", "S4", "S5"]) for (const s of ["L", "R"]) { const v = regs[mod]?.[r]?.[s]; if (v && v !== "normal") c.push(`/sensory/regions/${mod}/${r}/${s}`); }
   return c.length ? yes(c) : NO;
 };
+/** ALG-F-08 sacral sparing: S3–S5 examined normal (no saddle loss) while sensation below a level or in the legs is impaired.
+ * The sacral fibres run outermost in the spinothalamic tract, so an intramedullary lesion growing from the centre spares them
+ * (Blumenfeld 3e p. 292); a cauda or conus lesion takes the sacral dermatomes first. */
+const sacralSparing = (ctx: Ctx): Res => {
+  if (saddle(ctx).ok) return NO;
+  const regs = ctx.exam?.sensory?.regions ?? {};
+  const spared: string[] = [];
+  for (const mod of Object.keys(regs)) for (const r of ["S3", "S4", "S5"]) for (const s of ["L", "R"]) if (regs[mod]?.[r]?.[s] === "normal") spared.push(`/sensory/regions/${mod}/${r}/${s}`);
+  if (!spared.length) return NO;
+  const below: string[] = [];
+  const lv = level(ctx, { above: "S1" }); if (lv.ok) below.push(...lv.cites);
+  for (const mod of Object.keys(regs)) for (const r of ["T10", "T11", "T12", "L1", "L2", "L3", "L4", "L5", "S1"]) for (const s of ["L", "R"]) { const v = regs[mod]?.[r]?.[s]; if (v && v !== "normal") below.push(`/sensory/regions/${mod}/${r}/${s}`); }
+  return below.length ? yes([...spared, ...below]) : NO;
+};
 /** Sacral autonomic/reflex dysfunction: anal tone, voluntary contraction, bladder, bowel, anal/bulbocavernosus reflexes. */
 const sphincter = (ctx: Ctx): Res => {
   const c: string[] = [];
@@ -723,5 +737,5 @@ export const PREDICATES: Record<string, (ctx: Ctx, args: any) => Res> = {
   ataxia, midlineAtaxia, bodyPain: bodyPainFn, level, dissocStt, dissocDc, crossed, sameSideHemi, hemicord, myotome, dermatome,
   multiNerve, mainRootWeak, rootListedWeak, multiNerveThisRoot, mainRootSpared, rootReflexNormal, peroneal, deepPeroneal, territoryLoss,
   legNormal, weakIn, flaccid, mus, musBetter, dtrIs, sensIs, sensoryDeficit, legSymmetry, saddle, sphincter,
-  polyradicular, centralMarker, sttOnly, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
+  polyradicular, centralMarker, sttOnly, sacralSparing, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
 };

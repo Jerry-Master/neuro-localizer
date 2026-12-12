@@ -1,0 +1,15 @@
+{
+  "id": "brown_sequard_incomplete_left_sphincters",
+  "claim": "Mujer de 71 años, 10 meses de evolución: paraparesia de predominio izquierdo con espasticidad izquierda, ataxia talón-rodilla izquierda, algesia disminuida a la derecha desde T10, tacto, vibración y posición disminuidos en la pierna izquierda, urgencia con incontinencia y estreñimiento → una sola lesión medular torácica hacia T8–T10, de predominio izquierdo.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 (hemimédula: Brown-Séquard)",
+      "type": "textbook",
+      "page": "291",
+      "quote": "Interruption of the anterolateral systems, however, causes contralateral loss of pain and temperature sensation. This often begins slightly below the lesion because the anterolateral fibers ascend two to three segments as they cross in the ventral (anterior) commissure",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "ALG-F-16 (pasado de pendientes). Antes del motor 0.7.0: «cola de caballo + hemimédula izquierda T8–T9» con un resumen contradictorio. Ahora: LOC-SC-001 (médula transversa a nivel T10 o por encima) 0,95: la afectación bilateral y esfinteriana hace que la lesión transversa explique más que la hemimédula. Que el titular diga «predominio izquierdo» queda pendiente."
+}

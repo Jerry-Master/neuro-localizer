@@ -1,0 +1,542 @@
+{
+  "schema_version": "0.4.3",
+  "registry_version": "0.4.3-draft",
+  "exam_id": "ex-brown-sequard-incomplete-left-sphincters",
+  "engine": {
+    "version": "<engine>",
+    "ruleset_version": "<ruleset>"
+  },
+  "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Médula a nivel T10 o por encima, transversa"
+  },
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.UMN_PATTERN",
+      "body_side": "L",
+      "supporting_findings": [
+        "/motor/tone/lower_limb/L"
+      ],
+      "rule_id": "DRV-UMN-001"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.SENSORY_LEVEL",
+      "supporting_findings": [
+        "/sensory/level/pain_temp/R"
+      ],
+      "rule_id": "DRV-SEN-001"
+    },
+    {
+      "id": "D3",
+      "code": "SIGN.SPHINCTER_DYSFUNCTION",
+      "supporting_findings": [
+        "/sphincters/voluntary_anal_contraction"
+      ],
+      "rule_id": "DRV-SAC-002"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "spinal_cord",
+      "span": {
+        "from": "t8",
+        "to": "t9"
+      },
+      "side": "bilateral",
+      "structure": {
+        "atlas_id": "sc.t8.m.cord",
+        "label": "Médula a nivel T10 o por encima, transversa (con frecuencia T8–T10)",
+        "short_label": "Médula a nivel T10 o por encima, transversa"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "transverse",
+      "lesion_type": "unspecified",
+      "score": 29,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 30,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 1,
+        "discriminators": -0.5
+      },
+      "discriminators": [
+        {
+          "id": "DSC-LEGS_ASYMMETRIC",
+          "weight": -0.5,
+          "label": "afectación de piernas asimétrica (radicular)",
+          "findings": [
+            "/motor/groups/ankle_dorsiflexion/L",
+            "/motor/groups/ankle_dorsiflexion/R",
+            "/motor/groups/ankle_plantarflexion/L",
+            "/motor/groups/ankle_plantarflexion/R",
+            "/motor/groups/hip_flexion/L",
+            "/motor/groups/hip_flexion/R",
+            "/motor/groups/knee_extension/L",
+            "/motor/groups/knee_extension/R",
+            "/motor/groups/knee_flexion/L",
+            "/motor/groups/knee_flexion/R"
+          ]
+        }
+      ],
+      "confidence": 0.95,
+      "explains": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/tone/lower_limb/L",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/level/pain_temp/R",
+        "/sensory/regions/vibration/L4/L",
+        "/sensory/regions/vibration/L5/L",
+        "/sensory/regions/vibration/S1/L",
+        "/sensory/regions/proprioception/L4/L",
+        "/sensory/regions/proprioception/L5/L",
+        "/sensory/regions/proprioception/S1/L",
+        "/sensory/regions/light_touch/L4/L",
+        "/sensory/regions/light_touch/L5/L",
+        "/sensory/regions/light_touch/S1/L",
+        "/coordination/heel_shin/L",
+        "/gait/pattern",
+        "/sphincters/voluntary_anal_contraction",
+        "/sphincters/bladder",
+        "/sphincters/bowel"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S2",
+        "S5",
+        "S7"
+      ],
+      "rule_ids": [
+        "LOC-SC-001",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "root",
+      "sublevel": "cauda_equina",
+      "span": {
+        "from": "l2",
+        "to": "s5"
+      },
+      "side": "midline",
+      "structure": {
+        "atlas_id": "pns.m.cauda_equina",
+        "label": "Cola de caballo",
+        "short_label": "Cola de caballo"
+      },
+      "compatibility": "less",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.CAUDA_EQUINA",
+        "label": "Síndrome de cola de caballo"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "polyradicular",
+      "lesion_type": "unspecified",
+      "score": 23,
+      "prior": 0.5,
+      "score_breakdown": {
+        "explained": 28,
+        "unexplained": 1,
+        "hard": 0,
+        "incompatible": 1,
+        "soft": 0,
+        "discriminators": -3
+      },
+      "discriminators": [
+        {
+          "id": "DSC-THORACIC_LEVEL",
+          "weight": -4,
+          "label": "nivel sensitivo en L1 o por encima (médula, no cola de caballo)",
+          "findings": [
+            "/sensory/level/pain_temp/R"
+          ]
+        },
+        {
+          "id": "DSC-LEGS_ASYMMETRIC",
+          "weight": 1,
+          "label": "afectación de piernas asimétrica (radicular)",
+          "findings": [
+            "/motor/groups/ankle_dorsiflexion/L",
+            "/motor/groups/ankle_dorsiflexion/R",
+            "/motor/groups/ankle_plantarflexion/L",
+            "/motor/groups/ankle_plantarflexion/R",
+            "/motor/groups/hip_flexion/L",
+            "/motor/groups/hip_flexion/R",
+            "/motor/groups/knee_extension/L",
+            "/motor/groups/knee_extension/R",
+            "/motor/groups/knee_flexion/L",
+            "/motor/groups/knee_flexion/R"
+          ]
+        }
+      ],
+      "confidence": 0,
+      "explains": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/level/pain_temp/R",
+        "/sensory/regions/vibration/L4/L",
+        "/sensory/regions/vibration/L5/L",
+        "/sensory/regions/vibration/S1/L",
+        "/sensory/regions/proprioception/L4/L",
+        "/sensory/regions/proprioception/L5/L",
+        "/sensory/regions/proprioception/S1/L",
+        "/sensory/regions/light_touch/L4/L",
+        "/sensory/regions/light_touch/L5/L",
+        "/sensory/regions/light_touch/S1/L",
+        "/gait/pattern",
+        "/sphincters/voluntary_anal_contraction",
+        "/sphincters/bladder",
+        "/sphincters/bowel"
+      ],
+      "unexplained": [
+        "/coordination/heel_shin/L"
+      ],
+      "contradicting": [
+        "/motor/tone/lower_limb/L"
+      ],
+      "reasoning_step_ids": [
+        "S1",
+        "S6",
+        "S7"
+      ],
+      "rule_ids": [
+        "LOC-CE-001",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 30,
+        "n_head": 0,
+        "n_L": 16,
+        "n_R": 6,
+        "n_global": 8
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/tone/lower_limb/L",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/level/pain_temp/R",
+        "/sensory/regions/vibration/L4/L",
+        "/sensory/regions/vibration/L5/L",
+        "/sensory/regions/vibration/S1/L",
+        "/sensory/regions/proprioception/L4/L",
+        "/sensory/regions/proprioception/L5/L",
+        "/sensory/regions/proprioception/S1/L",
+        "/sensory/regions/light_touch/L4/L",
+        "/sensory/regions/light_touch/L5/L",
+        "/sensory/regions/light_touch/S1/L",
+        "/coordination/heel_shin/L",
+        "/gait/pattern",
+        "/sphincters/voluntary_anal_contraction",
+        "/sphincters/bladder",
+        "/sphincters/bowel"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.umn.001",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "n_strong": 1,
+        "n_support": 0
+      },
+      "text": "Debilidad del lado izquierdo con signos de primera motoneurona: compatible con afectación de la vía corticoespinal.",
+      "supporting_findings": [
+        "/motor/tone/lower_limb/L"
+      ],
+      "rule_ids": [
+        "DRV-UMN-001"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.sen.001",
+      "params": {
+        "level": "T10"
+      },
+      "text": "Nivel sensitivo en T10 (primer segmento alterado, con los inferiores también alterados).",
+      "supporting_findings": [
+        "/sensory/level/pain_temp/R"
+      ],
+      "rule_ids": [
+        "DRV-SEN-001"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "derive",
+      "template_id": "drv.sac.002",
+      "params": {},
+      "text": "Disfunción esfinteriana o reflejos sacros (anal/bulbocavernoso) abolidos.",
+      "supporting_findings": [
+        "/sphincters/voluntary_anal_contraction"
+      ],
+      "rule_ids": [
+        "DRV-SAC-002"
+      ],
+      "derived_sign_ids": [
+        "D3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "localize",
+      "template_id": "loc.sc.001",
+      "params": {
+        "level": "T10",
+        "n_strong": 1,
+        "n_support": 0,
+        "lesion_side": "bilateral",
+        "from": "T8",
+        "to": "T9",
+        "discriminators": "DSC-LEGS_ASYMMETRIC:-0.5"
+      },
+      "text": "Nivel sensitivo y paresia o signos de primera motoneurona en miembros inferiores: médula transversa T8–T9 (1–2 segmentos por encima del nivel termoalgésico). En contra: afectación de piernas asimétrica (radicular).",
+      "supporting_findings": [
+        "/sensory/level/pain_temp/R",
+        "/motor/tone/lower_limb/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/knee_flexion/R"
+      ],
+      "rule_ids": [
+        "LOC-SC-001"
+      ],
+      "supporting_steps": [
+        "S2"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "localize",
+      "template_id": "loc.ce.001",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "lesion_side": "midline",
+        "from": "L2",
+        "to": "S5",
+        "discriminators": "DSC-THORACIC_LEVEL:-4,DSC-LEGS_ASYMMETRIC:1"
+      },
+      "text": "Debilidad de las piernas de tipo segunda motoneurona (a menudo asimétrica, predominio izquierdo) con silla de montar/esfínteres: cola de caballo (raíces L2–S5 bajo el cono). A favor: afectación de piernas asimétrica (radicular). En contra: nivel sensitivo en L1 o por encima (médula, no cola de caballo).",
+      "supporting_findings": [
+        "/sphincters/voluntary_anal_contraction",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/sensory/level/pain_temp/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R"
+      ],
+      "rule_ids": [
+        "LOC-CE-001"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S7",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-SC-001:29:0:0.95,LOC-CE-001:23:0.5:0"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [
+        "/motor/tone/lower_limb/L"
+      ],
+      "rule_ids": [
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ],
+      "supporting_steps": [
+        "S5",
+        "S6"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.3-draft",
+    "case_id": "ex-brown-sequard-incomplete-left-sphincters",
+    "regions": [
+      {
+        "atlas_id": "sc.t8.m.cord",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Médula a nivel T10 o por encima, transversa (con frecuencia T8–T10)"
+      },
+      {
+        "atlas_id": "pns.m.cauda_equina",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Cola de caballo"
+      },
+      {
+        "atlas_id": "pns.cauda_equina.l.group",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Cola de caballo"
+      },
+      {
+        "atlas_id": "pns.cauda_equina.r.group",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Cola de caballo"
+      }
+    ],
+    "camera_hint": {
+      "focus": "sc.t8.m.cord",
+      "view": "posterior"
+    },
+    "layers_hint": [
+      "spinal_cord"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": [
+    {
+      "code": "SEGMENT_NOT_VERTEBRAL",
+      "text": "Segmento medular T8–T9 ≠ nivel vertebral: ≈ cuerpo vertebral T5–T7, ±1 nivel (variable entre individuos; no confundir con la apófisis espinosa)."
+    },
+    {
+      "code": "CONUS_CAUDA_IMAGING",
+      "text": "Silla de montar o alteración esfinteriana: la exploración no separa con fiabilidad cono, epicono y cola de caballo; requiere imagen urgente de la columna lumbar y el cono.",
+      "pointers": [
+        "/sphincters/voluntary_anal_contraction"
+      ]
+    }
+  ],
+  "unknown_mass": 0.05,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Médula a nivel T10 o por encima, transversa (con frecuencia T8–T10)",
+      "probability": 0.99
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "spinal_cord",
+        "label": "médula espinal",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "spinal_cord.bilateral",
+        "label": "médula espinal bilateral",
+        "probability": 0.99
+      },
+      {
+        "scope": "region",
+        "code": "spinal_cord.bilateral.T",
+        "label": "médula espinal torácica bilateral",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Médula a nivel T10 o por encima, transversa (con frecuencia T8–T10)",
+        "probability": 0.99
+      }
+    ]
+  }
+}

@@ -1,0 +1,626 @@
+{
+  "schema_version": "0.4.3",
+  "registry_version": "0.4.3-draft",
+  "exam_id": "ex-asa-infarct-day7-spastic",
+  "engine": {
+    "version": "<engine>",
+    "ruleset_version": "<ruleset>"
+  },
+  "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Médula anterior torácica"
+  },
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.UMN_PATTERN",
+      "body_side": "L",
+      "supporting_findings": [
+        "/reflexes/plantar/L",
+        "/motor/tone/lower_limb/L",
+        "/reflexes/clonus/ankle/L",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L"
+      ],
+      "rule_id": "DRV-UMN-001"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.UMN_PATTERN",
+      "body_side": "R",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/motor/tone/lower_limb/R",
+        "/reflexes/clonus/ankle/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R"
+      ],
+      "rule_id": "DRV-UMN-001"
+    },
+    {
+      "id": "D3",
+      "code": "SIGN.DISSOCIATED_SENSORY_LOSS",
+      "supporting_findings": [
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/overall/light_touch"
+      ],
+      "rule_id": "DRV-SEN-004"
+    },
+    {
+      "id": "D4",
+      "code": "SIGN.SPHINCTER_DYSFUNCTION",
+      "supporting_findings": [
+        "/sphincters/bladder",
+        "/sphincters/bowel"
+      ],
+      "rule_id": "DRV-SAC-002"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "spinal_cord",
+      "span": {
+        "from": "t1",
+        "to": "t12"
+      },
+      "side": "bilateral",
+      "structure": {
+        "atlas_id": "sc.t6.m.cord",
+        "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)",
+        "short_label": "Médula anterior torácica"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.ANTERIOR_CORD",
+        "label": "Síndrome medular anterior"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "anterior_cord",
+      "lesion_type": "unspecified",
+      "score": 25,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 24,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 1
+      },
+      "discriminators": [
+        {
+          "id": "DSC-DC_SPARED",
+          "weight": 1,
+          "label": "vibración y posición conservadas (cordones posteriores respetados)",
+          "findings": [
+            "/sensory/overall/proprioception",
+            "/sensory/overall/vibration"
+          ]
+        }
+      ],
+      "confidence": 0.8,
+      "explains": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/tone/lower_limb/R",
+        "/motor/tone/lower_limb/L",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/plantar/L",
+        "/reflexes/clonus/ankle/R",
+        "/reflexes/clonus/ankle/L",
+        "/sensory/overall/pain_temp",
+        "/gait/pattern",
+        "/sphincters/bladder",
+        "/sphincters/bowel"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S6",
+        "S8"
+      ],
+      "rule_ids": [
+        "LOC-SC-005",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "cortex",
+      "sublevel": "medial_frontal",
+      "side": "bilateral",
+      "structure": {
+        "atlas_id": "ctx.l.paracentral",
+        "label": "Corteza frontal medial bilateral (ambos lóbulos paracentrales)",
+        "short_label": "Corteza frontal medial bilateral"
+      },
+      "compatibility": "less",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.PARASAGITTAL",
+        "label": "Síndrome parasagital (paraparesia cortical)"
+      },
+      "vascular_territory": {
+        "atlas_id": "terr.aca.l.main",
+        "label": "ACA de ambos lados — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 19,
+      "prior": -1,
+      "score_breakdown": {
+        "explained": 22,
+        "unexplained": 1,
+        "hard": 0,
+        "incompatible": 1,
+        "soft": 0,
+        "discriminators": -1
+      },
+      "discriminators": [
+        {
+          "id": "DSC-SENSORY_ANY",
+          "weight": -1,
+          "label": "alteración sensitiva objetiva",
+          "findings": [
+            "/sensory/overall/pain_temp"
+          ]
+        }
+      ],
+      "confidence": 0,
+      "explains": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/tone/lower_limb/R",
+        "/motor/tone/lower_limb/L",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/plantar/L",
+        "/reflexes/clonus/ankle/R",
+        "/reflexes/clonus/ankle/L",
+        "/gait/pattern",
+        "/sphincters/bladder"
+      ],
+      "unexplained": [
+        "/sphincters/bowel"
+      ],
+      "contradicting": [
+        "/sensory/overall/pain_temp"
+      ],
+      "reasoning_step_ids": [
+        "S1",
+        "S7",
+        "S8"
+      ],
+      "rule_ids": [
+        "LOC-CTX-012",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 24,
+        "n_head": 0,
+        "n_L": 10,
+        "n_R": 10,
+        "n_global": 4
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/tone/lower_limb/R",
+        "/motor/tone/lower_limb/L",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/plantar/L",
+        "/reflexes/clonus/ankle/R",
+        "/reflexes/clonus/ankle/L",
+        "/sensory/overall/pain_temp",
+        "/gait/pattern",
+        "/sphincters/bladder",
+        "/sphincters/bowel"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.umn.001",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "n_strong": 3,
+        "n_support": 0
+      },
+      "text": "Debilidad del lado izquierdo con signos de primera motoneurona: compatible con afectación de la vía corticoespinal.",
+      "supporting_findings": [
+        "/reflexes/plantar/L",
+        "/motor/tone/lower_limb/L",
+        "/reflexes/clonus/ankle/L",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L"
+      ],
+      "rule_ids": [
+        "DRV-UMN-001"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.umn.001",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "n_strong": 3,
+        "n_support": 0
+      },
+      "text": "Debilidad del lado derecho con signos de primera motoneurona: compatible con afectación de la vía corticoespinal.",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/motor/tone/lower_limb/R",
+        "/reflexes/clonus/ankle/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R"
+      ],
+      "rule_ids": [
+        "DRV-UMN-001"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "derive",
+      "template_id": "drv.sen.004",
+      "params": {},
+      "text": "Hipoestesia termoalgésica con vibración y posición normales: disociación espinotalámica (el tacto conservado no la descarta).",
+      "supporting_findings": [
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/overall/light_touch"
+      ],
+      "rule_ids": [
+        "DRV-SEN-004"
+      ],
+      "derived_sign_ids": [
+        "D3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "derive",
+      "template_id": "drv.sac.002",
+      "params": {},
+      "text": "Disfunción esfinteriana o reflejos sacros (anal/bulbocavernoso) abolidos.",
+      "supporting_findings": [
+        "/sphincters/bladder",
+        "/sphincters/bowel"
+      ],
+      "rule_ids": [
+        "DRV-SAC-002"
+      ],
+      "derived_sign_ids": [
+        "D4"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "localize",
+      "template_id": "loc.sc.005",
+      "params": {
+        "lesion_side": "bilateral",
+        "from": "T1",
+        "to": "T12",
+        "discriminators": "DSC-DC_SPARED:1"
+      },
+      "text": "Paraparesia con nivel termoalgésico y vibración/posición conservadas: síndrome medular anterior T1–T12 (dos tercios anteriores: vía corticoespinal, espinotalámica y astas anteriores). A favor: vibración y posición conservadas (cordones posteriores respetados).",
+      "supporting_findings": [
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/elbow_flexion/L",
+        "/motor/groups/elbow_extension/L",
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception"
+      ],
+      "rule_ids": [
+        "LOC-SC-005"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S7",
+      "stage": "localize",
+      "template_id": "loc.ctx.012",
+      "params": {
+        "lesion_side": "bilateral",
+        "discriminators": "DSC-SENSORY_ANY:-1"
+      },
+      "text": "Paraparesia con signos de primera motoneurona en ambas piernas y brazos normales: además de la médula torácica, la corteza motora de las piernas en ambos lóbulos paracentrales (cara medial de los lóbulos frontales, territorio de ambas arterias cerebrales anteriores; p. ej. un meningioma parasagital). Apoyan la liberación frontal, la abulia y la incontinencia; un nivel sensitivo o una pérdida termoalgésica disociada la descartan. En contra: alteración sensitiva objetiva.",
+      "supporting_findings": [
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/elbow_flexion/L",
+        "/motor/groups/elbow_extension/L",
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/reflexes/plantar/L",
+        "/reflexes/clonus/ankle/L",
+        "/motor/tone/lower_limb/L",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/clonus/ankle/R",
+        "/motor/tone/lower_limb/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R",
+        "/sensory/overall/pain_temp"
+      ],
+      "rule_ids": [
+        "LOC-CTX-012"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S8",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-SC-005:25:0:0.8,LOC-CTX-012:19:-1:0"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [
+        "/sensory/overall/pain_temp"
+      ],
+      "rule_ids": [
+        "RNK-PARS-001",
+        "RNK-DISC-001"
+      ],
+      "supporting_steps": [
+        "S6",
+        "S7"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.3-draft",
+    "case_id": "ex-asa-infarct-day7-spastic",
+    "regions": [
+      {
+        "atlas_id": "sc.t6.l.lateral_corticospinal",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.8,
+        "hypothesis": "h1",
+        "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)"
+      },
+      {
+        "atlas_id": "sc.t6.r.lateral_corticospinal",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.8,
+        "hypothesis": "h1",
+        "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)"
+      },
+      {
+        "atlas_id": "sc.t6.l.lateral_spinothalamic",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.8,
+        "hypothesis": "h1",
+        "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)"
+      },
+      {
+        "atlas_id": "sc.t6.r.lateral_spinothalamic",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.8,
+        "hypothesis": "h1",
+        "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)"
+      },
+      {
+        "atlas_id": "sc.t6.l.ventral_horn",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.8,
+        "hypothesis": "h1",
+        "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)"
+      },
+      {
+        "atlas_id": "sc.t6.r.ventral_horn",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.8,
+        "hypothesis": "h1",
+        "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)"
+      },
+      {
+        "atlas_id": "ctx.l.paracentral",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Corteza frontal medial bilateral (ambos lóbulos paracentrales)"
+      },
+      {
+        "atlas_id": "ctx.r.paracentral",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Corteza frontal medial bilateral (ambos lóbulos paracentrales)"
+      },
+      {
+        "atlas_id": "terr.aca.l.main",
+        "role": "territory",
+        "hypothesis": "h2"
+      },
+      {
+        "atlas_id": "terr.aca.r.main",
+        "role": "territory",
+        "hypothesis": "h2"
+      }
+    ],
+    "camera_hint": {
+      "focus": "sc.t6.m.cord",
+      "view": "anterior"
+    },
+    "layers_hint": [
+      "spinal_cord"
+    ]
+  },
+  "suggested_exams": [
+    {
+      "pointer": "/sensory/level/pain_temp",
+      "reason": "Nivel sensitivo de dolor y temperatura en el tronco (pinchazo de abajo arriba): fija la altura de la lesión."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "SEGMENT_NOT_VERTEBRAL",
+      "text": "Segmento medular T1–T12 ≠ nivel vertebral: ≈ cuerpo vertebral C7–T9, ±1 nivel (variable entre individuos; no confundir con la apófisis espinosa)."
+    },
+    {
+      "code": "CONUS_CAUDA_IMAGING",
+      "text": "Silla de montar o alteración esfinteriana: la exploración no separa con fiabilidad cono, epicono y cola de caballo; requiere imagen urgente de la columna lumbar y el cono.",
+      "pointers": [
+        "/sphincters/bladder",
+        "/sphincters/bowel"
+      ]
+    }
+  ],
+  "unknown_mass": 0.2,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)",
+      "probability": 0.8
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "spinal_cord",
+        "label": "médula espinal",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "spinal_cord.bilateral",
+        "label": "médula espinal bilateral",
+        "probability": 0.99
+      },
+      {
+        "scope": "region",
+        "code": "spinal_cord.bilateral.T",
+        "label": "médula espinal torácica bilateral",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)",
+        "probability": 0.8
+      }
+    ]
+  }
+}

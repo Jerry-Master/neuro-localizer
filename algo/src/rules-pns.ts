@@ -62,7 +62,8 @@ export const PNS_RULES: LocRule[] = [
         ...["ankle_plantarflexion", "knee_flexion", "hip_extension"].map((g) => `/motor/groups/${g}/*`), "/sensory/regions/*/S1/*", "/gait/*"],
       contradicts: [],
       discriminators: [{ id: "DSC-LEGS_SYMMETRIC", weight: 1 }, { id: "DSC-EXTENSOR_PLANTAR", weight: 1 }, { id: "DSC-PATELLAR_KEPT_ACHILLES_LOST", weight: 0.5 }, { id: "DSC-SPHINCTER", weight: 0.5 },
-        { id: "DSC-LEGS_ASYMMETRIC", weight: -1.5 }, { id: "DSC-PATELLAR_REDUCED", weight: -1.5 }, { id: "DSC-POLYRADICULAR", weight: -1 }],
+        { id: "DSC-LEGS_ASYMMETRIC", weight: -1.5 }, { id: "DSC-PATELLAR_REDUCED", weight: -1.5 }, { id: "DSC-POLYRADICULAR", weight: -1 },
+        { id: "DSC-SACRAL_SPARING", weight: -2 }], // ALG-F-08: the conus holds the sacral segments themselves
       // registry 0.4.0: Onuf nucleus + sacral parasympathetic (S2–S4) when sphincter function is impaired.
       highlight: [{ atlas_id: "sc.conus", role: "lesion" }, ...["s2", "s3", "s4"].flatMap((lv) => ["l", "r"].flatMap((x) => [
         { atlas_id: `sc.${lv}.${x}.onuf`, role: "lesion" as const, when: fn("sphincter") }, { atlas_id: `sc.${lv}.${x}.sacral_parasympathetic`, role: "lesion" as const, when: fn("sphincter") }]))],
@@ -84,7 +85,9 @@ export const PNS_RULES: LocRule[] = [
       // ALG-B-03: roots carry every modality: pain/temperature loss with touch spared is a cord sign. (Vibration spared is
       // not: saddle loss is pinprick and touch, and ankle vibration is often normal in a cauda lesion.)
       discriminators: [{ id: "DSC-THORACIC_LEVEL", weight: -4 }, { id: "DSC-LEGS_ASYMMETRIC", weight: 1 }, { id: "DSC-PATELLAR_REDUCED", weight: 1 }, { id: "DSC-POLYRADICULAR", weight: 0.5 },
-        { id: "DSC-LEGS_SYMMETRIC", weight: -0.5 }, { id: "DSC-DISSOCIATED_SENSORY", weight: -3 }],
+        { id: "DSC-LEGS_SYMMETRIC", weight: -0.5 }, { id: "DSC-DISSOCIATED_SENSORY", weight: -3 },
+        // ALG-F-08: the sacral roots are the lowest and most central of the cauda; leg loss with S3–S5 spared is not a cauda pattern.
+        { id: "DSC-SACRAL_SPARING", weight: -2 }],
       highlight: [{ atlas_id: "pns.m.cauda_equina", role: "lesion" }, { atlas_id: "pns.cauda_equina.l.group", role: "lesion" }, { atlas_id: "pns.cauda_equina.r.group", role: "lesion" }, { atlas_id: "sc.conus", role: "spared",
         when: { not: fn("anyVal", { pointers: ["/reflexes/plantar/L/response", "/reflexes/plantar/R/response"], in: ["extensor"] }) } }],
       camera: { focus: "pns.m.cauda_equina", view: "posterior" },

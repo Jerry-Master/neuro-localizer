@@ -75,7 +75,7 @@ test("ALG-B-07: spastic paraparesis with bilateral Babinski is never the cauda e
 });
 
 test("ALG-B-07: a weak leg without reflex data is not «polyradicular LMN» when the other leg is spastic", () => {
-  const e = load("fixtures/pending/brown_sequard_incomplete_left_sphincters.exam.json");
+  const e = load("fixtures/brown_sequard_incomplete_left_sphincters.input.json");
   const d = deriveSigns(e);
   assert.ok(!d.signs.some((s) => s.code === "SIGN.POLYRADICULAR_LMN"));
   assert.ok(PREDICATES.centralMarker(d.base, {}).ok);
@@ -109,4 +109,42 @@ test("ALG-F-09 c: early Guillain-Barré with reflexes still present is proposed 
   assert.equal(h.rule_ids[0], "LOC-PNP-002");
   assert.ok(h.confidence <= 0.5);
   assert.ok(h.score_breakdown.soft >= 1, "kept reflexes count as soft, not hard");
+});
+
+// ---- 0.14.0: cord without a level, parasagittal, sacral sparing (ALG-B-07, F-08, F-10)
+const spasticNoLevel = () => load("fixtures/spastic_paraparesis_no_level.input.json");
+
+test("ALG-B-07: spastic paraparesis with normal arms and no level is thoracic cord, height open, capped at 0.7", () => {
+  const o: any = localize(spasticNoLevel(), { registry: REGISTRY });
+  assert.equal(o.hypotheses[0].rule_ids[0], "LOC-SC-011");
+  assert.ok(o.hypotheses[0].confidence <= 0.7);
+  assert.ok(o.hypotheses.every((h: any) => h.rule_ids[0] !== "LOC-CE-001" || h.confidence < 0.05));
+});
+
+test("ALG-F-10: frontal release flips the same paraparesis to both paracentral lobules; a sensory level flips it back", () => {
+  const e = spasticNoLevel();
+  e.reflexes.frontal_release = { grasp: { R: "present", L: "present" } };
+  assert.equal(localize(e, { registry: REGISTRY }).hypotheses[0].rule_ids[0], "LOC-CTX-012");
+  e.sensory = { overall: { pain_temp: "abnormal", light_touch: "abnormal", vibration: "normal", proprioception: "normal" }, level: { pain_temp: { R: "T8", L: "T8" } }, level_convention: "first_abnormal" };
+  const o: any = localize(e, { registry: REGISTRY });
+  assert.equal(o.hypotheses[0].level, "spinal_cord");
+  assert.ok(!o.hypotheses.some((h: any) => h.rule_ids[0] === "LOC-CTX-012" && h.confidence > 0.05));
+});
+
+test("ALG-F-10: one paracentral lobule no longer pairs with the other when both legs are weak", () => {
+  const e = spasticNoLevel();
+  e.reflexes.frontal_release = { grasp: { R: "present", L: "present" } };
+  const o: any = localize(e, { registry: REGISTRY });
+  assert.notEqual(o.status, "multifocal");
+});
+
+test("ALG-F-08: S3–S5 spared with leg loss counts against the cauda and the conus", () => {
+  const e = load("fixtures/cauda_equina.input.json");
+  e.sensory.regions ??= {};
+  e.sensory.regions.pain_temp = { ...(e.sensory.regions.pain_temp ?? {}), S3: { R: "normal", L: "normal" }, S4: { R: "normal", L: "normal" }, S5: { R: "normal", L: "normal" } };
+  e.sensory.regions.pain_temp.L5 = { R: "hypo", L: "hypo" };
+  delete e.sensory.patterns;
+  const o: any = localize(e, { registry: REGISTRY });
+  const ce = o.hypotheses.find((h: any) => h.rule_ids[0] === "LOC-CE-001");
+  assert.ok(ce?.discriminators.some((d: any) => d.id === "DSC-SACRAL_SPARING" && d.weight < 0));
 });

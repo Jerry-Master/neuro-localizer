@@ -99,7 +99,7 @@ test("findMultifocal: no combination when the best single lesion already explain
   assert.ok(findMultifocal([T, A, B], abn, 4, () => 1, w), "without the best single's coverage the old rule accepts it");
 });
 test("incomplete Brown-Séquard with sphincters is one cord lesion, and the summary agrees with the headline (ALG-B-09, B-10)", () => {
-  const o: any = localize(load("fixtures/pending/brown_sequard_incomplete_left_sphincters.exam.json"), { registry: REGISTRY });
+  const o: any = localize(load("fixtures/brown_sequard_incomplete_left_sphincters.input.json"), { registry: REGISTRY });
   assert.notEqual(o.status, "multifocal");
   assert.equal(o.hypotheses[0].level, "spinal_cord");
   if (o.summary.confident?.scope === "structure") assert.equal(o.summary.confident.label, o.hypotheses[0].structure.label);
