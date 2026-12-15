@@ -2,6 +2,16 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.12.1 — 2026-12-15
+Revisión del PR #27 (ALG-B-09/10/11, motor 0.7.0): la guarda «una lesión que lo explica todo gana a dos» ocultaba segundas lesiones reales. Subida de parche (`docs/versioning.md`): se añade una cláusula incompatible y se ajusta qué explica una regla y su tope, sin cambiar el top-1 de ningún caso dorado. Todo ⚑ pendiente de MedBot.
+- **Cambiadas** (5):
+  - `LOC-CTX-001`, `LOC-CTX-002`, `LOC-CTX-003`: un defecto campimétrico **no homónimo** (bitemporal, binasal, monocular, escotoma central, altitudinal, constricción) es hallazgo **incompatible** con la corteza: ya no lo «explica» (el quiasma y el nervio óptico no son corteza; la hemianopsia y la cuadrantanopsia homónimas sí). Fuente: `evidence/rules/LOC-VIS-002.json` (Blumenfeld, quiasma → bitemporal), con nota en las tres fichas.
+  - `LOC-SC-002`: con afectación esfinteriana (hemisección **incompleta**) también explica los esfínteres y la paresia leve contralateral de las piernas, y tope 0,80. Antes SC-001 (transversa) «explicaba más» y salía «médula transversa 0,95» sin lado. Sin cita específica ⚑.
+  - `LOC-BS-021` (AICA): sin otro hallazgo pontino lateral (hipoacusia VIII o marcha vestibular, V sensitivo ipsilateral, Horner, pérdida termoalgésica contralateral) la regla queda con tope **0,60** y «aproximada» (`low_confidence`). VII periférico + ataxia ipsilateral es compatible con AICA pero no basta para 0,95 (VP, ALG-B-14; antes: Bell + ataxia con exploración mínima → AICA 0,95). Con uno o más de esos hallazgos, sin cambios (el dorado `aica_right` sigue 0,95). ⚑ pendiente de MedBot.
+- **Motor** (sin versión de reglas): los `explains` de cobertura amplia (`/motor/**`, `/reflexes/**`, `/sensory/**`, `/coordination/**`, `/gait/**`) ya no cuentan como «explicado» para la guarda multifocal; la guarda se evalúa durante la búsqueda (un par sin hallazgos propios no oculta a uno que los tiene); una lesión única que solo gana por la guarda queda **en disputa** (`SINGLE_LESION_CONTESTED`, tope 0,60, `low_confidence`).
+- **Dorados**: top-1 sin cambios. `anterior_cord_t10` (SC-005 0,94 → 0,93; unknown_mass 0 → 0,01) y `transverse_myelitis_t6` (la segunda hipótesis, con confianza 0, pasa de CE-001 a SC-002 izquierda).
+- **Lote 03**: 75/6/0 sin cambios (las dos variantes).
+
 ## 0.12.0 — 2026-12-08
 ALG-F-04: el caso de Bálint del lote 03 (C19) deja de ser «incierto». Subida menor porque se añade una regla (`docs/versioning.md`).
 - **Añadida** (1):
