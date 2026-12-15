@@ -73,7 +73,12 @@ export function ladder(hs: LadderHyp[], l: Locale, nullWeight = 0) {
   // the chain of best steps from the top down (each step's best child)
   const chain: Step[] = [];
   let prefix = "";
+  // ALG-B-11: the «system + side» rung only when the leading hypothesis has a side; a bilateral or midline leader would
+  // otherwise drag in a near-zero «left side» rung from a minor competitor.
+  const lead = hs.filter((h) => sysOf(h.level)).reduce<LadderHyp | null>((a, h) => (!a || h.weight > a.weight ? h : a), null);
+  const sided = lead?.side === "L" || lead?.side === "R";
   for (const scope of ["system", "system_side", "level", "side", "region", "structure"] as const) {
+    if (scope === "system_side" && !sided) continue;
     // system_side is a side-branch (keys «sys@S»): it refines the system step but does not constrain the level prefix
     const opts = [...acc.entries()].filter(([k, s]) => s.scope === scope && (scope === "system_side" ? k.startsWith(prefix + "@") : k.startsWith(prefix)))
       .sort((a, b) => b[1].probability - a[1].probability);

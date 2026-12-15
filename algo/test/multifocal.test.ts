@@ -85,3 +85,37 @@ test("certainty ladder: chain probabilities never increase going down; confident
   assert.equal(fd.confident.scope, "system_side");
   assert.ok(fd.most_likely && /L5/.test(fd.most_likely.label));
 });
+
+// ALG-B-09 / B-10 / B-11 (engine 0.7.0)
+test("findMultifocal: no combination when the best single lesion already explains every finding (ALG-B-09)", () => {
+  const w = { explained: 1, unexplained: 1, hard: 3, incompatible: 1, soft: 0.5 };
+  // a pair whose members carry +4 of positive discriminators would out-key a single lesion that explains all four findings
+  const T = { idx: 0, key: 4, prior: 0, explains: ["/a", "/b", "/c", "/d"], hard: 0, soft: 0, incClauses: [], discs: [], site: "T" };
+  const A = { idx: 1, key: 4, prior: 0.5, explains: ["/a", "/b"], hard: 0, soft: 0, incClauses: [], discs: [{ weight: 2, findings: ["/a"] }], site: "A" };
+  const B = { idx: 2, key: 4, prior: 0, explains: ["/c", "/d"], hard: 0, soft: 0, incClauses: [], discs: [{ weight: 2, findings: ["/c"] }], site: "B" };
+  const abn = ["/a", "/b", "/c", "/d"];
+  assert.ok(scoreCombo([A, B], abn, () => 1, w).key > 4 + 0.5, "the pair would win on key alone");
+  assert.equal(findMultifocal([T, A, B], abn, 4, () => 1, w, T.explains), null);
+  assert.ok(findMultifocal([T, A, B], abn, 4, () => 1, w), "without the best single's coverage the old rule accepts it");
+});
+test("incomplete Brown-Séquard with sphincters is one cord lesion, and the summary agrees with the headline (ALG-B-09, B-10)", () => {
+  const o: any = localize(load("fixtures/pending/brown_sequard_incomplete_left_sphincters.exam.json"), { registry: REGISTRY });
+  assert.notEqual(o.status, "multifocal");
+  assert.equal(o.hypotheses[0].level, "spinal_cord");
+  if (o.summary.confident?.scope === "structure") assert.equal(o.summary.confident.label, o.hypotheses[0].structure.label);
+});
+test("a multifocal result never carries a single-lesion «confident» or «most likely» rung (ALG-B-10)", () => {
+  for (const id of Object.keys(MF)) {
+    const o: any = localize(load(`fixtures/multifocal/${id}.input.json`), { registry: REGISTRY });
+    assert.equal(o.summary.confident, null, id);
+    assert.equal(o.summary.most_likely, null, id);
+  }
+});
+test("ladder: no «system + side» rung when the leading hypothesis is bilateral or midline (ALG-B-11)", () => {
+  for (const n of CASES) {
+    const o = run(n);
+    const lead = o.hypotheses[0];
+    if (o.status === "multifocal" || !lead || (lead.side !== "bilateral" && lead.side !== "midline")) continue;
+    assert.ok(!o.summary.ladder.some((x: any) => x.scope === "system_side"), `${n} ${JSON.stringify(o.summary.ladder)}`);
+  }
+});

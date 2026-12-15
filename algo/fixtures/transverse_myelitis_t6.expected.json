@@ -127,75 +127,37 @@
     {
       "id": "h2",
       "rank": 2,
-      "level": "root",
-      "sublevel": "cauda_equina",
+      "level": "spinal_cord",
       "span": {
-        "from": "l2",
-        "to": "s5"
+        "from": "t4",
+        "to": "t5"
       },
-      "side": "midline",
+      "side": "L",
       "structure": {
-        "atlas_id": "pns.m.cauda_equina",
-        "label": "Cola de caballo",
-        "short_label": "Cola de caballo"
+        "atlas_id": "sc.t4.l.hemicord",
+        "label": "Hemimédula izquierda T4–T5",
+        "short_label": "Hemimédula izquierda T4–T5"
       },
       "compatibility": "less",
       "specificity": "specific",
       "syndrome": {
-        "code": "SYN.CAUDA_EQUINA",
-        "label": "Síndrome de cola de caballo"
+        "code": "SYN.BROWN_SEQUARD",
+        "label": "Síndrome de Brown-Séquard (hemisección medular)"
       },
       "vascular_territory": null,
-      "lesion_pattern": "polyradicular",
+      "lesion_pattern": "hemisection",
       "lesion_type": "unspecified",
-      "score": 15.5,
-      "prior": 0.5,
+      "score": 19.5,
+      "prior": 0,
       "score_breakdown": {
-        "explained": 24,
-        "unexplained": 1,
+        "explained": 23,
+        "unexplained": 3,
         "hard": 0,
         "incompatible": 0,
-        "soft": 0,
-        "discriminators": -7.5
+        "soft": 1,
+        "discriminators": 0
       },
-      "discriminators": [
-        {
-          "id": "DSC-THORACIC_LEVEL",
-          "weight": -4,
-          "label": "nivel sensitivo por encima de L1 (médula, no cola de caballo)",
-          "findings": [
-            "/sensory/level/light_touch/L",
-            "/sensory/level/light_touch/R",
-            "/sensory/level/pain_temp/L",
-            "/sensory/level/pain_temp/R"
-          ]
-        },
-        {
-          "id": "DSC-EXTENSOR_PLANTAR",
-          "weight": -3,
-          "label": "plantar extensor (signo de primera motoneurona: médula/cono, no cola)",
-          "findings": [
-            "/reflexes/plantar/L"
-          ]
-        },
-        {
-          "id": "DSC-LEGS_SYMMETRIC",
-          "weight": -0.5,
-          "label": "afectación de piernas simétrica",
-          "findings": [
-            "/motor/groups/ankle_dorsiflexion/L",
-            "/motor/groups/ankle_dorsiflexion/R",
-            "/motor/groups/ankle_plantarflexion/L",
-            "/motor/groups/ankle_plantarflexion/R",
-            "/motor/groups/hip_flexion/L",
-            "/motor/groups/hip_flexion/R",
-            "/motor/groups/knee_extension/L",
-            "/motor/groups/knee_extension/R",
-            "/motor/groups/knee_flexion/L",
-            "/motor/groups/knee_flexion/R"
-          ]
-        }
-      ],
+      "discriminators": [],
       "confidence": 0,
       "explains": [
         "/motor/groups/hip_flexion/R",
@@ -208,10 +170,9 @@
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/ankle_plantarflexion/R",
         "/motor/groups/ankle_plantarflexion/L",
-        "/reflexes/deep_tendon/patellar/R",
         "/reflexes/deep_tendon/patellar/L",
-        "/reflexes/deep_tendon/achilles/R",
         "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/L",
         "/sensory/overall/pain_temp",
         "/sensory/overall/light_touch",
         "/sensory/overall/vibration",
@@ -224,20 +185,20 @@
         "/sphincters/bladder"
       ],
       "unexplained": [
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R",
         "/reflexes/plantar/R"
       ],
-      "contradicting": [
-        "/reflexes/plantar/L"
-      ],
+      "contradicting": [],
       "reasoning_step_ids": [
         "S1",
+        "S2",
         "S7",
         "S8"
       ],
       "rule_ids": [
-        "LOC-CE-001",
-        "RNK-PARS-001",
-        "RNK-DISC-001"
+        "LOC-SC-002",
+        "RNK-PARS-001"
       ]
     }
   ],
@@ -395,53 +356,40 @@
     {
       "id": "S7",
       "stage": "localize",
-      "template_id": "loc.ce.001",
+      "template_id": "loc.sc.002",
       "params": {
         "side": "L",
         "opposite_side": "R",
-        "lesion_side": "midline",
-        "from": "L2",
-        "to": "S5",
-        "discriminators": "DSC-THORACIC_LEVEL:-4,DSC-EXTENSOR_PLANTAR:-3,DSC-LEGS_SYMMETRIC:-0.5"
+        "n_strong": 1,
+        "n_support": 0,
+        "level": "T6",
+        "lesion_side": "L",
+        "from": "T4",
+        "to": "T5"
       },
-      "text": "Debilidad de segunda motoneurona polirradicular y asimétrica (predominio izquierdo) con silla de montar/esfínteres: cola de caballo (raíces L2–S5 bajo el cono). En contra: nivel sensitivo por encima de L1 (médula, no cola de caballo); plantar extensor (signo de primera motoneurona: médula/cono, no cola); afectación de piernas simétrica.",
+      "text": "Signos de primera motoneurona y cordones posteriores del lado izquierdo con vía espinotalámica del lado derecho: hemisección medular izquierda; segmento T4–T5 = intersección de niveles (±1).",
       "supporting_findings": [
-        "/sphincters/bladder",
-        "/motor/groups/hip_flexion/L",
-        "/motor/groups/knee_extension/L",
-        "/motor/groups/knee_flexion/L",
-        "/motor/groups/ankle_dorsiflexion/L",
-        "/motor/groups/ankle_plantarflexion/L",
-        "/sensory/level/light_touch/L",
-        "/sensory/level/light_touch/R",
-        "/sensory/level/pain_temp/L",
-        "/sensory/level/pain_temp/R",
         "/reflexes/plantar/L",
-        "/motor/groups/ankle_dorsiflexion/R",
-        "/motor/groups/ankle_plantarflexion/R",
-        "/motor/groups/hip_flexion/R",
-        "/motor/groups/knee_extension/R",
-        "/motor/groups/knee_flexion/R"
+        "/sensory/level/pain_temp/R"
       ],
       "rule_ids": [
-        "LOC-CE-001"
+        "LOC-SC-002"
       ],
-      "supporting_steps": []
+      "supporting_steps": [
+        "S2"
+      ]
     },
     {
       "id": "S8",
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-SC-001:26:0:0.95,LOC-CE-001:15.5:0.5:0"
+        "ranking": "LOC-SC-001:26:0:0.95,LOC-SC-002:19.5:0:0"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
-      "supporting_findings": [
-        "/reflexes/plantar/L"
-      ],
+      "supporting_findings": [],
       "rule_ids": [
-        "RNK-PARS-001",
-        "RNK-DISC-001"
+        "RNK-PARS-001"
       ],
       "supporting_steps": [
         "S6",
@@ -461,30 +409,16 @@
         "confidence": 0.95,
         "hypothesis": "h1",
         "label": "Médula a nivel T6 o por encima, transversa (con frecuencia T4–T6)"
-      },
+      }
+    ],
+    "spans": [
       {
-        "atlas_id": "pns.m.cauda_equina",
+        "atlas_id": "sc.l.hemicord",
+        "from": "t4",
+        "to": "t5",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0,
-        "hypothesis": "h2",
-        "label": "Cola de caballo"
-      },
-      {
-        "atlas_id": "pns.cauda_equina.l.group",
-        "role": "candidate",
-        "lesion_type": "unspecified",
-        "confidence": 0,
-        "hypothesis": "h2",
-        "label": "Cola de caballo"
-      },
-      {
-        "atlas_id": "pns.cauda_equina.r.group",
-        "role": "candidate",
-        "lesion_type": "unspecified",
-        "confidence": 0,
-        "hypothesis": "h2",
-        "label": "Cola de caballo"
+        "hypothesis": "h2"
       }
     ],
     "camera_hint": {
@@ -524,12 +458,6 @@
         "code": "cns",
         "label": "sistema nervioso central",
         "probability": 0.99
-      },
-      {
-        "scope": "system_side",
-        "code": "cns.L",
-        "label": "sistema nervioso central, lado izquierdo",
-        "probability": 0
       },
       {
         "scope": "level",

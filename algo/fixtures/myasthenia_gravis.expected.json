@@ -328,12 +328,6 @@
         "probability": 0.99
       },
       {
-        "scope": "system_side",
-        "code": "pns.L",
-        "label": "sistema nervioso periférico, lado izquierdo",
-        "probability": 0
-      },
-      {
         "scope": "level",
         "code": "nmj",
         "label": "unión neuromuscular",

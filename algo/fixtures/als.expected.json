@@ -657,12 +657,6 @@
         "probability": 0.99
       },
       {
-        "scope": "system_side",
-        "code": "cns.L",
-        "label": "sistema nervioso central, lado izquierdo",
-        "probability": 0
-      },
-      {
         "scope": "level",
         "code": "spinal_cord",
         "label": "médula espinal",

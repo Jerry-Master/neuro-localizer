@@ -10,5 +10,6 @@
       "url": null
     }
   ],
-  "verdict": "supported"
+  "verdict": "supported",
+  "notes": "0.12.1 (ALG-B-14, VP): sin otro hallazgo pontino lateral (hipoacusia VIII / marcha vestibular, V sensitivo ipsilateral, Horner, pérdida termoalgésica contralateral) la regla queda con tope 0,60 y «aproximada» (low_confidence): VII periférico + ataxia ipsilateral es compatible con AICA pero no basta para 0,95. ⚑ pendiente de MedBot."
 }
