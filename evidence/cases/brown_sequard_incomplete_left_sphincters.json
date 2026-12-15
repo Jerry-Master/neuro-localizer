@@ -11,5 +11,5 @@
     }
   ],
   "verdict": "partial",
-  "notes": "ALG-F-16 (pasado de pendientes). Antes del motor 0.7.0: «cola de caballo + hemimédula izquierda T8–T9» con un resumen contradictorio. Ahora: LOC-SC-001 (médula transversa a nivel T10 o por encima) 0,95: la afectación bilateral y esfinteriana hace que la lesión transversa explique más que la hemimédula. Que el titular diga «predominio izquierdo» queda pendiente."
+  "notes": "ALG-F-16 (pasado de pendientes). Antes del motor 0.7.0: «cola de caballo + hemimédula izquierda T8–T9» con un resumen contradictorio. En 0.14.0: LOC-SC-001 (médula transversa a nivel T10 o por encima) 0,95, porque la afectación bilateral y esfinteriana hacía que la lesión transversa explicara más que la hemimédula. Ahora (tras incorporar 0.12.1, revisión del PR #27): LOC-SC-002 «Hemimédula izquierda T8–T9» 0,79, una sola lesión, con la transversa SC-001 0,21 como segunda."
 }

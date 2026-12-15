@@ -18,5 +18,5 @@
     }
   ],
   "verdict": "supported",
-  "notes": "ALG-B-03. Antes de 0.13.0: multifocal «cola de caballo + raíces y nervios periféricos». Ahora: LOC-SC-005 0,80 (tope sin nivel)."
+  "notes": "ALG-B-03. Antes de 0.13.0: multifocal «cola de caballo + raíces y nervios periféricos». En 0.13.0: LOC-SC-005 0,80 (tope sin nivel). Ahora (N15, 0.13.1): LOC-SC-005 0,70, porque sin nivel y sin regiones sensitivas la confianza baja."
 }

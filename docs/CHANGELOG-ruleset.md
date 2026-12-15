@@ -14,6 +14,7 @@ Correcciones de la revisión del PR #29 (NeuroAlgo `pr-29-neuroalgo.md` B1, I1�
 - **Dorados**: ningún top-1 cambia. `spastic_paraparesis_no_level` solo cambia el texto de SC-011; `parasagittal_meningioma` conserva LOC-CTX-012 0,95 (prensión + abulia) y SC-011 pasa a 0 por incompatibilidad con la abulia; en `cauda_equina_symmetric_central_disc` SC-011 deja de aparecer.
 - **Pruebas**: `algo/test/pr29-blockers.test.ts` (9 tests; 7 fallaban en 0.14.0, ver `/workspace/reviews/fix-blockers-pr29.md`).
 - **Lote 03**: 75 OK / 6 inciertos / 0 incorrectos, sin cambios.
+- **Documentación alineada con el motor actual** (la entrada 0.14.0 de abajo describe el estado de entonces): `brown_sequard_incomplete_left_sphincters` da hoy LOC-SC-002 «Hemimédula izquierda T8–T9» 0,79, con la transversa SC-001 0,21 como segunda (cambio de 0.12.1, incorporado al rebasar sobre #27), no LOC-SC-001; `asa_infarct_day7_spastic` da hoy LOC-SC-005 0,70, igual que el ASA del día 0 (N15, 0.13.1), no 0,80.
 - **Pendiente de MedBot**: todos los topes y pesos (CTX-012 0,6; SC-011 0,3; CE-001 −0,5) son criterio de revisión. No aplicado: MedBot I-1 (SC-011/CTX-012 no se disparan con `SIGN.DISSOCIATED_POSTERIOR_COLUMN`), I-3 (contracción voluntaria y esfínter fecal blandos en CTX-012), I-9 (prior de CTX-012).
 
 ## 0.14.0 — 2026-12-12
