@@ -59,7 +59,7 @@ test("findMultifocal: the gain requirement is applied while searching, so a gain
   assert.ok(MF_MIN_GAIN >= 1);
 });
 test("I1/B-09: incomplete Brown-Séquard with sphincters keeps its side: left hemicord first, capped 0.80, never transverse 0.95", () => {
-  const o: any = localize(load("fixtures/pending/brown_sequard_incomplete_left_sphincters.exam.json"), { registry: REGISTRY });
+  const o: any = localize(load("fixtures/brown_sequard_incomplete_left_sphincters.input.json"), { registry: REGISTRY });
   assert.notEqual(o.status, "multifocal");
   assert.equal(o.hypotheses[0].rule_ids[0], "LOC-SC-002");
   assert.equal(o.hypotheses[0].side, "L");
