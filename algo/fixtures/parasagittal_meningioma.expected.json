@@ -149,9 +149,9 @@
       "prior": 0,
       "score_breakdown": {
         "explained": 22,
-        "unexplained": 1,
+        "unexplained": 0,
         "hard": 0,
-        "incompatible": 0,
+        "incompatible": 1,
         "soft": 0,
         "discriminators": 0
       },
@@ -208,10 +208,9 @@
         "/gait/pattern",
         "/sphincters/bladder"
       ],
-      "unexplained": [
-        "/mental_status/executive/abulia"
-      ],
+      "unexplained": [],
       "contradicting": [
+        "/mental_status/executive/abulia",
         "/reflexes/frontal_release/grasp/L",
         "/reflexes/frontal_release/grasp/R"
       ],
@@ -381,7 +380,7 @@
         "to": "T12",
         "discriminators": "DSC-BILAT_UMN_LEGS:1,DSC-FRONTAL_RELEASE:-1"
       },
-      "text": "Paraparesia con signos de primera motoneurona en ambas piernas o disfunción de esfínteres, brazos normales y sin nivel sensitivo: médula torácica (vías corticoespinales laterales por debajo de T1), altura no determinable; el nivel sensitivo la fija. A favor: signos de primera motoneurona en ambas piernas. En contra: reflejos de liberación frontal (prensión, palmomentoniano…).",
+      "text": "Paraparesia con signos de primera motoneurona en ambas piernas, brazos normales, sin nivel sensitivo y sin hallazgos supraespinales: médula torácica (vías corticoespinales laterales por debajo de T1), altura no determinable; el nivel sensitivo la fija. A favor: signos de primera motoneurona en ambas piernas. En contra: reflejos de liberación frontal (prensión, palmomentoniano…).",
       "supporting_findings": [
         "/motor/groups/hip_flexion/L",
         "/motor/groups/knee_extension/L",
@@ -432,6 +431,7 @@
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [
+        "/mental_status/executive/abulia",
         "/reflexes/frontal_release/grasp/L",
         "/reflexes/frontal_release/grasp/R"
       ],

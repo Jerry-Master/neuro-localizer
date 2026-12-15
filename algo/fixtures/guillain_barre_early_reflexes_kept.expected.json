@@ -108,7 +108,7 @@
       "lesion_pattern": "polyradicular",
       "lesion_type": "unspecified",
       "score": 27.5,
-      "prior": -0.5,
+      "prior": -1.5,
       "score_breakdown": {
         "explained": 28,
         "unexplained": 0,
@@ -478,7 +478,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-PNP-002:27.5:-0.5:0.5,LOC-CTX-005:-3:0:0"
+        "ranking": "LOC-PNP-002:27.5:-1.5:0.5,LOC-CTX-005:-3:0:0"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [

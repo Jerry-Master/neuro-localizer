@@ -144,6 +144,9 @@ test("ALG-F-08: S3–S5 spared with leg loss counts against the cauda and the co
   e.sensory.regions.pain_temp = { ...(e.sensory.regions.pain_temp ?? {}), S3: { R: "normal", L: "normal" }, S4: { R: "normal", L: "normal" }, S5: { R: "normal", L: "normal" } };
   e.sensory.regions.pain_temp.L5 = { R: "hypo", L: "hypo" };
   delete e.sensory.patterns;
+  // 0.14.1: the fixture's reduced anal tone / voluntary contraction is NOT sparing (MedBot B-1 (a)); examine the whole perineum (tone, contraction, anal and bulbocavernosus reflexes) as normal here.
+  e.sphincters = { anal_tone: "normal", voluntary_anal_contraction: "normal", bladder: "retention", bowel: "normal" };
+  e.reflexes.superficial = { anal: { L: "normal", R: "normal" }, bulbocavernosus: { L: "normal", R: "normal" } };
   const o: any = localize(e, { registry: REGISTRY });
   const ce = o.hypotheses.find((h: any) => h.rule_ids[0] === "LOC-CE-001");
   assert.ok(ce?.discriminators.some((d: any) => d.id === "DSC-SACRAL_SPARING" && d.weight < 0));

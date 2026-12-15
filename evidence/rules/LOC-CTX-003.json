@@ -11,5 +11,5 @@
     }
   ],
   "verdict": "partial",
-  "notes": "Respaldado para afasia fluente (Wernicke) y no fluente (Broca, división superior); la regla no distingue el tipo."
+  "notes": "Respaldado para afasia fluente (Wernicke) y no fluente (Broca, división superior); la regla no distingue el tipo. 0.12.1 (revisión PR #27): un defecto campimétrico no homónimo es hallazgo incompatible con esta regla (ver LOC-CTX-001 y LOC-VIS-002); la hemianopsia y la cuadrantanopsia homónimas siguen explicadas. ⚑ pendiente de MedBot."
 }

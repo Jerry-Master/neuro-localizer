@@ -508,18 +508,25 @@ const saddle = (ctx: Ctx): Res => {
   for (const mod of Object.keys(regs)) for (const r of ["S3", "S4", "S5"]) for (const s of ["L", "R"]) { const v = regs[mod]?.[r]?.[s]; if (v && v !== "normal") c.push(`/sensory/regions/${mod}/${r}/${s}`); }
   return c.length ? yes(c) : NO;
 };
-/** ALG-F-08 sacral sparing: S3–S5 examined normal (no saddle loss) while sensation below a level or in the legs is impaired.
- * The sacral fibres run outermost in the spinothalamic tract, so an intramedullary lesion growing from the centre spares them
- * (Blumenfeld 3e p. 292); a cauda or conus lesion takes the sacral dermatomes first. */
+/** ALG-F-08 sacral sparing (0.14.1): S3–S5 examined normal on BOTH sides (≥ 2 of the 3 segments, one modality) with the sacral
+ * reflex arc intact (anal tone, voluntary anal contraction, anal/bulbocavernosus reflexes: ASIA/ISNCSCI «sacral sparing» is not
+ * only sensory; MedBot PR #29 B-1) while sensation below a level or in the legs is impaired. A single normal S3 box, or a normal
+ * perineum in a patient with reduced anal tone, is not sparing. The sacral fibres run outermost in the spinothalamic tract, so a
+ * lesion growing from the centre spares them (Blumenfeld 3e p. 292); a cauda or conus lesion takes the sacral dermatomes first. */
 const sacralSparing = (ctx: Ctx): Res => {
   if (saddle(ctx).ok) return NO;
+  for (const p of ["/sphincters/anal_tone", "/sphincters/voluntary_anal_contraction"]) if (["reduced", "absent"].includes(String(get(ctx.exam, p)))) return NO;
+  for (const r of ["anal", "bulbocavernosus"]) for (const s of ["L", "R"]) if (["reduced", "absent"].includes(String(get(ctx.exam, "/reflexes/superficial/" + r + "/" + s)))) return NO;
   const regs = ctx.exam?.sensory?.regions ?? {};
-  const spared: string[] = [];
-  for (const mod of Object.keys(regs)) for (const r of ["S3", "S4", "S5"]) for (const s of ["L", "R"]) if (regs[mod]?.[r]?.[s] === "normal") spared.push(`/sensory/regions/${mod}/${r}/${s}`);
+  let spared: string[] = [];
+  for (const mod of Object.keys(regs)) {
+    const segs = ["S3", "S4", "S5"].filter((r) => ["L", "R"].every((s) => regs[mod]?.[r]?.[s] === "normal"));
+    if (segs.length >= 2 && segs.length * 2 > spared.length) spared = segs.flatMap((r) => ["L", "R"].map((s) => "/sensory/regions/" + mod + "/" + r + "/" + s));
+  }
   if (!spared.length) return NO;
   const below: string[] = [];
   const lv = level(ctx, { above: "S1" }); if (lv.ok) below.push(...lv.cites);
-  for (const mod of Object.keys(regs)) for (const r of ["T10", "T11", "T12", "L1", "L2", "L3", "L4", "L5", "S1"]) for (const s of ["L", "R"]) { const v = regs[mod]?.[r]?.[s]; if (v && v !== "normal") below.push(`/sensory/regions/${mod}/${r}/${s}`); }
+  for (const mod of Object.keys(regs)) for (const r of ["T10", "T11", "T12", "L1", "L2", "L3", "L4", "L5", "S1"]) for (const s of ["L", "R"]) { const v = regs[mod]?.[r]?.[s]; if (v && v !== "normal") below.push("/sensory/regions/" + mod + "/" + r + "/" + s); }
   return below.length ? yes([...spared, ...below]) : NO;
 };
 /** Sacral autonomic/reflex dysfunction: anal tone, voluntary contraction, bladder, bowel, anal/bulbocavernosus reflexes. */
@@ -531,22 +538,55 @@ const sphincter = (ctx: Ctx): Res => {
   for (const r of ["anal", "bulbocavernosus"]) for (const s of ["L", "R"]) if (["reduced", "absent"].includes(String(get(ctx.exam, `/reflexes/superficial/${r}/${s}`)))) c.push(`/reflexes/superficial/${r}/${s}`);
   return c.length ? yes(c) : NO;
 };
-/** Pain/temperature loss with touch AND vibration/position spared (none of them abnormal; touch examined): the spinothalamic
- * tract alone, an intrinsic cord sign. Roots carry every modality (saddle loss is pain + touch), and a large-fibre neuropathy
- * or root lesion may spare vibration, so DRV-SEN-004 (touch may be impaired) is not enough here. */
+/** Where the abnormal sensory findings sit (D-0.13.1). False = a pattern a cord lesion does not give: saddle, stocking / stocking-glove
+ * pattern, nerve territories, only root dermatomes at or below L5 (L5–S5), or one side only (this is the bilateral anterior cord).
+ * True = cord-compatible or UNKNOWN (only `overall` was recorded: there is no distribution to judge). */
+const cordDistribution = (ctx: Ctx): boolean => {
+  if (saddle(ctx).ok || get(ctx.exam, "/sensory/patterns/stocking") || get(ctx.exam, "/sensory/patterns/stocking_glove")) return false;
+  const regs = ctx.exam?.sensory?.regions ?? {};
+  const hit: { id: string; side: string }[] = [];
+  for (const mod of Object.keys(regs)) for (const id of Object.keys(regs[mod] ?? {})) for (const s of ["L", "R"]) { const v = regs[mod][id]?.[s]; if (v && v !== "normal") hit.push({ id, side: s }); }
+  if (!hit.length) return true;
+  if (hit.some((h) => h.id.startsWith("n."))) return false;
+  if (hit.every((h) => segIndex(h.id) >= segIndex("L5"))) return false;
+  return new Set(hit.map((h) => h.side)).size > 1;
+};
+/** Pain/temperature loss with touch, vibration AND position EXAMINED and normal (an unexamined modality is not «spared»), and a
+ * cord-compatible distribution (`cordDistribution`): the spinothalamic tract alone, an intrinsic cord sign. Roots carry every
+ * modality (saddle loss is pinprick + touch) and a large-fibre neuropathy or root lesion may spare vibration, so DRV-SEN-004
+ * (touch may be impaired) is not enough here. */
 const sttOnly = (ctx: Ctx): Res => {
   const o = (m: string) => get(ctx.exam, `/sensory/overall/${m}`);
-  if (o("pain_temp") !== "abnormal" || o("light_touch") !== "normal" || DC.some((m) => o(m) === "abnormal")) return NO;
-  return yes(["/sensory/overall/pain_temp", "/sensory/overall/light_touch", ...DC.map((m) => `/sensory/overall/${m}`).filter((p) => get(ctx.exam, p) !== undefined)]);
+  if (o("pain_temp") !== "abnormal" || o("light_touch") !== "normal" || DC.some((m) => o(m) !== "normal")) return NO;
+  if (!cordDistribution(ctx)) return NO;
+  return yes(["/sensory/overall/pain_temp", "/sensory/overall/light_touch", ...DC.map((m) => `/sensory/overall/${m}`)]);
 };
 /** ALG-F-09 (a): a finding that only a central lesion produces — sensory level above L2 (a cauda equina «level» is L2 or
- * lower; Blumenfeld 3e p. 332), dissociated sensory loss, any pyramidal sign, central facial palsy or aphasia. With one of
+ * lower; Blumenfeld 3e p. 332), dissociated sensory loss, any pyramidal sign, central facial palsy or aphasia (pyramidal = solid sign, see pyramidalSolid). With one of
  * these, flaccidity, hyporeflexia and absent sacral reflexes may be the acute phase of a central lesion (spinal or cerebral
  * shock; Blumenfeld 3e pp. 239, 286) and must not be read as lower motor neuron evidence. */
+/** A pyramidal finding solid enough to veto a lower motor neuron lesion (D-0.13.1; MedBot PR #28 I-1): per side ≥1 strong sign
+ * (extensor plantar, spasticity, sustained clonus) or ≥2 supporting signs (Hoffmann, Chaddock/Oppenheim/Gordon, DTR ≥3+ asymmetric
+ * or 4+). Same rule as DRV-UMN-001 without the weakness requirement; a lone brisk reflex or lone Hoffmann (inter-observer
+ * variability, Litvan 1996) does not count. `anyPyramidal` stays for the rules that want any sign. */
+const pyramidalSolid = (ctx: Ctx): Res => {
+  const c: string[] = [];
+  for (const s of ["L", "R"] as Side[]) {
+    const o = opp(s); const strong: string[] = [], support: string[] = [];
+    if (plantar(ctx, s) === "extensor") strong.push(`/reflexes/plantar/${s}`);
+    for (const l of ["upper_limb", "lower_limb"]) if (get(ctx.exam, `/motor/tone/${l}/${s}`) === "spastic") strong.push(`/motor/tone/${l}/${s}`);
+    for (const k of ["ankle", "patellar"]) if ((get(ctx.exam, `/reflexes/clonus/${k}/${s}`) as any)?.state === "sustained") strong.push(`/reflexes/clonus/${k}/${s}`);
+    if (get(ctx.exam, `/reflexes/pyramidal_signs/hoffmann/${s}`) === "present") support.push(`/reflexes/pyramidal_signs/hoffmann/${s}`);
+    for (const alt of ["chaddock", "oppenheim", "gordon"]) if (get(ctx.exam, `/reflexes/pyramidal_signs/${alt}/${s}`) === "present") support.push(`/reflexes/pyramidal_signs/${alt}/${s}`);
+    for (const r of Object.keys(DTR)) { const v = dtrRank(get(ctx.exam, `/reflexes/deep_tendon/${r}/${s}`)), w = dtrRank(get(ctx.exam, `/reflexes/deep_tendon/${r}/${o}`)); if (v >= 3 && ((w >= 0 && v - w >= 1) || v >= 4)) support.push(`/reflexes/deep_tendon/${r}/${s}`); }
+    if (strong.length || support.length >= 2) c.push(...strong, ...support);
+  }
+  return c.length ? yes(c) : NO;
+};
 const centralMarker = (ctx: Ctx): Res => {
   // posterior-column-only loss is left out: a large-fibre neuropathy gives it too.
   const c: string[] = [];
-  for (const r of [level(ctx, { above: "L2" }), sttOnly(ctx), anyPyramidal(ctx), aphasia(ctx)]) if (r.ok) c.push(...r.cites);
+  for (const r of [level(ctx, { above: "L2" }), sttOnly(ctx), pyramidalSolid(ctx), aphasia(ctx)]) if (r.ok) c.push(...r.cites);
   for (const s of ["L", "R"] as Side[]) if (get(ctx.exam, `/cranial_nerves/VII/lower_face/${s}`) === "weak" && get(ctx.exam, `/cranial_nerves/VII/forehead/${s}`) === "normal")
     c.push(`/cranial_nerves/VII/lower_face/${s}`, `/cranial_nerves/VII/forehead/${s}`);
   return c.length ? yes(c) : NO;
@@ -708,6 +748,17 @@ const distalSensoryBilateral = (ctx: Ctx): Res => {
   const L = sensIs(ctx, { regions: DISTAL_LEG_SENS, is: "abnormal", side: "L" }), R = sensIs(ctx, { regions: DISTAL_LEG_SENS, is: "abnormal", side: "R" });
   return L.ok && R.ok ? yes([...L.cites, ...R.cites]) : NO;
 };
+const LEG_PROX = ["hip_flexion", "hip_extension", "hip_abduction", "knee_extension", "knee_flexion"];
+/** Both legs weak in a PROXIMAL group (hip/knee). `distal`: also in a distal group (ankle/toe): «proximal and distal» (D-0.13.1). */
+const legWeakProx = (ctx: Ctx, a: any): Res => {
+  const c: string[] = [];
+  for (const s of ["L", "R"] as Side[]) {
+    const p = weakList(ctx, LEG_PROX, s, a?.definite ?? false), d = a?.distal ? weakList(ctx, LEG_DISTAL, s, a?.definite ?? false) : [];
+    if (!p.length || (a?.distal && !d.length)) return NO;
+    c.push(...p.map((g) => P(g, s)), ...d.map((g) => P(g, s)));
+  }
+  return yes(c);
+};
 /** Rigidity (lead-pipe or cogwheel) on side S. */
 const rigidity = (ctx: Ctx, a: any): Res => {
   const s = side(ctx, a?.side);
@@ -737,5 +788,5 @@ export const PREDICATES: Record<string, (ctx: Ctx, args: any) => Res> = {
   ataxia, midlineAtaxia, bodyPain: bodyPainFn, level, dissocStt, dissocDc, crossed, sameSideHemi, hemicord, myotome, dermatome,
   multiNerve, mainRootWeak, rootListedWeak, multiNerveThisRoot, mainRootSpared, rootReflexNormal, peroneal, deepPeroneal, territoryLoss,
   legNormal, weakIn, flaccid, mus, musBetter, dtrIs, sensIs, sensoryDeficit, legSymmetry, saddle, sphincter,
-  polyradicular, centralMarker, sttOnly, sacralSparing, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
+  polyradicular, centralMarker, sttOnly, sacralSparing, pyramidalSolid, legWeakProx, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
 };

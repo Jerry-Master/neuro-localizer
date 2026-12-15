@@ -2,6 +2,20 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.14.1 — 2026-12-15
+Correcciones de la revisión del PR #29 (NeuroAlgo `pr-29-neuroalgo.md` B1, I1–I3; MedBot `pr-29-medbot.md` B-1, I-2, I-5, I-8). Motor 0.8.0 sin cambios. Sin cambios de contrato.
+- **Cambiadas** (6):
+  - `LOC-CTX-012`: tope 0,6 y aproximada; sube a 0,95 solo con ≥ 2 signos frontales independientes (liberación frontal y un hallazgo ejecutivo/mental, p. ej. abulia). Antes un reflejo de prensión aislado daba «corteza frontal medial bilateral» 0,95 y la médula 0,03. Explica también la sensibilidad (`/sensory/regions/**`, `/sensory/overall/**`): una sola lesión parasagital con hipoestesia de piernas ya no se parte en «médula + corteza».
+  - `LOC-SC-011`: exige signos de primera motoneurona en ambas piernas (un signo esfinteriano solo ya no basta: una cola de caballo flácida con S3–S5 normales salía «médula torácica 0,70»). Los hallazgos supraespinales (habla, nervios craneales, estado mental, dismetría de brazos) son incompatibles y la limitan a 0,3 aproximada.
+  - `LOC-CTX-005`: «la otra pierna claramente débil» pasa de ≤ 4/5 a ≤ 3/5 (`weakIn maxBase: 3`); un 4/5 contralateral ya no descarta la corteza ACA.
+  - `LOC-CE-001`: respeto sacro −2 → −0,5 (la forma incompleta conserva S3–S5).
+  - `LOC-SC-003` y `LOC-SC-006`: sin cambio de peso; cambia lo que cuenta como respeto sacro (predicado).
+- **Predicado `sacralSparing`**: exige S3–S5 normales en ambos lados (≥ 2 segmentos de una misma modalidad); una sola casilla S3 no cuenta. No cuenta si el tono anal o la contracción anal voluntaria están reducidos/abolidos, ni si el reflejo anal o bulbocavernoso lo están (la definición ASIA no es solo sensitiva).
+- **Dorados**: ningún top-1 cambia. `spastic_paraparesis_no_level` solo cambia el texto de SC-011; `parasagittal_meningioma` conserva LOC-CTX-012 0,95 (prensión + abulia) y SC-011 pasa a 0 por incompatibilidad con la abulia; en `cauda_equina_symmetric_central_disc` SC-011 deja de aparecer.
+- **Pruebas**: `algo/test/pr29-blockers.test.ts` (9 tests; 7 fallaban en 0.14.0, ver `/workspace/reviews/fix-blockers-pr29.md`).
+- **Lote 03**: 75 OK / 6 inciertos / 0 incorrectos, sin cambios.
+- **Pendiente de MedBot**: todos los topes y pesos (CTX-012 0,6; SC-011 0,3; CE-001 −0,5) son criterio de revisión. No aplicado: MedBot I-1 (SC-011/CTX-012 no se disparan con `SIGN.DISSOCIATED_POSTERIOR_COLUMN`), I-3 (contracción voluntaria y esfínter fecal blandos en CTX-012), I-9 (prior de CTX-012).
+
 ## 0.14.0 — 2026-12-12
 Médula frente a cola de caballo, segunda parte: médula sin nivel, paraparesia parasagital y respeto sacro (ALG-B-07, ALG-F-08, ALG-F-10, ALG-B-06 en parte, ALG-F-16 en parte). Motor 0.8.0.
 - **Nuevas** (2):
@@ -28,6 +42,16 @@ Médula frente a cola de caballo, segunda parte: médula sin nivel, paraparesia 
   - Si se borra casi todo el Brown-Séquard, gana la cola.
 - **Lote 03**: 75 OK / 6 inciertos / 0 incorrectos, sin cambios.
 
+## 0.13.1 — 2026-12-15
+Correcciones de la revisión de la PR #28 (NeuroAlgo + MedBot; `docs/decisions.md` D-0.13.1). Subida de parche: ningún top-1 de los dorados cambia (los disparadores se estrechan, no se amplían).
+- **`sttOnly`** (pérdida termoalgésica con tacto, vibración y posición conservados): ahora exige las tres modalidades **exploradas y normales** (antes «sin explorar» pasaba como «conservada») y una distribución compatible con la médula (`cordDistribution`): no silla de montar, no patrón en calcetín, no territorios nerviosos, no solo dermatomas L5–S5 (patrón de raíces), no un solo lado. Sin regiones (solo `overall`) la distribución es desconocida y se acepta, como antes.
+- **`LOC-SC-005` sin nivel** (altura abierta): además de `sttOnly`, exige debilidad proximal (cadera/rodilla) en ambas piernas (`legWeakProx`). Una cola de caballo incompleta con pinchazo alterado y tacto normal en silla de montar ya no sale como «médula anterior torácica 0,80» (antes: cola 0,95 → 0,03). El título pasa a «Médula anterior torácica, altura no determinable» (el titular ya no pierde la salvedad).
+- **`pyramidalSolid`** (≥1 signo fuerte —plantar extensor, espasticidad, clono sostenido— o ≥2 de apoyo por lado) sustituye a `anyPyramidal` en `centralMarker` y en el `incompatible` de `LOC-CE-001`: un reflejo bicipital 3+ aislado o un Hoffmann aislado ya no baja la cola de caballo de 0,95 a 0,50. `anyPyramidal` se conserva para el resto de reglas.
+- **`LOC-PNP-002` con reflejos conservados**: exige debilidad proximal **y** distal en ambas piernas (`legWeakProx` con `distal`) y prior −1,5 (antes −0,5; MedBot I-2, juicio de revisión). `M04_miopatia_proximal`: **0,66 → 0,95** (el 0,66 de 0.13.0 era un efecto no declarado; el CHANGELOG decía «sin cambios»); un pie caído bilateral con reflejos normales deja de recibir la hipótesis de polirradiculoneuropatía.
+- **Aviso `SPINAL_SHOCK_POSSIBLE`**: el texto ya no dice «con nivel sensitivo» (se dispara también sin nivel). Mismo código; cambia el texto en `i18n.ts` y `ui/src/result/present.ts`.
+- **Lote 03**: 75 OK / 6 inciertos / 0 incorrectos, sin cambios. Dorados: solo cambian el título/aviso de `asa_infarct_day0_flaccid` y el prior interno de `guillain_barre_early_reflexes_kept` (top-1 y confianza iguales).
+- **Límite conocido**: con solo `overall` (sin regiones) y piernas débiles proximales, pinchazo alterado y el resto conservado, la distribución es desconocida y `LOC-SC-005` sigue dando 0,80; pedir regiones/nivel es la sugerencia ya existente.
+
 ## 0.13.0 — 2026-12-12
 Médula frente a cola de caballo, primera parte: los marcadores centrales mandan sobre la flacidez (ALG-B-03, B-04, B-05, B-07, ALG-F-09 a–c). Subida menor porque cambian disparadores (LOC-SC-005, LOC-PNP-002, DRV-RAD-008) y el significado clínico de LOC-CE-001.
 - **Nuevo predicado** `centralMarker`: nivel sensitivo por encima de L2, pérdida termoalgésica con tacto, vibración y posición no alteradas (`sttOnly`), cualquier signo piramidal, parálisis facial central o afasia. Con él, la hipotonía y la hipo/arreflexia pueden ser shock medular o cerebral (Blumenfeld 3e pp. 239, 286) y no cuentan como segunda motoneurona: `DSC-PATELLAR_REDUCED`, `DSC-LEG_AREFLEXIA` y `DSC-LMN_BILATERAL_NO_UMN` no se disparan, y tampoco el signo polirradicular.
@@ -43,6 +67,16 @@ Médula frente a cola de caballo, primera parte: los marcadores centrales mandan
 - **Lote 03**: 75 OK / 6 inciertos / 0 incorrectos, sin cambios.
 - **Banco**: la semilla de las perturbaciones es ahora por caso (`algo/test/bench.ts`), así que añadir un dorado ya no cambia las perturbaciones de los demás. `test/frame-null.test.ts` guarda su examen en `test/data/frame-left-mca-partial.json`. Con el banco nuevo y los mismos 43 casos de antes: ECE 0,082 → 0,080, Brier 0,099 → 0,096, precisión al responder 0,874 → 0,876. Con los 46 casos: el ruleset 0.12.0 daría ECE 0,112 (suspende el umbral de 0,10); el 0.13.0 da 0,077, con precisión 0,877.
 - **LOC-CE-001** con marcador central queda aproximada con tope 0,5: sin una regla medular que dispare, la cola llegaba a 0,95 por falta de rival. **LOC-PNP-002**: la silla de montar pesa −1,5. Es un patrón de raíces sacras o cono (hipoestesia S2–S5, Blumenfeld p. 332). El Box 1 de Leonhard 2019 no la menciona: lo que cita como motivo de duda es la disfunción vesical o intestinal al inicio y un nivel sensitivo neto. El peso es criterio de revisión.
+
+## 0.12.1 — 2026-12-15
+Revisión del PR #27 (ALG-B-09/10/11, motor 0.7.0): la guarda «una lesión que lo explica todo gana a dos» ocultaba segundas lesiones reales. Subida de parche (`docs/versioning.md`): se añade una cláusula incompatible y se ajusta qué explica una regla y su tope, sin cambiar el top-1 de ningún caso dorado. Todo ⚑ pendiente de MedBot.
+- **Cambiadas** (5):
+  - `LOC-CTX-001`, `LOC-CTX-002`, `LOC-CTX-003`: un defecto campimétrico **no homónimo** (bitemporal, binasal, monocular, escotoma central, altitudinal, constricción) es hallazgo **incompatible** con la corteza: ya no lo «explica» (el quiasma y el nervio óptico no son corteza; la hemianopsia y la cuadrantanopsia homónimas sí). Fuente: `evidence/rules/LOC-VIS-002.json` (Blumenfeld, quiasma → bitemporal), con nota en las tres fichas.
+  - `LOC-SC-002`: con afectación esfinteriana (hemisección **incompleta**) también explica los esfínteres y la paresia leve contralateral de las piernas, y tope 0,80. Antes SC-001 (transversa) «explicaba más» y salía «médula transversa 0,95» sin lado. Sin cita específica ⚑.
+  - `LOC-BS-021` (AICA): sin otro hallazgo pontino lateral (hipoacusia VIII o marcha vestibular, V sensitivo ipsilateral, Horner, pérdida termoalgésica contralateral) la regla queda con tope **0,60** y «aproximada» (`low_confidence`). VII periférico + ataxia ipsilateral es compatible con AICA pero no basta para 0,95 (VP, ALG-B-14; antes: Bell + ataxia con exploración mínima → AICA 0,95). Con uno o más de esos hallazgos, sin cambios (el dorado `aica_right` sigue 0,95). ⚑ pendiente de MedBot.
+- **Motor** (sin versión de reglas): los `explains` de cobertura amplia (`/motor/**`, `/reflexes/**`, `/sensory/**`, `/coordination/**`, `/gait/**`) ya no cuentan como «explicado» para la guarda multifocal; la guarda se evalúa durante la búsqueda (un par sin hallazgos propios no oculta a uno que los tiene); una lesión única que solo gana por la guarda queda **en disputa** (`SINGLE_LESION_CONTESTED`, tope 0,60, `low_confidence`).
+- **Dorados**: top-1 sin cambios. `anterior_cord_t10` (SC-005 0,94 → 0,93; unknown_mass 0 → 0,01) y `transverse_myelitis_t6` (la segunda hipótesis, con confianza 0, pasa de CE-001 a SC-002 izquierda).
+- **Lote 03**: 75/6/0 sin cambios (las dos variantes).
 
 ## 0.12.0 — 2026-12-08
 ALG-F-04: el caso de Bálint del lote 03 (C19) deja de ser «incierto». Subida menor porque se añade una regla (`docs/versioning.md`).
