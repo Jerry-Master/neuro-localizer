@@ -95,5 +95,8 @@ export const PNS_RULES: LocRule[] = [
       suggest: [{ pointer: "/sphincters/anal_tone", es: "Tono anal y residuo posmiccional: urgencia quirúrgica si alterados.", en: "Anal tone and post-void residual: surgical emergency if abnormal." }] },
     // 0.13.0 (ALG-B-03): a central marker the cauda cannot produce (thoracic level, pain/temperature loss with touch spared, pyramidal
     // sign) leaves at most an approximate cauda: without a cord rule that fires, it would otherwise reach 0.95 for lack of a rival.
-    [{ when: fn("centralMarker"), set: { cap: 0.5, approximate: true } }]),
+    [{ when: fn("centralMarker"), set: { cap: 0.5, approximate: true } },
+     // D-0.13.1 (N15): pain/temperature loss with touch normal (vibration/position may be unexamined) is not the typical root pattern: at most
+     // an approximate cauda 0.6. Saddle loss is excluded (an incomplete cauda with pinprick-only saddle loss stays the cauda).
+     { when: fn("dissocPT"), set: { cap: 0.6, approximate: true } }]),
 ];

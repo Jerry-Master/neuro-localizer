@@ -561,6 +561,20 @@ const sttOnly = (ctx: Ctx): Res => {
   if (!cordDistribution(ctx)) return NO;
   return yes(["/sensory/overall/pain_temp", "/sensory/overall/light_touch", ...DC.map((m) => `/sensory/overall/${m}`)]);
 };
+/** No sensory regions recorded (`sensory.regions` absent or empty): the distribution is unknown (D-0.13.1). */
+const noSensoryRegions = (ctx: Ctx): Res => {
+  const regs = ctx.exam?.sensory?.regions ?? {};
+  const any = Object.values(regs).some((byReg: any) => Object.values(byReg ?? {}).some((v: any) => v && Object.keys(v).length));
+  return any ? NO : yes([]);
+};
+/** D-0.13.1 (N15): pain/temperature abnormal with touch normal and no saddle pattern. Unlike `sttOnly` it does not need vibration/position
+ * to be examined nor a cord distribution: it is NOT a central marker (so SC-005 does not fire), but a cauda equina that relies on
+ * «roots carry every modality» cannot be confident when the loss is dissociated like this (MedBot fix-verify). */
+const dissocPT = (ctx: Ctx): Res => {
+  const o = (m: string) => get(ctx.exam, `/sensory/overall/${m}`);
+  if (o("pain_temp") !== "abnormal" || o("light_touch") !== "normal" || saddle(ctx).ok) return NO;
+  return yes(["/sensory/overall/pain_temp", "/sensory/overall/light_touch"]);
+};
 /** ALG-F-09 (a): a finding that only a central lesion produces — sensory level above L2 (a cauda equina «level» is L2 or
  * lower; Blumenfeld 3e p. 332), dissociated sensory loss, any pyramidal sign, central facial palsy or aphasia (pyramidal = solid sign, see pyramidalSolid). With one of
  * these, flaccidity, hyporeflexia and absent sacral reflexes may be the acute phase of a central lesion (spinal or cerebral
@@ -788,5 +802,5 @@ export const PREDICATES: Record<string, (ctx: Ctx, args: any) => Res> = {
   ataxia, midlineAtaxia, bodyPain: bodyPainFn, level, dissocStt, dissocDc, crossed, sameSideHemi, hemicord, myotome, dermatome,
   multiNerve, mainRootWeak, rootListedWeak, multiNerveThisRoot, mainRootSpared, rootReflexNormal, peroneal, deepPeroneal, territoryLoss,
   legNormal, weakIn, flaccid, mus, musBetter, dtrIs, sensIs, sensoryDeficit, legSymmetry, saddle, sphincter,
-  polyradicular, centralMarker, sttOnly, sacralSparing, pyramidalSolid, legWeakProx, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
+  polyradicular, centralMarker, sttOnly, sacralSparing, dissocPT, cordDistribution: (ctx: Ctx): Res => cordDistribution(ctx) ? yes([]) : NO, noSensoryRegions, pyramidalSolid, legWeakProx, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
 };

@@ -42,9 +42,13 @@ test("B1: the same exam without the saddle pattern but with sacral-only regions 
 
 test("B1: «unexamined» vibration/position does not count as preserved (pinprick-only, touch normal, weak legs)", () => {
   const e = asa(); e.sensory = { overall: { pain_temp: "abnormal", light_touch: "normal" } };
-  assert.equal(hyp(run(e), "LOC-SC-005"), undefined);
+  // round 2 (MedBot after N15): SC-005 may return as a RIVAL when vibration/position are unexamined, but never as a confident
+  // localization: at most 0.6, low_confidence, and not named alone (the headline is the cauda/cord tie).
+  const chk = (o: any) => { const sc = hyp(o, "LOC-SC-005"); assert.ok(!sc || sc.confidence <= 0.6, "SC-005 " + sc?.confidence);
+    assert.notEqual(o.status, "localized"); assert.notEqual(o.headline.label, "Médula anterior torácica, altura no determinable"); };
+  chk(run(e));
   const e2 = asa(); e2.sensory = { overall: { pain_temp: "abnormal", light_touch: "normal", vibration: "normal" } };
-  assert.equal(hyp(run(e2), "LOC-SC-005"), undefined, "position unexamined");
+  chk(run(e2)); // position unexamined
 });
 
 test("B1: stocking pinprick loss with distal weakness (small-fibre neuropathy) is not the anterior cord", () => {
