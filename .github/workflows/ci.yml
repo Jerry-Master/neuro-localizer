@@ -6,8 +6,8 @@ name: CI (tests + e2e, no deploy)
 #   algo-tests (matrix) → engine tests (algo) in 3 balanced shards: families | battery | rest (atlas-coverage + others);
 #                         .github/scripts/algo-test-shards.sh fails if a test file is in no shard or in more than one
 #   ui-checks → vitest, typecheck (app + e2e); no browsers
-#   e2e-device (matrix) → one runner per Playwright project (iPhone 15 WebKit, Pixel 7, Desktop Chrome), inside the
-#                         official Playwright image (browsers preinstalled)
+#   e2e-device (matrix) → one runner per Playwright project (iPhone 15 WebKit, Pixel 7, Desktop Chrome); the tests run in
+#                         the official Playwright image (browsers preinstalled), restored from the Actions cache
 #   gate (named "e2e", the required check) → red if any job above failed or was cancelled
 # Only pull_request: a branch push with an open PR used to run it twice.
 on:
@@ -113,11 +113,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # Official Playwright image: browsers and their system libs are baked in, so no download and no apt-get (which
-    # took from 18 s to 10+ min per shard; a browser cache cannot help since PR caches are not shared between PRs).
-    # The tag follows ui/package-lock.json. --ipc=host: Chromium needs more than Docker's 64 MB /dev/shm.
-    container:
-      image: mcr.microsoft.com/playwright:v${{ needs.changes.outputs.playwright }}-noble
-      options: --user 1001 --ipc=host
+    # took from 18 s to 10+ min per shard). The tag follows ui/package-lock.json.
+    # The image used to be pulled by a job-level "container:", which runs before any step and cannot use the Actions
+    # cache; a slow MCR pull then cost up to 7.5 min (webkit job 560 s instead of ~115 s). Now the job runs on the host:
+    # the image comes from the Actions cache (one tarball per Playwright version, warmed on main by
+    # warm-playwright-image.yml, shared by the 3 devices; a miss falls back to docker pull) and only the e2e step runs
+    # inside it, with "docker run". npm ci still runs on the host with the same Node 22, which is mounted into the container.
+    env:
+      PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v${{ needs.changes.outputs.playwright }}-noble
+      PLAYWRIGHT_IMAGE_TAR: /tmp/playwright-image/image.tar
     strategy:
       fail-fast: false
       matrix:
@@ -125,6 +129,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Restore Playwright image from the Actions cache
+        id: image-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/playwright-image/image.tar
+          key: playwright-image-${{ runner.os }}-v${{ needs.changes.outputs.playwright }}-noble
+      - name: Load Playwright image (cache hit) or pull it (miss)
+        run: bash .github/scripts/playwright-image.sh load "$PLAYWRIGHT_IMAGE" "$PLAYWRIGHT_IMAGE_TAR"
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -137,11 +149,31 @@ jobs:
         run: |
           (cd viewer3d && npm ci)
           (cd ui && npm ci)
-      - name: E2E ${{ matrix.project }} (build + preview + journeys)
+      - name: E2E ${{ matrix.project }} (build + preview + journeys, in the Playwright image)
         working-directory: ui
         env:
-          CI: "1"
-        run: npm run e2e -- --project=${{ matrix.project }}
+          PROJECT: ${{ matrix.project }}
+        # --ipc=host: Chromium needs more than Docker's 64 MB /dev/shm. Same Node 22 as the install step (mounted read-only).
+        run: |
+          NODE_ROOT="$(dirname "$(dirname "$(readlink -f "$(command -v node)")")")"
+          docker run --rm --ipc=host --user "$(id -u):$(id -g)" \
+            -e CI=1 -e HOME=/tmp/pw-home -e PROJECT \
+            -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -v "$NODE_ROOT:/opt/node:ro" \
+            -w "$GITHUB_WORKSPACE/ui" "$PLAYWRIGHT_IMAGE" \
+            bash -c 'mkdir -p "$HOME" && export PATH=/opt/node/bin:$PATH && node -v && npm run e2e -- --project="$PROJECT"'
+      # Cache miss only (normally main's warm workflow has it already; this covers a PR that bumps Playwright).
+      # One device saves, so the 3 jobs do not race for the same key. Never fails the job.
+      - name: Export Playwright image for the cache (miss)
+        if: ${{ always() && steps.image-cache.outputs.cache-hit != 'true' && matrix.project == 'webkit-iphone15' }}
+        continue-on-error: true
+        run: bash .github/scripts/playwright-image.sh save "$PLAYWRIGHT_IMAGE" "$PLAYWRIGHT_IMAGE_TAR"
+      - name: Save Playwright image to the Actions cache (miss)
+        if: ${{ always() && steps.image-cache.outputs.cache-hit != 'true' && matrix.project == 'webkit-iphone15' }}
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/playwright-image/image.tar
+          key: playwright-image-${{ runner.os }}-v${{ needs.changes.outputs.playwright }}-noble
       - name: Upload E2E report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

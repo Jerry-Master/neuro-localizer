@@ -1,0 +1,59 @@
+name: Warm Playwright image cache
+
+# Puts the official Playwright e2e image (the one ci.yml runs the e2e jobs in) into the Actions cache of main, so PR runs
+# restore it from the cache (a few seconds to ~1 min) instead of pulling ~1 GB from mcr.microsoft.com, whose speed varies
+# a lot (27 s usual, 388-454 s twice on 15 Dec 2026). Caches created on the default branch are readable by every PR;
+# caches created on a PR ref are not shared with other PRs.
+#   - key = OS + Playwright version from ui/package-lock.json (+ "noble"): a version bump creates a new entry
+#   - one docker-save tarball (actions/cache compresses it with zstd), shared by the 3 e2e devices: ~1 GB per version
+#   - the cache is evicted after 7 days without use and the repo budget is 10 GB, hence the weekly run
+#   - does nothing when the entry already exists
+on:
+  push:
+    branches: [main]
+    paths:
+      - ui/package-lock.json
+      - .github/workflows/warm-playwright-image.yml
+      - .github/scripts/playwright-image.sh
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"   # Mondays 04:17 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: warm-playwright-image
+  cancel-in-progress: false
+
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Playwright version (same rule as ci.yml)
+        id: pw
+        run: |
+          version="$(node -p "require('./ui/package-lock.json').packages['node_modules/playwright-core'].version")"
+          echo "version=$version" | tee -a "$GITHUB_OUTPUT"
+          echo "image=mcr.microsoft.com/playwright:v$version-noble" | tee -a "$GITHUB_OUTPUT"
+      - name: Is it cached already?
+        id: lookup
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/playwright-image/image.tar
+          key: playwright-image-${{ runner.os }}-v${{ steps.pw.outputs.version }}-noble
+          lookup-only: true
+      - name: Pull and export the image
+        if: steps.lookup.outputs.cache-hit != 'true'
+        run: |
+          bash .github/scripts/playwright-image.sh pull "${{ steps.pw.outputs.image }}"
+          bash .github/scripts/playwright-image.sh save "${{ steps.pw.outputs.image }}" /tmp/playwright-image/image.tar
+      - name: Save to the Actions cache
+        if: steps.lookup.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/playwright-image/image.tar
+          key: playwright-image-${{ runner.os }}-v${{ steps.pw.outputs.version }}-noble
