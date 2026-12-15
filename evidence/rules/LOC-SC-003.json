@@ -15,8 +15,22 @@
       "quote": "conus medullaris syndrome causes both upper and lower motor neuron features, whereas cauda equina syndrome causes predominantly lower motor neuron features",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK545227/",
       "accessed": "2026-12-07"
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 (síndrome centromedular)",
+      "type": "textbook",
+      "page": "292",
+      "quote": "Because the anterolateral pathways are compressed from their medial surface by large lesions, there may be near-complete loss of pain and temperature sensation below the lesion except for in a region of sacral sparing",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.4 (síndrome de la cola de caballo)",
+      "type": "textbook",
+      "page": "333",
+      "quote": "Cauda equina syndrome can sometimes be difficult to differentiate from conus medullaris syndrome, in which similar deficits occur as the result of a lesion in the sacral segments of the spinal cord",
+      "url": null
     }
   ],
   "verdict": "partial",
-  "notes": "Simetría y esfínter precoz respaldados. Reflejos: las fuentes discrepan (StatPearls Conus Medullaris menciona rasgos de primera y segunda motoneurona; la revisión de tumores lista arreflexia en ambos). La regla ya no exige reflejos: correcto."
+  "notes": "Simetría y esfínter precoz respaldados. Reflejos: las fuentes discrepan (StatPearls Conus Medullaris menciona rasgos de primera y segunda motoneurona; la revisión de tumores lista arreflexia en ambos). La regla ya no exige reflejos: correcto. 0.14.0 (ALG-F-08): respeto sacro −2: el cono es la lesión de los propios segmentos sacros de la médula (p. 333). El peso es criterio de revisión."
 }

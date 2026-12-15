@@ -28,10 +28,15 @@ const mirror = (x: any): any => Array.isArray(x) ? x.map(mirror) : x && typeof x
   ? Object.fromEntries(Object.entries(x).map(([k, v]) => [SWAP[k] ?? k, mirror(v)])) : typeof x === "string" ? SWAP[x] ?? x : x;
 const leafPtrs = (e: any): string[] => [...normalize(e).facts.keys()];
 
+/** FNV-1a: per-case seed, so adding a golden never changes the perturbations of the others (0.13.0). */
+const hash = (s: string) => { let h = 0x811c9dc5; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193); return h >>> 0; };
+
 export function bench(seed = 7): Item[] {
-  const r = rng(seed), out: Item[] = [];
+  let r = rng(seed);
+  const out: Item[] = [];
   const pick = <X>(xs: X[]) => xs[Math.floor(r() * xs.length)];
   for (const name of CASES) {
+    r = rng(seed ^ hash(name));
     const input = load(`fixtures/${name}.input.json`), exp = load(`fixtures/${name}.expected.json`);
     const truth = { rule: EXPECTED_TOP[name], side: exp.hypotheses[0].side };
     out.push({ id: name, exam: input, truth, kind: "full" });
@@ -55,6 +60,7 @@ export function bench(seed = 7): Item[] {
       out.push({ id: `${name}~mirror`, exam: e, truth: { ...truth, side }, kind: "mirror" });
     }
   }
+  r = rng(seed);
   for (const f of readdirSync(ROOT + "fixtures/undetermined").filter((x) => x.endsWith(".input.json")).sort())
     out.push({ id: `und/${f}`, exam: load(`fixtures/undetermined/${f}`), kind: "negative" });
   // single non-localizing findings: battery leaves whose exam fires no specific rule

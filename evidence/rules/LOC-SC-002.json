@@ -11,5 +11,5 @@
     }
   ],
   "verdict": "supported",
-  "notes": "La pérdida termoalgésica empieza 2–3 segmentos por debajo de la lesión; puede haber una franja ipsilateral de 1–2 segmentos."
+  "notes": "La pérdida termoalgésica empieza 2–3 segmentos por debajo de la lesión; puede haber una franja ipsilateral de 1–2 segmentos. 0.12.1 (revisión PR #27): con afectación esfinteriana (hemisección incompleta) la regla también explica los esfínteres y la paresia leve contralateral de las piernas, y queda con tope 0,80. Sin cita específica: criterio de NeuroAlgo y MedBot (informe del PR #27, I-02), caso pendiente algo/fixtures/pending/brown_sequard_incomplete_left_sphincters. ⚑ pendiente de MedBot."
 }

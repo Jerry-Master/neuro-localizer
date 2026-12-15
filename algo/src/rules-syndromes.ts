@@ -3,6 +3,7 @@
 // polyneuropathy, Guillain-Barré, myasthenia, myopathy, meralgia). ALL `pending` human clinical review.
 // Priors are log-odds frequency weights (⚑ order of magnitude, outpatient prevalence in Spain); discriminator weights ⚑.
 import { fn, sign, type Cond, type HL, type LocRule } from "./dsl.ts";
+import { ARM } from "./data/muscles.ts";
 import { CN } from "./families/cn.ts";
 import { PN } from "./families/pn.ts";
 import { DISCRIMINATORS } from "./discriminators.ts";
@@ -24,6 +25,10 @@ const CST_BS = (lvl: "midbrain" | "pons"): HL[] => [
   { atlas_id: "bs.medulla.m.pyramidal_decussation", role: "pathway", order: 4 }];
 const BILAT = (id: string): HL[] => ["l", "r"].map((x) => ({ atlas_id: id.replace("{x}", x), role: "lesion" as const }));
 const UMN_ANY: Cond = { any: [sign("SIGN.UMN_PATTERN", "any"), fn("bilatUmn")] };
+/** A leg reflex examined and normal (2+) on either side. */
+const KEPT_LEG_DTR: Cond = { any: (["L", "R"] as const).map((s) => fn("dtrIs", { side: s, reflexes: ["patellar", "achilles"], is: "normal" })) };
+/** Both arms examined and not weak (height-open thoracic cord rules). */
+const ARMS_NORMAL: Cond = { all: (["L", "R"] as const).flatMap((s) => [fn("mus", { side: s, groups: ARM, is: "normal" }), { not: fn("weakIn", { side: s, limb: "arm", definite: false }) }]) };
 
 export const SYNDROME_RULES: LocRule[] = [
   // ------------------------------------------------------------ hemispheres / deep nuclei
@@ -132,7 +137,9 @@ export const SYNDROME_RULES: LocRule[] = [
       explains: [...hemi("S").filter((p) => !p.includes("lower_face")), "/reflexes/frontal_release/**", "/mental_status/**", "/sphincters/bladder", "/sensory/**/{S}"],
       contradicts: [{ when: { val: "/cranial_nerves/II/visual_fields/pattern", in: HEMIANOPIA }, kind: "incompatible" }, { when: { val: "/cranial_nerves/VII/lower_face/{S}", in: ["weak"] }, kind: "soft" },
         // 0.9.2 (MedBot 0.9.1 §3): pain/temperature loss on the side OPPOSITE to the paresis cannot come from the hemisphere contralateral to the paresis → crossed pattern = hemicord.
-        { when: { any: [abn("/sensory/regions/pain_temp/**/{O}"), fn("bodyPain", { side: "O" })] }, kind: "hard" }],
+        { when: { any: [abn("/sensory/regions/pain_temp/**/{O}"), fn("bodyPain", { side: "O" })] }, kind: "hard" },
+        // 0.14.0 (ALG-F-10), 0.14.1: «clearly weak» = ≤ 3/5 (a 4/5 other leg is not bilateral; PR #29 review I2). The other leg clearly weak too is a bilateral process (cord, both paracentral lobules or nerves), not one hemisphere.
+        { when: fn("weakIn", { side: "O", limb: "leg", maxBase: 3 }), kind: "hard" }],
       discriminators: [{ id: "DSC-FRONTAL_RELEASE", weight: 1 }],
       highlight: [{ atlas_id: "ctx.{s}.paracentral", role: "lesion" }, { atlas_id: "ctx.{s}.superiorfrontal", role: "lesion" }, { atlas_id: "terr.aca.{s}.main", role: "territory" },
         { atlas_id: "wm.{s}.corona_radiata", role: "pathway", order: 1 }, { atlas_id: "wm.{s}.internal_capsule_posterior_limb", role: "pathway", order: 2 }],
@@ -284,7 +291,16 @@ export const SYNDROME_RULES: LocRule[] = [
       suggest: [{ pointer: "/reflexes/deep_tendon/brachioradialis", es: "Reflejo estilorradial invertido: sitúa la lesión en C5–C6.", en: "Inverted brachioradialis reflex: places the lesion at C5–C6." },
         { pointer: "/cranial_nerves/XII", es: "Lengua (atrofia/fasciculaciones) y reflejo maseterino: si están alterados, pensar en enfermedad de motoneurona, no en mielopatía.", en: "Tongue and jaw jerk: if abnormal, think motor neuron disease rather than myelopathy." }] }),
 
-  L("LOC-SC-005", "none", { all: [fn("weakIn", { side: "L", limb: "leg" }), fn("weakIn", { side: "R", limb: "leg" }), sign("SIGN.DISSOCIATED_SENSORY_LOSS", "any"), fn("level", { modalities: ["pain_temp"] })] },
+  // D-0.13.1: the height-open arm also needs a cord-compatible sensory distribution (sttOnly: vibration/position EXAMINED normal, no saddle,
+  // stocking, nerve-territory, root-only (L5–S5) or one-sided pattern) and proximal weakness in both legs (a distal-only deficit is a nerve/root picture).
+  // ALG-B-03: an acute anterior spinal artery infarct is often examined before a level is mapped (flaccid, areflexic, mute
+  // plantars: spinal shock). Paraparesis + pain/temperature loss with touch, vibration and position spared + both arms examined
+  // normal → anterior thoracic cord, height open (saddle pain + touch loss with vibration spared is a cauda pattern: not enough).
+  L("LOC-SC-005", "none", { all: [fn("weakIn", { side: "L", limb: "leg" }), fn("weakIn", { side: "R", limb: "leg" }),
+      { any: [{ all: [sign("SIGN.DISSOCIATED_SENSORY_LOSS", "any"), fn("level", { modalities: ["pain_temp"] })] }, { all: [ARMS_NORMAL, fn("sttOnly"), fn("legWeakProx")] },
+        // D-0.13.1 (N15): pain/temperature loss with touch normal, vibration/position NOT abnormal (they may be unexamined) and a cord-compatible
+        // distribution: SC-005 returns as a rival of the capped cauda; when vibration/position are unexamined it is capped 0.6 and approximate (variant below).
+        { all: [ARMS_NORMAL, fn("dissocPT"), fn("cordDistribution"), fn("legWeakProx"), { not: { any: [{ val: "/sensory/overall/vibration", in: ["abnormal"] }, { val: "/sensory/overall/proprioception", in: ["abnormal"] }] } }] }] }] },
     "Paraparesia con nivel termoalgésico y vibración/posición conservadas: síndrome medular anterior {range} (dos tercios anteriores: vía corticoespinal, espinotalámica y astas anteriores).",
     "Paraparesis with a pain/temperature level and preserved vibration/position: anterior cord syndrome {range} (anterior two thirds: corticospinal, spinothalamic tracts and anterior horns).",
     { level: "spinal_cord", lesionSide: "bilateral", span: "transverse", prior: 0, lesion_pattern: "anterior_cord",
@@ -295,7 +311,17 @@ export const SYNDROME_RULES: LocRule[] = [
       discriminators: [{ id: "DSC-DC_SPARED", weight: 1 }],
       highlight: [...BILAT("sc.{from}.{x}.lateral_corticospinal"), ...BILAT("sc.{from}.{x}.lateral_spinothalamic"), ...BILAT("sc.{from}.{x}.ventral_horn"),
         ...["l", "r"].map((x) => ({ atlas_id: `sc.{from}.${x}.fasciculus_gracilis`, role: "spared" as const }))],
-      camera: { focus: "sc.{from}.m.cord", view: "anterior" }, layers: ["spinal_cord"] }),
+      camera: { focus: "sc.{from}.m.cord", view: "anterior" }, layers: ["spinal_cord"] },
+    [{ when: { not: fn("level", { modalities: ["pain_temp"] }) }, set: { cap: 0.8,
+      structure: { atlas_id: "sc.t6.m.cord", es: "Médula anterior torácica, altura no determinable (falta nivel sensitivo)", en: "Anterior thoracic cord, height undetermined (no sensory level)" },
+      highlight: [...BILAT("sc.t6.{x}.lateral_corticospinal"), ...BILAT("sc.t6.{x}.lateral_spinothalamic"), ...BILAT("sc.t6.{x}.ventral_horn")].map((h) => ({ ...h, role: "candidate" as const })),
+      camera: { focus: "sc.t6.m.cord", view: "anterior" },
+      suggest: [{ pointer: "/sensory/level/pain_temp", es: "Nivel sensitivo de dolor y temperatura en el tronco (pinchazo de abajo arriba): fija la altura de la lesión.", en: "Pain/temperature sensory level on the trunk (pinprick from below upwards): fixes the height of the lesion." }] } },
+     // D-0.13.1: no level and no sensory regions (distribution unknown): cap 0.7 (MedBot preferred ≤0.7). Later variant overrides the 0.8 above.
+     { when: { all: [{ not: fn("level", { modalities: ["pain_temp"] }) }, fn("noSensoryRegions")] }, set: { cap: 0.7 } },
+     // D-0.13.1 (N15): vibration/position not examined: «spared» cannot be claimed, so at most 0.6 and approximate; prior −1.5 (the cauda keeps its −3 dissociation
+     // penalty, so without this the cord would lead 0.6 vs 0.12 and be named alone): the two end level and the headline names both.
+     { when: { all: [{ not: fn("level", { modalities: ["pain_temp"] }) }, { any: [{ not: { val: "/sensory/overall/vibration", in: ["normal", "abnormal"] } }, { not: { val: "/sensory/overall/proprioception", in: ["normal", "abnormal"] } }] }] }, set: { cap: 0.6, approximate: true, prior: -1.5 } }]),
 
   L("LOC-SC-006", "none", { all: [{ any: [fn("patternSpan"), { all: [fn("armsGtLegs"), { any: [sign("SIGN.UMN_PATTERN", "any"), fn("weakIn", { side: "L", limb: "leg", definite: false }), fn("weakIn", { side: "R", limb: "leg", definite: false }), sign("SIGN.SPHINCTER_DYSFUNCTION", "any")] }] }] }, fn("centralSpan")] },
     "Brazos más débiles que piernas y/o hipoestesia suspendida en capa: síndrome centromedular {range} (sustancia gris central y fibras más mediales de los haces).",
@@ -305,7 +331,7 @@ export const SYNDROME_RULES: LocRule[] = [
       syndrome: { code: "SYN.CENTRAL_CORD", es: "Síndrome centromedular", en: "Central cord syndrome" }, territory: null,
       explains: ["/motor/**", "/reflexes/**", "/sensory/**", "/gait/**", "/sphincters/*", "/coordination/**"],
       contradicts: [],
-      discriminators: [{ id: "DSC-ARMS_GT_LEGS", weight: 1 }, { id: "DSC-SUSPENDED", weight: 1 }],
+      discriminators: [{ id: "DSC-ARMS_GT_LEGS", weight: 1 }, { id: "DSC-SUSPENDED", weight: 1 }, { id: "DSC-SACRAL_SPARING", weight: 0.5 }],
       highlight: [{ atlas_id: "sc.{from}.m.anterior_white_commissure", role: "lesion" }, ...BILAT("sc.{from}.{x}.ventral_horn"), ...BILAT("sc.{from}.{x}.dorsal_horn")],
       camera: { focus: "sc.{from}.m.cord", view: "posterior" }, layers: ["spinal_cord"] }),
 
@@ -322,6 +348,54 @@ export const SYNDROME_RULES: LocRule[] = [
       spans: [{ tract: "fasciculus_gracilis", side: "l", role: "lesion", whole: true }, { tract: "fasciculus_gracilis", side: "r", role: "lesion", whole: true },
         { tract: "lateral_corticospinal", side: "l", role: "lesion", whole: true }, { tract: "lateral_corticospinal", side: "r", role: "lesion", whole: true }],
       camera: { focus: "sc.{from}.m.cord", view: "posterior" }, layers: ["spinal_cord"] }),
+
+  // ALG-B-07: bilateral leg UMN signs with both arms normal and no sensory level: thoracic cord, height
+  // open (lateral corticospinal tracts below T1; Blumenfeld 3e p. 245). Its rivals are the cauda (no UMN signs) and both
+  // paracentral lobules (LOC-CTX-012: frontal signs, no sensory or sphincter-level findings).
+  L("LOC-SC-011", "none", { all: [fn("weakIn", { side: "L", limb: "leg", definite: false }), fn("weakIn", { side: "R", limb: "leg", definite: false }), ARMS_NORMAL,
+      { not: fn("level") }, { not: fn("sttOnly") }, fn("bilatUmn", { limbs: "legs" })] }, // 0.14.1: UMN signs in both legs are required (a sphincter sign alone made a cauda a «thoracic cord»; MedBot B-1); pain/temperature loss with touch spared → LOC-SC-005
+    "Paraparesia con signos de primera motoneurona en ambas piernas, brazos normales, sin nivel sensitivo y sin hallazgos supraespinales: médula torácica (vías corticoespinales laterales por debajo de T1), altura no determinable; el nivel sensitivo la fija.",
+    "Paraparesis with bilateral leg upper motor neuron signs, normal arms, no sensory level and no supraspinal findings: thoracic cord (lateral corticospinal tracts below T1), height undetermined; a sensory level fixes it.",
+    { frame: "system_side", level: "spinal_cord", lesionSide: "bilateral", span: "transverse", prior: 0, cap: 0.7, lesion_pattern: "transverse",
+      structure: { atlas_id: "sc.t6.m.cord", es: "Médula torácica (altura no determinable: falta nivel sensitivo)", en: "Thoracic cord (height undetermined: no sensory level)" },
+      syndrome: null, territory: null,
+      explains: ["/motor/groups/*/*", "/motor/tone/lower_limb/*", "/reflexes/deep_tendon/patellar/*", "/reflexes/deep_tendon/achilles/*", "/reflexes/plantar/*", "/reflexes/clonus/**", "/reflexes/pyramidal_signs/**",
+        "/sensory/**", "/sphincters/*", "/reflexes/superficial/**", "/gait/**", "/coordination/heel_shin/*"],
+      // 0.14.1 (MedBot I-5, review I1): a cord below T1 cannot produce speech, cranial nerve, mental-status or arm-coordination findings.
+      contradicts: [{ when: fn("abn", { items: [{ g: "/speech/**" }, { g: "/cranial_nerves/**" }, { g: "/mental_status/**" }, { g: "/coordination/finger_nose/*" }, { g: "/coordination/rebound/*" }] }), kind: "incompatible" }],
+      discriminators: [{ id: "DSC-BILAT_UMN_LEGS", weight: 1 }, { id: "DSC-SPHINCTER", weight: 0.5 }, { id: "DSC-SACRAL_SPARING", weight: 0.5 },
+        { id: "DSC-SADDLE", weight: -1.5 }, { id: "DSC-LEG_AREFLEXIA", weight: -1 }, { id: "DSC-POLYRADICULAR", weight: -1 }, { id: "DSC-LMN_BILATERAL_NO_UMN", weight: -1.5 },
+        { id: "DSC-FRONTAL_RELEASE", weight: -1 }],
+      highlight: [...BILAT("sc.t6.{x}.lateral_corticospinal")].map((h) => ({ ...h, role: "candidate" as const })),
+      spans: [{ tract: "lateral_corticospinal", side: "l", role: "pathway", whole: true }, { tract: "lateral_corticospinal", side: "r", role: "pathway", whole: true }],
+      camera: { focus: "sc.t6.m.cord", view: "posterior" }, layers: ["spinal_cord"],
+      suggest: [{ pointer: "/sensory/level/pain_temp", es: "Nivel sensitivo en el tronco (pinchazo de abajo arriba): fija la altura de la lesión medular; sin nivel y con signos frontales, pensar en ambos lóbulos paracentrales.", en: "Sensory level on the trunk (pinprick from below upwards): fixes the height of a cord lesion; with no level and frontal signs, think of both paracentral lobules." },
+        { pointer: "/reflexes/frontal_release", es: "Reflejos de liberación frontal, abulia: orientan a lesión frontal medial bilateral (meningioma parasagital, territorio de ambas cerebrales anteriores).", en: "Frontal release signs, abulia: point to a bilateral medial frontal lesion (parasagittal meningioma, bilateral ACA)." }] },
+    // 0.14.1: with a supraspinal finding the thoracic cord is at most a partner candidate (another lesion must explain that finding): cap 0.3, approximate.
+    [{ when: fn("abn", { items: [{ g: "/speech/**" }, { g: "/cranial_nerves/**" }, { g: "/mental_status/**" }, { g: "/coordination/finger_nose/*" }, { g: "/coordination/rebound/*" }] }), set: { cap: 0.3, approximate: true } }]),
+
+  // ALG-F-10: both leg areas of the motor cortex on the medial frontal surface (parasagittal meningioma, bilateral ACA infarcts;
+  // Blumenfeld 3e pp. 245–246). UMN signs in both legs with normal arms; frontal release, abulia and incontinence support it; a
+  // sensory level or pain/temperature loss with touch spared cannot come from the cortex.
+  L("LOC-CTX-012", "none", { all: [fn("weakIn", { side: "L", limb: "leg", definite: false }), fn("weakIn", { side: "R", limb: "leg", definite: false }), ARMS_NORMAL, fn("bilatUmn", { limbs: "legs" })] },
+    "Paraparesia con signos de primera motoneurona en ambas piernas y brazos normales: además de la médula torácica, la corteza motora de las piernas en ambos lóbulos paracentrales (cara medial de los lóbulos frontales, territorio de ambas arterias cerebrales anteriores; p. ej. un meningioma parasagital). Apoyan la liberación frontal, la abulia y la incontinencia; un nivel sensitivo o una pérdida termoalgésica disociada la descartan.",
+    "Paraparesis with bilateral leg upper motor neuron signs and normal arms: besides the thoracic cord, the leg motor cortex in both paracentral lobules (medial frontal surface, territory of both anterior cerebral arteries; e.g. a parasagittal meningioma). Frontal release, abulia and incontinence support it; a sensory level or dissociated pain/temperature loss rules it out.",
+    { level: "cortex", sublevel: "medial_frontal", lesionSide: "bilateral", prior: -1, cap: 0.6, approximate: true, lesion_pattern: "focal", // 0.14.1: cap 0.6 + approximate unless ≥ 2 independent frontal signs (variant below)
+      structure: { atlas_id: "ctx.l.paracentral", es: "Corteza frontal medial bilateral (ambos lóbulos paracentrales)", en: "Bilateral medial frontal cortex (both paracentral lobules)" },
+      syndrome: { code: "SYN.PARASAGITTAL", es: "Síndrome parasagital (paraparesia cortical)", en: "Parasagittal syndrome (cortical paraparesis)" },
+      territory: vt("terr.aca.l.main", "ACA de ambos lados", "both ACAs"),
+      explains: ["/motor/groups/*/*", "/motor/tone/lower_limb/*", "/reflexes/deep_tendon/patellar/*", "/reflexes/deep_tendon/achilles/*", "/reflexes/plantar/*", "/reflexes/clonus/**", "/reflexes/pyramidal_signs/**",
+        "/reflexes/frontal_release/**", "/mental_status/**", "/sphincters/bladder", "/gait/**",
+        "/sensory/regions/**", "/sensory/overall/**"], // 0.14.1: the paracentral lobule also holds the leg sensory area (Blumenfeld p. 399, as LOC-CTX-005)
+      contradicts: [{ when: fn("level"), kind: "incompatible" }, { when: fn("sttOnly"), kind: "incompatible" }, { when: fn("saddle"), kind: "incompatible" },
+        { when: fn("anyVal", { pointers: ["/sphincters/anal_tone", "/sphincters/voluntary_anal_contraction"], in: ["reduced", "absent"] }), kind: "incompatible" }],
+      discriminators: [{ id: "DSC-FRONTAL_RELEASE", weight: 1.5 }, { id: "DSC-SENSORY_ANY", weight: -1 }],
+      highlight: [...BILAT("ctx.{x}.paracentral"), ...["l", "r"].map((x) => ({ atlas_id: `terr.aca.${x}.main`, role: "territory" as const }))],
+      camera: { focus: "ctx.l.paracentral", view: "superior" }, layers: ["cortex", "vessels"],
+      suggest: [{ pointer: "/reflexes/frontal_release", es: "Reflejos de liberación frontal (prensión, palmomentoniano) y abulia: apoyan la lesión frontal medial bilateral.", en: "Frontal release signs (grasp, palmomental) and abulia: support a bilateral medial frontal lesion." },
+        { pointer: "/sensory/level/pain_temp", es: "Nivel sensitivo en el tronco: si lo hay, la lesión es medular.", en: "Sensory level on the trunk: if present, the lesion is in the cord." }] },
+    // 0.14.1 (PR #29 review B1): one frontal sign (a grasp reflex alone) is not enough for a confident medial frontal call; frontal release AND an executive/mental-status finding (abulia…) are.
+    [{ when: { atLeast: 2, of: [fn("abn", { items: [{ g: "/reflexes/frontal_release/**" }] }), fn("abn", { items: [{ g: "/mental_status/executive/**" }, { g: "/mental_status/cortical_signs/**" }, { g: "/mental_status/attention/**" }, { g: "/mental_status/memory/**" }] })] }, set: { cap: 0.95, approximate: false } }]),
 
   L("LOC-MN-001", "none", fn("alsPattern"),
     "Signos de segunda motoneurona (atrofia/fasciculaciones) en varias regiones ({regions}) junto a signos de primera motoneurona, sin alteración sensitiva: motoneuronas superior e inferior (patrón de enfermedad de motoneurona / ELA).",
@@ -351,16 +425,27 @@ export const SYNDROME_RULES: LocRule[] = [
       highlight: [...BILAT("pns.lumbosacral.{x}.sural"), ...BILAT("pns.lumbosacral.{x}.tibial"), ...BILAT("pns.lumbosacral.{x}.superficial_peroneal")],
       camera: { focus: "", view: "auto" }, layers: ["peripheral_nerves"] }),
 
-  L("LOC-PNP-002", "none", { all: [fn("weakIn", { side: "L", limb: "leg" }), fn("weakIn", { side: "R", limb: "leg" }), fn("areflexia"), { not: UMN_ANY }] },
-    "Debilidad simétrica de las cuatro extremidades o de las piernas, proximal y distal, con arreflexia generalizada y sin nivel sensitivo: afectación difusa de raíces y nervios periféricos (patrón de Guillain-Barré si es aguda).",
-    "Symmetric proximal and distal weakness with generalized areflexia and no sensory level: polyradiculoneuropathy (Guillain-Barré pattern if acute).",
+  // ALG-F-09 (c): reflexes may still be present in the first days of Guillain-Barré; symmetric leg weakness without any central
+  // marker or pyramidal sign keeps the polyradiculoneuropathy in the differential (approximate, capped; variant below).
+  L("LOC-PNP-002", "none", { all: [fn("weakIn", { side: "L", limb: "leg" }), fn("weakIn", { side: "R", limb: "leg" }), { not: UMN_ANY },
+      { any: [fn("areflexia"), { all: [fn("legSymmetry", { is: "symmetric" }), { not: fn("centralMarker") }, KEPT_LEG_DTR, fn("legWeakProx", { distal: true })] }] }] },
+    "Debilidad simétrica de las cuatro extremidades o de las piernas, proximal y distal, con arreflexia generalizada (al principio los reflejos pueden estar aún conservados) y sin nivel sensitivo: afectación difusa de raíces y nervios periféricos (patrón de Guillain-Barré si es aguda).",
+    "Symmetric proximal and distal weakness with generalized areflexia (reflexes may still be present early on) and no sensory level: polyradiculoneuropathy (Guillain-Barré pattern if acute).",
     { level: "peripheral_nerve", lesionSide: "bilateral", prior: 0, lesion_pattern: "polyradicular",
       structure: { atlas_id: "", es: "Raíces y nervios periféricos, de forma difusa", en: "Roots and peripheral nerves, diffusely (polyradiculoneuropathy)" },
       syndrome: { code: "SYN.POLYRADICULONEUROPATHY", es: "Afectación difusa de raíces y nervios (Guillain-Barré)", en: "Polyradiculoneuropathy (Guillain-Barré)" }, territory: null,
       explains: ["/motor/**", "/reflexes/deep_tendon/**", "/sensory/**", "/cranial_nerves/VII/**", "/cranial_nerves/IX_X/**", "/gait/**", "/coordination/*/*"],
-      contradicts: [{ when: fn("level", { modalities: ["pain_temp", "light_touch"] }), kind: "incompatible" }, { when: sign("SIGN.SPHINCTER_DYSFUNCTION", "any"), kind: "soft" }],
+      contradicts: [{ when: fn("level", { modalities: ["pain_temp", "light_touch"] }), kind: "incompatible" }, { when: sign("SIGN.SPHINCTER_DYSFUNCTION", "any"), kind: "soft" },
+        // ALG-F-09 (c): kept reflexes are expected-finding-absent (soft), never a hard exclusion.
+        { when: KEPT_LEG_DTR, kind: "soft" }],
       // 0.7.0 MedBot batch-03 P0 #7/#8 (pending): normal sensation and bilateral facial weakness with ptosis argue for NMJ/muscle.
-      discriminators: [{ id: "DSC-PROXIMAL_WEAK", weight: 1 }, { id: "DSC-SENSORY_LEVEL", weight: -2 }, { id: "DSC-SENSORY_ALL_NORMAL", weight: -0.5 }], // MedBot PR #8 #10: −1.5 → −0.5 (pure motor GBS, MMN)
+      discriminators: [{ id: "DSC-PROXIMAL_WEAK", weight: 1 }, { id: "DSC-SENSORY_LEVEL", weight: -2 }, { id: "DSC-SENSORY_ALL_NORMAL", weight: -0.5 }, // MedBot PR #8 #10: −1.5 → −0.5 (pure motor GBS, MMN)
+        // ALG-B-03: pain/temperature loss with touch spared is an intrinsic cord sign (anterior cord, Blumenfeld 3e p. 292), not a neuropathy.
+        { id: "DSC-DISSOCIATED_SENSORY", weight: -2 },
+        // 0.13.0: saddle (S2–S5) sensory loss is a sacral-root or conus distribution (Blumenfeld 3e p. 332), not the diffuse pattern of
+        // a polyradiculoneuropathy. Leonhard 2019 Box 1 does not name saddle loss; it lists bladder/bowel dysfunction at onset and a sharp
+        // sensory level as features that cast doubt on GBS. The weight is review judgement.
+        { id: "DSC-SADDLE", weight: -1.5 }],
       highlight: [...BILAT("pns.brachial.{x}.plexus"), ...BILAT("pns.lumbosacral.{x}.plexus"), { atlas_id: "pns.m.cauda_equina", role: "lesion" }, ...BILAT("cn.7.{x}.nerve").map((h) => ({ ...h, when: abn("/cranial_nerves/VII/**") }))],
       camera: { focus: "pns.m.cauda_equina", view: "posterior" }, layers: ["peripheral_nerves"],
       suggest: [{ pointer: "/cranial_nerves/IX_X", es: "Deglución, tos y función respiratoria: riesgo de insuficiencia respiratoria.", en: "Swallowing, cough and respiratory function: risk of respiratory failure." },
@@ -371,7 +456,11 @@ export const SYNDROME_RULES: LocRule[] = [
     [{ when: { val: "/cranial_nerves/eom/horizontal_gaze_palsy", in: ["bilateral"] }, set: { cap: 0.6 } },
      // 0.10.0 (evidence/rules/LOC-PNP-002.json): areflexic weakness with an examined, entirely normal sensory exam is pure motor: motor GBS (AMAN)
      // and Lambert-Eaton both fit, and without timing or post-exercise facilitation they cannot be told apart → approximate, not localized.
-     { when: DISCRIMINATORS["DSC-SENSORY_ALL_NORMAL"].when, set: { cap: 0.5, approximate: true } }]),
+     { when: DISCRIMINATORS["DSC-SENSORY_ALL_NORMAL"].when, set: { cap: 0.5, approximate: true } },
+     // ALG-F-09 (c): without areflexia it is only an early-GBS possibility: below the areflexic pattern, approximate, capped.
+     // D-0.13.1: prior −1.5 (MedBot PR #28 I-2, review judgement) and the branch needs proximal AND distal weakness in both legs (legWeakProx),
+     // so a proximal myopathy (M04) or a bilateral foot drop is not given an early-GBS rival.
+     { when: { not: fn("areflexia") }, set: { prior: -1.5, cap: 0.5, approximate: true } }]),
 
   L("LOC-NMJ-001", "none", abn("/fatigability/**"),
     "Debilidad fatigable (ptosis, diplopía, bulbar o de miembros) con pupilas, sensibilidad y reflejos normales: unión neuromuscular (patrón de miastenia gravis).",

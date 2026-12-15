@@ -10,5 +10,6 @@
       "url": null
     }
   ],
-  "verdict": "supported"
+  "verdict": "supported",
+  "notes": "0.12.1 (revisión PR #27): un defecto campimétrico no homónimo (bitemporal, binasal, monocular, escotoma central, altitudinal, constricción) es hallazgo incompatible con esta regla (quiasma / nervio óptico, no corteza; cita de LOC-VIS-002: «Damage to the optic chiasm typically causes a bitemporal hemianopia»). ⚑ pendiente de MedBot."
 }

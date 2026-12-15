@@ -1,0 +1,22 @@
+{
+  "id": "cauda_equina_symmetric_central_disc",
+  "claim": "Paraparesia flácida simétrica con rotulianos 1+ y aquíleos abolidos, plantares flexores, anestesia en silla de montar (pinchazo y tacto), retención y tono anal reducido → cola de caballo (hernia discal central).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.4",
+      "type": "textbook",
+      "page": "332",
+      "quote": "Impaired function of multiple nerve roots below L1 or L2 is called cauda equina syndrome … Sensory loss in an S2 to S5 distribution is sometimes called saddle anesthesia.",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 6 (paraparesia)",
+      "type": "textbook",
+      "page": "246",
+      "quote": "Cauda equina syndrome is associated with sphincter and erectile dysfunction, sensory loss in lumbar or sacral dermatomes, and lower motor neuron signs",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Guarda contra la sobrecorrección de 0.13.0: la cola debe seguir ganando aunque la debilidad sea simétrica. LOC-CE-001 0,95."
+}

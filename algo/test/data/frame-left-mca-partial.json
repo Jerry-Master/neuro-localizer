@@ -1,0 +1,120 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "ex-001-lmca",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "handedness": "right",
+    "provenance": {
+      "/mental_status": "form",
+      "/speech": "form",
+      "/cranial_nerves": "form",
+      "/motor": "form",
+      "/reflexes": "form",
+      "/sensory": "form",
+      "/coordination": "form"
+    }
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "language": {
+      "fluency": "nonfluent",
+      "comprehension": "intact",
+      "naming": "impaired"
+    }
+  },
+  "speech": {
+    "dysarthria": "present"
+  },
+  "cranial_nerves": {
+    "II": {
+      "visual_fields": {
+        "pattern": "full"
+      }
+    },
+    "eom": {},
+    "VII": {
+      "forehead": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "eye_closure": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "lower_face": {
+        "R": "weak",
+        "L": "normal"
+      }
+    },
+    "XII": {}
+  },
+  "motor": {
+    "groups": {
+      "shoulder_abduction": {
+        "L": "5"
+      },
+      "elbow_flexion": {
+        "L": "5"
+      },
+      "elbow_extension": {
+        "L": "5"
+      },
+      "wrist_extension": {
+        "L": "5"
+      },
+      "finger_flexion": {
+        "L": "5"
+      },
+      "hip_flexion": {},
+      "knee_extension": {},
+      "ankle_dorsiflexion": {
+        "L": "5"
+      }
+    },
+    "tone": {
+      "upper_limb": {
+        "L": "normal"
+      }
+    }
+  },
+  "reflexes": {
+    "deep_tendon": {
+      "biceps": {
+        "L": "2+"
+      },
+      "triceps": {
+        "L": "2+"
+      },
+      "patellar": {},
+      "achilles": {
+        "R": "2+",
+        "L": "2+"
+      }
+    },
+    "plantar": {
+      "R": {
+        "response": "extensor"
+      },
+      "L": {
+        "response": "flexor"
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "pain_temp": "normal",
+      "light_touch": "normal",
+      "vibration": "normal"
+    }
+  },
+  "coordination": {
+    "finger_nose": {
+      "R": "limited_by_weakness",
+      "L": "normal"
+    }
+  }
+}

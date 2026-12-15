@@ -1,0 +1,685 @@
+{
+  "schema_version": "0.4.3",
+  "registry_version": "0.4.3-draft",
+  "exam_id": "ex-guillain-barre-early-reflexes-kept",
+  "engine": {
+    "version": "<engine>",
+    "ruleset_version": "<ruleset>"
+  },
+  "status": "low_confidence",
+  "headline": {
+    "view": "approximate",
+    "label": "Raíces y nervios periféricos, de forma difusa"
+  },
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.NO_UMN_SIGNS",
+      "body_side": "L",
+      "supporting_findings": [
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/elbow_flexion/L",
+        "/motor/groups/elbow_extension/L",
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L"
+      ],
+      "rule_id": "DRV-UMN-002"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.NO_UMN_SIGNS",
+      "body_side": "R",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R"
+      ],
+      "rule_id": "DRV-UMN-002"
+    },
+    {
+      "id": "D3",
+      "code": "SIGN.HEMIPARESIS_LEG_GT_ARM",
+      "body_side": "L",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L"
+      ],
+      "rule_id": "DRV-MOT-003"
+    },
+    {
+      "id": "D4",
+      "code": "SIGN.HEMIPARESIS_LEG_GT_ARM",
+      "body_side": "R",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R"
+      ],
+      "rule_id": "DRV-MOT-003"
+    },
+    {
+      "id": "D5",
+      "code": "SIGN.DISSOCIATED_POSTERIOR_COLUMN",
+      "supporting_findings": [
+        "/sensory/overall/vibration",
+        "/sensory/overall/pain_temp"
+      ],
+      "rule_id": "DRV-SEN-007"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "peripheral_nerve",
+      "side": "bilateral",
+      "structure": {
+        "label": "Raíces y nervios periféricos, de forma difusa",
+        "short_label": "Raíces y nervios periféricos, de forma difusa"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.POLYRADICULONEUROPATHY",
+        "label": "Afectación difusa de raíces y nervios (Guillain-Barré)"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "polyradicular",
+      "lesion_type": "unspecified",
+      "score": 27.5,
+      "prior": -1.5,
+      "score_breakdown": {
+        "explained": 28,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 1,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.5,
+      "explains": [
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_flexion/L",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/elbow_extension/L",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/tone/upper_limb/R",
+        "/motor/tone/upper_limb/L",
+        "/motor/tone/lower_limb/R",
+        "/motor/tone/lower_limb/L",
+        "/sensory/overall/vibration",
+        "/gait/pattern"
+      ],
+      "unexplained": [],
+      "contradicting": [
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L"
+      ],
+      "reasoning_step_ids": [
+        "S1",
+        "S7",
+        "S9"
+      ],
+      "rule_ids": [
+        "LOC-PNP-002",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "cortex",
+      "side": "R",
+      "structure": {
+        "atlas_id": "ctx.r.paracentral",
+        "label": "Corteza frontal medial derecha (lóbulo paracentral)",
+        "short_label": "Corteza frontal medial derecha"
+      },
+      "compatibility": "less",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.ACA",
+        "label": "Síndrome de la arteria cerebral anterior"
+      },
+      "vascular_territory": {
+        "atlas_id": "terr.aca.r.main",
+        "label": "ACA derecha — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": -3,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 14,
+        "unexplained": 14,
+        "hard": 1,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0,
+      "explains": [
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/elbow_flexion/L",
+        "/motor/groups/elbow_extension/L",
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/tone/upper_limb/L",
+        "/motor/tone/lower_limb/L",
+        "/gait/pattern"
+      ],
+      "unexplained": [
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/tone/upper_limb/R",
+        "/motor/tone/lower_limb/R",
+        "/sensory/overall/vibration"
+      ],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S4",
+        "S8",
+        "S9"
+      ],
+      "rule_ids": [
+        "LOC-CTX-005",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 28,
+        "n_head": 0,
+        "n_L": 13,
+        "n_R": 13,
+        "n_global": 2
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_flexion/L",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/elbow_extension/L",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/tone/upper_limb/R",
+        "/motor/tone/upper_limb/L",
+        "/motor/tone/lower_limb/R",
+        "/motor/tone/lower_limb/L",
+        "/sensory/overall/vibration",
+        "/gait/pattern"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.umn.002",
+      "params": {
+        "side": "L",
+        "opposite_side": "R"
+      },
+      "text": "Debilidad del lado izquierdo sin signos de primera motoneurona (plantar flexor): por sí sola no permite localizar.",
+      "supporting_findings": [
+        "/reflexes/plantar/L",
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/elbow_flexion/L",
+        "/motor/groups/elbow_extension/L",
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L"
+      ],
+      "rule_ids": [
+        "DRV-UMN-002"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.umn.002",
+      "params": {
+        "side": "R",
+        "opposite_side": "L"
+      },
+      "text": "Debilidad del lado derecho sin signos de primera motoneurona (plantar flexor): por sí sola no permite localizar.",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R"
+      ],
+      "rule_ids": [
+        "DRV-UMN-002"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "derive",
+      "template_id": "drv.mot.003",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "face": false,
+        "arm_mean": 4,
+        "leg_mean": 3
+      },
+      "text": "Hemiparesia izquierda de predominio crural: la pierna está más afectada que el brazo (fuerza distal media: pierna 3, brazo 4).",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L"
+      ],
+      "rule_ids": [
+        "DRV-MOT-003"
+      ],
+      "derived_sign_ids": [
+        "D3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "derive",
+      "template_id": "drv.mot.003",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "face": false,
+        "arm_mean": 4,
+        "leg_mean": 3
+      },
+      "text": "Hemiparesia derecha de predominio crural: la pierna está más afectada que el brazo (fuerza distal media: pierna 3, brazo 4).",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R"
+      ],
+      "rule_ids": [
+        "DRV-MOT-003"
+      ],
+      "derived_sign_ids": [
+        "D4"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "derive",
+      "template_id": "drv.sen.007",
+      "params": {},
+      "text": "Vibración/posición alteradas con dolor/temperatura normales: disociación de cordones posteriores.",
+      "supporting_findings": [
+        "/sensory/overall/vibration",
+        "/sensory/overall/pain_temp"
+      ],
+      "rule_ids": [
+        "DRV-SEN-007"
+      ],
+      "derived_sign_ids": [
+        "D5"
+      ]
+    },
+    {
+      "id": "S7",
+      "stage": "localize",
+      "template_id": "loc.pnp.002",
+      "params": {
+        "lesion_side": "bilateral"
+      },
+      "text": "Debilidad simétrica de las cuatro extremidades o de las piernas, proximal y distal, con arreflexia generalizada (al principio los reflejos pueden estar aún conservados) y sin nivel sensitivo: afectación difusa de raíces y nervios periféricos (patrón de Guillain-Barré si es aguda).",
+      "supporting_findings": [
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L"
+      ],
+      "rule_ids": [
+        "LOC-PNP-002"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S8",
+      "stage": "localize",
+      "template_id": "loc.ctx.005",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "face": false,
+        "arm_mean": 4,
+        "leg_mean": 3,
+        "lesion_side": "R"
+      },
+      "text": "Paresia izquierda de predominio crural con signos de primera motoneurona: corteza frontal medial (paracentral) derecha, territorio de la arteria cerebral anterior; apoyan la liberación frontal, la abulia y la incontinencia urinaria.",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L"
+      ],
+      "rule_ids": [
+        "LOC-CTX-005"
+      ],
+      "supporting_steps": [
+        "S4"
+      ]
+    },
+    {
+      "id": "S9",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-PNP-002:27.5:-1.5:0.5,LOC-CTX-005:-3:0:0"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L"
+      ],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S7",
+        "S8"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.3-draft",
+    "case_id": "ex-guillain-barre-early-reflexes-kept",
+    "regions": [
+      {
+        "atlas_id": "pns.brachial.l.plexus",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "Raíces y nervios periféricos, de forma difusa"
+      },
+      {
+        "atlas_id": "pns.brachial.r.plexus",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "Raíces y nervios periféricos, de forma difusa"
+      },
+      {
+        "atlas_id": "pns.lumbosacral.l.plexus",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "Raíces y nervios periféricos, de forma difusa"
+      },
+      {
+        "atlas_id": "pns.lumbosacral.r.plexus",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "Raíces y nervios periféricos, de forma difusa"
+      },
+      {
+        "atlas_id": "pns.m.cauda_equina",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.5,
+        "hypothesis": "h1",
+        "label": "Raíces y nervios periféricos, de forma difusa"
+      },
+      {
+        "atlas_id": "ctx.r.paracentral",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Corteza frontal medial derecha (lóbulo paracentral)"
+      },
+      {
+        "atlas_id": "ctx.r.superiorfrontal",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Corteza frontal medial derecha (lóbulo paracentral)"
+      },
+      {
+        "atlas_id": "terr.aca.r.main",
+        "role": "territory",
+        "hypothesis": "h2"
+      }
+    ],
+    "camera_hint": {
+      "focus": "pns.m.cauda_equina",
+      "view": "posterior"
+    },
+    "layers_hint": [
+      "peripheral_nerves"
+    ]
+  },
+  "suggested_exams": [
+    {
+      "pointer": "/cranial_nerves/IX_X",
+      "reason": "Deglución, tos y función respiratoria: riesgo de insuficiencia respiratoria."
+    },
+    {
+      "pointer": "/cranial_nerves/eom/vertical_gaze_palsy",
+      "code": "DISCRIMINATE",
+      "template_id": "EXAM.CRANIAL_NERVE",
+      "params": {
+        "item": "eom.vertical_gaze_palsy"
+      },
+      "rule_ids": [
+        "LOC-PNP-002"
+      ],
+      "reason": "Hallazgo que la exploración aún no permite localizar: esta prueba orienta hacia «Raíces y nervios periféricos, de forma difusa» o lo descarta."
+    },
+    {
+      "pointer": "/sensory/regions/pain_temp/C2/R",
+      "code": "DISCRIMINATE",
+      "template_id": "EXAM.SENSORY_AREA",
+      "params": {
+        "modality": "pain_temp",
+        "area": "C2",
+        "side": "R"
+      },
+      "rule_ids": [
+        "LOC-CTX-005"
+      ],
+      "reason": "Hallazgo que la exploración aún no permite localizar: esta prueba orienta hacia «Corteza frontal medial derecha» o lo descarta."
+    },
+    {
+      "pointer": "/sensory/regions/pain_temp/C5/R",
+      "code": "DISCRIMINATE",
+      "template_id": "EXAM.SENSORY_AREA",
+      "params": {
+        "modality": "pain_temp",
+        "area": "C5",
+        "side": "R"
+      },
+      "rule_ids": [
+        "LOC-CTX-005"
+      ],
+      "reason": "Hallazgo que la exploración aún no permite localizar: esta prueba orienta hacia «Corteza frontal medial derecha» o lo descarta."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "ACUTE_PHASE_UMN_MAY_BE_FLACCID",
+      "text": "En la fase aguda, una lesión de primera motoneurona puede cursar con flacidez y sin reflejos; la ausencia de signos piramidales no la descarta.",
+      "pointers": [
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/elbow_flexion/L",
+        "/motor/groups/elbow_extension/L",
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L"
+      ]
+    },
+    {
+      "code": "ACUTE_PHASE_UMN_MAY_BE_FLACCID",
+      "text": "En la fase aguda, una lesión de primera motoneurona puede cursar con flacidez y sin reflejos; la ausencia de signos piramidales no la descarta.",
+      "pointers": [
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R"
+      ]
+    }
+  ],
+  "unknown_mass": 0.5,
+  "summary": {
+    "confident": null,
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "pns",
+        "label": "sistema nervioso periférico",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "peripheral_nerve",
+        "label": "nervio periférico",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "peripheral_nerve.bilateral",
+        "label": "nervio periférico bilateral",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Raíces y nervios periféricos, de forma difusa",
+        "probability": 0.5
+      }
+    ]
+  }
+}

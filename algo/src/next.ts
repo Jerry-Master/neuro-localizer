@@ -93,6 +93,9 @@ export function nextExams(examIn: any, options: NextOptions = {}): NextExam[] {
   // UMN vs LMN on each side with weakness: plantar and tone always help separate central from peripheral
   const sides = new Set<string>(base.hypotheses.map((h: any) => h.side).filter((s: string) => s === "L" || s === "R"));
   const generic = [...sides].flatMap((S) => [`/reflexes/plantar/${S}`, `/reflexes/plantar/${S === "L" ? "R" : "L"}`, `/motor/tone/upper_limb/${S}`, `/motor/tone/lower_limb/${S}`]);
+  // ALG-B-06: bilateral and midline hypotheses (cord, cauda, conus, parasagittal) need the same UMN-vs-LMN clues on both legs.
+  if (base.hypotheses.some((h: any) => h.specificity !== "coarse" && (h.side === "bilateral" || h.side === "midline")))
+    for (const S of ["L", "R"]) generic.push(`/reflexes/plantar/${S}`, `/motor/tone/lower_limb/${S}`);
   const score = new Map<string, number>();
   // phase 3 (NeuroQA F3): a candidate must be REFERENCED by some rule of the differential (trigger, contradiction,
   // discriminator, suggest), not only tolerated by an «explains» glob (that let unrelated cutaneous nerves through).
@@ -113,7 +116,7 @@ export function nextExams(examIn: any, options: NextOptions = {}): NextExam[] {
     for (const g of strong) { score.set(g, (score.get(g) ?? 0) + 2 * w); strongG.add(g); }
     for (const g of weak) score.set(g, (score.get(g) ?? 0) + 0.5 * w);
   }
-  for (const g of generic) { score.set(g, (score.get(g) ?? 0) + 1); strongG.add(g); }
+  for (const g of new Set(generic)) { score.set(g, (score.get(g) ?? 0) + 1); strongG.add(g); }
   // near-misses: specific rules that did not fire but would explain a current abnormal finding (what would make them fire?)
   const abnormal = normalize(exam).abnormal.map((f) => f.pointer);
   const fired = new Set(base.hypotheses.map((h: any) => h.rule_ids[0]));

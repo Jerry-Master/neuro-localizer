@@ -221,12 +221,6 @@
         "probability": 0.44
       },
       {
-        "scope": "system_side",
-        "code": "cns.L",
-        "label": "sistema nervioso central, lado izquierdo",
-        "probability": 0.03
-      },
-      {
         "scope": "level",
         "code": "cortex",
         "label": "corteza cerebral",

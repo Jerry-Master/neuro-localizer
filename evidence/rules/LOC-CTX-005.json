@@ -15,7 +15,15 @@
       "page": "399",
       "quote": "Left ACA: Right leg weakness of the upper motor neuron type and right leg cortical-type sensory loss … Larger infarcts may cause right hemiplegia.",
       "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3 (paraparesia, causas)",
+      "type": "textbook",
+      "page": "246",
+      "quote": "Bilateral medial frontal lesions: Parasagittal meningioma (see KCC 5.8), bilateral anterior cerebral artery infarcts (see Figure 10.5), cerebral palsy (bilateral periventricular leukomalacia).",
+      "url": null
     }
   ],
-  "verdict": "supported"
+  "verdict": "supported",
+  "notes": "0.14.0 (ALG-F-10): la otra pierna también claramente débil es contradicción fuerte: proceso bilateral (médula, ambos lóbulos paracentrales — LOC-CTX-012 — o nervios), no un hemisferio."
 }

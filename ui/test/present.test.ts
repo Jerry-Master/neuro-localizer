@@ -51,8 +51,11 @@ describe('anterior cord case (UI-B-05, UI-B-06)', () => {
     expect(hypothesisTitle(out.hypotheses[1], 'en')).toBe('Transverse spinal cord involvement')
   })
   it('the ladder hides the system-side step in a bilateral lesion', () => {
-    expect(out.summary.ladder.some((st: any) => st.scope === 'system_side')).toBe(true)
-    const steps = ladderSteps(out)
+    // engine 0.7.0 (ALG-B-11) no longer emits it; the UI filter stays for older outputs, so test it on an injected step
+    expect(out.summary.ladder.some((st: any) => st.scope === 'system_side')).toBe(false)
+    const legacy = { ...out, summary: { ...out.summary, ladder: [out.summary.ladder[0],
+      { scope: 'system_side', code: 'cns.L', label: 'sistema nervioso central, lado izquierdo', probability: 0 }, ...out.summary.ladder.slice(1)] } }
+    const steps = ladderSteps(legacy)
     expect(steps.some((st: any) => st.scope === 'system_side')).toBe(false)
     expect(steps.at(-1).scope).toBe('structure')
   })

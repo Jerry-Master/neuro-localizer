@@ -8,6 +8,9 @@
 import { fn, type Cond, type Discriminator } from "./dsl.ts";
 
 const LR = (c: (side: "L" | "R") => Cond): Cond => ({ any: [c("L"), c("R")] });
+/** ALG-F-09 (a): with a central marker (sensory level above L2, dissociated loss, pyramidal sign, central face, aphasia)
+ * flaccidity and hyporeflexia may be spinal/cerebral shock: they are not lower motor neuron evidence (Blumenfeld 3e p. 286). */
+const notCentral: Cond = { not: fn("centralMarker") };
 const d = (id: string, when: Cond, es: string, en: string): Discriminator => ({ id, when, es, en });
 const MEDIAN_FOREARM = ["thumb_flexion", "finger_flexion_median", "forearm_pronation", "wrist_flexion"];
 /** MedBot ronda 3 (LOC-PN-021/022): proximal median = FCR + pronator teres (not the AIN muscles FPL / FDP II–III). */
@@ -62,14 +65,17 @@ const LIST: Discriminator[] = [
   d("DSC-LEGS_SYMMETRIC", fn("legSymmetry", { is: "symmetric" }), "afectación de piernas simétrica", "symmetric leg involvement"),
   d("DSC-LEGS_ASYMMETRIC", fn("legSymmetry", { is: "asymmetric" }), "afectación de piernas asimétrica (radicular)", "asymmetric (radicular) leg involvement"),
   d("DSC-EXTENSOR_PLANTAR", LR((s) => ({ val: `/reflexes/plantar/${s}/response`, in: ["extensor"] })), "plantar extensor (signo de primera motoneurona: médula/cono, no cola)", "extensor plantar (upper motor neuron sign: cord/conus, not cauda)"),
-  d("DSC-PATELLAR_REDUCED", LR((s) => fn("dtrIs", { reflex: "patellar", is: "reduced", side: s })), "rotuliano disminuido (L3–L4: raíces por encima del cono)", "reduced knee jerk (L3–L4: roots above the conus)"),
+  d("DSC-PATELLAR_REDUCED", { all: [notCentral, LR((s) => fn("dtrIs", { reflex: "patellar", is: "reduced", side: s }))] }, "rotuliano disminuido (L3–L4: raíces por encima del cono)", "reduced knee jerk (L3–L4: roots above the conus)"),
   d("DSC-PATELLAR_KEPT_ACHILLES_LOST", { all: [fn("dtrIs", { reflex: "patellar", is: "normal", side: "L" }), fn("dtrIs", { reflex: "patellar", is: "normal", side: "R" }), LR((s) => fn("dtrIs", { reflex: "achilles", is: "reduced", side: s }))] },
     "rotulianos normales con aquíleo disminuido (patrón sacro/epicono: no separa cono de cola baja)", "normal knee jerks with reduced ankle jerk (sacral/epiconus pattern: does not separate conus from low cauda)"),
+  d("DSC-SACRAL_SPARING", fn("sacralSparing"), "respeto sacro (S3–S5 normales con déficit por debajo de un nivel o en las piernas): lesión intramedular", "sacral sparing (S3–S5 normal with loss below a level or in the legs): intramedullary lesion"),
+  d("DSC-BILAT_UMN_LEGS", fn("bilatUmn", { limbs: "legs" }), "signos de primera motoneurona en ambas piernas", "upper motor neuron signs in both legs"),
+  d("DSC-SADDLE", fn("saddle"), "hipoestesia en silla de montar (raíces sacras o cono)", "saddle sensory loss (sacral roots or conus)"),
   d("DSC-SPHINCTER", fn("sphincter"), "disfunción esfinteriana/reflejos sacros abolidos", "sphincter dysfunction / absent sacral reflexes"),
   d("DSC-POLYRADICULAR", fn("polyradicular"), "debilidad de segunda motoneurona en miotomas no contiguos (polirradicular)", "LMN weakness in non-contiguous myotomes (polyradicular)"),
   d("DSC-SACRAL_LEVEL", fn("sacralLevel"), "nivel sensitivo en segmentos sacros (orienta al cono medular)", "sensory level in sacral segments (points to the conus medullaris)"),
-  d("DSC-LEG_AREFLEXIA", LR((s) => fn("dtrIs", { reflexes: ["patellar", "achilles"], is: "reduced", side: s, all: true })), "arreflexia o hiporreflexia de la pierna (segunda motoneurona; también posible en el shock medular)", "leg hypo/areflexia (lower motor neuron; also possible in spinal shock)"),
-  d("DSC-LMN_BILATERAL_NO_UMN", { all: [fn("lmn", { side: "L" }), fn("lmn", { side: "R" }), { not: LR((s) => fn("umn", { side: s })) }] },
+  d("DSC-LEG_AREFLEXIA", { all: [notCentral, LR((s) => fn("dtrIs", { reflexes: ["patellar", "achilles"], is: "reduced", side: s, all: true }))] }, "arreflexia o hiporreflexia de la pierna (segunda motoneurona; también posible en el shock medular)", "leg hypo/areflexia (lower motor neuron; also possible in spinal shock)"),
+  d("DSC-LMN_BILATERAL_NO_UMN", { all: [notCentral, fn("lmn", { side: "L" }), fn("lmn", { side: "R" }), { not: LR((s) => fn("umn", { side: s })) }] },
     "segunda motoneurona en ambas piernas sin signos de primera motoneurona", "lower motor neuron signs in both legs without upper motor neuron signs"),
   // ---- cortex vs subcortex
   d("DSC-HEMIPARESIS_EQUAL_NO_CORTICAL", { all: [fn("hemiparesis", { mode: "equal" }), { val: "/cranial_nerves/VII/lower_face/{S}", in: ["weak"] },
@@ -112,7 +118,8 @@ const LIST: Discriminator[] = [
     "fatigabilidad objetiva", "objective fatigability"),
   d("DSC-ORBICULARIS_WEAK", fn("anyVal", { pointers: ["/cranial_nerves/VII/eye_closure/L", "/cranial_nerves/VII/eye_closure/R"], in: ["weak"] }),
     "debilidad del orbicular de los ojos", "orbicularis oculi weakness"),
-  d("DSC-THORACIC_LEVEL", fn("level", { above: "L1" }), "nivel sensitivo por encima de L1 (médula, no cola de caballo)", "sensory level above L1 (cord, not cauda equina)"),
+  // ALG-B-05: «above L2» = first abnormal segment L1 or higher. The cauda equina holds the roots below L1–L2 (Blumenfeld 3e p. 332).
+  d("DSC-THORACIC_LEVEL", fn("level", { above: "L2" }), "nivel sensitivo en L1 o por encima (médula, no cola de caballo)", "sensory level at L1 or above (cord, not cauda equina)"),
   d("DSC-ROMBERG", { val: "/gait/romberg/result", in: ["positive"] }, "Romberg positivo (ataxia sensitiva)", "positive Romberg (sensory ataxia)"),
   // ---- visual pathway (Blumenfeld 3e KCC 11.2, Figure 11.15; evidence/rules/LOC-VIS-*.json, LOC-CTX-004.json)
   d("DSC-VF_MACULAR_SPARING", { val: "/cranial_nerves/II/visual_fields/macular_sparing", in: [true] },

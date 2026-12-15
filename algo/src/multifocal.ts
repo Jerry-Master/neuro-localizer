@@ -6,12 +6,17 @@
 //   + Σ positive discriminators + Σ negative discriminators whose findings no partner explains
 //   + prior(C) − PARSIMONY·(k − 1)
 // prior(C) = max prior + Σ min(0, other priors): a second lesion never adds frequency weight (Occam).
-// Accepted only if every member explains ≥ 1 finding no other member explains and the combination beats the best single
-// hypothesis by ≥ MARGIN. With the defaults a second lesion needs ≈ 2 findings of its own.
+// Accepted only if every member explains ≥ 1 finding no other member explains, the combination beats the best single
+// hypothesis by ≥ MARGIN and (ALG-B-09) it explains abnormal findings of weight ≥ MF_MIN_GAIN that the best single
+// hypothesis does NOT explain. A single lesion that explains everything never loses to two: the pair could only win on
+// the sum of its members' discriminators and priors, which is not evidence for a second lesion. With the defaults a
+// second lesion needs ≈ 2 findings of its own.
 
 export const MF_PARSIMONY = 2;
 export const MF_MARGIN = 0.5;
 export const MF_MAX_LESIONS = 3;
+/** Minimum weight of abnormal findings the combination explains and the best single hypothesis does not (ALG-B-09). */
+export const MF_MIN_GAIN = 1;
 /** Candidate pool size (by single score and by coverage) — keeps the search O(N²) small and deterministic. */
 const POOL = 14;
 
@@ -72,16 +77,17 @@ export function scoreCombo(hs: MfHyp[], abnormal: string[], wt: (p: string) => n
   return { key, fit, prior, explains, unexplained, unique };
 }
 
-/** Best multifocal explanation, or null when a single lesion is as good (deterministic: ties → pool order). */
-export function findMultifocal(cands: MfHyp[], abnormal: string[], bestSingleKey: number, wt: (p: string) => number,
-  w: { explained: number; unexplained: number; hard: number; incompatible: number; soft: number }): MfResult | null {
-  if (abnormal.length < 2 || cands.length < 2) return null;
+type MfW = { explained: number; unexplained: number; hard: number; incompatible: number; soft: number };
+
+/** Greedy pair + extension search over the candidate pool. `accept` filters combinations (ALG-B-09 gate: findings of its own AND gain over the best single). */
+function search(cands: MfHyp[], abnormal: string[], wt: (p: string) => number, w: MfW, accept: (s: ReturnType<typeof scoreCombo>) => boolean) {
   const byKey = [...cands].sort((a, b) => b.key - a.key || a.idx - b.idx);
   const byCov = [...cands].sort((a, b) => b.explains.length - a.explains.length || b.key - a.key || a.idx - b.idx);
   const pool: MfHyp[] = [];
   for (const h of [...byKey.slice(0, POOL), ...byCov.slice(0, POOL)]) if (!pool.includes(h) && h.explains.length) pool.push(h);
+  // The gate is part of validity (PR #27 review B1): a combination without gain can never be «the best» and hide a gainful one.
   const valid = (hs: MfHyp[], s: ReturnType<typeof scoreCombo>) =>
-    new Set(hs.map((h) => h.site)).size === hs.length && s.unique.every((u) => u.length > 0);
+    new Set(hs.map((h) => h.site)).size === hs.length && s.unique.every((u) => u.length > 0) && accept(s);
   let best: { hs: MfHyp[]; s: ReturnType<typeof scoreCombo> } | null = null;
   const better = (s: ReturnType<typeof scoreCombo>) => !best || s.key > best.s.key + 1e-9;
   for (let i = 0; i < pool.length; i++) for (let j = i + 1; j < pool.length; j++) {
@@ -97,9 +103,35 @@ export function findMultifocal(cands: MfHyp[], abnormal: string[], bestSingleKey
     }
     if (ext) best = ext;
   }
-  if (!best || best.s.key < bestSingleKey + MF_MARGIN) return null;
+  return best;
+}
+const toResult = (best: NonNullable<ReturnType<typeof search>>): MfResult => {
   // members ordered by how much each explains on its own (then by single score)
-  const order = best.hs.map((h, i) => ({ h, u: best!.s.unique[i] })).sort((a, b) => b.u.length - a.u.length || b.h.key - a.h.key || a.h.idx - b.h.idx);
+  const order = best.hs.map((h, i) => ({ h, u: best.s.unique[i] })).sort((a, b) => b.u.length - a.u.length || b.h.key - a.h.key || a.h.idx - b.h.idx);
   return { members: order.map((x) => x.h.idx), key: best.s.key, fit: best.s.fit, prior: best.s.prior, explains: best.s.explains,
     unexplained: best.s.unexplained, unique: order.map((x) => x.u) };
+};
+const openOf = (abnormal: string[], bestSingleExplains?: string[]) => (bestSingleExplains ? abnormal.filter((p) => !bestSingleExplains.includes(p)) : abnormal);
+
+/** Best multifocal explanation, or null when a single lesion is as good (deterministic: ties → pool order).
+ *  `bestSingleExplains` = findings the best single lesion explains SPECIFICALLY (engine passes `explainsSpecific`, not whole-system globs). */
+export function findMultifocal(cands: MfHyp[], abnormal: string[], bestSingleKey: number, wt: (p: string) => number,
+  w: MfW, bestSingleExplains?: string[]): MfResult | null {
+  if (abnormal.length < 2 || cands.length < 2) return null;
+  // ALG-B-09: what the best single lesion leaves open; a combination must explain some of it.
+  const open = openOf(abnormal, bestSingleExplains);
+  const gain = (s: { explains: string[] }) => s.explains.filter((p) => open.includes(p)).reduce((a, p) => a + wt(p), 0);
+  if (open.reduce((a, p) => a + wt(p), 0) < MF_MIN_GAIN) return null;
+  const best = search(cands, abnormal, wt, w, (s) => gain(s) >= MF_MIN_GAIN);
+  if (!best || best.s.key < bestSingleKey + MF_MARGIN) return null;
+  return toResult(best);
+}
+
+/** The combination the ALG-B-09 gate vetoed: it scores ≥ MARGIN above the best single lesion but explains nothing the single does not already cover
+ *  (typically through a broad `explains`). The single may still be right, but «one lesion, 0.95» is not warranted: the engine reports it as CONTESTED. */
+export function findVetoed(cands: MfHyp[], abnormal: string[], bestSingleKey: number, wt: (p: string) => number,
+  w: MfW, bestSingleExplains: string[]): MfResult | null {
+  if (abnormal.length < 2 || cands.length < 2) return null;
+  const best = search(cands, abnormal, wt, w, () => true);
+  return best && best.s.key >= bestSingleKey + MF_MARGIN ? toResult(best) : null;
 }
