@@ -297,7 +297,10 @@ export const SYNDROME_RULES: LocRule[] = [
   // plantars: spinal shock). Paraparesis + pain/temperature loss with touch, vibration and position spared + both arms examined
   // normal → anterior thoracic cord, height open (saddle pain + touch loss with vibration spared is a cauda pattern: not enough).
   L("LOC-SC-005", "none", { all: [fn("weakIn", { side: "L", limb: "leg" }), fn("weakIn", { side: "R", limb: "leg" }),
-      { any: [{ all: [sign("SIGN.DISSOCIATED_SENSORY_LOSS", "any"), fn("level", { modalities: ["pain_temp"] })] }, { all: [ARMS_NORMAL, fn("sttOnly"), fn("legWeakProx")] }] }] },
+      { any: [{ all: [sign("SIGN.DISSOCIATED_SENSORY_LOSS", "any"), fn("level", { modalities: ["pain_temp"] })] }, { all: [ARMS_NORMAL, fn("sttOnly"), fn("legWeakProx")] },
+        // D-0.13.1 (N15): pain/temperature loss with touch normal, vibration/position NOT abnormal (they may be unexamined) and a cord-compatible
+        // distribution: SC-005 returns as a rival of the capped cauda; when vibration/position are unexamined it is capped 0.6 and approximate (variant below).
+        { all: [ARMS_NORMAL, fn("dissocPT"), fn("cordDistribution"), fn("legWeakProx"), { not: { any: [{ val: "/sensory/overall/vibration", in: ["abnormal"] }, { val: "/sensory/overall/proprioception", in: ["abnormal"] }] } }] }] }] },
     "Paraparesia con nivel termoalgésico y vibración/posición conservadas: síndrome medular anterior {range} (dos tercios anteriores: vía corticoespinal, espinotalámica y astas anteriores).",
     "Paraparesis with a pain/temperature level and preserved vibration/position: anterior cord syndrome {range} (anterior two thirds: corticospinal, spinothalamic tracts and anterior horns).",
     { level: "spinal_cord", lesionSide: "bilateral", span: "transverse", prior: 0, lesion_pattern: "anterior_cord",
@@ -313,7 +316,12 @@ export const SYNDROME_RULES: LocRule[] = [
       structure: { atlas_id: "sc.t6.m.cord", es: "Médula anterior torácica, altura no determinable (falta nivel sensitivo)", en: "Anterior thoracic cord, height undetermined (no sensory level)" },
       highlight: [...BILAT("sc.t6.{x}.lateral_corticospinal"), ...BILAT("sc.t6.{x}.lateral_spinothalamic"), ...BILAT("sc.t6.{x}.ventral_horn")].map((h) => ({ ...h, role: "candidate" as const })),
       camera: { focus: "sc.t6.m.cord", view: "anterior" },
-      suggest: [{ pointer: "/sensory/level/pain_temp", es: "Nivel sensitivo de dolor y temperatura en el tronco (pinchazo de abajo arriba): fija la altura de la lesión.", en: "Pain/temperature sensory level on the trunk (pinprick from below upwards): fixes the height of the lesion." }] } }]),
+      suggest: [{ pointer: "/sensory/level/pain_temp", es: "Nivel sensitivo de dolor y temperatura en el tronco (pinchazo de abajo arriba): fija la altura de la lesión.", en: "Pain/temperature sensory level on the trunk (pinprick from below upwards): fixes the height of the lesion." }] } },
+     // D-0.13.1: no level and no sensory regions (distribution unknown): cap 0.7 (MedBot preferred ≤0.7). Later variant overrides the 0.8 above.
+     { when: { all: [{ not: fn("level", { modalities: ["pain_temp"] }) }, fn("noSensoryRegions")] }, set: { cap: 0.7 } },
+     // D-0.13.1 (N15): vibration/position not examined: «spared» cannot be claimed, so at most 0.6 and approximate; prior −1.5 (the cauda keeps its −3 dissociation
+     // penalty, so without this the cord would lead 0.6 vs 0.12 and be named alone): the two end level and the headline names both.
+     { when: { all: [{ not: fn("level", { modalities: ["pain_temp"] }) }, { any: [{ not: { val: "/sensory/overall/vibration", in: ["normal", "abnormal"] } }, { not: { val: "/sensory/overall/proprioception", in: ["normal", "abnormal"] } }] }] }, set: { cap: 0.6, approximate: true, prior: -1.5 } }]),
 
   L("LOC-SC-006", "none", { all: [{ any: [fn("patternSpan"), { all: [fn("armsGtLegs"), { any: [sign("SIGN.UMN_PATTERN", "any"), fn("weakIn", { side: "L", limb: "leg", definite: false }), fn("weakIn", { side: "R", limb: "leg", definite: false }), sign("SIGN.SPHINCTER_DYSFUNCTION", "any")] }] }] }, fn("centralSpan")] },
     "Brazos más débiles que piernas y/o hipoestesia suspendida en capa: síndrome centromedular {range} (sustancia gris central y fibras más mediales de los haces).",
