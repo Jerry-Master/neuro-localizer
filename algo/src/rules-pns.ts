@@ -79,7 +79,7 @@ export const PNS_RULES: LocRule[] = [
       // ALG-B-07: roots carry no upper motor neuron signs. Any pyramidal sign (extensor plantar, spasticity, sustained clonus,
       // brisk asymmetric reflexes, Hoffmann) is a finding the cauda cannot produce, one penalty per finding; a multifocal
       // partner (cord) may explain it (Blumenfeld 3e p. 246: cauda equina = lower motor neuron signs).
-      contradicts: [{ when: fn("anyPyramidal"), kind: "incompatible" }],
+      contradicts: [{ when: fn("pyramidalSolid"), kind: "incompatible" }],
       // 0.7.0 MedBot batch-03 P0 #6 (pending): a thoracic sensory level cannot come from the cauda equina (spinal shock).
       // ALG-B-03: roots carry every modality: pain/temperature loss with touch spared is a cord sign. (Vibration spared is
       // not: saddle loss is pinprick and touch, and ankle vibration is often normal in a cauda lesion.)

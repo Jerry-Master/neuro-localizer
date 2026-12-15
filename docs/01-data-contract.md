@@ -87,6 +87,9 @@ New in 0.2.1: `LOC-SUB-002` (dominant striatocapsular), `LOC-CTX-003` (isolated 
 Near-miss tests (8, `engine.test.ts`): peroneal → L5 / sciatic / deep peroneal; ulnar elbow → Guyon; CTS → proximal median; radial → PIN; conus → cauda; conus + extensor plantars stays conus.
 
 ## 8. CHANGELOG
+### ruleset 0.13.1 — 2026-12-15 (output values only; schemas unchanged)
+- Sin campos nuevos ni cambios de esquema (`SCHEMA_VERSION` 0.4.3). Cambia el texto del aviso `SPINAL_SHOCK_POSSIBLE` («con nivel sensitivo» → «en un cuadro medular») y el `structure.label` / `headline.label` de LOC-SC-005 sin nivel («Médula anterior torácica, altura no determinable»); los disparadores de LOC-SC-005, LOC-PNP-002 y el veto piramidal de LOC-CE-001 se estrechan (ver `CHANGELOG-ruleset.md` 0.13.1, `decisions.md` D-0.13.1).
+
 ### localization 0.4.3 / ruleset 0.9.2 — 2026-12-05 (additive, output only)
 - `headline.alternatives` (optional, `string[]`, ≥ 2): present only when the top specific hypotheses are tied: c1 − c2 < 0.10, or c1 < 0.5 with different levels and c1 < 2·c2 (up to 3). A tie is `status: low_confidence`, `summary.most_likely: null`, the tied hypotheses' highlight regions are `candidate` (none `lesion`). Their `structure.short_label`s in rank order; `headline.label` then names all of them («A o B» / «A or B», second label lower-cased). No tie → field absent, `label` unchanged. **NeuroUI: show `headline.label` as is (or `alternatives` as chips); `hypotheses[].structure.atlas_id` may be absent (AUT-001, NMJ-003): never focus on it.** New derived sign `SIGN.MONOPARESIS_ARM` (DRV-MOT-006) and rules LOC-CTX-009, LOC-SC-010. Isolated arm monoparesis and arm + UMN signs without face/leg/sensory findings are `low_confidence` (≤ 0.6, no `summary.confident`).
 
