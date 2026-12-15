@@ -147,6 +147,11 @@ export function predicateText(fn: string, a: Record<string, any>, l: Locale): st
     case 'armsGtLegs': return es ? 'brazos más débiles que piernas (distal)' : 'arms weaker than legs (distally)'
     case 'centralSpan': return es ? 'tramo medular del patrón suspendido (por defecto C5–T1)' : 'cord span of the suspended pattern (default C5–T1)'
     case 'areflexia': return es ? `reflejos disminuidos o abolidos en ambos lados (al menos ${a.min ?? 4})` : `reduced or absent reflexes on both sides (at least ${a.min ?? 4})`
+    // ruleset 0.13.x (D-0.13.1): without these the review view rendered every one of them as «criterio clínico»
+    case 'centralMarker': return es ? 'marcador central (nivel sensitivo por encima de L2, pérdida termoalgésica aislada, signo piramidal sólido, parálisis facial central o afasia)' : 'central marker (sensory level above L2, isolated pain/temperature loss, solid pyramidal sign, central facial palsy or aphasia)'
+    case 'sttOnly': return es ? 'pérdida termoalgésica con tacto, vibración y posición explorados y normales, en distribución medular' : 'pain/temperature loss with touch, vibration and position examined and normal, in a cord distribution'
+    case 'pyramidalSolid': return es ? 'signo piramidal sólido (plantar extensor, espasticidad, clono sostenido, o dos signos de apoyo)' : 'solid pyramidal sign (extensor plantar, spasticity, sustained clonus, or two supporting signs)'
+    case 'legWeakProx': return a.distal ? (es ? 'debilidad proximal y distal en ambas piernas' : 'proximal and distal weakness in both legs') : (es ? 'debilidad proximal (cadera o rodilla) en ambas piernas' : 'proximal (hip or knee) weakness in both legs')
     case 'proximalSym': return es ? 'debilidad proximal simétrica' : 'symmetric proximal weakness'
     case 'distalSensoryBilateral': return es ? 'hipoestesia distal en ambas piernas (calcetín o guante)' : 'distal sensory loss in both legs (stocking or glove)'
     case 'rigidity': return es ? `rigidez${a.side ? ` (${sideTxt(a.side, l, 'S')})` : ''}` : 'rigidity'

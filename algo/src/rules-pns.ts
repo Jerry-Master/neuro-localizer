@@ -35,8 +35,8 @@ export const PNS_DERIVE: DeriveRule[] = [
 ];
 
 type Hyp = LocRule["hyp"];
-const L = (id: string, forEach: "side" | "none", when: Cond, es: string, en: string, hyp: Hyp): LocRule =>
-  ({ id, stage: "localize", forEach, validation: "pending", review: REV, when, text: { es, en }, hyp });
+const L = (id: string, forEach: "side" | "none", when: Cond, es: string, en: string, hyp: Hyp, variants?: LocRule["variants"]): LocRule =>
+  ({ id, stage: "localize", forEach, validation: "pending", review: REV, when, text: { es, en }, hyp, ...(variants ? { variants } : {}) });
 const nerve = (atlas: string, es: string, en: string, code: string | null, cEs = "", cEn = "") =>
   ({ structure: { atlas_id: atlas, es, en }, syndrome: code ? { code, es: cEs, en: cEn } : null, territory: null });
 const BR = "pns.brachial.{s}";
@@ -69,18 +69,30 @@ export const PNS_RULES: LocRule[] = [
       camera: { focus: "sc.conus", view: "posterior" } }),
   L("LOC-CE-001", "side", { all: [{ any: [fn("saddle"), fn("sphincter")] },
       { any: [fn("polyradicular"), fn("weakIn", { limb: "leg", definite: false }), fn("dtrIs", { reflexes: ["patellar", "achilles"], is: "reduced" })] }, fn("moreAffected")] },
-    "Debilidad de segunda motoneurona polirradicular y asimétrica (predominio {S}) con silla de montar/esfínteres: cola de caballo (raíces L2–S5 bajo el cono).",
-    "Asymmetric polyradicular LMN weakness ({S} predominant) with saddle/sphincter involvement: cauda equina (L2–S5 roots below the conus).",
+    "Debilidad de las piernas de tipo segunda motoneurona (a menudo asimétrica, predominio {S}) con silla de montar/esfínteres: cola de caballo (raíces L2–S5 bajo el cono).",
+    "Lower motor neuron leg weakness (often asymmetric, {S} predominant) with saddle/sphincter involvement: cauda equina (L2–S5 roots below the conus).",
     { level: "root", sublevel: "cauda_equina", span: { from: "L2", to: "S5" }, lesionSide: "midline", prior: 0.5, lesion_pattern: "polyradicular", layers: ["peripheral_nerves", "spinal_cord"],
       structure: { atlas_id: "pns.m.cauda_equina", es: "Cola de caballo", en: "Cauda equina" },
       syndrome: { code: "SYN.CAUDA_EQUINA", es: "Síndrome de cola de caballo", en: "Cauda equina syndrome" }, territory: null,
-      explains: [...SACRAL, "/sensory/**", ...LEG_MOTOR_EXPL, ...["patellar", "adductor", "medial_hamstring", "tibialis_posterior", "achilles"].map((r) => `/reflexes/deep_tendon/${r}/*`), "/gait/**"],
-      contradicts: [],
+      // ALG-B-04: leg hypotonia is a lower motor neuron sign the cauda produces (spastic tone is an incompatible finding below).
+      explains: [...SACRAL, "/sensory/**", ...LEG_MOTOR_EXPL, "/motor/tone/lower_limb/*", ...["patellar", "adductor", "medial_hamstring", "tibialis_posterior", "achilles"].map((r) => `/reflexes/deep_tendon/${r}/*`), "/gait/**"],
+      // ALG-B-07: roots carry no upper motor neuron signs. Any pyramidal sign (extensor plantar, spasticity, sustained clonus,
+      // brisk asymmetric reflexes, Hoffmann) is a finding the cauda cannot produce, one penalty per finding; a multifocal
+      // partner (cord) may explain it (Blumenfeld 3e p. 246: cauda equina = lower motor neuron signs).
+      contradicts: [{ when: fn("pyramidalSolid"), kind: "incompatible" }],
       // 0.7.0 MedBot batch-03 P0 #6 (pending): a thoracic sensory level cannot come from the cauda equina (spinal shock).
+      // ALG-B-03: roots carry every modality: pain/temperature loss with touch spared is a cord sign. (Vibration spared is
+      // not: saddle loss is pinprick and touch, and ankle vibration is often normal in a cauda lesion.)
       discriminators: [{ id: "DSC-THORACIC_LEVEL", weight: -4 }, { id: "DSC-LEGS_ASYMMETRIC", weight: 1 }, { id: "DSC-PATELLAR_REDUCED", weight: 1 }, { id: "DSC-POLYRADICULAR", weight: 0.5 },
-        { id: "DSC-EXTENSOR_PLANTAR", weight: -3 }, { id: "DSC-LEGS_SYMMETRIC", weight: -0.5 }],
+        { id: "DSC-LEGS_SYMMETRIC", weight: -0.5 }, { id: "DSC-DISSOCIATED_SENSORY", weight: -3 }],
       highlight: [{ atlas_id: "pns.m.cauda_equina", role: "lesion" }, { atlas_id: "pns.cauda_equina.l.group", role: "lesion" }, { atlas_id: "pns.cauda_equina.r.group", role: "lesion" }, { atlas_id: "sc.conus", role: "spared",
         when: { not: fn("anyVal", { pointers: ["/reflexes/plantar/L/response", "/reflexes/plantar/R/response"], in: ["extensor"] }) } }],
       camera: { focus: "pns.m.cauda_equina", view: "posterior" },
-      suggest: [{ pointer: "/sphincters/anal_tone", es: "Tono anal y residuo posmiccional: urgencia quirúrgica si alterados.", en: "Anal tone and post-void residual: surgical emergency if abnormal." }] }),
+      suggest: [{ pointer: "/sphincters/anal_tone", es: "Tono anal y residuo posmiccional: urgencia quirúrgica si alterados.", en: "Anal tone and post-void residual: surgical emergency if abnormal." }] },
+    // 0.13.0 (ALG-B-03): a central marker the cauda cannot produce (thoracic level, pain/temperature loss with touch spared, pyramidal
+    // sign) leaves at most an approximate cauda: without a cord rule that fires, it would otherwise reach 0.95 for lack of a rival.
+    [{ when: fn("centralMarker"), set: { cap: 0.5, approximate: true } },
+     // D-0.13.1 (N15): pain/temperature loss with touch normal (vibration/position may be unexamined) is not the typical root pattern: at most
+     // an approximate cauda 0.6. Saddle loss is excluded (an incomplete cauda with pinprick-only saddle loss stays the cauda).
+     { when: fn("dissocPT"), set: { cap: 0.6, approximate: true } }]),
 ];

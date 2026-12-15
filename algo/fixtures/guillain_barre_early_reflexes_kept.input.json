@@ -1,0 +1,191 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "ex-guillain-barre-early-reflexes-kept",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "handedness": "right",
+    "provenance": {
+      "/mental_status": "form",
+      "/speech": "form",
+      "/cranial_nerves": "form",
+      "/motor": "form",
+      "/reflexes": "form",
+      "/sensory": "form",
+      "/coordination": "form",
+      "/gait": "form",
+      "/sphincters": "form"
+    }
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "language": {
+      "fluency": "fluent",
+      "comprehension": "intact",
+      "naming": "intact",
+      "aphasia_type": "none"
+    },
+    "neglect": {
+      "side": "none"
+    }
+  },
+  "speech": {
+    "dysarthria": "absent"
+  },
+  "cranial_nerves": {
+    "II": {
+      "visual_fields": {
+        "pattern": "full"
+      }
+    },
+    "pupils": {
+      "size": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "light_reaction": {
+        "R": "brisk",
+        "L": "brisk"
+      }
+    },
+    "eyelids": {
+      "ptosis": {
+        "R": "none",
+        "L": "none"
+      }
+    },
+    "eom": {
+      "diplopia": "absent",
+      "nystagmus": {
+        "present": "absent"
+      }
+    },
+    "VII": {
+      "forehead": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "eye_closure": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "lower_face": {
+        "R": "normal",
+        "L": "normal"
+      }
+    }
+  },
+  "motor": {
+    "groups": {
+      "shoulder_abduction": {
+        "R": "4",
+        "L": "4"
+      },
+      "elbow_flexion": {
+        "R": "4",
+        "L": "4"
+      },
+      "elbow_extension": {
+        "R": "4",
+        "L": "4"
+      },
+      "wrist_extension": {
+        "R": "4",
+        "L": "4"
+      },
+      "finger_flexion": {
+        "R": "4",
+        "L": "4"
+      },
+      "finger_abduction": {
+        "R": "4",
+        "L": "4"
+      },
+      "hip_flexion": {
+        "R": "3",
+        "L": "3"
+      },
+      "knee_extension": {
+        "R": "3",
+        "L": "3"
+      },
+      "knee_flexion": {
+        "R": "3",
+        "L": "3"
+      },
+      "ankle_dorsiflexion": {
+        "R": "3",
+        "L": "3"
+      },
+      "ankle_plantarflexion": {
+        "R": "3",
+        "L": "3"
+      }
+    },
+    "tone": {
+      "upper_limb": {
+        "R": "reduced",
+        "L": "reduced"
+      },
+      "lower_limb": {
+        "R": "reduced",
+        "L": "reduced"
+      }
+    }
+  },
+  "reflexes": {
+    "deep_tendon": {
+      "biceps": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "triceps": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "brachioradialis": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "patellar": {
+        "R": "2+",
+        "L": "2+"
+      },
+      "achilles": {
+        "R": "2+",
+        "L": "2+"
+      }
+    },
+    "plantar": {
+      "R": {
+        "response": "flexor"
+      },
+      "L": {
+        "response": "flexor"
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "pain_temp": "normal",
+      "light_touch": "normal",
+      "vibration": "abnormal",
+      "proprioception": "normal"
+    }
+  },
+  "coordination": {
+    "finger_nose": {
+      "R": "normal",
+      "L": "normal"
+    }
+  },
+  "gait": {
+    "pattern": "unable"
+  },
+  "sphincters": {
+    "bladder": "normal"
+  }
+}

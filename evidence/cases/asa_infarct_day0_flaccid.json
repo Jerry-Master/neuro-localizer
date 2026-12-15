@@ -1,0 +1,22 @@
+{
+  "id": "asa_infarct_day0_flaccid",
+  "claim": "Paraplejía flácida y arrefléxica con plantares mudos, retención e incontinencia fecal, pérdida termoalgésica con tacto, vibración y posición normales, brazos normales y sin nivel explorado → médula anterior torácica (infarto de la arteria espinal anterior en shock medular), altura no determinable.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 (síndrome medular anterior)",
+      "type": "textbook",
+      "page": "292",
+      "quote": "Incontinence is common because the descending pathways controlling sphincter function tend to be more ventrally located",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.2 (shock medular)",
+      "type": "textbook",
+      "page": "286",
+      "quote": "In acute, severe lesions such as trauma, there is often initially a phase of spinal shock characterized by flaccid paralysis below the lesion, loss of tendon reflexes",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "ALG-B-03. Antes de 0.13.0: multifocal «cola de caballo + raíces y nervios periféricos». Ahora: LOC-SC-005 0,80 (tope sin nivel)."
+}

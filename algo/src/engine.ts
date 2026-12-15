@@ -23,8 +23,8 @@ const TIE_EPS = 0.10;
 /** A single lesion that wins only because the multifocal gate vetoed a better-scoring pair is CONTESTED (PR #27 review I-03): never above this confidence. */
 const CONTESTED_CAP = 0.6;
 export const SCHEMA_VERSION = "0.4.3";
-export const ENGINE_VERSION = "0.7.0";
-export const RULESET_VERSION = "0.12.1";
+export const ENGINE_VERSION = "0.7.1";
+export const RULESET_VERSION = "0.13.1";
 /** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
  *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
 const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string } } }[]): number[] => {
@@ -232,7 +232,8 @@ export const localize = (examIn: any, options: Options = {}): any => {
       if (typeof tpl.span === "object") span = { ...tpl.span };
       if (tpl.span === "root") span = { from: rule.root!, to: rule.root! };
       if (tpl.span === "hemicord") span = cordSpan(ctx, [S!], [opp(S!)]) ?? openCordSpan(ctx) ?? undefined;
-      if (tpl.span === "transverse") span = cordSpan(ctx, ["L", "R"], ["L", "R"]) ?? undefined;
+      // ALG-B-03: no sensory level → open thoracic height (T1–T12) when both arms are spared, as for the hemicord.
+      if (tpl.span === "transverse") span = cordSpan(ctx, ["L", "R"], ["L", "R"]) ?? openCordSpan(ctx) ?? undefined;
       if (tpl.span === "params" && typeof r.params.span_from === "string" && typeof r.params.span_to === "string") span = { from: r.params.span_from, to: r.params.span_to };
       if (tpl.span && !span) return null;
       const rootMuscles = rule.root ? MUSCLES.filter((m) => m.roots.includes(rule.root!)).map((m) => m.id) : [];
@@ -528,9 +529,13 @@ export const localize = (examIn: any, options: Options = {}): any => {
     // 0.9.0: an approximate (low_confidence) leader never gets the «seguro» rung (NeuroQA: «seguro» 99 % for a leg monoparesis).
     if (approxTop && status === "low_confidence") summary.confident = null;
     // 0.9.2: the structure rung of a CAPPED leader never claims more than its cap (MedBot 0.9.1: «seguro 0.99» next to a 0.80 cap): clamp it and re-pick the confident rung.
-    if (!mf && !approxTop && top && top.tpl.cap !== undefined && top.tpl.cap < RANK_RULE.maxConfidence) {
-      const st = summary.ladder.find((x: any) => x.scope === "structure");
-      if (st && st.probability > top.tpl.cap) { st.probability = top.tpl.cap; summary.confident = [...summary.ladder].reverse().find((x: any) => x.probability >= CONFIDENT) ?? null; }
+    // D-0.13.1: also for an APPROXIMATE capped leader (approxTop skipped it: N24 showed the cauda at 0.94 next to a 0.60 cap).
+    // Only the structure rung is clamped (as in 0.9.2); level/side/region rungs keep the aggregate share, and ties are left to the tie handling.
+    if (!mf && top && top.tpl.cap !== undefined && top.tpl.cap < RANK_RULE.maxConfidence && tieIdx.length <= 1) {
+      const capTop = Math.min(top.tpl.cap, kept[0].c);
+      let clamped = false;
+      for (const st of summary.ladder) if (st.scope === "structure" && st.probability > capTop) { st.probability = capTop; clamped = true; }
+      if (clamped && !approxTop) summary.confident = [...summary.ladder].reverse().find((x: any) => x.probability >= CONFIDENT) ?? null;
     }
     // PR #27 review I-03: a CONTESTED single lesion keeps only a system-level «seguro» rung; its structure rung never exceeds the contested cap.
     if (contested) {

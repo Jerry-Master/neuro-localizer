@@ -1,6 +1,6 @@
 {
   "id": "LOC-SC-005",
-  "claim": "Paraparesia con nivel termoalgésico y vibración/posición conservadas ± incontinencia → médula anterior (dos tercios anteriores).",
+  "claim": "Paraparesia con pérdida termoalgésica y vibración/posición conservadas → médula anterior. Con nivel: su altura. Sin nivel, con tacto conservado y brazos explorados normales: médula anterior torácica, altura no determinable (tope 0,8).",
   "sources": [
     {
       "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
@@ -8,7 +8,22 @@
       "page": "292",
       "quote": "Damage to the anterolateral pathways causes loss of pain and temperature sensation below the level of the lesion, and damage to the anterior horn cells produces lower motor neuron weakness at the level of the lesion. With larger lesions, the lateral corticospinal tracts may also be involved",
       "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.2 (shock medular)",
+      "type": "textbook",
+      "page": "286",
+      "quote": "In acute, severe lesions such as trauma, there is often initially a phase of spinal shock characterized by flaccid paralysis below the lesion, loss of tendon reflexes",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3 (paraparesia)",
+      "type": "textbook",
+      "page": "245",
+      "quote": "LOCATIONS RULED IN: Bilateral leg areas of the primary motor cortex along the medial surface of the frontal lobes; lateral corticospinal tracts below T1 in the spinal cord",
+      "url": null
     }
   ],
-  "verdict": "supported"
+  "verdict": "partial",
+  "notes": "0.13.0 (ALG-B-03): el infarto de la arteria espinal anterior se explora a menudo en shock medular (flácido, arrefléxico, plantar mudo) y antes de mapear el nivel. Sin nivel, la regla dispara si hay pérdida termoalgésica con tacto, vibración y posición no alterados y ambos brazos explorados sin debilidad: con brazos normales la lesión está por debajo de T1 (p. 245). La altura queda abierta (T1–T12) y se pide el nivel sensitivo. El tope 0,8 es criterio de revisión, sin cifra en la fuente."
 }

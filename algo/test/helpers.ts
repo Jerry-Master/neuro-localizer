@@ -81,6 +81,8 @@ export const EXPECTED_TOP: Record<string, string> = {
   parkinsonism_right: "LOC-SUB-004", pca_hemianopia_right: "LOC-CTX-004", right_mca_neglect: "LOC-CTX-002", neglect_isolated_left: "LOC-CTX-006", s1_radiculopathy_left: "LOC-RAD-061",
   subacute_combined_degeneration: "LOC-SC-007", thalamic_pure_sensory_left: "LOC-SUB-003", transverse_myelitis_t6: "LOC-SC-001", vestibular_neuritis_right: "LOC-CN-008",
   weber_left: "LOC-BS-011", wernicke_left_temporal: "LOC-CTX-003",
+  // 0.13.0 cord vs cauda (ALG-B-03, B-07, F-09 c)
+  asa_infarct_day0_flaccid: "LOC-SC-005", cauda_equina_symmetric_central_disc: "LOC-CE-001", guillain_barre_early_reflexes_kept: "LOC-PNP-002",
 };
 /** Margin criterion (01 §6.1): top1 ≥ 0.5 and top1 ≥ 2 × top2. */
 export const marginOK = (o: any) => { const [a, b] = o.hypotheses; return a.confidence >= 0.5 && a.confidence >= 2 * (b?.confidence ?? 0); };
