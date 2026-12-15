@@ -18,5 +18,5 @@
     }
   ],
   "verdict": "supported",
-  "notes": "Pareja del dorado del día 0 (asa_infarct_day0_flaccid): pasado el shock medular, la misma lesión da signos de primera motoneurona. Las dos exploraciones llevan a la misma localización (LOC-SC-005 0,80)."
+  "notes": "Pareja del dorado del día 0 (asa_infarct_day0_flaccid): pasado el shock medular, la misma lesión da signos de primera motoneurona. Las dos exploraciones llevan a la misma localización (LOC-SC-005 0,70 desde N15 en 0.13.1; antes 0,80)."
 }

@@ -833,6 +833,7 @@ AND moreAffected()
   - INCOMPATIBLE (−1 per abnormal finding it cites) if: `pyramidalSolid()`
 - Discriminators (weight added to fit; + supports, − against): THORACIC_LEVEL -4, LEGS_ASYMMETRIC +1, PATELLAR_REDUCED +1, POLYRADICULAR +0.5, LEGS_SYMMETRIC -0.5, DISSOCIATED_SENSORY -3, SACRAL_SPARING -0.5
 - Variant: when `centralMarker()` → overrides cap, approximate
+- Variant: when `dissocPT()` → overrides cap, approximate
 - Evidence (`evidence/rules/LOC-CE-001.json`): **PARTIAL** — Debilidad de las piernas de segunda motoneurona (a menudo asimétrica) con anestesia en silla de montar o disfunción esfinteriana → cola de caballo. Sin signos de primera motoneurona y con todas las modalidades afectadas.
   - Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.4, p. 332 (textbook): “Impaired function of multiple nerve roots below L1 or L2 is called cauda equina syndrome … Sensory loss in an S2 to S5 distribution is sometimes called saddle anesthesia.”
   - Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 6 (paraparesia), p. 246 (textbook): “Cauda equina syndrome is associated with sphincter and erectile dysfunction, sensory loss in lumbar or sacral dermatomes, and lower motor neuron signs”
@@ -1175,6 +1176,16 @@ AND ((sign SIGN.DISSOCIATED_SENSORY_LOSS (side ANY) AND level(modalities=[pain_t
     AND sttOnly()
     AND legWeakProx()
     )
+  OR ((mus(side=L; groups=[shoulder_initial_abduction, shoulder_abduction, shoulder_adduction, shoulder_external_rotation, scapular_protraction, elbow_flexion, elbow_flexion_brachioradialis, elbow_extension, forearm_pronation, forearm_supination, wrist_extension, wrist_flexion, wrist_flexion_ulnar, finger_extension, finger_flexion, finger_flexion_median, finger_flexion_ulnar, finger_abduction, thumb_abduction, thumb_extension, thumb_flexion]; is=normal)
+      AND NOT weakIn(side=L; limb=arm; definite=false)
+      AND mus(side=R; groups=[shoulder_initial_abduction, shoulder_abduction, shoulder_adduction, shoulder_external_rotation, scapular_protraction, elbow_flexion, elbow_flexion_brachioradialis, elbow_extension, forearm_pronation, forearm_supination, wrist_extension, wrist_flexion, wrist_flexion_ulnar, finger_extension, finger_flexion, finger_flexion_median, finger_flexion_ulnar, finger_abduction, thumb_abduction, thumb_extension, thumb_flexion]; is=normal)
+      AND NOT weakIn(side=R; limb=arm; definite=false)
+      )
+    AND dissocPT()
+    AND cordDistribution()
+    AND legWeakProx()
+    AND NOT (exam[/sensory/overall/vibration] ∈ {abnormal} OR exam[/sensory/overall/proprioception] ∈ {abnormal})
+    )
   )
 ```
 - Clinical text (es): Paraparesia con nivel termoalgésico y vibración/posición conservadas: síndrome medular anterior {range} (dos tercios anteriores: vía corticoespinal, espinotalámica y astas anteriores).
@@ -1182,6 +1193,12 @@ AND ((sign SIGN.DISSOCIATED_SENSORY_LOSS (side ANY) AND level(modalities=[pain_t
 - Explains (exam pointer globs; abnormal findings matching these count as explained): `/motor/**`, `/reflexes/**`, `/sensory/**`, `/gait/**`, `/sphincters/*`
 - Discriminators (weight added to fit; + supports, − against): DC_SPARED +1
 - Variant: when `NOT level(modalities=[pain_temp])` → overrides cap, structure, highlight, camera, suggest (structure `sc.t6.m.cord` “Médula anterior torácica, altura no determinable (falta nivel sensitivo)”)
+- Variant: when `(NOT level(modalities=[pain_temp]) AND noSensoryRegions())` → overrides cap
+- Variant: when
+  ```
+     NOT level(modalities=[pain_temp])
+  AND (NOT exam[/sensory/overall/vibration] ∈ {normal, abnormal} OR NOT exam[/sensory/overall/proprioception] ∈ {normal, abnormal})
+  ``` → overrides cap, approximate, prior prior=-1.5
 - Evidence (`evidence/rules/LOC-SC-005.json`): **PARTIAL** — Paraparesia con pérdida termoalgésica y vibración/posición conservadas → médula anterior. Con nivel: su altura. Sin nivel, con tacto conservado y brazos explorados normales: médula anterior torácica, altura no determinable (tope 0,8).
   - Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10, p. 292 (textbook): “Damage to the anterolateral pathways causes loss of pain and temperature sensation below the level of the lesion, and damage to the anterior horn cells produces lower motor neuron weakness at the level of the lesion. With larger lesions, the lateral corticospinal tracts may also be involved”
   - Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.2 (shock medular), p. 286 (textbook): “In acute, severe lesions such as trauma, there is often initially a phase of spinal shock characterized by flaccid paralysis below the lesion, loss of tendon reflexes”
@@ -2968,8 +2985,8 @@ These are synthetic cases built to have a known answer. Use them to sanity-check
 | aica_right | localized | brainstem/pons · R · Protuberancia lateral inferior (lado derecho) · LOC-BS-021 · conf 0.95 |
 | als | localized | cns_unspecified · bilateral · Motoneuronas superior e inferior (corteza motora, vía corticoespinal, núcleos bulbares y astas anteriores) · LOC-MN-001 · conf 0.95 |
 | anterior_cord_t10 | localized | spinal_cord · bilateral · Médula anterior T8–T9 · LOC-SC-005 · conf 0.93 |
-| asa_infarct_day0_flaccid | localized | spinal_cord · bilateral · Médula anterior torácica, altura no determinable (falta nivel sensitivo) · LOC-SC-005 · conf 0.8 |
-| asa_infarct_day7_spastic | localized | spinal_cord · bilateral · Médula anterior torácica, altura no determinable (falta nivel sensitivo) · LOC-SC-005 · conf 0.8 |
+| asa_infarct_day0_flaccid | localized | spinal_cord · bilateral · Médula anterior torácica, altura no determinable (falta nivel sensitivo) · LOC-SC-005 · conf 0.7 |
+| asa_infarct_day7_spastic | localized | spinal_cord · bilateral · Médula anterior torácica, altura no determinable (falta nivel sensitivo) · LOC-SC-005 · conf 0.7 |
 | bell_palsy_right | localized | cranial_nerve · R · Nervio facial (VII) derecho periférico · LOC-CN-007 · conf 0.95 |
 | broca_isolated | localized | cortex · L · Corteza frontal perisilviana izquierda (área de Broca; hemisferio dominante) · LOC-CTX-003 · conf 0.95 |
 | brown_sequard_incomplete_left_sphincters | localized | spinal_cord · L · Hemimédula izquierda T8–T9 · LOC-SC-002 · conf 0.79 |
