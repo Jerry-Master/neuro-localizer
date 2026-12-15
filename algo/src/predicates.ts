@@ -508,18 +508,25 @@ const saddle = (ctx: Ctx): Res => {
   for (const mod of Object.keys(regs)) for (const r of ["S3", "S4", "S5"]) for (const s of ["L", "R"]) { const v = regs[mod]?.[r]?.[s]; if (v && v !== "normal") c.push(`/sensory/regions/${mod}/${r}/${s}`); }
   return c.length ? yes(c) : NO;
 };
-/** ALG-F-08 sacral sparing: S3–S5 examined normal (no saddle loss) while sensation below a level or in the legs is impaired.
- * The sacral fibres run outermost in the spinothalamic tract, so an intramedullary lesion growing from the centre spares them
- * (Blumenfeld 3e p. 292); a cauda or conus lesion takes the sacral dermatomes first. */
+/** ALG-F-08 sacral sparing (0.14.1): S3–S5 examined normal on BOTH sides (≥ 2 of the 3 segments, one modality) with the sacral
+ * reflex arc intact (anal tone, voluntary anal contraction, anal/bulbocavernosus reflexes: ASIA/ISNCSCI «sacral sparing» is not
+ * only sensory; MedBot PR #29 B-1) while sensation below a level or in the legs is impaired. A single normal S3 box, or a normal
+ * perineum in a patient with reduced anal tone, is not sparing. The sacral fibres run outermost in the spinothalamic tract, so a
+ * lesion growing from the centre spares them (Blumenfeld 3e p. 292); a cauda or conus lesion takes the sacral dermatomes first. */
 const sacralSparing = (ctx: Ctx): Res => {
   if (saddle(ctx).ok) return NO;
+  for (const p of ["/sphincters/anal_tone", "/sphincters/voluntary_anal_contraction"]) if (["reduced", "absent"].includes(String(get(ctx.exam, p)))) return NO;
+  for (const r of ["anal", "bulbocavernosus"]) for (const s of ["L", "R"]) if (["reduced", "absent"].includes(String(get(ctx.exam, "/reflexes/superficial/" + r + "/" + s)))) return NO;
   const regs = ctx.exam?.sensory?.regions ?? {};
-  const spared: string[] = [];
-  for (const mod of Object.keys(regs)) for (const r of ["S3", "S4", "S5"]) for (const s of ["L", "R"]) if (regs[mod]?.[r]?.[s] === "normal") spared.push(`/sensory/regions/${mod}/${r}/${s}`);
+  let spared: string[] = [];
+  for (const mod of Object.keys(regs)) {
+    const segs = ["S3", "S4", "S5"].filter((r) => ["L", "R"].every((s) => regs[mod]?.[r]?.[s] === "normal"));
+    if (segs.length >= 2 && segs.length * 2 > spared.length) spared = segs.flatMap((r) => ["L", "R"].map((s) => "/sensory/regions/" + mod + "/" + r + "/" + s));
+  }
   if (!spared.length) return NO;
   const below: string[] = [];
   const lv = level(ctx, { above: "S1" }); if (lv.ok) below.push(...lv.cites);
-  for (const mod of Object.keys(regs)) for (const r of ["T10", "T11", "T12", "L1", "L2", "L3", "L4", "L5", "S1"]) for (const s of ["L", "R"]) { const v = regs[mod]?.[r]?.[s]; if (v && v !== "normal") below.push(`/sensory/regions/${mod}/${r}/${s}`); }
+  for (const mod of Object.keys(regs)) for (const r of ["T10", "T11", "T12", "L1", "L2", "L3", "L4", "L5", "S1"]) for (const s of ["L", "R"]) { const v = regs[mod]?.[r]?.[s]; if (v && v !== "normal") below.push("/sensory/regions/" + mod + "/" + r + "/" + s); }
   return below.length ? yes([...spared, ...below]) : NO;
 };
 /** Sacral autonomic/reflex dysfunction: anal tone, voluntary contraction, bladder, bowel, anal/bulbocavernosus reflexes. */

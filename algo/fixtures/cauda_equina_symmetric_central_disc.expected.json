@@ -212,41 +212,51 @@
     {
       "id": "h2",
       "rank": 2,
-      "level": "spinal_cord",
-      "span": {
-        "from": "t1",
-        "to": "t12"
-      },
+      "level": "peripheral_nerve",
       "side": "bilateral",
       "structure": {
-        "atlas_id": "sc.t6.m.cord",
-        "label": "Médula torácica (altura no determinable: falta nivel sensitivo)",
-        "short_label": "Médula torácica"
+        "label": "Raíces y nervios periféricos, de forma difusa",
+        "short_label": "Raíces y nervios periféricos, de forma difusa"
       },
       "compatibility": "less",
       "specificity": "specific",
-      "syndrome": null,
+      "syndrome": {
+        "code": "SYN.POLYRADICULONEUROPATHY",
+        "label": "Afectación difusa de raíces y nervios (Guillain-Barré)"
+      },
       "vascular_territory": null,
-      "lesion_pattern": "transverse",
+      "lesion_pattern": "polyradicular",
       "lesion_type": "unspecified",
-      "score": 19.5,
+      "score": 18,
       "prior": 0,
       "score_breakdown": {
-        "explained": 23,
-        "unexplained": 0,
+        "explained": 21,
+        "unexplained": 2,
         "hard": 0,
         "incompatible": 0,
-        "soft": 0,
-        "discriminators": -3.5
+        "soft": 1,
+        "discriminators": -0.5
       },
       "discriminators": [
         {
-          "id": "DSC-SPHINCTER",
-          "weight": 0.5,
-          "label": "disfunción esfinteriana/reflejos sacros abolidos",
+          "id": "DSC-PROXIMAL_WEAK",
+          "weight": 1,
+          "label": "debilidad proximal simétrica",
           "findings": [
-            "/sphincters/anal_tone",
-            "/sphincters/bladder"
+            "/motor/groups/ankle_dorsiflexion/L",
+            "/motor/groups/ankle_dorsiflexion/R",
+            "/motor/groups/ankle_plantarflexion/L",
+            "/motor/groups/ankle_plantarflexion/R",
+            "/motor/groups/finger_abduction/L",
+            "/motor/groups/finger_abduction/R",
+            "/motor/groups/finger_flexion/L",
+            "/motor/groups/finger_flexion/R",
+            "/motor/groups/hip_flexion/L",
+            "/motor/groups/hip_flexion/R",
+            "/motor/groups/knee_extension/L",
+            "/motor/groups/knee_extension/R",
+            "/motor/groups/wrist_extension/L",
+            "/motor/groups/wrist_extension/R"
           ]
         },
         {
@@ -255,36 +265,6 @@
           "label": "hipoestesia en silla de montar (raíces sacras o cono)",
           "findings": [
             "/sensory/patterns/saddle"
-          ]
-        },
-        {
-          "id": "DSC-POLYRADICULAR",
-          "weight": -1,
-          "label": "debilidad de segunda motoneurona en miotomas no contiguos (polirradicular)",
-          "findings": [
-            "/motor/groups/ankle_dorsiflexion/L",
-            "/motor/groups/ankle_dorsiflexion/R",
-            "/motor/groups/ankle_plantarflexion/L",
-            "/motor/groups/ankle_plantarflexion/R",
-            "/motor/groups/hip_flexion/L",
-            "/motor/groups/hip_flexion/R",
-            "/motor/groups/knee_extension/L",
-            "/motor/groups/knee_extension/R",
-            "/motor/groups/knee_flexion/L",
-            "/motor/groups/knee_flexion/R",
-            "/reflexes/deep_tendon/achilles/L",
-            "/reflexes/deep_tendon/achilles/R"
-          ]
-        },
-        {
-          "id": "DSC-LMN_BILATERAL_NO_UMN",
-          "weight": -1.5,
-          "label": "segunda motoneurona en ambas piernas sin signos de primera motoneurona",
-          "findings": [
-            "/motor/tone/lower_limb/L",
-            "/motor/tone/lower_limb/R",
-            "/reflexes/deep_tendon/achilles/L",
-            "/reflexes/deep_tendon/achilles/R"
           ]
         }
       ],
@@ -310,11 +290,12 @@
         "/sensory/overall/light_touch",
         "/sensory/overall/vibration",
         "/sensory/patterns/saddle",
-        "/gait/pattern",
+        "/gait/pattern"
+      ],
+      "unexplained": [
         "/sphincters/anal_tone",
         "/sphincters/bladder"
       ],
-      "unexplained": [],
       "contradicting": [],
       "reasoning_step_ids": [
         "S1",
@@ -322,7 +303,7 @@
         "S11"
       ],
       "rule_ids": [
-        "LOC-SC-011",
+        "LOC-PNP-002",
         "RNK-PARS-001",
         "RNK-DISC-001"
       ]
@@ -557,14 +538,12 @@
     {
       "id": "S10",
       "stage": "localize",
-      "template_id": "loc.sc.011",
+      "template_id": "loc.pnp.002",
       "params": {
         "lesion_side": "bilateral",
-        "from": "T1",
-        "to": "T12",
-        "discriminators": "DSC-SPHINCTER:0.5,DSC-SADDLE:-1.5,DSC-POLYRADICULAR:-1,DSC-LMN_BILATERAL_NO_UMN:-1.5"
+        "discriminators": "DSC-PROXIMAL_WEAK:1,DSC-SADDLE:-1.5"
       },
-      "text": "Paraparesia con signos de primera motoneurona en ambas piernas o disfunción de esfínteres, brazos normales y sin nivel sensitivo: médula torácica (vías corticoespinales laterales por debajo de T1), altura no determinable; el nivel sensitivo la fija. A favor: disfunción esfinteriana/reflejos sacros abolidos. En contra: hipoestesia en silla de montar (raíces sacras o cono); debilidad de segunda motoneurona en miotomas no contiguos (polirradicular); segunda motoneurona en ambas piernas sin signos de primera motoneurona.",
+      "text": "Debilidad simétrica de las cuatro extremidades o de las piernas, proximal y distal, con arreflexia generalizada (al principio los reflejos pueden estar aún conservados) y sin nivel sensitivo: afectación difusa de raíces y nervios periféricos (patrón de Guillain-Barré si es aguda). A favor: debilidad proximal simétrica. En contra: hipoestesia en silla de montar (raíces sacras o cono).",
       "supporting_findings": [
         "/motor/groups/hip_flexion/L",
         "/motor/groups/knee_extension/L",
@@ -576,28 +555,20 @@
         "/motor/groups/knee_flexion/R",
         "/motor/groups/ankle_dorsiflexion/R",
         "/motor/groups/ankle_plantarflexion/R",
-        "/motor/groups/shoulder_abduction/L",
-        "/motor/groups/elbow_flexion/L",
-        "/motor/groups/elbow_extension/L",
-        "/motor/groups/wrist_extension/L",
-        "/motor/groups/finger_flexion/L",
-        "/motor/groups/finger_abduction/L",
-        "/motor/groups/shoulder_abduction/R",
-        "/motor/groups/elbow_flexion/R",
-        "/motor/groups/elbow_extension/R",
-        "/motor/groups/wrist_extension/R",
-        "/motor/groups/finger_flexion/R",
-        "/motor/groups/finger_abduction/R",
-        "/sphincters/anal_tone",
-        "/sphincters/bladder",
-        "/sensory/patterns/saddle",
+        "/reflexes/deep_tendon/patellar/L",
         "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/deep_tendon/patellar/R",
         "/reflexes/deep_tendon/achilles/R",
-        "/motor/tone/lower_limb/L",
-        "/motor/tone/lower_limb/R"
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/wrist_extension/R",
+        "/sensory/patterns/saddle"
       ],
       "rule_ids": [
-        "LOC-SC-011"
+        "LOC-PNP-002"
       ],
       "supporting_steps": []
     },
@@ -606,7 +577,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-CE-001:23:0.5:0.95,LOC-SC-011:19.5:0:0"
+        "ranking": "LOC-CE-001:23:0.5:0.95,LOC-PNP-002:18:0:0"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
@@ -655,20 +626,44 @@
         "hypothesis": "h1"
       },
       {
-        "atlas_id": "sc.t6.l.lateral_corticospinal",
+        "atlas_id": "pns.brachial.l.plexus",
         "role": "candidate",
         "lesion_type": "unspecified",
         "confidence": 0,
         "hypothesis": "h2",
-        "label": "Médula torácica (altura no determinable: falta nivel sensitivo)"
+        "label": "Raíces y nervios periféricos, de forma difusa"
       },
       {
-        "atlas_id": "sc.t6.r.lateral_corticospinal",
+        "atlas_id": "pns.brachial.r.plexus",
         "role": "candidate",
         "lesion_type": "unspecified",
         "confidence": 0,
         "hypothesis": "h2",
-        "label": "Médula torácica (altura no determinable: falta nivel sensitivo)"
+        "label": "Raíces y nervios periféricos, de forma difusa"
+      },
+      {
+        "atlas_id": "pns.lumbosacral.l.plexus",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Raíces y nervios periféricos, de forma difusa"
+      },
+      {
+        "atlas_id": "pns.lumbosacral.r.plexus",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Raíces y nervios periféricos, de forma difusa"
+      },
+      {
+        "atlas_id": "pns.m.cauda_equina",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Raíces y nervios periféricos, de forma difusa"
       }
     ],
     "camera_hint": {

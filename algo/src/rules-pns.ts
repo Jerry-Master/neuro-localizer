@@ -87,8 +87,8 @@ export const PNS_RULES: LocRule[] = [
       discriminators: [{ id: "DSC-THORACIC_LEVEL", weight: -4 }, { id: "DSC-LEGS_ASYMMETRIC", weight: 1 }, { id: "DSC-PATELLAR_REDUCED", weight: 1 }, { id: "DSC-POLYRADICULAR", weight: 0.5 },
         { id: "DSC-LEGS_SYMMETRIC", weight: -0.5 }, { id: "DSC-DISSOCIATED_SENSORY", weight: -3 },
         // ALG-F-08: the most caudal roots lie centrally in the cauda (Blumenfeld 3e p. 318) and a central disc takes them first (p. 348);
-        // leg loss with S3–S5 spared fits an intramedullary lesion (p. 292). A lateral cauda lesion can spare them: −2, not incompatible.
-        { id: "DSC-SACRAL_SPARING", weight: -2 }],
+        // leg loss with S3–S5 spared fits an intramedullary lesion (p. 292). A lateral or incomplete (CES-I) cauda lesion spares them: 0.14.1 −0.5 (was −2; MedBot PR #29 I-8/B-1 (c)), not incompatible.
+        { id: "DSC-SACRAL_SPARING", weight: -0.5 }],
       highlight: [{ atlas_id: "pns.m.cauda_equina", role: "lesion" }, { atlas_id: "pns.cauda_equina.l.group", role: "lesion" }, { atlas_id: "pns.cauda_equina.r.group", role: "lesion" }, { atlas_id: "sc.conus", role: "spared",
         when: { not: fn("anyVal", { pointers: ["/reflexes/plantar/L/response", "/reflexes/plantar/R/response"], in: ["extensor"] }) } }],
       camera: { focus: "pns.m.cauda_equina", view: "posterior" },

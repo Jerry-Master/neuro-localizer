@@ -2,6 +2,20 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.14.1 — 2026-12-15
+Correcciones de la revisión del PR #29 (NeuroAlgo `pr-29-neuroalgo.md` B1, I1–I3; MedBot `pr-29-medbot.md` B-1, I-2, I-5, I-8). Motor 0.8.0 sin cambios. Sin cambios de contrato.
+- **Cambiadas** (6):
+  - `LOC-CTX-012`: tope 0,6 y aproximada; sube a 0,95 solo con ≥ 2 signos frontales independientes (liberación frontal y un hallazgo ejecutivo/mental, p. ej. abulia). Antes un reflejo de prensión aislado daba «corteza frontal medial bilateral» 0,95 y la médula 0,03. Explica también la sensibilidad (`/sensory/regions/**`, `/sensory/overall/**`): una sola lesión parasagital con hipoestesia de piernas ya no se parte en «médula + corteza».
+  - `LOC-SC-011`: exige signos de primera motoneurona en ambas piernas (un signo esfinteriano solo ya no basta: una cola de caballo flácida con S3–S5 normales salía «médula torácica 0,70»). Los hallazgos supraespinales (habla, nervios craneales, estado mental, dismetría de brazos) son incompatibles y la limitan a 0,3 aproximada.
+  - `LOC-CTX-005`: «la otra pierna claramente débil» pasa de ≤ 4/5 a ≤ 3/5 (`weakIn maxBase: 3`); un 4/5 contralateral ya no descarta la corteza ACA.
+  - `LOC-CE-001`: respeto sacro −2 → −0,5 (la forma incompleta conserva S3–S5).
+  - `LOC-SC-003` y `LOC-SC-006`: sin cambio de peso; cambia lo que cuenta como respeto sacro (predicado).
+- **Predicado `sacralSparing`**: exige S3–S5 normales en ambos lados (≥ 2 segmentos de una misma modalidad); una sola casilla S3 no cuenta. No cuenta si el tono anal o la contracción anal voluntaria están reducidos/abolidos, ni si el reflejo anal o bulbocavernoso lo están (la definición ASIA no es solo sensitiva).
+- **Dorados**: ningún top-1 cambia. `spastic_paraparesis_no_level` solo cambia el texto de SC-011; `parasagittal_meningioma` conserva LOC-CTX-012 0,95 (prensión + abulia) y SC-011 pasa a 0 por incompatibilidad con la abulia; en `cauda_equina_symmetric_central_disc` SC-011 deja de aparecer.
+- **Pruebas**: `algo/test/pr29-blockers.test.ts` (9 tests; 7 fallaban en 0.14.0, ver `/workspace/reviews/fix-blockers-pr29.md`).
+- **Lote 03**: 75 OK / 6 inciertos / 0 incorrectos, sin cambios.
+- **Pendiente de MedBot**: todos los topes y pesos (CTX-012 0,6; SC-011 0,3; CE-001 −0,5) son criterio de revisión. No aplicado: MedBot I-1 (SC-011/CTX-012 no se disparan con `SIGN.DISSOCIATED_POSTERIOR_COLUMN`), I-3 (contracción voluntaria y esfínter fecal blandos en CTX-012), I-9 (prior de CTX-012).
+
 ## 0.14.0 — 2026-12-12
 Médula frente a cola de caballo, segunda parte: médula sin nivel, paraparesia parasagital y respeto sacro (ALG-B-07, ALG-F-08, ALG-F-10, ALG-B-06 en parte, ALG-F-16 en parte). Motor 0.8.0.
 - **Nuevas** (2):
