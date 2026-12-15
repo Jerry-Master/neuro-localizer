@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Médula a nivel T10 o por encima, transversa"
+    "label": "Hemimédula izquierda T8–T9"
   },
   "derived_signs": [
     {
@@ -47,48 +47,33 @@
         "from": "t8",
         "to": "t9"
       },
-      "side": "bilateral",
+      "side": "L",
       "structure": {
-        "atlas_id": "sc.t8.m.cord",
-        "label": "Médula a nivel T10 o por encima, transversa (con frecuencia T8–T10)",
-        "short_label": "Médula a nivel T10 o por encima, transversa"
+        "atlas_id": "sc.t8.l.hemicord",
+        "label": "Hemimédula izquierda T8–T9",
+        "short_label": "Hemimédula izquierda T8–T9"
       },
       "compatibility": "most",
       "specificity": "specific",
-      "syndrome": null,
+      "syndrome": {
+        "code": "SYN.BROWN_SEQUARD",
+        "label": "Síndrome de Brown-Séquard (hemisección medular)"
+      },
       "vascular_territory": null,
-      "lesion_pattern": "transverse",
+      "lesion_pattern": "hemisection",
       "lesion_type": "unspecified",
-      "score": 29,
+      "score": 30,
       "prior": 0,
       "score_breakdown": {
         "explained": 30,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
-        "soft": 1,
-        "discriminators": -0.5
+        "soft": 0,
+        "discriminators": 0
       },
-      "discriminators": [
-        {
-          "id": "DSC-LEGS_ASYMMETRIC",
-          "weight": -0.5,
-          "label": "afectación de piernas asimétrica (radicular)",
-          "findings": [
-            "/motor/groups/ankle_dorsiflexion/L",
-            "/motor/groups/ankle_dorsiflexion/R",
-            "/motor/groups/ankle_plantarflexion/L",
-            "/motor/groups/ankle_plantarflexion/R",
-            "/motor/groups/hip_flexion/L",
-            "/motor/groups/hip_flexion/R",
-            "/motor/groups/knee_extension/L",
-            "/motor/groups/knee_extension/R",
-            "/motor/groups/knee_flexion/L",
-            "/motor/groups/knee_flexion/R"
-          ]
-        }
-      ],
-      "confidence": 0.95,
+      "discriminators": [],
+      "confidence": 0.79,
       "explains": [
         "/motor/groups/hip_flexion/R",
         "/motor/groups/hip_flexion/L",
@@ -130,57 +115,44 @@
         "S7"
       ],
       "rule_ids": [
-        "LOC-SC-001",
-        "RNK-PARS-001",
-        "RNK-DISC-001"
+        "LOC-SC-002",
+        "RNK-PARS-001"
       ]
     },
     {
       "id": "h2",
       "rank": 2,
-      "level": "root",
-      "sublevel": "cauda_equina",
+      "level": "spinal_cord",
       "span": {
-        "from": "l2",
-        "to": "s5"
+        "from": "t8",
+        "to": "t9"
       },
-      "side": "midline",
+      "side": "bilateral",
       "structure": {
-        "atlas_id": "pns.m.cauda_equina",
-        "label": "Cola de caballo",
-        "short_label": "Cola de caballo"
+        "atlas_id": "sc.t8.m.cord",
+        "label": "Médula a nivel T10 o por encima, transversa (con frecuencia T8–T10)",
+        "short_label": "Médula a nivel T10 o por encima, transversa"
       },
-      "compatibility": "less",
+      "compatibility": "also",
       "specificity": "specific",
-      "syndrome": {
-        "code": "SYN.CAUDA_EQUINA",
-        "label": "Síndrome de cola de caballo"
-      },
+      "syndrome": null,
       "vascular_territory": null,
-      "lesion_pattern": "polyradicular",
+      "lesion_pattern": "transverse",
       "lesion_type": "unspecified",
-      "score": 23,
-      "prior": 0.5,
+      "score": 29,
+      "prior": 0,
       "score_breakdown": {
-        "explained": 28,
-        "unexplained": 1,
+        "explained": 30,
+        "unexplained": 0,
         "hard": 0,
-        "incompatible": 1,
-        "soft": 0,
-        "discriminators": -3
+        "incompatible": 0,
+        "soft": 1,
+        "discriminators": -0.5
       },
       "discriminators": [
         {
-          "id": "DSC-THORACIC_LEVEL",
-          "weight": -4,
-          "label": "nivel sensitivo en L1 o por encima (médula, no cola de caballo)",
-          "findings": [
-            "/sensory/level/pain_temp/R"
-          ]
-        },
-        {
           "id": "DSC-LEGS_ASYMMETRIC",
-          "weight": 1,
+          "weight": -0.5,
           "label": "afectación de piernas asimétrica (radicular)",
           "findings": [
             "/motor/groups/ankle_dorsiflexion/L",
@@ -196,7 +168,7 @@
           ]
         }
       ],
-      "confidence": 0,
+      "confidence": 0.21,
       "explains": [
         "/motor/groups/hip_flexion/R",
         "/motor/groups/hip_flexion/L",
@@ -208,6 +180,7 @@
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/ankle_plantarflexion/R",
         "/motor/groups/ankle_plantarflexion/L",
+        "/motor/tone/lower_limb/L",
         "/sensory/overall/pain_temp",
         "/sensory/overall/light_touch",
         "/sensory/overall/vibration",
@@ -222,24 +195,22 @@
         "/sensory/regions/light_touch/L4/L",
         "/sensory/regions/light_touch/L5/L",
         "/sensory/regions/light_touch/S1/L",
+        "/coordination/heel_shin/L",
         "/gait/pattern",
         "/sphincters/voluntary_anal_contraction",
         "/sphincters/bladder",
         "/sphincters/bowel"
       ],
-      "unexplained": [
-        "/coordination/heel_shin/L"
-      ],
-      "contradicting": [
-        "/motor/tone/lower_limb/L"
-      ],
+      "unexplained": [],
+      "contradicting": [],
       "reasoning_step_ids": [
         "S1",
+        "S2",
         "S6",
         "S7"
       ],
       "rule_ids": [
-        "LOC-CE-001",
+        "LOC-SC-001",
         "RNK-PARS-001",
         "RNK-DISC-001"
       ]
@@ -352,6 +323,32 @@
     {
       "id": "S5",
       "stage": "localize",
+      "template_id": "loc.sc.002",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "n_strong": 1,
+        "n_support": 0,
+        "level": "T10",
+        "lesion_side": "L",
+        "from": "T8",
+        "to": "T9"
+      },
+      "text": "Signos de primera motoneurona y cordones posteriores del lado izquierdo con vía espinotalámica del lado derecho: hemisección medular izquierda; segmento T8–T9 = intersección de niveles (±1).",
+      "supporting_findings": [
+        "/motor/tone/lower_limb/L",
+        "/sensory/level/pain_temp/R"
+      ],
+      "rule_ids": [
+        "LOC-SC-002"
+      ],
+      "supporting_steps": [
+        "S2"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "localize",
       "template_id": "loc.sc.001",
       "params": {
         "level": "T10",
@@ -385,48 +382,14 @@
       ]
     },
     {
-      "id": "S6",
-      "stage": "localize",
-      "template_id": "loc.ce.001",
-      "params": {
-        "side": "L",
-        "opposite_side": "R",
-        "lesion_side": "midline",
-        "from": "L2",
-        "to": "S5",
-        "discriminators": "DSC-THORACIC_LEVEL:-4,DSC-LEGS_ASYMMETRIC:1"
-      },
-      "text": "Debilidad de las piernas de tipo segunda motoneurona (a menudo asimétrica, predominio izquierdo) con silla de montar/esfínteres: cola de caballo (raíces L2–S5 bajo el cono). A favor: afectación de piernas asimétrica (radicular). En contra: nivel sensitivo en L1 o por encima (médula, no cola de caballo).",
-      "supporting_findings": [
-        "/sphincters/voluntary_anal_contraction",
-        "/motor/groups/hip_flexion/L",
-        "/motor/groups/knee_extension/L",
-        "/motor/groups/knee_flexion/L",
-        "/motor/groups/ankle_dorsiflexion/L",
-        "/motor/groups/ankle_plantarflexion/L",
-        "/sensory/level/pain_temp/R",
-        "/motor/groups/ankle_dorsiflexion/R",
-        "/motor/groups/ankle_plantarflexion/R",
-        "/motor/groups/hip_flexion/R",
-        "/motor/groups/knee_extension/R",
-        "/motor/groups/knee_flexion/R"
-      ],
-      "rule_ids": [
-        "LOC-CE-001"
-      ],
-      "supporting_steps": []
-    },
-    {
       "id": "S7",
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-SC-001:29:0:0.95,LOC-CE-001:23:0.5:0"
+        "ranking": "LOC-SC-002:30:0:0.79,LOC-SC-001:29:0:0.21"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
-      "supporting_findings": [
-        "/motor/tone/lower_limb/L"
-      ],
+      "supporting_findings": [],
       "rule_ids": [
         "RNK-PARS-001",
         "RNK-DISC-001"
@@ -443,36 +406,40 @@
     "case_id": "ex-brown-sequard-incomplete-left-sphincters",
     "regions": [
       {
+        "atlas_id": "sc.t8.l.lateral_corticospinal",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 1
+      },
+      {
+        "atlas_id": "sc.t8.l.fasciculus_gracilis",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 2
+      },
+      {
+        "atlas_id": "sc.t8.l.lateral_spinothalamic",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 3
+      },
+      {
         "atlas_id": "sc.t8.m.cord",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.21,
+        "hypothesis": "h2",
+        "label": "Médula a nivel T10 o por encima, transversa (con frecuencia T8–T10)"
+      }
+    ],
+    "spans": [
+      {
+        "atlas_id": "sc.l.hemicord",
+        "from": "t8",
+        "to": "t9",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.95,
-        "hypothesis": "h1",
-        "label": "Médula a nivel T10 o por encima, transversa (con frecuencia T8–T10)"
-      },
-      {
-        "atlas_id": "pns.m.cauda_equina",
-        "role": "candidate",
-        "lesion_type": "unspecified",
-        "confidence": 0,
-        "hypothesis": "h2",
-        "label": "Cola de caballo"
-      },
-      {
-        "atlas_id": "pns.cauda_equina.l.group",
-        "role": "candidate",
-        "lesion_type": "unspecified",
-        "confidence": 0,
-        "hypothesis": "h2",
-        "label": "Cola de caballo"
-      },
-      {
-        "atlas_id": "pns.cauda_equina.r.group",
-        "role": "candidate",
-        "lesion_type": "unspecified",
-        "confidence": 0,
-        "hypothesis": "h2",
-        "label": "Cola de caballo"
+        "hypothesis": "h1"
       }
     ],
     "camera_hint": {
@@ -483,7 +450,12 @@
       "spinal_cord"
     ]
   },
-  "suggested_exams": [],
+  "suggested_exams": [
+    {
+      "pointer": "/sensory/regions/pain_temp",
+      "reason": "Banda ipsilateral de pérdida de todas las modalidades y signos de segunda motoneurona segmentarios precisan el nivel."
+    }
+  ],
   "warnings": [
     {
       "code": "SEGMENT_NOT_VERTEBRAL",
@@ -497,13 +469,13 @@
       ]
     }
   ],
-  "unknown_mass": 0.05,
+  "unknown_mass": 0,
   "summary": {
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Médula a nivel T10 o por encima, transversa (con frecuencia T8–T10)",
-      "probability": 0.99
+      "label": "Hemimédula izquierda T8–T9",
+      "probability": 0.79
     },
     "most_likely": null,
     "ladder": [
@@ -514,6 +486,12 @@
         "probability": 0.99
       },
       {
+        "scope": "system_side",
+        "code": "cns.L",
+        "label": "sistema nervioso central, lado izquierdo",
+        "probability": 0.79
+      },
+      {
         "scope": "level",
         "code": "spinal_cord",
         "label": "médula espinal",
@@ -521,21 +499,21 @@
       },
       {
         "scope": "side",
-        "code": "spinal_cord.bilateral",
-        "label": "médula espinal bilateral",
-        "probability": 0.99
+        "code": "spinal_cord.L",
+        "label": "médula espinal izquierda",
+        "probability": 0.79
       },
       {
         "scope": "region",
-        "code": "spinal_cord.bilateral.T",
-        "label": "médula espinal torácica bilateral",
-        "probability": 0.99
+        "code": "spinal_cord.L.T",
+        "label": "médula espinal torácica izquierda",
+        "probability": 0.79
       },
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Médula a nivel T10 o por encima, transversa (con frecuencia T8–T10)",
-        "probability": 0.99
+        "label": "Hemimédula izquierda T8–T9",
+        "probability": 0.79
       }
     ]
   }

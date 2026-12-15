@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Médula anterior torácica"
+    "label": "Médula anterior torácica, altura no determinable"
   },
   "derived_signs": [
     {
@@ -67,8 +67,8 @@
       "side": "bilateral",
       "structure": {
         "atlas_id": "sc.t6.m.cord",
-        "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)",
-        "short_label": "Médula anterior torácica"
+        "label": "Médula anterior torácica, altura no determinable (falta nivel sensitivo)",
+        "short_label": "Médula anterior torácica, altura no determinable"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -460,7 +460,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.8,
         "hypothesis": "h1",
-        "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)"
+        "label": "Médula anterior torácica, altura no determinable (falta nivel sensitivo)"
       },
       {
         "atlas_id": "sc.t6.r.lateral_corticospinal",
@@ -468,7 +468,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.8,
         "hypothesis": "h1",
-        "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)"
+        "label": "Médula anterior torácica, altura no determinable (falta nivel sensitivo)"
       },
       {
         "atlas_id": "sc.t6.l.lateral_spinothalamic",
@@ -476,7 +476,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.8,
         "hypothesis": "h1",
-        "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)"
+        "label": "Médula anterior torácica, altura no determinable (falta nivel sensitivo)"
       },
       {
         "atlas_id": "sc.t6.r.lateral_spinothalamic",
@@ -484,7 +484,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.8,
         "hypothesis": "h1",
-        "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)"
+        "label": "Médula anterior torácica, altura no determinable (falta nivel sensitivo)"
       },
       {
         "atlas_id": "sc.t6.l.ventral_horn",
@@ -492,7 +492,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.8,
         "hypothesis": "h1",
-        "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)"
+        "label": "Médula anterior torácica, altura no determinable (falta nivel sensitivo)"
       },
       {
         "atlas_id": "sc.t6.r.ventral_horn",
@@ -500,7 +500,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.8,
         "hypothesis": "h1",
-        "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)"
+        "label": "Médula anterior torácica, altura no determinable (falta nivel sensitivo)"
       },
       {
         "atlas_id": "pns.m.cauda_equina",
@@ -544,7 +544,7 @@
   "warnings": [
     {
       "code": "SPINAL_SHOCK_POSSIBLE",
-      "text": "Debilidad flácida y sin reflejos con nivel sensitivo: puede tratarse de shock medular.",
+      "text": "Debilidad flácida y sin reflejos en un cuadro medular: puede tratarse de shock medular.",
       "pointers": [
         "/motor/tone/lower_limb/L",
         "/reflexes/deep_tendon/patellar/L",
@@ -572,7 +572,7 @@
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)",
+      "label": "Médula anterior torácica, altura no determinable (falta nivel sensitivo)",
       "probability": 0.8
     },
     "most_likely": null,
@@ -604,7 +604,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Médula anterior torácica (altura no determinable: falta nivel sensitivo)",
+        "label": "Médula anterior torácica, altura no determinable (falta nivel sensitivo)",
         "probability": 0.8
       }
     ]
