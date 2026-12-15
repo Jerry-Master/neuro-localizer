@@ -3,7 +3,9 @@ name: CI (tests + e2e, no deploy)
 # PR gate (required status check "e2e" on main, with "up to date" enforced), so nothing reaches main without the full
 # suite green. Jobs run in parallel to keep wall time low:
 #   changes  → docs-only PRs skip everything below (the gate still reports green)
-#   checks   → engine tests (algo), vitest, typecheck (app + e2e); no browsers
+#   algo-tests (matrix) → engine tests (algo) in 3 balanced shards: families | battery | rest (atlas-coverage + others);
+#                         .github/scripts/algo-test-shards.sh fails if a test file is in no shard or in more than one
+#   ui-checks → vitest, typecheck (app + e2e); no browsers
 #   e2e-device (matrix) → one runner per Playwright project (iPhone 15 WebKit, Pixel 7, Desktop Chrome), inside the
 #                         official Playwright image (browsers preinstalled)
 #   gate (named "e2e", the required check) → red if any job above failed or was cancelled
@@ -45,7 +47,35 @@ jobs:
           app=$(echo "$files" | grep -Ev '^(docs/|Claude outputs/)|\.(md|fig|zip)$' | grep -q . && echo true || echo false)
           echo "app=$app" | tee -a "$GITHUB_OUTPUT"
 
-  checks:
+  algo-tests:
+    name: algo-tests (${{ matrix.shard }})
+    needs: changes
+    if: needs.changes.outputs.app == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [families, battery, rest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24   # algo/package.json engines: node >=23.6 (runs TypeScript natively)
+          cache: npm
+          cache-dependency-path: algo/package-lock.json
+      - name: Install deps (algo)
+        run: if [ -f algo/package-lock.json ]; then (cd algo && npm ci); fi
+      - name: Every engine test file is in exactly one shard
+        working-directory: algo
+        run: bash ../.github/scripts/algo-test-shards.sh check
+      - name: Engine tests, shard ${{ matrix.shard }} (algo, node:test)
+        working-directory: algo
+        run: bash ../.github/scripts/algo-test-shards.sh ${{ matrix.shard }}
+
+  ui-checks:
     needs: changes
     if: needs.changes.outputs.app == 'true'
     runs-on: ubuntu-latest
@@ -67,9 +97,6 @@ jobs:
           (cd viewer3d && npm ci)
           if [ -f algo/package-lock.json ]; then (cd algo && npm ci); fi
           (cd ui && npm ci)
-      - name: Engine tests (algo, node:test — goldens, battery, multifocal, atlas coverage)
-        working-directory: algo
-        run: npm test
       - name: Unit tests (vitest)
         working-directory: ui
         run: npm test
@@ -129,7 +156,7 @@ jobs:
   gate:
     # Named "e2e" on purpose: it is the required status check in branch protection. Skipped jobs (docs-only PR) pass.
     name: e2e
-    needs: [changes, checks, e2e-device]
+    needs: [changes, algo-tests, ui-checks, e2e-device]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
