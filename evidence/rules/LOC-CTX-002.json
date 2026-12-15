@@ -10,5 +10,6 @@
       "url": null
     }
   ],
-  "verdict": "supported"
+  "verdict": "supported",
+  "notes": "0.12.1 (revisión PR #27): un defecto campimétrico no homónimo es hallazgo incompatible con esta regla (ver LOC-CTX-001 y LOC-VIS-002). ⚑ pendiente de MedBot."
 }

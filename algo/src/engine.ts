@@ -8,7 +8,7 @@ import { CATCH_ALL } from "./rules-coarse.ts";
 import { RADIC_ROOTS } from "./data/roots.ts";
 import { MUSCLES } from "./data/muscles.ts";
 import { segIndex, segShift, segToken } from "./segments.ts";
-import { findMultifocal, type MfHyp } from "./multifocal.ts";
+import { findMultifocal, findVetoed, type MfHyp, type MfResult } from "./multifocal.ts";
 import { ladder, CONFIDENT } from "./summary.ts";
 import { discriminate, setPtr, shortLabel } from "./discriminate.ts";
 import { APHASIA_NAME, NERVE_NAME, SIDE_F, SIDE_LADO, SIDE_WORD, TOWARD, T, W, render, type Locale } from "./i18n.ts";
@@ -20,6 +20,8 @@ export const evidenceWeight = (exam: any, ptr: string): number => {
 };
 /** Two specific hypotheses closer than this are a tie: low_confidence, the headline names both, most_likely null (0.4.3 / 0.9.2). */
 const TIE_EPS = 0.10;
+/** A single lesion that wins only because the multifocal gate vetoed a better-scoring pair is CONTESTED (PR #27 review I-03): never above this confidence. */
+const CONTESTED_CAP = 0.6;
 export const SCHEMA_VERSION = "0.4.3";
 export const ENGINE_VERSION = "0.7.1";
 export const RULESET_VERSION = "0.13.1";
@@ -93,6 +95,9 @@ const globMatch = (pat: string[], seg: string[]): boolean => {
   if (pat[0] === "**") return globMatch(pat.slice(1), seg) || (seg.length > 0 && globMatch(pat, seg.slice(1)));
   return seg.length > 0 && (pat[0] === "*" || pat[0] === seg[0]) && globMatch(pat.slice(1), seg.slice(1));
 };
+/** A whole-system glob (`/motor/**`, `/sensory/**`, `/**`): it says «this lesion can coexist with any such finding», not «it produces it». The multifocal gate
+ *  (PR #27, ALG-B-09) only counts what a rule explains through a narrower glob as covered by the best single lesion. */
+const BROAD_GLOB = /^(\/(motor|reflexes|sensory|coordination|gait))?\/\*\*$/;
 const matches = (globs: string[], p: string) => globs.some((g) => globMatch(g.split("/").slice(1), p.split("/").slice(1)));
 
 /** Cord span from sensory levels (first-abnormal segments). STT level → lesion 1–2 segments
@@ -125,7 +130,7 @@ const openCordSpan = (ctx: Ctx): { from: string; to: string; sens: string } | nu
 interface DiscHit { id: string; weight: number; label: string; findings: string[]; }
 interface Hyp {
   rule: LocRule; order: number; S?: Side; root?: string; tpl: HypTemplate; lesion: SideCode; span?: { from: string; to: string; sens?: string };
-  explains: string[]; unexplained: string[]; contradicting: string[]; signIds: string[]; cites: string[]; discs: DiscHit[];
+  explains: string[]; /** subset of explains matched by a non-broad glob (PR #27 gate) */ explainsSpecific: string[]; unexplained: string[]; contradicting: string[]; signIds: string[]; cites: string[]; discs: DiscHit[];
   breakdown: { explained: number; unexplained: number; hard: number; incompatible: number; soft: number; discriminators: number };
   fit: number; prior: number; params: Params; ctx: Ctx;
   /** abnormal findings cited by each "incompatible" clause (multifocal: a partner lesion may explain them) */
@@ -262,12 +267,14 @@ export const localize = (examIn: any, options: Options = {}): any => {
       bd.discriminators = r2(bd.discriminators);
       const contraSet = new Set(contra);
       const explains = norm.abnormal.filter((f: Fact) => !contraSet.has(f.pointer) && matches(globs, f.pointer)).map((f) => f.pointer);
+      const specGlobs = globs.filter((g) => !BROAD_GLOB.test(g));
+      const explainsSpecific = explains.filter((p) => matches(specGlobs, p));
       const unexplained = norm.abnormal.filter((f) => !contraSet.has(f.pointer) && !explains.includes(f.pointer)).map((f) => f.pointer);
       // MedBot ronda 3 (RNK-PARS-001): findings that are only weak evidence (MRC 4+/5−) weigh 0.5.
       bd.explained = r2(explains.reduce((a, x) => a + wt(x), 0)); bd.unexplained = r2(unexplained.reduce((a, x) => a + wt(x), 0));
       const w = RANK_RULE.weights;
       const fit = r2(bd.explained * w.explained - bd.unexplained * w.unexplained - bd.hard * w.hard - bd.incompatible * w.incompatible - bd.soft * w.soft + bd.discriminators);
-      return { rule, order, S, root: rule.root, tpl, lesion, span, explains, unexplained, contradicting: uniq(contra), signIds: uniq(r.signIds),
+      return { rule, order, S, root: rule.root, tpl, lesion, span, explains, explainsSpecific, unexplained, contradicting: uniq(contra), signIds: uniq(r.signIds),
         cites: uniq(r.cites), discs, breakdown: bd, fit, prior: tpl.prior, params: { ...r.params }, ctx,
         incClauses, disc: discs.map((d) => ({ weight: d.weight, findings: d.findings })) };
     };
@@ -316,11 +323,15 @@ export const localize = (examIn: any, options: Options = {}): any => {
   } else kept = rankSet(coarseH, COARSE_CAP, 0.05);
   // ---- multifocal (0.3.0): can 2–3 lesions at distinct sites explain the exam clearly better than one?
   const abnormalPtrs = norm.abnormal.map((f) => f.pointer);
-  let mf: ReturnType<typeof findMultifocal> = null, mfConf = 0;
+  let mf: ReturnType<typeof findMultifocal> = null, mfConf = 0, contested: MfResult | null = null;
   if (specific.length >= 2 && kept.length) {
     const cands: MfHyp[] = specific.map((h) => ({ idx: hyps.indexOf(h), key: key(h), prior: h.prior, explains: h.explains, hard: h.breakdown.hard,
       soft: h.breakdown.soft, incClauses: h.incClauses, discs: h.disc, site: `${h.rule.id}:${h.S ?? "-"}` }));
-    mf = findMultifocal(cands, abnormalPtrs, key(kept[0].h), wt, RANK_RULE.weights, kept[0].h.explains);
+    mf = findMultifocal(cands, abnormalPtrs, key(kept[0].h), wt, RANK_RULE.weights, kept[0].h.explainsSpecific);
+    if (!mf && !kept[0].coarse) {
+      contested = findVetoed(cands, abnormalPtrs, key(kept[0].h), wt, RANK_RULE.weights, kept[0].h.explainsSpecific);
+      if (contested) { kept[0].c = Math.min(kept[0].c, CONTESTED_CAP); unknown = Math.max(unknown, r2(1 - kept.reduce((a, k) => a + k.c, 0))); }
+    }
     if (mf) {
       const k0 = Math.max(mf.key, NULL_KEY);
       const ws = [Math.exp((mf.key - k0) / TEMP), ...specific.map((h) => Math.exp((key(h) - k0) / TEMP))], wNull = Math.exp((NULL_KEY - k0) / TEMP);
@@ -452,6 +463,10 @@ export const localize = (examIn: any, options: Options = {}): any => {
     if (mf.unexplained.length) warn("UNEXPLAINED_FINDINGS", { n: mf.unexplained.length }, mf.unexplained);
   } else if (top && top.unexplained.length >= 3) { if (specific.length) status = "inconsistent_findings"; warn("MULTIFOCAL_OR_UNEXPLAINED", { n: top.unexplained.length }, top.unexplained); }
   else if (top && top.unexplained.length) warn("UNEXPLAINED_FINDINGS", { n: top.unexplained.length }, top.unexplained);
+  if (contested && top) {
+    const lab = (h: Hyp) => shortLabel(render(h.tpl.structure[locale], tplParams(h).label));
+    warn("SINGLE_LESION_CONTESTED", { a: lab(top), b: contested.members.map((i) => lab(hyps[i])).join(" + ") }, contested.unique.flat());
+  }
   if (top && !specific.length) warn("COARSE_LOCALIZATION_ONLY", {}, top.explains);
   if (!norm.abnormal.length) warn("NO_ABNORMAL_FINDINGS");
   // 0.9.0: an «approximate» leading rule (MedBot PR #8: LEMS without facilitation, ocular MG without fatigability) is shown
@@ -462,6 +477,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
   // and a real competitor (c1 < 2·c2, as in DISCRIMINATE's specMode), → low_confidence; the headline names them all; most_likely null.
   const tieIdx = !mf && (status === "localized" || status === "low_confidence") && !(abstain && !approxTop) ? findTie(kept) : [];
   if (tieIdx.length > 1 && status === "localized") status = "low_confidence";
+  if (contested && status === "localized") status = "low_confidence";
   // Tied hypotheses are candidates for the 3D view, none of them «lesion».
   if (tieIdx.length > 1) { const ids = new Set(tieIdx.map((i) => `h${i + 1}`)); for (const r of [...regions, ...spans]) if (ids.has(r.hypothesis) && r.role === "lesion") r.role = "candidate"; }
   if (approxTop && c1 >= 0.3) { /* status already set */ }
@@ -516,6 +532,13 @@ export const localize = (examIn: any, options: Options = {}): any => {
     if (!mf && !approxTop && top && top.tpl.cap !== undefined && top.tpl.cap < RANK_RULE.maxConfidence) {
       const st = summary.ladder.find((x: any) => x.scope === "structure");
       if (st && st.probability > top.tpl.cap) { st.probability = top.tpl.cap; summary.confident = [...summary.ladder].reverse().find((x: any) => x.probability >= CONFIDENT) ?? null; }
+    }
+    // PR #27 review I-03: a CONTESTED single lesion keeps only a system-level «seguro» rung; its structure rung never exceeds the contested cap.
+    if (contested) {
+      summary.most_likely = null;
+      const st = summary.ladder.find((x: any) => x.scope === "structure");
+      if (st && st.probability > CONTESTED_CAP) st.probability = CONTESTED_CAP;
+      summary.confident = (summary.ladder ?? []).find((x: any) => x.scope === "system" && x.probability >= CONFIDENT) ?? null;
     }
     // 0.9.2 tie: no single «most likely»; a confident rung that fixes a side/structure the tied hypotheses disagree on is dropped (keeps the shared system).
     if (tieIdx.length > 1) {
