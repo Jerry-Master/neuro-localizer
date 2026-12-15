@@ -1,7 +1,7 @@
 {
   "schema_version": "0.3.0",
   "meta": {
-    "exam_id": "pending-brown-sequard-incomplete-left-sphincters",
+    "exam_id": "ex-brown-sequard-incomplete-left-sphincters",
     "locale": "es",
     "input_methods": [
       "form"

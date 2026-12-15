@@ -222,12 +222,12 @@
       },
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 1,
+      "score": -2,
       "prior": 0,
       "score_breakdown": {
         "explained": 17,
         "unexplained": 16,
-        "hard": 0,
+        "hard": 1,
         "incompatible": 0,
         "soft": 0,
         "discriminators": 0
@@ -588,7 +588,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-PNP-002:33:0:0.95,LOC-CTX-005:1:0:0"
+        "ranking": "LOC-PNP-002:33:0:0.95,LOC-CTX-005:-2:0:0"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],

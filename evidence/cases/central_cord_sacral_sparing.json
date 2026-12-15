@@ -1,0 +1,15 @@
+{
+  "id": "central_cord_sacral_sparing",
+  "claim": "Lesión centromedular grande: brazos más débiles que piernas con Babinski, pérdida termoalgésica desde C5 con S3–S5 conservados, tacto y vibración normales, retención urinaria → médula central cervical; el respeto sacro apoya la lesión intramedular.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 (síndrome centromedular)",
+      "type": "textbook",
+      "page": "292",
+      "quote": "Because the anterolateral pathways are compressed from their medial surface by large lesions, there may be near-complete loss of pain and temperature sensation below the lesion except for in a region of sacral sparing",
+      "url": null
+    }
+  ],
+  "verdict": "supported",
+  "notes": "ALG-F-08. Sin las regiones S3–S5 normales: LOC-SC-006 0,63 frente a médula cervical 0,32. Con el respeto sacro: 0,77 frente a 0,20."
+}

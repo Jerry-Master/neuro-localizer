@@ -68,6 +68,8 @@ const LIST: Discriminator[] = [
   d("DSC-PATELLAR_REDUCED", { all: [notCentral, LR((s) => fn("dtrIs", { reflex: "patellar", is: "reduced", side: s }))] }, "rotuliano disminuido (L3–L4: raíces por encima del cono)", "reduced knee jerk (L3–L4: roots above the conus)"),
   d("DSC-PATELLAR_KEPT_ACHILLES_LOST", { all: [fn("dtrIs", { reflex: "patellar", is: "normal", side: "L" }), fn("dtrIs", { reflex: "patellar", is: "normal", side: "R" }), LR((s) => fn("dtrIs", { reflex: "achilles", is: "reduced", side: s }))] },
     "rotulianos normales con aquíleo disminuido (patrón sacro/epicono: no separa cono de cola baja)", "normal knee jerks with reduced ankle jerk (sacral/epiconus pattern: does not separate conus from low cauda)"),
+  d("DSC-SACRAL_SPARING", fn("sacralSparing"), "respeto sacro (S3–S5 normales con déficit por debajo de un nivel o en las piernas): lesión intramedular", "sacral sparing (S3–S5 normal with loss below a level or in the legs): intramedullary lesion"),
+  d("DSC-BILAT_UMN_LEGS", fn("bilatUmn", { limbs: "legs" }), "signos de primera motoneurona en ambas piernas", "upper motor neuron signs in both legs"),
   d("DSC-SADDLE", fn("saddle"), "hipoestesia en silla de montar (raíces sacras o cono)", "saddle sensory loss (sacral roots or conus)"),
   d("DSC-SPHINCTER", fn("sphincter"), "disfunción esfinteriana/reflejos sacros abolidos", "sphincter dysfunction / absent sacral reflexes"),
   d("DSC-POLYRADICULAR", fn("polyradicular"), "debilidad de segunda motoneurona en miotomas no contiguos (polirradicular)", "LMN weakness in non-contiguous myotomes (polyradicular)"),

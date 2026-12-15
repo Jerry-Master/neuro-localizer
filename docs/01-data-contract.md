@@ -87,6 +87,9 @@ New in 0.2.1: `LOC-SUB-002` (dominant striatocapsular), `LOC-CTX-003` (isolated 
 Near-miss tests (8, `engine.test.ts`): peroneal → L5 / sciatic / deep peroneal; ulnar elbow → Guyon; CTS → proximal median; radial → PIN; conus → cauda; conus + extensor plantars stays conus.
 
 ## 8. CHANGELOG
+### ruleset 0.14.1 — 2026-12-15 (output values only; schemas unchanged, localization 0.4.3, exam 0.4.0)
+- Revisión del PR #29. Sin campos nuevos ni cambios de enum. Cambian valores: `LOC-CTX-012` sale `low_confidence` / `headline.view: "approximate"` con tope 0,6 salvo ≥ 2 signos frontales; `LOC-SC-011` exige primera motoneurona en ambas piernas y con hallazgos supraespinales sale aproximada (tope 0,3); la contradicción de `LOC-CTX-005` con la otra pierna pasa a ≤ 3/5; respeto sacro (`DSC-SACRAL_SPARING`) más estricto, `LOC-CE-001` −0,5. Detalle en `decisions.md` D-0.14.1 y `CHANGELOG-ruleset.md`.
+
 ### ruleset 0.13.1 — 2026-12-15 (output values only; schemas unchanged)
 - Sin campos nuevos ni cambios de esquema (`SCHEMA_VERSION` 0.4.3). Cambia el texto del aviso `SPINAL_SHOCK_POSSIBLE` («con nivel sensitivo» → «en un cuadro medular») y el `structure.label` / `headline.label` de LOC-SC-005 sin nivel («Médula anterior torácica, altura no determinable»); los disparadores de LOC-SC-005, LOC-PNP-002 y el veto piramidal de LOC-CE-001 se estrechan (ver `CHANGELOG-ruleset.md` 0.13.1, `decisions.md` D-0.13.1).
 

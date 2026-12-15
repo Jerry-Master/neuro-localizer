@@ -1,0 +1,29 @@
+{
+  "id": "LOC-CTX-012",
+  "claim": "Paraparesia con primera motoneurona en ambas piernas y brazos normales → ambos lóbulos paracentrales (cara medial frontal; meningioma parasagital, territorio de ambas cerebrales anteriores). Apoya la liberación frontal; un nivel sensitivo, la disociación termoalgésica, la silla de montar o el tono anal reducido la descartan.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3 (paraparesia)",
+      "type": "textbook",
+      "page": "245",
+      "quote": "LOCATIONS RULED IN: Bilateral leg areas of the primary motor cortex along the medial surface of the frontal lobes; lateral corticospinal tracts below T1 in the spinal cord",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3 (paraparesia, causas)",
+      "type": "textbook",
+      "page": "246",
+      "quote": "Bilateral medial frontal lesions: Parasagittal meningioma (see KCC 5.8), bilateral anterior cerebral artery infarcts (see Figure 10.5), cerebral palsy (bilateral periventricular leukomalacia).",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.5 (vejiga neurógena)",
+      "type": "textbook",
+      "page": "294",
+      "quote": "Lesions affecting bilateral medial frontal micturition centers result in reflex activation of pontine and spinal micturition centers when the bladder is full. Urine flow and bladder emptying are normal; however, they are no longer under voluntary control",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "0.14.0 (ALG-F-10): prior −1 porque la causa medular es mucho más frecuente (p. 246). La incontinencia de tipo frontal (vaciado normal sin control voluntario, p. 294) no distingue por sí sola; el tono anal reducido y la silla de montar son sacros, no corticales. Los reflejos de liberación frontal apoyan la localización frontal (Blumenfeld p. 68). Pesos: criterio de revisión. 0.14.1 (revisión PR #29, B1): tope 0,6 y aproximada; solo con ≥ 2 signos frontales independientes (liberación frontal y un hallazgo ejecutivo/mental, p. ej. abulia) sube a 0,95. Un reflejo de prensión aislado no localiza (aparece en mayores y en lesiones difusas). Explica también la sensibilidad (el lóbulo paracentral incluye el área sensitiva de la pierna, como LOC-CTX-005, p. 399), así que una sola lesión parasagital no se parte en «médula + corteza». Topes y pesos: criterio de revisión, pendiente de MedBot/neurólogo."
+}

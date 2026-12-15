@@ -15,8 +15,15 @@
       "quote": "motor deficits that are disproportionately greater in the upper extremities than the lower extremities … usually maximal in the distal hand muscles",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441932/",
       "accessed": "2026-12-07"
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 (síndrome centromedular)",
+      "type": "textbook",
+      "page": "292",
+      "quote": "Because the anterolateral pathways are compressed from their medial surface by large lesions, there may be near-complete loss of pain and temperature sensation below the lesion except for in a region of sacral sparing",
+      "url": null
     }
   ],
   "verdict": "supported",
-  "notes": "Blumenfeld (hipoestesia suspendida, segunda motoneurona a nivel) + StatPearls (brazos > piernas, máximo en mano)."
+  "notes": "Blumenfeld (hipoestesia suspendida, segunda motoneurona a nivel) + StatPearls (brazos > piernas, máximo en mano). 0.14.0 (ALG-F-08): respeto sacro +0,5 (p. 292)."
 }

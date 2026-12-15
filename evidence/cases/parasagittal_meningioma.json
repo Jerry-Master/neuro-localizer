@@ -1,0 +1,29 @@
+{
+  "id": "parasagittal_meningioma",
+  "claim": "El mismo cuadro de paraparesia espástica con prensión bilateral, abulia e incontinencia de urgencia, sin nivel ni alteración sensitiva → ambos lóbulos paracentrales (meningioma parasagital).",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3 (paraparesia, causas)",
+      "type": "textbook",
+      "page": "246",
+      "quote": "Bilateral medial frontal lesions: Parasagittal meningioma (see KCC 5.8), bilateral anterior cerebral artery infarcts (see Figure 10.5), cerebral palsy (bilateral periventricular leukomalacia).",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.5 (vejiga neurógena)",
+      "type": "textbook",
+      "page": "294",
+      "quote": "Lesions affecting bilateral medial frontal micturition centers result in reflex activation of pontine and spinal micturition centers when the bladder is full. Urine flow and bladder emptying are normal; however, they are no longer under voluntary control",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 3 (exploración: reflejos)",
+      "type": "textbook",
+      "page": "68",
+      "quote": "Frontal release signs support the localization of lesions to the frontal lobes",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "ALG-F-10. Antes de 0.14.0: «corteza frontal medial» unilateral emparejada con la del otro lado (multifocal). Ahora: LOC-CTX-012 0,95."
+}

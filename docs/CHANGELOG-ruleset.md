@@ -2,6 +2,47 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.14.1 — 2026-12-15
+Correcciones de la revisión del PR #29 (NeuroAlgo `pr-29-neuroalgo.md` B1, I1–I3; MedBot `pr-29-medbot.md` B-1, I-2, I-5, I-8). Motor 0.8.0 sin cambios. Sin cambios de contrato.
+- **Cambiadas** (6):
+  - `LOC-CTX-012`: tope 0,6 y aproximada; sube a 0,95 solo con ≥ 2 signos frontales independientes (liberación frontal y un hallazgo ejecutivo/mental, p. ej. abulia). Antes un reflejo de prensión aislado daba «corteza frontal medial bilateral» 0,95 y la médula 0,03. Explica también la sensibilidad (`/sensory/regions/**`, `/sensory/overall/**`): una sola lesión parasagital con hipoestesia de piernas ya no se parte en «médula + corteza».
+  - `LOC-SC-011`: exige signos de primera motoneurona en ambas piernas (un signo esfinteriano solo ya no basta: una cola de caballo flácida con S3–S5 normales salía «médula torácica 0,70»). Los hallazgos supraespinales (habla, nervios craneales, estado mental, dismetría de brazos) son incompatibles y la limitan a 0,3 aproximada.
+  - `LOC-CTX-005`: «la otra pierna claramente débil» pasa de ≤ 4/5 a ≤ 3/5 (`weakIn maxBase: 3`); un 4/5 contralateral ya no descarta la corteza ACA.
+  - `LOC-CE-001`: respeto sacro −2 → −0,5 (la forma incompleta conserva S3–S5).
+  - `LOC-SC-003` y `LOC-SC-006`: sin cambio de peso; cambia lo que cuenta como respeto sacro (predicado).
+- **Predicado `sacralSparing`**: exige S3–S5 normales en ambos lados (≥ 2 segmentos de una misma modalidad); una sola casilla S3 no cuenta. No cuenta si el tono anal o la contracción anal voluntaria están reducidos/abolidos, ni si el reflejo anal o bulbocavernoso lo están (la definición ASIA no es solo sensitiva).
+- **Dorados**: ningún top-1 cambia. `spastic_paraparesis_no_level` solo cambia el texto de SC-011; `parasagittal_meningioma` conserva LOC-CTX-012 0,95 (prensión + abulia) y SC-011 pasa a 0 por incompatibilidad con la abulia; en `cauda_equina_symmetric_central_disc` SC-011 deja de aparecer.
+- **Pruebas**: `algo/test/pr29-blockers.test.ts` (9 tests; 7 fallaban en 0.14.0, ver `/workspace/reviews/fix-blockers-pr29.md`).
+- **Lote 03**: 75 OK / 6 inciertos / 0 incorrectos, sin cambios.
+- **Documentación alineada con el motor actual** (la entrada 0.14.0 de abajo describe el estado de entonces): `brown_sequard_incomplete_left_sphincters` da hoy LOC-SC-002 «Hemimédula izquierda T8–T9» 0,79, con la transversa SC-001 0,21 como segunda (cambio de 0.12.1, incorporado al rebasar sobre #27), no LOC-SC-001; `asa_infarct_day7_spastic` da hoy LOC-SC-005 0,70, igual que el ASA del día 0 (N15, 0.13.1), no 0,80.
+- **Pendiente de MedBot**: todos los topes y pesos (CTX-012 0,6; SC-011 0,3; CE-001 −0,5) son criterio de revisión. No aplicado: MedBot I-1 (SC-011/CTX-012 no se disparan con `SIGN.DISSOCIATED_POSTERIOR_COLUMN`), I-3 (contracción voluntaria y esfínter fecal blandos en CTX-012), I-9 (prior de CTX-012).
+
+## 0.14.0 — 2026-12-12
+Médula frente a cola de caballo, segunda parte: médula sin nivel, paraparesia parasagital y respeto sacro (ALG-B-07, ALG-F-08, ALG-F-10, ALG-B-06 en parte, ALG-F-16 en parte). Motor 0.8.0.
+- **Nuevas** (2):
+  - `LOC-SC-011`: paraparesia con signos de primera motoneurona en ambas piernas (o disfunción de esfínteres), brazos explorados normales y sin nivel → médula torácica, altura abierta T1–T12, tope 0,7; pide el nivel sensitivo. Si hay pérdida termoalgésica con tacto conservado no dispara: eso lo cubre LOC-SC-005. Fuente: Blumenfeld 3e pp. 245–246 (`evidence/rules/LOC-SC-011.json`).
+  - `LOC-CTX-012`: corteza frontal medial bilateral (ambos lóbulos paracentrales), prior −1. La liberación frontal apoya (+1,5); un nivel sensitivo, la pérdida termoalgésica con tacto conservado, la silla de montar o el tono anal reducido son incompatibles. Fuente: Blumenfeld pp. 245–246, 294, 68 (`evidence/rules/LOC-CTX-012.json`).
+- **Cambiadas** (4):
+  - `LOC-CTX-005`: la otra pierna claramente débil es contradicción fuerte; ya no se empareja consigo misma del otro lado como «multifocal».
+  - `LOC-CE-001` y `LOC-SC-003`: respeto sacro −2.
+  - `LOC-SC-006`: respeto sacro +0,5. Fuente: Blumenfeld p. 292.
+- **Discriminadores nuevos**:
+  - `DSC-SACRAL_SPARING`: S3–S5 explorados normales con déficit en las piernas o por debajo de un nivel.
+  - `DSC-BILAT_UMN_LEGS`.
+- **Motor 0.8.0** (ALG-B-06, primera mitad): con una hipótesis bilateral o de línea media, `nextExams` propone también el plantar y el tono de ambas piernas.
+- **Dorados nuevos** (5):
+  - `spastic_paraparesis_no_level`: LOC-SC-011, 0,70. Antes: ninguna regla medular.
+  - `parasagittal_meningioma`: LOC-CTX-012, 0,95. Antes: «corteza frontal medial» de un lado emparejada con la del otro.
+  - `asa_infarct_day7_spastic`: LOC-SC-005, 0,80. Es la pareja del dorado del día 0 y da la misma localización.
+  - `central_cord_sacral_sparing`: LOC-SC-006, 0,77. Sin el respeto sacro daba 0,63.
+  - `brown_sequard_incomplete_left_sphincters`: pasa de pendientes a dorado. LOC-SC-001, una sola lesión transversa.
+- **Dorados existentes**: ningún top-1 cambia. En `guillain_barre` y `guillain_barre_early_reflexes_kept` la segunda opción, LOC-CTX-005, pasa a tener contradicción fuerte. En `cauda_equina_symmetric_central_disc` la segunda opción pasa a ser LOC-SC-011, con confianza 0.
+- **Banco**: sobre los mismos 46 casos, ECE 0,077 → 0,072, Brier 0,100 → 0,098 y precisión al responder 0,877 sin cambios. Sobre las perturbaciones de los 5 dorados nuevos, el ruleset 0.13.0 daba ECE 0,278 y precisión 0,54; el 0.14.0 da 0,089 y 0,67. De los fallos que quedan:
+  - Si la perturbación quita la sensibilidad, el ASA del día 7 sale como «médula torácica»: sin la disociación no se puede saber que es anterior.
+  - Una hipoestesia C8 añadida como ruido lleva la paraparesia a la médula cervical.
+  - Si se borra casi todo el Brown-Séquard, gana la cola.
+- **Lote 03**: 75 OK / 6 inciertos / 0 incorrectos, sin cambios.
+
 ## 0.13.1 — 2026-12-15
 - **N15 (verificación MedBot de 0.13.1):** una pérdida solo termoalgésica con tacto normal (vibración/posición pueden no estar exploradas) y sin silla de montar ya no libera a la cola de caballo: nuevo `dissocPT`, y `LOC-CE-001` queda aproximada con tope 0,6 (N15 y calcetín solo termoalgésico + retención: CE 0,94 → 0,60 `low_confidence`; la cola con silla de montar solo pinchazo sigue 0,95). `LOC-SC-005` sin nivel y **sin regiones sensitivas** baja de 0,80 a 0,70 (dorado ASA día 0: 0,80 → 0,70); con regiones compatibles sigue 0,80. Ruleset sigue en 0.13.1.
 - **N15, ronda 2 (MedBot tras el arreglo N15):** la rama sin nivel de `LOC-SC-005` admite también `dissocPT` con distribución compatible con la médula, debilidad proximal bilateral y vibración/posición no alteradas (pueden no estar exploradas); si vibración/posición no se exploraron: tope 0,6, aproximada y prior −1,5, de modo que N15 queda en empate `low_confidence` «Cola de caballo o médula anterior torácica, altura no determinable» (0,48/0,48). N24 (calcetín solo termoalgésico) sigue cola aproximada 0,60: el patrón en calcetín no es medular. Escalera: el peldaño de estructura (y los de nivel/lado/región) de un líder aproximado con tope ya no supera su confianza (N24: 0,94 → 0,60); el fallo venía de `!approxTop` en `engine.ts` (0.9.2) y existe igual en main y en #27.
