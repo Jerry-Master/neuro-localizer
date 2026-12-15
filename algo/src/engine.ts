@@ -529,9 +529,13 @@ export const localize = (examIn: any, options: Options = {}): any => {
     // 0.9.0: an approximate (low_confidence) leader never gets the «seguro» rung (NeuroQA: «seguro» 99 % for a leg monoparesis).
     if (approxTop && status === "low_confidence") summary.confident = null;
     // 0.9.2: the structure rung of a CAPPED leader never claims more than its cap (MedBot 0.9.1: «seguro 0.99» next to a 0.80 cap): clamp it and re-pick the confident rung.
-    if (!mf && !approxTop && top && top.tpl.cap !== undefined && top.tpl.cap < RANK_RULE.maxConfidence) {
-      const st = summary.ladder.find((x: any) => x.scope === "structure");
-      if (st && st.probability > top.tpl.cap) { st.probability = top.tpl.cap; summary.confident = [...summary.ladder].reverse().find((x: any) => x.probability >= CONFIDENT) ?? null; }
+    // D-0.13.1: also for an APPROXIMATE capped leader (approxTop skipped it: N24 showed the cauda at 0.94 next to a 0.60 cap).
+    // Only the structure rung is clamped (as in 0.9.2); level/side/region rungs keep the aggregate share, and ties are left to the tie handling.
+    if (!mf && top && top.tpl.cap !== undefined && top.tpl.cap < RANK_RULE.maxConfidence && tieIdx.length <= 1) {
+      const capTop = Math.min(top.tpl.cap, kept[0].c);
+      let clamped = false;
+      for (const st of summary.ladder) if (st.scope === "structure" && st.probability > capTop) { st.probability = capTop; clamped = true; }
+      if (clamped && !approxTop) summary.confident = [...summary.ladder].reverse().find((x: any) => x.probability >= CONFIDENT) ?? null;
     }
     // PR #27 review I-03: a CONTESTED single lesion keeps only a system-level «seguro» rung; its structure rung never exceeds the contested cap.
     if (contested) {
