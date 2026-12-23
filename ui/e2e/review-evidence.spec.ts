@@ -1,9 +1,9 @@
-import { expect, horizontalOverflow, lightViewer, shot, test } from './fixtures'
+import { expect, horizontalOverflow, lightViewer, shot, smallTapTargets, test } from './fixtures'
 import type { Page } from '@playwright/test'
 
 async function openRule(page: Page, id: string) {
   const search = page.locator('.rv-search input')
-  if (!(await search.isVisible())) await page.locator('.rv-lv').first().tap() // phones: map → list
+  if (!(await search.isVisible())) await page.locator('.rv-mtools').getByRole('button', { name: 'Buscar regla' }).tap()   // phones: the search is in the header
   await search.fill(id)
   await page.locator('.rv-row', { hasText: id }).first().tap()
   const ev = page.locator('.rv-detail .rv-ev')
@@ -45,6 +45,9 @@ test('revisión en móvil: mapa y lista juntos, detalle con el veredicto fijo y 
   await expect(page.locator('.rv-row').first()).toBeVisible()
   expect((await page.locator('.rv-top').boundingBox())!.height).toBeLessThan(120)
   expect((await page.locator('.rv-3d canvas, .rv-3d .nl-viewer-canvas').first().boundingBox())!.height).toBeGreaterThan(120)
+  await expect(page.locator('.rv-row').first()).toBeInViewport()   // some rules on the first screen, not only the map
+  expect(await smallTapTargets(page)).toEqual([])
+  await shot(page, 'review-movil-mapa')
   await page.locator('.rv-lv').filter({ hasText: 'Médula' }).tap()
   await expect(page.locator('.rv-col-list .rv-h1')).toContainText(/Médula/i)
   const row = page.locator('.rv-row').nth(4), id = await row.locator('.rv-mono').first().textContent()
@@ -54,8 +57,28 @@ test('revisión en móvil: mapa y lista juntos, detalle con el veredicto fijo y 
   expect(Math.abs(v.y + v.height - vp.height)).toBeLessThan(2)
   expect((await horizontalOverflow(page)).over).toBe(false)
   await page.locator('.rv-vbtn.n').tap()
+  expect(await smallTapTargets(page)).toEqual([])
   await shot(page, 'review-movil-detalle')
   await page.locator('.rv-mback').tap()
   await expect(page.locator('.rv-row').filter({ hasText: id! }).locator('.rv-sq')).toHaveAttribute('aria-label', 'Conforme')
   await expect(page.locator('.rv-row').filter({ hasText: id! })).toBeInViewport()
+})
+
+test('revisión en móvil: el menú «…» se cierra solo, «Siguiente pendiente» abre la regla y cambiar de familia empieza arriba', async ({ page }) => {
+  test.skip(await page.evaluate(() => window.innerWidth >= 1100), 'phone layout')
+  await lightViewer(page)
+  await page.goto('./revision.html', { waitUntil: 'networkidle' })
+  const menu = page.getByRole('button', { name: 'Caso de prueba, progreso y exportar' }), sel = page.locator('.rv-case select')
+  await menu.tap(); await expect(sel).toBeVisible()
+  expect(await smallTapTargets(page, '.rv-top')).toEqual([])
+  await page.keyboard.press('Escape'); await expect(sel).toBeHidden()
+  await menu.tap(); await page.locator('.rv-lv').first().tap(); await expect(sel).toBeHidden()
+  await menu.tap(); await sel.selectOption('wallenberg_right'); await expect(sel).toBeHidden()
+  await page.locator('.rv-next').scrollIntoViewIfNeeded()
+  await page.locator('.rv-next').tap()
+  await expect(page.locator('.rv-verdict')).toBeVisible()
+  await page.locator('.rv-mback').tap()
+  await page.locator('.rv-next').scrollIntoViewIfNeeded()
+  await page.locator('.rv-tabs .rv-tg').nth(1).tap()
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
 })
