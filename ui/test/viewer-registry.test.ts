@@ -47,4 +47,9 @@ describe('viewer registry fallback', () => {
     for (const id of Object.keys(json.regions).filter((x) => /^sc\.[a-z]+\d+\.[lr]\./.test(x))) expect(one(id).renderIds.length, id).toBe(1)
     expect(one('sc.co1.m.cord').used).toBe('sc.s5.m.cord')
   })
+  it('a structure named as spared is not painted by a group that contains it', () => {
+    const rs = reg.resolve({ regions: [{ atlas_id: 'pns.brachial.r.median', role: 'pathway' }, { atlas_id: 'pns.brachial.r.anterior_interosseous', role: 'spared' }] } as any, all, new Set())
+    expect(rs[0].renderIds.length).toBeGreaterThan(0)
+    expect(rs[0].renderIds).not.toContain(rs[1].renderIds[0])
+  })
 })
