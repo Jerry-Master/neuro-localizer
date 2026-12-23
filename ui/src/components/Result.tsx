@@ -8,6 +8,7 @@ import { against, discriminators, headlineAlternatives, headlineTitle, hypothesi
 import { SECTIONS } from '../catalog/catalog'
 import { ux } from '../i18n/ux'
 import { ExploreThis, Ladder, Multifocal } from './ResultV3'
+import { EvolutionNote, TimeNote } from './evolution/EvolutionNote'
 import { Cadena, CotaHead, Doubts, MatrixToggle, Questions, UndeterminedHead } from './ResultCota'
 
 // Optional, entered by the doctor; never inferred by the engine and never changes the ranking.
@@ -50,7 +51,8 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
   const p = present(out)
   // VP: with no abnormal finding marked there is nothing to localize, whatever the engine says. List only what is
   // still «No explorado» (never what shows as normal by default), each item opening its section.
-  if (abnormalCount(state.entries) === 0) {
+  // With several dates a sign that has recovered still localizes: nothing abnormal today is not «nothing».
+  if (abnormalCount(state.entries) === 0 && !out.evolution?.carried?.length) {
     const items = pendingItems(state.entries)
     return (
       <article className="nl-result" data-result="zero">
@@ -122,6 +124,8 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
           <Multifocal out={out} lesions={p.lesions ?? []} exam={exam} />
         </>
       ) : p.undetermined ? <UndeterminedHead out={out} /> : <CotaHead h={h} out={out} label={title} />}
+      <EvolutionNote out={out} />
+      <TimeNote out={out} onExamine={onExamine} />
       {p.undetermined && (
         <ExploreThis exam={exam} out={out} onExamine={onExamine} lead={ux('undetermined.next', l)} />
       )}

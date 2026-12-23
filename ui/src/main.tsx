@@ -11,5 +11,6 @@ import '@fontsource/barlow-condensed/600.css'
 import '@fontsource/barlow-condensed/700.css'
 import './styles/ux.css'
 import './styles/cota.css'
+import './styles/evolution.css'
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)

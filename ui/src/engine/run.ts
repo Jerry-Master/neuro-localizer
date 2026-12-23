@@ -1,6 +1,6 @@
 // Thin wrapper over the NeuroAlgo engine (pure TS, algo/src/index.ts). The atlas registry is loaded lazily:
 // it only enables vertebral-level notes and the registry version.
-import { localize, nextExams, traceRules, traceCond, deriveSigns, LOCALIZE } from '../../../algo/src/index.ts'
+import { localize, localizeSeries, type Series, nextExams, traceRules, traceCond, deriveSigns, LOCALIZE } from '../../../algo/src/index.ts'
 
 let registry: any
 export async function loadRegistry() {
@@ -9,6 +9,10 @@ export async function loadRegistry() {
 }
 export async function runEngine(exam: unknown): Promise<any> {
   return localize(exam as any, { registry: await loadRegistry() })
+}
+/** Several dated exams: the localization of the combined exam plus `evolution`. `exam` is the one that was localized. */
+export async function runSeries(series: Series): Promise<{ exam: any; out: any }> {
+  return localizeSeries(series, { registry: await loadRegistry() })
 }
 export function runEngineSync(exam: unknown, reg?: any): any {
   return localize(exam as any, reg ? { registry: reg } : {})

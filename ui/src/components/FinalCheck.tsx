@@ -2,6 +2,7 @@ import { CircleDashed, OctagonAlert, TriangleAlert } from 'lucide-react'
 import { lookupLeaf, SECTIONS } from '../catalog/catalog'
 import { useApp, useT } from '../app/ctx'
 import { ux } from '../i18n/ux'
+import { evo } from '../i18n/evo'
 import { blockers, softWarnings } from '../model/exam'
 import { pointerLabel, tx } from '../model/format'
 import { sectionSummary, untouchedSections } from '../model/defaults'
@@ -9,7 +10,7 @@ import { sectionStats } from './Section'
 import { phrasesFromEntries } from '../model/syndrome-phrases'
 
 /** Final confirmation (03 §6): summary per system + what was not examined. "Localizar" always passes here. */
-export function FinalCheck({ problems, confirmDefaults, setConfirmDefaults }: { problems: string[]; confirmDefaults: boolean; setConfirmDefaults: (v: boolean) => void }) {
+export function FinalCheck({ problems, confirmDefaults, setConfirmDefaults, dates = 1 }: { /** number of dated exams that will be sent */ dates?: number; problems: string[]; confirmDefaults: boolean; setConfirmDefaults: (v: boolean) => void }) {
   const { state, l, openMore } = useApp()
   const { t } = useT()
   const bl = blockers(state)
@@ -49,7 +50,7 @@ export function FinalCheck({ problems, confirmDefaults, setConfirmDefaults }: { 
             <span>{ux('final.confirmDefaults', l)}</span>
           </label>
           <p className="nl-small nl-muted">{untouched.map((s) => s.title[l]).join(' · ')}</p>
-          <p className="nl-small nl-muted">{ux('final.confirmDefaultsHelp', l)}</p>
+          <p className="nl-small nl-muted">{ux('final.confirmDefaultsHelp', l)}{dates > 1 && ` ${evo('confirmAll', l)}`}</p>
         </div>
       )}
       <h3 className="nl-group-title">{t('final.omitted')}</h3>

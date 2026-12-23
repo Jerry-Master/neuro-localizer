@@ -1,0 +1,47 @@
+// Copy of the evolution screens (dated exams). Same rules as ux.ts: no literal strings in JSX.
+import type { Locale } from '../catalog/types'
+const e = (es: string, en: string) => ({ es, en })
+const EVO = {
+  'open': e('Evolución', 'Course'), 'onset': e('Inicio de síntomas', 'Symptom onset'), 'onset.none': e('Sin indicar', 'Not given'), 'onset.hint': e('Ayuda a saber si un signo es de fase aguda', 'Helps tell whether a sign belongs to the acute phase'),
+  'onset.approx': e('Inicio de síntomas (aprox.)', 'Symptom onset (approx.)'), 'onset.sudden': e('Inicio brusco', 'Sudden onset'), 'onset.trauma': e('Traumatismo', 'Trauma'), 'onset.how': e('Cómo empezó', 'How it started'),
+  'change': e('Cambiar', 'Change'), 'add': e('Indicar', 'Add'), 'scale': e('Escala de tiempo', 'Time scale'),
+  'scale.hour': e('Horas', 'Hours'), 'scale.day': e('Días', 'Days'), 'scale.month': e('Meses', 'Months'), 'scale.year': e('Años', 'Years'),
+  'axis.onset': e('Inicio', 'Onset'), 'axis.prev': e('Fecha anterior: {d}', 'Previous date: {d}'), 'axis.next': e('Fecha siguiente: {d}', 'Next date: {d}'), 'axis.worse': e('{n} empeoran', '{n} worse'),
+  'exam': e('Exploración', 'Examination'), 'sub.changes': e('Cambios del |{a}| respecto al {b}', 'Changes on |{a}| compared with {b}'), 'sub.all': e('Todos los signos · {a}', 'All signs · {a}'),
+  'sub.one': e('Signos alterados del |{a}|. Añade otra fecha para ver los cambios.', 'Abnormal signs on |{a}|. Add another date to see the changes.'),
+  'only': e('Solo cambios', 'Changes only'), 'all': e('Todo', 'All'),
+  'lg.worse': e('Naranja: empeora', 'Orange: worse'), 'lg.better': e('Azul: mejora', 'Blue: better'), 'lg.expected': e('Negro: esperable', 'Black: expected'), 'lg.same': e('Sin cambios', 'No change'), 'lg.under': e('Subrayado: alterado en la exploración inicial', 'Underlined: abnormal on the first examination'),
+  'sign': e('Signo', 'Sign'), 'unexplored': e('No explorado', 'Not examined'), 'default': e('por defecto', 'by default'), 'same': e('Sin cambios', 'No change'),
+  'worse': e('peor', 'worse'), 'better': e('mejor', 'better'), 'expected': e('esperable', 'expected'), 'changed': e('distinto', 'different'), 'first': e('nuevo', 'new'), 'first.note': e('antes sin explorar', 'not examined before'), 'from': e('de {v}', 'from {v}'),
+  'rest.one': e('1 signo sin cambios', '1 sign unchanged'), 'rest.other': e('{n} signos sin cambios', '{n} signs unchanged'), 'see': e('Ver', 'Show'),
+  'none.changes': e('Ningún signo ha cambiado desde la fecha anterior.', 'No sign has changed since the previous date.'), 'none.all': e('Aún no hay signos alterados. Pulsa «Cambio» para explorar.', 'No abnormal signs yet. Tap «Change» to examine.'),
+  'addChange': e('Cambio', 'Change'), 'date': e('Fecha', 'Date'), 'altered.one': e('1 alterado', '1 abnormal'), 'altered.other': e('{n} alterados', '{n} abnormal'), 'worsen.one': e('1 empeora', '1 worse'), 'worsen.other': e('{n} empeoran', '{n} worse'),
+  'form.editing': e('Exploración del |{d}|', 'Examination on |{d}|'), 'form.back': e('Ver evolución', 'See course'),
+  'new.title': e('Nueva fecha', 'New date'), 'edit.title': e('Fecha de la exploración', 'Examination date'), 'onset.title': e('Inicio de síntomas', 'Symptom onset'), 'last': e('Última fecha: {d}', 'Last date: {d}'),
+  'short.from': e('Atajos desde', 'Shortcuts from'), 'short.last': e('Última fecha', 'Last date'), 'short.onset': e('Inicio de síntomas', 'Symptom onset'),
+  'exact': e('O fecha exacta', 'Or exact date'), 'exact.only': e('Fecha', 'Date'), 'prec.hour': e('Hora', 'Hour'), 'prec.day': e('Día', 'Day'), 'prec.month': e('Mes', 'Month'), 'pick': e('Elegir fecha', 'Choose the date'), 'month': e('Mes', 'Month'), 'year': e('Año', 'Year'),
+  'rel.last': e('{x} desde la última fecha ({d})', '{x} since the last date ({d})'), 'rel.onset': e('{x} desde el inicio', '{x} since onset'),
+  'copies': e('Copia la columna del {d}. Después añade solo los cambios.', 'Copies the column of {d}. Then add only the changes.'),
+  'err.same': e('Ya hay una exploración con esa fecha.', 'There is already an examination on that date.'), 'err.before': e('Es anterior al inicio de síntomas.', 'It is before symptom onset.'), 'err.after': e('Hay exploraciones anteriores a esa fecha.', 'Some examinations are before that date.'), 'note.future': e('Es una fecha futura: compruébala.', 'This date is in the future: check it.'),
+  'do.add': e('Añadir fecha', 'Add date'), 'do.save': e('Guardar', 'Save'), 'cancel': e('Cancelar', 'Cancel'), 'remove': e('Quitar esta fecha', 'Remove this date'), 'onset.clear': e('Quitar inicio', 'Remove onset'),
+  'removed.ask': e('Se borrará la exploración del {d}. ¿Continuar?', 'The examination of {d} will be deleted. Continue?'),
+  'chip.STRENGTH_LE_3': e('Fuerza ≤ 3/5', 'Strength ≤ 3/5'), 'chip.NEW_BABINSKI': e('Babinski nuevo', 'New Babinski'), 'chip.NEW_APHASIA': e('Afasia nueva', 'New aphasia'), 'chip.NEW_SPHINCTER': e('Esfínteres: nuevo', 'Sphincters: new'),
+  'chip.SPINAL_SHOCK_END': e('Fin del shock medular · esperable', 'End of spinal shock · expected'), 'chip.FLACCID_PHASE_END': e('Fin de la fase flácida · esperable', 'End of the flaccid phase · expected'), 'chip.LATE_LMN_SIGN': e('Aparición tardía · esperable', 'Late sign · expected'), 'chip.LATE_AREFLEXIA': e('Pérdida tardía · esperable', 'Late loss · expected'),
+  'why.STRENGTH_LE_3': e('La fuerza ha bajado a 3/5 o menos: el miembro ya no vence una resistencia. Es un empeoramiento relevante desde la fecha anterior.', 'Strength has dropped to 3/5 or less: the limb no longer overcomes resistance. This is a relevant worsening since the previous date.'),
+  'why.NEW_BABINSKI': e('La respuesta plantar era normal y ahora es extensora: signo nuevo de primera motoneurona.', 'The plantar response was normal and is now extensor: a new upper motor neuron sign.'),
+  'why.NEW_APHASIA': e('El lenguaje era normal en las fechas anteriores y ahora está alterado: apunta al hemisferio dominante.', 'Language was normal on earlier dates and is now impaired: it points to the dominant hemisphere.'),
+  'why.NEW_SPHINCTER': e('Los esfínteres eran normales y ahora están alterados. Con debilidad de piernas requiere valoración urgente.', 'Sphincters were normal and are now impaired. With leg weakness this needs urgent assessment.'),
+  'why.SPINAL_SHOCK_END': e('Tras una lesión medular aguda, las piernas pueden estar flácidas y sin reflejos (shock medular). Al pasar esa fase aparecen espasticidad, reflejos vivos y Babinski. Es la misma lesión, no una nueva.', 'After an acute cord lesion the legs may be flaccid and areflexic (spinal shock). When that phase ends, spasticity, brisk reflexes and a Babinski sign appear. It is the same lesion, not a new one.'),
+  'why.FLACCID_PHASE_END': e('Un ictus puede empezar con el miembro flácido. La espasticidad y los reflejos vivos aparecen después. Es la misma lesión, no una nueva.', 'A stroke may start with a flaccid limb. Spasticity and brisk reflexes appear later. It is the same lesion, not a new one.'),
+  'why.LATE_LMN_SIGN': e('La atrofia, las fasciculaciones y la palidez papilar tardan en aparecer. En un territorio ya afectado son esperables.', 'Atrophy, fasciculations and optic pallor take time to appear. In a territory already affected they are expected.'),
+  'why.LATE_AREFLEXIA': e('En una polirradiculoneuropatía los reflejos pueden estar conservados al inicio y perderse después.', 'In a polyradiculoneuropathy reflexes may be present at first and disappear later.'),
+  'why.note': e('Pendiente de validación clínica.', 'Pending clinical validation.'),
+  'res.title': e('Evolución', 'Course'), 'time.title': e('Reevaluar en 1–2 semanas', 'Reassess in 1–2 weeks'), 'time.title.on': e('Reevaluar entre el {a} y el {b}', 'Reassess between {a} and {b}'), 'time.fields': e('Vuelve a explorar', 'Examine again'), 'persist.title': e('Flacidez que persiste', 'Persistent flaccidity'),
+  'ex.group': e('Con evolución en el tiempo', 'With a course over time'), 'confirmAll': e('Se aplica a todas las fechas.', 'Applies to every date.'),
+  'row.arm': e('Fuerza del brazo', 'Arm strength'), 'row.leg': e('Fuerza de la pierna', 'Leg strength'), 'row.arms': e('Fuerza en miembros superiores', 'Strength in the upper limbs'), 'row.legs': e('Fuerza en miembros inferiores', 'Strength in the lower limbs'), 'row.neck': e('Fuerza del cuello', 'Neck strength'),
+  'row.toneU': e('Tono en miembros superiores', 'Tone in the upper limbs'), 'row.toneL': e('Tono en miembros inferiores', 'Tone in the lower limbs'), 'row.toneu': e('Tono del brazo', 'Arm tone'), 'row.tonel': e('Tono de la pierna', 'Leg tone'),
+  'row.reflexSide': e('Reflejos del lado', 'Reflexes on the'), 'row.reflex': e('Reflejo', 'Reflex'), 'row.language': e('Lenguaje', 'Language'), 'val.aphasia': e('Afasia', 'Aphasia'), 'val.normal': e('Normal', 'Normal'), 'val.flaccid': e('Flácido', 'Flaccid'), 'both': e('D/I', 'R/L'),
+} satisfies Record<string, { es: string; en: string }>
+export type EvoKey = keyof typeof EVO
+export const evo = (k: EvoKey, l: Locale, p?: Record<string, string | number>) => Object.entries(p ?? {}).reduce((s, [a, b]) => s.split(`{${a}}`).join(String(b)), EVO[k][l])
+export const evoN = (base: 'rest' | 'altered' | 'worsen', n: number, l: Locale) => evo(`${base}.${n === 1 ? 'one' : 'other'}` as EvoKey, l, { n })

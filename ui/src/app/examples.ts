@@ -1,5 +1,7 @@
 // Example cases (algo/fixtures), named in clinical language and grouped by where the lesion is. Loaded into the form as
 // confirmed findings. 0.4.0: 45 cases, chosen by how often they are seen in neurology clinics in Spain.
+import type { Series } from '../../../algo/src/index.ts'
+import type { OnsetKind } from '../model/series'
 const files = { ...import.meta.glob('../../../algo/fixtures/*.input.json', { import: 'default' }), ...import.meta.glob('../../../algo/fixtures/multifocal/*.input.json', { import: 'default' }), ...import.meta.glob('../../../algo/fixtures/cognition/*.input.json', { import: 'default' }) }
 
 export type ExampleGroup = 'cortex' | 'brainstem' | 'spinal' | 'pns' | 'cognition' | 'multi'
@@ -24,6 +26,7 @@ const NAMES: Record<string, Name> = {
   pca_hemianopia_right: n('cortex', 'Hemianopsia derecha y alexia sin agrafia', 'Right hemianopia and alexia without agraphia'),
   aca_left_crural: n('cortex', 'Debilidad de la pierna derecha con reflejo de prensión', 'Right leg weakness with grasp reflex'),
   parasagittal_meningioma: n('cortex', 'Paraparesia espástica con prensión bilateral y abulia', 'Spastic paraparesis with bilateral grasp and abulia'),
+  stroke_acute_flaccid_right: n('cortex', 'Hemiplejia derecha flácida aguda con afasia', 'Acute flaccid right hemiplegia with aphasia'),
   lacunar_pure_motor_right: n('cortex', 'Hemiparesia derecha motora pura', 'Pure motor right hemiparesis'),
   thalamic_pure_sensory_left: n('cortex', 'Hipoestesia de cara y hemicuerpo izquierdos', 'Left face and body numbness'),
   parkinsonism_right: n('cortex', 'Rigidez derecha y marcha a pasos cortos', 'Right-sided rigidity and shuffling gait'),
@@ -96,4 +99,12 @@ export const EXAMPLES = Object.keys(files).map((path) => {
   const id = path.split('/').pop()!.replace('.input.json', '')
   return { id, name: NAMES[id] ?? null, group: NAMES[id]?.group, load: files[path] as () => Promise<unknown> }
 }).filter((x) => x.name).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id))
+/** Patients with several dated exams (algo/fixtures/series): loaded into the evolution screen, not into a single exam. */
+const seriesFiles = import.meta.glob('../../../algo/fixtures/series/*.series.json', { import: 'default' })
+const SERIES_NAMES: Record<string, { es: string; en: string; kind: OnsetKind }> = {
+  left_frontal_progressive: { es: 'Debilidad del brazo derecho que progresa en 6 meses', en: 'Right arm weakness progressing over 6 months', kind: 'approx' },
+  cord_shock_to_spastic: { es: 'Paraplejia flácida tras un traumatismo que se vuelve espástica', en: 'Flaccid paraplegia after trauma that turns spastic', kind: 'trauma' },
+  stroke_aphasia_recovered: { es: 'Hemiparesia derecha brusca con afasia que se recupera', en: 'Sudden right hemiparesis with aphasia that recovers', kind: 'sudden' },
+}
+export const SERIES_EXAMPLES = Object.entries(SERIES_NAMES).map(([id, { kind, ...name }]) => ({ id, kind, name, load: seriesFiles[`../../../algo/fixtures/series/${id}.series.json`] as () => Promise<Series> }))
 export const EXAMPLE_GROUPS = GROUPS.map((g) => ({ ...g, items: EXAMPLES.filter((e) => e.group === g.id) })).filter((g) => g.items.length)
