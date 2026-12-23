@@ -10,35 +10,55 @@ import { DecisionGraph } from './DecisionGraph'
 import { NextExams } from './ResultV3'
 import { Sheet } from './Sheet'
 import { ux } from '../i18n/ux'
+import { evidencePhrases } from '../result/evidence'
+import { affectedOf } from '../result/affected'
+import { loadRegistry } from '../engine/run'
+import type { Reg } from '../result/caption'
 
 const LETTERS = 'abcdefgh'
-/** Clinical evidence of a hypothesis: engine discriminators first, then the findings it explains (labels, deduplicated). */
-export function evidenceOf(h: any, l: 'es' | 'en'): string[] {
-  const own = discriminators(h, l).pro
-  const ex = [...new Set(((h.explains ?? []) as string[]).map((p) => pointerLabel(p, l)).filter(Boolean))]
-  return [...new Set([...own, ...ex])]
-}
+const HEAD_MAX = 4
 const pct = (h: any) => Math.round((h?.confidence ?? 0) * 100)
 const pctText = (h: any) => (pct(h) < 1 ? '<1' : String(pct(h)))
 
+/** «Corteza frontal izquierda» under «Corteza frontal izquierda (opérculo…)» repeats itself: only what adds something is written. */
+const beyond = (structure: string, title?: string) => {
+  if (!title || !structure.toLowerCase().startsWith(title.toLowerCase())) return structure
+  const rest = structure.slice(title.length).trim().replace(/^\(([\s\S]*)\)$/, '$1')
+  return rest.charAt(0).toUpperCase() + rest.slice(1)
+}
+
+/** «Afectado» / «Respetado»: the regions the engine lights up in the viewer, in words (UI-F-17). Only when it says more than the headline. */
+export function AffectedLists({ out, h }: { out: any; h: any }) {
+  const { l } = useT()
+  const [reg, setReg] = useState<Reg | null>(null)
+  useEffect(() => { let on = true; loadRegistry().then((r) => { if (on) setReg(r as unknown as Reg) }).catch(() => {}); return () => { on = false } }, [])
+  const a = useMemo(() => affectedOf(out, h, reg, l), [out, h, reg, l])
+  if (!reg || (a.affected.length < 2 && !a.spared.length)) return null
+  const col = (title: string, xs: string[], k: string) => xs.length > 0 && (
+    <div data-affected={k}><h3 className="nl-lbl">{title}</h3><ul>{xs.map((x) => { const [n, f] = x.split(' — '); return <li key={x}>{n}{f && <small> · {f}</small>}</li> })}</ul></div>)
+  return <section className="nl-affected">{col(ux(a.probable ? 'result.affectedMaybe' : 'result.affected', l), a.affected, 'lesion')}{col(ux('result.spared', l), a.spared, 'spared')}</section>
+}
+
 /** Headline, location and the lettered evidence sentence. */
-export function CotaHead({ h, out, label }: { h: any; out: any; label?: string }) {
+export function CotaHead({ h, out, exam, label }: { h: any; out: any; exam: any; label?: string }) {
   const { l } = useT()
   const alts = headlineAlternatives(out)
   const tie = alts.length >= 2 && !out?.summary?.most_likely
   const terr = !tie ? territoryName(h, l) : undefined
-  const pro = !tie ? evidenceOf(h, l).slice(0, 4) : []
+  const pro = !tie ? evidencePhrases(h, exam, l) : []
   const title = label ?? (tie ? alts.join(l === 'es' ? ' o ' : ' or ') : (out?.summary?.most_likely || out?.summary?.confident ? hypothesisTitle(h, l) : undefined))
   return (
     <>
       <div className="nl-result-head">
         <h2 id="res-title" className="nl-result-title">{title}</h2>
-        {!tie && <p className="nl-result-loc">{structureName(h, l)}{terr ? ` · ${terr}` : ''}{label ? ` · ${pctText(h)} %` : ''}</p>}
+        {!tie && <p className="nl-result-lead"><span className="nl-lbl nl-lbl-or">{ux('result.proposed', l)}</span> <b>· {pctText(h)} %</b></p>}
+        {!tie && <p className="nl-result-loc">{[beyond(structureName(h, l), title), terr].filter(Boolean).join(' · ')}</p>}
       </div>
       {pro.length > 0 && (
         <p className="nl-evsent">
           {l === 'es' ? 'Por ' : 'Because of '}
-          {pro.map((x, i) => <span key={i}><b>{x}</b><i className="nl-let">{LETTERS[i]}</i>{i < pro.length - 1 ? ', ' : ''}</span>)}
+          {pro.slice(0, HEAD_MAX).map((x, i) => <span key={i}><b>{x.text}</b><i className="nl-let">{LETTERS[i]}</i>{i < Math.min(pro.length, HEAD_MAX) - 1 ? ', ' : ''}</span>)}
+          {pro.length > HEAD_MAX && ` ${ux(pro.length - HEAD_MAX === 1 ? 'result.moreFindings.one' : 'result.moreFindings', l, { n: pro.length - HEAD_MAX })}`}
         </p>
       )}
     </>
@@ -131,9 +151,10 @@ export function Questions({ h, others, out }: { h: any; others: any[]; out: any 
 }
 
 /** Level 2: hypotheses in columns, findings in rows, ✓ ✗ –. Built from the engine's discriminators. */
-export function Matrix({ hyps }: { hyps: any[] }) {
+export function Matrix({ hyps, exam }: { hyps: any[]; exam: any }) {
   const { l } = useT()
-  const letterOf = useMemo(() => new Map(evidenceOf(hyps[0], l).slice(0, 4).map((x, i) => [x, LETTERS[i]])), [hyps, l])
+  // A letter of the headline stands for one or more form fields: each of their rows carries it.
+  const letterOf = useMemo(() => new Map(evidencePhrases(hyps[0], exam, l).slice(0, HEAD_MAX).flatMap((x, i) => x.ptrs.map((p) => [pointerLabel(p, l), LETTERS[i]] as const))), [hyps, exam, l])
   const cols = hyps.slice(0, 3)
   const [sel, setSel] = useState<[number, number] | null>(null)
   const rows = useMemo(() => {
@@ -246,13 +267,13 @@ export function Cadena({ out, exam, extra, h }: { out: any; exam: any; extra: Re
   )
 }
 
-export function MatrixToggle({ hyps }: { hyps: any[] }) {
+export function MatrixToggle({ hyps, exam }: { hyps: any[]; exam: any }) {
   const { l } = useT()
   const [open, setOpen] = useState(false)
   return (
     <>
       <button type="button" className="nl-btn nl-btn-primary-blue" aria-expanded={open} onClick={() => setOpen((x) => !x)}>{l === 'es' ? 'Matriz de evidencia' : 'Evidence matrix'}<ChevronDown size={16} aria-hidden="true" className={open ? 'nl-rot' : ''} /></button>
-      {open && <div className="nl-matrix-wrap"><Matrix hyps={hyps} /></div>}
+      {open && <div className="nl-matrix-wrap"><Matrix hyps={hyps} exam={exam} /></div>}
     </>
   )
 }

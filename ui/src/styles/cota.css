@@ -138,6 +138,10 @@ html, body { font-family: var(--nl-font-sans); }
 /* ---- Resultado Cota ---- */
 .nl-cota-result { gap: 18px; }
 .nl-result-loc { font-size: 1.1rem; font-weight: 600; }
+.nl-result-lead { margin: 2px 0; } .nl-result-loc:empty { display: none; }
+.nl-affected { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px 24px; }
+.nl-affected ul { list-style: none; margin: 4px 0 0; padding: 0; } .nl-affected li { padding: 5px 0 5px 12px; border-left: 3px solid var(--nl-accent); margin-bottom: 3px; line-height: 1.35; } .nl-affected small { color: var(--nl-text-muted); font-size: .875rem; }
+.nl-affected [data-affected="spared"] li { border-left-color: var(--nl-primary); }
 .nl-evsent { font-size: 1.15rem; line-height: 1.5; }
 .nl-let { display: inline-grid; place-items: center; width: 22px; height: 22px; margin: 0 2px 0 4px; background: var(--nl-blue-tint); color: var(--nl-primary); font: 700 .8rem var(--nl-font-sans); font-style: normal; vertical-align: 2px; }
 .nl-lbl { font: 700 .75rem var(--nl-font-display); letter-spacing: .16em; text-transform: uppercase; margin: 0 0 6px; }
