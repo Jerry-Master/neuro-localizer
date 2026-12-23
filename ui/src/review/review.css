@@ -170,7 +170,7 @@
   .rv-top > .rv-progress, .rv-top > .rv-case, .rv-top > .rv-export { display: none; order: 4; } .rv-top.is-tools > .rv-progress, .rv-top.is-tools > .rv-case, .rv-top.is-tools > .rv-export { display: flex; margin-bottom: 6px; }
   .rv-app[data-pane="detail"] .rv-logo, .rv-app[data-pane="detail"] .rv-tabs { display: none; } .rv-app[data-pane="detail"] .rv-mback { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto; font-size: 16px; } .rv-mback .rv-mono { font-size: 15px; font-weight: 700; }
   .rv-app[data-pane="nav"][data-tab="loc"] .rv-col-list { display: flex; margin-top: 6px; } .rv-col-list { scroll-margin-top: 104px; }
-  .rv-body { align-content: start; } .rv-3d { flex: 0 0 300px; min-height: 0; } .rv-3d .nl-viewer:not(.is-full) .nl-legend { left: auto; right: 12px; } .rv-3d .nl-viewer:not(.is-full) .nl-vctl .nl-vbtn { height: 44px; } .rv-map { gap: 8px; padding-bottom: 10px; }
+  .rv-body { align-content: start; } .rv-3d { flex: 0 0 210px; min-height: 0; } .rv-3d .nl-viewer:not(.is-full) .nl-vctl .nl-vbtn:not(:first-child):not(:last-child), .rv-3d .nl-viewer:not(.is-full) .nl-legend, .rv-3d .nl-viewer:not(.is-full) .nl-viewer-hint { display: none; } .rv-map { gap: 8px; padding-bottom: 10px; }
   .rv-levels { grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 12px 0; } .rv-lv { padding: 8px; gap: 4px; min-height: 48px; min-width: 0; } .rv-lv-name { font-size: 13px; line-height: 1.15; } .rv-lv { grid-template-columns: 1fr; }
   .rv-dtitle, .rv-h1, .rv-h2 { font-size: 28px; line-height: 1.1; } .rv-search kbd, .rv-next kbd, .rv-vbtn b { display: none; }
   .rv-scroll { padding-bottom: 190px; flex: none; } .rv-col-detail > .rv-detail { flex: none; }
@@ -178,3 +178,17 @@
   .rv-blocks { gap: 6px; } .rv-blockh { pointer-events: auto; min-height: 44px; } .rv-blockh svg { display: block; } .rv-block.is-open .rv-blockh svg { transform: rotate(180deg); } .rv-block:not(.is-open) .rv-block-body { display: none; }
 }
 .rv-lv .rv-seg i:last-child { background: var(--nl-surface-3) !important; }
+
+@media (max-width: 1099px) {
+  /* the first rules of the level are on the first screen: the map is an index, the full 3D is one tap away */
+  .rv-3d .nl-viewer-caption { padding: 6px 12px; } .rv-3d .nl-viewer-caption small { display: none; } .rv-3d .nl-viewer-caption strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rv-levels { gap: 4px; } .rv-lv { grid-template-columns: minmax(0, 1fr) auto; min-height: 44px; padding: 5px 8px; gap: 2px 6px; } .rv-lv .rv-mono { font-size: 11px; } .rv-lv-name { overflow-wrap: anywhere; }
+  .rv-map { gap: 4px; padding-bottom: 6px; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-map-foot, .rv-app[data-pane="nav"][data-tab="loc"] .rv-searchwrap { display: none; }
+  .rv-app[data-pane="nav"][data-tab="loc"] .rv-list > .rv-pad:first-child { padding-top: 10px; padding-bottom: 6px; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-list > .rv-pad:first-child .rv-lbl { display: none; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-h1 { font-size: 22px; } .rv-list .rv-small { margin-top: 2px; }
+  /* 44 px for every target */
+  .rv-chips .rv-tg, .rv-chips.rv-pad .rv-tg, .rv-tg, .rv-search, .rv-logo, .rv-case, .rv-fold { min-height: 44px; } .rv-search input, .rv-case select { min-height: 44px; }
+  .rv-dl { min-height: 44px; min-width: 44px; justify-content: center; padding: 0 10px; white-space: nowrap; flex: none; } .rv-tl { flex-wrap: nowrap; align-items: center; } .rv-tl svg, .rv-dot { margin-top: 0; }
+  .rv-evref a, .rv-quote summary { min-height: 44px; display: inline-flex; align-items: center; } .rv-quote summary { display: flex; }
+}
+.rv-app .rv-next { color: var(--nl-primary-contrast); }
+@media (min-width: 1100px) { .rv-3d .nl-viewer:not(.is-full) .nl-legend { left: auto; right: 12px; } .rv-3d .nl-viewer:not(.is-full) .nl-vctl .nl-vbtn { height: 40px; } }

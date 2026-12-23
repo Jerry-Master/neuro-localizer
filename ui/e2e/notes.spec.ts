@@ -1,0 +1,37 @@
+import { expect, horizontalOverflow, localize, openApp, openSection, resultCard, section, shot, smallTapTargets, test } from './fixtures'
+
+// Noted fields and sensory patterns (UI-F-02 … UI-F-09, UI-F-19).
+test('patrones sensitivos: el chip abre sus campos justo debajo, sin saltar de sitio; la hemicara dice dónde queda', async ({ page }) => {
+  await openApp(page)
+  await openSection(page, 'sensory')
+  const sec = section(page, 'sensory'), chip = sec.locator('[data-pattern="sens.more.pattern.stocking"]')
+  await chip.tap()
+  await expect(chip).toHaveAttribute('aria-expanded', 'true')
+  await expect(sec.locator('[data-group="sens.more.pattern.stocking"]')).toBeInViewport()
+  await expect(chip).toBeInViewport()
+  await chip.tap()
+  await expect(sec.locator('[data-group="sens.more.pattern.stocking"]')).toHaveCount(0)
+  const face = sec.locator('[data-pattern="hemiface.R"]')
+  await face.tap()
+  await expect(face).toHaveAttribute('aria-pressed', 'true')
+  await expect(sec).toContainText('se guarda en Pares craneales')
+  expect(await smallTapTargets(page, '[data-section="sensory"] .nl-presets')).toEqual([])
+  expect((await horizontalOverflow(page)).over).toBe(false)
+  await shot(page, 'notas-01-patrones')
+})
+
+test('solo hallazgos anotados: el formulario y el resultado dicen que aún no cuentan para localizar', async ({ page }) => {
+  await openApp(page)
+  await openSection(page, 'motor')
+  await section(page, 'motor').locator('.nl-more').tap()
+  const row = page.locator('[data-ptr="/notes/movement/rest_tremor/{S}"]')
+  await row.scrollIntoViewIfNeeded()
+  await expect(section(page, 'motor').locator('.nl-note-hint').first()).toContainText('aún no cuenta para localizar')
+  await row.getByRole('button', { name: 'Alterado' }).first().tap()
+  expect(await smallTapTargets(page, '[data-group="notes.movement"]')).toEqual([])
+  expect((await horizontalOverflow(page)).over).toBe(false)
+  await localize(page)
+  await expect(resultCard(page)).toContainText('Solo hay hallazgos que aún no cuentan para localizar')
+  await expect(page.locator('[data-result="noted"]')).toContainText('Temblor de reposo')
+  await shot(page, 'notas-02-resultado')
+})

@@ -137,7 +137,7 @@ export function reviewCounts(entries: Record<string, Entry>, pending: number) {
   return { detected: unconf + pending, pending, unconf }
 }
 
-export function ReviewFooter({ onKeep }: { onKeep: () => void }) {
+export function ReviewFooter({ onKeep, onDone = onKeep }: { onKeep: () => void; /** everything of this review was confirmed */ onDone?: () => void }) {
   const { state, dispatch, toast } = useApp()
   const { t, tn } = useT()
   const unconf = Object.values(state.entries).filter((e) => !e.ok).length
@@ -148,7 +148,7 @@ export function ReviewFooter({ onKeep }: { onKeep: () => void }) {
           const n = Object.values(state.entries).filter((e) => !e.ok).length
           dispatch({ type: 'confirmAll' })
           toast(n ? tn('review.added', n) : t('review.allConfirmedToast'))
-          onKeep()
+          onDone()
         }}>
         <Check size={18} aria-hidden="true" />{unconf > 0 ? tn('review.confirmN', unconf) : t('common.action.confirmAll')}
       </button>

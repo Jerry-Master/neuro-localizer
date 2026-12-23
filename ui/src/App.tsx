@@ -91,6 +91,8 @@ export function App() {
   })
   const [resView, setResView] = useState(false) // desktop: result on its own screen (viewer left, result right)
   const desktop = useDesktop()
+  /** Something was lost or refused: it stays until the doctor closes it (a toast is gone in 2 s). */
+  const [alertMsg, setAlertMsg] = useState<string | null>(null)
   const toastT = useRef<number | undefined>(undefined)
   const t = (k: Parameters<typeof tr>[0], p?: Record<string, string | number>) => tr(k, l, p)
 
@@ -103,6 +105,8 @@ export function App() {
   const ctx: AppCtx = useMemo(() => ({ l, state, dispatch, toast, openMore, toggleMore, focus }), [l, state, toast, openMore, toggleMore, focus])
 
   const nFindings = Object.keys(state.entries).length
+  /** Anything the doctor put there: findings (noted ones too), questions, an onset or more dates. Opening another case would lose it. */
+  const started = multi || !!series.onset || state.pending.length > 0 || state.unparsed.length > 0 || Object.values(state.entries).some((e) => e.src !== 'default')
   const nAbnormal = useMemo(() => abnormalCount(state.entries), [state.entries])
   const progressText = uxn('bar.abnormal', nAbnormal, l)
   const { unconf } = reviewCounts(state.entries, state.pending.length)
@@ -175,16 +179,16 @@ export function App() {
   const openFile = (o: Opened) => {
     dispatch({ type: 'openFile', series: o.series })
     setConfirmDefaults(false); setResult(null); setMobileResult(false); setResView(false); setOpen(''); setPanel(null); setEvoView(o.series.exams.length > 1)
-    toast(o.skipped ? ux('file.skipped', l, { n: o.skipped }) : ux('file.opened', l))
+    if (o.skipped) setAlertMsg(ux('file.skipped', l, { n: o.skipped })); else { setAlertMsg(null); toast(ux('file.opened', l)) }
   }
   const pickFile = async (f?: File) => {
     if (fileRef.current) fileRef.current.value = ''   // the same file can be chosen again
     if (!f) return
     let o: Opened
-    try { if (f.size > 5e6) throw new Error('too big'); o = fromFile(await f.text()) } catch (e) { console.warn('[NeuroUI] archivo', e); toast(ux('file.bad', l)); return }
-    if (nAbnormal > 0 || multi) setConfirmAsk({ kind: 'file', opened: o }); else openFile(o)
+    try { if (f.size > 5e6) throw new Error('too big'); o = fromFile(await f.text()) } catch (e) { console.warn('[NeuroUI] archivo', e); setAlertMsg(ux('file.bad', l)); return }
+    if (started) setConfirmAsk({ kind: 'file', opened: o }); else openFile(o)
   }
-  const askExample = (id: string) => { if (nAbnormal > 0 || multi) setConfirmAsk({ kind: 'example', id }); else void openExample(id) }
+  const askExample = (id: string) => { if (started) setConfirmAsk({ kind: 'example', id }); else void openExample(id) }
   const showEvo = () => { setMobileResult(false); setResView(false); setEvoView(true); window.scrollTo(0, 0) }
 
   const header = (
@@ -311,8 +315,11 @@ export function App() {
     </main>
   )
 
+  // Over the course every date has its own review: say which one, and go on to the next date with something to confirm.
+  const nextReview = inEvo ? series.exams.find((d) => d.id !== series.active && reviewCounts(d.state.entries, d.state.pending.length).unconf + d.state.pending.length > 0) : undefined
   const reviewSheet = panel === 'review' && (
-    <Sheet title={t('review.title')} subtitle={reviewSubtitle} onClose={() => setPanel(null)} tall variant={desktop ? 'dialog' : 'sheet'} footer={<ReviewFooter onKeep={() => setPanel(null)} />}>
+    <Sheet key={inEvo ? series.active : 'one'} title={inEvo ? evo('review.date', l, { d: longDate(activeExam(series).at, l) }) : t('review.title')}
+      subtitle={[reviewSubtitle, nextReview && evo('review.next', l, { d: longDate(nextReview.at, l) })].filter(Boolean).join(' · ')} onClose={() => setPanel(null)} tall variant={desktop ? 'dialog' : 'sheet'} footer={<ReviewFooter onKeep={() => setPanel(null)} onDone={() => { if (nextReview) dispatch({ type: 'selectDate', id: nextReview.id }); else setPanel(null) }} />}>
       <ReviewBody onWhere={answerWhere} />
     </Sheet>
   )
@@ -438,7 +445,8 @@ export function App() {
           onAdd={(m) => { dispatch({ type: 'addDate', at: m }); setDateSheet(null) }} onMove={(id, m) => { dispatch({ type: 'moveDate', id, at: m }); setDateSheet(null) }}
           onOnset={(onset) => { dispatch({ type: 'setOnset', onset }); setDateSheet(null) }} onRemove={(id) => { setDateSheet(null); setConfirmAsk({ kind: 'date', id }) }} />}
         <input ref={fileRef} type="file" accept=".json,application/json" hidden data-file="input" onChange={(e) => void pickFile(e.target.files?.[0])} />
-        {toastMsg && <div className="nl-toast" role="status">{toastMsg}</div>}
+        {alertMsg && <div className="nl-toast nl-toast-stay" role="alert"><span>{alertMsg}</span><button type="button" onClick={() => setAlertMsg(null)}>{t('common.action.close')}</button></div>}
+        {toastMsg && !alertMsg && <div className="nl-toast" role="status">{toastMsg}</div>}
       </div>
     </Ctx.Provider>
   )

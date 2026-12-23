@@ -98,6 +98,14 @@ export function ReviewApp() {
   const [pane, setPane] = useState<'nav' | 'list' | 'detail'>('nav')
   const searchRef = useRef<HTMLInputElement>(null)
   const [tools, setTools] = useState(false)   // phones: test case, progress and export under «…»
+  const topRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (!tools) return
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setTools(false) }
+    const out = (e: PointerEvent) => { if (!topRef.current?.contains(e.target as Element)) setTools(false) }
+    window.addEventListener('keydown', key); window.addEventListener('pointerdown', out)
+    return () => { window.removeEventListener('keydown', key); window.removeEventListener('pointerdown', out) }
+  }, [tools])
   // Phones: the map and the list of the chosen level share a screen; the detail opens at its top and going back returns to the same rule.
   const listY = useRef(0)
   const openDetail = (id: string) => { listY.current = window.scrollY; setSel(id); setPane('detail') }
@@ -146,8 +154,8 @@ export function ReviewApp() {
   const pick = (id: string, v: Verdict) => setRev(id, { ...rev[id], verdict: rev[id]?.verdict === v ? undefined : v, at: new Date().toISOString() })
   const go = (i: Item) => { setTab(i.kind); setGk((s) => ({ ...s, [i.kind]: i.group })); setSel(i.id); setQ(''); setPane('detail') }
   const openGroup = (k: string) => { setGk((s) => ({ ...s, [tab]: k })); setQ(''); const g = groups.find((x) => x.key === k); if (g) setSel(g.items.find((i) => !i.coarse)?.id ?? g.items[0].id); if (tab === 'loc') window.setTimeout(() => { if (window.innerWidth < 1100) document.querySelector('.rv-col-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, 0); else { listY.current = 0; setPane('list') } }
-  const switchTab = (t: Tab) => { setTab(t); setQ(''); const g = groupsOf(t, items); const k = g.find((x) => x.key === gk[t])?.key ?? g[0]?.key; const first = g.find((x) => x.key === k)?.items[0]; if (first) setSel(first.id); listY.current = 0; setPane('nav') }
-  const advance = () => { const n = nextPending(flat, rev, item?.id); if (n) setSel(n.id) }
+  const switchTab = (t: Tab) => { setTab(t); setQ(''); const g = groupsOf(t, items); const k = g.find((x) => x.key === gk[t])?.key ?? g[0]?.key; const first = g.find((x) => x.key === k)?.items[0]; if (first) setSel(first.id); listY.current = 0; setPane('nav'); window.scrollTo(0, 0) }
+  const advance = () => { const n = nextPending(flat, rev, item?.id); if (n) openDetail(n.id) }
 
   const keys = useRef({ item, flat, rev })
   keys.current = { item, flat, rev }
@@ -170,6 +178,7 @@ export function ReviewApp() {
   }, [])
 
   const exportFile = (kind: 'json' | 'csv') => {
+    setTools(false)
     const rows = items.map((i) => ({ rule_id: i.id, kind: KIND_ES[i.kind], structure: i.title, validation_status: i.status, verdict: rev[i.id]?.verdict ?? '', comment: rev[i.id]?.comment ?? '', at: rev[i.id]?.at ?? '' }))
     const body = kind === 'json' ? JSON.stringify({ ruleset_version: RULESET_VERSION, engine_version: ENGINE_VERSION, exported_at: new Date().toISOString(), items: rows }, null, 2)
       : ['rule_id;kind;structure;validation_status;verdict;comment;at', ...rows.map((i) => [i.rule_id, i.kind, i.structure, i.validation_status, i.verdict, i.comment, i.at].map((x) => `"${String(x).replaceAll('"', '""')}"`).join(';'))].join('\n')
@@ -239,7 +248,7 @@ export function ReviewApp() {
 
   return (
     <div className="rv-app" data-pane={pane} data-tab={tab}>
-      <header className={`rv-top${tools ? ' is-tools' : ''}`}>
+      <header ref={topRef} className={`rv-top${tools ? ' is-tools' : ''}`}>
         {pane === 'detail' && item && <button type="button" className="rv-mback" onClick={backToList} aria-label="Volver a la lista"><ArrowLeft size={20} aria-hidden="true" /><span className="rv-mono">{item.id}</span></button>}
         <a className="rv-logo" href="./" aria-label="Volver a la exploración"><ArrowLeft size={18} aria-hidden="true" className="rv-back-ic" /><Logo /></a>
         <span className="rv-mtools">
@@ -253,7 +262,7 @@ export function ReviewApp() {
         <span className="rv-flex" />
         <div className="rv-progress" aria-live="polite"><span className="rv-mono"><b>{reviewed(total)}</b> / {total.total}</span><SegBar s={total} /></div>
         <label className={`rv-case${caseId ? ' is-on' : ''}`}><FlaskConical size={16} aria-hidden="true" />
-          <select value={caseId} onChange={(e) => setCaseId(e.target.value)} aria-label="Probar con un caso">
+          <select value={caseId} onChange={(e) => { setCaseId(e.target.value); setTools(false) }} aria-label="Probar con un caso">
             <option value="">Probar con un caso</option>{EXAMPLE_GROUPS.map((g) => <optgroup key={g.id} label={g.es}>{g.items.map((e) => <option key={e.id} value={e.id}>Caso: {e.name?.es}</option>)}</optgroup>)}
           </select></label>
         <div className="rv-export"><button type="button" className="rv-tg" onClick={() => exportFile('json')}><Download size={16} aria-hidden="true" />JSON</button><button type="button" className="rv-tg" onClick={() => exportFile('csv')}><Download size={16} aria-hidden="true" />CSV</button></div>

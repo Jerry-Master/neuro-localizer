@@ -1,4 +1,4 @@
-import { expect, inputBtn, openApp, test } from './fixtures'
+import { expect, inputBtn, openApp, openSection, section, test } from './fixtures'
 import { readFileSync } from 'node:fs'
 
 test('guardar en un archivo, recargar y abrirlo devuelve la evolución (UI-F-21)', async ({ page }) => {
@@ -15,8 +15,31 @@ test('guardar en un archivo, recargar y abrirlo devuelve la evolución (UI-F-21)
   await openApp(page)
   await expect(page.locator('[data-evolution]')).toHaveCount(0)
   await page.locator('[data-file="input"]').setInputFiles({ name: 'otro.json', mimeType: 'application/json', buffer: Buffer.from('{}') })
-  await expect(page.locator('.nl-toast')).toContainText('no es una exploración guardada')
+  const alert = page.getByRole('alert').filter({ hasText: 'no es una exploración guardada' })
+  await expect(alert).toBeVisible()
+  await page.waitForTimeout(2500)               // longer than a toast: it waits for the doctor
+  await expect(alert).toBeVisible()
+  await alert.getByRole('button', { name: 'Cerrar' }).tap()
+  await expect(alert).toHaveCount(0)
   await page.locator('[data-file="input"]').setInputFiles({ name: dl.suggestedFilename(), mimeType: 'application/json', buffer })
   await expect(page.locator('.nl-tl-flag.is-active')).toHaveAttribute('data-date', '2026-06-12')
   await expect(page.locator('.nl-evo-counts')).toContainText('3 empeoran')
+})
+
+test('abrir un archivo pide permiso si ya hay algo escrito, aunque solo esté anotado, y avisa de lo que no reconoce', async ({ page }) => {
+  await openApp(page)
+  await openSection(page, 'maneuvers')
+  await expect(section(page, 'maneuvers').getByRole('button', { name: /Todo normal|Resto normal/ })).toHaveCount(0)
+  await page.locator('[data-ptr="/notes/maneuvers/lhermitte"]').getByRole('button', { name: 'Alterado' }).tap()
+  const file = { format: 'neurospot.exam-file/1', active: 0, exams: [{ at: '2026-06-12', entries: { '/reflexes/plantar/R/response': { v: 'extensor', src: 'form', ok: true }, '/algo/que/no/existe': { v: 'x', src: 'form', ok: true } } }] }
+  const send = () => page.locator('[data-file="input"]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) })
+  const ask = page.getByRole('alertdialog')
+  await send()
+  await expect(ask).toContainText('Se sustituirá lo que tienes en pantalla')
+  await ask.getByRole('button', { name: 'Cancelar' }).tap()
+  await expect(page.locator('[data-ptr="/notes/maneuvers/lhermitte"]')).toBeVisible()
+  await send()
+  await ask.getByRole('button', { name: 'Confirmar' }).tap()
+  await expect(page.getByRole('alert')).toContainText('no se reconocen')
+  await expect(page.locator('.nl-localize-count')).toHaveText('1')
 })

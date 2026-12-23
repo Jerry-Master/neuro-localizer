@@ -26,7 +26,7 @@ describe('viewer registry fallback', () => {
       const side = sideOfId(id), r = one(id)
       if (r.status !== 'fallback' || !side) continue
       fell++
-      for (const x of r.renderIds) expect([null, side], `${id} → ${x}`).toContain(sideOfId(x))
+      for (const x of r.renderIds) expect(sideOfId(x), `${id} → ${x}`).toBe(side)
     }
     expect(fell).toBeGreaterThan(100)
   })
@@ -34,5 +34,22 @@ describe('viewer registry fallback', () => {
     const r = new Registry({ registry_version: 't', fallback: { 'bs.pons.l.x': ['bs.pons.l.a', 'bs.pons.l.b'] }, regions: { 'bs.pons.m.gross': [null, 'P'], 'bs.pons.l.x': ['bs.pons.m.gross', 'X'], 'bs.pons.l.a': ['bs.pons.m.gross', 'A'], 'bs.pons.l.b': ['bs.pons.m.gross', 'B'], 'bs.pons.r.a': ['bs.pons.m.gross', 'C'] } })
     expect(one('bs.pons.l.x', r, new Set(['bs.pons.l.a', 'bs.pons.l.b', 'bs.pons.r.a'])).renderIds).toEqual(['bs.pons.l.a'])
     expect(one('bs.pons.l.x', r, new Set(['bs.pons.l.b', 'bs.pons.r.a'])).renderIds).toEqual(['bs.pons.l.b'])
+  })
+  it('the vestibular nuclei of the medulla draw those of the pons on their side, not the rest of the medulla', () => {
+    for (const s of ['l', 'r']) expect(one(`bs.medulla.${s}.vestibular_nuclei`)).toMatchObject({ status: 'fallback', approx: true, renderIds: [`bs.pons.${s}.vestibular_nuclei`] })
+  })
+  it('follows a chain of declared substitutes and keeps the «approximate» mark', () => {
+    const r = new Registry({ registry_version: 't', approx: ['bs.pons.l.a'], fallback: { 'bs.pons.l.x': ['bs.pons.l.a'], 'bs.pons.l.a': ['bs.pons.l.b'] }, regions: { 'bs.pons.l.x': [null, 'X'], 'bs.pons.l.a': [null, 'A'], 'bs.pons.l.b': [null, 'B'] } })
+    expect(one('bs.pons.l.x', r, new Set(['bs.pons.l.b']))).toMatchObject({ used: 'bs.pons.l.b', approx: true, renderIds: ['bs.pons.l.b'] })
+  })
+  it('cord: a tract without mesh is drawn at the nearest level that has it, never as its neighbours or the whole cord', () => {
+    for (const lv of ['s3', 's4', 's5', 'co1']) expect(one(`sc.${lv}.l.lateral_corticospinal`)).toMatchObject({ approx: true, renderIds: ['sc.s2.l.lateral_corticospinal'] })
+    for (const id of Object.keys(json.regions).filter((x) => /^sc\.[a-z]+\d+\.[lr]\./.test(x))) expect(one(id).renderIds.length, id).toBe(1)
+    expect(one('sc.co1.m.cord').used).toBe('sc.s5.m.cord')
+  })
+  it('a structure named as spared is not painted by a group that contains it', () => {
+    const rs = reg.resolve({ regions: [{ atlas_id: 'pns.brachial.r.median', role: 'pathway' }, { atlas_id: 'pns.brachial.r.anterior_interosseous', role: 'spared' }] } as any, all, new Set())
+    expect(rs[0].renderIds.length).toBeGreaterThan(0)
+    expect(rs[0].renderIds).not.toContain(rs[1].renderIds[0])
   })
 })
