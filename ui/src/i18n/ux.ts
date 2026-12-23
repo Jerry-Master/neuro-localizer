@@ -17,6 +17,8 @@ export const UX = {
   'result.affected': e('Afectado', 'Affected'), 'result.affectedMaybe': e('Probablemente afectado', 'Probably affected'), 'result.spared': e('Respetado', 'Spared'),
   'result.noted': e('Anotado, aún no cuenta para localizar', 'Noted, not used to localize yet'), 'result.notedHelp': e('Estos hallazgos todavía no tienen reglas: no han cambiado la localización ni los porcentajes.', 'These findings have no rules yet: they changed neither the localization nor the percentages.'),
   'sens.patterns': e('Patrones', 'Patterns'), 'sens.hemiface': e('Hemicara {s}', '{s} half of the face'),
+  'file.save': e('Guardar en un archivo', 'Save to a file'), 'file.open': e('Abrir un archivo guardado', 'Open a saved file'), 'file.saved': e('Archivo guardado. No lleva datos de identificación.', 'File saved. It holds no identifying data.'), 'file.savedOpen': e('Archivo guardado sin las {n} preguntas que quedan por responder', 'File saved without the {n} questions still unanswered'), 'file.opened': e('Exploración abierta', 'Examination opened'),
+  'file.skipped': e('Abierta; {n} campos no se reconocen y se han dejado fuera', 'Opened; {n} fields are not recognized and were left out'), 'file.bad': e('Ese archivo no es una exploración guardada con neurospot', 'That file is not an examination saved with neurospot'), 'file.replace': e('Se sustituirá lo que tienes en pantalla. ¿Continuar?', 'What is on screen will be replaced. Continue?'),
   'result.unexplained': e('Sin explicar', 'Not explained'),
   'result.examine.title': e('Explora estas secciones', 'Examine these sections'),
   'result.examine.help': e('Toca una sección para abrirla en la exploración.', 'Tap a section to open it in the examination.'),

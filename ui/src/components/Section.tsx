@@ -84,8 +84,8 @@ function GroupView({ g, showMoreFields }: { g: Group; showMoreFields: boolean })
     <div className="nl-group" id={`grp-${g.id}`} data-group={g.id}>
       {g.title && <h4 className="nl-group-title">{g.title[l]}</h4>}
       {g.presets && <PresetBar presets={g.presets} />}
-      {g.id === 'sens.overall' && <SensoryPatterns />}
       <div className="nl-group-grid">{fields.map((fl) => <FieldRow key={fl.ptr} fl={fl} />)}</div>
+      {g.id === 'sens.overall' && <SensoryPatterns />}
     </div>
   )
 }
@@ -97,6 +97,7 @@ function SensoryPatterns() {
   const face = SYNDROMES.find((x) => x.id === 'hemiface')!
   return (
     <div className="nl-presets" role="group" aria-label={ux('sens.patterns', l)}>
+      <span className="nl-field-label">{ux('sens.patterns', l)}</span>
       {PATTERN_GROUPS.map((p) => { const on = Object.keys(state.entries).some((k) => k.startsWith(`/sensory/patterns/${p.id.split('.').pop()}/`)); return <button key={p.id} type="button" data-pattern={p.id} aria-pressed={on} className={`nl-chip${on ? ' is-on' : ''}`} onClick={() => open(p.id)}>{p.label[l]}</button> })}
       {(['R', 'L'] as const).map((s) => <button key={s} type="button" data-pattern={`hemiface.${s}`} className="nl-chip" onClick={() => dispatch({ type: 'propose', patches: presetPatches(face, s), raw: face.label[l] })}>{ux('sens.hemiface', l, { s: l === 'es' ? (s === 'R' ? 'derecha' : 'izquierda') : s === 'R' ? 'Right' : 'Left' })}</button>)}
     </div>
