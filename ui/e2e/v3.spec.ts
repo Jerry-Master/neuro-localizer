@@ -123,3 +123,10 @@ test('revisión clínica de las reglas: tres familias, prueba con un caso, árbo
   await page.locator('.rv-row', { hasText: title }).first().tap()
   await expect(page.locator('.rv-vbtn.is-on')).toContainText('Conforme')
 })
+
+test('dibujo aproximado: el visor dice qué se pinta en lugar de la estructura, también a pantalla completa (3D-B-02)', async ({ page }) => {
+  await openCase(page, 'wallenberg_right')
+  await expect(page.locator('.nl-viewer-caption [data-approx]')).toContainText('Núcleos vestibulares (bulbo, lado derecho): dibujo aproximado, se pinta «Núcleos vestibulares (protuberancia, lado derecho)»')
+  await ampliar(page).tap()
+  await expect(page.locator('.nl-viewer.is-full .nl-vapprox')).toBeVisible()
+})
