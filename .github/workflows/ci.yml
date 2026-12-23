@@ -162,7 +162,8 @@ jobs:
     # Named "e2e" on purpose: it is the required status check in branch protection. Skipped jobs (docs-only PR) pass.
     name: e2e
     needs: [changes, algo-tests, ui-checks, e2e-device]
-    if: always()
+    # Not always(): when a newer run of the same PR cancels this one, the gate must end «cancelled», not as a red «e2e».
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
