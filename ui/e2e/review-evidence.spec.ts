@@ -1,4 +1,4 @@
-import { expect, lightViewer, shot, test } from './fixtures'
+import { expect, horizontalOverflow, lightViewer, shot, test } from './fixtures'
 import type { Page } from '@playwright/test'
 
 async function openRule(page: Page, id: string) {
@@ -35,4 +35,27 @@ test('revisión: bloque «Evidencia» con veredicto, fuente y página, o «Sin e
   if (await page.locator('.rv-mback').isVisible()) await page.locator('.rv-mback').tap()
   ev = await openRule(page, 'LOC-CRS-099')
   await expect(ev.locator('.rv-evv')).toHaveText('Sin evidencia todavía')
+})
+
+test('revisión en móvil: mapa y lista juntos, detalle con el veredicto fijo y vuelta a la misma regla (UI-F-12)', async ({ page }) => {
+  test.skip(await page.evaluate(() => window.innerWidth >= 1100), 'phone layout')
+  await lightViewer(page)
+  await page.goto('./revision.html', { waitUntil: 'networkidle' })
+  await expect(page.locator('.rv-lv').first()).toBeVisible()
+  await expect(page.locator('.rv-row').first()).toBeVisible()
+  expect((await page.locator('.rv-top').boundingBox())!.height).toBeLessThan(120)
+  expect((await page.locator('.rv-3d canvas, .rv-3d .nl-viewer-canvas').first().boundingBox())!.height).toBeGreaterThan(120)
+  await page.locator('.rv-lv').filter({ hasText: 'Médula' }).tap()
+  await expect(page.locator('.rv-col-list .rv-h1')).toContainText(/Médula/i)
+  const row = page.locator('.rv-row').nth(4), id = await row.locator('.rv-mono').first().textContent()
+  await row.tap()
+  await expect(page.locator('.rv-mback')).toContainText(id!)
+  const v = (await page.locator('.rv-verdict').boundingBox())!, vp = page.viewportSize()!
+  expect(Math.abs(v.y + v.height - vp.height)).toBeLessThan(2)
+  expect((await horizontalOverflow(page)).over).toBe(false)
+  await page.locator('.rv-vbtn.n').tap()
+  await shot(page, 'review-movil-detalle')
+  await page.locator('.rv-mback').tap()
+  await expect(page.locator('.rv-row').filter({ hasText: id! }).locator('.rv-sq')).toHaveAttribute('aria-label', 'Conforme')
+  await expect(page.locator('.rv-row').filter({ hasText: id! })).toBeInViewport()
 })

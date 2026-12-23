@@ -98,7 +98,12 @@ test('revisión clínica de las reglas: tres familias, prueba con un caso, árbo
   await page.goto('./revision.html', { waitUntil: 'networkidle' })
   // three families (localization · derived signs · discriminators), each with its own count
   await expect(page.locator('.rv-tabs .rv-tg')).toHaveCount(3)
-  await page.locator('.rv-case select').selectOption('wallenberg_right')
+  const tryCase = async () => {   // phones: the test case lives under «…»
+    const sel = page.locator('.rv-case select')
+    if (!(await sel.isVisible())) await page.getByRole('button', { name: 'Caso de prueba, progreso y exportar' }).tap()
+    await sel.selectOption('wallenberg_right')
+  }
+  await tryCase()
   await expect(page.locator('.rv-tabfire').first()).toBeVisible()
   // the level map marks how many rules fire with the case; open that level (phones: map → list → detail)
   await page.locator('.rv-lv').filter({ has: page.locator('.rv-badge') }).first().tap()
@@ -117,7 +122,7 @@ test('revisión clínica de las reglas: tres familias, prueba con un caso, árbo
   await page.reload({ waitUntil: 'networkidle' })
   await expect(page.locator('.rv-progress b')).toHaveText('1')
   if (!(await page.locator('.rv-row', { hasText: title }).first().isVisible())) {
-    await page.locator('.rv-case select').selectOption('wallenberg_right')
+    await tryCase()
     await page.locator('.rv-lv').filter({ has: page.locator('.rv-badge') }).first().tap()
   }
   await page.locator('.rv-row', { hasText: title }).first().tap()

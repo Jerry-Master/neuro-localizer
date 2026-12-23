@@ -4,7 +4,7 @@
 // browser and is exported as JSON or CSV. «Probar con un caso» evaluates every rule against an example exam (✓/✗ per condition).
 import { Logo } from '../components/Logo'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronRight, Download, FlaskConical, Route, Search, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronRight, Download, Ellipsis, FlaskConical, Route, Search, X } from 'lucide-react'
 import { ENGINE_VERSION, RULESET_VERSION, DISCRIMINATORS } from '../../../algo/src/index.ts'
 import { EXAMPLES, EXAMPLE_GROUPS } from '../app/examples'
 import { condToNode, globLabel, nodeText, signLabel, templateText, type Node } from '../result/explain'
@@ -23,7 +23,7 @@ import { mapHighlight } from '../result/highlight'
 const l: Locale = 'es'
 const load = (): Review => { try { return JSON.parse(localStorage.getItem(REVIEW_KEY) ?? '{}') } catch { return {} } }
 const KIND_CONTRA: Record<string, string> = { hard: '×3', incompatible: '✗', soft: '×0,5' }
-const TABS: { id: Tab; label: string }[] = [{ id: 'loc', label: 'Localización' }, { id: 'sig', label: 'Signos derivados' }, { id: 'dis', label: 'Discriminadores' }]
+const TABS: { id: Tab; label: string; short: string }[] = [{ id: 'loc', label: 'Localización', short: 'Localiz.' }, { id: 'sig', label: 'Signos derivados', short: 'Signos' }, { id: 'dis', label: 'Discriminadores', short: 'Discrim.' }]
 const SIDE_ES: Record<string, string> = { L: 'izquierdo', R: 'derecho' }
 type Trace = { side: string | null; tree: any; fired: boolean }
 
@@ -51,8 +51,10 @@ function Tree({ n, traced, onJump }: { n: Node; traced: boolean; onJump: (i: Ite
   return <div className="rv-tree">{rows}</div>
 }
 
+/** On phones each block is a fold: the condition tree is what is being reviewed, the rest is one tap away. */
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
-  return <div className="rv-block"><span className="rv-lbl">{title}</span><div className="rv-block-body">{children}</div></div>
+  const [open, setOpen] = useState(false)
+  return <div className={`rv-block${open ? ' is-open' : ''}`}><button type="button" className="rv-blockh" aria-expanded={open} onClick={() => setOpen(!open)}><span className="rv-lbl">{title}</span><ChevronDown size={16} aria-hidden="true" /></button><div className="rv-block-body">{children}</div></div>
 }
 
 function Verdicts({ v, onPick, comment, onComment }: { v?: Verdict; onPick: (v: Verdict) => void; comment: string; onComment: (s: string) => void }) {
@@ -95,6 +97,12 @@ export function ReviewApp() {
   const [names, setNames] = useState(new Map<string, string>())
   const [pane, setPane] = useState<'nav' | 'list' | 'detail'>('nav')
   const searchRef = useRef<HTMLInputElement>(null)
+  const [tools, setTools] = useState(false)   // phones: test case, progress and export under «…»
+  // Phones: the map and the list of the chosen level share a screen; the detail opens at its top and going back returns to the same rule.
+  const listY = useRef(0)
+  const openDetail = (id: string) => { listY.current = window.scrollY; setSel(id); setPane('detail') }
+  const backToList = () => setPane(tab === 'loc' && !q ? 'nav' : 'list')
+  useEffect(() => { window.scrollTo(0, pane === 'detail' ? 0 : listY.current) }, [pane])
 
   useEffect(() => { loadRegistry().then((r: any) => setNames(new Map((r.regions ?? []).map((x: any) => [x.id, x.name_es])))) }, [])
   useEffect(() => { try { localStorage.setItem(REVIEW_KEY, JSON.stringify(rev)) } catch { /* private mode */ } }, [rev])
@@ -137,8 +145,8 @@ export function ReviewApp() {
   const setRev = (id: string, v: Review[string]) => setRevAll((s) => ({ ...s, [id]: v }))
   const pick = (id: string, v: Verdict) => setRev(id, { ...rev[id], verdict: rev[id]?.verdict === v ? undefined : v, at: new Date().toISOString() })
   const go = (i: Item) => { setTab(i.kind); setGk((s) => ({ ...s, [i.kind]: i.group })); setSel(i.id); setQ(''); setPane('detail') }
-  const openGroup = (k: string) => { setGk((s) => ({ ...s, [tab]: k })); setQ(''); const g = groups.find((x) => x.key === k); if (g) setSel(g.items.find((i) => !i.coarse)?.id ?? g.items[0].id); setPane('list') }
-  const switchTab = (t: Tab) => { setTab(t); setQ(''); const g = groupsOf(t, items); const k = g.find((x) => x.key === gk[t])?.key ?? g[0]?.key; const first = g.find((x) => x.key === k)?.items[0]; if (first) setSel(first.id); setPane('nav') }
+  const openGroup = (k: string) => { setGk((s) => ({ ...s, [tab]: k })); setQ(''); const g = groups.find((x) => x.key === k); if (g) setSel(g.items.find((i) => !i.coarse)?.id ?? g.items[0].id); if (tab === 'loc') window.setTimeout(() => { if (window.innerWidth < 1100) document.querySelector('.rv-col-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, 0); else { listY.current = 0; setPane('list') } }
+  const switchTab = (t: Tab) => { setTab(t); setQ(''); const g = groupsOf(t, items); const k = g.find((x) => x.key === gk[t])?.key ?? g[0]?.key; const first = g.find((x) => x.key === k)?.items[0]; if (first) setSel(first.id); listY.current = 0; setPane('nav') }
   const advance = () => { const n = nextPending(flat, rev, item?.id); if (n) setSel(n.id) }
 
   const keys = useRef({ item, flat, rev })
@@ -216,13 +224,13 @@ export function ReviewApp() {
         {traces && <button type="button" className={`rv-tg${fFired ? ' is-on' : ''}`} aria-pressed={fFired} onClick={() => { const on = !fFired; setFFired(on); if (on) { const f = items.find((i) => i.kind === tab && isFired(i.id)); if (f) setSel(f.id) } }}>{tab === 'loc' ? 'Se activa con el caso' : 'Presentes en el caso'}<span className="rv-mono">{pool.filter((i) => isFired(i.id)).length}</span></button>}
       </div>
       <div className="rv-rows" role="list">
-        {main.map((i) => <Row key={i.id} i={i} on={i.id === item?.id} v={rev[i.id]?.verdict} fired={isFired(i.id)} onPick={() => { setSel(i.id); setPane('detail') }} showGroup={wide ? groupTitle(i.kind, i.group) : ''} />)}
+        {main.map((i) => <Row key={i.id} i={i} on={i.id === item?.id} v={rev[i.id]?.verdict} fired={isFired(i.id)} onPick={() => openDetail(i.id)} showGroup={wide ? groupTitle(i.kind, i.group) : ''} />)}
         {coarse.length > 0 && !wide && (
           <button type="button" className="rv-fold" aria-expanded={coarseOpen} onClick={() => setCoarseOpen(!coarseOpen)}>
             {coarseOpen ? <ChevronDown size={14} strokeWidth={2.4} aria-hidden="true" /> : <ChevronRight size={14} strokeWidth={2.4} aria-hidden="true" />}Aproximadas · red de seguridad · {coarse.length}
           </button>
         )}
-        {(coarseOpen || wide) && coarse.map((i) => <Row key={i.id} i={i} on={i.id === item?.id} v={rev[i.id]?.verdict} fired={isFired(i.id)} onPick={() => { setSel(i.id); setPane('detail') }} showGroup={wide ? groupTitle(i.kind, i.group) : ''} />)}
+        {(coarseOpen || wide) && coarse.map((i) => <Row key={i.id} i={i} on={i.id === item?.id} v={rev[i.id]?.verdict} fired={isFired(i.id)} onPick={() => openDetail(i.id)} showGroup={wide ? groupTitle(i.kind, i.group) : ''} />)}
         {!visible.length && <p className="rv-empty rv-mu">Ninguna regla con estos filtros.</p>}
       </div>
       <div className="rv-pad"><button type="button" className="rv-next" onClick={advance} disabled={!nextPending(flat, rev, item?.id)}>Siguiente pendiente<ArrowRight size={18} strokeWidth={2.4} aria-hidden="true" /><kbd>⏎</kbd></button></div>
@@ -230,12 +238,17 @@ export function ReviewApp() {
   )
 
   return (
-    <div className="rv-app" data-pane={pane}>
-      <header className="rv-top">
+    <div className="rv-app" data-pane={pane} data-tab={tab}>
+      <header className={`rv-top${tools ? ' is-tools' : ''}`}>
+        {pane === 'detail' && item && <button type="button" className="rv-mback" onClick={backToList} aria-label="Volver a la lista"><ArrowLeft size={20} aria-hidden="true" /><span className="rv-mono">{item.id}</span></button>}
         <a className="rv-logo" href="./" aria-label="Volver a la exploración"><ArrowLeft size={18} aria-hidden="true" className="rv-back-ic" /><Logo /></a>
+        <span className="rv-mtools">
+          <button type="button" className="rv-ic" aria-label="Buscar regla" onClick={() => { setPane('list'); window.setTimeout(() => searchRef.current?.focus(), 0) }}><Search size={20} aria-hidden="true" /></button>
+          <button type="button" className="rv-ic" aria-label="Caso de prueba, progreso y exportar" aria-expanded={tools} onClick={() => setTools(!tools)}><Ellipsis size={20} aria-hidden="true" /></button>
+        </span>
         <span className="rv-lbl rv-mu rv-title">Revisión</span>
         <nav className="rv-tabs" aria-label="Familia de reglas">
-          {TABS.map((t) => <button key={t.id} type="button" className={`rv-tg${tab === t.id ? ' is-on' : ''}`} aria-pressed={tab === t.id} onClick={() => switchTab(t.id)}>{t.label}<span className="rv-mono">{items.filter((i) => i.kind === t.id).length}</span>{traces && <span className="rv-tabfire" title="Activas con el caso"><i />{items.filter((i) => i.kind === t.id && isFired(i.id)).length}</span>}</button>)}
+          {TABS.map((t) => <button key={t.id} type="button" className={`rv-tg${tab === t.id ? ' is-on' : ''}`} aria-pressed={tab === t.id} onClick={() => switchTab(t.id)}><span className="rv-tlong">{t.label}</span><span className="rv-tshort" aria-hidden="true">{t.short}</span><span className="rv-mono">{items.filter((i) => i.kind === t.id).length}</span>{traces && <span className="rv-tabfire" title="Activas con el caso"><i />{items.filter((i) => i.kind === t.id && isFired(i.id)).length}</span>}</button>)}
         </nav>
         <span className="rv-flex" />
         <div className="rv-progress" aria-live="polite"><span className="rv-mono"><b>{reviewed(total)}</b> / {total.total}</span><SegBar s={total} /></div>
@@ -250,7 +263,7 @@ export function ReviewApp() {
         <div className="rv-col rv-col-list">{list}</div>
         <div className="rv-col rv-col-detail">
           {item
-            ? <Detail item={item} rev={rev[item.id]} traces={traces?.get(item.id)} exName={exName} names={names} onJump={go} onBack={() => setPane('list')}
+            ? <Detail item={item} rev={rev[item.id]} traces={traces?.get(item.id)} exName={exName} names={names} onJump={go} 
                 onPick={(v) => pick(item.id, v)} onComment={(s) => setRev(item.id, { ...rev[item.id], comment: s, at: new Date().toISOString() })} />
             : <main className="rv-detail"><p className="rv-empty rv-mu">Elija una regla.</p></main>}
         </div>
@@ -271,9 +284,9 @@ function Row({ i, on, v, fired, onPick, showGroup }: { i: Item; on: boolean; v?:
   )
 }
 
-function Detail({ item, rev, traces, exName, names, onJump, onBack, onPick, onComment }: {
+function Detail({ item, rev, traces, exName, names, onJump, onPick, onComment }: {
   item: Item; rev?: Review[string]; traces?: Trace[]; exName?: string; names: Map<string, string>
-  onJump: (i: Item) => void; onBack: () => void; onPick: (v: Verdict) => void; onComment: (s: string) => void
+  onJump: (i: Item) => void; onPick: (v: Verdict) => void; onComment: (s: string) => void
 }) {
   const r = item.rule
   const shown = traces?.find((t) => t.fired) ?? traces?.[0]
@@ -322,7 +335,6 @@ function Detail({ item, rev, traces, exName, names, onJump, onBack, onPick, onCo
   return (
     <main className="rv-detail">
       <div className="rv-scroll">
-      <button type="button" className="rv-mback" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />Volver a la lista</button>
       <div className="rv-dmeta">
         <span className="rv-chip">{item.kind === 'loc' ? LEVEL_ES[r.hyp.level] ?? '' : item.kind === 'sig' ? 'Signo derivado' : 'Discriminador'}</span>
         
