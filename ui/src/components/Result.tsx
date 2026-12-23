@@ -56,7 +56,8 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
     const items = pendingItems(state.entries)
     return (
       <article className="nl-result" data-result="zero">
-        <p className="nl-notice nl-notice-info">{ux('result.zero', l)}</p>
+        <p className="nl-notice nl-notice-info">{ux(notedPhrases(state.entries, l).length ? 'result.zeroNoted' : 'result.zero', l)}</p>
+        <Noted />
         <section className="nl-examine">
           <h3>{ux('result.pending.title', l)}</h3>
           {items.length > 0 ? <>
@@ -71,7 +72,6 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
             </ul>
           </> : <p className="nl-muted">{ux('result.pending.none', l)}</p>}
         </section>
-        <Noted />
         <Footer />
       </article>
     )

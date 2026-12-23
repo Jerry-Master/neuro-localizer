@@ -16,6 +16,8 @@ export const UX = {
   'result.proposed': e('Localización propuesta', 'Proposed localization'), 'result.moreFindings': e('y {n} hallazgos más', 'and {n} more findings'), 'result.moreFindings.one': e('y 1 hallazgo más', 'and 1 more finding'),
   'result.affected': e('Afectado', 'Affected'), 'result.affectedMaybe': e('Probablemente afectado', 'Probably affected'), 'result.spared': e('Respetado', 'Spared'),
   'result.noted': e('Anotado, aún no cuenta para localizar', 'Noted, not used to localize yet'), 'result.notedHelp': e('Estos hallazgos todavía no tienen reglas: no han cambiado la localización ni los porcentajes.', 'These findings have no rules yet: they changed neither the localization nor the percentages.'),
+  'notes.hint': e('Queda anotado, pero aún no cuenta para localizar.', 'It is recorded, but not used to localize yet.'), 'sens.hemifaceNoted': e('{s}: anotada en el V par, sin confirmar', '{s}: recorded under nerve V, not confirmed'), 'sens.hemifaceWhere': e('La sensibilidad de la cara se guarda en Pares craneales (V).', 'Facial sensation is kept under Cranial nerves (V).'),
+  'result.zeroNoted': e('Solo hay hallazgos que aún no cuentan para localizar: no se puede proponer una localización con ellos.', 'There are only findings that are not used to localize yet: no localization can be proposed from them.'),
   'sens.patterns': e('Patrones', 'Patterns'), 'sens.hemiface': e('Hemicara {s}', '{s} half of the face'),
   'result.unexplained': e('Sin explicar', 'Not explained'),
   'result.examine.title': e('Explora estas secciones', 'Examine these sections'),
