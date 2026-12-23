@@ -28,11 +28,11 @@ const beyond = (structure: string, title?: string) => {
 }
 
 /** «Afectado» / «Respetado»: the regions the engine lights up in the viewer, in words (UI-F-17). Only when it says more than the headline. */
-export function AffectedLists({ out, h }: { out: any; h: any }) {
+export function AffectedLists({ out, h, exam }: { out: any; h: any; exam: any }) {
   const { l } = useT()
   const [reg, setReg] = useState<Reg | null>(null)
   useEffect(() => { let on = true; loadRegistry().then((r) => { if (on) setReg(r as unknown as Reg) }).catch(() => {}); return () => { on = false } }, [])
-  const a = useMemo(() => affectedOf(out, h, reg, l), [out, h, reg, l])
+  const a = useMemo(() => affectedOf(out, h, exam, reg, l), [out, h, exam, reg, l])
   if (!reg || (a.affected.length < 2 && !a.spared.length)) return null
   const col = (title: string, xs: string[], k: string) => xs.length > 0 && (
     <div data-affected={k}><h3 className="nl-lbl">{title}</h3><ul>{xs.map((x) => { const [n, f] = x.split(' — '); return <li key={x}>{n}{f && <small> · {f}</small>}</li> })}</ul></div>)
