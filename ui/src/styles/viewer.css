@@ -125,3 +125,6 @@ html.nl-viewer-lock, body.nl-viewer-lock { overflow: hidden; overscroll-behavior
 /* phones: the drawer fits beside the rail and the legend steps aside while it is open */
 .nl-viewer .nl-vpanel { max-width: calc(100% - 80px); }
 @media (max-width: 1099px) { .nl-viewer:has(.nl-vpanel) .nl-legend { visibility: hidden; } }
+/* the help sits where nothing else is: between the rail and the cube when compact, beside the legend when full */
+.nl-viewer.is-compact:not(.is-full) .nl-viewer-hint { top: 12px; bottom: auto; left: 72px; right: 84px; max-width: none; }
+.nl-viewer.is-full .nl-viewer-hint { top: auto; bottom: calc(var(--nl-space-3) + var(--nl-safe-bottom) + 22px); left: auto; right: 12px; max-width: min(360px, calc(100% - 204px)); }

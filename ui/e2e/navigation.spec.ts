@@ -1,4 +1,4 @@
-import { expect, inputBtn, openApp, openSection, section, shot, smallTapTargets, test } from './fixtures'
+import { expect, inputBtn, loadExample, localize, markElbowFlexion, vbtn, openApp, openSection, section, shot, smallTapTargets, test } from './fixtures'
 
 // UI-F-10: the steps that made a doctor go back, scroll up or hit a dead end.
 test('del final de un apartado se pasa al siguiente por su nombre', async ({ page }) => {
@@ -29,7 +29,7 @@ test('dictado sin grupo muscular: «Completar» abre la hoja con lo ya dicho y l
   await page.locator('[data-where="sensory"]').tap()
   await expect(section(page, 'sensory')).toHaveClass(/is-open/)
   await page.locator('.nl-localize').first().tap()
-  await expect(page.locator('.nl-sheet')).toContainText('1 dato dictado sin completar')
+  await expect(page.locator('.nl-sheet [data-lost]')).toContainText('1 dato dictado sin completar')
 })
 
 test('evolución: siempre hay vuelta a la exploración', async ({ page }) => {
@@ -37,4 +37,37 @@ test('evolución: siempre hay vuelta a la exploración', async ({ page }) => {
   await page.locator('[data-evo="open"]').first().tap()
   await page.locator('[data-evo="to-form"]').tap()
   await expect(page.locator('[data-section-tile]').first()).toBeVisible()
+})
+
+test('«Completo» solo cuando no queda ningún normal sin confirmar', async ({ page }) => {
+  await openApp(page)
+  const motor = page.locator('[data-section-tile="motor"]'), coord = page.locator('[data-section-tile="coordination"]')
+  await expect(motor.locator('.nl-tile-default')).toHaveText('Sin confirmar')
+  await markElbowFlexion(page, 3)          // one muscle of sixteen
+  await section(page, 'motor').locator('.nl-section-toggle').tap()
+  await expect(motor.locator('.nl-tile-default')).toHaveText('Sin confirmar')
+  await expect(motor).not.toContainText('Completo')
+  // every normal confirmed by the doctor
+  await openSection(page, 'coordination')
+  const ok = section(page, 'coordination').locator('[data-ptr]').getByRole('button', { name: 'Normal', exact: true })
+  for (let i = 0; i < await ok.count(); i++) await ok.nth(i).tap()
+  await section(page, 'coordination').locator('.nl-section-toggle').tap()
+  await expect(coord).toContainText('Completo')
+})
+
+test('la ayuda del visor no tapa los botones, la leyenda ni el cubo, en pequeño ni a pantalla completa', async ({ page }) => {
+  await openApp(page)
+  await loadExample(page, 'left_mca')
+  await localize(page)
+  const clear = () => page.evaluate(() => {
+    const box = (s: string) => document.querySelector(s)?.getBoundingClientRect()
+    const v = box('.nl-viewer-canvas')!, h = box('.nl-viewer-hint'); if (!h) return ['sin ayuda']
+    const cube = { left: v.right - 80, right: v.right, top: v.top, bottom: v.top + 80 }
+    return Object.entries({ botones: box('.nl-vctl'), leyenda: box('.nl-legend'), aviso: box('.nl-vapprox'), cubo: cube })
+      .filter(([, r]) => r && h.left < r.right && h.right > r.left && h.top < r.bottom && h.bottom > r.top).map(([k]) => k)
+  })
+  expect(await clear()).toEqual([])
+  await vbtn(page, 'Ampliar').tap({ noWaitAfter: true })
+  await expect(page.locator('.nl-viewer.is-full')).toBeVisible()
+  if (await page.locator('.nl-viewer-hint').count()) expect(await clear()).toEqual([])
 })

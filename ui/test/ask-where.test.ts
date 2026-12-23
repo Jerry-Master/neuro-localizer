@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { askWhere, isDenial } from '../src/catalog/ask-where'
-import { softWarnings } from '../src/model/exam'
+import { lostWarnings } from '../src/model/exam'
 import { parseText } from '../src/parse/parser'
 import type { Pending } from '../src/model/types'
 
 const q = (raw: string, es: string, options: Pending['options'] = []): Pending => ({ id: '1', src: 'voice', raw, question: { es, en: es }, options }) as Pending
-const state = (pending: Pending[]) => ({ entries: {}, pending, unparsed: [], raws: [] }) as unknown as Parameters<typeof softWarnings>[0]
+const state = (pending: Pending[]) => ({ entries: {}, pending, unparsed: [], raws: [] }) as unknown as Parameters<typeof lostWarnings>[0]
 
 describe('dónde se contesta una pregunta dictada sin respuestas (UI-F-10)', () => {
   it('fuerza sin grupo muscular: abre «Debilidad» con la zona, el lado y el grado que se dijeron', () => {
@@ -27,7 +27,8 @@ describe('dónde se contesta una pregunta dictada sin respuestas (UI-F-10)', () 
   })
   it('«Comprobar antes de localizar» avisa de lo dictado que no llegará al motor, sin contar las negaciones', () => {
     const open = q('hipoestesia', 'Alteración sensitiva: indica modalidad, territorio y lado en el formulario')
-    expect(softWarnings(state([open])).map((x) => x.es)).toEqual(['1 dato dictado sin completar: se localizará sin él'])
-    expect(softWarnings(state([q('sin paresia', 'Paresia negada')]))).toEqual([])
+    expect(lostWarnings(state([open])).map((x) => x.es)).toEqual(['1 dato dictado sin completar: se localizará sin él'])
+    expect(lostWarnings(state([q('sin paresia', 'Paresia negada')]))).toEqual([])
+    expect(lostWarnings({ ...state([]), unparsed: [{ src: 'voice', text: 'acúfenos' }] } as any).map((x) => x.es)).toEqual(['No se ha entendido «acúfenos»: se localizará sin ello'])
   })
 })

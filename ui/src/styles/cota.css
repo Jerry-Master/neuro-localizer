@@ -191,8 +191,8 @@ html, body { font-family: var(--nl-font-sans); }
 .nl-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
 .nl-steps button { display: flex; align-items: center; gap: 6px; min-height: 52px; padding: 8px 12px; border: 0; background: var(--nl-surface); color: var(--nl-primary); font: 700 1rem var(--nl-font-sans); text-align: left; cursor: pointer; }
 .nl-steps button[data-step="next"] { justify-content: flex-end; text-align: right; grid-column: 2; }
-.nl-tile-default { display: inline-flex; gap: 6px; align-items: center; color: var(--nl-text-muted); font-weight: 600; }
-.nl-viewer.is-compact:not(.is-full) .nl-viewer-hint { top: 12px; bottom: auto; left: 72px; right: 84px; max-width: none; }
+.nl-tile-bar .d { background: var(--nl-state-unconfirmed-border) !important; }
+.nl-tile-default { display: inline-flex; gap: 6px; align-items: center; color: var(--nl-state-unconfirmed-fg); font-weight: 700; }
 .nl-audit { display: grid; gap: 10px; margin-bottom: 14px; }
 .nl-audit-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .nl-audit-steps li { display: grid; grid-template-columns: 28px 1fr; gap: 2px 10px; padding: 10px 12px; background: var(--nl-surface-2); }
@@ -280,3 +280,4 @@ html, body { font-family: var(--nl-font-sans); }
 .nl-vinsp { opacity: 1 !important; animation: none !important; z-index: 1400; }
 .nl-vinsp, .nl-vinsp * { color: var(--nl-bg); }
 .nl-vinsp { background: var(--nl-text) !important; }
+@media (min-width: 720px) { .nl-only-phone { display: none; } }
