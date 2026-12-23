@@ -225,3 +225,4 @@ html { scroll-padding-bottom: calc(max(var(--nl-actionbar-h), var(--nl-actionbar
 .nl-presets-note { margin: 0; }
 .nl-toast-stay { display: flex; align-items: center; gap: 12px; pointer-events: auto; max-width: min(560px, calc(100vw - 24px)); width: max-content; }
 .nl-toast-stay button { min-height: 44px; padding: 0 12px; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.nl-presets > .nl-group .nl-group-title { scroll-margin-bottom: 220px; }
