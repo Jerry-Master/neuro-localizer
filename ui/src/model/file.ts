@@ -19,7 +19,7 @@ export function toFile(s: SeriesState): string {
     exams: s.exams.map((d) => ({ at: d.at, entries: Object.fromEntries(Object.entries(d.state.entries).map(([p, e]) => [p, { v: e.v, src: e.src, ok: e.ok }])) })),
   }, null, 1)
 }
-export const fileName = (s: SeriesState) => `neurospot ${s.exams[s.exams.length - 1].at.slice(0, 10)}.json`
+export const fileName = (s: SeriesState) => `neurospot-${s.exams[s.exams.length - 1].at.slice(0, 10)}.json`
 
 const validValue = (ptr: string, v: unknown): v is Value => {
   const fl = lookupLeaf(ptr)?.ref.field; if (!fl) return false
