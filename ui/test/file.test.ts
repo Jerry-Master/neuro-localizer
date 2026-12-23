@@ -17,7 +17,7 @@ describe('save and open a file (UI-F-21)', () => {
     expect(strip(b)).toEqual(strip(a))
     expect(b.exams[1].state.entries['/notes/cognition/moca'].v).toBe(21)
     expect(evolutionOf(b, 'es')?.text).toBe(evolutionOf(a, 'es')?.text)
-    expect(fileName(a)).toBe('neurospot 2026-06-12.json')
+    expect(fileName(a)).toBe('neurospot-2026-06-12.json')
   })
   it('unknown fields and impossible values are left out and counted', () => {
     const o = fromFile(edit((j) => { j.exams[0].entries['/x/y'] = { v: 'a', src: 'form', ok: true }; j.exams[0].entries['/motor/groups/elbow_flexion/R'].v = '9'; j.exams[0].entries['/notes/cognition/mmse'] = { v: 99, src: 'form', ok: true } }))
