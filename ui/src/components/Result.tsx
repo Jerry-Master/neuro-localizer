@@ -56,7 +56,8 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
     const items = pendingItems(state.entries)
     return (
       <article className="nl-result" data-result="zero">
-        <p className="nl-notice nl-notice-info">{ux('result.zero', l)}</p>
+        <p className="nl-notice nl-notice-info">{ux(notedPhrases(state.entries, l).length ? 'result.zeroNoted' : 'result.zero', l)}</p>
+        <Noted />
         <section className="nl-examine">
           <h3>{ux('result.pending.title', l)}</h3>
           {items.length > 0 ? <>
@@ -71,7 +72,6 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
             </ul>
           </> : <p className="nl-muted">{ux('result.pending.none', l)}</p>}
         </section>
-        <Noted />
         <Footer />
       </article>
     )
@@ -132,7 +132,7 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
         <ExploreThis exam={exam} out={out} onExamine={onExamine} lead={ux('undetermined.next', l)} />
       )}
       <Ladder out={out} />
-      {!multi && !p.undetermined && <AffectedLists out={out} h={h} />}
+      {!multi && !p.undetermined && <AffectedLists out={out} h={h} exam={exam} />}
       {!multi && <Doubts out={out} others={(p.undetermined || (headlineAlternatives(out).length >= 2 && !out?.summary?.most_likely)) ? [h, ...p.others].filter(Boolean) : p.others} exam={exam} onExamine={onExamine} title={p.undetermined ? ux('undetermined.closest', l) : (headlineAlternatives(out).length >= 2 && !out?.summary?.most_likely ? (l === 'es' ? 'Candidatas' : 'Candidates') : undefined)} />}
       {!multi && !p.undetermined && <Questions h={h} others={p.others} out={out} />}
       <div className="nl-result-actions">

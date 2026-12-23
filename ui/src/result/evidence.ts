@@ -72,6 +72,9 @@ export function evidencePhrases(h: any, exam: any, l: Locale): Evidence[] {
   // ---- face: the forehead tells central from peripheral
   for (const s of ['R', 'L'] as Side[]) {
     const f = take(new RegExp(`^/cranial_nerves/VII/(lower_face|forehead|eye_closure)/${s}$`)); if (!f.length) continue
+    const weakAt = (k: string) => at(exam, `/cranial_nerves/VII/${k}/${s}`) === 'weak'
+    // explained because it is normal (a spared forehead), or only the eyelids: say the finding itself, never a palsy nobody recorded
+    if (!weakAt('lower_face') && !weakAt('forehead')) { f.forEach((p) => push(findingText(p, at(exam, p), l), [p])); continue }
     const vii = exam?.cranial_nerves?.VII, brow = vii?.forehead?.[s], other = s === 'R' ? 'L' : 'R'
     if (vii?.lower_face?.[s] === 'weak' && brow === 'normal') push(es ? `Parálisis facial ${word(s, 'f', l)} con la frente respetada` : `${s === 'R' ? 'Right' : 'Left'} facial palsy sparing the forehead`, f)
     else if (vii?.lower_face?.[other] === 'weak' && left.has(`/cranial_nerves/VII/lower_face/${other}`)) f.forEach((p) => push(findingText(p, at(exam, p), l), [p]))
@@ -91,31 +94,54 @@ export function evidencePhrases(h: any, exam: any, l: Locale): Evidence[] {
   const dtr = take(/^\/reflexes\/deep_tendon\//).map((p) => ({ p, r: p.split('/')[3], s: sideOf(p)!, v: String(at(exam, p) ?? '') })).filter((x) => x.v)
   for (const [test, a, b] of [[(v: string) => Number.parseInt(v, 10) > 2, 'Reflejos vivos', 'Brisk reflexes'], [(v: string) => Number.parseInt(v, 10) < 2, 'Reflejos disminuidos o abolidos', 'Reduced or absent reflexes']] as const) {
     const xs = dtr.filter((x) => test(x.v)); if (!xs.length) continue
-    const sd = both(new Set(xs.map((x) => x.s))), names = new Set(xs.map((x) => x.r))
-    if (names.size === 1) {
-      const name = (lookupLeaf(xs[0].p)?.ref.field.label[l] ?? '').toLowerCase()
-      push(es ? `Reflejo ${name} ${a === 'Reflejos vivos' ? 'vivo' : xs.every((x) => x.v === '0') ? 'abolido' : 'disminuido'} (${sd === 'B' ? 'ambos lados' : word(sd, 'm', l)})` : `${a === 'Reflejos vivos' ? 'Brisk' : 'Reduced'} ${name} reflex (${word(sd, 'm', l)})`, xs.map((x) => x.p)); continue
+    // Both sides are one phrase only when the same reflexes are altered on each: a crossed or uneven pattern is told side by side.
+    const key = (s: Side) => [...new Set(xs.filter((x) => x.s === s).map((x) => x.r))].sort().join()
+    const groups: { sd: Sides; ys: typeof xs }[] = key('R') === key('L') ? [{ sd: 'B', ys: xs }] : (['R', 'L'] as Side[]).map((s) => ({ sd: s as Sides, ys: xs.filter((x) => x.s === s) })).filter((g) => g.ys.length)
+    for (const { sd, ys } of groups) {
+      if (new Set(ys.map((x) => x.r)).size === 1) {
+        const name = (lookupLeaf(ys[0].p)?.ref.field.label[l] ?? '').toLowerCase()
+        push(es ? `Reflejo ${name} ${a === 'Reflejos vivos' ? 'vivo' : ys.every((x) => x.v === '0') ? 'abolido' : 'disminuido'} (${sd === 'B' ? 'ambos lados' : word(sd, 'm', l)})` : `${a === 'Reflejos vivos' ? 'Brisk' : 'Reduced'} ${name} reflex (${word(sd, 'm', l)})`, ys.map((x) => x.p)); continue
+      }
+      const arm = ys.some((x) => ARM_DTR.has(x.r)), leg = ys.some((x) => !ARM_DTR.has(x.r))
+      push(`${es ? a : b} ${es ? 'en' : arm && leg ? 'on' : 'in'} ${limb(arm && leg ? 'side' : arm ? 'arm' : 'leg', sd, l)}`, ys.map((x) => x.p))
     }
-    const arm = xs.some((x) => ARM_DTR.has(x.r)), leg = xs.some((x) => !ARM_DTR.has(x.r))
-    push(`${es ? a : b} ${es ? 'en' : arm && leg ? 'on' : 'in'} ${limb(arm && leg ? 'side' : arm ? 'arm' : 'leg', sd, l)}`, xs.map((x) => x.p))
   }
-
-  // ---- sensation: level first, then where, and the per-modality summary only when nothing says where
-  const lvl = take(/^\/sensory\/level\//)
-  if (lvl.length) push(`${es ? 'Nivel sensitivo' : 'Sensory level'} ${[...new Set(lvl.map((p) => String(at(exam, p))))].join(' / ')}`, lvl)
-  const reg = take(/^\/sensory\/regions\//)
-  const zonesOf = (s: Side) => {
-    const xs = reg.filter((p) => sideOf(p) === s), z = [...new Set(xs.map((p) => p.split('/')[4]))].map((k) => NERVE_LABELS[k]?.[l] ?? k)
-    return { s: s as Sides, xs, text: z.length > 3 ? `${z[0]}…${z[z.length - 1]}` : z.join(', ') }
+  // ---- sensation: level first, then where, then the modalities neither of them says; always with the modality
+  const modName = (m: string) => (MODALITY_LABELS[m]?.[l] ?? '').toLowerCase()
+  const said = new Set<string>()
+  const order = Object.keys(MODALITY_LABELS)
+  const mods = (ms: Iterable<string>) => { const xs = [...new Set(ms)].sort((a, b) => order.indexOf(a) - order.indexOf(b)); xs.forEach((m) => said.add(m)); return list(xs.map(modName).filter(Boolean), l) }
+  const lvl = take(/^\/sensory\/level\//), lvBy = new Map<string, string[]>()
+  for (const p of lvl) lvBy.set(p.split('/')[3], [...(lvBy.get(p.split('/')[3]) ?? []), p])
+  const sameLevel = new Map<string, { ms: string[]; ptrs: string[] }>()
+  for (const [m, ps] of lvBy) { const v = [...new Set(ps.map((p) => String(at(exam, p))))].join(' / '), g = sameLevel.get(v) ?? { ms: [], ptrs: [] }; g.ms.push(m); g.ptrs.push(...ps); sameLevel.set(v, g) }
+  for (const [v, g] of sameLevel) push(es ? `Nivel sensitivo ${v} (${mods(g.ms)})` : `Sensory level ${v} (${mods(g.ms)})`, g.ptrs)
+  // regions: one phrase per side and set of modalities, so «touch in C6, pain in T4» is not merged into one
+  const zones = new Map<string, { z: string; ms: string[]; s: Side; ptrs: string[] }>()
+  for (const p of take(/^\/sensory\/regions\//)) {
+    const [, , , m, k] = p.split('/'), s = sideOf(p); if (!s) { left.add(p); continue }
+    const g = zones.get(`${k}/${s}`) ?? { z: NERVE_LABELS[k]?.[l] ?? k, ms: [], s, ptrs: [] }
+    g.ms.push(m); g.ptrs.push(p); zones.set(`${k}/${s}`, g)
   }
-  const zr = zonesOf('R'), zl = zonesOf('L')
-  for (const z of zr.text && zr.text === zl.text ? [{ s: 'B' as Sides, xs: [...zr.xs, ...zl.xs], text: zr.text }] : [zr, zl]) if (z.xs.length)
-    push(`${es ? 'Sensibilidad alterada' : 'Abnormal sensation'} ${z.text} (${z.s === 'B' ? (es ? 'ambos lados' : 'both sides') : es ? `lado ${word(z.s, 'm', l)}` : `${word(z.s, 'm', l)} side`})`, z.xs)
-  const sum = take(/^\/sensory\/overall\//)
-  if (sum.length && !lvl.length && !reg.length) {
-    const mods = sum.map((p) => (MODALITY_LABELS[p.split('/')[3]]?.[l] ?? '').toLowerCase()).filter(Boolean)
-    push(es ? `Sensibilidad ${list(mods, l)} alterada` : `Abnormal ${list(mods, l)}`, sum)
+  const bySet = new Map<string, { zs: string[]; ms: string[]; s: Sides; ptrs: string[] }>()
+  for (const g of zones.values()) {
+    const k = `${g.s}|${[...g.ms].sort().join()}`, x = bySet.get(k) ?? { zs: [], ms: g.ms, s: g.s as Sides, ptrs: [] }
+    x.zs.push(g.z); x.ptrs.push(...g.ptrs); bySet.set(k, x)
   }
+  for (const [k, x] of [...bySet]) {
+    const twin = k.startsWith('R|') ? bySet.get(`L${k.slice(1)}`) : undefined
+    if (twin && twin.zs.join() === x.zs.join()) { x.s = 'B'; x.ptrs.push(...twin.ptrs); bySet.delete(`L${k.slice(1)}`) }
+  }
+  for (const x of bySet.values()) {
+    const z = x.zs.length > 3 ? `${x.zs[0]}…${x.zs[x.zs.length - 1]}` : x.zs.join(', ')
+    push(`${es ? `Sensibilidad ${mods(x.ms)} alterada` : `Abnormal ${mods(x.ms)}`} ${z} (${x.s === 'B' ? (es ? 'ambos lados' : 'both sides') : es ? `lado ${word(x.s, 'm', l)}` : `${word(x.s, 'm', l)} side`})`, x.ptrs)
+  }
+  const sum = take(/^\/sensory\/overall\//), okay = sum.filter((p) => at(exam, p) === 'normal'), bad = sum.filter((p) => !okay.includes(p))
+  const fresh = bad.filter((p) => !said.has(p.split('/')[3])), old = bad.filter((p) => !fresh.includes(p))
+  if (fresh.length) push(es ? `Sensibilidad ${mods(fresh.map((p) => p.split('/')[3]))} alterada` : `Abnormal ${mods(fresh.map((p) => p.split('/')[3]))}`, fresh)
+  // the summary of a modality already told by its level or region adds its pointer to that phrase, not a new one
+  if (old.length) out.find((x) => x.ptrs.some((p) => /^\/sensory\/(level|regions)\//.test(p)))?.ptrs.push(...old)
+  if (okay.length) push(es ? `Sensibilidad ${list(okay.map((p) => modName(p.split('/')[3])), l)} normal` : `Normal ${list(okay.map((p) => modName(p.split('/')[3])), l)}`, okay)
   for (const s of ['R', 'L'] as Side[]) {
     const xs = take(new RegExp(`^/cranial_nerves/V/sensation/.*/${s}$`)); if (!xs.length) continue
     push(`${es ? 'Sensibilidad de la cara alterada' : 'Abnormal facial sensation'} ${[...new Set(xs.map((p) => p.split('/')[5]))].join(', ')} (${es ? `lado ${word(s, 'm', l)}` : `${word(s, 'm', l)} side`})`, xs)

@@ -6,8 +6,9 @@ import { t } from './values'
 
 export const NOTES = '/notes/'
 export const isNote = (ptr: string) => ptr.startsWith(NOTES)
-export const NOTE_TITLE = t('solo se anota', 'only noted')
-const title = (es: string, en: string): Txt => t(`${es} · ${NOTE_TITLE.es}`, `${en} · ${NOTE_TITLE.en}`)
+/** Group of noted fields: the form says once, under its title, that they do not count yet. */
+export const isNoteGroup = (id: string) => id.startsWith('notes.')
+const title = t
 const seg = (path: string, label: Txt, options: Record<string, Txt>, normal: string | null, o: Partial<Field> = {}): Field =>
   ({ ptr: NOTES + path, label, control: Object.keys(options).length > 4 ? 'select' : 'seg', options: Object.keys(options), optLabels: options, ...(normal === null ? { neutral: [] as Value[] } : { normal }), ...o })
 const yes = (path: string, label: Txt, terms?: string[]): Field => ({ ptr: NOTES + path, label, control: 'seg', options: ['absent', 'present'], normal: 'absent', ...(terms ? { terms } : {}) })
@@ -36,6 +37,7 @@ export const NOTE_GROUPS: Record<'mental' | 'cognition' | 'cranial' | 'motor' | 
     seg('eye/saccades', t('Sacadas', 'Saccades'), { normal: N, slow: t('Lentas', 'Slow'), hypometric: t('Hipométricas', 'Hypometric'), hypermetric: t('Hipermétricas', 'Hypermetric') }, 'normal'),
     seg('eye/pursuit', t('Persecución', 'Smooth pursuit'), { normal: N, saccadic: t('Sacádica', 'Saccadic') }, 'normal'),
     seg('eye/convergence', t('Convergencia', 'Convergence'), { normal: N, impaired: t('Alterada', 'Impaired') }, 'normal'),
+    yes('eye/convergence_retraction', t('Nistagmo de convergencia-retracción', 'Convergence-retraction nystagmus')),
     ...MUSCLE.map(([id, lab]) => seg(`eye/limitation/${id}/{S}`, t(`Limitación del ${lab.es.toLowerCase()}`, `${lab.en} limitation`), { none: NO, partial: t('Parcial', 'Partial'), complete: t('Completa', 'Complete') }, 'none')),
   ]), group('notes.face', title('VII: signos con nombre', 'VII: named signs'), [
     yes('face/bell/{S}', t('Signo de Bell', 'Bell phenomenon')), yes('face/synkinesis/{S}', t('Sincinesias faciales', 'Facial synkinesis')),
@@ -49,14 +51,14 @@ export const NOTE_GROUPS: Record<'mental' | 'cognition' | 'cranial' | 'motor' | 
   ])],
   motor: [group('notes.movement', title('Movimientos anormales y parkinsonismo', 'Abnormal movements and parkinsonism'), [
     yes('movement/rest_tremor/{S}', t('Temblor de reposo', 'Rest tremor')), yes('movement/postural_tremor/{S}', t('Temblor postural', 'Postural tremor')), yes('movement/bradykinesia/{S}', t('Bradicinesia', 'Bradykinesia')),
-    yes('movement/chorea/{S}', t('Corea', 'Chorea')), yes('movement/athetosis/{S}', t('Atetosis', 'Athetosis')), yes('movement/dystonia/{S}', t('Distonía', 'Dystonia')), yes('movement/myoclonus/{S}', t('Mioclonías', 'Myoclonus')),
+    yes('movement/chorea/{S}', t('Corea', 'Chorea')), yes('movement/hemiballism/{S}', t('Hemibalismo', 'Hemiballism')), yes('movement/athetosis/{S}', t('Atetosis', 'Athetosis')), yes('movement/dystonia/{S}', t('Distonía', 'Dystonia')), yes('movement/myoclonus/{S}', t('Mioclonías', 'Myoclonus')),
     yes('movement/asterixis/{S}', t('Asterixis', 'Asterixis')), yes('movement/myotonia', t('Miotonía', 'Myotonia')),
     seg('movement/pull_test', t('Test de retropulsión', 'Pull test'), { normal: N, recovers: t('Da pasos y se recupera', 'Steps, recovers'), falls: t('Se caería', 'Would fall') }, 'normal'),
   ])],
   sensory: [group('notes.sensory', title('Topognosia', 'Topognosis'), [seg('sensory/topognosis/{S}', t('Localiza el estímulo', 'Localizes the stimulus'), { normal: t('Sí', 'Yes'), impaired: t('No', 'No') }, 'normal')])],
   gait: [group('notes.gait', title('Otros signos de la marcha', 'Other gait signs'), [yes('gait/trendelenburg/{S}', t('Trendelenburg', 'Trendelenburg')), yes('gait/freezing', t('Congelación de la marcha', 'Freezing of gait'), ['freezing'])])],
   maneuvers: [{ id: 'notes.radicular', title: title('Raíz', 'Root'), fields: [
-    yes('maneuvers/lasegue/{S}', t('Lasègue', 'Straight leg raise (Lasègue)')), yes('maneuvers/bragard/{S}', t('Bragard', 'Bragard')), yes('maneuvers/spurling/{S}', t('Spurling', 'Spurling')), yes('maneuvers/lhermitte', t('Lhermitte', 'Lhermitte')),
+    yes('maneuvers/lasegue/{S}', t('Lasègue', 'Straight leg raise (Lasègue)')), yes('maneuvers/crossed_lasegue/{S}', t('Lasègue cruzado (pierna que se eleva)', 'Crossed straight leg raise (raised leg)')), yes('maneuvers/bragard/{S}', t('Bragard', 'Bragard')), yes('maneuvers/spurling/{S}', t('Spurling', 'Spurling')), yes('maneuvers/lhermitte', t('Lhermitte', 'Lhermitte')),
   ] }, { id: 'notes.nerve', title: title('Nervio', 'Nerve'), fields: [
     yes('maneuvers/tinel_wrist/{S}', t('Tinel en la muñeca', 'Tinel at the wrist')), yes('maneuvers/tinel_elbow/{S}', t('Tinel en el codo', 'Tinel at the elbow')), yes('maneuvers/phalen/{S}', t('Phalen', 'Phalen')), yes('maneuvers/froment/{S}', t('Froment', 'Froment')),
   ] }, { id: 'notes.pain', title: title('Dolor', 'Pain'), fields: [

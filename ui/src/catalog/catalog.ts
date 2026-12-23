@@ -840,7 +840,7 @@ const sphincters: Section = {
   }],
 }
 
-const maneuvers: Section = { id: 'maneuvers', title: t('Maniobras, dolor y autonómico', 'Provocative tests, pain and autonomic'), folded: true, shortcut: t('Todo normal en este apartado', 'All normal in this section'), groups: [...NOTE_GROUPS.maneuvers, ...NOTE_GROUPS.autonomic] }
+const maneuvers: Section = { id: 'maneuvers', title: t('Maniobras, dolor y autonómico', 'Provocative tests, pain and autonomic'), folded: true, groups: [...NOTE_GROUPS.maneuvers, ...NOTE_GROUPS.autonomic] }
 const withNotes = (s: Section, extra: Group[]): Section => ({ ...s, groups: [...s.groups, ...extra] })
 
 export const SECTIONS: Section[] = [withNotes(mental, NOTE_GROUPS.mental), withNotes(cognition, NOTE_GROUPS.cognition), withNotes(cranial, NOTE_GROUPS.cranial), withNotes(motor, NOTE_GROUPS.motor), reflexes,
