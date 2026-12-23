@@ -2174,8 +2174,8 @@
    ]
   },
   "registry.json": {
-   "sha256": "e466a35d413897ae5b9940cb3fb9ebf676958f90b87b3ba164383d20a480bd49",
-   "bytes": 150993,
+   "sha256": "8238e5f93846ac2bf512cce7f7459c3a1a9989255c88439201957c8146d39cb7",
+   "bytes": 151189,
    "ids": 1763,
    "registry_version": "0.4.4-draft"
   }

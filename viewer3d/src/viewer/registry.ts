@@ -81,23 +81,42 @@ export class Registry {
     if (!layer.url) return { requested, status: 'layer_unavailable', layer: layer.name_es, renderIds: [], entry }
     const own = this.renderables(requested, renderable)
     if (own.length) return { requested, status: 'ok', used: requested, renderIds: own, layer: layer.name_es, entry }
-    // Sin malla propia: primero el sustituto que declara el registro; si no hay, el ancestro más cercano. Un ancestro reúne los
-    // dos lados: una estructura con lado nunca enciende el contrario.
+    // Sin malla propia: primero el sustituto que declara el registro (y el de ese sustituto); si no hay, el ancestro más cercano.
+    // Un ancestro reúne los dos lados y la línea media: una estructura con lado solo enciende las de su lado.
     const side = sideOfId(requested)
-    const sided = (id: string) => this.renderables(id, renderable).filter((x) => !side || (sideOfId(x) ?? side) === side)
+    const sided = (id: string) => this.renderables(id, renderable).filter((x) => !side || sideOfId(x) === side)
+    const cord = this.cordNearest(requested, renderable)
+    if (cord) return { requested, status: 'fallback', used: cord.used, renderIds: cord.ids, layer: layer.name_es, entry, approx: true }
     const seen = new Set<string>([requested])
     for (let cur: string | null = requested; cur; cur = this.parentOf(cur)) {
-      for (const to of this.fallback.get(cur) ?? []) {
+      const queue = (this.fallback.get(cur) ?? []).map((to) => ({ to, approx: this.approx.has(cur!) }))
+      while (queue.length) {
+        const { to, approx } = queue.shift()!
         if (seen.has(to)) continue
         seen.add(to)
         const r = sided(to)
-        if (r.length) return { requested, status: 'fallback', used: to, renderIds: r, layer: layer.name_es, entry, ...(this.approx.has(cur) ? { approx: true } : {}) }
+        if (r.length) return { requested, status: 'fallback', used: to, renderIds: r, layer: layer.name_es, entry, ...(approx ? { approx: true } : {}) }
+        queue.unshift(...(this.fallback.get(to) ?? []).map((x) => ({ to: x, approx: approx || this.approx.has(to) })))
       }
       const r = cur === requested ? [] : sided(cur)
       if (r.length) return { requested, status: 'fallback', used: cur, renderIds: r, layer: layer.name_es, entry }
     }
     // la capa existe pero aún no está cargada, o el ID no tiene ancestro renderizable
     return { requested, status: loadedLayers.has(layer.key) ? 'unknown_id' : 'layer_unavailable', layer: layer.name_es, renderIds: [], entry }
+  }
+  /** Médula: un tracto sin malla en su nivel se dibuja en el nivel más cercano que la tiene (hasta 5 segmentos) y, si no la hay, como la
+   *  hemimédula de ese nivel; nunca encendiendo los demás tractos del corte. Co1 no tiene mallas y usa S5, nunca toda la médula. */
+  private cordNearest(id: string, renderable: Set<string>): { used: string; ids: string[] } | null {
+    const m = /^sc\.([a-z]+\d+)\.([lrm])\.(.+)$/.exec(id), at = m ? LEVELS.indexOf(m[1]) : -1
+    if (!m || at < 0) return null
+    const lv = m[1] === 'co1' ? 's5' : m[1], cut = `sc.${lv}.m.cord`
+    if (m[3] === 'cord') { const ids = lv === m[1] ? [] : this.renderables(cut, renderable); return ids.length ? { used: cut, ids } : null }
+    for (let d = 1; d <= 5; d++) for (const i of [at - d, at + d]) {
+      const x = LEVELS[i] && `sc.${LEVELS[i]}.${m[2]}.${m[3]}`
+      if (x && renderable.has(x)) return { used: x, ids: [x] }
+    }
+    const half = (m[2] === 'm' ? ['l', 'r'] : [m[2]]).map((s) => `sc.${lv}.${s}.hemicord`).filter((x) => renderable.has(x))
+    return half.length ? { used: half.length === 1 ? half[0] : cut, ids: half } : null
   }
   resolve(p: HighlightPayload | null, renderable: Set<string>, loadedLayers: Set<string>): ResolvedEntry[] {
     if (!p) return []
@@ -107,6 +126,9 @@ export class Registry {
       const a = LEVELS.indexOf(s.from), b = LEVELS.indexOf(s.to)
       for (let i = a; i >= 0 && i <= b; i++) entries.push({ ...s, atlas_id: `sc.${LEVELS[i]}.${lat}.${tract}` })
     }
-    return entries.map(e => this.resolveOne(e, renderable, loadedLayers))
+    const out = entries.map(e => this.resolveOne(e, renderable, loadedLayers))
+    // «Respetado» pedido por su nombre gana a quien solo lo hereda por encender un grupo entero (nervio mediano → interóseo anterior).
+    const spared = new Set(out.filter((r) => r.entry.role === 'spared' && r.status === 'ok').flatMap((r) => r.renderIds))
+    return !spared.size ? out : out.map((r) => (r.entry.role === 'spared' ? r : { ...r, renderIds: r.renderIds.filter((id) => id === r.requested || !spared.has(id)) }))
   }
 }

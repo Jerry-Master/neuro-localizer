@@ -123,3 +123,25 @@ test('revisión clínica de las reglas: tres familias, prueba con un caso, árbo
   await page.locator('.rv-row', { hasText: title }).first().tap()
   await expect(page.locator('.rv-vbtn.is-on')).toContainText('Conforme')
 })
+
+test('dibujo aproximado: el visor dice qué se pinta en lugar de la estructura, también a pantalla completa (3D-B-02)', async ({ page }) => {
+  await openCase(page, 'wallenberg_right')
+  await expect(page.locator('.nl-viewer-caption [data-approx]')).toContainText('Núcleos vestibulares (bulbo, lado derecho): dibujo aproximado, se pinta «Núcleos vestibulares (protuberancia, lado derecho)»')
+  await ampliar(page).tap()
+  await expect(page.locator('.nl-viewer.is-full .nl-vapprox')).toBeVisible()
+})
+
+test('cabecera del resultado: «Localización propuesta», afectado y respetado, y las letras coinciden con la matriz (UI-F-22, UI-F-17)', async ({ page }) => {
+  await openCase(page, 'lacunar_pure_motor_right')
+  await expect(resultCard(page).locator('.nl-result-lead')).toHaveText(/Localización propuesta · \d+ %/i)
+  await expect(page.locator('[data-affected="lesion"] li').first()).toBeVisible()
+  await expect(page.locator('[data-affected="spared"] li')).toHaveCount(1)
+  const said = await page.locator('.nl-evsent > span').evaluateAll((xs) => xs.map((x) => [x.querySelector('.nl-let')!.textContent, x.querySelector('b')!.textContent]))
+  await page.getByRole('button', { name: /Matriz de evidencia/i }).tap()
+  const rows = page.locator('.nl-mx-label')
+  await expect(rows.first()).toBeVisible()
+  const lettered = await rows.evaluateAll((xs) => xs.map((x) => x.querySelector('.nl-let')?.textContent ?? '').filter(Boolean))
+  expect(lettered.length).toBeGreaterThan(0)
+  for (const x of lettered) expect(said.map((y) => y[0])).toContain(x)
+  expect(await technicalLeaks(page)).toEqual([])
+})
