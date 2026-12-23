@@ -223,3 +223,4 @@ html { scroll-padding-bottom: calc(max(var(--nl-actionbar-h), var(--nl-actionbar
 .nl-note-hint { margin: 0 0 6px; }
 .nl-presets > .nl-group, .nl-presets-note { flex: 1 0 100%; }
 .nl-presets-note { margin: 0; }
+.nl-presets > .nl-group .nl-group-title { scroll-margin-bottom: 220px; }
