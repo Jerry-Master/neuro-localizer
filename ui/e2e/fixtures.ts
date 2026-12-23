@@ -247,7 +247,8 @@ export { type Locator, type Page }
 export const MIN_TARGET = 44
 export type Small = { el: string; width: number; height: number }
 
-/** Interactive, visible elements smaller than 44×44 CSS px. Inputs wrapped by a <label> count as the label's box. */
+/** Interactive, visible elements smaller than 44×44 CSS px. Inputs wrapped by a <label> count as the label's box; an absolutely placed ::after
+ *  that sticks out of the element (the invisible touch area of a chip) counts too: a tap on it reaches the element. */
 export async function smallTapTargets(page: Page, scope = 'body'): Promise<Small[]> {
   return page.evaluate(({ scope, min }) => {
     const root = document.querySelector(scope) ?? document.body
@@ -267,7 +268,9 @@ export async function smallTapTargets(page: Page, scope = 'body'): Promise<Small
       if (seen.has(el)) continue; seen.add(el)
       // a native input hidden under a styled label / appearance:none switch is judged by its label
       if (!visible(el)) continue
-      const r = el.getBoundingClientRect()
+      const b = el.getBoundingClientRect(), af = getComputedStyle(el, '::after')
+      const grow = (...sides: string[]) => (af.content === 'none' || af.position !== 'absolute' || af.pointerEvents === 'none' ? 0 : sides.reduce((a, x) => a + Math.max(0, -parseFloat(x) || 0), 0))
+      const r = { width: b.width + grow(af.left, af.right), height: b.height + grow(af.top, af.bottom) }
       if (r.width < min - 0.5 || r.height < min - 0.5) {
         const e = el as HTMLElement
         const name = (e.getAttribute('aria-label') || e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30)

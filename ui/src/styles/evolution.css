@@ -48,7 +48,8 @@
 .nl-tl-pin { position: absolute; top: 42px; transform: translateX(-50%); }
 .nl-tl-pin::after { content: ""; position: absolute; left: calc(50% - 1px); top: 40px; height: 6px; width: 2px; background: var(--nl-surface-3); }
 .nl-tl-pin.is-high { top: 0; z-index: 1; } .nl-tl-pin.is-high::after { height: 48px; }
-.nl-tl-axis .nl-tl-onset { top: 4px; height: 112px; margin-left: -1px; }
+/* «Inicio» goes under the tick labels: above them are the flags */
+.nl-tl-axis .nl-tl-onset { top: 4px; height: 124px; margin-left: -1px; }
 .nl-tl-edge { position: absolute; top: 36px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--nl-primary); cursor: pointer; z-index: 2; }
 .nl-tl-edge.is-prev { left: 0; place-items: center start; } .nl-tl-edge.is-next { right: 0; place-items: center end; }
 
@@ -82,6 +83,7 @@
 .nl-evo-v small { font-size: .8125rem; line-height: 1.25; color: var(--nl-text-muted); }
 .nl-evo-v.is-worse b { color: var(--nl-state-abnormal-fg); } .nl-evo-v.is-better b { color: var(--nl-primary); }
 .nl-evo-v.is-same b, .nl-evo-v.is-empty b { color: var(--nl-text-muted); }
+.nl-evo-single { margin: 0; padding: 0 15px 12px; color: var(--nl-text-muted); font-size: .8125rem; line-height: 1.4; }
 .nl-evo-eq { font-style: normal; font-weight: 700; color: var(--nl-text-muted); }
 .nl-evo-empty { margin: 0; padding: 14px 15px; color: var(--nl-text-muted); }
 .nl-evo-rest { width: calc(100% - 4px); margin: 4px 2px 0; min-height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border: 0; background: var(--nl-bg); color: var(--nl-text-muted); font: inherit; cursor: pointer; }
@@ -93,7 +95,6 @@
 .nl-evo-counts { margin-right: auto; display: grid; font: 600 .9375rem/1.25 var(--nl-font-display); letter-spacing: .04em; text-transform: uppercase; color: var(--nl-text-muted); }
 .nl-evo-counts b { color: var(--nl-state-abnormal-fg); font-weight: 700; }
 .nl-evo-bar .nl-btn { min-height: 48px; } .nl-evo-bar [data-evo=date] { min-width: 112px; } .nl-evo-bar .nl-localize { min-width: 0; padding: 0 18px; }
-.nl-evo-bar .nl-localize-count { background: #fff; color: #1f4bff; }
 
 /* ---- form of one date ---- */
 .nl-evo-editing .nl-evo-act { white-space: nowrap; }
@@ -135,7 +136,7 @@
 }
 /* the chip looks small but its touch area is 44 px */
 .nl-evo-chip { min-height: 22px; }
-@media (pointer: coarse) { .nl-evo-chip::after { content: ""; position: absolute; inset: -9px -4px; } }
+.nl-evo-chip::after { content: ""; position: absolute; inset: -11px -4px; }
 @media (max-width: 389px) {
   .nl-evo-bar { padding-left: 10px; padding-right: 10px; } .nl-evo-bar .nl-btn { padding: 0 9px; letter-spacing: .04em; gap: 6px; } .nl-evo-bar [data-evo=date] { min-width: 0; }
   .nl-evo-counts { font-size: .8125rem; } .nl-evo-seg .nl-evo-cut { padding: 0 7px; letter-spacing: .04em; }

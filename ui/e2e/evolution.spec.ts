@@ -28,7 +28,7 @@ test('evolución: cuadro que progresa, solo cambios / todo, avisos y resultado c
   await expect(page.locator('.nl-evo-row')).toHaveCount(5)
   await expect(rowOf(page, 'Reflejos del lado derecho').locator('.is-active')).toContainText('=')
   expect((await horizontalOverflow(page)).over).toBe(false)
-  expect((await smallTapTargets(page, '.nl-evo-main')).filter((x) => !/nl-evo-chip/.test(x.el))).toEqual([])
+  expect(await smallTapTargets(page, '.nl-evo-main')).toEqual([])
   await localize(page)
   const note = resultCard(page).locator('[data-result="evolution"]')
   await expect(note).toContainText('ene 2026 → 15 abr → 12 jun')
@@ -75,6 +75,27 @@ test('evolución desde cero: inicio, nueva fecha con atajo, cambio y localizar',
   await expect(page.locator('.nl-evo-onset')).toContainText('diciembre 2025')
   // new date
   await evo(page, 'date').tap()
+  await expect(evo(page, 'save')).toBeDisabled()                    // nothing is proposed: the doctor chooses
+  await expect(page.locator('.nl-sheet')).not.toContainText('Copia la columna')
+  // from the month to the day: the day is asked for, never filled in
+  await page.locator('[data-prec="month"]').tap()
+  await page.getByRole('combobox', { name: 'Año' }).selectOption('2026')
+  await page.getByRole('combobox', { name: 'Mes' }).selectOption('06')
+  await expect(evo(page, 'save')).toBeEnabled()
+  await page.locator('[data-prec="day"]').tap()
+  await expect(page.locator('.nl-evo-pick')).toContainText('Elige el día de junio 2026')
+  await expect(evo(page, 'save')).toBeDisabled()
+  await page.locator('[data-prec="hour"]').tap()
+  await expect(evo(page, 'save')).toBeDisabled()
+  await page.locator('[data-prec="day"]').tap()
+  await page.locator('.nl-evo-pick input').fill('2026-06-20')
+  await expect(evo(page, 'save')).toBeEnabled()
+  await page.locator('[data-prec="hour"]').tap()
+  await expect(page.locator('.nl-evo-pick')).toContainText('Elige la hora del 20 jun 2026')
+  await expect(evo(page, 'save')).toBeDisabled()
+  await page.locator('.nl-evo-pick input').fill('09:30')
+  await expect(page.locator('.nl-evo-pick')).toContainText('20 jun 2026 · 09:30')
+  await page.locator('[data-prec="day"]').tap()
   await page.locator('.nl-evo-pick input').fill('2026-04-15')
   await expect(page.locator('.nl-sheet [role="alert"]')).toContainText('Ya hay una exploración')
   await expect(evo(page, 'save')).toBeDisabled()
@@ -84,7 +105,8 @@ test('evolución desde cero: inicio, nueva fecha con atajo, cambio y localizar',
   await shot(page, 'evo-05-nueva-fecha')
   await evo(page, 'save').tap()
   await expect(cols(page)).toHaveCount(2)
-  await expect(page.locator('.nl-evo-table')).toContainText('Ningún signo ha cambiado')
+  await expect(page.locator('.nl-evo-empty')).toContainText('Ningún signo ha cambiado')
+  await expect(page.locator('[role="table"] .nl-evo-empty')).toHaveCount(0)
   // a change on the active date only
   await evo(page, 'change').tap()
   await expect(page.locator('.nl-evo-editing')).toContainText('15 may 2026')
@@ -114,4 +136,52 @@ test('evolución: escala, cambiar de fecha en la línea y quitar una fecha', asy
   await page.getByRole('button', { name: 'Quitar esta fecha' }).tap()
   await page.locator('[role="alertdialog"], .nl-confirm, [role="dialog"]').last().locator('button').filter({ hasText: /Continuar|Confirmar|Aceptar|Sí/ }).first().tap()
   await expect(page.locator('[data-col="2026-04-15"]')).toHaveCount(0)
+})
+
+test('evolución: ictus con afasia recuperada, mejoría en azul y la afasia sigue contando', async ({ page }) => {
+  await loadSeries(page, 'stroke_aphasia_recovered')
+  await expect(page.locator('.nl-evo-row[data-dir="better"]').filter({ hasText: 'Lenguaje' })).toBeVisible()
+  await expect(page.locator('.nl-evo-row[data-dir="expected"]').first()).toBeVisible()
+  await expect(page.locator('.nl-evo-row[data-dir="worse"]')).toHaveCount(0)
+  await expect(page.locator('.nl-evo-counts')).not.toContainText('empeora')
+  await expect(page.locator('[data-evo="single"]')).toContainText('único episodio')
+  await shot(page, 'evo-06-mejoria')
+  await localize(page)
+  await expect(resultCard(page).locator('[data-result="evolution"]')).toContainText('También cuenta lo visto en exploraciones anteriores: afasia')
+  await expect(resultCard(page).locator('.nl-result-title')).toContainText(/izquierd/)
+})
+
+test('evolución: «Todo» se recuerda al volver del formulario y al recargar', async ({ page }) => {
+  await loadSeries(page, 'left_frontal_progressive')
+  await evo(page, 'all').tap()
+  await evo(page, 'change').tap()
+  await evo(page, 'back').tap()
+  await expect(evo(page, 'all')).toHaveAttribute('aria-checked', 'true')
+  await loadSeries(page, 'left_frontal_progressive')                 // openApp reloads the page
+  await expect(evo(page, 'all')).toHaveAttribute('aria-checked', 'true')
+  await evo(page, 'only').tap()
+  await expect(page.locator('.nl-evo-row')).toHaveCount(3)
+})
+
+test('evolución: la escala activa no cambia el eje, «Inicio» no tapa los años y la fecha nueva hereda la escala', async ({ page }) => {
+  await loadSeries(page, 'left_frontal_progressive')
+  const before = await page.locator('.nl-tl').getAttribute('class')
+  await page.locator('[data-scale][aria-checked="true"]').tap()
+  expect(await page.locator('.nl-tl').getAttribute('class')).toBe(before)
+  await page.locator('[data-scale="year"]').tap()
+  const hits = await page.evaluate(() => {
+    const box = (e: Element) => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect() }
+    const o = document.querySelector('.nl-tl-onset i'); if (!o) return ['no onset']
+    const a = box(o)
+    return Array.from(document.querySelectorAll('.nl-tl-tick, .nl-tl-flag')).filter((t) => { const b = box(t); return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom }).map((t) => t.textContent)
+  })
+  expect(hits).toEqual([])
+  await shot(page, 'evo-07-anios')
+  for (const [scale, prec] of [['year', 'month'], ['month', 'month'], ['day', 'day'], ['hour', 'hour']]) {
+    await page.locator(`[data-scale="${scale}"]`).tap()
+    await evo(page, 'date').tap()
+    await expect(page.locator(`[data-prec="${prec}"]`)).toHaveAttribute('aria-checked', 'true')
+    await expect(evo(page, 'save')).toBeDisabled()
+    await sheetClose(page).tap()
+  }
 })

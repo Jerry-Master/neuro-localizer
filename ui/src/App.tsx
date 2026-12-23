@@ -16,6 +16,7 @@ import { validateExam } from './model/validate'
 import { runEngine, runSeries } from './engine/run'
 import { Bold, EvolutionView } from './components/evolution/EvolutionView'
 import { DateSheet, type DateSheetMode } from './components/evolution/DateSheet'
+import { autoScale, type Scale } from './components/evolution/Timeline'
 import { VoiceCapture } from './components/Capture'
 import { Logo } from './components/Logo'
 import { FinalCheck } from './components/FinalCheck'
@@ -50,6 +51,7 @@ export function App() {
   const state = activeExam(series).state
   const multi = series.exams.length > 1
   const [evoView, setEvoView] = useState(false)
+  const [scalePick, setScalePick] = useState<{ id: string; scale: Scale } | null>(null)   // the axis scale the doctor chose, for that date only
   const [dateSheet, setDateSheet] = useState<DateSheetMode | null>(null)
   const [openMore, setOpenMore] = useState<Set<string>>(new Set())
   const [focus, setFocus] = useState<FocusRequest | null>(null)
@@ -141,14 +143,6 @@ export function App() {
     } catch (e) { console.error('[NeuroUI] motor', e); setEngineError(true) } finally { setBusy(false) }
   }
 
-  // The engine writes headline/warnings in meta.locale: after a language switch, localize again with the other locale (same exam, same data).
-  useEffect(() => {
-    if (!result || !sentExam || sentExam.meta?.locale === l) return
-    let alive = true
-    const ex = { ...sentExam, meta: { ...sentExam.meta, locale: l } }
-    runEngine(ex).then((out) => { if (alive) { setResult(out); setSentExam(ex) } }).catch((e) => console.error('[NeuroUI] motor', e))
-    return () => { alive = false }
-  }, [l, result, sentExam])
 
   const lesionType = NATURES.find((n) => n.id === nature)?.viewer
   // The engine abstains («No puedo localizar con seguridad»): the viewer must not paint a candidate as if it were the result.
@@ -256,6 +250,7 @@ export function App() {
     </button>
   )
 
+  const scale = scalePick?.id === series.active ? scalePick.scale : autoScale(series, at)
   const nRows = countAltered(rows, at), nWorse = countWorse(rows, at)
   const evoBar = (
     <div className="nl-actionbar nl-evo-bar" ref={barRef}>
@@ -269,7 +264,7 @@ export function App() {
   const evoMain = (
     <main className="nl-evo-main">
       {engineError && <p className="nl-notice nl-notice-warn" role="alert">{t('copy.error.engine')}</p>}
-      <EvolutionView series={series} rows={rows} desktop={desktop} onSelect={(id) => dispatch({ type: 'selectDate', id })} onOnset={() => setDateSheet({ kind: 'onset' })}
+      <EvolutionView series={series} rows={rows} scale={scale} picked={scalePick?.id === series.active} onScale={(s) => setScalePick({ id: series.active, scale: s })} desktop={desktop} onSelect={(id) => dispatch({ type: 'selectDate', id })} onOnset={() => setDateSheet({ kind: 'onset' })}
         onEditDate={(id) => setDateSheet({ kind: 'edit', id })} onAddChange={() => { setEvoView(false); setOpen(''); window.scrollTo(0, 0) }}
         onCell={(ptr) => { const hit = lookupLeaf(ptr); if (hit) goTo(hit.ref.section.id, hit.ref.field.ptr, hit.ref.group.id, !!hit.ref.group.more || !!hit.ref.field.more, hit.side) }} />
     </main>
@@ -392,7 +387,7 @@ export function App() {
             }}
           />
         )}
-        {dateSheet && <DateSheet mode={dateSheet} series={series} desktop={desktop} onClose={() => setDateSheet(null)}
+        {dateSheet && <DateSheet mode={dateSheet} series={series} scale={scale} desktop={desktop} onClose={() => setDateSheet(null)}
           onAdd={(m) => { dispatch({ type: 'addDate', at: m }); setDateSheet(null) }} onMove={(id, m) => { dispatch({ type: 'moveDate', id, at: m }); setDateSheet(null) }}
           onOnset={(onset) => { dispatch({ type: 'setOnset', onset }); setDateSheet(null) }} onRemove={(id) => { setDateSheet(null); setConfirmAsk({ kind: 'date', id }) }} />}
         {toastMsg && <div className="nl-toast" role="status">{toastMsg}</div>}

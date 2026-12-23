@@ -7,20 +7,23 @@ import { countWorse, isChanged, type Cell, type Row } from '../../model/evolutio
 import { headDate, longDate, shortDate, sinceLabel } from '../../model/moment'
 import { activeIndex, type SeriesState } from '../../model/series'
 import { Sheet } from '../Sheet'
-import { autoScale, SCALES, Timeline, type Scale } from './Timeline'
+import { SCALES, Timeline, type Scale } from './Timeline'
 
 const MAX_COLS = 4
 /** «Cambios del |12 jun| respecto…» → the piece between bars in bold. */
 export const Bold = ({ text }: { text: string }) => <>{text.split('|').map((x, i) => (i % 2 ? <b key={i}>{x}</b> : <Fragment key={i}>{x}</Fragment>))}</>
 
-export function EvolutionView({ series, rows, desktop, onSelect, onOnset, onEditDate, onAddChange, onCell }: {
-  series: SeriesState; rows: Row[]; desktop: boolean; onSelect: (id: string) => void; onOnset: () => void; onEditDate: (id: string) => void; onAddChange: () => void; onCell: (ptr: string) => void
+/** The doctor's own choice between «Solo cambios» and «Todo», kept like the theme (nl-theme). */
+const MODE = 'nl-evo-mode'
+const savedOnly = () => { try { return localStorage.getItem(MODE) !== 'all' } catch { return true } }
+
+export function EvolutionView({ series, rows, scale, picked, onScale, desktop, onSelect, onOnset, onEditDate, onAddChange, onCell }: {
+  series: SeriesState; rows: Row[]; scale: Scale; /** the doctor chose the scale for this date */ picked: boolean; onScale: (s: Scale) => void; desktop: boolean; onSelect: (id: string) => void; onOnset: () => void; onEditDate: (id: string) => void; onAddChange: () => void; onCell: (ptr: string) => void
 }) {
   const { l } = useT()
   const i = activeIndex(series), act = series.exams[i], prev = series.exams[i - 1]
-  const [onlyPref, setOnly] = useState(true)
-  const [pick, setPick] = useState<{ id: string; scale: Scale } | null>(null)
-  const scale = pick?.id === act.id ? pick.scale : autoScale(series, i)
+  const [onlyPref, setPref] = useState(savedOnly)
+  const setOnly = (v: boolean) => { setPref(v); try { localStorage.setItem(MODE, v ? 'only' : 'all') } catch { /* private mode */ } }
   const [why, setWhy] = useState<string | null>(null)
   const only = onlyPref && !!prev
   const n = series.exams.length
@@ -47,10 +50,10 @@ export function EvolutionView({ series, rows, desktop, onSelect, onOnset, onEdit
         <div className="nl-evo-head">
           <h2 id="evo-line" className="nl-evo-lbl">{evo('res.title', l)}</h2>
           <div className="nl-evo-seg" role="radiogroup" aria-label={evo('scale', l)}>
-            {SCALES.map((s) => <button key={s} type="button" role="radio" aria-checked={scale === s} data-scale={s} className={`nl-evo-cut${scale === s ? ' is-dark' : ''}`} onClick={() => setPick({ id: act.id, scale: s })}>{evo(`scale.${s}`, l)}</button>)}
+            {SCALES.map((s) => <button key={s} type="button" role="radio" aria-checked={scale === s} data-scale={s} className={`nl-evo-cut${scale === s ? ' is-dark' : ''}`} onClick={() => { if (s !== scale) onScale(s) }}>{evo(`scale.${s}`, l)}</button>)}
           </div>
         </div>
-        <Timeline series={series} active={i} cols={cols} template={template} aligned={desktop && n <= MAX_COLS && !pick} scale={scale} worse={series.exams.map((_, k) => countWorse(rows, k))} onSelect={onSelect} />
+        <Timeline series={series} active={i} cols={cols} template={template} aligned={desktop && n <= MAX_COLS && !picked} scale={scale} worse={series.exams.map((_, k) => countWorse(rows, k))} onSelect={onSelect} />
       </section>
       <section className="nl-evo-card" aria-labelledby="evo-exam">
         <div className="nl-evo-head nl-evo-exam">
@@ -81,16 +84,17 @@ export function EvolutionView({ series, rows, desktop, onSelect, onOnset, onEdit
                     {r.chips.filter((c) => c.index === i).map((c) => <button key={c.code} type="button" data-chip={c.code} className={`nl-evo-chip${c.expected ? ' is-expected' : ''}`} onClick={() => setWhy(c.code)}>{evo(`chip.${c.code}` as EvoKey, l)} ›</button>)}
                   </div>
                   {cols.map((c) => <div key={c} role="cell" className={c === i ? 'is-active' : ''}>
-                    {c === i ? <button type="button" className="nl-evo-cell" onClick={() => onCell(r.ptrs[0])} aria-label={`${r.label}: ${cellAria(r.cells[c], l)}. ${evo('change', l)}`}><CellBody c={r.cells[c]} first={c === 0} l={l} unchanged={c > 0 && !r.cells[c].dir} /></button>
+                    {c === i ? <button type="button" className="nl-evo-cell" onClick={() => onCell(r.ptrs[0])} aria-label={`${r.label}: ${cellAria(r.cells[c], l, c > 0)}. ${evo('change', l)}`}><CellBody c={r.cells[c]} first={c === 0} l={l} unchanged={c > 0 && !r.cells[c].dir} /></button>
                       : <div className="nl-evo-cell"><CellBody c={r.cells[c]} first={c === 0} l={l} unchanged={c > 0 && !r.cells[c].dir} /></div>}
                   </div>)}
                 </div>
               </Fragment>)
           })}
-          {!visible.length && <p className="nl-evo-empty">{evo(rows.length ? 'none.changes' : 'none.all', l)}</p>}
         </div>
+        {!visible.length && <p className="nl-evo-empty">{evo(rows.length ? 'none.changes' : 'none.all', l)}</p>}
         {only && rest > 0 && <button type="button" className="nl-evo-rest" onClick={() => setOnly(false)}><span>{evoN('rest', rest, l)}</span><b className="nl-evo-act">{evo('see', l)}</b></button>}
         <button type="button" className="nl-evo-add nl-evo-cut" data-evo="change" onClick={onAddChange}><Plus size={18} aria-hidden="true" />{evo('addChange', l)}</button>
+        {n > 1 && <p className="nl-evo-single" data-evo="single">{evo('single', l)}</p>}
       </section>
       {why && <Sheet title={evo(`chip.${why}` as EvoKey, l)} onClose={() => setWhy(null)} variant="dialog"><p>{evo(`why.${why}` as EvoKey, l)}</p><p className="nl-small nl-muted">{evo('why.note', l)}</p></Sheet>}
     </div>
@@ -98,13 +102,13 @@ export function EvolutionView({ series, rows, desktop, onSelect, onOnset, onEdit
 }
 
 const note = (c: Cell, l: 'es' | 'en') => (c.dir === 'first' ? evo('first.note', l) : c.from ? evo('from', l, { v: c.from }) : '')
-const cellAria = (c: Cell, l: 'es' | 'en') => [c.text, c.dir && evo(c.dir, l), c.dir && note(c, l), c.isDefault && evo('default', l)].filter(Boolean).join(', ')
+const cellAria = (c: Cell, l: 'es' | 'en', later: boolean) => [c.text, c.dir ? evo(c.dir, l) : later && !c.empty && evo('same', l), c.dir && note(c, l), c.isDefault && evo('default', l)].filter(Boolean).join(', ')
 function CellBody({ c, first, unchanged, l }: { c: Cell; first: boolean; unchanged: boolean; l: 'es' | 'en' }) {
   return (
     <>
       <span className={`nl-evo-v is-${c.empty ? 'empty' : c.dir ?? (first ? 'base' : 'same')}`}><b className={first && c.abnormal ? 'is-under' : ''}>{c.empty ? '—' : c.text}</b>
         {c.dir ? <small><strong>{evo(c.dir, l)}</strong>{note(c, l) && ` · ${note(c, l)}`}</small> : c.empty ? <small>{evo('unexplored', l)}</small> : c.isDefault ? <small>{evo('default', l)}</small> : null}</span>
-      {unchanged && !c.empty && <i className="nl-evo-eq" title={evo('same', l)}>=</i>}
+      {unchanged && !c.empty && <i className="nl-evo-eq" role="img" aria-label={evo('same', l)} title={evo('same', l)}>=</i>}
     </>
   )
 }

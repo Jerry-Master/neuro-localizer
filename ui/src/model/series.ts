@@ -1,10 +1,10 @@
 // Several dated exams of one patient. Each date holds a full ExamState; every exam action of the form goes to the active date,
 // so the form does not know about dates. With a single date the app behaves as it always did.
-import { localizeSeries, type Evolution, type Series } from '../../../algo/src/index.ts'
+import { compareMoments, isBefore, localizeSeries, type Evolution, type Series } from '../../../algo/src/index.ts'
 import type { Locale } from '../catalog/types'
 import { initialState } from './defaults'
 import { serialize } from './exam'
-import { sortKey, today, type Moment } from './moment'
+import { today, type Moment } from './moment'
 import { reducer, type Action } from './store'
 import type { ExamState } from './types'
 
@@ -18,18 +18,19 @@ export type SeriesAction =
 
 let seq = 0
 const dated = (at: Moment, state: ExamState): Dated => ({ id: `d${++seq}`, at, state })
-const sorted = (xs: Dated[]) => xs.map((x, i) => ({ x, i })).sort((a, b) => sortKey(a.x.at) - sortKey(b.x.at) || a.i - b.i).map((y) => y.x)
+const sorted = (xs: Dated[]) => xs.map((x, i) => ({ x, i })).sort((a, b) => compareMoments(a.x.at, b.x.at) || a.i - b.i).map((y) => y.x)
 export const initialSeries = (): SeriesState => { const d = dated(today(), initialState()); return { exams: [d], active: d.id } }
 export const activeIndex = (s: SeriesState) => Math.max(0, s.exams.findIndex((d) => d.id === s.active))
 export const activeExam = (s: SeriesState) => s.exams[activeIndex(s)]
 /** The exam a new date copies: the last one before it, else the first one. */
-export const copySource = (s: SeriesState, at: Moment): Dated => [...s.exams].reverse().find((d) => sortKey(d.at) <= sortKey(at)) ?? s.exams[0]
+export const copySource = (s: SeriesState, at: Moment): Dated => [...s.exams].reverse().find((d) => compareMoments(d.at, at) <= 0) ?? s.exams[0]
 
 export type DateProblem = 'same' | 'before' | null
 export const dateProblem = (s: SeriesState, at: Moment, own?: string): DateProblem =>
   s.exams.some((d) => d.id !== own && d.at === at) ? 'same' : s.onset && isBefore(at, s.onset.at) ? 'before' : null
-/** Before, at the coarser of the two precisions (15 dic is not before «diciembre»). */
-export const isBefore = (a: Moment, b: Moment) => { const n = Math.min(a.length, b.length); return a.slice(0, n) < b.slice(0, n) }
+export { isBefore }
+/** «enero» next to «1 ene»: both are allowed (they are different exams) and the coarser one goes first; the sheet says so. */
+export const mixesPrecision = (a: Moment, b: Moment) => a !== b && (a.startsWith(b) || b.startsWith(a))
 
 export function seriesReducer(s: SeriesState, a: Action | SeriesAction): SeriesState {
   switch (a.type) {

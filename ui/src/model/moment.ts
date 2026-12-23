@@ -49,4 +49,3 @@ export function sinceLabel(a: Moment, b: Moment, l: Locale): string {
   const x = elapsed(a, b)
   return x.n > 0 ? `+${x.n} ${UNITS[l][x.unit][x.n === 1 ? 0 : 1]}` : ''
 }
-export const sortKey = (m: Moment) => startOf(m)

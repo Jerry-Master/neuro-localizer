@@ -4,7 +4,7 @@ import { localizeSeries } from '../../algo/src/index.ts'
 import { SERIES_EXAMPLES } from '../src/app/examples'
 import { countAltered, countWorse, evolutionRows } from '../src/model/evolution-rows'
 import { addStep, longDate, shortDate, sinceLabel, STEPS } from '../src/model/moment'
-import { activeExam, activeIndex, dateProblem, evolutionOf, initialSeries, seriesReducer, toSeries, type SeriesState } from '../src/model/series'
+import { mixesPrecision, activeExam, activeIndex, dateProblem, evolutionOf, initialSeries, seriesReducer, toSeries, type SeriesState } from '../src/model/series'
 import { validateExam } from '../src/model/validate'
 import { leavesOf, FIELDS } from '../src/catalog/catalog'
 
@@ -49,6 +49,13 @@ describe('series state', () => {
     expect(seriesReducer(s, { type: 'addDate', at: '2026-04-15' })).toBe(s)
     const one = initialSeries(); expect(seriesReducer(one, { type: 'removeDate', id: one.active })).toBe(one)
     const gone = seriesReducer(s, { type: 'removeDate', id: s.active }); expect(gone.exams).toHaveLength(2); expect(activeExam(gone).at).toBe('2026-04-15')
+  })
+  it('the same date at two precisions: both allowed, the coarser first whatever the input order', () => {
+    for (const order of [['2026-01', '2026-01-01'], ['2026-01-01', '2026-01']]) {
+      let s = initialSeries(); s = seriesReducer(s, { type: 'moveDate', id: s.active, at: order[0] }); s = seriesReducer(s, { type: 'addDate', at: order[1] })
+      expect(s.exams.map((d) => d.at)).toEqual(['2026-01', '2026-01-01'])
+    }
+    expect([mixesPrecision('2026-01', '2026-01-01'), mixesPrecision('2026-01', '2026-01'), mixesPrecision('2026-01-05', '2026-02')]).toEqual([true, false, false])
   })
   it('new exam and a single example leave no other dates behind', () => {
     expect(seriesReducer(load('left_frontal_progressive'), { type: 'reset' }).exams).toHaveLength(1)
