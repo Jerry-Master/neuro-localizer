@@ -26,12 +26,14 @@ import { viewerPayload } from './result/highlight'
 import { present } from './result/present'
 import { ReviewBody, ReviewFooter, reviewCounts } from './components/Review'
 import { SearchBox, BuilderBody, SyndromeBody } from './components/Search'
+import type { AskWhere } from './catalog/ask-where'
 import type { Builder } from './catalog/builders'
+import type { Pending } from './model/types'
 import type { Hit } from './model/search'
 import { proposePreset, type PresetSide } from './model/presets'
 import type { Preset } from './catalog/types'
 import { SectionView } from './components/Section'
-import { MiniMap, SectionGrid } from './components/SectionGrid'
+import { MiniMap, SectionGrid, SectionSteps } from './components/SectionGrid'
 import { Sheet } from './components/Sheet'
 import { ConfirmDialog } from './components/ConfirmDialog'
 import { ViewerPanel } from './components/Viewer'
@@ -70,6 +72,8 @@ export function App() {
   const [toastMsg, setToastMsg] = useState<string | null>(null)
   const [menu, setMenu] = useState(false)
   const [syn, setSyn] = useState<Preset | null>(null)
+  /** the dictated question the open sheet answers */
+  const [answering, setAnswering] = useState<string | null>(null)
   const [builder, setBuilder] = useState<Builder | null>(null)
   const [synSide, setSynSide] = useState<PresetSide | undefined>(undefined)
   const [mobileResult, setMobileResult] = useState(false)
@@ -187,6 +191,7 @@ export function App() {
     <header className="nl-header">
       {(desktop ? resView : mobileResult)
         ? <button type="button" className="nl-btn nl-btn-tertiary" onClick={() => { setMobileResult(false); setResView(false) }}><ChevronLeft size={20} aria-hidden="true" />{t('common.action.edit')}</button>
+        : inEvo ? <button type="button" className="nl-btn nl-btn-tertiary" data-evo="to-form" onClick={() => { setEvoView(false); window.scrollTo(0, 0) }}><ChevronLeft size={20} aria-hidden="true" />{t('common.action.edit')}</button>
         : <div className="nl-brand"><Logo /><span className="nl-brand-sub">{t('app.subtitle')}</span></div>}
       <div className="nl-header-actions">
         {desktop && !inEvo && <>
@@ -232,10 +237,15 @@ export function App() {
   }
   const onPick = (h: Hit) => {
     if (h.kind === 'syndrome') { setSyn(h.preset); setSynSide(h.side); setPanel('syndrome'); return }
-    if (h.kind === 'builder') { setBuilder(h.builder); setSynSide(h.side); setPanel('builder'); return }
+    if (h.kind === 'builder') { setAnswering(null); setBuilder(h.builder); setSynSide(h.side); setPanel('builder'); return }
     if (h.kind === 'item') goTo(h.section.id, h.field.ptr, h.group.id, !!h.group.more || !!h.field.more, h.side)
     else if (h.kind === 'group') goTo(h.section.id, undefined, h.group.id, !!h.group.more)
     else goTo(h.section.id)
+  }
+  /** A dictated question without answers: ask it in the sheet, or go to its section (it stays pending until answered or discarded). */
+  const answerWhere = (w: AskWhere, p: Pending) => {
+    if (w.kind === 'section') { setPanel(null); goTo(w.id, undefined, undefined, false, undefined, 'start'); return }
+    setBuilder(w.builder); setSynSide(w.side); setAnswering(p.id); setPanel('builder')
   }
   const applySyndrome = (p: Preset, side: PresetSide) => {
     dispatch(proposePreset(p, side, l))
@@ -257,6 +267,7 @@ export function App() {
         <div className="nl-sections">
           <MiniMap current={open} onOpen={setOpen} />
           {SECTIONS.filter((s) => s.id === open).map((s) => <SectionView key={s.id} sec={s} open onToggle={() => setOpen('')} />)}
+          <SectionSteps current={open} onOpen={(id) => goTo(id, undefined, undefined, false, undefined, 'start')} />
         </div>
       )}
     </div>
@@ -302,7 +313,7 @@ export function App() {
 
   const reviewSheet = panel === 'review' && (
     <Sheet title={t('review.title')} subtitle={reviewSubtitle} onClose={() => setPanel(null)} tall variant={desktop ? 'dialog' : 'sheet'} footer={<ReviewFooter onKeep={() => setPanel(null)} />}>
-      <ReviewBody />
+      <ReviewBody onWhere={answerWhere} />
     </Sheet>
   )
 
@@ -324,7 +335,7 @@ export function App() {
               {panel === 'review' ? (
                 <div className="nl-sidepanel">
                   <div className="nl-sidepanel-head"><h2>{t('review.title')}</h2><p className="nl-muted">{reviewSubtitle}</p></div>
-                  <div className="nl-sidepanel-body"><ReviewBody /></div>
+                  <div className="nl-sidepanel-body"><ReviewBody onWhere={answerWhere} /></div>
                   <div className="nl-sidepanel-foot"><ReviewFooter onKeep={() => setPanel(null)} /></div>
                 </div>
               ) : (
@@ -394,7 +405,7 @@ export function App() {
         )}
         {panel === 'builder' && builder && (
           <Sheet title={builder.label[l]} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
-            <BuilderBody key={`${builder.id}:${synSide ?? ''}`} builder={builder} initialSide={synSide} onApply={(patches) => { dispatch({ type: 'propose', patches, raw: builder.label[l] }); setBuilder(null); setPanel('review') }} />
+            <BuilderBody key={`${builder.id}:${synSide ?? ''}:${answering ?? ''}`} builder={builder} initialSide={synSide} onApply={(patches) => { dispatch({ type: 'propose', patches, raw: builder.label[l] }); if (answering) dispatch({ type: 'dismiss', id: answering }); setAnswering(null); setBuilder(null); setPanel('review') }} />
           </Sheet>
         )}
         {panel === 'final' && (

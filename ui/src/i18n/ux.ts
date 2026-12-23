@@ -6,6 +6,8 @@ type Entry = { es: string; en: string }
 const e = (es: string, en: string): Entry => ({ es, en })
 
 export const UX = {
+  'review.complete': e('Completar', 'Complete'), 'review.goTo': e('Ir a {s}', 'Go to {s}'),
+  'nav.sections': e('Apartado anterior y siguiente', 'Previous and next section'), 'tile.default': e('Sin confirmar', 'Not confirmed'),
   'sec.normal': e('Normal', 'Normal'),
   'result.lowConfidence': e('Resultado con baja confianza: faltan datos o hay hallazgos poco específicos.', 'Low-confidence result: data are missing or the findings are not very specific.'),
   'result.zero': e('No has marcado hallazgos alterados: no hay datos para localizar una lesión.', 'You have not marked any abnormal findings: there are no data to localize a lesion.'),

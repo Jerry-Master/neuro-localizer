@@ -1,7 +1,8 @@
-import { Check } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, CircleDashed } from 'lucide-react'
 import { useMemo } from 'react'
 import { SECTIONS } from '../catalog/catalog'
 import { useApp } from '../app/ctx'
+import { ux } from '../i18n/ux'
 import { sectionSummary } from '../model/defaults'
 import { shortcutPatches } from '../model/store'
 import { sectionStats } from './Section'
@@ -15,11 +16,11 @@ export function SectionGrid({ onOpen }: { onOpen: (id: string) => void }) {
     const alts = sum.phrases
     const fresh = shortcutPatches(sec.id, openMore, sec.id === 'motor').filter((p) => !state.entries[p.ptr])
     const a = Math.min(alts.length, st.total)
-    return { sec, n: i + 1, st, alts, a, fresh, total: Math.max(st.total, st.done, 1) }
+    return { sec, sum, n: i + 1, st, alts, a, fresh, total: Math.max(st.total, st.done, 1) }
   }), [state.entries, openMore, l])
   return (
     <div className="nl-grid3" role="list">
-      {tiles.map(({ sec, n, st, alts, a, fresh, total }) => (
+      {tiles.map(({ sec, sum, n, st, alts, a, fresh, total }) => (
         <div key={sec.id} role="listitem" className="nl-tile-wrap" style={{ display: 'flex' }}>
           <div className="nl-tile" role="button" tabIndex={0} data-section-tile={sec.id} onClick={() => onOpen(sec.id)}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(sec.id) } }}>
@@ -35,6 +36,7 @@ export function SectionGrid({ onOpen }: { onOpen: (id: string) => void }) {
             <div className="nl-tile-foot">
               {fresh.length > 0
                 ? <button type="button" className="nl-btn" onClick={(e) => { e.stopPropagation(); dispatch({ type: 'shortcut', patches: fresh }) }}><Check size={16} aria-hidden="true" />{l === 'es' ? 'Resto normal' : 'Rest normal'}</button>
+                : sum.status === 'normal' && !sum.confirmed && sum.byDefault > 0 ? <span className="nl-tile-default"><CircleDashed size={16} aria-hidden="true" />{ux('tile.default', l)}</span>
                 : st.done > 0 ? <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Check size={18} aria-hidden="true" />{l === 'es' ? 'Completo' : 'Complete'}</span> : null}
             </div>
           </div>
@@ -52,6 +54,18 @@ export function MiniMap({ current, onOpen }: { current: string; onOpen: (id: str
         const has = sectionSummary(s, state.entries, l).status === 'abnormal'
         return <button key={s.id} type="button" title={s.title[l]} aria-current={s.id === current} className={has ? 'has-alt' : ''} onClick={() => onOpen(s.id)}>{i + 1}</button>
       })}
+    </nav>
+  )
+}
+
+/** Foot of an open section: the neighbours by name, so nobody has to go back up to the numbers (UI-F-10). */
+export function SectionSteps({ current, onOpen }: { current: string; onOpen: (id: string) => void }) {
+  const { l } = useApp()
+  const i = SECTIONS.findIndex((s) => s.id === current), prev = SECTIONS[i - 1], next = SECTIONS[i + 1]
+  return (
+    <nav className="nl-steps" aria-label={ux('nav.sections', l)}>
+      {prev ? <button type="button" data-step="prev" onClick={() => onOpen(prev.id)}><ChevronLeft size={20} aria-hidden="true" /><span>{prev.title[l]}</span></button> : <span />}
+      {next && <button type="button" data-step="next" onClick={() => onOpen(next.id)}><span>{next.title[l]}</span><ChevronRight size={20} aria-hidden="true" /></button>}
     </nav>
   )
 }

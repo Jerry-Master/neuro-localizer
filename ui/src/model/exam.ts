@@ -1,4 +1,5 @@
 // Form state ⇄ exam JSON (schema 0.2.0). The form is the only source of what is sent.
+import { isDenial } from '../catalog/ask-where'
 import { allLeaves, COMPOUNDS, lookupLeaf, SCHEMA_VERSION, UI_VERSION } from '../catalog/catalog'
 import type { Locale, Txt } from '../catalog/types'
 import { t } from '../catalog/values'
@@ -116,6 +117,8 @@ export function softWarnings(state: ExamState): Txt[] {
   const out: Txt[] = []
   const pending = pendingWarning(state)
   if (pending) out.push(pending)
+  const open = state.pending.filter((p) => !p.options.length && !isDenial(p)).length
+  if (open) out.push(open === 1 ? t('1 dato dictado sin completar: se localizará sin él', '1 dictated item left incomplete: it will be left out of localization') : t(`${open} datos dictados sin completar: se localizará sin ellos`, `${open} dictated items left incomplete: they will be left out of localization`))
   const unconf = Object.values(state.entries).filter((e) => !e.ok).length
   if (unconf) out.push(unconf === 1 ? t('1 hallazgo sin confirmar se enviará tal cual', '1 unconfirmed finding will be sent as is') : t(`${unconf} hallazgos sin confirmar se enviarán tal cual`, `${unconf} unconfirmed findings will be sent as is`))
   const v = (p: string) => state.entries[p]?.v

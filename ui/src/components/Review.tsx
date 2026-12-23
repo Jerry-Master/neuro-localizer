@@ -1,7 +1,9 @@
 import { Check, ChevronDown, TriangleAlert, Undo2, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { askWhere, type AskWhere } from '../catalog/ask-where'
 import { allLeaves, lookupLeaf, SECTIONS } from '../catalog/catalog'
 import { useApp, useT } from '../app/ctx'
+import { ux } from '../i18n/ux'
 import { leafLabel, tx } from '../model/format'
 import { describePatch } from '../model/store'
 import type { Entry, Pending } from '../model/types'
@@ -28,7 +30,7 @@ function Original({ raw }: { raw?: string }) {
 export const isSingleProposal = (p: Pending) => p.options.length === 1 && p.options[0].patch.length > 0
 
 /** "Revisar y confirmar": nothing reaches the engine until the doctor confirms it here or in the form. */
-export function ReviewBody() {
+export function ReviewBody({ onWhere }: { /** open the place where a question without answers can be answered */ onWhere: (where: AskWhere, p: Pending) => void }) {
   const { state, dispatch, l, toast } = useApp()
   const { t, tn } = useT()
   const [undo, setUndo] = useState<{ ptr: string; entry: Entry } | null>(null)
@@ -49,7 +51,7 @@ export function ReviewBody() {
       {state.pending.length > 0 && (
         <div className="nl-review-group">
           <h3 className="nl-group-title">{t('review.questions')}</h3>
-          {state.pending.map((p) => (
+          {state.pending.map((p) => { const where = askWhere(p); return (
             <div key={p.id} className="nl-rrow nl-row-review">
               <div className="nl-rrow-head">
                 <span className="nl-badge nl-st-mild"><TriangleAlert size={16} aria-hidden="true" />{t('finding.state.review')}</span>
@@ -68,6 +70,7 @@ export function ReviewBody() {
                 </>
               ) : (
                 <div className="nl-chips">
+                  {where && <button type="button" className="nl-btn nl-btn-primary sm" data-where={where.kind === 'section' ? where.id : where.builder.id} onClick={() => onWhere(where, p)}>{where.kind === 'builder' ? ux('review.complete', l) : ux('review.goTo', l, { s: SECTIONS.find((s) => s.id === where.id)?.title[l] ?? '' })}</button>}
                   {p.options.map((o, i) => (
                     <button key={i} type="button" className="nl-chip" onClick={() => { dispatch({ type: 'resolve', id: p.id, option: i }); toast(t('review.confirmedToast')) }}>
                       {o.label ? tx(o.label, l) : o.patch.map((x) => describePatch(x, l)).join(' · ')}
@@ -76,10 +79,10 @@ export function ReviewBody() {
                   <button type="button" className="nl-btn nl-btn-tertiary nl-danger" onClick={() => dispatch({ type: 'dismiss', id: p.id })}><X size={16} aria-hidden="true" />{t('common.action.discard')}</button>
                 </div>
               )}
-              {p.options.length === 0 && <p className="nl-hint">{t('review.chooseValue')}</p>}
+              {p.options.length === 0 && !where && <p className="nl-hint">{t('review.chooseValue')}</p>}
               <Original raw={p.raw} />
             </div>
-          ))}
+          ) })}
         </div>
       )}
       {bySection.map(({ s, rows }) => (
@@ -147,7 +150,7 @@ export function ReviewFooter({ onKeep }: { onKeep: () => void }) {
           toast(n ? tn('review.added', n) : t('review.allConfirmedToast'))
           onKeep()
         }}>
-        <Check size={18} aria-hidden="true" />{unconf > 0 ? tn('review.added', unconf) : t('common.action.confirmAll')}
+        <Check size={18} aria-hidden="true" />{unconf > 0 ? tn('review.confirmN', unconf) : t('common.action.confirmAll')}
       </button>
       <button type="button" className="nl-btn nl-btn-secondary" onClick={onKeep}>{t('review.keep')}</button>
     </div>
