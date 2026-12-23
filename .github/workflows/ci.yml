@@ -6,8 +6,9 @@ name: CI (tests + e2e, no deploy)
 #   algo-tests (matrix) → engine tests (algo) in 3 balanced shards: families | battery | rest (atlas-coverage + others);
 #                         .github/scripts/algo-test-shards.sh fails if a test file is in no shard or in more than one
 #   ui-checks → vitest, typecheck (app + e2e); no browsers
-#   e2e-device (matrix) → one runner per Playwright project (iPhone 15 WebKit, Pixel 7, Desktop Chrome), inside the
-#                         official Playwright image (browsers preinstalled)
+#   e2e-device (matrix) → one runner per Playwright project (iPhone 15 WebKit, Pixel 7) and two for Desktop Chrome
+#                         (--shard; alone it took 05:31, the limit per runner is 5 min), inside the official Playwright
+#                         image (browsers preinstalled)
 #   gate (named "e2e", the required check) → red if any job above failed or was cancelled
 # Only pull_request: a branch push with an open PR used to run it twice.
 on:
@@ -107,7 +108,7 @@ jobs:
           npm run typecheck:e2e
 
   e2e-device:
-    name: e2e (${{ matrix.project }})
+    name: e2e (${{ matrix.project }}${{ matrix.shard && format(' {0}', matrix.shard) || '' }})
     needs: changes
     if: needs.changes.outputs.app == 'true'
     runs-on: ubuntu-latest
@@ -121,7 +122,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [webkit-iphone15, chromium-pixel7, desktop-chrome]
+        include:
+          - { project: webkit-iphone15 }
+          - { project: chromium-pixel7 }
+          - { project: desktop-chrome, shard: 1/2, part: -1 }
+          - { project: desktop-chrome, shard: 2/2, part: -2 }
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -141,12 +146,12 @@ jobs:
         working-directory: ui
         env:
           CI: "1"
-        run: npm run e2e -- --project=${{ matrix.project }}
+        run: npm run e2e -- --project=${{ matrix.project }} ${{ matrix.shard && format('--shard={0}', matrix.shard) || '' }}
       - name: Upload E2E report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: e2e-report-${{ matrix.project }}
+          name: e2e-report-${{ matrix.project }}${{ matrix.part }}   # no "/" in artifact names
           path: |
             ui/e2e/build/report
             ui/e2e/build/test-results
