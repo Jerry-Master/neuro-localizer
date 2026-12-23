@@ -1,0 +1,29 @@
+{
+  "id": "stroke_acute_flaccid_right",
+  "claim": "Ictus agudo flácido: afasia, parálisis facial central y hemiplejia proporcionada derechas con hipotonía, reflejos 1+ y plantar mudo → corteza perisilviana izquierda (ACM), con la región estriatocapsular como alternativa y aviso de reevaluar.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1 (tronco de la ACM izquierda)",
+      "type": "textbook",
+      "page": "398",
+      "quote": "Left MCA stem: Combination of the above, with right hemiplegia, right hemianesthesia, right homonymous hemianopia, and global aphasia.",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1 (territorio profundo de la ACM izquierda)",
+      "type": "textbook",
+      "page": "398",
+      "quote": "Larger infarcts may produce \"cortical\" deficits, such as aphasia, as well.",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.1 (signos de primera y segunda motoneurona)",
+      "type": "textbook",
+      "page": "239",
+      "quote": "Note that with acute upper motor neuron lesions, flaccid paralysis with decreased tone and decreased reflexes may initially occur and gradually, over hours or even months, develop into spastic paresis.",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "ALG-F-09 d, dorado pedido en el backlog. Hemiplejia proporcionada con afasia: tronco de la ACM o infarto profundo grande; el motor da las dos (LOC-CTX-001 y LOC-SUB-002). El reparto de confianza es criterio de revisión."
+}

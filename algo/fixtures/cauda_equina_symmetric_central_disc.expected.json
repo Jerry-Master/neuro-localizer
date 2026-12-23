@@ -1,6 +1,6 @@
 {
-  "schema_version": "0.4.3",
-  "registry_version": "0.4.3-draft",
+  "schema_version": "0.5.0",
+  "registry_version": "0.4.4-draft",
   "exam_id": "ex-cauda-equina-symmetric-central-disc",
   "engine": {
     "version": "<engine>",
@@ -593,7 +593,7 @@
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.4.3-draft",
+    "registry_version": "0.4.4-draft",
     "case_id": "ex-cauda-equina-symmetric-central-disc",
     "regions": [
       {
@@ -677,6 +677,35 @@
   },
   "suggested_exams": [],
   "warnings": [
+    {
+      "code": "TIME_DEPENDENT",
+      "text": "La flacidez o la falta de reflejos puede ser solo la fase aguda: esta localización depende del momento de la exploración. Conviene reevaluar en 1–2 semanas.",
+      "pointers": [
+        "/motor/tone/lower_limb/L",
+        "/reflexes/deep_tendon/achilles/L",
+        "/motor/tone/lower_limb/R",
+        "/reflexes/deep_tendon/achilles/R"
+      ],
+      "time": {
+        "reading": "lower_motor_neuron",
+        "would_change": "Si aparecen espasticidad, reflejos vivos o Babinski, la lesión es medular y no de la cola de caballo.",
+        "reexamine": [
+          "/motor/tone/lower_limb/L",
+          "/reflexes/deep_tendon/patellar/L",
+          "/reflexes/deep_tendon/achilles/L",
+          "/reflexes/plantar/L",
+          "/motor/tone/lower_limb/R",
+          "/reflexes/deep_tendon/patellar/R",
+          "/reflexes/deep_tendon/achilles/R",
+          "/reflexes/plantar/R",
+          "/sphincters/anal_tone"
+        ],
+        "reassess_days": [
+          7,
+          14
+        ]
+      }
+    },
     {
       "code": "CONUS_CAUDA_IMAGING",
       "text": "Silla de montar o alteración esfinteriana: la exploración no separa con fiabilidad cono, epicono y cola de caballo; requiere imagen urgente de la columna lumbar y el cono.",

@@ -1,0 +1,29 @@
+{
+  "id": "cord_shock_to_spastic",
+  "claim": "Traumatismo medular T6: a las 6 h paraplejia flácida arrefléxica y a los 14 días espástica con Babinski → la misma localización, médula a nivel T7 o por encima.",
+  "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.2 (shock medular)",
+      "type": "textbook",
+      "page": "286",
+      "quote": "In acute, severe lesions such as trauma, there is often initially a phase of spinal shock characterized by flaccid paralysis below the lesion, loss of tendon reflexes",
+      "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.2 (shock medular)",
+      "type": "textbook",
+      "page": "286",
+      "quote": "Over the course of weeks to months, spasticity and upper motor neuron signs usually develop.",
+      "url": null
+    },
+    {
+      "ref": "Ditunno JF et al., Spinal shock revisited: a four-phase model. Spinal Cord 2004;42:383–395",
+      "type": "review",
+      "quote": "Phase 3, (1–4 weeks) … initial hyper-reflexia",
+      "url": "https://doi.org/10.1038/sj.sc.3101603",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Serie de dos exploraciones (algo/fixtures/series)."
+}

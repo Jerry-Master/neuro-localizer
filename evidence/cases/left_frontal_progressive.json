@@ -1,0 +1,7 @@
+{
+  "id": "left_frontal_progressive",
+  "claim": "Debilidad del brazo derecho que progresa en 6 meses, con hiperreflexia y después Babinski y afasia de Broca → corteza frontal perisilviana izquierda.",
+  "sources": [],
+  "verdict": "needs-source",
+  "notes": "Serie de tres exploraciones tomada de la propuesta de diseño. La localización final la cita evidence/rules/LOC-CTX-001.json; falta una fuente para la progresión."
+}

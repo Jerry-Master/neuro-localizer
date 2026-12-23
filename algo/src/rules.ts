@@ -126,7 +126,8 @@ export const VF_NOT_RETROCHIASMATIC: { when: Cond; kind: "incompatible" } = { wh
   "bitemporal_hemianopia", "binasal_hemianopia", "monocular_loss", "central_scotoma", "altitudinal_superior", "altitudinal_inferior", "constricted"] } }] }), kind: "incompatible" };
 export const LOCALIZE: LocRule[] = [
   { id: "LOC-CTX-001", stage: "localize", forEach: "side", validation: "corrected_pending_recheck", review: `${MB} LOC-CTX-001`,
-    when: { all: [sign("SIGN.APHASIA", "any"), { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.UMN_PATTERN")] }] },
+    // PR #33 review 4: an acute hemiplegia can be proportional and still flaccid (no UMN sign yet): left MCA stem, Blumenfeld 3e Table 10.1 p. 398.
+    when: { all: [sign("SIGN.APHASIA", "any"), { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.UMN_PATTERN"), sign("SIGN.HEMIPARESIS_EQUAL")] }] },
     text: { es: "Afasia + hemiparesia {S_f}: corteza/sustancia blanca perisilviana del hemisferio dominante contralateral ({s}).", en: "Aphasia + {S} hemiparesis: perisylvian cortex/white matter of the contralateral dominant hemisphere ({s})." },
     hyp: { level: "cortex", lesionSide: "dominant", prior: 0, lesion_pattern: "focal",
       structure: { atlas_id: "ctx.{s}.lobe_frontal", es: "Corteza frontal perisilviana {s_f} (opérculo/Broca, precentral, campo ocular frontal)", en: "{s} frontal perisylvian cortex (operculum/Broca, precentral, frontal eye field)" },
@@ -226,7 +227,7 @@ export const LOCALIZE: LocRule[] = [
       structure: { atlas_id: "wm.{s}.internal_capsule_posterior_limb", es: "Tracto corticoespinal {s} (cara respetada: considerar también bulbo caudal/médula cervical alta)", en: "{s} corticospinal tract (face spared: also consider caudal medulla/high cervical cord)" } } }] },
 
   { id: "LOC-SUB-002", stage: "localize", forEach: "side", validation: "pending", review: "medical-review.md §01-v0.2.0 A LOC-CTX-001(1)",
-    when: { all: [sign("SIGN.APHASIA", "any"), { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.HEMIPARESIS_EQUAL"), sign("SIGN.UMN_PATTERN")] }] },
+    when: { all: [sign("SIGN.APHASIA", "any"), { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.UMN_PATTERN"), sign("SIGN.HEMIPARESIS_EQUAL")] }] },
     text: { es: "Afasia + hemiparesia {S_f} sin signos corticales obligados: alternativa subcortical estriatocapsular del hemisferio dominante ({s}); la afasia suele indicar además afectación o hipoperfusión de la corteza perisilviana.", en: "Aphasia + {S} hemiparesis without obligatory cortical signs: dominant-hemisphere striatocapsular (subcortical) alternative ({s}); the aphasia usually also implies perisylvian cortical involvement or hypoperfusion." },
     hyp: { level: "subcortical", lesionSide: "dominant", prior: -1, lesion_pattern: "focal",
       structure: { atlas_id: "sub.{s}.putamen", es: "Región estriatocapsular {s_f} (putamen, caudado, cápsula interna; hemisferio dominante)", en: "{s} striatocapsular region (putamen, caudate, internal capsule; dominant hemisphere)" },

@@ -1,0 +1,818 @@
+{
+  "schema_version": "0.5.0",
+  "registry_version": "0.4.4-draft",
+  "exam_id": "ex-prog-3",
+  "engine": {
+    "version": "<engine>",
+    "ruleset_version": "<ruleset>"
+  },
+  "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Corteza frontal perisilviana izquierda"
+  },
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.UMN_PATTERN",
+      "body_side": "R",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/brachioradialis/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R"
+      ],
+      "rule_id": "DRV-UMN-001"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.HEMIPARESIS_ARM_GT_LEG",
+      "body_side": "R",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R"
+      ],
+      "rule_id": "DRV-MOT-002"
+    },
+    {
+      "id": "D3",
+      "code": "SIGN.MONOPARESIS_ARM",
+      "body_side": "R",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R"
+      ],
+      "rule_id": "DRV-MOT-006"
+    },
+    {
+      "id": "D4",
+      "code": "SIGN.APHASIA",
+      "supporting_findings": [
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/repetition"
+      ],
+      "rule_id": "DRV-CTX-001"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "cortex",
+      "side": "L",
+      "structure": {
+        "atlas_id": "ctx.l.lobe_frontal",
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)",
+        "short_label": "Corteza frontal perisilviana izquierda"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.DOMINANT_FRONTAL_PERISYLVIAN",
+        "label": "Síndrome frontal perisilviano dominante"
+      },
+      "vascular_territory": {
+        "atlas_id": "terr.mca.l.superior_division",
+        "label": "ACM izquierda, división superior — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 17,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 17,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.79,
+      "explains": [
+        "/mental_status/language/fluency",
+        "/mental_status/language/repetition",
+        "/mental_status/language/naming",
+        "/mental_status/language/aphasia_type",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/maintenance/arm/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/brachioradialis/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/plantar/R"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S5",
+        "S3",
+        "S6",
+        "S8"
+      ],
+      "rule_ids": [
+        "LOC-CTX-001",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "subcortical",
+      "side": "L",
+      "structure": {
+        "atlas_id": "sub.l.putamen",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)",
+        "short_label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna"
+      },
+      "compatibility": "also",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.DOMINANT_STRIATOCAPSULAR",
+        "label": "Afasia subcortical estriatocapsular"
+      },
+      "vascular_territory": {
+        "atlas_id": "terr.mca.l.lenticulostriate",
+        "label": "Perforantes lenticuloestriadas (lado izquierdo) — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 17,
+      "prior": -1,
+      "score_breakdown": {
+        "explained": 17,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.21,
+      "explains": [
+        "/mental_status/language/fluency",
+        "/mental_status/language/repetition",
+        "/mental_status/language/naming",
+        "/mental_status/language/aphasia_type",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/maintenance/arm/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/brachioradialis/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/plantar/R"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S5",
+        "S3",
+        "S7",
+        "S8"
+      ],
+      "rule_ids": [
+        "LOC-SUB-002",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 17,
+        "n_head": 0,
+        "n_L": 0,
+        "n_R": 13,
+        "n_global": 4
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/mental_status/language/fluency",
+        "/mental_status/language/repetition",
+        "/mental_status/language/naming",
+        "/mental_status/language/aphasia_type",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/maintenance/arm/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/brachioradialis/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/plantar/R"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.umn.001",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "n_strong": 1,
+        "n_support": 1
+      },
+      "text": "Debilidad del lado derecho con signos de primera motoneurona: compatible con afectación de la vía corticoespinal.",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/brachioradialis/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R"
+      ],
+      "rule_ids": [
+        "DRV-UMN-001"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.mot.002",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "face": false,
+        "arm_mean": 3,
+        "leg_mean": 5
+      },
+      "text": "Hemiparesia derecha de predominio braquial: el brazo está más afectado que la pierna (fuerza distal media: brazo 3, pierna 5); cara inferior afectada: no.",
+      "supporting_findings": [
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R"
+      ],
+      "rule_ids": [
+        "DRV-MOT-002"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "derive",
+      "template_id": "drv.mot.006",
+      "params": {
+        "side": "R",
+        "opposite_side": "L"
+      },
+      "text": "Monoparesia braquial derecha: debilidad de un brazo sin debilidad en el otro brazo ni en las piernas (descriptivo; los miembros no explorados no cuentan).",
+      "supporting_findings": [
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R"
+      ],
+      "rule_ids": [
+        "DRV-MOT-006"
+      ],
+      "derived_sign_ids": [
+        "D3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "derive",
+      "template_id": "drv.ctx.001",
+      "params": {
+        "type": "broca"
+      },
+      "text": "Afasia de Broca: hemisferio dominante para el lenguaje (cortical o perisilviano/subcortical).",
+      "supporting_findings": [
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/repetition"
+      ],
+      "rule_ids": [
+        "DRV-CTX-001"
+      ],
+      "derived_sign_ids": [
+        "D4"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "localize",
+      "template_id": "loc.ctx.001",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "type": "broca",
+        "face": false,
+        "arm_mean": 3,
+        "leg_mean": 5,
+        "lesion_side": "L"
+      },
+      "text": "Afasia + hemiparesia derecha: corteza/sustancia blanca perisilviana del hemisferio dominante contralateral (izquierdo).",
+      "supporting_findings": [
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/repetition",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R"
+      ],
+      "rule_ids": [
+        "LOC-CTX-001"
+      ],
+      "supporting_steps": [
+        "S5",
+        "S3"
+      ]
+    },
+    {
+      "id": "S7",
+      "stage": "localize",
+      "template_id": "loc.sub.002",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "type": "broca",
+        "face": false,
+        "arm_mean": 3,
+        "leg_mean": 5,
+        "lesion_side": "L"
+      },
+      "text": "Afasia + hemiparesia derecha sin signos corticales obligados: alternativa subcortical estriatocapsular del hemisferio dominante (izquierdo); la afasia suele indicar además afectación o hipoperfusión de la corteza perisilviana.",
+      "supporting_findings": [
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/repetition",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R"
+      ],
+      "rule_ids": [
+        "LOC-SUB-002"
+      ],
+      "supporting_steps": [
+        "S5",
+        "S3"
+      ]
+    },
+    {
+      "id": "S8",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-CTX-001:17:0:0.79,LOC-SUB-002:17:-1:0.21"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S6",
+        "S7"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.4-draft",
+    "case_id": "ex-prog-3",
+    "regions": [
+      {
+        "atlas_id": "ctx.l.precentral",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.79,
+        "hypothesis": "h1",
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)"
+      },
+      {
+        "atlas_id": "ctx.l.parsopercularis",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.79,
+        "hypothesis": "h1",
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)"
+      },
+      {
+        "atlas_id": "ctx.l.parstriangularis",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.79,
+        "hypothesis": "h1",
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)"
+      },
+      {
+        "atlas_id": "ctx.l.caudalmiddlefrontal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.79,
+        "hypothesis": "h1",
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)"
+      },
+      {
+        "atlas_id": "terr.mca.l.superior_division",
+        "role": "territory",
+        "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "wm.l.corona_radiata",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 1
+      },
+      {
+        "atlas_id": "wm.l.internal_capsule_posterior_limb",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 2
+      },
+      {
+        "atlas_id": "bs.midbrain.l.corticospinal_tract",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 3
+      },
+      {
+        "atlas_id": "bs.pons.l.corticospinal_tract",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 4
+      },
+      {
+        "atlas_id": "bs.medulla.l.corticospinal_tract",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 5
+      },
+      {
+        "atlas_id": "bs.medulla.m.pyramidal_decussation",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 6
+      },
+      {
+        "atlas_id": "sub.l.putamen",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.21,
+        "hypothesis": "h2",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+      },
+      {
+        "atlas_id": "sub.l.caudate",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.21,
+        "hypothesis": "h2",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+      },
+      {
+        "atlas_id": "wm.l.internal_capsule_anterior_limb",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.21,
+        "hypothesis": "h2",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+      },
+      {
+        "atlas_id": "wm.l.internal_capsule_posterior_limb",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.21,
+        "hypothesis": "h2",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
+      },
+      {
+        "atlas_id": "terr.mca.l.lenticulostriate",
+        "role": "territory",
+        "hypothesis": "h2"
+      }
+    ],
+    "spans": [
+      {
+        "atlas_id": "sc.r.lateral_corticospinal",
+        "from": "c1",
+        "to": "s5",
+        "role": "pathway",
+        "hypothesis": "h1"
+      }
+    ],
+    "camera_hint": {
+      "focus": "ctx.l.lobe_frontal",
+      "view": "lateral_l"
+    },
+    "layers_hint": [
+      "cortex",
+      "vessels"
+    ]
+  },
+  "suggested_exams": [
+    {
+      "pointer": "/sensory/cortical",
+      "reason": "Grafestesia/estereognosia: extensión parietal (división inferior)."
+    },
+    {
+      "pointer": "/cranial_nerves/II/visual_fields",
+      "reason": "Campo visual: hemianopsia indicaría extensión posterior."
+    }
+  ],
+  "warnings": [],
+  "unknown_mass": 0,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)",
+      "probability": 0.79
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.99
+      },
+      {
+        "scope": "system_side",
+        "code": "cns.L",
+        "label": "sistema nervioso central, lado izquierdo",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "cortex",
+        "label": "corteza cerebral",
+        "probability": 0.79
+      },
+      {
+        "scope": "side",
+        "code": "cortex.L",
+        "label": "corteza cerebral izquierda",
+        "probability": 0.79
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)",
+        "probability": 0.79
+      }
+    ]
+  },
+  "evolution": {
+    "course": "progressive",
+    "onset": "2025-12",
+    "days_since_onset": 179,
+    "dates": [
+      "2026-01",
+      "2026-04-15",
+      "2026-06-12"
+    ],
+    "text": "Déficit motor derecho que progresa durante 6 meses, con aparición de hiperreflexia, afasia y signo de Babinski. Compatible con una lesión que avanza: Corteza frontal perisilviana izquierda.",
+    "changes": [
+      {
+        "index": 1,
+        "pointer": "/motor/groups/shoulder_abduction/R",
+        "from": "5",
+        "to": "4",
+        "direction": "worse"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/groups/elbow_flexion/R",
+        "from": "5",
+        "to": "4",
+        "direction": "worse"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/groups/elbow_extension/R",
+        "from": "5",
+        "to": "4",
+        "direction": "worse"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/groups/wrist_extension/R",
+        "from": "5",
+        "to": "4",
+        "direction": "worse"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/groups/finger_flexion/R",
+        "from": "5",
+        "to": "4",
+        "direction": "worse"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/groups/finger_abduction/R",
+        "from": "5",
+        "to": "4",
+        "direction": "worse"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/maintenance/arm/R",
+        "from": "pronator_drift",
+        "to": "downward_drift",
+        "direction": "worse"
+      },
+      {
+        "index": 1,
+        "pointer": "/reflexes/deep_tendon/biceps/R",
+        "from": "2+",
+        "to": "3+",
+        "direction": "worse"
+      },
+      {
+        "index": 1,
+        "pointer": "/reflexes/deep_tendon/triceps/R",
+        "from": "2+",
+        "to": "3+",
+        "direction": "worse"
+      },
+      {
+        "index": 1,
+        "pointer": "/reflexes/deep_tendon/brachioradialis/R",
+        "from": "2+",
+        "to": "3+",
+        "direction": "worse"
+      },
+      {
+        "index": 1,
+        "pointer": "/reflexes/deep_tendon/patellar/R",
+        "from": "2+",
+        "to": "3+",
+        "direction": "worse"
+      },
+      {
+        "index": 1,
+        "pointer": "/reflexes/deep_tendon/achilles/R",
+        "from": "2+",
+        "to": "3+",
+        "direction": "worse"
+      },
+      {
+        "index": 2,
+        "pointer": "/mental_status/language/fluency",
+        "from": "fluent",
+        "to": "nonfluent",
+        "direction": "worse"
+      },
+      {
+        "index": 2,
+        "pointer": "/mental_status/language/repetition",
+        "from": "intact",
+        "to": "impaired",
+        "direction": "worse"
+      },
+      {
+        "index": 2,
+        "pointer": "/mental_status/language/naming",
+        "from": "intact",
+        "to": "impaired",
+        "direction": "worse"
+      },
+      {
+        "index": 2,
+        "pointer": "/mental_status/language/aphasia_type",
+        "from": "none",
+        "to": "broca",
+        "direction": "worse"
+      },
+      {
+        "index": 2,
+        "pointer": "/motor/groups/shoulder_abduction/R",
+        "from": "4",
+        "to": "3",
+        "direction": "worse"
+      },
+      {
+        "index": 2,
+        "pointer": "/motor/groups/elbow_flexion/R",
+        "from": "4",
+        "to": "3",
+        "direction": "worse"
+      },
+      {
+        "index": 2,
+        "pointer": "/motor/groups/elbow_extension/R",
+        "from": "4",
+        "to": "3",
+        "direction": "worse"
+      },
+      {
+        "index": 2,
+        "pointer": "/motor/groups/wrist_extension/R",
+        "from": "4",
+        "to": "3",
+        "direction": "worse"
+      },
+      {
+        "index": 2,
+        "pointer": "/motor/groups/finger_flexion/R",
+        "from": "4",
+        "to": "3",
+        "direction": "worse"
+      },
+      {
+        "index": 2,
+        "pointer": "/motor/groups/finger_abduction/R",
+        "from": "4",
+        "to": "3",
+        "direction": "worse"
+      },
+      {
+        "index": 2,
+        "pointer": "/reflexes/plantar/R",
+        "from": {
+          "response": "flexor"
+        },
+        "to": {
+          "response": "extensor"
+        },
+        "direction": "worse"
+      }
+    ],
+    "flags": [
+      {
+        "index": 2,
+        "code": "STRENGTH_LE_3",
+        "pointers": [
+          "/motor/groups/shoulder_abduction/R",
+          "/motor/groups/elbow_flexion/R",
+          "/motor/groups/elbow_extension/R",
+          "/motor/groups/wrist_extension/R",
+          "/motor/groups/finger_flexion/R",
+          "/motor/groups/finger_abduction/R"
+        ]
+      },
+      {
+        "index": 2,
+        "code": "NEW_BABINSKI",
+        "pointers": [
+          "/reflexes/plantar/R"
+        ]
+      },
+      {
+        "index": 2,
+        "code": "NEW_APHASIA",
+        "pointers": [
+          "/mental_status/language/fluency",
+          "/mental_status/language/repetition",
+          "/mental_status/language/naming",
+          "/mental_status/language/aphasia_type"
+        ]
+      }
+    ],
+    "carried": []
+  }
+}

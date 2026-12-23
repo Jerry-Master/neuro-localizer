@@ -1,0 +1,461 @@
+{
+  "onset": "2025-12",
+  "exams": [
+    {
+      "at": "2026-01",
+      "exam": {
+        "schema_version": "0.3.0",
+        "meta": {
+          "exam_id": "ex-prog-1",
+          "locale": "es",
+          "input_methods": [
+            "form"
+          ],
+          "confirmed_by_user": true,
+          "handedness": "right",
+          "provenance": {
+            "/mental_status": "form",
+            "/cranial_nerves": "form",
+            "/motor": "form",
+            "/reflexes": "form",
+            "/sensory": "form"
+          }
+        },
+        "mental_status": {
+          "consciousness": "alert",
+          "language": {
+            "fluency": "fluent",
+            "comprehension": "intact",
+            "repetition": "intact",
+            "naming": "intact",
+            "aphasia_type": "none"
+          }
+        },
+        "cranial_nerves": {
+          "VII": {
+            "forehead": {
+              "R": "normal",
+              "L": "normal"
+            },
+            "eye_closure": {
+              "R": "normal",
+              "L": "normal"
+            },
+            "lower_face": {
+              "R": "normal",
+              "L": "normal"
+            }
+          }
+        },
+        "motor": {
+          "groups": {
+            "shoulder_abduction": {
+              "R": "5",
+              "L": "5"
+            },
+            "elbow_flexion": {
+              "R": "5",
+              "L": "5"
+            },
+            "elbow_extension": {
+              "R": "5",
+              "L": "5"
+            },
+            "wrist_extension": {
+              "R": "5",
+              "L": "5"
+            },
+            "finger_flexion": {
+              "R": "5",
+              "L": "5"
+            },
+            "finger_abduction": {
+              "R": "5",
+              "L": "5"
+            },
+            "hip_flexion": {
+              "R": "5",
+              "L": "5"
+            },
+            "knee_extension": {
+              "R": "5",
+              "L": "5"
+            },
+            "knee_flexion": {
+              "R": "5",
+              "L": "5"
+            },
+            "ankle_dorsiflexion": {
+              "R": "5",
+              "L": "5"
+            },
+            "ankle_plantarflexion": {
+              "R": "5",
+              "L": "5"
+            }
+          },
+          "tone": {
+            "upper_limb": {
+              "R": "normal",
+              "L": "normal"
+            },
+            "lower_limb": {
+              "R": "normal",
+              "L": "normal"
+            }
+          },
+          "maintenance": {
+            "arm": {
+              "R": "pronator_drift",
+              "L": "none"
+            }
+          }
+        },
+        "reflexes": {
+          "deep_tendon": {
+            "biceps": {
+              "R": "2+",
+              "L": "2+"
+            },
+            "triceps": {
+              "R": "2+",
+              "L": "2+"
+            },
+            "brachioradialis": {
+              "R": "2+",
+              "L": "2+"
+            },
+            "patellar": {
+              "R": "2+",
+              "L": "2+"
+            },
+            "achilles": {
+              "R": "2+",
+              "L": "2+"
+            }
+          },
+          "plantar": {
+            "R": {
+              "response": "flexor"
+            },
+            "L": {
+              "response": "flexor"
+            }
+          }
+        },
+        "sensory": {
+          "overall": {
+            "pain_temp": "normal",
+            "light_touch": "normal",
+            "vibration": "normal",
+            "proprioception": "normal"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-04-15",
+      "exam": {
+        "schema_version": "0.3.0",
+        "meta": {
+          "exam_id": "ex-prog-2",
+          "locale": "es",
+          "input_methods": [
+            "form"
+          ],
+          "confirmed_by_user": true,
+          "handedness": "right",
+          "provenance": {
+            "/mental_status": "form",
+            "/cranial_nerves": "form",
+            "/motor": "form",
+            "/reflexes": "form",
+            "/sensory": "form"
+          }
+        },
+        "mental_status": {
+          "consciousness": "alert",
+          "language": {
+            "fluency": "fluent",
+            "comprehension": "intact",
+            "repetition": "intact",
+            "naming": "intact",
+            "aphasia_type": "none"
+          }
+        },
+        "cranial_nerves": {
+          "VII": {
+            "forehead": {
+              "R": "normal",
+              "L": "normal"
+            },
+            "eye_closure": {
+              "R": "normal",
+              "L": "normal"
+            },
+            "lower_face": {
+              "R": "normal",
+              "L": "normal"
+            }
+          }
+        },
+        "motor": {
+          "groups": {
+            "shoulder_abduction": {
+              "R": "4",
+              "L": "5"
+            },
+            "elbow_flexion": {
+              "R": "4",
+              "L": "5"
+            },
+            "elbow_extension": {
+              "R": "4",
+              "L": "5"
+            },
+            "wrist_extension": {
+              "R": "4",
+              "L": "5"
+            },
+            "finger_flexion": {
+              "R": "4",
+              "L": "5"
+            },
+            "finger_abduction": {
+              "R": "4",
+              "L": "5"
+            },
+            "hip_flexion": {
+              "R": "5",
+              "L": "5"
+            },
+            "knee_extension": {
+              "R": "5",
+              "L": "5"
+            },
+            "knee_flexion": {
+              "R": "5",
+              "L": "5"
+            },
+            "ankle_dorsiflexion": {
+              "R": "5",
+              "L": "5"
+            },
+            "ankle_plantarflexion": {
+              "R": "5",
+              "L": "5"
+            }
+          },
+          "tone": {
+            "upper_limb": {
+              "R": "normal",
+              "L": "normal"
+            },
+            "lower_limb": {
+              "R": "normal",
+              "L": "normal"
+            }
+          },
+          "maintenance": {
+            "arm": {
+              "R": "downward_drift",
+              "L": "none"
+            }
+          }
+        },
+        "reflexes": {
+          "deep_tendon": {
+            "biceps": {
+              "R": "3+",
+              "L": "2+"
+            },
+            "triceps": {
+              "R": "3+",
+              "L": "2+"
+            },
+            "brachioradialis": {
+              "R": "3+",
+              "L": "2+"
+            },
+            "patellar": {
+              "R": "3+",
+              "L": "2+"
+            },
+            "achilles": {
+              "R": "3+",
+              "L": "2+"
+            }
+          },
+          "plantar": {
+            "R": {
+              "response": "flexor"
+            },
+            "L": {
+              "response": "flexor"
+            }
+          }
+        },
+        "sensory": {
+          "overall": {
+            "pain_temp": "normal",
+            "light_touch": "normal",
+            "vibration": "normal",
+            "proprioception": "normal"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-06-12",
+      "exam": {
+        "schema_version": "0.3.0",
+        "meta": {
+          "exam_id": "ex-prog-3",
+          "locale": "es",
+          "input_methods": [
+            "form"
+          ],
+          "confirmed_by_user": true,
+          "handedness": "right",
+          "provenance": {
+            "/mental_status": "form",
+            "/cranial_nerves": "form",
+            "/motor": "form",
+            "/reflexes": "form",
+            "/sensory": "form"
+          }
+        },
+        "mental_status": {
+          "consciousness": "alert",
+          "language": {
+            "fluency": "nonfluent",
+            "comprehension": "intact",
+            "repetition": "impaired",
+            "naming": "impaired",
+            "aphasia_type": "broca"
+          }
+        },
+        "cranial_nerves": {
+          "VII": {
+            "forehead": {
+              "R": "normal",
+              "L": "normal"
+            },
+            "eye_closure": {
+              "R": "normal",
+              "L": "normal"
+            },
+            "lower_face": {
+              "R": "normal",
+              "L": "normal"
+            }
+          }
+        },
+        "motor": {
+          "groups": {
+            "shoulder_abduction": {
+              "R": "3",
+              "L": "5"
+            },
+            "elbow_flexion": {
+              "R": "3",
+              "L": "5"
+            },
+            "elbow_extension": {
+              "R": "3",
+              "L": "5"
+            },
+            "wrist_extension": {
+              "R": "3",
+              "L": "5"
+            },
+            "finger_flexion": {
+              "R": "3",
+              "L": "5"
+            },
+            "finger_abduction": {
+              "R": "3",
+              "L": "5"
+            },
+            "hip_flexion": {
+              "R": "5",
+              "L": "5"
+            },
+            "knee_extension": {
+              "R": "5",
+              "L": "5"
+            },
+            "knee_flexion": {
+              "R": "5",
+              "L": "5"
+            },
+            "ankle_dorsiflexion": {
+              "R": "5",
+              "L": "5"
+            },
+            "ankle_plantarflexion": {
+              "R": "5",
+              "L": "5"
+            }
+          },
+          "tone": {
+            "upper_limb": {
+              "R": "normal",
+              "L": "normal"
+            },
+            "lower_limb": {
+              "R": "normal",
+              "L": "normal"
+            }
+          },
+          "maintenance": {
+            "arm": {
+              "R": "downward_drift",
+              "L": "none"
+            }
+          }
+        },
+        "reflexes": {
+          "deep_tendon": {
+            "biceps": {
+              "R": "3+",
+              "L": "2+"
+            },
+            "triceps": {
+              "R": "3+",
+              "L": "2+"
+            },
+            "brachioradialis": {
+              "R": "3+",
+              "L": "2+"
+            },
+            "patellar": {
+              "R": "3+",
+              "L": "2+"
+            },
+            "achilles": {
+              "R": "3+",
+              "L": "2+"
+            }
+          },
+          "plantar": {
+            "R": {
+              "response": "extensor"
+            },
+            "L": {
+              "response": "flexor"
+            }
+          }
+        },
+        "sensory": {
+          "overall": {
+            "pain_temp": "normal",
+            "light_touch": "normal",
+            "vibration": "normal",
+            "proprioception": "normal"
+          }
+        }
+      }
+    }
+  ]
+}

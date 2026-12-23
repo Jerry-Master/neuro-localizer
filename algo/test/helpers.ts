@@ -85,6 +85,8 @@ export const EXPECTED_TOP: Record<string, string> = {
   asa_infarct_day0_flaccid: "LOC-SC-005", cauda_equina_symmetric_central_disc: "LOC-CE-001", guillain_barre_early_reflexes_kept: "LOC-PNP-002",
   spastic_paraparesis_no_level: "LOC-SC-011", parasagittal_meningioma: "LOC-CTX-012", asa_infarct_day7_spastic: "LOC-SC-005",
   central_cord_sacral_sparing: "LOC-SC-006", brown_sequard_incomplete_left_sphincters: "LOC-SC-002",
+  // 0.15.0 acute phase (ALG-F-09 d)
+  stroke_acute_flaccid_right: "LOC-CTX-001",
 };
 /** Margin criterion (01 §6.1): top1 ≥ 0.5 and top1 ≥ 2 × top2. */
 export const marginOK = (o: any) => { const [a, b] = o.hypotheses; return a.confidence >= 0.5 && a.confidence >= 2 * (b?.confidence ?? 0); };

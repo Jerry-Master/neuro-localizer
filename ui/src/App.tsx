@@ -1,16 +1,22 @@
-import { BookOpen, ChevronLeft, Ellipsis, ListChecks, Mic } from 'lucide-react'
+import { BookOpen, ChartNoAxesGantt, ChevronLeft, Ellipsis, ListChecks, Mic, Plus } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
-import { FIELDS, SECTIONS } from './catalog/catalog'
+import { FIELDS, lookupLeaf, SECTIONS } from './catalog/catalog'
 import type { Locale } from './catalog/types'
 import { Ctx, type AppCtx, type FocusRequest, type FocusSide } from './app/ctx'
-import { EXAMPLES, EXAMPLE_GROUPS } from './app/examples'
+import { EXAMPLES, EXAMPLE_GROUPS, SERIES_EXAMPLES } from './app/examples'
 import { tr, trn } from './i18n/strings'
 import { blockers, serialize } from './model/exam'
-import { reducer } from './model/store'
-import { abnormalCount, initialState } from './model/defaults'
+import { abnormalCount } from './model/defaults'
+import { activeExam, activeIndex, evolutionOf, initialSeries, seriesReducer, toSeries } from './model/series'
+import { countAltered, countWorse, evolutionRows } from './model/evolution-rows'
+import { longDate } from './model/moment'
+import { evo, evoN } from './i18n/evo'
 import { ux, uxn } from './i18n/ux'
 import { validateExam } from './model/validate'
-import { runEngine } from './engine/run'
+import { runEngine, runSeries } from './engine/run'
+import { Bold, EvolutionView } from './components/evolution/EvolutionView'
+import { DateSheet, type DateSheetMode } from './components/evolution/DateSheet'
+import { autoScale, type Scale } from './components/evolution/Timeline'
 import { VoiceCapture } from './components/Capture'
 import { Logo } from './components/Logo'
 import { FinalCheck } from './components/FinalCheck'
@@ -40,7 +46,13 @@ export function App() {
   const params = new URLSearchParams(location.search)
   // ES/EN selector hidden in the demo (decision VP); i18n stays: ?lang=en still works.
   const [l] = useState<Locale>(params.get('lang') === 'en' ? 'en' : 'es')
-  const [state, dispatch] = useReducer(reducer, undefined, initialState)
+  // One patient = one or more dated exams. The form always edits the active date (`state`).
+  const [series, dispatch] = useReducer(seriesReducer, undefined, initialSeries)
+  const state = activeExam(series).state
+  const multi = series.exams.length > 1
+  const [evoView, setEvoView] = useState(false)
+  const [scalePick, setScalePick] = useState<{ id: string; scale: Scale } | null>(null)   // the axis scale the doctor chose, for that date only
+  const [dateSheet, setDateSheet] = useState<DateSheetMode | null>(null)
   const [openMore, setOpenMore] = useState<Set<string>>(new Set())
   const [focus, setFocus] = useState<FocusRequest | null>(null)
   // All sections folded at rest: each header already says what will be sent.
@@ -90,13 +102,21 @@ export function App() {
   const toReview = unconf + state.pending.length
   const blocked = blockers(state).length > 0
   const canLocalize = nFindings > 0 || state.pending.length > 0
-  const [confirmAsk, setConfirmAsk] = useState<null | { kind: 'new' } | { kind: 'example'; id: string }>(null)
+  const [confirmAsk, setConfirmAsk] = useState<null | { kind: 'new' } | { kind: 'example'; id: string } | { kind: 'date'; id: string }>(null)
+  const inEvo = evoView && !(desktop ? resView : mobileResult)
+  const ev = useMemo(() => (inEvo ? evolutionOf(series, l, confirmDefaults) : null), [inEvo, series, l, confirmDefaults])
+  const rows = useMemo(() => (inEvo ? evolutionRows(series.exams, ev, l) : []), [inEvo, series, ev, l])
+  const at = activeIndex(series)
 
   // Demo hooks for screenshots / examples: ?example=<case>&review=<text>
   useEffect(() => {
     const ex = params.get('example'); const rv = params.get('review'); const go = params.get('localize')
     ;(async () => {
-      if (ex) { const e = EXAMPLES.find((x) => x.id === ex); if (e) dispatch({ type: 'load', exam: await e.load() }) }
+      if (ex) {
+        const e = EXAMPLES.find((x) => x.id === ex), s = SERIES_EXAMPLES.find((x) => x.id === ex)
+        if (e) dispatch({ type: 'load', exam: await e.load() })
+        if (s) { dispatch({ type: 'loadSeries', series: await s.load(), kind: s.kind }); setEvoView(true) }
+      }
       if (go && ex) setTimeout(() => document.getElementById('nl-localize-direct')?.click(), 50)
       if (rv) setPanel('voice')
     })()
@@ -105,27 +125,24 @@ export function App() {
 
   const localize = async () => {
     setEngineError(false); setProblems([])
+    // Dates matter only with several exams or a known onset; otherwise the engine reads the exam without presuming any time.
+    const dated = multi || series.onset ? toSeries(series, { locale: l, confirmDefaults }) : null
     let exam: any
     try { exam = serialize(state, { locale: l, confirmDefaults, allowOpen: true }) } catch { setPanel('final'); return }
-    const v = validateExam(exam, l)
-    if (!v.ok) { console.error('[NeuroUI] validación', v.raw); setProblems(v.problems); setPanel('final'); return }
+    for (const x of dated?.exams ?? [{ at: '', exam }]) {
+      const v = validateExam(x.exam, l)
+      if (!v.ok) { console.error('[NeuroUI] validación', v.raw); setProblems(multi ? v.problems.map((p) => `${longDate(x.at, l)}: ${p}`) : v.problems); setPanel('final'); return }
+    }
     setBusy(true)
     try {
-      const out = await runEngine(exam)
-      setResult(out); setSentExam(exam); setPanel(null); setNature('')
+      const r = dated ? await runSeries(dated) : { exam, out: await runEngine(exam) }
+      exam = r.exam
+      setResult(r.out); setSentExam(exam); setPanel(null); setNature('')
       if (desktop) setResView(true); else setMobileResult(true)
       window.scrollTo(0, 0)
     } catch (e) { console.error('[NeuroUI] motor', e); setEngineError(true) } finally { setBusy(false) }
   }
 
-  // The engine writes headline/warnings in meta.locale: after a language switch, localize again with the other locale (same exam, same data).
-  useEffect(() => {
-    if (!result || !sentExam || sentExam.meta?.locale === l) return
-    let alive = true
-    const ex = { ...sentExam, meta: { ...sentExam.meta, locale: l } }
-    runEngine(ex).then((out) => { if (alive) { setResult(out); setSentExam(ex) } }).catch((e) => console.error('[NeuroUI] motor', e))
-    return () => { alive = false }
-  }, [l, result, sentExam])
 
   const lesionType = NATURES.find((n) => n.id === nature)?.viewer
   // The engine abstains («No puedo localizar con seguridad»): the viewer must not paint a candidate as if it were the result.
@@ -133,14 +150,25 @@ export function App() {
   const payload = useMemo(() => viewerPayload(result), [result])
   const reviewSubtitle = trn('review.subtitle', toReview, l, { pending: state.pending.length })
 
+  const startNew = () => { dispatch({ type: 'reset' }); setConfirmDefaults(false); setResult(null); setMobileResult(false); setResView(false); setEvoView(false); setOpen('') }
+  const openExample = async (id: string) => {
+    const e = EXAMPLES.find((x) => x.id === id), s = SERIES_EXAMPLES.find((x) => x.id === id)
+    if (e) dispatch({ type: 'load', exam: await e.load() })
+    if (s) dispatch({ type: 'loadSeries', series: await s.load(), kind: s.kind })
+    setResult(null); setMobileResult(false); setResView(false); setOpen(''); setPanel(null); setEvoView(!!s)
+  }
+  const askExample = (id: string) => { if (nAbnormal > 0 || multi) setConfirmAsk({ kind: 'example', id }); else void openExample(id) }
+  const showEvo = () => { setMobileResult(false); setResView(false); setEvoView(true); window.scrollTo(0, 0) }
+
   const header = (
     <header className="nl-header">
       {(desktop ? resView : mobileResult)
         ? <button type="button" className="nl-btn nl-btn-tertiary" onClick={() => { setMobileResult(false); setResView(false) }}><ChevronLeft size={20} aria-hidden="true" />{t('common.action.edit')}</button>
         : <div className="nl-brand"><Logo /><span className="nl-brand-sub">{t('app.subtitle')}</span></div>}
       <div className="nl-header-actions">
-        {desktop && <>
+        {desktop && !inEvo && <>
           <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('examples')}><BookOpen size={18} aria-hidden="true" />{ux('examples.button', l)}</button>
+          <button type="button" className="nl-btn nl-btn-secondary" data-evo="open" onClick={showEvo}><ChartNoAxesGantt size={18} aria-hidden="true" />{evo('open', l)}</button>
           <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('voice')}><Mic size={18} aria-hidden="true" />{t('input.voice')}</button>
         </>}
         <span className="nl-menu">
@@ -149,7 +177,7 @@ export function App() {
             <span className="nl-menu-pop nl-menu-right" role="menu">
               <button type="button" role="menuitem" onClick={() => { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('nl-theme', r.dataset.theme) } catch { /* ignore */ } setMenu(false) }}>{l === 'es' ? 'Tema claro / oscuro' : 'Light / dark theme'}</button>
               <a role="menuitem" className="nl-menu-link" href="./revision.html">{ux('review.link', l)}</a>
-              <button type="button" role="menuitem" onClick={() => { setMenu(false); if (!nFindings) { dispatch({ type: 'reset' }); setConfirmDefaults(false); setResult(null); setMobileResult(false); setResView(false) } else setConfirmAsk({ kind: 'new' }) }}>{t('app.newExam')}</button>
+              <button type="button" role="menuitem" onClick={() => { setMenu(false); if (!nFindings && !multi) { startNew() } else setConfirmAsk({ kind: 'new' }) }}>{t('app.newExam')}</button>
             </span>
           )}
         </span>
@@ -161,12 +189,13 @@ export function App() {
     <div className="nl-inputs" role="group" aria-label={t('input.title')}>
       <button type="button" className="nl-input-btn" onClick={() => setPanel('voice')}><Mic size={22} aria-hidden="true" />{t('input.voice')}</button>
       <button type="button" className="nl-input-btn" onClick={() => setPanel('examples')}><BookOpen size={22} aria-hidden="true" />{ux('examples.button', l)}</button>
+      <button type="button" className="nl-input-btn" data-evo="open" onClick={showEvo}><ChartNoAxesGantt size={22} aria-hidden="true" />{evo('open', l)}</button>
     </div>
   )
 
   // Search / group jump: open the section (and «Más» when the item lives there), then scroll to the row or group.
   const goTo = (id: string, ptr?: string, group?: string, more?: boolean, side?: FocusSide, block: ScrollLogicalPosition = 'center') => {
-    setMobileResult(false); setResView(false); setOpen(id)
+    setMobileResult(false); setResView(false); setEvoView(false); setOpen(id)
     if (ptr && side) setFocus((f) => ({ ptr, side, n: (f?.n ?? 0) + 1 }))
     if (more) { toggleMore(`${id}.more`, true); SECTIONS.find((s) => s.id === id)?.groups.forEach((g) => { if (g.more) toggleMore(g.id, true) }) }
     window.setTimeout(() => {
@@ -189,6 +218,7 @@ export function App() {
 
   const form = (
     <div className="nl-form">
+      {multi && <div className="nl-evo-editing"><span><Bold text={evo('form.editing', l, { d: longDate(activeExam(series).at, l) })} /></span><button type="button" className="nl-evo-act" data-evo="back" onClick={showEvo}>{evo('form.back', l)}</button></div>}
       {!desktop && inputBar}
       <SearchBox onPick={onPick} />
       {nFindings === 0 && <p className="nl-empty">{t('copy.empty.findings')}</p>}
@@ -220,6 +250,26 @@ export function App() {
     </button>
   )
 
+  const scale = scalePick?.id === series.active ? scalePick.scale : autoScale(series, at)
+  const nRows = countAltered(rows, at), nWorse = countWorse(rows, at)
+  const evoBar = (
+    <div className="nl-actionbar nl-evo-bar" ref={barRef}>
+      <div className="nl-evo-counts"><span>{evoN('altered', nRows, l)}</span>{nWorse > 0 && <b>{evoN('worsen', nWorse, l)}</b>}</div>
+      <button type="button" className="nl-btn nl-btn-primary-blue" data-evo="date" onClick={() => setDateSheet({ kind: 'new' })}><Plus size={20} aria-hidden="true" />{evo('date', l)}</button>
+      <button type="button" className="nl-btn nl-btn-primary nl-localize" disabled={busy || !canLocalize} onClick={() => setPanel('final')} aria-label={`${t('common.action.localize')}, ${evoN('altered', nRows, l)}`}>
+        {busy ? t('copy.loading.localize') : t('common.action.localize')}{!busy && nRows > 0 && <span className="nl-localize-count" aria-hidden="true">{nRows}</span>}
+      </button>
+    </div>
+  )
+  const evoMain = (
+    <main className="nl-evo-main">
+      {engineError && <p className="nl-notice nl-notice-warn" role="alert">{t('copy.error.engine')}</p>}
+      <EvolutionView series={series} rows={rows} scale={scale} picked={scalePick?.id === series.active} onScale={(s) => setScalePick({ id: series.active, scale: s })} desktop={desktop} onSelect={(id) => dispatch({ type: 'selectDate', id })} onOnset={() => setDateSheet({ kind: 'onset' })}
+        onEditDate={(id) => setDateSheet({ kind: 'edit', id })} onAddChange={() => { setEvoView(false); setOpen(''); window.scrollTo(0, 0) }}
+        onCell={(ptr) => { const hit = lookupLeaf(ptr); if (hit) goTo(hit.ref.section.id, hit.ref.field.ptr, hit.ref.group.id, !!hit.ref.group.more || !!hit.ref.field.more, hit.side) }} />
+    </main>
+  )
+
   const reviewSheet = panel === 'review' && (
     <Sheet title={t('review.title')} subtitle={reviewSubtitle} onClose={() => setPanel(null)} tall footer={<ReviewFooter onKeep={() => setPanel(null)} />}>
       <ReviewBody />
@@ -230,7 +280,7 @@ export function App() {
     <Ctx.Provider value={ctx}>
       <div className={`nl-app${desktop ? ' is-desktop' : ' is-mobile'}`}>
         {header}
-        {desktop && resView && result ? (
+        {inEvo ? evoMain : desktop && resView && result ? (
           <main className="nl-main nl-main-result">
             <section className="nl-col-viewer"><ViewerPanel out={viewerOut} exam={sentExam} payload={payload} lesionType={lesionType} /></section>
             <aside className="nl-col-side nl-col-result" aria-label={t('result.heading')}>
@@ -267,7 +317,8 @@ export function App() {
         ) : (
           <main className="nl-main-mobile">{form}</main>
         )}
-        {!desktop && !(mobileResult && result) && (
+        {inEvo && evoBar}
+        {!inEvo && !desktop && !(mobileResult && result) && (
           <div className="nl-actionbar" ref={barRef}>
             <div className="nl-actionbar-info">
               <span>{progressText}</span>
@@ -284,16 +335,19 @@ export function App() {
         )}
         {panel === 'examples' && (
           <Sheet title={ux('examples.title', l)} subtitle={ux('examples.subtitle', l)} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
+            <section className="nl-example-group" aria-labelledby="exg-series">
+              <h3 id="exg-series" className="nl-example-group-title">{evo('ex.group', l)} <span className="nl-example-count">{SERIES_EXAMPLES.length}</span></h3>
+              <ul className="nl-examples">
+                {SERIES_EXAMPLES.map((e) => <li key={e.id}><button type="button" className="nl-example" data-series={e.id} onClick={() => askExample(e.id)}><ChartNoAxesGantt size={20} aria-hidden="true" /><span>{e.name[l]}</span></button></li>)}
+              </ul>
+            </section>
             {EXAMPLE_GROUPS.map((g) => (
               <section key={g.id} className="nl-example-group" aria-labelledby={`exg-${g.id}`}>
                 <h3 id={`exg-${g.id}`} className="nl-example-group-title">{g[l]} <span className="nl-example-count">{g.items.length}</span></h3>
                 <ul className="nl-examples">
                   {g.items.map((e) => (
                     <li key={e.id}>
-                      <button type="button" className="nl-example" data-example={e.id} onClick={async () => {
-                        if (nAbnormal > 0) { setConfirmAsk({ kind: 'example', id: e.id }); return }
-                        dispatch({ type: 'load', exam: await e.load() }); setResult(null); setMobileResult(false); setResView(false); setOpen(''); setPanel(null)
-                      }}>
+                      <button type="button" className="nl-example" data-example={e.id} onClick={() => askExample(e.id)}>
                         <BookOpen size={20} aria-hidden="true" /><span>{e.name![l]}</span>
                       </button>
                     </li>
@@ -314,28 +368,28 @@ export function App() {
               {toReview > 0 && <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('review')}>{t('actionbar.review')}</button>}
               <button type="button" className="nl-btn nl-btn-primary nl-grow" disabled={blocked || busy} onClick={localize}>{busy ? t('copy.loading.localize') : t('final.go')}</button>
             </>}>
-            <FinalCheck problems={problems} confirmDefaults={confirmDefaults} setConfirmDefaults={setConfirmDefaults} />
+            <FinalCheck problems={problems} confirmDefaults={confirmDefaults} setConfirmDefaults={setConfirmDefaults} dates={at + 1} />
             {engineError && <p className="nl-notice nl-notice-warn" role="alert">{t('copy.error.engine')}</p>}
           </Sheet>
         )}
         <button id="nl-localize-direct" type="button" hidden onClick={localize} />
         {confirmAsk && (
           <ConfirmDialog
-            title={confirmAsk.kind === 'new' ? t('app.newExam') : ux('examples.title', l)}
-            message={confirmAsk.kind === 'new' ? t('app.newExamConfirm') : ux('examples.replace', l)}
+            title={confirmAsk.kind === 'new' ? t('app.newExam') : confirmAsk.kind === 'date' ? evo('remove', l) : ux('examples.title', l)}
+            message={confirmAsk.kind === 'new' ? t('app.newExamConfirm') : confirmAsk.kind === 'date' ? evo('removed.ask', l, { d: longDate(series.exams.find((d) => d.id === confirmAsk.id)?.at ?? '', l) }) : ux('examples.replace', l)}
             onClose={() => setConfirmAsk(null)}
             onConfirm={async () => {
               const ask = confirmAsk
               setConfirmAsk(null)
-              if (ask.kind === 'new') {
-                dispatch({ type: 'reset' }); setConfirmDefaults(false); setResult(null); setMobileResult(false); setResView(false)
-              } else {
-                const e = EXAMPLES.find((x) => x.id === ask.id)
-                if (e) { dispatch({ type: 'load', exam: await e.load() }); setResult(null); setMobileResult(false); setResView(false); setOpen(''); setPanel(null) }
-              }
+              if (ask.kind === 'new') startNew()
+              else if (ask.kind === 'date') dispatch({ type: 'removeDate', id: ask.id })
+              else await openExample(ask.id)
             }}
           />
         )}
+        {dateSheet && <DateSheet mode={dateSheet} series={series} scale={scale} desktop={desktop} onClose={() => setDateSheet(null)}
+          onAdd={(m) => { dispatch({ type: 'addDate', at: m }); setDateSheet(null) }} onMove={(id, m) => { dispatch({ type: 'moveDate', id, at: m }); setDateSheet(null) }}
+          onOnset={(onset) => { dispatch({ type: 'setOnset', onset }); setDateSheet(null) }} onRemove={(id) => { setDateSheet(null); setConfirmAsk({ kind: 'date', id }) }} />}
         {toastMsg && <div className="nl-toast" role="status">{toastMsg}</div>}
       </div>
     </Ctx.Provider>

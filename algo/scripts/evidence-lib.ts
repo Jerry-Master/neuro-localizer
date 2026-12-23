@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 export const ROOT = fileURLToPath(new URL("../../", import.meta.url));
-export type Kind = "rules" | "cases" | "lexicon";
+export type Kind = "rules" | "cases" | "lexicon" | "temporal";
 export interface Evidence { id: string; claim: string; verdict: string; notes?: string;
   sources: { ref: string; type: string; page?: string; quote: string; url?: string | null; accessed?: string }[]; file: string }
 export const loadEvidence = (kind: Kind): Evidence[] => {
