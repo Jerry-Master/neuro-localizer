@@ -9,5 +9,5 @@ export { traceRules, traceCond, type RuleTrace, type TraceNode } from "./trace.t
 export { PREDICATES } from "./predicates.ts";
 export { DISCRIMINATORS } from "./discriminators.ts";
 export { COARSE_CAP } from "./engine.ts";
-export { localizeSeries, isMoment, precisionOf, startOf, daysBetween, type Series, type DatedExam, type Moment, type Precision, type Evolution, type Change, type Direction, type Flag } from "./series.ts";
+export { localizeSeries, isMoment, isBefore, compareMoments, precisionOf, startOf, daysBetween, type Series, type DatedExam, type Moment, type Precision, type Evolution, type Change, type Direction, type Flag } from "./series.ts";
 export { elapsed } from "./series-text.ts";

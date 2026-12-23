@@ -3,6 +3,13 @@
   "claim": "Ictus con afasia que se recupera en 18 días: la afasia ya resuelta sigue contando para localizar → corteza frontal perisilviana izquierda.",
   "sources": [
     {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.1 (signos de primera y segunda motoneurona)",
+      "type": "textbook",
+      "page": "239",
+      "quote": "Note that with acute upper motor neuron lesions, flaccid paralysis with decreased tone and decreased reflexes may initially occur and gradually, over hours or even months, develop into spastic paresis.",
+      "url": null
+    },
+    {
       "ref": "Onset, time course and prediction of spasticity after stroke or traumatic brain injury (revisión de alcance, 2019), resumen",
       "type": "review",
       "quote": "Spasticity can be seen in the first week after brain injury",

@@ -192,7 +192,7 @@
       "reasoning_step_ids": [
         "S1",
         "S4",
-        "S3",
+        "S2",
         "S6",
         "S7"
       ],
@@ -362,9 +362,8 @@
         "side": "R",
         "opposite_side": "L",
         "type": "broca",
-        "face": true,
-        "arm_mean": 3,
-        "leg_mean": 3,
+        "n_strong": 2,
+        "n_support": 1,
         "lesion_side": "L"
       },
       "text": "Afasia + hemiparesia derecha sin signos corticales obligados: alternativa subcortical estriatocapsular del hemisferio dominante (izquierdo); la afasia suele indicar además afectación o hipoperfusión de la corteza perisilviana.",
@@ -373,20 +372,20 @@
         "/mental_status/language/fluency",
         "/mental_status/language/comprehension",
         "/mental_status/language/repetition",
-        "/motor/groups/wrist_extension/R",
-        "/motor/groups/finger_flexion/R",
-        "/motor/groups/finger_abduction/R",
-        "/motor/groups/ankle_dorsiflexion/R",
-        "/motor/groups/ankle_plantarflexion/R",
-        "/cranial_nerves/VII/lower_face/R",
-        "/cranial_nerves/VII/forehead/R"
+        "/reflexes/plantar/R",
+        "/motor/tone/upper_limb/R",
+        "/motor/tone/lower_limb/R",
+        "/reflexes/deep_tendon/biceps/R",
+        "/reflexes/deep_tendon/triceps/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R"
       ],
       "rule_ids": [
         "LOC-SUB-002"
       ],
       "supporting_steps": [
         "S4",
-        "S3"
+        "S2"
       ]
     },
     {

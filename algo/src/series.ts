@@ -1,11 +1,11 @@
 // Several dated exams of the SAME patient → one localization (localize() on a combined exam) plus how the findings evolved.
 // Deterministic; dates are plain local strings and nothing depends on the current time.
 import { localize, stripDefaults, deriveSigns, type Options } from "./engine.ts";
-import { normalize, get, mrc, dtrRank, type Fact, type Normalized, type Side } from "./normalize.ts";
+import { normalize, get, mrc, dtrRank, acuityDecimal, SIDES, type Fact, type Normalized, type Side } from "./normalize.ts";
 import { PREDICATES } from "./predicates.ts";
 import { setPtr } from "./discriminate.ts";
 import { segIndex, isSegment, segShift } from "./segments.ts";
-import { flaccidLimb, isCentral, isCord, limbOf, SHOCK_WINDOW_DAYS } from "./temporal.ts";
+import { affectedSides, flaccidLimb, isCentral, isCord, limbOf, pyramidalAt, SHOCK_WINDOW_DAYS, type Timing } from "./temporal.ts";
 import { evolutionText } from "./series-text.ts";
 
 /** Local date whose length is its precision: "2026-01" (month), "2026-04-15" (day), "2026-03-14T08:00" (hour). */
@@ -22,7 +22,13 @@ export const isMoment = (m: unknown): m is Moment => {
   if (typeof m !== "string" || !MOMENT_RE.test(m)) return false;
   return m.length === 7 || new Date(startOf(m)).getUTCDate() === +m.slice(8, 10); // rejects 31 Feb
 };
+/** One order for any mix of precisions: by start, then the coarser first (a month comes before its days). 0 only for the same moment. */
+export const compareMoments = (a: Moment, b: Moment): number => startOf(a) - startOf(b) || a.length - b.length;
+/** a is before b, judged at the coarser precision of the two (15 dic is not before «diciembre»). */
+export const isBefore = (a: Moment, b: Moment): boolean => { const n = Math.min(a.length, b.length); return a.slice(0, n) < b.slice(0, n); };
 const DAY = 86_400_000;
+/** Clinical atrophy shows weeks after the denervation, after the fasciculations (Purves 7e, 16.6); disc pallor after 4–6 weeks (StatPearls). ⚑ */
+const LATE_DAYS = { atrophy: 21, fasciculations: 7, optic: 28 };
 /** Days from a to b. A month-precision end counts as mid-month; two values of the same coarse precision never go negative. */
 export const daysBetween = (a: Moment, b: Moment): number => {
   const mid = (m: Moment) => startOf(m) + (precisionOf(m) === "month" ? 14 * DAY : 0);
@@ -34,7 +40,7 @@ export const daysBetween = (a: Moment, b: Moment): number => {
 export interface DatedExam { at: Moment; exam: any }
 export interface Series { onset?: Moment; exams: DatedExam[] }
 export type Direction = "worse" | "better" | "expected" | "changed" | "first";
-export type ExpectedCode = "SPINAL_SHOCK_END" | "FLACCID_PHASE_END" | "LATE_LMN_SIGN" | "LATE_AREFLEXIA";
+export type ExpectedCode = "SPINAL_SHOCK_END" | "FLACCID_PHASE_END" | "LATE_LMN_SIGN" | "LATE_OPTIC_ATROPHY" | "LATE_AREFLEXIA";
 /** `index` = exam (in date order) where the new value was seen; `from` = value in the last earlier exam that explored it. */
 export interface Change { index: number; pointer: string; from: unknown; to: unknown; direction: Direction; code?: ExpectedCode }
 export type FlagCode = "STRENGTH_LE_3" | "NEW_BABINSKI" | "NEW_APHASIA" | "NEW_SPHINCTER";
@@ -48,13 +54,18 @@ const GRADE: Record<string, number> = {
   drowsy: 1, stupor: 2, coma: 3, light_perception: 2, no_light_perception: 3, impaired: 1, unable: 2, pronator_drift: 1, downward_drift: 2,
   retention: 2, overflow_incontinence: 2, urgency_incontinence: 1, constipation: 1, incontinence: 2,
 };
+const ashworth = (v: unknown) => (v === "1+" ? 1.5 : Number(v) || 0);
+const CLONUS = ["absent", "unsustained", "sustained"];
 /** 0 = normal. Only compares two values of the same finding. */
 export const severity = (p: string, v: unknown, abnormal: boolean): number => {
   if (!abnormal) return 0;
   const m = p.startsWith("/motor/groups/") || p.startsWith("/cranial_nerves/XI/") ? mrc(v) : null;
   if (m) return 5 - m.base - m.sub / 3;
   if (p.startsWith("/reflexes/deep_tendon/") || p === "/reflexes/jaw_jerk") return Math.abs(dtrRank(v) - 2);
-  if (p.startsWith("/motor/ashworth/")) return v === "1+" ? 1.5 : Number(v) || 1;
+  if (p.startsWith("/motor/ashworth/")) return ashworth(v);
+  if (p.startsWith("/reflexes/clonus/")) return CLONUS.indexOf((v as any)?.state);
+  if (p.startsWith("/cranial_nerves/II/acuity_measured/")) return 10 * (1 - acuityDecimal(v));
+  if (p === "/mental_status/orientation/count") return 4 - Number(v);
   if (p === "/mental_status/gcs") return 15 - Number(v);
   if (p.startsWith("/sensory/level/") && isSegment(String(v))) return 100 - segIndex(String(v)); // more rostral = worse
   return GRADE[String(v)] ?? 1;
@@ -71,6 +82,8 @@ const LEVEL = /^\/sensory\/level\//;
 export interface Seen { exam: any; norm: Normalized; abnormal: Set<string> }
 export const prepare = (exam: any): Seen => { const e = stripDefaults(exam); const norm = normalize(e); return { exam: e, norm, abnormal: new Set(norm.abnormal.map((f) => f.pointer)) }; };
 const conv = (e: any): string => e?.sensory?.level_convention ?? "last_normal";
+/** First abnormal segment, whatever the convention of that exam. */
+const firstAbnormal = (e: any, v: unknown): string => (conv(e) === "first_abnormal" ? String(v) : segShift(String(v), 1));
 
 export const combine = (seen: Seen[]): { exam: any; carried: { index: number; pointer: string }[] } => {
   const lastI = seen.length - 1, last = seen[lastI];
@@ -78,16 +91,19 @@ export const combine = (seen: Seen[]): { exam: any; carried: { index: number; po
   const carried: { index: number; pointer: string }[] = [];
   const pointers = new Set(seen.flatMap((s) => [...s.norm.facts.keys()]));
   // Descriptors (type of dysarthria, handedness, dominance…) are not findings: keep the latest known one.
-  if (!exam.sensory?.level_convention && seen.some((s) => s.exam.sensory?.level)) setPtr(exam, "/sensory/level_convention", conv(last.exam));
+  // Mixed conventions are written as «first abnormal»: a level at C1 has no «last normal» segment to be written with.
+  const withLevel = seen.filter((s) => s.exam.sensory?.level), mixed = new Set(withLevel.map((s) => conv(s.exam))).size > 1;
+  if (withLevel.length) setPtr(exam, "/sensory/level_convention", mixed ? "first_abnormal" : conv(withLevel[0].exam));
   for (const s of [...seen].reverse()) for (const p of ["/meta/handedness", "/mental_status/language/dominant_hemisphere", "/speech/dysarthria_type"])
     if (get(exam, p) === undefined && get(s.exam, p) !== undefined && (p !== "/speech/dysarthria_type" || s.abnormal.has("/speech/dysarthria"))) setPtr(exam, p, get(s.exam, p));
   for (const p of pointers) {
     const at = seen.map((s, i) => ({ i, f: s.norm.facts.get(p) as Fact | undefined, ab: s.abnormal.has(p) })).filter((x) => x.f);
     let pick = at[at.length - 1];
     if (LEVEL.test(p)) {
-      const seg = (x: (typeof at)[number]) => { const v = String(x.f!.value); return conv(seen[x.i].exam) === conv(exam) ? v : segShift(v, conv(exam) === "last_normal" ? -1 : 1); };
+      const seg = (x: (typeof at)[number]) => (mixed ? firstAbnormal(seen[x.i].exam, x.f!.value) : String(x.f!.value));
       pick = at.reduce((a, b) => (segIndex(seg(b)) <= segIndex(seg(a)) ? b : a));
-      if (pick.i !== lastI) { setPtr(exam, p, seg(pick)); carried.push({ index: pick.i, pointer: p }); }
+      setPtr(exam, p, seg(pick));
+      if (pick.i !== lastI) carried.push({ index: pick.i, pointer: p });
       continue;
     }
     if (!LATEST.test(p) && !pick.ab) pick = [...at].reverse().find((x) => x.ab) ?? pick;
@@ -98,21 +114,26 @@ export const combine = (seen: Seen[]): { exam: any; carried: { index: number; po
 
 // ---------- changes between consecutive exams
 const umnSign = (p: string) => /^\/(motor\/(tone|ashworth)|reflexes\/(deep_tendon|plantar|clonus|pyramidal_signs))\//.test(p);
-/** Value moving from «flaccid» towards the upper motor neuron picture. */
+/** Value moving from «flaccid» (or from normal, on the way through) towards the upper motor neuron picture. */
 const towardsUmn = (p: string, from: unknown, to: unknown): boolean => {
-  if (p.startsWith("/motor/tone/")) return from === "reduced" && (to === "normal" || to === "spastic");
-  if (p.startsWith("/motor/ashworth/")) return Number.parseFloat(String(to)) > Number.parseFloat(String(from));
-  if (p.startsWith("/reflexes/deep_tendon/")) return dtrRank(from) < 2 && dtrRank(to) > dtrRank(from);
+  if (p.startsWith("/motor/tone/")) return to === "spastic" || (from === "reduced" && to === "normal");
+  if (p.startsWith("/motor/ashworth/")) return ashworth(to) > ashworth(from);
+  if (p.startsWith("/reflexes/deep_tendon/")) return dtrRank(from) <= 2 && dtrRank(to) > dtrRank(from);
   if (p.startsWith("/reflexes/plantar/")) return (from as any)?.response !== "extensor" && (to as any)?.response === "extensor";
-  if (p.startsWith("/reflexes/clonus/")) return (from as any)?.state === "absent" && (to as any)?.state !== "absent";
+  if (p.startsWith("/reflexes/clonus/")) return CLONUS.indexOf((to as any)?.state) > CLONUS.indexOf((from as any)?.state);
   return from === "absent" && to === "present";
 };
 const sideOf = (p: string): Side | null => { const m = /\/([LR])(\/|$)/.exec(p); return m ? (m[1] as Side) : null; };
 
-export const diffSeries = (seen: Seen[], dates: Moment[], onset: Moment | undefined, top: { level: string; sublevel?: string; rule: string } | null): Change[] => {
+export const diffSeries = (seen: Seen[], dates: Moment[], onset: Moment | undefined, top: { level: string; sublevel?: string; rule: string; side: string } | null): Change[] => {
   const out: Change[] = [];
   const ctxs = seen.map((s) => deriveSigns(s.exam).base);
-  const central = !!top && isCentral(top);
+  const reached = top && isCentral(top) ? affectedSides(top, top.side) : [];
+  /** Days a finding is known to have lasted at exam i: from the onset if it was there on the first exam, else from the exam that first showed it. */
+  const lastedAt = (i: number, has: (e: Seen) => boolean): number => {
+    const k = seen.findIndex(has);
+    return k < 0 || k >= i ? -1 : daysBetween(k === 0 ? onset ?? dates[0] : dates[k], dates[i]);
+  };
   for (let i = 1; i < seen.length; i++) for (const [p, f] of seen[i].norm.facts) {
     let j = i - 1;
     while (j >= 0 && !seen[j].norm.facts.has(p)) j--;
@@ -120,25 +141,33 @@ export const diffSeries = (seen: Seen[], dates: Moment[], onset: Moment | undefi
     if (j < 0) { if (abnormal) out.push({ index: i, pointer: p, from: null, to: f.value, direction: "first" }); continue; }
     const from = seen[j].norm.facts.get(p)!.value, wasAb = seen[j].abnormal.has(p);
     if (same(from, f.value) || (!abnormal && !wasAb)) continue;
-    const a = severity(p, from, wasAb), b = severity(p, f.value, abnormal);
-    const s = sideOf(p), started = onset ?? dates[0];
+    const lv = LEVEL.test(p), va = lv ? firstAbnormal(seen[j].exam, from) : from, vb = lv ? firstAbnormal(seen[i].exam, f.value) : f.value;
+    if (lv && va === vb) continue; // the same level written with the other convention
+    const a = severity(p, va, wasAb), b = severity(p, vb, abnormal);
+    const s = sideOf(p);
     let direction: Direction = b > a ? "worse" : b < a ? "better" : "changed", code: ExpectedCode | undefined;
     // Below 2+ → above 2+ is a new pyramidal sign unless a flaccid phase explains it, whatever the distance to 2+.
     if (p.startsWith("/reflexes/deep_tendon/") && dtrRank(from) < 2 && dtrRank(f.value) > 2) direction = "worse";
     if (p.startsWith("/motor/tone/") && wasAb && abnormal) direction = "changed";
     // (a1) the acute flaccid phase of a central lesion ends: expected, not a new lesion
-    if (central && s && umnSign(p) && towardsUmn(p, from, f.value) && flaccidLimb(ctxs[j], s, limbOf(p)).length
-      && PREDICATES.pyramidalSolid(ctxs[i], {}).ok && daysBetween(started, dates[j]) <= SHOCK_WINDOW_DAYS) {
-      direction = "expected"; code = isCord(top!) ? "SPINAL_SHOCK_END" : "FLACCID_PHASE_END";
+    // The flaccid phase may be some exams back (flaccid → normal in passing → spastic; Ditunno 2004, phases 1–3). It must be the same side (and the same
+    // limb in the cord), start within the window, and this sign must not have been there already: a sign that comes back is not the end of the shock.
+    if (s && reached.includes(s) && umnSign(p) && towardsUmn(p, from, f.value)) {
+      const limb = limbOf(p), cord = isCord(top!);
+      const k = ctxs.findIndex((c, n) => n < i && flaccidLimb(c, s, limb).length > 0);
+      const inTime = k >= 0 && (k === 0 ? daysBetween(onset ?? dates[0], dates[0]) <= SHOCK_WINDOW_DAYS : true);
+      const already = seen.slice(k + 1, i).some((e) => { const v = e.norm.facts.get(p)?.value; return v !== undefined && e.abnormal.has(p) && towardsUmn(p, from, v); });
+      if (inTime && !already && pyramidalAt(ctxs[i], s, cord ? limb : undefined)) { direction = "expected"; code = cord ? "SPINAL_SHOCK_END" : "FLACCID_PHASE_END"; }
     }
     // (a2) lower motor neuron signs that take days to weeks to show: expected once the limb (or the eye) was already affected
-    const earlier = seen.slice(0, i).filter((_, k) => daysBetween(dates[k], dates[i]) >= 7);
-    if (s && abnormal && !wasAb && earlier.length) {
-      const group = /^\/motor\/(atrophy|fasciculations)\/([^/]+)\//.exec(p)?.[2];
-      if ((group && earlier.some((e) => e.abnormal.has(`/motor/groups/${group}/${s}`)) && !PREDICATES.pyramidalSolid(ctxs[i], {}).ok)
-        || (p === `/cranial_nerves/II/fundus/${s}` && f.value === "optic_atrophy" && earlier.some((e) => e.abnormal.has(`/cranial_nerves/II/acuity/${s}`)))) { direction = "expected"; code = "LATE_LMN_SIGN"; }
+    if (s && abnormal && !wasAb) {
+      const [, kind, group] = /^\/motor\/(atrophy|fasciculations)\/([^/]+)\//.exec(p) ?? [];
+      if (group && !pyramidalAt(ctxs[i], s) && lastedAt(i, (e) => e.abnormal.has(`/motor/groups/${group}/${s}`)) >= LATE_DAYS[kind as "atrophy" | "fasciculations"]) { direction = "expected"; code = "LATE_LMN_SIGN"; }
+      // Optic atrophy is central nervous system tissue and slower: its own code and window. Earlier than that it speaks of an older lesion.
+      if (p === `/cranial_nerves/II/fundus/${s}` && f.value === "optic_atrophy"
+        && lastedAt(i, (e) => e.abnormal.has(`/cranial_nerves/II/acuity/${s}`) || e.abnormal.has(`/cranial_nerves/II/acuity_measured/${s}`)) >= LATE_DAYS.optic) { direction = "expected"; code = "LATE_OPTIC_ATROPHY"; }
     }
-    if (s && top?.rule === "LOC-PNP-002" && p.startsWith("/reflexes/deep_tendon/") && dtrRank(from) === 2 && dtrRank(f.value) < 2
+    if (s && top?.rule === "LOC-PNP-002" && p.startsWith("/reflexes/deep_tendon/") && dtrRank(from) <= 2 && dtrRank(f.value) < dtrRank(from)
       && PREDICATES.weakIn(ctxs[j], { side: s, limb: limbOf(p) }).ok) { direction = "expected"; code = "LATE_AREFLEXIA"; }
     out.push({ index: i, pointer: p, from, to: f.value, direction, ...(code ? { code } : {}) });
   }
@@ -153,7 +182,7 @@ const flagsOf = (changes: Change[], seen: Seen[]): Flag[] => {
     const cs = changes.filter((c) => c.index === i && c.from !== null);
     const ps = (f: (c: Change) => boolean) => cs.filter(f).map((c) => c.pointer);
     add(i, "STRENGTH_LE_3", ps((c) => c.pointer.startsWith("/motor/groups/") && (mrc(c.from)?.base ?? 0) > 3 && (mrc(c.to)?.base ?? 9) <= 3));
-    add(i, "NEW_BABINSKI", ps((c) => c.pointer.startsWith("/reflexes/plantar/") && c.direction === "worse"));
+    add(i, "NEW_BABINSKI", ps((c) => c.pointer.startsWith("/reflexes/plantar/") && c.direction === "worse" && !seen.slice(0, i).some((s) => s.abnormal.has(c.pointer))));
     const hadLanguage = seen.slice(0, i).some((s) => [...s.abnormal].some((p) => LANGUAGE.test(p)));
     if (!hadLanguage) add(i, "NEW_APHASIA", ps((c) => LANGUAGE.test(c.pointer) && c.direction === "worse"));
     const hadSphincter = seen.slice(0, i).some((s) => [...s.abnormal].some((p) => p.startsWith("/sphincters/")));
@@ -168,11 +197,14 @@ const courseOf = (n: number, cs: Change[]): Course => {
   return has("better") ? "improving" : has("expected") ? "expected" : has("changed") ? "mixed" : "stable";
 };
 
-/** Exams in date order (stable for equal dates). Throws on an invalid or missing date: a silent guess would change the reading. */
+/** Exams in date order (compareMoments; input order only for the same date). Throws on an invalid date or an onset after the first exam: a silent
+ *  guess would change the reading. */
 export const sortSeries = (s: Series): Series => {
   if (!s.exams?.length) throw new Error("series without exams");
   for (const m of [...s.exams.map((e) => e.at), ...(s.onset !== undefined ? [s.onset] : [])]) if (!isMoment(m)) throw new Error(`invalid date ${JSON.stringify(m)}`);
-  return { ...s, exams: s.exams.map((e, i) => ({ e, i })).sort((a, b) => startOf(a.e.at) - startOf(b.e.at) || a.i - b.i).map((x) => x.e) };
+  const exams = s.exams.map((e, i) => ({ e, i })).sort((a, b) => compareMoments(a.e.at, b.e.at) || a.i - b.i).map((x) => x.e);
+  if (s.onset !== undefined && isBefore(exams[0].at, s.onset)) throw new Error(`onset ${s.onset} is after the exam of ${exams[0].at}`);
+  return { ...s, exams };
 };
 
 export interface SeriesResult { /** the exam that was localized (values the form pre-filled are left out) */ exam: any; out: any }
@@ -186,11 +218,18 @@ export const localizeSeries = (input: Series, options: Options = {}): SeriesResu
   exam.meta = { ...exam.meta, provenance: Object.fromEntries(Object.entries(exam.meta?.provenance ?? {}).filter(([, v]) => v !== "default")) };
   for (const c of carried) exam.meta.provenance[c.pointer] ??= "form";
   const sinceOnset = s.onset ? daysBetween(s.onset, last) : undefined;
-  // Time the CURRENT flaccid state is known to have lasted: since onset, or at least since the first exam.
-  const days = sinceOnset ?? daysBetween(dates[0], last);
-  const out = localize(exam, { ...options, timing: { days, ...(sinceOnset !== undefined ? { sinceOnset } : {}) } });
+  // How long each limb has been flaccid without a break. Only a limb that was flaccid on the first exam can be counted from the onset.
+  const flaccid: Timing["flaccid"] = {};
+  const ctxs = seen.map((x) => deriveSigns(x.exam).base);
+  for (const limb of ["arm", "leg"] as const) for (const side of SIDES) {
+    let k = seen.length;
+    while (k > 0 && flaccidLimb(ctxs[k - 1], side, limb).length) k--;
+    const first = Math.min(k, seen.length - 1), fromOnset = first === 0 && s.onset !== undefined;
+    flaccid[`${limb}/${side}`] = { days: daysBetween(fromOnset ? s.onset! : dates[first], last), fromOnset };
+  }
+  const out = localize(exam, { ...options, timing: { flaccid, ...(sinceOnset !== undefined ? { sinceOnset } : {}) } });
   const h = out.hypotheses[0];
-  const top = h ? { level: h.level, sublevel: h.sublevel, rule: h.rule_ids[0] } : null;
+  const top = h ? { level: h.level, sublevel: h.sublevel, rule: h.rule_ids[0], side: h.side } : null;
   const changes = diffSeries(seen, dates, s.onset, top);
   const course = courseOf(seen.length, changes);
   const evolution: Evolution = {

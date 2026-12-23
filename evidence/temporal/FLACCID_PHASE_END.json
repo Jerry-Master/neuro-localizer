@@ -3,6 +3,13 @@
   "claim": "Tras la fase flácida de un ictus, la aparición de espasticidad e hiperreflexia es esperable, no una lesión nueva.",
   "sources": [
     {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.1 (signos de primera y segunda motoneurona)",
+      "type": "textbook",
+      "page": "239",
+      "quote": "Note that with acute upper motor neuron lesions, flaccid paralysis with decreased tone and decreased reflexes may initially occur and gradually, over hours or even months, develop into spastic paresis.",
+      "url": null
+    },
+    {
       "ref": "Onset, time course and prediction of spasticity after stroke or traumatic brain injury (revisión de alcance, 2019), resumen",
       "type": "review",
       "quote": "Spasticity can be seen in the first week after brain injury",
@@ -10,6 +17,6 @@
       "accessed": "2026-12-23"
     }
   ],
-  "verdict": "partial",
-  "notes": "Solo se ha leído el resumen. Blumenfeld 3e p. 239 citado en el backlog: falta la cita literal."
+  "verdict": "supported",
+  "notes": "Blumenfeld describe el cambio para cualquier lesión aguda de primera motoneurona; la revisión (solo se ha leído el resumen) da el plazo tras un ictus."
 }

@@ -1,6 +1,6 @@
 {
   "id": "LOC-CTX-001",
-  "claim": "Afasia no fluente (Broca) con debilidad facio-braquial contralateral → corteza frontal perisilviana dominante (división superior de la ACM).",
+  "claim": "Afasia con debilidad contralateral facio-braquial (división superior de la ACM) o hemiplejia proporcionada, también en fase flácida (tronco de la ACM) → corteza frontal perisilviana dominante.",
   "sources": [
     {
       "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
@@ -8,8 +8,15 @@
       "page": "398",
       "quote": "Left MCA superior division: Right face and arm weakness of the upper motor neuron type and a nonfluent, or Broca's, aphasia.",
       "url": null
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1 (tronco de la ACM izquierda)",
+      "type": "textbook",
+      "page": "398",
+      "quote": "Left MCA stem: Combination of the above, with right hemiplegia, right hemianesthesia, right homonymous hemianopia, and global aphasia.",
+      "url": null
     }
   ],
   "verdict": "supported",
-  "notes": "0.12.1 (revisión PR #27): un defecto campimétrico no homónimo (bitemporal, binasal, monocular, escotoma central, altitudinal, constricción) es hallazgo incompatible con esta regla (quiasma / nervio óptico, no corteza; cita de LOC-VIS-002: «Damage to the optic chiasm typically causes a bitemporal hemianopia»). ⚑ pendiente de MedBot."
+  "notes": "0.12.1 (revisión PR #27): un defecto campimétrico no homónimo (bitemporal, binasal, monocular, escotoma central, altitudinal, constricción) es hallazgo incompatible con esta regla (quiasma / nervio óptico, no corteza; cita de LOC-VIS-002: «Damage to the optic chiasm typically causes a bitemporal hemianopia»). ⚑ pendiente de MedBot. 0.15.0 (revisión PR #33): dispara también con hemiparesia proporcionada sin signos piramidales; antes solo salía LOC-SUB-002. ⚑ pendiente de MedBot."
 }

@@ -515,12 +515,12 @@
   "evolution": {
     "course": "improving",
     "onset": "2026-03-14T02:00",
-    "days_since_onset": 5,
+    "days_since_onset": 14,
     "dates": [
       "2026-03-14T08:00",
-      "2026-03-19"
+      "2026-03-28"
     ],
-    "text": "Déficit motor bilateral que mejora durante 5 días. El paso de flácido a espástico es el fin esperable del shock medular, no una lesión nueva.",
+    "text": "Déficit motor bilateral que mejora durante 2 semanas. El paso de flácido a espástico es el fin esperable del shock medular, no una lesión nueva.",
     "changes": [
       {
         "index": 1,

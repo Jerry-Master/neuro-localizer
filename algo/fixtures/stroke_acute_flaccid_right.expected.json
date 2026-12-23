@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna"
+    "label": "Corteza frontal perisilviana izquierda"
   },
   "derived_signs": [
     {
@@ -57,27 +57,27 @@
     {
       "id": "h1",
       "rank": 1,
-      "level": "subcortical",
+      "level": "cortex",
       "side": "L",
       "structure": {
-        "atlas_id": "sub.l.putamen",
-        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)",
-        "short_label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna"
+        "atlas_id": "ctx.l.lobe_frontal",
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)",
+        "short_label": "Corteza frontal perisilviana izquierda"
       },
       "compatibility": "most",
       "specificity": "specific",
       "syndrome": {
-        "code": "SYN.DOMINANT_STRIATOCAPSULAR",
-        "label": "Afasia subcortical estriatocapsular"
+        "code": "SYN.DOMINANT_FRONTAL_PERISYLVIAN",
+        "label": "Síndrome frontal perisilviano dominante"
       },
       "vascular_territory": {
-        "atlas_id": "terr.mca.l.lenticulostriate",
-        "label": "Perforantes lenticuloestriadas (lado izquierdo) — territorio vascular compatible con el patrón (no implica etiología)"
+        "atlas_id": "terr.mca.l.superior_division",
+        "label": "ACM izquierda, división superior — territorio vascular compatible con el patrón (no implica etiología)"
       },
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
       "score": 22,
-      "prior": -1,
+      "prior": 0,
       "score_breakdown": {
         "explained": 22,
         "unexplained": 0,
@@ -87,7 +87,7 @@
         "discriminators": 0
       },
       "discriminators": [],
-      "confidence": 0.8,
+      "confidence": 0.79,
       "explains": [
         "/mental_status/language/fluency",
         "/mental_status/language/repetition",
@@ -122,7 +122,7 @@
         "S7"
       ],
       "rule_ids": [
-        "LOC-SUB-002",
+        "LOC-CTX-001",
         "RNK-PARS-001"
       ]
     },
@@ -132,32 +132,39 @@
       "level": "subcortical",
       "side": "L",
       "structure": {
-        "atlas_id": "wm.l.internal_capsule_posterior_limb",
-        "label": "Vía corticoespinal izquierda (altura no determinable sin signos piramidales)",
-        "short_label": "Vía corticoespinal izquierda"
+        "atlas_id": "sub.l.putamen",
+        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)",
+        "short_label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna"
       },
-      "compatibility": "less",
+      "compatibility": "also",
       "specificity": "specific",
       "syndrome": {
-        "code": "SYN.HEMIPARESIS_FLACCID",
-        "label": "Hemiparesia sin signos piramidales"
+        "code": "SYN.DOMINANT_STRIATOCAPSULAR",
+        "label": "Afasia subcortical estriatocapsular"
       },
-      "vascular_territory": null,
+      "vascular_territory": {
+        "atlas_id": "terr.mca.l.lenticulostriate",
+        "label": "Perforantes lenticuloestriadas (lado izquierdo) — territorio vascular compatible con el patrón (no implica etiología)"
+      },
       "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 14,
-      "prior": 0,
+      "score": 22,
+      "prior": -1,
       "score_breakdown": {
-        "explained": 18,
-        "unexplained": 4,
+        "explained": 22,
+        "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
         "soft": 0,
         "discriminators": 0
       },
       "discriminators": [],
-      "confidence": 0,
+      "confidence": 0.21,
       "explains": [
+        "/mental_status/language/fluency",
+        "/mental_status/language/repetition",
+        "/mental_status/language/naming",
+        "/mental_status/language/aphasia_type",
         "/cranial_nerves/VII/lower_face/R",
         "/motor/groups/shoulder_abduction/R",
         "/motor/groups/elbow_flexion/R",
@@ -177,20 +184,17 @@
         "/reflexes/deep_tendon/patellar/R",
         "/reflexes/deep_tendon/achilles/R"
       ],
-      "unexplained": [
-        "/mental_status/language/fluency",
-        "/mental_status/language/repetition",
-        "/mental_status/language/naming",
-        "/mental_status/language/aphasia_type"
-      ],
+      "unexplained": [],
       "contradicting": [],
       "reasoning_step_ids": [
         "S1",
+        "S4",
+        "S3",
         "S6",
         "S7"
       ],
       "rule_ids": [
-        "LOC-SUB-006",
+        "LOC-SUB-002",
         "RNK-PARS-001"
       ]
     }
@@ -312,6 +316,41 @@
     {
       "id": "S5",
       "stage": "localize",
+      "template_id": "loc.ctx.001",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "type": "broca",
+        "face": true,
+        "arm_mean": 1,
+        "leg_mean": 1,
+        "lesion_side": "L"
+      },
+      "text": "Afasia + hemiparesia derecha: corteza/sustancia blanca perisilviana del hemisferio dominante contralateral (izquierdo).",
+      "supporting_findings": [
+        "/mental_status/language/aphasia_type",
+        "/mental_status/language/fluency",
+        "/mental_status/language/comprehension",
+        "/mental_status/language/repetition",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/cranial_nerves/VII/lower_face/R",
+        "/cranial_nerves/VII/forehead/R"
+      ],
+      "rule_ids": [
+        "LOC-CTX-001"
+      ],
+      "supporting_steps": [
+        "S4",
+        "S3"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "localize",
       "template_id": "loc.sub.002",
       "params": {
         "side": "R",
@@ -345,39 +384,11 @@
       ]
     },
     {
-      "id": "S6",
-      "stage": "localize",
-      "template_id": "loc.sub.006",
-      "params": {
-        "side": "R",
-        "opposite_side": "L",
-        "lesion_side": "L"
-      },
-      "text": "Debilidad de brazo y pierna derecho sin signos de primera motoneurona explorados (o con hipo/arreflexia, posible en fase aguda): vía corticoespinal izquierda; una sola raíz o nervio no afecta brazo y pierna a la vez. La altura queda abierta.",
-      "supporting_findings": [
-        "/motor/groups/shoulder_abduction/R",
-        "/motor/groups/elbow_flexion/R",
-        "/motor/groups/elbow_extension/R",
-        "/motor/groups/wrist_extension/R",
-        "/motor/groups/finger_flexion/R",
-        "/motor/groups/finger_abduction/R",
-        "/motor/groups/hip_flexion/R",
-        "/motor/groups/knee_extension/R",
-        "/motor/groups/knee_flexion/R",
-        "/motor/groups/ankle_dorsiflexion/R",
-        "/motor/groups/ankle_plantarflexion/R"
-      ],
-      "rule_ids": [
-        "LOC-SUB-006"
-      ],
-      "supporting_steps": []
-    },
-    {
       "id": "S7",
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-SUB-002:22:-1:0.8,LOC-SUB-006:14:0:0"
+        "ranking": "LOC-CTX-001:22:0:0.79,LOC-SUB-002:22:-1:0.21"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
@@ -396,77 +407,144 @@
     "case_id": "ex-stroke-acute-flaccid-right",
     "regions": [
       {
-        "atlas_id": "sub.l.putamen",
+        "atlas_id": "ctx.l.precentral",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.8,
+        "confidence": 0.79,
         "hypothesis": "h1",
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)"
+      },
+      {
+        "atlas_id": "ctx.l.parsopercularis",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.79,
+        "hypothesis": "h1",
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)"
+      },
+      {
+        "atlas_id": "ctx.l.parstriangularis",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.79,
+        "hypothesis": "h1",
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)"
+      },
+      {
+        "atlas_id": "ctx.l.caudalmiddlefrontal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.79,
+        "hypothesis": "h1",
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)"
+      },
+      {
+        "atlas_id": "terr.mca.l.superior_division",
+        "role": "territory",
+        "hypothesis": "h1"
+      },
+      {
+        "atlas_id": "wm.l.corona_radiata",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 1
+      },
+      {
+        "atlas_id": "wm.l.internal_capsule_posterior_limb",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 2
+      },
+      {
+        "atlas_id": "bs.midbrain.l.corticospinal_tract",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 3
+      },
+      {
+        "atlas_id": "bs.pons.l.corticospinal_tract",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 4
+      },
+      {
+        "atlas_id": "bs.medulla.l.corticospinal_tract",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 5
+      },
+      {
+        "atlas_id": "bs.medulla.m.pyramidal_decussation",
+        "role": "pathway",
+        "hypothesis": "h1",
+        "order": 6
+      },
+      {
+        "atlas_id": "sub.l.putamen",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.21,
+        "hypothesis": "h2",
         "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
       },
       {
         "atlas_id": "sub.l.caudate",
-        "role": "lesion",
+        "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.8,
-        "hypothesis": "h1",
+        "confidence": 0.21,
+        "hypothesis": "h2",
         "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
       },
       {
         "atlas_id": "wm.l.internal_capsule_anterior_limb",
-        "role": "lesion",
+        "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.8,
-        "hypothesis": "h1",
+        "confidence": 0.21,
+        "hypothesis": "h2",
         "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
       },
       {
         "atlas_id": "wm.l.internal_capsule_posterior_limb",
-        "role": "lesion",
+        "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.8,
-        "hypothesis": "h1",
+        "confidence": 0.21,
+        "hypothesis": "h2",
         "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)"
       },
       {
         "atlas_id": "terr.mca.l.lenticulostriate",
         "role": "territory",
+        "hypothesis": "h2"
+      }
+    ],
+    "spans": [
+      {
+        "atlas_id": "sc.r.lateral_corticospinal",
+        "from": "c1",
+        "to": "s5",
+        "role": "pathway",
         "hypothesis": "h1"
-      },
-      {
-        "atlas_id": "wm.l.internal_capsule_posterior_limb",
-        "role": "candidate",
-        "lesion_type": "unspecified",
-        "confidence": 0,
-        "hypothesis": "h2",
-        "label": "Vía corticoespinal izquierda (altura no determinable sin signos piramidales)"
-      },
-      {
-        "atlas_id": "bs.pons.l.corticospinal_tract",
-        "role": "candidate",
-        "lesion_type": "unspecified",
-        "confidence": 0,
-        "hypothesis": "h2",
-        "label": "Vía corticoespinal izquierda (altura no determinable sin signos piramidales)"
-      },
-      {
-        "atlas_id": "bs.medulla.l.corticospinal_tract",
-        "role": "candidate",
-        "lesion_type": "unspecified",
-        "confidence": 0,
-        "hypothesis": "h2",
-        "label": "Vía corticoespinal izquierda (altura no determinable sin signos piramidales)"
       }
     ],
     "camera_hint": {
-      "focus": "sub.l.putamen",
-      "view": "superior"
+      "focus": "ctx.l.lobe_frontal",
+      "view": "lateral_l"
     },
     "layers_hint": [
-      "subcortical",
+      "cortex",
       "vessels"
     ]
   },
-  "suggested_exams": [],
+  "suggested_exams": [
+    {
+      "pointer": "/sensory/cortical",
+      "reason": "Grafestesia/estereognosia: extensión parietal (división inferior)."
+    },
+    {
+      "pointer": "/cranial_nerves/II/visual_fields",
+      "reason": "Campo visual: hemianopsia indicaría extensión posterior."
+    }
+  ],
   "warnings": [
     {
       "code": "TIME_DEPENDENT",
@@ -493,13 +571,13 @@
       }
     }
   ],
-  "unknown_mass": 0.2,
+  "unknown_mass": 0,
   "summary": {
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)",
-      "probability": 0.8
+      "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)",
+      "probability": 0.79
     },
     "most_likely": null,
     "ladder": [
@@ -517,21 +595,21 @@
       },
       {
         "scope": "level",
-        "code": "subcortical",
-        "label": "región subcortical",
-        "probability": 0.99
+        "code": "cortex",
+        "label": "corteza cerebral",
+        "probability": 0.79
       },
       {
         "scope": "side",
-        "code": "subcortical.L",
-        "label": "región subcortical izquierda",
-        "probability": 0.99
+        "code": "cortex.L",
+        "label": "corteza cerebral izquierda",
+        "probability": 0.79
       },
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)",
-        "probability": 0.8
+        "label": "Corteza frontal perisilviana izquierda (opérculo/Broca, precentral, campo ocular frontal)",
+        "probability": 0.79
       }
     ]
   }

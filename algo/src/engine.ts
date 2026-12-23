@@ -347,9 +347,12 @@ export const localize = (examIn: any, options: Options = {}): any => {
   const nLesions = mf ? mf.members.length : 1;
   // ---- ALG-F-09 d: the result rests on reading flaccidity / areflexia as the acute phase of a central lesion (or, with the
   // cauda leading, on NOT reading it so). Only a second exam settles it: the confidence is capped while the acute phase is still plausible.
-  const acute = kept[0] && !kept[0].coarse ? acuteReading(base, kept.slice(0, nLesions).map((k) => k.h.tpl), kept[0].h.rule.id) : null;
-  const pastWindow = (options.timing?.days ?? 0) > SHOCK_WINDOW_DAYS;
-  const timeCapped = !!acute?.cap && !(pastWindow && acute.lead === "pns") && kept[0].c > TIME_CAP;
+  const acute = kept[0] && !kept[0].coarse ? acuteReading(base, kept[0].h) : null;
+  // How long THESE limbs have been flaccid (the shortest one decides): a recent flaccid limb is acute however old the onset is.
+  const lasted = (acute?.limbs ?? []).map((k) => options.timing?.flaccid?.[k]).sort((a, b) => (a?.days ?? 0) - (b?.days ?? 0))[0];
+  const pastWindow = (lasted?.days ?? 0) > SHOCK_WINDOW_DAYS;
+  const capOn = !!acute?.cap && !(pastWindow && acute.lead === "pns");
+  const timeCapped = capOn && kept[0].c > TIME_CAP;
   if (timeCapped) {
     for (const k of kept.slice(0, nLesions)) k.c = Math.min(k.c, TIME_CAP);
     if (mf) mfConf = Math.min(mfConf, TIME_CAP);
@@ -458,7 +461,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
       warn("SEGMENT_NOT_VERTEBRAL", { seg: top.span.from === top.span.to ? top.span.from : `${top.span.from}–${top.span.to}`, vert: vr });
     }
   }
-  if (acute && pastWindow && acute.lead === "cns") warn("FLACCID_PERSISTS", { d: Math.round(options.timing!.days! / 7) }, acute.findings);
+  if (acute && pastWindow && acute.lead === "cns") warn("FLACCID_PERSISTS", { d: Math.round(lasted!.days / 7), since: T[lasted!.fromOnset ? "time.since.onset" : "time.since.seen"][locale] }, acute.findings);
   else if (acute && !pastWindow) {
     warn("TIME_DEPENDENT", {}, acute.findings);
     const w = warnings.find((x) => x.code === "TIME_DEPENDENT")!;
@@ -558,10 +561,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
       if (clamped && !approxTop) summary.confident = [...summary.ladder].reverse().find((x: any) => x.probability >= CONFIDENT) ?? null;
     }
     // ALG-F-09 d: no rung may claim more than the capped leader when only a later exam can settle the reading.
-    if (timeCapped && !mf) {
-      for (const st of summary.ladder) if (st.scope === "structure" && st.probability > TIME_CAP) st.probability = TIME_CAP;
-      if (acute!.lead === "pns") for (const st of summary.ladder) if (st.probability > TIME_CAP) st.probability = TIME_CAP; // cord vs roots: even the system is open
-    }
+    if (capOn && !mf) for (const st of summary.ladder) if (st.probability > TIME_CAP) st.probability = TIME_CAP; // central vs peripheral: even the system is open
     // PR #27 review I-03: a CONTESTED single lesion keeps only a system-level «seguro» rung; its structure rung never exceeds the contested cap.
     if (contested) {
       summary.most_likely = null;

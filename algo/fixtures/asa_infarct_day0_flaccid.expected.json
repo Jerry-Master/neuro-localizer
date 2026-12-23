@@ -600,25 +600,25 @@
         "scope": "system",
         "code": "cns",
         "label": "sistema nervioso central",
-        "probability": 0.99
+        "probability": 0.8
       },
       {
         "scope": "level",
         "code": "spinal_cord",
         "label": "médula espinal",
-        "probability": 0.99
+        "probability": 0.8
       },
       {
         "scope": "side",
         "code": "spinal_cord.bilateral",
         "label": "médula espinal bilateral",
-        "probability": 0.99
+        "probability": 0.8
       },
       {
         "scope": "region",
         "code": "spinal_cord.bilateral.T",
         "label": "médula espinal torácica bilateral",
-        "probability": 0.99
+        "probability": 0.8
       },
       {
         "scope": "structure",

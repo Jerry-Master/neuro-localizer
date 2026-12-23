@@ -65,7 +65,7 @@ const compoundAbnormal = (p: string, v: any): boolean => {
 };
 
 /** Snellen "20/40" or decimal → decimal acuity (NaN-safe: unknown → 1). */
-const acuityDecimal = (v: unknown): number => {
+export const acuityDecimal = (v: unknown): number => {
   if (typeof v === "number") return v;
   const m = /^(\d+)\/(\d+)$/.exec(String(v));
   return m ? Number(m[1]) / Number(m[2]) : 1;

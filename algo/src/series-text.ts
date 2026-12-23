@@ -31,7 +31,8 @@ const SIGNS: [RegExp, (to: any) => [string, string] | null][] = [
   [/^\/reflexes\/(plantar|pyramidal_signs|clonus)\//, () => ["signos piramidales", "pyramidal signs"]],
   [/^\/motor\/tone\//, (to) => (to === "spastic" ? ["espasticidad", "spasticity"] : to === "reduced" ? ["hipotonía", "hypotonia"] : ["rigidez", "rigidity"])],
   [/^\/motor\/groups\//, () => ["debilidad", "weakness"]],
-  [/^\/motor\/(atrophy|fasciculations)\//, () => ["atrofia o fasciculaciones", "atrophy or fasciculations"]],
+  [/^\/motor\/atrophy\//, () => ["atrofia", "atrophy"]],
+  [/^\/motor\/fasciculations\//, () => ["fasciculaciones", "fasciculations"]],
   [/^\/mental_status\/language\//, () => ["afasia", "aphasia"]],
   [/^\/mental_status\/neglect/, () => ["negligencia", "neglect"]],
   [/^\/mental_status\//, () => ["alteración cognitiva", "cognitive changes"]],
@@ -66,7 +67,10 @@ export const evolutionText = (ev: Evolution, exams: Exam[], out: any, l: Locale)
   const has = (code: string) => ev.changes.some((c) => c.code === code);
   if (has("SPINAL_SHOCK_END")) text += es ? " El paso de flácido a espástico es el fin esperable del shock medular, no una lesión nueva." : " The change from flaccid to spastic is the expected end of spinal shock, not a new lesion.";
   if (has("FLACCID_PHASE_END")) text += es ? " El paso de flácido a espástico es lo esperable tras la fase aguda, no una lesión nueva." : " The change from flaccid to spastic is expected after the acute phase, not a new lesion.";
-  if (has("LATE_LMN_SIGN")) text += es ? " La atrofia tarda en aparecer: es esperable en un territorio ya afectado." : " Atrophy takes time to appear: it is expected in a territory already affected.";
+  const late = (kind: string) => ev.changes.some((c) => c.code === "LATE_LMN_SIGN" && c.pointer.startsWith(`/motor/${kind}/`));
+  if (late("atrophy")) text += es ? " La atrofia tarda en aparecer: es esperable en un territorio ya afectado." : " Atrophy takes time to appear: it is expected in a territory already affected.";
+  if (late("fasciculations")) text += es ? " Las fasciculaciones pueden aparecer después de la debilidad: son esperables en un territorio ya afectado." : " Fasciculations may follow the weakness: they are expected in a territory already affected.";
+  if (has("LATE_OPTIC_ATROPHY")) text += es ? " La palidez papilar aparece semanas después de la lesión del nervio óptico: es esperable en un ojo ya afectado." : " Disc pallor appears weeks after an optic nerve lesion: it is expected in an eye already affected.";
   if (has("LATE_AREFLEXIA")) text += es ? " Los reflejos pueden tardar en perderse en una polirradiculoneuropatía." : " Reflexes may take days to disappear in a polyradiculoneuropathy.";
   const past = ev.carried.filter((c) => !c.pointer.startsWith("/sensory/overall/"));
   if (past.length) { const xs = [...new Set(past.map((c) => signName(c.pointer, get(exams[c.index].exam, c.pointer), l)).filter((x): x is string => !!x))].slice(0, 3);

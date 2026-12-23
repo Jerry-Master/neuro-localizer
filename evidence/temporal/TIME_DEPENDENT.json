@@ -1,7 +1,14 @@
 {
   "id": "TIME_DEPENDENT",
-  "claim": "Debilidad flácida o arrefléxica con una lesión central en cabeza, o paraparesia flácida bilateral con la cola de caballo en cabeza: la localización depende de la fase; reevaluar en 1–2 semanas. Confianza ≤ 0,8, salvo con la cola de caballo y anestesia en silla de montar.",
+  "claim": "Lesión central en cabeza con un miembro flácido o arrefléxico en el lado que esa lesión afecta, o paraparesia flácida bilateral con la cola de caballo en cabeza: la localización depende de la fase; reevaluar en 1–2 semanas. Confianza ≤ 0,8 si la lectura descansa en la flacidez; sin tope si hay un signo independiente (encefálico, o anestesia en silla de montar en la cola).",
   "sources": [
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.1 (signos de primera y segunda motoneurona)",
+      "type": "textbook",
+      "page": "239",
+      "quote": "Note that with acute upper motor neuron lesions, flaccid paralysis with decreased tone and decreased reflexes may initially occur and gradually, over hours or even months, develop into spastic paresis.",
+      "url": null
+    },
     {
       "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.2 (shock medular)",
       "type": "textbook",
@@ -25,5 +32,5 @@
     }
   ],
   "verdict": "partial",
-  "notes": "ALG-F-09 d. La fuente respalda la fase flácida y los plazos de reaparición de los reflejos. El tope 0,8 y las 12 semanas a partir de las que ya no se atribuye a shock (FLACCID_PERSISTS) son criterio de revisión, sin cifra en la fuente: PENDIENTE de validación clínica."
+  "notes": "ALG-F-09 d. La fuente respalda la fase flácida y los plazos de reaparición de los reflejos. El tope 0,8, qué signos lo levantan y las 12 semanas a partir de las que ya no se atribuye a shock (FLACCID_PERSISTS) son criterio de revisión, sin cifra en la fuente: PENDIENTE de validación clínica."
 }
