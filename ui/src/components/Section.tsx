@@ -1,6 +1,6 @@
 import { Check, ChevronDown, CircleDashed, CircleHelp, OctagonAlert, Plus, Sparkles, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { isSided, leafPtr, leavesOf, MODALITIES, MODALITY_LABELS } from '../catalog/catalog'
+import { isSided, leafPtr, leavesOf, MODALITIES, MODALITY_LABELS, PATTERN_GROUPS, SYNDROMES } from '../catalog/catalog'
 import type { Field, Group, Section } from '../catalog/types'
 import { useApp, useT } from '../app/ctx'
 import { shortcutPatches } from '../model/store'
@@ -8,6 +8,7 @@ import { isDefaultSection, sectionSummary } from '../model/defaults'
 import { ux } from '../i18n/ux'
 import { SensoryLevel } from './SensoryLevel'
 import { FieldRow } from './FieldRow'
+import { presetPatches } from '../model/presets'
 import { PresetBar } from './PresetBar'
 
 const fieldHasValue = (fl: Field, entries: Record<string, unknown>) => leavesOf(fl).some((p) => p in entries) || Object.keys(entries).some((k) => k.startsWith(fl.ptr.replace('/{S}', '') + '/'))
@@ -83,7 +84,21 @@ function GroupView({ g, showMoreFields }: { g: Group; showMoreFields: boolean })
     <div className="nl-group" id={`grp-${g.id}`} data-group={g.id}>
       {g.title && <h4 className="nl-group-title">{g.title[l]}</h4>}
       {g.presets && <PresetBar presets={g.presets} />}
+      {g.id === 'sens.overall' && <SensoryPatterns />}
       <div className="nl-group-grid">{fields.map((fl) => <FieldRow key={fl.ptr} fl={fl} />)}</div>
+    </div>
+  )
+}
+
+/** Patterns one tap away (UI-F-09): each chip opens its rows, which live under «Más»; half of the face fills the trigeminal fields. */
+function SensoryPatterns() {
+  const { l, dispatch, toggleMore, state } = useApp()
+  const open = (id: string) => { toggleMore('sensory.more', true); window.setTimeout(() => document.getElementById(`grp-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80) }
+  const face = SYNDROMES.find((x) => x.id === 'hemiface')!
+  return (
+    <div className="nl-presets" role="group" aria-label={ux('sens.patterns', l)}>
+      {PATTERN_GROUPS.map((p) => { const on = Object.keys(state.entries).some((k) => k.startsWith(`/sensory/patterns/${p.id.split('.').pop()}/`)); return <button key={p.id} type="button" data-pattern={p.id} aria-pressed={on} className={`nl-chip${on ? ' is-on' : ''}`} onClick={() => open(p.id)}>{p.label[l]}</button> })}
+      {(['R', 'L'] as const).map((s) => <button key={s} type="button" data-pattern={`hemiface.${s}`} className="nl-chip" onClick={() => dispatch({ type: 'propose', patches: presetPatches(face, s), raw: face.label[l] })}>{ux('sens.hemiface', l, { s: l === 'es' ? (s === 'R' ? 'derecha' : 'izquierda') : s === 'R' ? 'Right' : 'Left' })}</button>)}
     </div>
   )
 }

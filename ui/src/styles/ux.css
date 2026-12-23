@@ -218,3 +218,5 @@ html { scroll-padding-bottom: calc(max(var(--nl-actionbar-h), var(--nl-actionbar
 
 /* word → where, side, grade */
 .nl-builder-limb { display: flex; flex-wrap: wrap; gap: 6px; } .nl-builder-chip { min-height: 44px; min-width: 44px; } .nl-syndrome > .nl-field-label { margin-top: 4px; }
+
+.nl-noted { padding: 10px 14px; border-left: 4px solid var(--nl-surface-3); background: var(--nl-surface-2); } .nl-noted p { margin: 2px 0 0; }

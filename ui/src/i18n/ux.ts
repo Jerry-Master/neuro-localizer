@@ -15,6 +15,8 @@ export const UX = {
   'result.coarse': e('Localización aproximada', 'Approximate localization'),
   'result.proposed': e('Localización propuesta', 'Proposed localization'), 'result.moreFindings': e('y {n} hallazgos más', 'and {n} more findings'), 'result.moreFindings.one': e('y 1 hallazgo más', 'and 1 more finding'),
   'result.affected': e('Afectado', 'Affected'), 'result.affectedMaybe': e('Probablemente afectado', 'Probably affected'), 'result.spared': e('Respetado', 'Spared'),
+  'result.noted': e('Anotado, aún no cuenta para localizar', 'Noted, not used to localize yet'), 'result.notedHelp': e('Estos hallazgos todavía no tienen reglas: no han cambiado la localización ni los porcentajes.', 'These findings have no rules yet: they changed neither the localization nor the percentages.'),
+  'sens.patterns': e('Patrones', 'Patterns'), 'sens.hemiface': e('Hemicara {s}', '{s} half of the face'),
   'result.unexplained': e('Sin explicar', 'Not explained'),
   'result.examine.title': e('Explora estas secciones', 'Examine these sections'),
   'result.examine.help': e('Toca una sección para abrirla en la exploración.', 'Tap a section to open it in the examination.'),

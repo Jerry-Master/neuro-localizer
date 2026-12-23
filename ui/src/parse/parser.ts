@@ -764,7 +764,7 @@ const ambiguous: Rule = (s, _si, o) => {
 const RULES: Rule[] = [orientation, gcs, nihss, pupils, eom, cranialGlobal, facial, fields, plantar, pyramidal, clonus, reflexes, strength, romberg, coordination, gait, meningeal, speech, sensory]
 
 // Topic words used to decide whether a comma-separated piece starts a new clause or continues the previous one.
-const TOPIC = /\b(fuerza|fza|balance|mrc|strength|power|rots?|dtrs?|reflej\w*|reflex\w*|rcp|plantar\w*|babinsk\w*|hoffman+|chaddock|clon\w*|romberg|dedo|talon|dismetri\w*|marcha|gait|tandem|rigidez|kernig|brudzinsk\w*|disartri\w*|afasi\w*|sensibilidad|hipoestesi\w*|nivel|pupilas|picnr|perrla|moe|eomi|nista\w*|ptosis|pares|ppcc|pc|glasgow|gcs|nihss|o&a|a&o|coc|facial|pfc|pfp|campos|hemianop\w*|hh[di]?|rinne|weber|hipoacusi\w*|cofosis|audicion|tinnitus|acufeno\w*|diplopi\w*|ino|fo|av)\b|\b[0-5][+-]?\/5\b/
+const TOPIC = /\b(fuerza|fza|balance|mrc|strength|power|rots?|dtrs?|reflej\w*|reflex\w*|rcp|plantar\w*|babinsk\w*|hoffman+|chaddock|clon\w*|romberg|dedo|talon|dismetri\w*|marcha|gait|tandem|rigidez|kernig|brudzinsk\w*|disartri\w*|afasi\w*|sensibilidad|hipoestesi\w*|nivel|pupilas|picnr|perrla|moe|eomi|nista\w*|ptosis|pares|ppcc|pc|glasgow|gcs|nihss|o&a|a&o|coc|facial|pfc|pfp|campos|hemianop\w*|hh[di]?|lasegue|bragard|spurling|tinel|phalen|froment|lhermitte|hallpike|temblor|bradicinesia|corea|atetosis|distonia|mioclonias?|asterixis|cefalea|mmse|moca|rinne|weber|hipoacusi\w*|cofosis|audicion|tinnitus|acufeno\w*|diplopi\w*|ino|fo|av)\b|\b[0-5][+-]?\/5\b/
 
 const touched = (o: Out) => [...o.findings.map((f) => f.ptr), ...o.pending.flatMap((q) => q.options.flatMap((x) => x.patch.map((p) => p.ptr)))]
 const template = (ptr: string) => ptr.replace(/\/(L|R)(?=\/|$)/, '/{S}')
