@@ -34,7 +34,7 @@ describe('evidence phrases', () => {
 })
 
 describe('affected and spared', () => {
-  const lists = (n: string, l: 'es' | 'en' = 'es') => { const { out, h } = run(n); return affectedOf(out, h, reg as any, l) }
+  const lists = (n: string, l: 'es' | 'en' = 'es') => { const { out, h, exam } = run(n); return affectedOf(out, h, exam, reg as any, l) }
   it('anterior cord: the tracts with their level, and the spared posterior column', () => {
     expect(lists('anterior_cord_t10')).toEqual({ probable: false,
       affected: ['Vía corticoespinal lateral T8, ambos lados — fuerza', 'Vía espinotalámica T8, ambos lados — dolor y temperatura', 'Asta anterior T8, ambos lados — segunda motoneurona'],
@@ -46,5 +46,46 @@ describe('affected and spared', () => {
   })
   it('never lists a structure as affected and spared at once, nor technical ids', () => {
     for (const n of names) for (const l of ['es', 'en'] as const) { const a = lists(n, l); for (const x of [...a.affected, ...a.spared]) expect(x, n).not.toMatch(TECH); expect(a.affected.filter((x) => a.spared.includes(x))).toEqual([]) }
+  })
+  it('«spared» needs its function examined and normal', () => {
+    const { out, h, exam } = run('lacunar_pure_motor_right'), of = (x: any) => affectedOf(out, h, x, reg as any, 'es').spared
+    expect(of(exam)).toHaveLength(1)
+    expect(of({ ...exam, sensory: undefined })).toEqual([])
+    expect(of({ ...exam, sensory: { overall: { ...exam.sensory.overall, pain_temp: 'abnormal' } } })).toEqual([])
+    expect(lists('cauda_equina').spared).toEqual([])
+  })
+  it('in English no structure disappears', () => {
+    for (const n of names) { const es = lists(n), en = lists(n, 'en'); expect(en.affected.length, n).toBe(es.affected.length); expect(en.spared.length, n).toBe(es.spared.length); for (const x of en.affected) expect(x, n).not.toMatch(/ lado | ambos lados/) }
+  })
+  it('lists exactly what the viewer paints, and nothing when the engine abstains', () => {
+    const { out, h, exam } = run('left_mca')
+    expect(affectedOf({ ...out, highlight: { ...out.highlight, regions: [] } }, h, exam, reg as any, 'es').affected).toEqual([])
+    const zone = { ...h, level: 'pns_unspecified', side: 'L' }
+    expect(affectedOf({ ...out, hypotheses: [zone], highlight: { regions: [] } }, zone, exam, reg as any, 'es')).toMatchObject({ probable: true })
+    expect(affectedOf({ ...out, hypotheses: [zone], highlight: { regions: [] } }, zone, exam, reg as any, 'es').affected.length).toBeGreaterThan(0)
+  })
+  it('a tie lists the structures of every alternative as probable', () => {
+    const { out, h, exam } = run('left_mca')
+    const b = { ...h, id: 'B', structure: { short_label: 'B' } }, a = { ...h, structure: { ...h.structure, short_label: 'A' } }
+    const tie = { ...out, summary: { ...out.summary, most_likely: undefined }, headline: { ...out.headline, alternatives: ['A', 'B'] }, hypotheses: [a, b], highlight: { regions: [{ atlas_id: 'ctx.l.precentral', role: 'lesion', hypothesis: h.id }, { atlas_id: 'ctx.l.cuneus', role: 'lesion', hypothesis: 'B' }] } }
+    expect(affectedOf(tie, a, exam, reg as any, 'es')).toMatchObject({ probable: true, spared: [], affected: [expect.stringContaining('Corteza motora'), expect.stringContaining('Cúneo')] })
+  })
+})
+
+describe('evidence says only what was recorded', () => {
+  const say = (explains: string[], exam: any, l: 'es' | 'en' = 'es') => evidencePhrases({ explains }, exam, l).map((x) => x.text)
+  it('a normal forehead with a normal face is not a facial palsy', () => {
+    const xs = say(['/cranial_nerves/VII/forehead/R'], { cranial_nerves: { VII: { forehead: { R: 'normal' }, lower_face: { R: 'normal' } } } })
+    expect(xs.join()).not.toMatch(/Parálisis/); expect(xs).toHaveLength(1)
+  })
+  it('crossed or uneven reflexes are told side by side', () => {
+    const p = (r: string, s: string) => `/reflexes/deep_tendon/${r}/${s}`
+    const xs = say([p('biceps', 'R'), p('triceps', 'R'), p('patellar', 'L'), p('achilles', 'L')], { reflexes: { deep_tendon: { biceps: { R: '3+' }, triceps: { R: '3+' }, patellar: { L: '3+' }, achilles: { L: '3+' } } } })
+    expect(xs).toEqual(['Reflejos vivos en el brazo derecho', 'Reflejos vivos en la pierna izquierda'])
+  })
+  it('sensation keeps its modality, and vibration is not lost behind a pain level', () => {
+    const xs = say(['/sensory/level/pain_temp/R', '/sensory/overall/pain_temp', '/sensory/overall/vibration', '/sensory/regions/light_touch/C6/R'],
+      { sensory: { level: { pain_temp: { R: 'T8' } }, overall: { pain_temp: 'abnormal', vibration: 'abnormal' }, regions: { light_touch: { C6: { R: 'hypo' } } } } })
+    expect(xs).toEqual(['Nivel sensitivo T8 (termoalgésica)', 'Sensibilidad táctil alterada C6 (lado derecho)', 'Sensibilidad vibratoria alterada'])
   })
 })

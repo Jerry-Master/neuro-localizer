@@ -68,6 +68,9 @@ export const NAMES: Record<string, string[]> = {
   '/notes/eye/pursuit': ['seguimiento ocular'],
   '/notes/eye/saccades': ['movimientos sacadicos'],
   '/notes/maneuvers/lasegue/{S}': ['elevacion de la pierna recta', 'signo de lasegue'],
+  '/notes/maneuvers/crossed_lasegue/{S}': ['lasegue cruzado', 'lasegue contralateral', 'signo de fajersztajn', 'crossed straight leg raise'],
+  '/notes/movement/hemiballism/{S}': ['hemibalismo', 'hemibalismus', 'balismo'],
+  '/notes/eye/convergence_retraction': ['nistagmo de convergencia retraccion', 'nistagmo convergencia retraccion', 'convergencia retraccion', 'nistagmo retractorio'],
   '/notes/maneuvers/lhermitte': ['signo de lhermitte'],
   '/notes/gait/freezing': ['freezing', 'congelacion'],
   '/notes/autonomic/orthostatic': ['hipotension postural'],
@@ -437,7 +440,7 @@ function nerveSensation(raw: string, low: string, o: Sink): boolean {
 
 const PATTERN_RE: [RegExp, string][] = [
   [/\bguante y calcetin|\bcalcetin y guante|\bstocking[- ]glove|\bglove and stocking/, 'stocking_glove'], [/\bcalcetin|\bstocking/, 'stocking'], [/\bsilla de montar|\bsaddle/, 'saddle'],
-  [/\bsuspendid|\bsuspended/, 'suspended'], [/\bcruzad|\bcrossed/, 'crossed'], [/\bpatron hemicorporal|\bhemibody/, 'hemibody'],
+  [/\bsuspendid|\bsuspended/, 'suspended'], [/(?<!lasegue )\bcruzad|\bcrossed(?! straight)/, 'crossed'], [/\bpatron hemicorporal|\bhemibody/, 'hemibody'],
 ]
 const BOUNDS: [RegExp, string][] = [
   [/dedos (de la mano|de las manos)/, 'fingers'], [/dedos (del pie|de los pies)/, 'toes'], [/tobillo/, 'ankle'], [/pantorrilla/, 'mid_calf'], [/rodilla/, 'knee'], [/muslo/, 'thigh'], [/muneca/, 'wrist'], [/antebrazo/, 'forearm'],

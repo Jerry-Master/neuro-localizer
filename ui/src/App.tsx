@@ -300,8 +300,11 @@ export function App() {
     </main>
   )
 
+  // Over the course every date has its own review: say which one, and go on to the next date with something to confirm.
+  const nextReview = inEvo ? series.exams.find((d) => d.id !== series.active && reviewCounts(d.state.entries, d.state.pending.length).unconf + d.state.pending.length > 0) : undefined
   const reviewSheet = panel === 'review' && (
-    <Sheet title={t('review.title')} subtitle={reviewSubtitle} onClose={() => setPanel(null)} tall variant={desktop ? 'dialog' : 'sheet'} footer={<ReviewFooter onKeep={() => setPanel(null)} />}>
+    <Sheet key={inEvo ? series.active : 'one'} title={inEvo ? evo('review.date', l, { d: longDate(activeExam(series).at, l) }) : t('review.title')}
+      subtitle={[reviewSubtitle, nextReview && evo('review.next', l, { d: longDate(nextReview.at, l) })].filter(Boolean).join(' · ')} onClose={() => setPanel(null)} tall variant={desktop ? 'dialog' : 'sheet'} footer={<ReviewFooter onKeep={() => setPanel(null)} onDone={() => { if (nextReview) dispatch({ type: 'selectDate', id: nextReview.id }); else setPanel(null) }} />}>
       <ReviewBody />
     </Sheet>
   )
