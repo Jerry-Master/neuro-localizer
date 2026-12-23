@@ -15,6 +15,7 @@ import { correctText, type Correction } from './correct'
 import { deniesClause, negatedBefore } from './negation'
 import { splitDictation } from './split'
 import { lexiconPass } from './lexicon'
+import { hearingPass } from './hearing'
 import lexiconData from './lexicon-data.json'
 
 export type Side = 'L' | 'R'
@@ -763,7 +764,7 @@ const ambiguous: Rule = (s, _si, o) => {
 const RULES: Rule[] = [orientation, gcs, nihss, pupils, eom, cranialGlobal, facial, fields, plantar, pyramidal, clonus, reflexes, strength, romberg, coordination, gait, meningeal, speech, sensory]
 
 // Topic words used to decide whether a comma-separated piece starts a new clause or continues the previous one.
-const TOPIC = /\b(fuerza|fza|balance|mrc|strength|power|rots?|dtrs?|reflej\w*|reflex\w*|rcp|plantar\w*|babinsk\w*|hoffman+|chaddock|clon\w*|romberg|dedo|talon|dismetri\w*|marcha|gait|tandem|rigidez|kernig|brudzinsk\w*|disartri\w*|afasi\w*|sensibilidad|hipoestesi\w*|nivel|pupilas|picnr|perrla|moe|eomi|nista\w*|ptosis|pares|ppcc|pc|glasgow|gcs|nihss|o&a|a&o|coc|facial|pfc|pfp|campos|hemianop\w*|hh[di]?|diplopi\w*|ino|fo|av)\b|\b[0-5][+-]?\/5\b/
+const TOPIC = /\b(fuerza|fza|balance|mrc|strength|power|rots?|dtrs?|reflej\w*|reflex\w*|rcp|plantar\w*|babinsk\w*|hoffman+|chaddock|clon\w*|romberg|dedo|talon|dismetri\w*|marcha|gait|tandem|rigidez|kernig|brudzinsk\w*|disartri\w*|afasi\w*|sensibilidad|hipoestesi\w*|nivel|pupilas|picnr|perrla|moe|eomi|nista\w*|ptosis|pares|ppcc|pc|glasgow|gcs|nihss|o&a|a&o|coc|facial|pfc|pfp|campos|hemianop\w*|hh[di]?|rinne|weber|hipoacusi\w*|cofosis|audicion|tinnitus|acufeno\w*|diplopi\w*|ino|fo|av)\b|\b[0-5][+-]?\/5\b/
 
 const touched = (o: Out) => [...o.findings.map((f) => f.ptr), ...o.pending.flatMap((q) => q.options.flatMap((x) => x.patch.map((p) => p.ptr)))]
 const template = (ptr: string) => ptr.replace(/\/(L|R)(?=\/|$)/, '/{S}')
@@ -891,7 +892,10 @@ export function parseText(text: string): ParseOutput {
   for (const sentence of segments(fixed.text)) {
     const f0 = o.findings.length, p0 = o.pending.length
     // Dictionary pass (colloquial phrases, eponyms, syndromes): what it reads is proposed, the rest goes to the rules.
-    const lex = lexiconPass(sentence.raw, (full, a, b) => readingOf(full).key !== readingOf(full.slice(0, a) + ' ' + full.slice(b)).key)
+    const ears = hearingPass(sentence.raw)
+    o.findings.push(...ears.findings); o.pending.push(...ears.pending)
+    if (!ears.rest.trim()) continue
+    const lex = lexiconPass(ears.rest, (full, a, b) => readingOf(full).key !== readingOf(full.slice(0, a) + ' ' + full.slice(b)).key)
     o.findings.push(...lex.findings); o.pending.push(...lex.pending)
     // «incluye / respeta la cara» belongs to the hemibody or hemiparesis pattern of this sentence, not to the rules.
     const face = faceModifier(lex.rest)

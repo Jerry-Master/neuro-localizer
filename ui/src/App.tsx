@@ -24,7 +24,8 @@ import { NATURES, ResultCard } from './components/Result'
 import { viewerPayload } from './result/highlight'
 import { present } from './result/present'
 import { ReviewBody, ReviewFooter, reviewCounts } from './components/Review'
-import { SearchBox, SyndromeBody } from './components/Search'
+import { SearchBox, BuilderBody, SyndromeBody } from './components/Search'
+import type { Builder } from './catalog/builders'
 import type { Hit } from './model/search'
 import { proposePreset, type PresetSide } from './model/presets'
 import type { Preset } from './catalog/types'
@@ -34,7 +35,7 @@ import { Sheet } from './components/Sheet'
 import { ConfirmDialog } from './components/ConfirmDialog'
 import { ViewerPanel } from './components/Viewer'
 
-type Panel = null | 'voice' | 'review' | 'final' | 'examples' | 'syndrome'
+type Panel = null | 'voice' | 'review' | 'final' | 'examples' | 'syndrome' | 'builder'
 const useDesktop = () => {
   const q = '(min-width: 1100px)'
   const [d, setD] = useState(() => typeof matchMedia !== 'undefined' && matchMedia(q).matches)
@@ -68,6 +69,7 @@ export function App() {
   const [toastMsg, setToastMsg] = useState<string | null>(null)
   const [menu, setMenu] = useState(false)
   const [syn, setSyn] = useState<Preset | null>(null)
+  const [builder, setBuilder] = useState<Builder | null>(null)
   const [synSide, setSynSide] = useState<PresetSide | undefined>(undefined)
   const [mobileResult, setMobileResult] = useState(false)
   // The fixed «Localizar» bar can wrap and grow: publish its real height so nothing (checkbox, last cards, Anosognosia) hides under it.
@@ -207,6 +209,7 @@ export function App() {
   }
   const onPick = (h: Hit) => {
     if (h.kind === 'syndrome') { setSyn(h.preset); setSynSide(h.side); setPanel('syndrome'); return }
+    if (h.kind === 'builder') { setBuilder(h.builder); setSynSide(h.side); setPanel('builder'); return }
     if (h.kind === 'item') goTo(h.section.id, h.field.ptr, h.group.id, !!h.group.more || !!h.field.more, h.side)
     else if (h.kind === 'group') goTo(h.section.id, undefined, h.group.id, !!h.group.more)
     else goTo(h.section.id)
@@ -264,14 +267,18 @@ export function App() {
   const evoMain = (
     <main className="nl-evo-main">
       {engineError && <p className="nl-notice nl-notice-warn" role="alert">{t('copy.error.engine')}</p>}
+      {series.exams.map((d) => ({ d, n: reviewCounts(d.state.entries, d.state.pending.length).unconf + d.state.pending.length })).filter((x) => x.n > 0).map(({ d, n }) => (
+        <button key={d.id} type="button" className="nl-review-banner" data-review-date={d.at} onClick={() => { dispatch({ type: 'selectDate', id: d.id }); setPanel('review') }}>
+          <ListChecks size={20} aria-hidden="true" />{longDate(d.at, l)}: {trn('actionbar.pending', n, l)}<span className="nl-review-banner-cta">{t('actionbar.review')}</span>
+        </button>))}
       <EvolutionView series={series} rows={rows} scale={scale} picked={scalePick?.id === series.active} onScale={(s) => setScalePick({ id: series.active, scale: s })} desktop={desktop} onSelect={(id) => dispatch({ type: 'selectDate', id })} onOnset={() => setDateSheet({ kind: 'onset' })}
-        onEditDate={(id) => setDateSheet({ kind: 'edit', id })} onAddChange={() => { setEvoView(false); setOpen(''); window.scrollTo(0, 0) }}
+        onDictate={() => setPanel('voice')} onEditDate={(id) => setDateSheet({ kind: 'edit', id })} onAddChange={() => { setEvoView(false); setOpen(''); window.scrollTo(0, 0) }}
         onCell={(ptr) => { const hit = lookupLeaf(ptr); if (hit) goTo(hit.ref.section.id, hit.ref.field.ptr, hit.ref.group.id, !!hit.ref.group.more || !!hit.ref.field.more, hit.side) }} />
     </main>
   )
 
   const reviewSheet = panel === 'review' && (
-    <Sheet title={t('review.title')} subtitle={reviewSubtitle} onClose={() => setPanel(null)} tall footer={<ReviewFooter onKeep={() => setPanel(null)} />}>
+    <Sheet title={t('review.title')} subtitle={reviewSubtitle} onClose={() => setPanel(null)} tall variant={desktop ? 'dialog' : 'sheet'} footer={<ReviewFooter onKeep={() => setPanel(null)} />}>
       <ReviewBody />
     </Sheet>
   )
@@ -327,10 +334,10 @@ export function App() {
             {localizeBtn}
           </div>
         )}
-        {reviewSheet && !desktop && reviewSheet}
+        {reviewSheet && (!desktop || inEvo) && reviewSheet}
         {panel === 'voice' && (
           <Sheet title={t('voice.title')} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
-            <VoiceCapture initialText={params.get('review') ?? ''} onDone={() => setPanel('review')} />
+            <VoiceCapture initialText={params.get('review') ?? ''} dated={inEvo ? { series, dispatch } : undefined} onDone={() => setPanel('review')} />
           </Sheet>
         )}
         {panel === 'examples' && (
@@ -360,6 +367,11 @@ export function App() {
         {panel === 'syndrome' && syn && (
           <Sheet title={syn.group === 'cn.VII' ? `${ux('syndrome.facial', l)} ${syn.label[l].toLowerCase()}` : syn.label[l]} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
             <SyndromeBody key={`${syn.id}:${synSide ?? ''}`} preset={syn} initialSide={synSide} onApply={(side) => applySyndrome(syn, side)} />
+          </Sheet>
+        )}
+        {panel === 'builder' && builder && (
+          <Sheet title={builder.label[l]} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
+            <BuilderBody key={`${builder.id}:${synSide ?? ''}`} builder={builder} initialSide={synSide} onApply={(patches) => { dispatch({ type: 'propose', patches, raw: builder.label[l] }); setBuilder(null); setPanel('review') }} />
           </Sheet>
         )}
         {panel === 'final' && (

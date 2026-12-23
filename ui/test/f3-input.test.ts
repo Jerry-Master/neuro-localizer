@@ -51,7 +51,8 @@ describe('f3 · buscador', () => {
       const motor = search(q).find((h) => h.kind === 'section' && h.section.id === 'motor')
       expect(motor, q).toBeDefined()
     }
-    expect(search('debilidad')[0]).toMatchObject({ kind: 'section', section: { id: 'motor' } })
+    // UI-F-15: first the sheet that asks where, on which side and how much; the section comes right after.
+    expect(search('debilidad')[0]).toMatchObject({ kind: 'builder', builder: { id: 'weakness' } })
     // «paresia» ya llegaba a los músculos (lista de abreviaturas): se mantiene.
     expect(search('paresia')[0]).toMatchObject({ kind: 'item', section: { id: 'motor' } })
   })

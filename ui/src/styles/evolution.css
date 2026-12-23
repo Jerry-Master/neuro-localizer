@@ -88,7 +88,10 @@
 .nl-evo-empty { margin: 0; padding: 14px 15px; color: var(--nl-text-muted); }
 .nl-evo-rest { width: calc(100% - 4px); margin: 4px 2px 0; min-height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border: 0; background: var(--nl-bg); color: var(--nl-text-muted); font: inherit; cursor: pointer; }
 .nl-evo-rest .nl-evo-act { display: grid; place-items: center end; }
-.nl-evo-add { display: flex; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 24px); margin: 4px 12px 10px; background: var(--nl-blue-tint); color: var(--nl-primary); font: 700 .9375rem var(--nl-font-display); letter-spacing: .1em; text-transform: uppercase; }
+.nl-evo-add { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: var(--nl-blue-tint); color: var(--nl-primary); font: 700 .9375rem var(--nl-font-display); letter-spacing: .1em; text-transform: uppercase; }
+
+.nl-evo-adds { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 12px 10px; }
+.nl-when { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; } .nl-when li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 6px 10px; border-left: 3px solid var(--nl-primary); background: var(--nl-blue-tint); } .nl-when li.is-bad { border-left-color: var(--nl-accent); background: var(--nl-orange-tint); } .nl-when p { flex: 1 1 60%; margin: 0; font-size: .9375rem; line-height: 1.35; } .nl-when .nl-evo-act { font-size: .8125rem; }
 
 /* ---- bottom bar ---- */
 .nl-evo-bar { justify-content: flex-end; gap: 6px; padding-left: max(16px, calc((100vw - 1132px) / 2)); padding-right: max(16px, calc((100vw - 1132px) / 2)); border-top: 0; }

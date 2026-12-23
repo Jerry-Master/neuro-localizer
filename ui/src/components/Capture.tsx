@@ -6,6 +6,10 @@ import { DICTATION_EXAMPLES } from '../model/dictation-examples'
 import { parseText } from '../parse/parser'
 import { defaultStt, type SttProvider, type SttSession } from '../providers/stt'
 import type { Source } from '../model/types'
+import { evo } from '../i18n/evo'
+import { longDate } from '../model/moment'
+import { activeExam, dateProblem, type SeriesAction, type SeriesState } from '../model/series'
+import { timedParts } from '../parse/when'
 
 /** Text → deterministic parser → findings proposed as "Sin confirmar" (never sent to the engine directly). */
 export function useImport() {
@@ -16,7 +20,7 @@ export function useImport() {
   }
 }
 
-export function VoiceCapture({ onDone, stt = defaultStt, initialText = '' }: { onDone: () => void; stt?: SttProvider; initialText?: string }) {
+export function VoiceCapture({ onDone, stt = defaultStt, initialText = '', dated }: { onDone: () => void; stt?: SttProvider; initialText?: string; /** dictating over the course: time expressions choose the date */ dated?: { series: SeriesState; dispatch: (a: SeriesAction) => void } }) {
   const { l } = useApp()
   const { t } = useT()
   const imp = useImport()
@@ -24,6 +28,21 @@ export function VoiceCapture({ onDone, stt = defaultStt, initialText = '' }: { o
   const [interim, setInterim] = useState('')
   const [listening, setListening] = useState(false)
   const [error, setError] = useState<'denied' | 'unsupported' | 'failed' | null>(stt.supported ? null : 'unsupported')
+  const [skip, setSkip] = useState<ReadonlySet<number>>(new Set())
+  const act = dated ? activeExam(dated.series) : null
+  const parts = dated && act ? timedParts(text, { onset: dated.series.onset?.at, active: act.at }, skip) : []
+  const rows = parts.map((p) => {
+    const w = p.when, at = w ? w.at : act!.at
+    const known = !!at && dated!.series.exams.some((d) => d.at === at)
+    const bad = w?.problem ?? (at && !known && dateProblem(dated!.series, at) === 'before' ? 'before' as const : null)
+    return { ...p, at, known, bad }
+  })
+  const blocked = rows.some((r) => r.bad)
+  const process = () => {
+    if (!dated || !act) { imp('voice', text); onDone(); return }
+    for (const r of rows) { dated.dispatch(r.when ? { type: 'goDate', at: r.at! } : { type: 'selectDate', id: act.id }); imp('voice', r.text) }
+    onDone()
+  }
   const session = useRef<SttSession | null>(null)
   const base = useRef('')
   useEffect(() => () => session.current?.stop(), [])
@@ -57,14 +76,25 @@ export function VoiceCapture({ onDone, stt = defaultStt, initialText = '' }: { o
           {DICTATION_EXAMPLES[l].map((x) => <button type="button" key={x} className="nl-chip nl-dict-example" onClick={() => setText(x)}>{x}</button>)}
         </div>
       )}
+      {dated && !text.trim() && <p className="nl-small nl-muted">{evo('when.help', l)}</p>}
+      {dated && text.trim() && !listening && rows.some((r) => r.when) && (
+        <div data-when>
+          <p className="nl-field-label">{evo('when.title', l)}</p>
+          <ul className="nl-when">{rows.map((r, i) => (
+            <li key={i} className={r.bad ? 'is-bad' : ''}>
+              <p>{r.bad ? evo(`when.${r.bad}`, l, { x: r.when!.raw }) : <><b>{longDate(r.at!, l)}</b>{!r.known && ` (${evo('when.new', l)})`}: {r.text}</>}</p>
+              {r.when && <button type="button" className="nl-evo-act" onClick={() => setSkip(new Set([...skip, r.when!.n]))}>{evo('when.not', l)}</button>}
+            </li>))}</ul>
+        </div>
+      )}
       <label className="nl-field">
         <span className="nl-field-label">{t('voice.typed')}</span>
-        <textarea className="nl-textarea" rows={5} value={text} onChange={(e) => setText(e.target.value)} />
+        <textarea className="nl-textarea" rows={5} value={text} onChange={(e) => { setText(e.target.value); setSkip(new Set()) }} />
       </label>
     </div>
     <footer className="nl-sheet-foot">
-      <button type="button" className="nl-btn nl-btn-primary nl-grow" disabled={!text.trim() || listening}
-        onClick={() => { imp('voice', text); onDone() }}>{t('voice.process')}</button>
+      <button type="button" className="nl-btn nl-btn-primary nl-grow" disabled={!text.trim() || listening || blocked}
+        onClick={process}>{t('voice.process')}</button>
     </footer>
     </>
   )
