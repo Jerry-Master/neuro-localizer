@@ -1,6 +1,6 @@
 {
-  "schema_version": "0.4.3",
-  "registry_version": "0.4.3-draft",
+  "schema_version": "0.5.0",
+  "registry_version": "0.4.4-draft",
   "exam_id": "ex-asa-infarct-day0-flaccid",
   "engine": {
     "version": "<engine>",
@@ -451,7 +451,7 @@
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.4.3-draft",
+    "registry_version": "0.4.4-draft",
     "case_id": "ex-asa-infarct-day0-flaccid",
     "regions": [
       {
@@ -543,8 +543,12 @@
   ],
   "warnings": [
     {
-      "code": "SPINAL_SHOCK_POSSIBLE",
-      "text": "Debilidad flácida y sin reflejos en un cuadro medular: puede tratarse de shock medular.",
+      "code": "SEGMENT_NOT_VERTEBRAL",
+      "text": "Segmento medular T1–T12 ≠ nivel vertebral: ≈ cuerpo vertebral C7–T9, ±1 nivel (variable entre individuos; no confundir con la apófisis espinosa)."
+    },
+    {
+      "code": "TIME_DEPENDENT",
+      "text": "La flacidez o la falta de reflejos puede ser solo la fase aguda: esta localización depende del momento de la exploración. Conviene reevaluar en 1–2 semanas.",
       "pointers": [
         "/motor/tone/lower_limb/L",
         "/reflexes/deep_tendon/patellar/L",
@@ -552,11 +556,26 @@
         "/motor/tone/lower_limb/R",
         "/reflexes/deep_tendon/patellar/R",
         "/reflexes/deep_tendon/achilles/R"
-      ]
-    },
-    {
-      "code": "SEGMENT_NOT_VERTEBRAL",
-      "text": "Segmento medular T1–T12 ≠ nivel vertebral: ≈ cuerpo vertebral C7–T9, ±1 nivel (variable entre individuos; no confundir con la apófisis espinosa)."
+      ],
+      "time": {
+        "reading": "acute_central",
+        "would_change": "Si aparecen espasticidad, reflejos vivos o Babinski, se confirma la lesión central. Si la flacidez persiste, hay que pensar en segunda motoneurona.",
+        "reexamine": [
+          "/motor/tone/lower_limb/L",
+          "/reflexes/deep_tendon/patellar/L",
+          "/reflexes/deep_tendon/achilles/L",
+          "/reflexes/plantar/L",
+          "/motor/tone/lower_limb/R",
+          "/reflexes/deep_tendon/patellar/R",
+          "/reflexes/deep_tendon/achilles/R",
+          "/reflexes/plantar/R",
+          "/sphincters/anal_tone"
+        ],
+        "reassess_days": [
+          7,
+          14
+        ]
+      }
     },
     {
       "code": "CONUS_CAUDA_IMAGING",

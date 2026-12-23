@@ -11,6 +11,7 @@ import { segIndex, segShift, segToken } from "./segments.ts";
 import { findMultifocal, findVetoed, type MfHyp, type MfResult } from "./multifocal.ts";
 import { ladder, CONFIDENT } from "./summary.ts";
 import { discriminate, setPtr, shortLabel } from "./discriminate.ts";
+import { acuteReading, SHOCK_WINDOW_DAYS, REASSESS_DAYS, TIME_CAP, type Timing } from "./temporal.ts";
 import { APHASIA_NAME, NERVE_NAME, SIDE_F, SIDE_LADO, SIDE_WORD, TOWARD, T, W, render, type Locale } from "./i18n.ts";
 
 /** Weight of one abnormal finding as evidence: weak evidence counts half. MedBot ronda 3 (RNK-PARS-001): MRC 4+/5−; 0.3.0: "mild" cognitive severity. */
@@ -22,9 +23,9 @@ export const evidenceWeight = (exam: any, ptr: string): number => {
 const TIE_EPS = 0.10;
 /** A single lesion that wins only because the multifocal gate vetoed a better-scoring pair is CONTESTED (PR #27 review I-03): never above this confidence. */
 const CONTESTED_CAP = 0.6;
-export const SCHEMA_VERSION = "0.4.3";
-export const ENGINE_VERSION = "0.8.0";
-export const RULESET_VERSION = "0.14.1";
+export const SCHEMA_VERSION = "0.5.0";
+export const ENGINE_VERSION = "0.9.0";
+export const RULESET_VERSION = "0.15.0";
 /** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
  *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
 const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string } } }[]): number[] => {
@@ -42,7 +43,8 @@ export const COARSE_APPENDED = 0.05;
 export const DEFAULT_REGISTRY_VERSION = "0.4.4-draft";
 /** Registry version the test suite is pinned to. Bump only with an explicit change and green tests (VP P3). */
 export const TESTED_REGISTRY_VERSION = "0.4.4-draft";
-export interface Options { registry?: { registry_version: string; regions: any[] }; }
+export interface Options { registry?: { registry_version: string; regions: any[] };
+  /** Days since onset when known (localizeSeries). Without it the exam is read without presuming any time. */ timing?: Timing; }
 
 /** Normalized side code shared across the contract (01 §2). */
 export type SideCode = "L" | "R" | "bilateral" | "midline";
@@ -187,7 +189,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
   const { exam, norm, signs, base } = deriveSigns(examIn);
   const locale: Locale = exam?.meta?.locale === "en" ? "en" : "es";
   const sw = SIDE_WORD[locale];
-  const warnings: { code: string; text: string; pointers?: string[] }[] = [];
+  const warnings: { code: string; text: string; pointers?: string[]; time?: any }[] = [];
   const warn = (code: string, params: Params = {}, pointers?: string[]) => {
     if (!warnings.some((w) => w.code === code && JSON.stringify(w.pointers ?? []) === JSON.stringify(pointers ?? [])))
       warnings.push({ code, text: render(W[code][locale], params), ...(pointers?.length ? { pointers } : {}) });
@@ -343,6 +345,16 @@ export const localize = (examIn: any, options: Options = {}): any => {
     }
   }
   const nLesions = mf ? mf.members.length : 1;
+  // ---- ALG-F-09 d: the result rests on reading flaccidity / areflexia as the acute phase of a central lesion (or, with the
+  // cauda leading, on NOT reading it so). Only a second exam settles it: the confidence is capped while the acute phase is still plausible.
+  const acute = kept[0] && !kept[0].coarse ? acuteReading(base, kept.slice(0, nLesions).map((k) => k.h.tpl), kept[0].h.rule.id) : null;
+  const pastWindow = (options.timing?.days ?? 0) > SHOCK_WINDOW_DAYS;
+  const timeCapped = !!acute?.cap && !(pastWindow && acute.lead === "pns") && kept[0].c > TIME_CAP;
+  if (timeCapped) {
+    for (const k of kept.slice(0, nLesions)) k.c = Math.min(k.c, TIME_CAP);
+    if (mf) mfConf = Math.min(mfConf, TIME_CAP);
+    unknown = Math.max(unknown, r2(1 - TIME_CAP - kept.slice(nLesions).filter((k) => !k.coarse).reduce((a, k) => a + k.c, 0)));
+  }
   // UI buckets (01 §6.2): most = rank 1 and near-ties (≥ 0.8 × top); also = ≥ 0.15; less = the rest and appended coarse.
   const c1 = kept[0]?.c ?? 0;
   const bucket = (k: { c: number; coarse: boolean }, i: number) =>
@@ -439,14 +451,22 @@ export const localize = (examIn: any, options: Options = {}): any => {
     if (central && !has("SIGN.UMN_PATTERN") && !has("SIGN.LMN_PATTERN")) warn("ACUTE_PHASE_UMN_MAY_BE_FLACCID", {}, PREDICATES.weakIn(base, { side: S }).cites);
   }
   if (top && top.tpl.level === "spinal_cord" && top.tpl.sublevel !== "conus") {
-    const fl = SIDES.flatMap((S) => PREDICATES.flaccid(base, { side: S, limb: "leg" }).cites);
-    if (fl.length && !signs.some((x) => x.code === "SIGN.UMN_PATTERN")) warn("SPINAL_SHOCK_POSSIBLE", {}, fl);
     if (top.span) {
       const reg = options.registry?.regions?.find((r: any) => r.id === `sc.${segToken(top.span!.from)}.m.cord`);
       const reg2 = options.registry?.regions?.find((r: any) => r.id === `sc.${segToken(top.span!.to)}.m.cord`);
       const vr = reg?.vertebral_range && reg2?.vertebral_range ? `${reg.vertebral_range[0].toUpperCase()}–${reg2.vertebral_range[1].toUpperCase()}` : (locale === "es" ? "ver registro" : "see registry");
       warn("SEGMENT_NOT_VERTEBRAL", { seg: top.span.from === top.span.to ? top.span.from : `${top.span.from}–${top.span.to}`, vert: vr });
     }
+  }
+  if (acute && pastWindow && acute.lead === "cns") warn("FLACCID_PERSISTS", { d: Math.round(options.timing!.days! / 7) }, acute.findings);
+  else if (acute && !pastWindow) {
+    warn("TIME_DEPENDENT", {}, acute.findings);
+    const w = warnings.find((x) => x.code === "TIME_DEPENDENT")!;
+    w.time = { reading: acute.lead === "cns" ? "acute_central" : "lower_motor_neuron", would_change: T[`time.change.${acute.lead}`][locale], reexamine: acute.reexamine,
+      reassess_days: [...REASSESS_DAYS], ...(options.timing?.sinceOnset !== undefined ? { days_since_onset: options.timing.sinceOnset } : {}) };
+    // same message, less specific: the structured notice replaces it
+    const i = warnings.findIndex((x) => x.code === "ACUTE_PHASE_UMN_MAY_BE_FLACCID");
+    if (i >= 0) warnings.splice(i, 1);
   }
   for (const sg of signs) if (sg.code === "SIGN.APPENDICULAR_ATAXIA" && sg.params.sensory_checked === 0) warn("SENSORY_ATAXIA_NOT_EXCLUDED", {}, sg.cites);
   // MedBot ronda 3 Q3: fixed imaging note whenever saddle or sphincter findings exist (conus vs cauda not separable by exam).
@@ -536,6 +556,11 @@ export const localize = (examIn: any, options: Options = {}): any => {
       let clamped = false;
       for (const st of summary.ladder) if (st.scope === "structure" && st.probability > capTop) { st.probability = capTop; clamped = true; }
       if (clamped && !approxTop) summary.confident = [...summary.ladder].reverse().find((x: any) => x.probability >= CONFIDENT) ?? null;
+    }
+    // ALG-F-09 d: no rung may claim more than the capped leader when only a later exam can settle the reading.
+    if (timeCapped && !mf) {
+      for (const st of summary.ladder) if (st.scope === "structure" && st.probability > TIME_CAP) st.probability = TIME_CAP;
+      if (acute!.lead === "pns") for (const st of summary.ladder) if (st.probability > TIME_CAP) st.probability = TIME_CAP; // cord vs roots: even the system is open
     }
     // PR #27 review I-03: a CONTESTED single lesion keeps only a system-level «seguro» rung; its structure rung never exceeds the contested cap.
     if (contested) {

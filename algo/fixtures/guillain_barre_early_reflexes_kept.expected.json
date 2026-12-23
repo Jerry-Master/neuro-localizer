@@ -1,6 +1,6 @@
 {
-  "schema_version": "0.4.3",
-  "registry_version": "0.4.3-draft",
+  "schema_version": "0.5.0",
+  "registry_version": "0.4.4-draft",
   "exam_id": "ex-guillain-barre-early-reflexes-kept",
   "engine": {
     "version": "<engine>",
@@ -496,7 +496,7 @@
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.4.3-draft",
+    "registry_version": "0.4.4-draft",
     "case_id": "ex-guillain-barre-early-reflexes-kept",
     "regions": [
       {

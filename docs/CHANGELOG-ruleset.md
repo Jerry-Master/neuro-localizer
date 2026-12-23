@@ -2,6 +2,16 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.15.0 — 2026-12-23
+Signos que cambian con el tiempo (ALG-F-09 d, UI-F-14). Subida menor porque hay un tope global nuevo. Motor 0.9.0, contrato `localization` 0.5.0. **Ninguna regla añadida, cambiada ni eliminada**; no toca `rule-history.ts`. Decisión: `decisions.md` D-0.15.0.
+- **Aviso `TIME_DEPENDENT`** (sustituye a `SPINAL_SHOCK_POSSIBLE`): sale con una lesión central en cabeza y un miembro débil con hipotonía o arreflexia y sin signos piramidales, o con la cola de caballo en cabeza y paraparesia flácida de ambas piernas. Lleva la lectura hecha, qué cambiaría, qué reexplorar y el plazo (7–14 días). En una lesión medular solo cuentan las piernas: los brazos flácidos pueden deberse al asta anterior del nivel. Evidencia: `evidence/temporal/TIME_DEPENDENT.json`.
+- **Tope 0,8** mientras la flacidez pueda ser fase aguda. No se aplica a la cola con anestesia en silla de montar: tiene un signo de raíz propio y no depende de la flacidez (se conserva el 0,95 revisado en los PR #28 y N15).
+- **Varias exploraciones fechadas** (`localizeSeries`, `algo/src/series.ts`): una sola localización con el último valor de tono, reflejos y esfínteres; en el resto, el último valor alterado aunque ya se haya recuperado; nivel sensitivo, el más alto. Cada cambio sale como peor, mejor, esperable o nuevo. Esperables: `SPINAL_SHOCK_END`, `FLACCID_PHASE_END`, `LATE_LMN_SIGN`, `LATE_AREFLEXIA`.
+- **Inicio conocido**: pasadas 12 semanas la flacidez no se atribuye a shock (`FLACCID_PERSISTS`) y la cola deja de tener tope.
+- **Dorados**: ningún top-1 ni confianza cambia. En `asa_infarct_day0_flaccid` y `cauda_equina_symmetric_central_disc` cambia o se añade el aviso. Nuevo `stroke_acute_flaccid_right` (LOC-SUB-002, 0,80; con 0.14.1: 0,95). Series nuevas: `cord_shock_to_spastic` (0,80 el primer día → 0,95 a los 5 días), `left_frontal_progressive`, `stroke_aphasia_recovered`.
+- **Banco**, sobre los mismos 863 casos: ECE 0,083 → 0,080, Brier 0,109 → 0,108, precisión al responder 0,842 sin cambios. Con el dorado nuevo (879): 0,080 / 0,110 / 0,839.
+- **Pendiente de validación clínica**: el tope, las 12 semanas y los 7 días de la atrofia (ALG-C-09).
+
 ## 0.14.1 — 2026-12-15
 Correcciones de la revisión del PR #29 (NeuroAlgo `pr-29-neuroalgo.md` B1, I1–I3; MedBot `pr-29-medbot.md` B-1, I-2, I-5, I-8). Motor 0.8.0 sin cambios. Sin cambios de contrato.
 - **Cambiadas** (6):

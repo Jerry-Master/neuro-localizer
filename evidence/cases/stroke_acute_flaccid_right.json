@@ -1,0 +1,22 @@
+{
+  "id": "stroke_acute_flaccid_right",
+  "claim": "Ictus agudo flácido: afasia, parálisis facial central y hemiparesia derechas con hipotonía, reflejos 1+ y plantar mudo → hemisferio izquierdo (región estriatocapsular), con aviso de reevaluar.",
+  "sources": [
+    {
+      "ref": "Onset, time course and prediction of spasticity after stroke or traumatic brain injury (revisión de alcance, 2019), resumen",
+      "type": "review",
+      "quote": "Spasticity can be seen in the first week after brain injury",
+      "url": "https://www.em-consulte.com/article/1337272/onset-time-course-and-prediction-of-spasticity-aft",
+      "accessed": "2026-12-23"
+    },
+    {
+      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.2 (shock medular)",
+      "type": "textbook",
+      "page": "286",
+      "quote": "In acute, severe lesions such as trauma, there is often initially a phase of spinal shock characterized by flaccid paralysis below the lesion, loss of tendon reflexes",
+      "url": null
+    }
+  ],
+  "verdict": "partial",
+  "notes": "ALG-F-09 d, dorado pedido en el backlog. La cita respalda el cambio flácido → espástico; la estructura (LOC-SUB-002) la cita evidence/rules/LOC-SUB-002.json. Localización pendiente de revisión clínica: sin signos piramidales gana la región estriatocapsular a la corteza."
+}

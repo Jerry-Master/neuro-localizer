@@ -8,7 +8,7 @@ import { loadEvidence, ROOT, TIER1 } from "../scripts/evidence-lib.ts";
 
 const validate = new Ajv2020({ allErrors: true, strict: false }).compile(JSON.parse(readFileSync(`${ROOT}evidence/schema.json`, "utf8")));
 const ids = new Set([...LOCALIZE, ...DERIVE].map((r: any) => r.id));
-for (const kind of ["rules", "cases", "lexicon"] as const) test(`evidence/${kind}: schema, file name, tier-1 source`, () => {
+for (const kind of ["rules", "cases", "lexicon", "temporal"] as const) test(`evidence/${kind}: schema, file name, tier-1 source`, () => {
   for (const e of loadEvidence(kind)) {
     const { file, ...doc } = e;
     assert.ok(validate(doc), `${file}: ${JSON.stringify(validate.errors)}`);

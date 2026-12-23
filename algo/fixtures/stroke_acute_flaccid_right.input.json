@@ -1,0 +1,139 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "ex-stroke-acute-flaccid-right",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "handedness": "right",
+    "provenance": {
+      "/mental_status": "form",
+      "/cranial_nerves": "form",
+      "/motor": "form",
+      "/reflexes": "form",
+      "/sensory": "form"
+    }
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "language": {
+      "fluency": "nonfluent",
+      "comprehension": "intact",
+      "repetition": "impaired",
+      "naming": "impaired",
+      "aphasia_type": "broca"
+    }
+  },
+  "cranial_nerves": {
+    "VII": {
+      "forehead": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "eye_closure": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "lower_face": {
+        "R": "weak",
+        "L": "normal"
+      }
+    }
+  },
+  "motor": {
+    "groups": {
+      "shoulder_abduction": {
+        "R": "1",
+        "L": "5"
+      },
+      "elbow_flexion": {
+        "R": "1",
+        "L": "5"
+      },
+      "elbow_extension": {
+        "R": "1",
+        "L": "5"
+      },
+      "wrist_extension": {
+        "R": "1",
+        "L": "5"
+      },
+      "finger_flexion": {
+        "R": "1",
+        "L": "5"
+      },
+      "finger_abduction": {
+        "R": "1",
+        "L": "5"
+      },
+      "hip_flexion": {
+        "R": "1",
+        "L": "5"
+      },
+      "knee_extension": {
+        "R": "1",
+        "L": "5"
+      },
+      "knee_flexion": {
+        "R": "1",
+        "L": "5"
+      },
+      "ankle_dorsiflexion": {
+        "R": "1",
+        "L": "5"
+      },
+      "ankle_plantarflexion": {
+        "R": "1",
+        "L": "5"
+      }
+    },
+    "tone": {
+      "upper_limb": {
+        "R": "reduced",
+        "L": "normal"
+      },
+      "lower_limb": {
+        "R": "reduced",
+        "L": "normal"
+      }
+    }
+  },
+  "reflexes": {
+    "deep_tendon": {
+      "biceps": {
+        "R": "1+",
+        "L": "2+"
+      },
+      "triceps": {
+        "R": "1+",
+        "L": "2+"
+      },
+      "patellar": {
+        "R": "1+",
+        "L": "2+"
+      },
+      "achilles": {
+        "R": "1+",
+        "L": "2+"
+      }
+    },
+    "plantar": {
+      "R": {
+        "response": "mute"
+      },
+      "L": {
+        "response": "flexor"
+      }
+    }
+  },
+  "sensory": {
+    "overall": {
+      "pain_temp": "normal",
+      "light_touch": "normal",
+      "vibration": "normal",
+      "proprioception": "normal"
+    }
+  }
+}

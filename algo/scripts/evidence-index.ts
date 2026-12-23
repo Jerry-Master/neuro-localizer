@@ -20,7 +20,7 @@ const missing = specific.filter((id) => !have.has(id));
 const out = ["# Índice de evidencia clínica", "", "Generado por `algo/scripts/evidence-index.ts` desde `evidence/`. Formato y criterios: [`evidence/README.md`](../../evidence/README.md).", "",
   `Cobertura de reglas específicas: **${specific.length - missing.length} / ${specific.length}**.`, "",
   ...section("rules", "Reglas", (id) => (name.get(id) ? `<br><sub>${esc(String(name.get(id)))}</sub>` : "")),
-  ...section("cases", "Casos dorados", () => ""), ...section("lexicon", "Léxico", () => ""),
+  ...section("cases", "Casos dorados", () => ""), ...section("lexicon", "Léxico", () => ""), ...section("temporal", "Signos que cambian con el tiempo", () => ""),
   "## Reglas sin evidencia todavía", "", missing.map((id) => `\`${id}\``).join(", ") || "—", ""];
 mkdirSync(`${ROOT}docs/evidence`, { recursive: true });
 writeFileSync(`${ROOT}docs/evidence/index.md`, out.join("\n"));

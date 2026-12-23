@@ -1,0 +1,339 @@
+{
+  "onset": "2026-03-14T02:00",
+  "exams": [
+    {
+      "at": "2026-03-14T08:00",
+      "exam": {
+        "schema_version": "0.3.0",
+        "meta": {
+          "exam_id": "ex-shock-1",
+          "locale": "es",
+          "input_methods": [
+            "form"
+          ],
+          "confirmed_by_user": true,
+          "handedness": "right",
+          "provenance": {
+            "/mental_status": "form",
+            "/cranial_nerves": "form",
+            "/motor": "form",
+            "/reflexes": "form",
+            "/sensory": "form",
+            "/sphincters": "form"
+          }
+        },
+        "mental_status": {
+          "consciousness": "alert",
+          "language": {
+            "fluency": "fluent",
+            "comprehension": "intact",
+            "repetition": "intact",
+            "naming": "intact",
+            "aphasia_type": "none"
+          }
+        },
+        "cranial_nerves": {
+          "VII": {
+            "forehead": {
+              "R": "normal",
+              "L": "normal"
+            },
+            "eye_closure": {
+              "R": "normal",
+              "L": "normal"
+            },
+            "lower_face": {
+              "R": "normal",
+              "L": "normal"
+            }
+          }
+        },
+        "motor": {
+          "groups": {
+            "shoulder_abduction": {
+              "R": "5",
+              "L": "5"
+            },
+            "elbow_flexion": {
+              "R": "5",
+              "L": "5"
+            },
+            "elbow_extension": {
+              "R": "5",
+              "L": "5"
+            },
+            "wrist_extension": {
+              "R": "5",
+              "L": "5"
+            },
+            "finger_flexion": {
+              "R": "5",
+              "L": "5"
+            },
+            "finger_abduction": {
+              "R": "5",
+              "L": "5"
+            },
+            "hip_flexion": {
+              "R": "0",
+              "L": "0"
+            },
+            "knee_extension": {
+              "R": "0",
+              "L": "0"
+            },
+            "knee_flexion": {
+              "R": "0",
+              "L": "0"
+            },
+            "ankle_dorsiflexion": {
+              "R": "0",
+              "L": "0"
+            },
+            "ankle_plantarflexion": {
+              "R": "0",
+              "L": "0"
+            }
+          },
+          "tone": {
+            "upper_limb": {
+              "R": "normal",
+              "L": "normal"
+            },
+            "lower_limb": {
+              "R": "reduced",
+              "L": "reduced"
+            }
+          }
+        },
+        "reflexes": {
+          "deep_tendon": {
+            "biceps": {
+              "R": "2+",
+              "L": "2+"
+            },
+            "triceps": {
+              "R": "2+",
+              "L": "2+"
+            },
+            "brachioradialis": {
+              "R": "2+",
+              "L": "2+"
+            },
+            "patellar": {
+              "R": "0",
+              "L": "0"
+            },
+            "achilles": {
+              "R": "0",
+              "L": "0"
+            }
+          },
+          "plantar": {
+            "R": {
+              "response": "mute"
+            },
+            "L": {
+              "response": "mute"
+            }
+          }
+        },
+        "sensory": {
+          "overall": {
+            "pain_temp": "abnormal",
+            "light_touch": "abnormal",
+            "vibration": "abnormal",
+            "proprioception": "abnormal"
+          },
+          "level": {
+            "pain_temp": {
+              "R": "T6",
+              "L": "T6"
+            },
+            "light_touch": {
+              "R": "T6",
+              "L": "T6"
+            }
+          },
+          "level_convention": "last_normal"
+        },
+        "sphincters": {
+          "bladder": "retention",
+          "anal_tone": "reduced"
+        }
+      }
+    },
+    {
+      "at": "2026-03-19",
+      "exam": {
+        "schema_version": "0.3.0",
+        "meta": {
+          "exam_id": "ex-shock-2",
+          "locale": "es",
+          "input_methods": [
+            "form"
+          ],
+          "confirmed_by_user": true,
+          "handedness": "right",
+          "provenance": {
+            "/mental_status": "form",
+            "/cranial_nerves": "form",
+            "/motor": "form",
+            "/reflexes": "form",
+            "/sensory": "form",
+            "/sphincters": "form"
+          }
+        },
+        "mental_status": {
+          "consciousness": "alert",
+          "language": {
+            "fluency": "fluent",
+            "comprehension": "intact",
+            "repetition": "intact",
+            "naming": "intact",
+            "aphasia_type": "none"
+          }
+        },
+        "cranial_nerves": {
+          "VII": {
+            "forehead": {
+              "R": "normal",
+              "L": "normal"
+            },
+            "eye_closure": {
+              "R": "normal",
+              "L": "normal"
+            },
+            "lower_face": {
+              "R": "normal",
+              "L": "normal"
+            }
+          }
+        },
+        "motor": {
+          "groups": {
+            "shoulder_abduction": {
+              "R": "5",
+              "L": "5"
+            },
+            "elbow_flexion": {
+              "R": "5",
+              "L": "5"
+            },
+            "elbow_extension": {
+              "R": "5",
+              "L": "5"
+            },
+            "wrist_extension": {
+              "R": "5",
+              "L": "5"
+            },
+            "finger_flexion": {
+              "R": "5",
+              "L": "5"
+            },
+            "finger_abduction": {
+              "R": "5",
+              "L": "5"
+            },
+            "hip_flexion": {
+              "R": "1",
+              "L": "1"
+            },
+            "knee_extension": {
+              "R": "1",
+              "L": "1"
+            },
+            "knee_flexion": {
+              "R": "1",
+              "L": "1"
+            },
+            "ankle_dorsiflexion": {
+              "R": "1",
+              "L": "1"
+            },
+            "ankle_plantarflexion": {
+              "R": "1",
+              "L": "1"
+            }
+          },
+          "tone": {
+            "upper_limb": {
+              "R": "normal",
+              "L": "normal"
+            },
+            "lower_limb": {
+              "R": "spastic",
+              "L": "spastic"
+            }
+          }
+        },
+        "reflexes": {
+          "deep_tendon": {
+            "biceps": {
+              "R": "2+",
+              "L": "2+"
+            },
+            "triceps": {
+              "R": "2+",
+              "L": "2+"
+            },
+            "brachioradialis": {
+              "R": "2+",
+              "L": "2+"
+            },
+            "patellar": {
+              "R": "3+",
+              "L": "3+"
+            },
+            "achilles": {
+              "R": "3+",
+              "L": "3+"
+            }
+          },
+          "plantar": {
+            "R": {
+              "response": "extensor"
+            },
+            "L": {
+              "response": "extensor"
+            }
+          },
+          "clonus": {
+            "ankle": {
+              "R": {
+                "state": "sustained"
+              },
+              "L": {
+                "state": "sustained"
+              }
+            }
+          }
+        },
+        "sensory": {
+          "overall": {
+            "pain_temp": "abnormal",
+            "light_touch": "abnormal",
+            "vibration": "abnormal",
+            "proprioception": "abnormal"
+          },
+          "level": {
+            "pain_temp": {
+              "R": "T6",
+              "L": "T6"
+            },
+            "light_touch": {
+              "R": "T6",
+              "L": "T6"
+            }
+          },
+          "level_convention": "last_normal"
+        },
+        "sphincters": {
+          "bladder": "retention",
+          "anal_tone": "reduced"
+        }
+      }
+    }
+  ]
+}

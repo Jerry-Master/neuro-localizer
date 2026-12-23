@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://neuroloc.app/schemas/localization/0.4.3",
-  "title": "NeuroLoc localization result v0.4.3",
+  "$id": "https://neuroloc.app/schemas/localization/0.5.0",
+  "title": "NeuroLoc localization result v0.5.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -17,7 +17,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.4.3"
+      "const": "0.5.0"
     },
     "registry_version": {
       "$ref": "#/$defs/semver"
@@ -729,6 +729,43 @@
           },
           "pointers": {
             "$ref": "#/$defs/pointers"
+          },
+          "time": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "0.5.0, only with code TIME_DEPENDENT: what a later exam would settle.",
+            "required": [
+              "reading",
+              "would_change",
+              "reexamine",
+              "reassess_days"
+            ],
+            "properties": {
+              "reading": {
+                "enum": [
+                  "acute_central",
+                  "lower_motor_neuron"
+                ]
+              },
+              "would_change": {
+                "type": "string"
+              },
+              "reexamine": {
+                "$ref": "#/$defs/pointers"
+              },
+              "reassess_days": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "days_since_onset": {
+                "type": "number"
+              }
+            }
           }
         }
       }
@@ -827,6 +864,102 @@
         "lesions": {
           "type": "integer",
           "minimum": 2
+        }
+      }
+    },
+    "evolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "0.5.0, only from localizeSeries: course over the dated exams. PENDING clinical review.",
+      "required": [
+        "course",
+        "dates",
+        "text",
+        "changes",
+        "flags",
+        "carried"
+      ],
+      "properties": {
+        "course": {
+          "enum": [
+            "single",
+            "stable",
+            "progressive",
+            "improving",
+            "mixed",
+            "expected"
+          ]
+        },
+        "onset": {
+          "type": "string"
+        },
+        "days_since_onset": {
+          "type": "number"
+        },
+        "dates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "text": {
+          "type": "string"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/change"
+          }
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "index",
+              "code",
+              "pointers"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "code": {
+                "enum": [
+                  "STRENGTH_LE_3",
+                  "NEW_BABINSKI",
+                  "NEW_APHASIA",
+                  "NEW_SPHINCTER"
+                ]
+              },
+              "pointers": {
+                "$ref": "#/$defs/pointers"
+              }
+            }
+          }
+        },
+        "carried": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "index",
+              "pointer"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "pointer": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     }
@@ -970,6 +1103,45 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1
+        }
+      }
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "pointer",
+        "from",
+        "to",
+        "direction"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pointer": {
+          "type": "string"
+        },
+        "from": true,
+        "to": true,
+        "direction": {
+          "enum": [
+            "worse",
+            "better",
+            "expected",
+            "changed",
+            "first"
+          ]
+        },
+        "code": {
+          "enum": [
+            "SPINAL_SHOCK_END",
+            "FLACCID_PHASE_END",
+            "LATE_LMN_SIGN",
+            "LATE_AREFLEXIA"
+          ]
         }
       }
     }

@@ -125,7 +125,7 @@ test("I2: early GBS with reflexes kept (proximal + distal weakness) is still pro
 test("M1: the height-open anterior cord headline keeps its caveat; the shock warning does not invent a level", () => {
   const o = run(asa());
   assert.match(o.headline.label, /altura/i);
-  const w = o.warnings.find((x: any) => x.code === "SPINAL_SHOCK_POSSIBLE");
+  const w = o.warnings.find((x: any) => x.code === "TIME_DEPENDENT");
   assert.ok(w);
   assert.doesNotMatch(w.text, /con nivel sensitivo/);
 });

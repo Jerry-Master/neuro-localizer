@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.5.0",
+  "registry_version": "0.4.4-draft",
+  "exam_id": "ex-shock-2",
+  "engine": {
+    "version": "<engine>",
+    "ruleset_version": "<ruleset>"
+  },
+  "status": "localized",
+  "headline": {
+    "view": "localized",
+    "label": "Médula a nivel T7 o por encima, transversa"
+  },
+  "derived_signs": [
+    {
+      "id": "D1",
+      "code": "SIGN.UMN_PATTERN",
+      "body_side": "L",
+      "supporting_findings": [
+        "/reflexes/plantar/L",
+        "/motor/tone/lower_limb/L",
+        "/reflexes/clonus/ankle/L"
+      ],
+      "rule_id": "DRV-UMN-001"
+    },
+    {
+      "id": "D2",
+      "code": "SIGN.UMN_PATTERN",
+      "body_side": "R",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/motor/tone/lower_limb/R",
+        "/reflexes/clonus/ankle/R"
+      ],
+      "rule_id": "DRV-UMN-001"
+    },
+    {
+      "id": "D3",
+      "code": "SIGN.SENSORY_LEVEL",
+      "supporting_findings": [
+        "/sensory/level/pain_temp/L",
+        "/sensory/level/light_touch/L",
+        "/sensory/level/pain_temp/R",
+        "/sensory/level/light_touch/R"
+      ],
+      "rule_id": "DRV-SEN-001"
+    },
+    {
+      "id": "D4",
+      "code": "SIGN.SPHINCTER_DYSFUNCTION",
+      "supporting_findings": [
+        "/sphincters/anal_tone",
+        "/sphincters/bladder"
+      ],
+      "rule_id": "DRV-SAC-002"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "spinal_cord",
+      "span": {
+        "from": "t5",
+        "to": "t6"
+      },
+      "side": "bilateral",
+      "structure": {
+        "atlas_id": "sc.t5.m.cord",
+        "label": "Médula a nivel T7 o por encima, transversa (con frecuencia T5–T7)",
+        "short_label": "Médula a nivel T7 o por encima, transversa"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": null,
+      "vascular_territory": null,
+      "lesion_pattern": "transverse",
+      "lesion_type": "unspecified",
+      "score": 30,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 30,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.95,
+      "explains": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/tone/lower_limb/R",
+        "/motor/tone/lower_limb/L",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/plantar/L",
+        "/reflexes/clonus/ankle/R",
+        "/reflexes/clonus/ankle/L",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/level/pain_temp/R",
+        "/sensory/level/pain_temp/L",
+        "/sensory/level/light_touch/R",
+        "/sensory/level/light_touch/L",
+        "/sphincters/bladder",
+        "/sphincters/anal_tone"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S2",
+        "S6",
+        "S8"
+      ],
+      "rule_ids": [
+        "LOC-SC-001",
+        "RNK-PARS-001"
+      ]
+    },
+    {
+      "id": "h2",
+      "rank": 2,
+      "level": "spinal_cord",
+      "span": {
+        "from": "t5",
+        "to": "t6"
+      },
+      "side": "L",
+      "structure": {
+        "atlas_id": "sc.t5.l.hemicord",
+        "label": "Hemimédula izquierda T5–T6",
+        "short_label": "Hemimédula izquierda T5–T6"
+      },
+      "compatibility": "less",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.BROWN_SEQUARD",
+        "label": "Síndrome de Brown-Séquard (hemisección medular)"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "hemisection",
+      "lesion_type": "unspecified",
+      "score": 19.5,
+      "prior": 0,
+      "score_breakdown": {
+        "explained": 25,
+        "unexplained": 5,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 1,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0,
+      "explains": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/tone/lower_limb/L",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/L",
+        "/reflexes/clonus/ankle/L",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/level/pain_temp/R",
+        "/sensory/level/pain_temp/L",
+        "/sensory/level/light_touch/R",
+        "/sensory/level/light_touch/L",
+        "/sphincters/bladder",
+        "/sphincters/anal_tone"
+      ],
+      "unexplained": [
+        "/motor/tone/lower_limb/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/plantar/R",
+        "/reflexes/clonus/ankle/R"
+      ],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S2",
+        "S7",
+        "S8"
+      ],
+      "rule_ids": [
+        "LOC-SC-002",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 30,
+        "n_head": 0,
+        "n_L": 12,
+        "n_R": 12,
+        "n_global": 6
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/tone/lower_limb/R",
+        "/motor/tone/lower_limb/L",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/R",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/plantar/L",
+        "/reflexes/clonus/ankle/R",
+        "/reflexes/clonus/ankle/L",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/vibration",
+        "/sensory/overall/proprioception",
+        "/sensory/level/pain_temp/R",
+        "/sensory/level/pain_temp/L",
+        "/sensory/level/light_touch/R",
+        "/sensory/level/light_touch/L",
+        "/sphincters/bladder",
+        "/sphincters/anal_tone"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "derive",
+      "template_id": "drv.umn.001",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "n_strong": 3,
+        "n_support": 0
+      },
+      "text": "Debilidad del lado izquierdo con signos de primera motoneurona: compatible con afectación de la vía corticoespinal.",
+      "supporting_findings": [
+        "/reflexes/plantar/L",
+        "/motor/tone/lower_limb/L",
+        "/reflexes/clonus/ankle/L"
+      ],
+      "rule_ids": [
+        "DRV-UMN-001"
+      ],
+      "derived_sign_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "S3",
+      "stage": "derive",
+      "template_id": "drv.umn.001",
+      "params": {
+        "side": "R",
+        "opposite_side": "L",
+        "n_strong": 3,
+        "n_support": 0
+      },
+      "text": "Debilidad del lado derecho con signos de primera motoneurona: compatible con afectación de la vía corticoespinal.",
+      "supporting_findings": [
+        "/reflexes/plantar/R",
+        "/motor/tone/lower_limb/R",
+        "/reflexes/clonus/ankle/R"
+      ],
+      "rule_ids": [
+        "DRV-UMN-001"
+      ],
+      "derived_sign_ids": [
+        "D2"
+      ]
+    },
+    {
+      "id": "S4",
+      "stage": "derive",
+      "template_id": "drv.sen.001",
+      "params": {
+        "level": "T7"
+      },
+      "text": "Nivel sensitivo en T7 (primer segmento alterado, con los inferiores también alterados).",
+      "supporting_findings": [
+        "/sensory/level/pain_temp/L",
+        "/sensory/level/light_touch/L",
+        "/sensory/level/pain_temp/R",
+        "/sensory/level/light_touch/R"
+      ],
+      "rule_ids": [
+        "DRV-SEN-001"
+      ],
+      "derived_sign_ids": [
+        "D3"
+      ]
+    },
+    {
+      "id": "S5",
+      "stage": "derive",
+      "template_id": "drv.sac.002",
+      "params": {},
+      "text": "Disfunción esfinteriana o reflejos sacros (anal/bulbocavernoso) abolidos.",
+      "supporting_findings": [
+        "/sphincters/anal_tone",
+        "/sphincters/bladder"
+      ],
+      "rule_ids": [
+        "DRV-SAC-002"
+      ],
+      "derived_sign_ids": [
+        "D4"
+      ]
+    },
+    {
+      "id": "S6",
+      "stage": "localize",
+      "template_id": "loc.sc.001",
+      "params": {
+        "level": "T7",
+        "n_strong": 3,
+        "n_support": 0,
+        "lesion_side": "bilateral",
+        "from": "T5",
+        "to": "T6"
+      },
+      "text": "Nivel sensitivo y paresia o signos de primera motoneurona en miembros inferiores: médula transversa T5–T6 (1–2 segmentos por encima del nivel termoalgésico).",
+      "supporting_findings": [
+        "/sensory/level/pain_temp/L",
+        "/sensory/level/light_touch/L",
+        "/sensory/level/pain_temp/R",
+        "/sensory/level/light_touch/R",
+        "/reflexes/plantar/L",
+        "/motor/tone/lower_limb/L",
+        "/reflexes/clonus/ankle/L"
+      ],
+      "rule_ids": [
+        "LOC-SC-001"
+      ],
+      "supporting_steps": [
+        "S2"
+      ]
+    },
+    {
+      "id": "S7",
+      "stage": "localize",
+      "template_id": "loc.sc.002",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "n_strong": 3,
+        "n_support": 0,
+        "level": "T7",
+        "lesion_side": "L",
+        "from": "T5",
+        "to": "T6"
+      },
+      "text": "Signos de primera motoneurona y cordones posteriores del lado izquierdo con vía espinotalámica del lado derecho: hemisección medular izquierda; segmento T5–T6 = intersección de niveles (±1).",
+      "supporting_findings": [
+        "/reflexes/plantar/L",
+        "/motor/tone/lower_limb/L",
+        "/reflexes/clonus/ankle/L",
+        "/sensory/level/pain_temp/R"
+      ],
+      "rule_ids": [
+        "LOC-SC-002"
+      ],
+      "supporting_steps": [
+        "S2"
+      ]
+    },
+    {
+      "id": "S8",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-SC-001:30:0:0.95,LOC-SC-002:19.5:0:0"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S6",
+        "S7"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.4-draft",
+    "case_id": "ex-shock-2",
+    "regions": [
+      {
+        "atlas_id": "sc.t5.m.cord",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Médula a nivel T7 o por encima, transversa (con frecuencia T5–T7)"
+      }
+    ],
+    "spans": [
+      {
+        "atlas_id": "sc.l.hemicord",
+        "from": "t5",
+        "to": "t6",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "hypothesis": "h2"
+      }
+    ],
+    "camera_hint": {
+      "focus": "sc.t5.m.cord",
+      "view": "posterior"
+    },
+    "layers_hint": [
+      "spinal_cord"
+    ]
+  },
+  "suggested_exams": [],
+  "warnings": [
+    {
+      "code": "SEGMENT_NOT_VERTEBRAL",
+      "text": "Segmento medular T5–T6 ≠ nivel vertebral: ≈ cuerpo vertebral T3–T4, ±1 nivel (variable entre individuos; no confundir con la apófisis espinosa)."
+    },
+    {
+      "code": "CONUS_CAUDA_IMAGING",
+      "text": "Silla de montar o alteración esfinteriana: la exploración no separa con fiabilidad cono, epicono y cola de caballo; requiere imagen urgente de la columna lumbar y el cono.",
+      "pointers": [
+        "/sphincters/anal_tone",
+        "/sphincters/bladder"
+      ]
+    }
+  ],
+  "unknown_mass": 0.05,
+  "summary": {
+    "confident": {
+      "scope": "structure",
+      "code": "structure",
+      "label": "Médula a nivel T7 o por encima, transversa (con frecuencia T5–T7)",
+      "probability": 0.99
+    },
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.99
+      },
+      {
+        "scope": "level",
+        "code": "spinal_cord",
+        "label": "médula espinal",
+        "probability": 0.99
+      },
+      {
+        "scope": "side",
+        "code": "spinal_cord.bilateral",
+        "label": "médula espinal bilateral",
+        "probability": 0.99
+      },
+      {
+        "scope": "region",
+        "code": "spinal_cord.bilateral.T",
+        "label": "médula espinal torácica bilateral",
+        "probability": 0.99
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Médula a nivel T7 o por encima, transversa (con frecuencia T5–T7)",
+        "probability": 0.99
+      }
+    ]
+  },
+  "evolution": {
+    "course": "improving",
+    "onset": "2026-03-14T02:00",
+    "days_since_onset": 5,
+    "dates": [
+      "2026-03-14T08:00",
+      "2026-03-19"
+    ],
+    "text": "Déficit motor bilateral que mejora durante 5 días. El paso de flácido a espástico es el fin esperable del shock medular, no una lesión nueva.",
+    "changes": [
+      {
+        "index": 1,
+        "pointer": "/motor/groups/hip_flexion/R",
+        "from": "0",
+        "to": "1",
+        "direction": "better"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/groups/hip_flexion/L",
+        "from": "0",
+        "to": "1",
+        "direction": "better"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/groups/knee_extension/R",
+        "from": "0",
+        "to": "1",
+        "direction": "better"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/groups/knee_extension/L",
+        "from": "0",
+        "to": "1",
+        "direction": "better"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/groups/knee_flexion/R",
+        "from": "0",
+        "to": "1",
+        "direction": "better"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/groups/knee_flexion/L",
+        "from": "0",
+        "to": "1",
+        "direction": "better"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/groups/ankle_dorsiflexion/R",
+        "from": "0",
+        "to": "1",
+        "direction": "better"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/groups/ankle_dorsiflexion/L",
+        "from": "0",
+        "to": "1",
+        "direction": "better"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/groups/ankle_plantarflexion/R",
+        "from": "0",
+        "to": "1",
+        "direction": "better"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/groups/ankle_plantarflexion/L",
+        "from": "0",
+        "to": "1",
+        "direction": "better"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/tone/lower_limb/R",
+        "from": "reduced",
+        "to": "spastic",
+        "direction": "expected",
+        "code": "SPINAL_SHOCK_END"
+      },
+      {
+        "index": 1,
+        "pointer": "/motor/tone/lower_limb/L",
+        "from": "reduced",
+        "to": "spastic",
+        "direction": "expected",
+        "code": "SPINAL_SHOCK_END"
+      },
+      {
+        "index": 1,
+        "pointer": "/reflexes/deep_tendon/patellar/R",
+        "from": "0",
+        "to": "3+",
+        "direction": "expected",
+        "code": "SPINAL_SHOCK_END"
+      },
+      {
+        "index": 1,
+        "pointer": "/reflexes/deep_tendon/patellar/L",
+        "from": "0",
+        "to": "3+",
+        "direction": "expected",
+        "code": "SPINAL_SHOCK_END"
+      },
+      {
+        "index": 1,
+        "pointer": "/reflexes/deep_tendon/achilles/R",
+        "from": "0",
+        "to": "3+",
+        "direction": "expected",
+        "code": "SPINAL_SHOCK_END"
+      },
+      {
+        "index": 1,
+        "pointer": "/reflexes/deep_tendon/achilles/L",
+        "from": "0",
+        "to": "3+",
+        "direction": "expected",
+        "code": "SPINAL_SHOCK_END"
+      },
+      {
+        "index": 1,
+        "pointer": "/reflexes/plantar/R",
+        "from": {
+          "response": "mute"
+        },
+        "to": {
+          "response": "extensor"
+        },
+        "direction": "expected",
+        "code": "SPINAL_SHOCK_END"
+      },
+      {
+        "index": 1,
+        "pointer": "/reflexes/plantar/L",
+        "from": {
+          "response": "mute"
+        },
+        "to": {
+          "response": "extensor"
+        },
+        "direction": "expected",
+        "code": "SPINAL_SHOCK_END"
+      },
+      {
+        "index": 1,
+        "pointer": "/reflexes/clonus/ankle/R",
+        "from": null,
+        "to": {
+          "state": "sustained"
+        },
+        "direction": "first"
+      },
+      {
+        "index": 1,
+        "pointer": "/reflexes/clonus/ankle/L",
+        "from": null,
+        "to": {
+          "state": "sustained"
+        },
+        "direction": "first"
+      }
+    ],
+    "flags": [],
+    "carried": []
+  }
+}
