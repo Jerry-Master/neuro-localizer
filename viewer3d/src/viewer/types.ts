@@ -33,6 +33,7 @@ export interface ResolvedEntry {
   status: ResolutionStatus
   used?: string            // ID realmente resaltado (== requested si ok; ancestro si fallback)
   renderIds: string[]      // IDs renderizables afectados
+  approx?: boolean         // lo dibujado no es la estructura pedida (fallback_kind=display_approx): hay que rotularlo
   layer?: string           // capa implicada (para avisos)
   entry: RegionEntry
 }

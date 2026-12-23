@@ -166,11 +166,12 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
   const toggleTab = (tb: 'layers' | 'cut' | 'search') => { if (panel && tab === tb) setPanel(false); else { setTab(tb); setPanel(true) } }
   const setOpacity = (v: number) => { const next = { ...cur }; next.cortex = { visible: cur.cortex?.visible ?? true, opacity: v, manual: true }; setLayers(next) }
   const caseList = useMemo(() => {
-    const seen = new Map<string, { name: string; ids: string[]; role: string }>()
+    const seen = new Map<string, { name: string; ids: string[]; role: string; approx?: boolean }>()
     for (const r of resolved) {
       if (!r.renderIds.length) continue
-      const name = reg ? fullName(reg, r.used ?? r.requested) : null; if (!name || seen.has(name)) continue
-      seen.set(name, { name, ids: r.renderIds, role: r.entry.role ?? 'lesion' })
+      // An approximation is listed as what was asked for, and says so: it is not that structure that is drawn.
+      const name = reg ? fullName(reg, r.approx ? r.requested : r.used ?? r.requested) : null; if (!name || seen.has(name)) continue
+      seen.set(name, { name, ids: r.renderIds, role: r.entry.role ?? 'lesion', approx: r.approx })
     }
     return [...seen.values()].slice(0, 12)
   }, [resolved, reg])
@@ -313,7 +314,7 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
               <StructureSearch reg={reg} query={query} setQuery={setQuery} onPick={(id) => { pickId(id); setPanel(false) }} />
               {query.trim().length < 2 && caseList.length > 0 && (
                 <ul className="nl-vfind-list nl-vcase">{caseList.map((c) => (
-                  <li key={c.name}><button type="button" onClick={() => { ref.current?.focusRegion(c.ids); setPanel(false) }}><span className={`nl-swatch nl-role-${c.role}`} aria-hidden="true" />{c.name}</button></li>
+                  <li key={c.name}><button type="button" onClick={() => { ref.current?.focusRegion(c.ids); setPanel(false) }}><span className={`nl-swatch nl-role-${c.role}`} aria-hidden="true" />{c.name}{c.approx && <small> · {t('viewer.approx')}</small>}</button></li>
                 ))}</ul>
               )}
             </>}

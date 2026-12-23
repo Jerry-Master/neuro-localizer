@@ -159,6 +159,7 @@ export const STRINGS = {
   'viewer.more.one': e('y 1 más', 'and 1 more'),
   'viewer.more.other': e('y {count} más', 'and {count} more'),
   'viewer.noModel': e('Se resalta {name}; la estructura exacta no aparece en el atlas 3D.', '{name} is highlighted; the exact structure does not appear in the 3D atlas.'),
+  'viewer.approx': e('dibujo aproximado', 'approximate drawing'),
   'viewer.scrollViews': e('Ver más vistas', 'Show more views'),
   'viewer.structures': e('Estructuras', 'Structures'),
   'viewer.views': e('Vista', 'View'),
