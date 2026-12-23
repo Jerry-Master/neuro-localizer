@@ -99,6 +99,8 @@ function SensoryPatterns() {
   const { l, dispatch, state, openMore, toast } = useApp()
   const [sel, setSel] = useState<string | null>(null)
   const more = openMore.has('sensory.more')
+  /** Opens or folds a pattern; on a short screen it scrolls just enough to show that something opened below. */
+  const pick = (id: string) => { const next = sel === id ? null : id; setSel(next); if (next) window.setTimeout(() => document.querySelector(`[id="grp-${id}"] .nl-group-title`)?.scrollIntoView({ block: 'nearest' }), 0) }
   const has = (id: string) => Object.keys(state.entries).some((k) => k.startsWith(`/sensory/patterns/${id.split('.').pop()}/`))
   const groups = SECTIONS.find((s) => s.id === 'sensory')!.groups.filter((g) => isPattern(g.id) && (g.id === sel || more || has(g.id)))
   const face = SYNDROMES.find((x) => x.id === 'hemiface')!
@@ -106,7 +108,7 @@ function SensoryPatterns() {
   return (
     <div className="nl-presets" role="group" aria-label={ux('sens.patterns', l)}>
       <span className="nl-field-label">{ux('sens.patterns', l)}</span>
-      {PATTERN_GROUPS.map((p) => { const on = has(p.id), shown = groups.some((g) => g.id === p.id); return <button key={p.id} type="button" data-pattern={p.id} aria-expanded={shown} aria-controls={shown ? `grp-${p.id}` : undefined} className={`nl-chip${on ? ' is-on' : ''}`} onClick={() => setSel(sel === p.id ? null : p.id)}>{p.label[l]}</button> })}
+      {PATTERN_GROUPS.map((p) => { const on = has(p.id), shown = groups.some((g) => g.id === p.id); return <button key={p.id} type="button" data-pattern={p.id} aria-expanded={shown} aria-controls={shown ? `grp-${p.id}` : undefined} className={`nl-chip${on ? ' is-on' : ''}`} onClick={() => pick(p.id)}>{p.label[l]}</button> })}
       {(['R', 'L'] as const).map((s) => { const on = noted(s), name = ux('sens.hemiface', l, { s: l === 'es' ? (s === 'R' ? 'derecha' : 'izquierda') : s === 'R' ? 'Right' : 'Left' }); return <button key={s} type="button" data-pattern={`hemiface.${s}`} aria-pressed={on} className={`nl-chip${on ? ' is-on' : ''}`} onClick={() => { if (on) return; dispatch({ type: 'propose', patches: presetPatches(face, s), raw: face.label[l] }); toast(ux('sens.hemifaceNoted', l, { s: name })) }}>{name}</button> })}
       {(noted('R') || noted('L')) && <p className="nl-small nl-muted nl-presets-note" role="status">{ux('sens.hemifaceWhere', l)}</p>}
       {groups.map((g) => <GroupView key={g.id} g={g} showMoreFields />)}
