@@ -181,6 +181,7 @@
 
 @media (max-width: 1099px) {
   /* the first rules of the level are on the first screen: the map is an index, the full 3D is one tap away */
+  .rv-3d { flex: none; } .rv-3d .nl-viewer:not(.is-full) .nl-viewer-canvas { flex: none; height: 136px; }   /* the notes above never squeeze the drawing */
   .rv-3d .nl-viewer-caption { padding: 6px 12px; } .rv-3d .nl-viewer-caption small { display: none; } .rv-3d .nl-viewer-caption strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rv-levels { gap: 4px; } .rv-lv { grid-template-columns: minmax(0, 1fr) auto; min-height: 44px; padding: 5px 8px; gap: 2px 6px; } .rv-lv .rv-mono { font-size: 11px; } .rv-lv-name { overflow-wrap: anywhere; }
   .rv-map { gap: 4px; padding-bottom: 6px; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-map-foot, .rv-app[data-pane="nav"][data-tab="loc"] .rv-searchwrap { display: none; }
