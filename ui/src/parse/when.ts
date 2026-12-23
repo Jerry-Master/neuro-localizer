@@ -8,11 +8,17 @@ export interface When { /** as dictated */ raw: string; /** reading order among 
 export interface TimedPart { when: When | null; text: string }
 export interface WhenBase { onset?: Moment; active: Moment; now?: Moment }
 
-const NUM: Record<string, number> = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciocho: 18, veinte: 20, veinticuatro: 24, treinta: 30, cuarenta: 40 }
+const NUM: Record<string, number> = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciocho: 18, veinte: 20, veinticuatro: 24, treinta: 30, cuarenta: 40,
+  a: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30 }
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+const MONTHS_EN = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
+const monthOf = (x: string) => (MONTHS.includes(x) ? MONTHS.indexOf(x) : MONTHS_EN.indexOf(x)) + 1
 const N = `(\\d{1,3}|${Object.keys(NUM).join('|')})`
 const UNIT = '(horas?|dias?|semanas?|mes(?:es)?|anos?)'
-const M = MONTHS.join('|')
+const UNIT_EN = '(hours?|days?|weeks?|months?|years?)'
+const M = MONTHS.join('|'), M_EN = MONTHS_EN.join('|')
+const EVENT = '(?:\\s+del\\s+(?:inicio|traumatismo|ictus|accidente))?'
+const EVENT_EN = '(?:onset|the\\s+(?:onset|injury|trauma|stroke|accident))'
 /** «desde hace dos meses» says how long a symptom has lasted, not when the patient was examined. */
 const RES: [string, RegExp][] = [
   ['ago', new RegExp(`\\bhace\\s+${N}\\s+${UNIT}\\b`)],
@@ -22,9 +28,16 @@ const RES: [string, RegExp][] = [
   ['one', /\b(?:al\s+(mes|ano)|a\s+la\s+(semana))\b(?:\s+del\s+(?:inicio|traumatismo|ictus|accidente))?/],
   ['date', new RegExp(`\\b(?:el\\s+)?(?:dia\\s+)?(\\d{1,2})\\s+de\\s+(${M})(?:\\s+(?:de\\s+|del\\s+)?(\\d{4}))?\\b`)],
   ['month', new RegExp(`\\ben\\s+(${M})\\s+(?:de\\s+|del\\s+)?(\\d{4})\\b`)],
-  ['today', /\bhoy\b/], ['yesterday', /\bayer\b/],
+  ['today', /\b(?:hoy|today)\b/], ['yesterday', /\b(?:ayer|yesterday)\b/],
+  ['ago', new RegExp(`\\b${N}\\s+${UNIT_EN}\\s+ago\\b`)],
+  ['since', new RegExp(`\\b${N}\\s+${UNIT_EN}\\s+(?:after|from)\\s+${EVENT_EN}\\b`)],
+  ['after', new RegExp(`\\b${N}\\s+${UNIT_EN}\\s+later\\b`)],
+  ['next', /\bthe\s+(?:next|following)\s+day\b/],
+  ['date', new RegExp(`\\b(?:on\\s+)?(?:the\\s+)?(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?(${M_EN})(?:,?\\s+(\\d{4}))?\\b`)],
+  ['mdy', new RegExp(`\\b(?:on\\s+)?(${M_EN})\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+(\\d{4}))?\\b`)],
+  ['month', new RegExp(`\\bin\\s+(${M_EN})\\s+(\\d{4})\\b`)],
 ]
-const step = (n: number, u: string): Step => (u.startsWith('hora') ? { n, unit: 'hour' } : u.startsWith('dia') ? { n, unit: 'day' } : u.startsWith('semana') ? { n, unit: 'week' } : { n: u.startsWith('mes') ? n : n * 12, unit: 'month' })
+const step = (n: number, u: string): Step => (/^ho(?:ra|ur)/.test(u) ? { n, unit: 'hour' } : /^d[ia]/.test(u) ? { n, unit: 'day' } : /^(?:sem|week)/.test(u) ? { n, unit: 'week' } : { n: /^m/.test(u) ? n : n * 12, unit: 'month' })
 const num = (x: string) => NUM[x] ?? Number(x)
 const p2 = (n: number) => String(n).padStart(2, '0')
 const RANK: Record<Precision, number> = { month: 0, day: 1, hour: 2 }
@@ -41,9 +54,9 @@ function resolve(kind: string, m: RegExpExecArray, b: WhenBase, prev: Moment): P
   if (kind === 'after') return from(prev, step(num(m[1]), m[2]))
   if (kind === 'next') return from(prev, { n: 1, unit: 'day' })
   if (kind === 'since' || kind === 'one') return b.onset ? from(b.onset, kind === 'one' ? step(1, m[1] ?? m[2]) : step(num(m[1]), m[2])) : { at: null, problem: 'noOnset' }
-  if (kind === 'month') return { at: `${m[2]}-${p2(MONTHS.indexOf(m[1]) + 1)}` }
+  if (kind === 'month') return { at: `${m[2]}-${p2(monthOf(m[1]))}` }
   // Day and month without a year: the last one that is not in the future.
-  const mo = p2(MONTHS.indexOf(m[2]) + 1), d = +m[1]
+  const [day, name] = kind === 'mdy' ? [m[2], m[1]] : [m[1], m[2]], mo = p2(monthOf(name)), d = +day
   let y = m[3] ? +m[3] : +now.slice(0, 4)
   if (!m[3] && `${y}-${mo}-${p2(d)}` > now.slice(0, 10)) y--
   const ok = d >= 1 && d <= new Date(Date.UTC(y, +mo, 0)).getUTCDate()
@@ -51,15 +64,15 @@ function resolve(kind: string, m: RegExpExecArray, b: WhenBase, prev: Moment): P
 }
 
 /** Cuts the dictation at its time expressions. `skip` = expressions the doctor said are not dates (index in reading order). */
-export function timedParts(text: string, base: WhenBase, skip: ReadonlySet<number> = new Set()): TimedPart[] {
-  const low = stripAccents(text).toLowerCase()
+export function timedParts(typed: string, base: WhenBase, skip: ReadonlySet<number> = new Set()): TimedPart[] {
+  const text = typed.normalize('NFC'), low = stripAccents(text).toLowerCase()
   if (low.length !== text.length) return [{ when: null, text }]
   const hits: { at: number; end: number; kind: string; m: RegExpExecArray }[] = []
   for (const [kind, re] of RES) {
     const g = new RegExp(re.source, 'g')
     for (let m = g.exec(low); m; m = g.exec(low)) {
       const a = m.index, z = a + m[0].length
-      if (/\bdesde\s+$/.test(low.slice(0, a)) || hits.some((h) => a < h.end && z > h.at)) continue
+      if ((/\b(?:desde|for|since)\s+$/.test(low.slice(0, a)) || (kind !== 'since' && ONSET.test(low.slice(0, a)))) || hits.some((h) => a < h.end && z > h.at)) continue
       hits.push({ at: a, end: z, kind, m })
     }
   }
@@ -68,16 +81,31 @@ export function timedParts(text: string, base: WhenBase, skip: ReadonlySet<numbe
   if (!used.length) return [{ when: null, text }]
   const clean = (s: string) => s.replace(/^[\s,;:.]+|[\s,;:]+$/g, '')
   const out: TimedPart[] = []
-  // «Fuerza 3/5 hace dos meses»: the expression closes its sentence, so it dates what comes before it.
-  const lead = clean(text.slice(0, used[0].at))
+  // «Fuerza 3/5 hace dos meses, hoy 4/5»: an expression may close its sentence; then it dates what comes before it.
+  const lead = clean(text.slice(0, used[0].at)), body = used.map((h, k) => clean(text.slice(h.end, used[k + 1]?.at ?? text.length)))
+  const all = !!lead && !body[body.length - 1]                       // «3/5 hace dos meses, 4/5 hoy»: every one closes its own
+  const texts = all ? [lead, ...body.slice(0, -1)] : lead && !body[0] ? [lead, ...body.slice(1)] : body
+  if (lead && texts === body) out.push({ when: null, text: lead })
   let prev = base.active
   used.forEach((h, k) => {
-    const next = used[k + 1]?.at ?? text.length
-    let body = clean(text.slice(h.end, next))
     const when: When = { raw: text.slice(h.at, h.end), n: h.n, ...resolve(h.kind, h.m, base, prev) }
     if (when.at) prev = when.at
-    if (k === 0 && lead) { if (!body && used.length === 1) body = lead; else out.push({ when: null, text: lead }) }
-    out.push({ when, text: body })
+    out.push({ when, text: texts[k] })
   })
   return out.filter((x) => x.text)
+}
+
+/** «Inicio brusco hace 2 horas»: when it started, not when the patient was examined. The text stays with the date being dictated. */
+const ONSET = /\b(?:inicio|comienzo|debut|empezo|comenzo|empezaron|comenzaron|onset|started|began)\b(?:\s+(?!con\b|with\b)[a-z]+){0,4}\s*$/
+export function onsetIn(typed: string, now: Moment = today('hour')): { raw: string; at: Moment } | null {
+  const text = typed.normalize('NFC'), low = stripAccents(text).toLowerCase()
+  if (low.length !== text.length) return null
+  for (const [kind, re] of RES) {
+    if (!['ago', 'date', 'mdy', 'month', 'yesterday', 'today'].includes(kind)) continue
+    const m = re.exec(low)
+    if (!m || !ONSET.test(low.slice(0, m.index))) continue
+    const { at } = resolve(kind, m, { active: now, now }, now)
+    if (at) return { raw: text.slice(m.index, m.index + m[0].length), at }
+  }
+  return null
 }

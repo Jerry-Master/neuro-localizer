@@ -884,7 +884,8 @@ export function unreadTail(raw: string): string | null {
 }
 const TAIL_FILLER = /^(?:y|e|o|de|del|en|el|la|los|las|a|al|con|derech[oa]s?|izquierd[oa]s?|bilateral(?:es|mente)?|lado|ambos|ambas|normal(?:es)?|presentes?|ausentes?|positiv[oa]s?|negativ[oa]s?)$/
 
-export function parseText(text: string): ParseOutput {
+export function parseText(typed: string): ParseOutput {
+  const text = typed.normalize('NFC')   // iOS and macOS may hand decomposed accents
   const o = new Out()
   const unparsed: string[] = []
   const unresolved: string[] = []
@@ -893,7 +894,7 @@ export function parseText(text: string): ParseOutput {
     const f0 = o.findings.length, p0 = o.pending.length
     // Dictionary pass (colloquial phrases, eponyms, syndromes): what it reads is proposed, the rest goes to the rules.
     const ears = hearingPass(sentence.raw)
-    o.findings.push(...ears.findings); o.pending.push(...ears.pending)
+    o.findings.push(...ears.findings); o.pending.push(...ears.pending); unparsed.push(...ears.unread)
     if (!ears.rest.trim()) continue
     const lex = lexiconPass(ears.rest, (full, a, b) => readingOf(full).key !== readingOf(full.slice(0, a) + ' ' + full.slice(b)).key)
     o.findings.push(...lex.findings); o.pending.push(...lex.pending)
