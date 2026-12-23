@@ -56,12 +56,17 @@ test('«Completo» solo cuando no queda ningún normal sin confirmar', async ({ 
 })
 
 test('la ayuda del visor no tapa los botones, la leyenda ni el cubo, en pequeño ni a pantalla completa', async ({ page }) => {
+  // The help goes away by itself after HINT_MS (5 s, Viewer.tsx): here it must stay, or the check races with it.
+  await page.addInitScript(() => {
+    const real = window.setTimeout
+    window.setTimeout = ((f: TimerHandler, ms?: number, ...a: unknown[]) => (ms === 5000 ? 0 : real(f, ms, ...a))) as typeof window.setTimeout
+  })
   await openApp(page)
   await loadExample(page, 'left_mca')
   await localize(page)
   const clear = () => page.evaluate(() => {
     const box = (s: string) => document.querySelector(s)?.getBoundingClientRect()
-    const v = box('.nl-viewer-canvas')!, h = box('.nl-viewer-hint'); if (!h) return ['sin ayuda']
+    const v = box('.nl-viewer-canvas')!, h = box('.nl-viewer-hint'); if (!h) return ['la ayuda no está']
     const cube = { left: v.right - 80, right: v.right, top: v.top, bottom: v.top + 80 }
     return Object.entries({ botones: box('.nl-vctl'), leyenda: box('.nl-legend'), aviso: box('.nl-vapprox'), cubo: cube })
       .filter(([, r]) => r && h.left < r.right && h.right > r.left && h.top < r.bottom && h.bottom > r.top).map(([k]) => k)
@@ -69,5 +74,5 @@ test('la ayuda del visor no tapa los botones, la leyenda ni el cubo, en pequeño
   expect(await clear()).toEqual([])
   await vbtn(page, 'Ampliar').tap({ noWaitAfter: true })
   await expect(page.locator('.nl-viewer.is-full')).toBeVisible()
-  if (await page.locator('.nl-viewer-hint').count()) expect(await clear()).toEqual([])
+  expect(await clear()).toEqual([])
 })
