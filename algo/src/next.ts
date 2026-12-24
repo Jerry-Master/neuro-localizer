@@ -11,6 +11,7 @@ import { LOCALIZE } from "./rules.ts";
 import { CATCH_ALL } from "./rules-coarse.ts";
 import { DISCRIMINATORS } from "./discriminators.ts";
 import { LEAVES } from "./data/leaves.ts";
+import { isArea } from "./sensory.ts";
 import { MUSCLES } from "./data/muscles.ts";
 import { RADIC_ROOTS } from "./data/roots.ts";
 import { get, normalize } from "./normalize.ts";
@@ -58,7 +59,7 @@ const condPointers = (c: Cond, out: string[]) => {
   else if ("val" in c) out.push(c.val);
   else if ("fn" in c) for (const it of ((c.args as any)?.items ?? []) as { g: string }[]) out.push(it.g);
 };
-const globRe = (g: string) => new RegExp("^" + g.split("/").slice(1).map((s) => (s === "**" ? "(?:/[^/]+)*" : s === "*" ? "/[^/]+" : "/" + s.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))).join("") + "$");
+const globRe = (g: string) => new RegExp("^" + g.split("#")[0].split("/").slice(1).map((s) => (s === "**" ? "(?:/[^/]+)*" : s === "*" ? "/[^/]+" : "/" + s.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))).join("") + "$");
 
 /** Globs (with {S}/{O} bound to both sides) relevant to one rule. Specific clues first. */
 function relevant(h: { rule_ids: string[] }, sides: ("L" | "R")[] = ["L", "R"]): { strong: string[]; weak: string[] } {
@@ -83,6 +84,11 @@ function relevant(h: { rule_ids: string[] }, sides: ("L" | "R")[] = ["L", "R"]):
   return { strong: bind(strong.filter((g) => !g.endsWith("/**"))), weak: bind(weak) };
 }
 
+/** The leading result does not explain this finding, or is contradicted by it (ALG-B-06). */
+export const leftOver = (o: any, p: string): boolean => {
+  const t = o.hypotheses?.[0];
+  return !!t && (o.multifocal ? o.multifocal.unexplained : [...(t.unexplained ?? []), ...(t.contradicting ?? [])]).includes(p);
+};
 export function nextExams(examIn: any, options: NextOptions = {}): NextExam[] {
   const base: any = localize(examIn, options);
   if (!base.hypotheses?.length || base.status === "insufficient_data") return [];
@@ -131,7 +137,7 @@ export function nextExams(examIn: any, options: NextOptions = {}): NextExam[] {
   }
   const res = [...score].map(([g, s]) => ({ re: globRe(g), s }));
   const strongRe = [...strongG].map(globRe);
-  const cands = LEAVES.filter((x) => get(exam, x.p) === undefined && strongRe.some((re) => re.test(x.p)))
+  const cands = LEAVES.filter((x) => !isArea(x.p) && get(exam, x.p) === undefined && strongRe.some((re) => re.test(x.p)))
     .map((x) => ({ x, s: res.reduce((a, r) => a + (r.re.test(x.p) ? r.s : 0), 0) }))
     .filter((c) => c.s > 0).sort((a, b) => b.s - a.s || (a.x.p < b.x.p ? -1 : 1)).slice(0, options.maxCandidates ?? 48);
   const out: NextExam[] = [];
@@ -142,7 +148,10 @@ export function nextExams(examIn: any, options: NextOptions = {}): NextExam[] {
       e.meta = { ...(e.meta ?? {}), provenance: { ...prov, [x.p]: "form" } };
       const o: any = localize(e, options);
       const t = o.hypotheses?.[0];
-      outcomes.push({ value: v, abnormal, u: utility(o), status: o.status, confident: o.summary?.confident?.label ?? null,
+      // ALG-B-06: a simulated sign that the leading hypothesis cannot explain (or that contradicts it) points somewhere else: it is
+      // not information in favour of that hypothesis, so the outcome is worth nothing, however certain the engine sounds.
+      const incoherent = abnormal && leftOver(o, x.p);
+      outcomes.push({ value: v, abnormal, u: incoherent ? Math.min(u0, utility(o)) : utility(o), status: o.status, confident: o.summary?.confident?.label ?? null,
         top: t ? { label: t.structure.label, level: t.level, side: t.side, confidence: t.confidence } : null });
     }
     const nAbn = outcomes.length - 1;
@@ -153,7 +162,7 @@ export function nextExams(examIn: any, options: NextOptions = {}): NextExam[] {
   // diversity: one suggestion per finding family (same test on the other side adds little), and the first pass takes at most
   // one per kind of test (a reflex, a muscle, the plantar, a sensory area) so the doctor gets complementary options
   out.sort((a, b) => b.gain - a.gain || (a.pointer < b.pointer ? -1 : 1));
-  const fam = (p: string) => p.replace(/\/(L|R)$/, "").replace(/^\/sensory\/regions\/[^/]+\//, "/sensory/regions/*/");
+  const fam = (p: string) => p.replace(/\/(L|R)$/, "").replace(/^\/sensory\/(regions|areas)\/[^/]+\//, "/sensory/$1/*/");
   const kind = (p: string) => p.split("/").slice(0, 3).join("/");
   const max = options.max ?? 3; const seen = new Set<string>(), kinds = new Set<string>(); const pick: NextExam[] = [];
   for (const pass of [0, 1]) for (const n of out) {

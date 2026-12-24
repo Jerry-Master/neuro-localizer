@@ -45,7 +45,7 @@ const MEDIAN_HAND = ["/motor/groups/thumb_abduction/{S}", "/sensory/regions/*/n.
 const MEDIAN_FOREARM = ["thumb_flexion", "finger_flexion_median", "forearm_pronation", "wrist_flexion"].map((g) => `/motor/groups/${g}/{S}`);
 const ULNAR_HAND = ["/motor/groups/finger_abduction/{S}", "/sensory/regions/*/n.ulnar/{S}", "/sensory/positive/n.ulnar/{S}", "/sensory/overall/*"];
 const RADIAL_EXT = ["wrist_extension", "finger_extension", "thumb_extension", "forearm_supination"].map((g) => `/motor/groups/${g}/{S}`);
-const LEG_MOTOR_EXPL = MUSCLES.filter((m) => m.limb === "leg").map((m) => `/motor/groups/${m.id}/*`);
+const LEG_MOTOR_EXPL = MUSCLES.filter((m) => m.limb === "leg").flatMap((m) => ["groups", "atrophy", "fasciculations"].map((k) => `/motor/${k}/${m.id}/*`));
 const SACRAL = ["/sensory/patterns/saddle", "/sensory/regions/*/S2/*", "/sensory/regions/*/S3/*", "/sensory/regions/*/S4/*", "/sensory/regions/*/S5/*", "/sphincters/*", "/reflexes/superficial/**"];
 
 export const PNS_RULES: LocRule[] = [

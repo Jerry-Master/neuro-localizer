@@ -7,7 +7,7 @@ import { localize } from "../src/index.ts";
 import { PN_TABLE } from "../src/families/pn.ts";
 import { CN_TABLE } from "../src/families/cn.ts";
 import { CASES, REGISTRY, load } from "./helpers.ts";
-import { oneSigns, twoSigns, exam } from "./battery.ts";
+import { oneSigns, twoSigns, exam, sharded, shardCount } from "./battery.ts";
 import { FAMILY_IDS, canon, maskP3, hash } from "./family-canon.ts";
 
 /** Rows added after the baseline (0.8.0, MedBot batch-03, pending): no hand-written original; present in both A/B arms. */
@@ -45,13 +45,13 @@ const withHandWritten = <T>(fn: () => T): T => {
 };
 test("families: golden diff 0 — A/B table vs hand-written rules on fixtures and battery exams where PN/CN rules fire", () => {
   const ONE = oneSigns(), TWO = twoSigns(ONE);
-  const exams: [string, any][] = [...CASES.map((c) => [`fx:${c}`, load(`fixtures/${c}.input.json`)] as [string, any]),
-    ...ONE.map((s, i) => [`one-${i}`, exam(`one-${i}`, [s])] as [string, any]), ...TWO.map((p, i) => [`two-${i}`, exam(`two-${i}`, p)] as [string, any])];
+  const exams: [string, any][] = sharded([...CASES.map((c) => [`fx:${c}`, load(`fixtures/${c}.input.json`)] as [string, any]),
+    ...ONE.map((s, i) => [`one-${i}`, exam(`one-${i}`, [s])] as [string, any]), ...TWO.map((p, i) => [`two-${i}`, exam(`two-${i}`, p)] as [string, any])]);
   const touch = (o: any) => o.hypotheses.some((h: any) => fam.has(h.rule_ids[0]));
   const run = () => { const g: Record<string, string> = {}; for (const [k, e] of exams) { const o = localize(e, { registry: REGISTRY }); if (k.startsWith("fx:") || touch(o)) g[k] = hash(maskP3(o)); } return g; };
   const a = run(), b = withHandWritten(run);
   const diff = Object.keys({ ...a, ...b }).filter((k) => a[k] !== b[k]);
-  assert.ok(Object.keys(a).length > 1000, "battery restricted to the families is not empty");
+  assert.ok(Object.keys(a).length > 1000 / shardCount * 0.8, "battery restricted to the families is not empty");
   assert.deepEqual(diff, [], `${diff.length} outputs differ`);
 });
 

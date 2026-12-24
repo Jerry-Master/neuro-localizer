@@ -5,6 +5,8 @@
 // (test/families.test.ts against test/data/family-baseline.json). Rows unchanged = same clinical content, same validation.
 import { fn, sign, type Cond, type HL, type LocRule } from "../dsl.ts";
 
+import { areaGlobs, NERVE_AREAS } from "../sensory.ts";
+
 type Hyp = LocRule["hyp"];
 export interface NerveRow {
   id: string; plexus: "brachial" | "lumbosacral"; site: string; prior: number; when: Cond; text: [string, string];
@@ -21,7 +23,7 @@ export const nerveRule = (r: NerveRow): LocRule => {
     hyp: { level: "peripheral_nerve", lesionSide: "ipsi", prior: r.prior, lesion_pattern: "focal",
       structure: { atlas_id: A, es: r.label[0], en: r.label[1] },
       syndrome: r.syndrome ? { code: r.syndrome[0], es: r.syndrome[1], en: r.syndrome[2] } : null, territory: null,
-      explains: [...(r.motor ?? []).map((m) => `/motor/groups/${m}/{S}`), ...(r.sens ?? []).map((t) => `/sensory/regions/*/${t}/{S}`),
+      explains: [...(r.motor ?? []).map((m) => `/motor/groups/${m}/{S}`), ...(r.sens ?? []).map((t) => `/sensory/regions/*/${t}/{S}`), ...new Set((r.sens ?? []).flatMap((t) => areaGlobs(NERVE_AREAS[t]))),
         ...(r.pos ?? []).map((t) => `/sensory/positive/${t}/{S}`), ...(r.dtr ?? []).map((x) => `/reflexes/deep_tendon/${x}/{S}`), ...(r.extra ?? [])],
       contradicts: r.contradicts ?? [],
       ...(r.disc ? { discriminators: r.disc.map(([id, weight]) => ({ id, weight })) } : {}),

@@ -10,7 +10,8 @@ import { COARSE_RULES } from "./rules-coarse.ts";
 import { COGNITION_RULES } from "./rules-cognition.ts";
 import { SYNDROME_RULES } from "./rules-syndromes.ts";
 import { CALIBRATION } from "./calibration.ts";
-import { MB, ISO_ARM, ISO_ARM_UMN, ISO_ARM_STRUCT, fn, sign, type Cond, type Text, type Validation, type DeriveRule, type HL, type HypTemplate, type LocRule, type Rule } from "./dsl.ts";
+import { ROOT_AREAS, areaGlobs } from "./sensory.ts";
+import { MB, HEMI_SENSORY, ISO_ARM, ISO_ARM_UMN, ISO_ARM_STRUCT, fn, sign, type Cond, type Text, type Validation, type DeriveRule, type HL, type HypTemplate, type LocRule, type Rule } from "./dsl.ts";
 import { PN } from "./families/pn.ts";
 /** 0.9.0 MedBot PR #8: radicular marker in a limb (bound side) = a dermatome with sensory loss, or a SEGMENTAL reflex change (one
  *  root reflex reduced while another reflex of the same limb is normal; uniform hyporeflexia is not segmental). */
@@ -127,13 +128,13 @@ export const VF_NOT_RETROCHIASMATIC: { when: Cond; kind: "incompatible" } = { wh
 export const LOCALIZE: LocRule[] = [
   { id: "LOC-CTX-001", stage: "localize", forEach: "side", validation: "corrected_pending_recheck", review: `${MB} LOC-CTX-001`,
     // PR #33 review 4: an acute hemiplegia can be proportional and still flaccid (no UMN sign yet): left MCA stem, Blumenfeld 3e Table 10.1 p. 398.
-    when: { all: [sign("SIGN.APHASIA", "any"), { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.UMN_PATTERN"), sign("SIGN.HEMIPARESIS_EQUAL")] }] },
+    when: { all: [sign("SIGN.APHASIA", "any"), { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.UMN_PATTERN"), sign("SIGN.HEMIPARESIS_EQUAL"), sign("SIGN.MONOPARESIS_ARM")] }] },
     text: { es: "Afasia + hemiparesia {S_f}: corteza/sustancia blanca perisilviana del hemisferio dominante contralateral ({s}).", en: "Aphasia + {S} hemiparesis: perisylvian cortex/white matter of the contralateral dominant hemisphere ({s})." },
     hyp: { level: "cortex", lesionSide: "dominant", prior: 0, lesion_pattern: "focal",
       structure: { atlas_id: "ctx.{s}.lobe_frontal", es: "Corteza frontal perisilviana {s_f} (opérculo/Broca, precentral, campo ocular frontal)", en: "{s} frontal perisylvian cortex (operculum/Broca, precentral, frontal eye field)" },
       syndrome: { code: "SYN.DOMINANT_FRONTAL_PERISYLVIAN", es: "Síndrome frontal perisilviano dominante", en: "Dominant frontal perisylvian syndrome" },
       territory: vt("terr.mca.{s}.superior_division", "ACM {s_f}, división superior", "{s} MCA, superior division"),
-      explains: ["/mental_status/language/*", ...HEMI_EXPLAINS, "/cranial_nerves/eom/gaze_deviation", "/cranial_nerves/eom/horizontal_gaze_palsy", "/cranial_nerves/II/visual_fields", "/sensory/**/{S}", "/sensory/cortical/**"],
+      explains: ["/mental_status/language/*", ...HEMI_EXPLAINS, "/cranial_nerves/eom/gaze_deviation", "/cranial_nerves/eom/horizontal_gaze_palsy", "/cranial_nerves/II/visual_fields", ...HEMI_SENSORY, "/sensory/cortical/**"],
       contradicts: [{ when: fn("gazeRel", { rel: "toward" }), kind: "hard" }, VF_NOT_RETROCHIASMATIC],
       discriminators: [{ id: "DSC-HEMIPARESIS_EQUAL_NO_CORTICAL", weight: -0.5 }],
       highlight: [
@@ -163,13 +164,14 @@ export const LOCALIZE: LocRule[] = [
       camera: { focus: "ctx.{s}.lobe_temporal", view: "lateral_{s}" } } }] },
 
   { id: "LOC-CTX-002", stage: "localize", forEach: "side", validation: "pending", review: `${MB} LOC-CTX-001(c)`,
-    when: { all: [sign("SIGN.NEGLECT"), { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.UMN_PATTERN")] }, { not: sign("SIGN.APHASIA", "any") }] },
+    // ALG-F-22: an acute flaccid hemiplegia can be proportional and have no pyramidal sign yet, exactly as in LOC-CTX-001.
+    when: { all: [sign("SIGN.NEGLECT"), { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.UMN_PATTERN"), sign("SIGN.HEMIPARESIS_EQUAL"), sign("SIGN.MONOPARESIS_ARM")] }, { not: sign("SIGN.APHASIA", "any") }] },
     text: { es: "Heminegligencia + hemiparesia {S_f} sin afasia: corteza hemisférica contralateral ({s}), habitualmente la no dominante.", en: "Neglect + {S} hemiparesis without aphasia: contralateral hemispheric cortex ({s}), usually the non-dominant one." },
     hyp: { level: "cortex", lesionSide: "contra", prior: 0, lesion_pattern: "focal",
       structure: { atlas_id: "ctx.{s}.lobe_parietal", es: "Corteza frontoparietal {s_f} (no dominante)", en: "{s} frontoparietal cortex (non-dominant)" },
       syndrome: { code: "SYN.NONDOMINANT_HEMISPHERE", es: "Síndrome hemisférico no dominante", en: "Non-dominant hemisphere syndrome" },
       territory: vt("terr.mca.{s}.territory", "ACM {s_f}", "{s} MCA"),
-      explains: ["/mental_status/**", ...HEMI_EXPLAINS, "/cranial_nerves/eom/gaze_deviation", "/cranial_nerves/eom/horizontal_gaze_palsy", "/cranial_nerves/II/visual_fields", "/cranial_nerves/II/visual_extinction", "/sensory/**/{S}", "/sensory/cortical/**"],
+      explains: ["/mental_status/**", ...HEMI_EXPLAINS, "/cranial_nerves/eom/gaze_deviation", "/cranial_nerves/eom/horizontal_gaze_palsy", "/cranial_nerves/II/visual_fields", "/cranial_nerves/II/visual_extinction", ...HEMI_SENSORY, "/sensory/cortical/**"],
       contradicts: [{ when: fn("gazeRel", { rel: "toward" }), kind: "hard" }, VF_NOT_RETROCHIASMATIC],
       highlight: [{ atlas_id: "ctx.{s}.inferiorparietal", role: "lesion" }, { atlas_id: "ctx.{s}.supramarginal", role: "lesion" }, { atlas_id: "ctx.{s}.precentral", role: "lesion" }, { atlas_id: "terr.mca.{s}.territory", role: "territory" }, ...CST_PATH(1), ...VIS_FEF("parietal")],
       camera: { focus: "ctx.{s}.lobe_parietal", view: "lateral_{s}" }, layers: ["cortex", "vessels"] },
@@ -183,7 +185,7 @@ export const LOCALIZE: LocRule[] = [
   // junction. Before, only the coarse LOC-CRS-041 fired and the engine abstained («no lo sé», 19 %). Prior 1.5 ⚑.
   { id: "LOC-CTX-006", stage: "localize", forEach: "side", validation: "pending", review: "Phase 3 NeuroQA F3 (pending MedBot batch-03)",
     when: { all: [sign("SIGN.NEGLECT"), { not: sign("SIGN.APHASIA", "any") },
-      { not: { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.HEMIPARESIS_LEG_GT_ARM"), sign("SIGN.HEMIPARESIS_EQUAL"), sign("SIGN.UMN_PATTERN")] } }] },
+      { not: { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.HEMIPARESIS_LEG_GT_ARM"), sign("SIGN.HEMIPARESIS_EQUAL"), sign("SIGN.UMN_PATTERN"), sign("SIGN.MONOPARESIS_ARM")] } }] },
     text: { es: "Heminegligencia {S_f} aislada (sin paresia ni afasia): corteza parietal inferior / unión temporoparietal {s}, habitualmente del hemisferio no dominante.",
       en: "Isolated {S} hemispatial neglect (no weakness or aphasia): {s} inferior parietal / temporoparietal junction, usually the non-dominant hemisphere." },
     hyp: { level: "cortex", lesionSide: "contra", prior: 1.5, lesion_pattern: "focal",
@@ -233,7 +235,7 @@ export const LOCALIZE: LocRule[] = [
       structure: { atlas_id: "sub.{s}.putamen", es: "Región estriatocapsular {s_f} (putamen, caudado, cápsula interna; hemisferio dominante)", en: "{s} striatocapsular region (putamen, caudate, internal capsule; dominant hemisphere)" },
       syndrome: { code: "SYN.DOMINANT_STRIATOCAPSULAR", es: "Afasia subcortical estriatocapsular", en: "Striatocapsular subcortical aphasia" },
       territory: vt("terr.mca.{s}.lenticulostriate", "Perforantes lenticuloestriadas (lado {s})", "{s} lenticulostriate perforators"),
-      explains: ["/mental_status/language/*", ...HEMI_EXPLAINS, "/cranial_nerves/eom/gaze_deviation", "/sensory/**/{S}"],
+      explains: ["/mental_status/language/*", ...HEMI_EXPLAINS, "/cranial_nerves/eom/gaze_deviation", ...HEMI_SENSORY],
       contradicts: [{ when: fn("gazeRel", { rel: "toward" }), kind: "hard" }, { when: { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_hemianopia", "homonymous_superior_quadrantanopia", "homonymous_inferior_quadrantanopia"] }, kind: "soft" }],
       discriminators: [{ id: "DSC-CORTICAL_SIGNS", weight: -1 }, { id: "DSC-HEMIPARESIS_EQUAL_NO_CORTICAL", weight: 1 }],
       highlight: [{ atlas_id: "sub.{s}.putamen", role: "lesion" }, { atlas_id: "sub.{s}.caudate", role: "lesion" }, { atlas_id: "wm.{s}.internal_capsule_anterior_limb", role: "lesion" },
@@ -392,11 +394,14 @@ export const LOCALIZE: LocRule[] = [
       structure: { atlas_id: `pns.${r.plexus}.{s}.root_{root}`, es: "Raíz {root} {s_f}", en: "{s} {root} root" },
       syndrome: { code: `SYN.RADICULOPATHY_${r.root}`, es: `Afectación de la raíz ${r.root}`, en: `${r.root} radiculopathy` }, territory: null,
       explains: ["/motor/groups/{ROOT_MUSCLES}/{S}", ...r.reflexes.map((x) => `/reflexes/deep_tendon/${x}/{S}`), `/sensory/regions/*/${r.root}/{S}`,
-        ...r.overlapTerritories.map((t) => `/sensory/regions/*/${t}/{S}`), "/sensory/overall/*", ...(r.gait.includes("pattern") ? [] : ["/gait/pattern"]), ...r.gait.map((g) => g === "pattern" ? "/gait/pattern" : `/gait/${g}/{S}`)],
+        ...r.overlapTerritories.map((t) => `/sensory/regions/*/${t}/{S}`), ...areaGlobs(ROOT_AREAS[r.root]), "/sensory/overall/*", ...(r.gait.includes("pattern") ? [] : ["/gait/pattern"]), ...r.gait.map((g) => g === "pattern" ? "/gait/pattern" : `/gait/${g}/{S}`)],
       // MedBot recheck LOC-RAD-051: spared main-root muscles count per muscle (unless the root has explicit discriminators
       // for them) and a single-nerve trigger without a ≥2-nerve myotome gets an extra soft.
       contradicts: [...(ROOT_DISC[r.root]?.coversSpared ? [] : [{ when: fn("mainRootSpared"), kind: "soft" as const, perFinding: true }]),
         { when: { not: sign(`SIGN.MYOTOME_${r.root}`) }, kind: "soft" as const },
+        // A root lesion never gives language, neglect, facial or visual field signs; a partner lesion may explain them (one penalty per finding).
+        // «/**»: they rule the root out but are not worth suggesting as the next test (clueGlobs skips them).
+        { when: fn("abn", { items: ["/mental_status/language/**", "/mental_status/neglect/**", "/cranial_nerves/VII/lower_face/**", "/cranial_nerves/II/visual_fields/**"].map((g) => ({ g })) }), kind: "incompatible" as const },
         ...(r.reflexContradicts ? [{ when: fn("rootReflexNormal", { reflexes: r.reflexes }), kind: "soft" as const }] : [])],
       discriminators: ROOT_DISC[r.root]?.refs ?? [],
       highlight: [{ atlas_id: `pns.${r.plexus}.{s}.root_{root}`, role: "lesion" }],

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { localize } from "../src/index.ts";
 import { REGISTRY, validateExam, validateOut, errs, atlasIds, atlasIdExists, load } from "./helpers.ts";
-import { oneSigns, twoSigns, exam, meta, type Sign } from "./battery.ts";
+import { oneSigns, twoSigns, exam, meta, sharded, type Sign } from "./battery.ts";
 
 const TECH = [/\b(NRM|DRV|LOC|RNK|DSC)-[A-Z0-9]/, /\bh\d+\b/, /\bfit\b/i, /SIGN\.[A-Z]/, /\{[A-Za-z_]+\}/, /undefined/];
 const texts = (o: any): string[] => [...o.reasoning_chain.map((s: any) => s.text), ...o.hypotheses.map((h: any) => h.structure.label),
@@ -28,8 +28,8 @@ const check = (signs: Sign[], id: string, det: boolean) => {
 
 const ONE = oneSigns();
 const TWO = twoSigns(ONE);
-test(`battery: ${ONE.length} single-sign exams`, () => { ONE.forEach((s, i) => check([s], `one-${i}`, true)); });
-test(`battery: ${TWO.length} two-sign exams`, () => { TWO.forEach((p, i) => check(p, `two-${i}`, i % 10 === 0)); });
+test(`battery: ${ONE.length} single-sign exams`, () => { sharded(ONE).forEach((s, i) => check([s], `one-${i}`, true)); });
+test(`battery: ${TWO.length} two-sign exams`, () => { sharded(TWO).forEach((p, i) => check(p, `two-${i}`, i % 10 === 0)); });
 test("battery coverage stats", () => {
   assert.ok(ONE.length > 500 && TWO.length > 3000);
   console.log(`[battery] exams=${stats.exams} single=${ONE.length} pairs=${TWO.length} coarse-only top=${stats.coarseOnly} levels=${JSON.stringify(Object.fromEntries(stats.levels))}`);

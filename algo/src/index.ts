@@ -6,6 +6,8 @@ export { MRC_TABLE } from "./normalize.ts";
 export { nextExams, type NextExam, type Outcome } from "./next.ts";
 export { stripDefaults, deriveSigns } from "./engine.ts";
 export { traceRules, traceCond, type RuleTrace, type TraceNode } from "./trace.ts";
+export { whyNotLevels, LEVEL_CLAUSES, type WhyNot, type LevelKey } from "./why-not.ts";
+export { AREAS, type Area } from "./sensory.ts";
 export { PREDICATES } from "./predicates.ts";
 export { DISCRIMINATORS } from "./discriminators.ts";
 export { COARSE_CAP } from "./engine.ts";

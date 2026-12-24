@@ -2,6 +2,21 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.16.0 — 2026-12-24
+Hallazgos bien explicados, bien contados y con su «por qué no» (ALG-B-06, B-08, B-12, B-13, F-11, F-14, F-22, R-04; UI-F-13, UI-F-18). Motor 0.10.0. El contrato `localization` no cambia; el esquema de exploración añade un campo opcional.
+- **Zonas del cuerpo** (`/sensory/areas/{modalidad}/{zona}/{lado}`): cara, perioral, hombro, brazo, antebrazo, mano, dedos, tórax, abdomen, muslo, pierna, pie y periné. Anotar «cara y brazo» ya no obliga a elegir un dermatoma o un nervio. Las reglas de raíz, nervio, polineuropatía, silla de montar y hemisferio las leen (`algo/src/sensory.ts`). El formulario tiene el grupo «Zonas del cuerpo» y el dictado las entiende.
+- **Hemisferio** (`LOC-CTX-001`, `LOC-CTX-002`, `LOC-SUB-002`, `LOC-SUB-003`, `LOC-SUB-005`): explican la sensibilidad de la cara, el patrón hemicorporal de su lado y el resumen por modalidad. Un ictus facio-braquial ya no sale como «corteza + raíz C7».
+- **`LOC-CTX-001`, `LOC-CTX-002`** disparan también con debilidad solo del brazo, y `LOC-CTX-002` con hemiplejia proporcionada sin signos piramidales. Antes, afasia de Broca con paresia de cara y brazo derechos daba «raíz C7 + raíz C5».
+- **Raíces**: el lenguaje, la negligencia, la paresia facial inferior y el defecto campimétrico son incompatibles.
+- **`LOC-CE-001`** explica la atrofia y las fasciculaciones de las piernas.
+- **`LOC-SC-004`**: aquíleos abolidos con hipoestesia distal en ambos pies son incompatibles; con reflejos rotulianos vivos sale «mielopatía cervical + polineuropatía».
+- **Multifocal**: un solo hallazgo suelto no crea una segunda enfermedad si el miembro que lo explica trata sobre todo de otra cosa; queda «sin explicar». Los discriminadores positivos cuyos hallazgos ya explica la otra lesión no suman. Se probó a contar `/mental_status/**` y `/cranial_nerves/**` como cobertura amplia y se descartó: partía en dos una lesión perisilviana con hemianopsia, que la corteza sí explica.
+- **Siguiente exploración**: un resultado simulado que la primera hipótesis no explica ya no suma ganancia.
+- **«¿Por qué no otro nivel?»** (`algo/src/why-not.ts`): 17 exclusiones clínicas por nivel, con los hallazgos del paciente. Las reglas casi cumplidas quedan plegadas debajo.
+- **Matriz de evidencia**: muestra siempre los hallazgos que ninguna hipótesis explica.
+- **Dorados**: ninguno cambia. La referencia de familias se regeneró: las reglas de nervio y raíz tienen globs de zona nuevos.
+- **Pruebas**: `algo/test/explica.test.ts`, `ui/test/areas.test.ts`.
+
 ## 0.15.0 — 2026-12-23
 Signos que cambian con el tiempo (ALG-F-09 d, UI-F-14). Subida menor porque hay un tope global nuevo. Motor 0.9.0, contrato `localization` 0.5.0. Una regla cambiada, ninguna añadida ni eliminada. Decisión: `decisions.md` D-0.15.0.
 - **Cambiada** (1): `LOC-CTX-001` dispara también con afasia y hemiparesia contralateral **proporcionada**, aunque aún no haya signos piramidales. Antes un ictus agudo flácido con afasia solo daba la región estriatocapsular. Fuente: Blumenfeld 3e Tabla 10.1, p. 398 (`evidence/rules/LOC-CTX-001.json`).

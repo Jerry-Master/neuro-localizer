@@ -680,6 +680,20 @@ const speech: Rule = (s, _si, o) => {
   return hit
 }
 
+/** Body areas in dictation (ALG-F-14). «Brazo» and «pierna» in clinical speech mean the whole limb unless the text also names its parts. */
+const AREA_LEX: [RegExp, string][] = [
+  [/\b(peri(bucal|oral)|alrededor de la boca|perioral|around the mouth)\b/, 'perioral'], [/\b(hemicara|cara|face)\b/, 'face'], [/\b(hombros?|shoulders?)\b/, 'shoulder'],
+  [/\b(antebrazos?|forearms?)\b/, 'forearm'], [/\b(dedos? de las? manos?|dedos|fingers?)\b/, 'fingers'], [/\b(manos?|hands?)\b/, 'hand'], [/\b(torax|pecho|chest)\b/, 'chest'],
+  [/\b(abdomen|barriga)\b/, 'abdomen'], [/\b(muslos?|thighs?)\b/, 'thigh'], [/\b(pies?|foot|feet)\b/, 'foot'], [/\b(perine|periné|perineum|genitales)\b/, 'perineum'],
+]
+export const areasIn = (low: string): string[] => {
+  const s = low.replace(/\bdedos? (de los? pies?|gordo)\b/g, 'pie').replace(/\b(dorso|palma|planta) de(l| la) /g, '')
+  const out = AREA_LEX.filter(([re]) => re.test(s)).map(([, a]) => a)
+  const whole = (re: RegExp, parts: string[], all: string[]) => { if (re.test(s)) out.push(...(parts.some((p) => out.includes(p)) ? all.slice(0, 1) : all)) }
+  whole(/\b(brazos?|arms?|miembros? superior(es)?|extremidad(es)? superior(es)?|mss|msd|msi)\b/, ['forearm', 'hand', 'fingers', 'shoulder'], ['arm', 'forearm', 'hand'])
+  whole(/\b(piernas?|legs?|miembros? inferior(es)?|extremidad(es)? inferior(es)?|mmii|mid|mii)\b/, ['thigh', 'foot'], ['leg', 'thigh', 'foot'])
+  return [...new Set(out)]
+}
 const DERM = /\b([CTLSD])\s?(\d{1,2})\b/g
 const sensory: Rule = (s, si, o) => {
   const low = s.low
@@ -721,6 +735,18 @@ const sensory: Rule = (s, si, o) => {
   }
   const value = /\b(anestesi\w*|analgesi\w*)\b/.test(low) ? 'anesthesia' : /\b(hiperestesi\w*|hiperalgesi\w*|hyperesthesi\w*)\b/.test(low) ? 'hyper' : /\b(hipo\w*|hypo\w*|disminuid\w*|reduced)\b/.test(low) ? 'hypo' : undefined
   const derms = [...s.fold.matchAll(DERM)].map((m) => `${m[1] === 'D' ? 'T' : m[1]}${m[2]}`).filter((d) => /^(C[2-8]|T([1-9]|1[0-2])|L[1-5]|S[1-5])$/.test(d))
+  const areas = derms.length || /\bn\.|\bnervio\b|\bnerve\b|\bdermatom/.test(low) ? [] : areasIn(low)
+  if (value && areas.length) {
+    const modSets = mods.length ? [mods] : [['light_touch'], ['pain_temp'], ['pain_temp', 'light_touch']]
+    const both = /\bambas?\b|\bambos\b|\bbilateral\w*|\bboth\b/.test(low)
+    const sides: Side[] | undefined = si.sides ?? (both ? ['R', 'L'] : undefined)
+    const patch = (ms: string[], ss: Side[]) => ss.flatMap((sd) => ms.flatMap((m) => areas.map((a) => ({ ptr: `/sensory/areas/${m}/${a}/${sd}`, v: value }))))
+    if (mods.length && sides) { patch(mods, sides).forEach((x) => o.add(x.ptr, x.v, s.raw)); return true }
+    const sideSets: Side[][] = sides ? [sides] : [['R'], ['L'], ['R', 'L']]
+    o.ask(s.raw, t('Alteración sensitiva por zonas: confirma modalidad y lado', 'Sensory change by body area: confirm modality and side'),
+      modSets.flatMap((ms) => sideSets.map((ss) => ({ patch: patch(ms, ss) }))))
+    return true
+  }
   if (!value || !derms.length) {
     o.ask(s.raw, t('Alteración sensitiva: indica modalidad, territorio y lado en el formulario', 'Sensory change: record modality, territory and side in the form'), [], meanings('Sens'))
     return true

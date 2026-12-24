@@ -4,6 +4,7 @@
 import { get, mrc, isWeak, dtrRank, opp, type Side, type Normalized, type Mrc } from "./normalize.ts";
 import { MUSCLES, MUSCLE, ARM, LEG, ARM_DISTAL, LEG_DISTAL, DTR, ARM_DTR, LEG_DTR } from "./data/muscles.ts";
 import { segIndex, segShift } from "./segments.ts";
+import { zonesOf, type Zone } from "./sensory.ts";
 
 export interface Sign { id: string; code: string; ruleId: string; bound?: Side; bodySide?: Side | "bilateral"; cites: string[]; params: Params; }
 export type Params = Record<string, string | number | boolean>;
@@ -258,7 +259,15 @@ const dissocDc = (ctx: Ctx): Res => {
 
 const facePain = (ctx: Ctx, s: Side): string[] => {
   const v = ctx.exam?.cranial_nerves?.V?.sensation?.pain_temp ?? {};
-  return Object.keys(v).filter((d) => ["hypo", "anesthesia"].includes(v[d]?.[s])).map((d) => `/cranial_nerves/V/sensation/pain_temp/${d}/${s}`);
+  const areas = ctx.exam?.sensory?.areas?.pain_temp ?? {}; // ALG-F-14: the face recorded as a body area counts the same
+  return [...Object.keys(v).filter((d) => ["hypo", "anesthesia"].includes(v[d]?.[s])).map((d) => `/cranial_nerves/V/sensation/pain_temp/${d}/${s}`),
+    ...["face", "perioral"].filter((a) => ["hypo", "anesthesia"].includes(areas[a]?.[s])).map((a) => `/sensory/areas/pain_temp/${a}/${s}`)];
+};
+/** Abnormal body-area facts of the upper limb and the leg on side s (one modality, or any). */
+const areaZones = (ctx: Ctx, s: Side, mod?: string) => {
+  const hit = (as: string[]) => Object.entries<any>(ctx.exam?.sensory?.areas ?? {}).filter(([m]) => !mod || m === mod)
+    .flatMap(([m, xs]) => as.filter((a) => xs[a]?.[s] !== undefined && xs[a][s] !== "normal").map((a) => `/sensory/areas/${m}/${a}/${s}`));
+  return { face: hit(["face"]), up: hit(["shoulder", "arm", "forearm", "hand", "fingers"]), leg: hit(["thigh", "leg", "foot"]) };
 };
 const bodyPain = (ctx: Ctx, s: Side): string[] => {
   const pats = ctx.exam?.sensory?.patterns ?? {};
@@ -267,6 +276,9 @@ const bodyPain = (ctx: Ctx, s: Side): string[] => {
     const p = pats[k];
     if (p && p.side === s && (p.modalities ?? ["pain_temp", "light_touch", "vibration", "proprioception"]).includes("pain_temp") && !(k === "hemibody" && p.includes_face)) out.push(`/sensory/patterns/${k}`);
   }
+  // ALG-F-14: arm AND leg recorded by body area = the body half.
+  const z = areaZones(ctx, s, "pain_temp");
+  if (z.up.length && z.leg.length) out.push(...z.up, ...z.leg);
   return out;
 };
 /** 0.9.0: contralateral/ipsilateral body pain-temperature pattern (hemibody / crossed, no face) on side S. */
@@ -283,7 +295,11 @@ const sameSideHemi = (ctx: Ctx, a: any): Res => {
   const h = ctx.exam?.sensory?.patterns?.hemibody;
   if (h && h.side === s && h.includes_face) return yes(["/sensory/patterns/hemibody"]);
   const f = facePain(ctx, s), b = bodyPain(ctx, s);
-  return f.length && b.length ? yes([...f, ...b]) : NO;
+  if (f.length && b.length) return yes([...f, ...b]);
+  // ALG-F-14: any modality, recorded by body area (face + upper limb + leg, same side).
+  const z = areaZones(ctx, s);
+  const face = [...z.face, ...zonesOf(ctx.exam, s).face.abn.filter((p) => !z.face.includes(p))];
+  return face.length && z.up.length && z.leg.length ? yes([...face, ...z.up, ...z.leg]) : NO;
 };
 /** DRV-SEN-006: posterior-column level S + pain/temperature level O, pain level ≥1 segment below. */
 const hemicord = (ctx: Ctx, a: any): Res => {
@@ -476,6 +492,18 @@ const sensIs = (ctx: Ctx, a: any): Res => {
   if (a.is === "abnormal") return abn.length ? yes(abn) : NO;
   return nor.length && !abn.length ? yes(nor) : NO;
 };
+/** Sensory loss by territory (sensory.ts), however it was recorded. any / all = zones impaired; spared = zones examined and normal;
+ *  not = zones without any deficit (examined or not); mods = the loss includes one of these modalities. */
+const zones = (ctx: Ctx, a: any): Res => {
+  const z = zonesOf(ctx.exam, side(ctx, a?.side));
+  const bad = (k: Zone) => z[k].abn.length > 0 && (!a.mods || (a.mods as string[]).some((m) => z[k].mods.has(m)));
+  const cite: string[] = [];
+  if (a.any) { const h = (a.any as Zone[]).filter(bad); if (!h.length) return NO; cite.push(...h.flatMap((k) => z[k].abn)); }
+  if (a.all) { if (!(a.all as Zone[]).every(bad)) return NO; cite.push(...(a.all as Zone[]).flatMap((k) => z[k].abn)); }
+  if (a.not && (a.not as Zone[]).some((k) => z[k].abn.length)) return NO;
+  if (a.spared) { if (!(a.spared as Zone[]).every((k) => z[k].nor.length && !z[k].abn.length)) return NO; cite.push(...(a.spared as Zone[]).flatMap((k) => z[k].nor)); }
+  return cite.length ? yes([...new Set(cite)]) : NO;
+};
 /** Any sensory deficit on body side S (regions, hemibody/crossed pattern, level). */
 const sensoryDeficit = (ctx: Ctx, a: any): Res => {
   const s = side(ctx, a?.side);
@@ -483,6 +511,8 @@ const sensoryDeficit = (ctx: Ctx, a: any): Res => {
   const regs = ctx.exam?.sensory?.regions ?? {};
   for (const mod of Object.keys(regs)) for (const r of Object.keys(regs[mod])) { const v = regs[mod][r]?.[s]; if (v && v !== "normal") c.push(`/sensory/regions/${mod}/${r}/${s}`); }
   for (const k of ["hemibody", "crossed"]) if ((get(ctx.exam, `/sensory/patterns/${k}`) as any)?.side === s) c.push(`/sensory/patterns/${k}`);
+  const areas = ctx.exam?.sensory?.areas ?? {};
+  for (const mod of Object.keys(areas)) for (const a of Object.keys(areas[mod])) { const v = areas[mod][a]?.[s]; if (v && v !== "normal") c.push(`/sensory/areas/${mod}/${a}/${s}`); }
   return c.length ? yes(c) : NO;
 };
 /** Leg weakness symmetry: symmetric (both legs weak, every compared group within 1 grade) | asymmetric. */
@@ -504,6 +534,7 @@ const legSymmetry = (ctx: Ctx, a: any): Res => {
 const saddle = (ctx: Ctx): Res => {
   const c: string[] = [];
   if (get(ctx.exam, "/sensory/patterns/saddle")) c.push("/sensory/patterns/saddle");
+  for (const [mod, xs] of Object.entries<any>(ctx.exam?.sensory?.areas ?? {})) for (const s of ["L", "R"]) { const v = xs.perineum?.[s]; if (v && v !== "normal") c.push(`/sensory/areas/${mod}/perineum/${s}`); }
   const regs = ctx.exam?.sensory?.regions ?? {};
   for (const mod of Object.keys(regs)) for (const r of ["S3", "S4", "S5"]) for (const s of ["L", "R"]) { const v = regs[mod]?.[r]?.[s]; if (v && v !== "normal") c.push(`/sensory/regions/${mod}/${r}/${s}`); }
   return c.length ? yes(c) : NO;
@@ -570,6 +601,13 @@ const noSensoryRegions = (ctx: Ctx): Res => {
 /** D-0.13.1 (N15): pain/temperature abnormal with touch normal and no saddle pattern. Unlike `sttOnly` it does not need vibration/position
  * to be examined nor a cord distribution: it is NOT a central marker (so SC-005 does not fire), but a cauda equina that relies on
  * «roots carry every modality» cannot be confident when the loss is dissociated like this (MedBot fix-verify). */
+/** ALG-F-11: at least `min` findings under these globs were examined and NONE is abnormal (cites them). */
+const examinedNormal = (ctx: Ctx, a: any): Res => {
+  const res = (a.globs as string[]).map((g) => new RegExp("^" + g.split("/").slice(1).map((s) => (s === "**" ? "(?:/[^/]+)*" : s === "*" ? "/[^/]+" : "/" + s)).join("") + "$"));
+  const hit = [...ctx.norm.facts.keys()].filter((p) => res.some((re) => re.test(p)));
+  const bad = new Set(ctx.norm.abnormal.map((f) => f.pointer));
+  return hit.length >= (a.min ?? 1) && !hit.some((p) => bad.has(p)) ? yes(hit) : NO;
+};
 const dissocPT = (ctx: Ctx): Res => {
   const o = (m: string) => get(ctx.exam, `/sensory/overall/${m}`);
   if (o("pain_temp") !== "abnormal" || o("light_touch") !== "normal" || saddle(ctx).ok) return NO;
@@ -760,7 +798,11 @@ const distalSensoryBilateral = (ctx: Ctx): Res => {
   const pats = ["stocking", "stocking_glove"].filter((k) => get(ctx.exam, `/sensory/patterns/${k}`)).map((k) => `/sensory/patterns/${k}`);
   if (pats.length) return yes(pats);
   const L = sensIs(ctx, { regions: DISTAL_LEG_SENS, is: "abnormal", side: "L" }), R = sensIs(ctx, { regions: DISTAL_LEG_SENS, is: "abnormal", side: "R" });
-  return L.ok && R.ok ? yes([...L.cites, ...R.cites]) : NO;
+  if (L.ok && R.ok) return yes([...L.cites, ...R.cites]);
+  // ALG-F-14: both feet by body area, thighs not affected.
+  const at = (s: Side, as: string[]) => Object.entries<any>(ctx.exam?.sensory?.areas ?? {}).flatMap(([m, xs]) => as.filter((a) => xs[a]?.[s] && xs[a][s] !== "normal").map((a) => `/sensory/areas/${m}/${a}/${s}`));
+  const fl = at("L", ["foot"]), fr = at("R", ["foot"]);
+  return fl.length && fr.length && !at("L", ["thigh"]).length && !at("R", ["thigh"]).length ? yes([...fl, ...fr]) : NO;
 };
 const LEG_PROX = ["hip_flexion", "hip_extension", "hip_abduction", "knee_extension", "knee_flexion"];
 /** Both legs weak in a PROXIMAL group (hip/knee). `distal`: also in a distal group (ankle/toe): «proximal and distal» (D-0.13.1). */
@@ -801,6 +843,6 @@ export const PREDICATES: Record<string, (ctx: Ctx, args: any) => Res> = {
   umn, noUmn, lmn, noPyramidal, anyPyramidal, hemiparesis, monoLeg, monoArm, aphasia, gaze, gazeRel, neglect, horner, bulbar,
   ataxia, midlineAtaxia, bodyPain: bodyPainFn, level, dissocStt, dissocDc, crossed, sameSideHemi, hemicord, myotome, dermatome,
   multiNerve, mainRootWeak, rootListedWeak, multiNerveThisRoot, mainRootSpared, rootReflexNormal, peroneal, deepPeroneal, territoryLoss,
-  legNormal, weakIn, flaccid, mus, musBetter, dtrIs, sensIs, sensoryDeficit, legSymmetry, saddle, sphincter,
-  polyradicular, centralMarker, sttOnly, sacralSparing, dissocPT, cordDistribution: (ctx: Ctx): Res => cordDistribution(ctx) ? yes([]) : NO, noSensoryRegions, pyramidalSolid, legWeakProx, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
+  legNormal, weakIn, flaccid, mus, musBetter, dtrIs, sensIs, sensoryDeficit, zones, legSymmetry, saddle, sphincter,
+  polyradicular, centralMarker, sttOnly, sacralSparing, dissocPT, examinedNormal, cordDistribution: (ctx: Ctx): Res => cordDistribution(ctx) ? yes([]) : NO, noSensoryRegions, pyramidalSolid, legWeakProx, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
 };

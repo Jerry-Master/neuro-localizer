@@ -3,6 +3,7 @@
 // ventral pons), Lambert-Eaton pattern (presynaptic NMJ), facial + distal myopathy (myotonic dystrophy pattern) and
 // hemiparesis without pyramidal signs (acute UMN can be flaccid/areflexic: central, not radicular).
 import { fn, sign, ISO_ARM, ISO_ARM_UMN, ISO_ARM_STRUCT, type Cond, type LocRule } from "./dsl.ts";
+import { areaGlobs } from "./sensory.ts";
 import { PN } from "./families/pn.ts";
 import { CN } from "./families/cn.ts";
 
@@ -166,7 +167,7 @@ export const B03_RULES: LocRule[] = [
       structure: { atlas_id: "pns.brachial.{s}.upper_trunk", es: "Tronco superior del plexo braquial {s}", en: "{s} brachial plexus upper trunk" },
       syndrome: { code: "SYN.UPPER_TRUNK_PLEXOPATHY", es: "Plexopatía braquial de tronco superior (Erb)", en: "Upper trunk brachial plexopathy (Erb)" }, territory: null,
       explains: ["/motor/groups/shoulder_abduction/{S}", "/motor/groups/shoulder_external_rotation/{S}", "/motor/groups/elbow_flexion/{S}", "/motor/groups/forearm_supination/{S}", "/motor/groups/elbow_flexion_brachioradialis/{S}",
-        "/motor/groups/wrist_extension/{S}", "/reflexes/deep_tendon/biceps/{S}", "/reflexes/deep_tendon/brachioradialis/{S}", "/sensory/regions/*/C5/{S}", "/sensory/regions/*/C6/{S}", "/sensory/regions/*/n.axillary/{S}", "/sensory/regions/*/n.musculocutaneous/{S}", "/sensory/overall/*"],
+        "/motor/groups/wrist_extension/{S}", "/reflexes/deep_tendon/biceps/{S}", "/reflexes/deep_tendon/brachioradialis/{S}", "/sensory/regions/*/C5/{S}", "/sensory/regions/*/C6/{S}", "/sensory/regions/*/n.axillary/{S}", "/sensory/regions/*/n.musculocutaneous/{S}", ...areaGlobs(["shoulder", "arm", "forearm"]), "/sensory/overall/*"],
       contradicts: [{ when: fn("mus", { groups: ["finger_abduction", "thumb_abduction", "finger_flexion"], is: "weak" }), kind: "soft" }],
       discriminators: [{ id: "DSC-SERRATUS_SPARED", weight: 1.5 }, { id: "DSC-SERRATUS_WEAK", weight: -2 }], // MedBot PR #8 #18
       highlight: [{ atlas_id: "pns.brachial.{s}.upper_trunk", role: "lesion" }, { atlas_id: "pns.brachial.{s}.long_thoracic", role: "spared", when: fn("mus", { group: "scapular_protraction", is: "normal" }) }],
@@ -237,7 +238,7 @@ export const B03_RULES: LocRule[] = [
     { level: "spinal_cord", lesionSide: "ipsi", span: { from: "C5", to: "T1" }, prior: 0, cap: 0.7, lesion_pattern: "hemisection",
       structure: { atlas_id: "sc.{from}.{s}.hemicord", es: "Hemimédula cervical {s_f} C5–T1 (mielopatía cervical)", en: "{s} cervical hemicord C5–T1 (cervical myelopathy)" },
       syndrome: null, territory: null,
-      explains: ["/motor/**/{S}", "/reflexes/**/{S}", "/gait/**", "/sensory/regions/*/*/{S}"],
+      explains: ["/motor/**/{S}", "/reflexes/**/{S}", "/gait/**", "/sensory/regions/*/*/{S}", "/sensory/areas/*/*/{S}"],
       contradicts: [{ when: sign("SIGN.HEMISENSORY_FACE_BODY_SAME_SIDE", "any"), kind: "incompatible" }],
       highlight: [{ atlas_id: "sc.c6.{s}.hemicord", role: "candidate" }],
       spans: [{ tract: "hemicord", side: "s", role: "lesion" }],
@@ -258,7 +259,7 @@ export const B03_RULES: LocRule[] = [
       syndrome: { code: "SYN.HORNER_PREGANGLIONIC", es: "Horner preganglionar con déficit C8–T1", en: "Preganglionic Horner with C8–T1 deficit" }, territory: null,
       explains: ["/cranial_nerves/pupils/size/{S}", "/cranial_nerves/pupils/anisocoria_greater_in", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/light_reaction/{S}",
         "/motor/groups/finger_abduction/{S}", "/motor/groups/thumb_abduction/{S}", "/motor/groups/finger_flexion/{S}", "/motor/groups/finger_flexion_ulnar/{S}", "/motor/groups/wrist_flexion_ulnar/{S}",
-        "/sensory/regions/*/C8/{S}", "/sensory/regions/*/T1/{S}", "/sensory/regions/*/n.ulnar/{S}", "/sensory/regions/*/n.medial_antebrachial_cutaneous/{S}", "/sensory/overall/*", "/reflexes/deep_tendon/triceps/{S}"],
+        "/sensory/regions/*/C8/{S}", "/sensory/regions/*/T1/{S}", "/sensory/regions/*/n.ulnar/{S}", "/sensory/regions/*/n.medial_antebrachial_cutaneous/{S}", ...areaGlobs(["forearm", "hand", "fingers"]), "/sensory/overall/*", "/reflexes/deep_tendon/triceps/{S}"],
       contradicts: [{ when: { all: [{ val: "/sensory/overall/pain_temp", in: ["abnormal"] }, { val: "/sensory/overall/light_touch", in: ["normal"] }] }, kind: "soft" }],
       highlight: [{ atlas_id: "pns.brachial.{s}.lower_trunk", role: "lesion" }, { atlas_id: "bs.medulla.{s}.descending_sympathetic", role: "spared" }],
       camera: { focus: "pns.brachial.{s}.lower_trunk", view: "anterior" }, layers: ["peripheral_nerves"],

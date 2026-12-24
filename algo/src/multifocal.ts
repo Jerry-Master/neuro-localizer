@@ -17,6 +17,8 @@ export const MF_MARGIN = 0.5;
 export const MF_MAX_LESIONS = 3;
 /** Minimum weight of abnormal findings the combination explains and the best single hypothesis does not (ALG-B-09). */
 export const MF_MIN_GAIN = 1;
+/** A lone gained finding counts only if it is ≥ 1/STRAY_SHARE of what one member explains (ALG-B-13). */
+export const STRAY_SHARE = 4;
 /** Candidate pool size (by single score and by coverage) — keeps the search O(N²) small and deterministic. */
 const POOL = 14;
 
@@ -62,6 +64,8 @@ export function scoreCombo(hs: MfHyp[], abnormal: string[], wt: (p: string) => n
     }
     for (const d of h.discs) {
       if (d.weight < 0 && d.findings.length && d.findings.every((p) => others.has(p))) continue;
+      // ALG-B-13: symmetric for positive ones. A finding that a partner already explains is not extra evidence for THIS lesion.
+      if (d.weight > 0 && d.findings.length && d.findings.every((p) => others.has(p))) continue;
       disc += d.weight;
     }
   });
@@ -80,14 +84,14 @@ export function scoreCombo(hs: MfHyp[], abnormal: string[], wt: (p: string) => n
 type MfW = { explained: number; unexplained: number; hard: number; incompatible: number; soft: number };
 
 /** Greedy pair + extension search over the candidate pool. `accept` filters combinations (ALG-B-09 gate: findings of its own AND gain over the best single). */
-function search(cands: MfHyp[], abnormal: string[], wt: (p: string) => number, w: MfW, accept: (s: ReturnType<typeof scoreCombo>) => boolean) {
+function search(cands: MfHyp[], abnormal: string[], wt: (p: string) => number, w: MfW, accept: (s: ReturnType<typeof scoreCombo>, hs: MfHyp[]) => boolean) {
   const byKey = [...cands].sort((a, b) => b.key - a.key || a.idx - b.idx);
   const byCov = [...cands].sort((a, b) => b.explains.length - a.explains.length || b.key - a.key || a.idx - b.idx);
   const pool: MfHyp[] = [];
   for (const h of [...byKey.slice(0, POOL), ...byCov.slice(0, POOL)]) if (!pool.includes(h) && h.explains.length) pool.push(h);
   // The gate is part of validity (PR #27 review B1): a combination without gain can never be «the best» and hide a gainful one.
   const valid = (hs: MfHyp[], s: ReturnType<typeof scoreCombo>) =>
-    new Set(hs.map((h) => h.site)).size === hs.length && s.unique.every((u) => u.length > 0) && accept(s);
+    new Set(hs.map((h) => h.site)).size === hs.length && s.unique.every((u) => u.length > 0) && accept(s, hs);
   let best: { hs: MfHyp[]; s: ReturnType<typeof scoreCombo> } | null = null;
   const better = (s: ReturnType<typeof scoreCombo>) => !best || s.key > best.s.key + 1e-9;
   for (let i = 0; i < pool.length; i++) for (let j = i + 1; j < pool.length; j++) {
@@ -114,15 +118,21 @@ const toResult = (best: NonNullable<ReturnType<typeof search>>): MfResult => {
 const openOf = (abnormal: string[], bestSingleExplains?: string[]) => (bestSingleExplains ? abnormal.filter((p) => !bestSingleExplains.includes(p)) : abnormal);
 
 /** Best multifocal explanation, or null when a single lesion is as good (deterministic: ties → pool order).
+ *  `bestSingleAll` = everything it explains, broad globs included (stray-finding test only).
  *  `bestSingleExplains` = findings the best single lesion explains SPECIFICALLY (engine passes `explainsSpecific`, not whole-system globs). */
 export function findMultifocal(cands: MfHyp[], abnormal: string[], bestSingleKey: number, wt: (p: string) => number,
-  w: MfW, bestSingleExplains?: string[]): MfResult | null {
+  w: MfW, bestSingleExplains?: string[], bestSingleAll?: string[]): MfResult | null {
   if (abnormal.length < 2 || cands.length < 2) return null;
   // ALG-B-09: what the best single lesion leaves open; a combination must explain some of it.
   const open = openOf(abnormal, bestSingleExplains);
   const gain = (s: { explains: string[] }) => s.explains.filter((p) => open.includes(p)).reduce((a, p) => a + wt(p), 0);
   if (open.reduce((a, p) => a + wt(p), 0) < MF_MIN_GAIN) return null;
-  const best = search(cands, abnormal, wt, w, (s) => gain(s) >= MF_MIN_GAIN);
+  // ALG-B-13: when all the gain is ONE stray finding, some member must be mostly about it. A diffuse disease that covers twenty other
+  // findings (already explained by the single lesion) does not become a second lesion for one fasciculation: the finding stays «unexplained».
+  const left = openOf(abnormal, bestSingleAll);
+  const stray = left.length === 1 && wt(left[0]) <= 1 ? left[0] : null;
+  const about = (h: MfHyp) => h.explains.includes(stray!) && h.explains.length <= STRAY_SHARE;
+  const best = search(cands, abnormal, wt, w, (s, hs) => gain(s) >= MF_MIN_GAIN && (!stray || hs.some(about)));
   if (!best || best.s.key < bestSingleKey + MF_MARGIN) return null;
   return toResult(best);
 }

@@ -8,7 +8,7 @@ import { findingText, pointerLabel } from '../model/format'
 import { getAt } from '../model/pointer'
 import { hypothesisTitle, renderStep, structureName } from '../result/present'
 import { nodeText, templateText, type Node } from '../result/explain'
-import { LOCALIZE, runTrace } from '../engine/run'
+import { LOCALIZE, runTrace, runWhyNot } from '../engine/run'
 import { ux } from '../i18n/ux'
 
 type GNode = { id: string; col: 0 | 1 | 2 | 3; label: string; sub?: string; tone?: 'abn' | 'sign' | 'hyp' | 'hyp-main' | 'res' }
@@ -75,7 +75,7 @@ function Breakdown({ h, l }: { h: any; l: Locale }) {
 export function nearMisses(exam: any, out: any, l: Locale, max = 6) {
   const fired = new Set((out.hypotheses ?? []).map((h: any) => h.rule_ids[0]))
   const abn: string[] = (out.reasoning_chain ?? []).find((s: any) => s.stage === 'normalize')?.supporting_findings ?? []
-  const re = (g: string) => new RegExp('^' + g.split('/').slice(1).map((x) => (x === '**' ? '(?:/[^/]+)*' : x === '*' ? '/[^/]+' : '/' + x.replace(/[.+?^${}()|[\]\\]/g, '\\$&'))).join('') + '$')
+  const re = (g: string) => new RegExp('^' + g.split('#')[0].split('/').slice(1).map((x) => (x === '**' ? '(?:/[^/]+)*' : x === '*' ? '/[^/]+' : '/' + x.replace(/[.+?^${}()|[\]\\]/g, '\\$&'))).join('') + '$')
   // only rules that would explain something this patient has, on that side (a median-nerve rule is no «near miss» for a leg)
   const relevant = (t: any) => {
     const rule = LOCALIZE.find((r: any) => r.id === t.rule_id); if (!rule) return false
@@ -100,6 +100,8 @@ export function DecisionGraph({ out, exam }: { out: any; exam: any }) {
   const { l } = useT()
   const g = useMemo(() => buildGraph(out, exam, l), [out, exam, l])
   const misses = useMemo(() => nearMisses(exam, out, l), [exam, out, l])
+  const labels = (ps: string[]) => [...new Set(ps.map((p) => pointerLabel(p, l)).filter(Boolean))]
+  const levels = useMemo(() => runWhyNot(exam, out, l), [exam, out, l])
   const [sel, setSel] = useState<string | null>(() => { const m = g.nodes.find((n) => n.tone === 'hyp-main'); return m?.id ?? null })
   const wrap = useRef<HTMLDivElement>(null)
   const [paths, setPaths] = useState<{ d: string; kind: Edge['kind']; on: boolean }[]>([])
@@ -153,13 +155,20 @@ export function DecisionGraph({ out, exam }: { out: any; exam: any }) {
       {hyp && <Breakdown h={hyp} l={l} />}
       <section className="nl-whynot">
         <h4>{ux('graph.whynot', l)}</h4>
+        {levels.length === 0 ? <p className="nl-small">{ux('graph.whynot.noLevels', l)}</p> : (
+          <ul data-whynot="levels">{levels.map((w) => (
+            <li key={w.level}><strong>{ux(`level.${w.level}`, l)}</strong><span className="nl-muted"> · {ux(`graph.whynot.${w.strength}`, l)}</span>
+              <ul className="nl-whynot-fail">{w.reasons.map((r) => <li key={r.id} className="nl-fail nl-fail-extra">{r.text}{labels(r.findings).length > 0 && <span className="nl-muted"> ({labels(r.findings).slice(0, 3).join(', ')}{labels(r.findings).length > 3 ? '…' : ''})</span>}</li>)}</ul></li>
+          ))}</ul>
+        )}
+        {misses.length > 0 && <details className="nl-whynot-near"><summary>{ux('graph.whynot.help', l)}</summary>
         <p className="nl-fail-legend"><span className="nl-fail-missing"><b>{l === 'es' ? 'Falta' : 'Missing'}</b> {l === 'es' ? 'no está y haría falta' : 'absent but needed'}</span><span className="nl-fail-extra"><b>{l === 'es' ? 'Sobra' : 'Extra'}</b> {l === 'es' ? 'está y no encajaría' : 'present but would not fit'}</span></p>
-        {misses.length === 0 ? <p className="nl-small">{ux('graph.whynot.none', l)}</p> : (
+        {(
           <ul>{misses.map((m, i) => (
             <li key={i}><strong>{m.title}</strong>{m.side && <span className="nl-muted"> · {ux('graph.symptomSide', l)} {m.side}</span>}
               <ul className="nl-whynot-fail">{m.failed.map((f, j) => <li key={j} className={`nl-fail nl-fail-${f.kind}`}><b>{f.kind === 'missing' ? (l === 'es' ? 'Falta' : 'Missing') : (l === 'es' ? 'Sobra' : 'Extra')}</b> {f.text}</li>)}</ul></li>
           ))}</ul>
-        )}
+        )}</details>}
       </section>
     </div>
   )

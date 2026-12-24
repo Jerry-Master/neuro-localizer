@@ -48,6 +48,9 @@ const NON_MOTOR = ["/sensory/**", "/mental_status/**", "/sphincters/**", "/crani
 /** 0.9.2 NeuroQA overconfidence round: ISOLATED arm monoparesis = one weak arm and NO corroboration (no sensory, reflex, pyramidal, LMN-motor, cranial, cortical,
  *  sphincter or coordination finding). Root/plexus/cortex cannot be told apart → approximate, capped (see rules.ts RADIC, PLX-010, LOC-CTX-009). */
 export const ISO_ARM: Cond = { all: [sign("SIGN.MONOPARESIS_ARM"), { not: ABN(...NON_MOTOR, "/reflexes/**", "/motor/atrophy/**", "/motor/fasciculations/**", "/motor/tone/**", "/motor/ashworth/**", "/motor/maintenance/**", "/motor/scapular_winging/**") }] };
+/** Sensory findings of the body half {S}, whatever form box they were recorded in (ALG-B-08, ALG-R-04): body areas, dermatomes, positive
+ *  symptoms, the face (V), the side-less overall row and a hemibody pattern OF THAT SIDE («#{S}» checks the pattern's own side). */
+export const HEMI_SENSORY = ["/sensory/**/{S}", "/cranial_nerves/V/sensation/**/{S}", "/sensory/overall/*", "/sensory/patterns/hemibody#{S}"];
 /** Label of an isolated arm monoparesis (MedBot 0.9.1 §4a): never «raíz C6» / «sistema nervioso periférico»; the differential is explicit. */
 export const ISO_ARM_STRUCT = { atlas_id: "pns.brachial.{s}.root_{root}", es: "Debilidad aislada del brazo {S}; raíz cervical, plexo, corteza motora de la mano o médula cervical (faltan reflejos y sensibilidad)", en: "Isolated {S} arm weakness; cervical root, plexus, hand motor cortex or cervical cord (reflexes and sensation missing)" };
 /** Arm monoparesis + UMN signs and nothing to separate capsule from cervical cord / cortex (no face, leg, cortical, sensory or cranial finding). */

@@ -9,6 +9,7 @@ import type { Cond } from "./dsl.ts";
 import { LOCALIZE, type LocRule, type HypTemplate } from "./rules.ts";
 import { CATCH_ALL } from "./rules-coarse.ts";
 import { LEAVES } from "./data/leaves.ts";
+import { isArea } from "./sensory.ts";
 import { opp, SIDES, get } from "./normalize.ts";
 import { SIDE_F, SIDE_LADO, render, type Locale } from "./i18n.ts";
 import type { Params } from "./predicates.ts";
@@ -65,7 +66,7 @@ export function clueGlobs(rule: RuleLike, tpl: RuleLike["hyp"], S: "L" | "R" | u
   strong.filter((g) => !g.endsWith("/**")).forEach((g) => add(g, 2));
   return out;
 }
-export const globRe = (g: string) => new RegExp("^" + g.split("/").slice(1).map((s) => (s === "**" ? "(?:/[^/]+)*" : s === "*" ? "/[^/]+" : "/" + s.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))).join("") + "$");
+export const globRe = (g: string) => new RegExp("^" + g.split("#")[0].split("/").slice(1).map((s) => (s === "**" ? "(?:/[^/]+)*" : s === "*" ? "/[^/]+" : "/" + s.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))).join("") + "$");
 
 /** Typed exam template for the UI (i18n): never free text. */
 export function examTemplate(p: string): { template_id: string; params: Record<string, string> } {
@@ -183,7 +184,7 @@ export function discriminate(i: DiscInput): any[] {
     }
     const clues = diff.map((d) => clueGlobs(d.rule, d.tpl, d.S)).map((m) => [...m].map(([g, w]) => ({ re: globRe(g), w })));
     const refs = (p: string) => diff.map((d, i) => ({ d, w: clues[i].reduce((a, c) => Math.max(a, c.re.test(p) ? c.w : 0), 0) })).filter((x) => x.w > 0);
-        const cands = LEAVES.filter((x) => get(exam, x.p) === undefined && !already.has(x.p))
+        const cands = LEAVES.filter((x) => !isArea(x.p) && get(exam, x.p) === undefined && !already.has(x.p))
       .map((x) => { const r = refs(x.p); const by = new Map<string, number>(); for (const y of r) by.set(y.d.rule.id, Math.max(by.get(y.d.rule.id) ?? 0, y.w));
         return { x, r, s: [...by.values()].reduce((a, w) => a + w, 0) }; })
       .filter((c) => c.s > 0).sort((a, b) => b.s - a.s || (a.x.p < b.x.p ? -1 : 1)).slice(0, DISC_CANDIDATES);

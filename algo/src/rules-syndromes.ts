@@ -2,7 +2,7 @@
 // brainstem syndromes, isolated cranial nerves, cerebellum, vestibular neuritis, cord syndromes, motor neuron disease,
 // polyneuropathy, Guillain-Barré, myasthenia, myopathy, meralgia). ALL `pending` human clinical review.
 // Priors are log-odds frequency weights (⚑ order of magnitude, outpatient prevalence in Spain); discriminator weights ⚑.
-import { fn, sign, type Cond, type HL, type LocRule } from "./dsl.ts";
+import { HEMI_SENSORY, fn, sign, type Cond, type HL, type LocRule } from "./dsl.ts";
 import { ARM } from "./data/muscles.ts";
 import { CN } from "./families/cn.ts";
 import { PN } from "./families/pn.ts";
@@ -39,7 +39,7 @@ export const SYNDROME_RULES: LocRule[] = [
       structure: { atlas_id: "sub.{s}.vpl", es: "Tálamo {s}, núcleo ventral posterior (VPL/VPM)", en: "{s} thalamus, ventral posterior nucleus (VPL/VPM)" },
       syndrome: { code: "SYN.PURE_SENSORY_THALAMIC", es: "Síndrome sensitivo puro (talámico)", en: "Pure sensory (thalamic) syndrome" },
       territory: vt("terr.pca.{s}.thalamoperforating", "ACP {s_f}, ramas talámicas (pequeño vaso)", "{s} PCA thalamic branches (small vessel)"),
-      explains: ["/sensory/**", "/cranial_nerves/V/sensation/**/{S}"],
+      explains: HEMI_SENSORY,
       contradicts: [{ when: sign("SIGN.UMN_PATTERN", "any"), kind: "incompatible" }, { when: sign("SIGN.HORNER", "any"), kind: "incompatible" }],
       discriminators: [{ id: "DSC-CORTICAL_SENSORY", weight: -1 }],
       highlight: [{ atlas_id: "sub.{s}.vpl", role: "lesion" }, { atlas_id: "sub.{s}.vpm", role: "lesion" }, { atlas_id: "sub.{s}.thalamus", role: "lesion" },
@@ -55,7 +55,7 @@ export const SYNDROME_RULES: LocRule[] = [
       structure: { atlas_id: "wm.{s}.internal_capsule_posterior_limb", es: "Región talamocapsular {s_f} (tálamo y brazo posterior de la cápsula interna)", en: "{s} thalamocapsular region (thalamus and internal capsule posterior limb)" },
       syndrome: { code: "SYN.SENSORIMOTOR_LACUNAR", es: "Síndrome sensitivomotor", en: "Sensorimotor syndrome" },
       territory: vt("terr.mca.{s}.lenticulostriate", "Perforantes lenticuloestriadas / talamogeniculadas (lado {s})", "{s} lenticulostriate / thalamogeniculate perforators"),
-      explains: [...hemi("S"), "/sensory/**", "/cranial_nerves/V/sensation/**/{S}"],
+      explains: [...hemi("S"), ...HEMI_SENSORY],
       contradicts: [{ when: { val: "/cranial_nerves/II/visual_fields/pattern", in: HEMIANOPIA }, kind: "soft" }],
       discriminators: [{ id: "DSC-CORTICAL_SIGNS", weight: -1 }, { id: "DSC-CORTICAL_SENSORY", weight: -1 }],
       highlight: [{ atlas_id: "wm.{s}.internal_capsule_posterior_limb", role: "lesion" }, { atlas_id: "sub.{s}.vpl", role: "lesion" }, { atlas_id: "sub.{s}.thalamus", role: "lesion" },
@@ -283,7 +283,9 @@ export const SYNDROME_RULES: LocRule[] = [
       structure: { atlas_id: "sc.{from}.m.cord", es: "Médula cervical {range} (mielopatía)", en: "Cervical cord {range} (myelopathy)" },
       syndrome: { code: "SYN.CERVICAL_MYELOPATHY", es: "Mielopatía cervical", en: "Cervical myelopathy" }, territory: null,
       explains: ["/motor/**", "/reflexes/**", "/sensory/**", "/coordination/**", "/gait/**", "/sphincters/*"],
-      contradicts: [{ when: abn("/cranial_nerves/**", "/mental_status/**", "/speech/*"), kind: "incompatible" }],
+      // ALG-B-13: brisk knees with both ankle jerks lost and a stocking sensory loss: the cord does not produce the distal part (associated polyneuropathy).
+      contradicts: [{ when: abn("/cranial_nerves/**", "/mental_status/**", "/speech/*"), kind: "incompatible" },
+        { when: { all: [fn("distalSensoryBilateral"), fn("abn", { items: [{ g: "/reflexes/deep_tendon/achilles/L", v: ["0", "1+"] }] }), fn("abn", { items: [{ g: "/reflexes/deep_tendon/achilles/R", v: ["0", "1+"] }] })] }, kind: "incompatible" }],
       discriminators: [{ id: "DSC-SENSORY_ANY", weight: 1 }, { id: "DSC-BULBAR_LMN", weight: -3 }, { id: "DSC-ARMS_GT_LEGS", weight: -1 }, { id: "DSC-SUSPENDED", weight: -1 }],
       highlight: [{ atlas_id: "sc.{from}.m.cord", role: "lesion" }, ...BILAT("sc.{from}.{x}.lateral_corticospinal"), ...BILAT("sc.{from}.{x}.fasciculus_cuneatus"), ...BILAT("sc.{from}.{x}.ventral_horn")],
       spans: [{ tract: "lateral_corticospinal", side: "l", role: "pathway", whole: true }, { tract: "lateral_corticospinal", side: "r", role: "pathway", whole: true }],
