@@ -11049,7 +11049,9 @@
         }
       ],
       "note": "MedBot r2. Tramo caudal (sobre todo núcleo inferior; medial y lateral/Deiters también aquí) del mismo complejo que bs.pons.l.vestibular_nuclei. Wallenberg usa este ID bulbar. v1 no subdivide los 4 núcleos.",
-      "label_short": "N. vestibular"
+      "label_short": "N. vestibular",
+      "fallback_to": "bs.pons.l.vestibular_nuclei",
+      "fallback_kind": "display_approx"
     },
     {
       "id": "bs.medulla.r.vestibular_nuclei",
@@ -11070,7 +11072,9 @@
         }
       ],
       "note": "MedBot r2. Tramo caudal (sobre todo núcleo inferior; medial y lateral/Deiters también aquí) del mismo complejo que bs.pons.r.vestibular_nuclei. Wallenberg usa este ID bulbar. v1 no subdivide los 4 núcleos.",
-      "label_short": "N. vestibular"
+      "label_short": "N. vestibular",
+      "fallback_to": "bs.pons.r.vestibular_nuclei",
+      "fallback_kind": "display_approx"
     },
     {
       "id": "bs.medulla.l.lateral_group",

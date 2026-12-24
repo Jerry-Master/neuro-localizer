@@ -4,7 +4,11 @@ import type { HighlightPayload, RegionEntry, ResolvedEntry } from './types'
 /** Formato compacto (build_registry.py): id → [padre, name_es, members?]. Admite además `label_short` como mapa
  *  de primer nivel ({id: corto}), como 4.º elemento del array o en la forma objeto {parent, name_es, label_short, members}. */
 type RegionRow = [string | null, string, (string[] | null)?, string?] | { parent?: string | null; name_es: string; label_short?: string; members?: string[] }
-export interface RegistryJson { registry_version: string; regions: Record<string, RegionRow>; label_short?: Record<string, string> }
+export interface RegistryJson { registry_version: string; regions: Record<string, RegionRow>; label_short?: Record<string, string>
+  /** Sustitutos de un ID sin malla, en orden, y los IDs cuyo sustituto es solo una aproximación (build_registry.py). */
+  fallback?: Record<string, string[]>; approx?: string[] }
+/** Lado del ID (segmento l/r tras el prefijo); null = línea media o sin lado. */
+export const sideOfId = (id: string): 'l' | 'r' | null => (id.split('.').slice(1, 3).find((x) => x === 'l' || x === 'r') as 'l' | 'r' | undefined) ?? null
 const LEVELS = [...Array.from({ length: 8 }, (_, i) => `c${i + 1}`), ...Array.from({ length: 12 }, (_, i) => `t${i + 1}`),
   ...Array.from({ length: 5 }, (_, i) => `l${i + 1}`), ...Array.from({ length: 5 }, (_, i) => `s${i + 1}`), 'co1']
 
@@ -14,8 +18,12 @@ export class Registry {
   name = new Map<string, string>()
   short = new Map<string, string>()
   children = new Map<string, string[]>()
+  fallback = new Map<string, string[]>()
+  approx = new Set<string>()
   constructor(j: RegistryJson) {
     this.version = j.registry_version
+    for (const [id, to] of Object.entries(j.fallback ?? {})) this.fallback.set(id, to)
+    for (const id of j.approx ?? []) this.approx.add(id)
     const kid = (p: string, c: string) => (this.children.get(p) ?? this.children.set(p, []).get(p)!).push(c)
     for (const [id, row] of Object.entries(j.regions)) {
       const [p, n, members, ls] = Array.isArray(row) ? row : [row.parent ?? null, row.name_es, row.members, row.label_short]
@@ -71,14 +79,44 @@ export class Registry {
     const layer = layerForId(requested)
     if (!layer) return { requested, status: 'unknown_id', renderIds: [], entry }
     if (!layer.url) return { requested, status: 'layer_unavailable', layer: layer.name_es, renderIds: [], entry }
-    let cur: string | null = requested
-    while (cur) {
-      const r = this.renderables(cur, renderable)
-      if (r.length) return { requested, status: cur === requested ? 'ok' : 'fallback', used: cur, renderIds: r, layer: layer.name_es, entry }
-      cur = this.parentOf(cur)
+    const own = this.renderables(requested, renderable)
+    if (own.length) return { requested, status: 'ok', used: requested, renderIds: own, layer: layer.name_es, entry }
+    // Sin malla propia: primero el sustituto que declara el registro (y el de ese sustituto); si no hay, el ancestro más cercano.
+    // Un ancestro reúne los dos lados y la línea media: una estructura con lado solo enciende las de su lado.
+    const side = sideOfId(requested)
+    const sided = (id: string) => this.renderables(id, renderable).filter((x) => !side || sideOfId(x) === side)
+    const cord = this.cordNearest(requested, renderable)
+    if (cord) return { requested, status: 'fallback', used: cord.used, renderIds: cord.ids, layer: layer.name_es, entry, approx: true }
+    const seen = new Set<string>([requested])
+    for (let cur: string | null = requested; cur; cur = this.parentOf(cur)) {
+      const queue = (this.fallback.get(cur) ?? []).map((to) => ({ to, approx: this.approx.has(cur!) }))
+      while (queue.length) {
+        const { to, approx } = queue.shift()!
+        if (seen.has(to)) continue
+        seen.add(to)
+        const r = sided(to)
+        if (r.length) return { requested, status: 'fallback', used: to, renderIds: r, layer: layer.name_es, entry, ...(approx ? { approx: true } : {}) }
+        queue.unshift(...(this.fallback.get(to) ?? []).map((x) => ({ to: x, approx: approx || this.approx.has(to) })))
+      }
+      const r = cur === requested ? [] : sided(cur)
+      if (r.length) return { requested, status: 'fallback', used: cur, renderIds: r, layer: layer.name_es, entry }
     }
     // la capa existe pero aún no está cargada, o el ID no tiene ancestro renderizable
     return { requested, status: loadedLayers.has(layer.key) ? 'unknown_id' : 'layer_unavailable', layer: layer.name_es, renderIds: [], entry }
+  }
+  /** Médula: un tracto sin malla en su nivel se dibuja en el nivel más cercano que la tiene (hasta 5 segmentos) y, si no la hay, como la
+   *  hemimédula de ese nivel; nunca encendiendo los demás tractos del corte. Co1 no tiene mallas y usa S5, nunca toda la médula. */
+  private cordNearest(id: string, renderable: Set<string>): { used: string; ids: string[] } | null {
+    const m = /^sc\.([a-z]+\d+)\.([lrm])\.(.+)$/.exec(id), at = m ? LEVELS.indexOf(m[1]) : -1
+    if (!m || at < 0) return null
+    const lv = m[1] === 'co1' ? 's5' : m[1], cut = `sc.${lv}.m.cord`
+    if (m[3] === 'cord') { const ids = lv === m[1] ? [] : this.renderables(cut, renderable); return ids.length ? { used: cut, ids } : null }
+    for (let d = 1; d <= 5; d++) for (const i of [at - d, at + d]) {
+      const x = LEVELS[i] && `sc.${LEVELS[i]}.${m[2]}.${m[3]}`
+      if (x && renderable.has(x)) return { used: x, ids: [x] }
+    }
+    const half = (m[2] === 'm' ? ['l', 'r'] : [m[2]]).map((s) => `sc.${lv}.${s}.hemicord`).filter((x) => renderable.has(x))
+    return half.length ? { used: half.length === 1 ? half[0] : cut, ids: half } : null
   }
   resolve(p: HighlightPayload | null, renderable: Set<string>, loadedLayers: Set<string>): ResolvedEntry[] {
     if (!p) return []

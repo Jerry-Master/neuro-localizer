@@ -161,16 +161,29 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
     return fullName(reg, first.used ?? first.requested) ?? null
   }, [effective, reg, resolved])
 
+  /** What is painted as the lesion without being it: asked structure → the volume drawn instead. Said next to the title, not only in the list. */
+  const approxNote = useMemo(() => {
+    if (!reg) return null
+    const pairs = new Map<string, string>()
+    for (const r of resolved) if (r.approx && r.renderIds.length && (r.entry.role ?? 'lesion') === 'lesion') {
+      const [a, b] = approxNames(reg, r); if (a && b && !pairs.has(a)) pairs.set(a, b)
+    }
+    if (!pairs.size) return null
+    const [[name, used]] = [...pairs]
+    return t('viewer.approxNote', { name, used }) + (pairs.size > 1 ? ` ${t('viewer.approxMore', { n: pairs.size - 1 })}` : '')
+  }, [resolved, reg, t])
+
   const defaults = useMemo(() => layerDefaults(effective), [effective])
   const lesionHyps = useMemo(() => (out?.multifocal?.lesions ?? []).map((id: string) => out.hypotheses.find((h: any) => h.id === id)).filter(Boolean), [out])
   const toggleTab = (tb: 'layers' | 'cut' | 'search') => { if (panel && tab === tb) setPanel(false); else { setTab(tb); setPanel(true) } }
   const setOpacity = (v: number) => { const next = { ...cur }; next.cortex = { visible: cur.cortex?.visible ?? true, opacity: v, manual: true }; setLayers(next) }
   const caseList = useMemo(() => {
-    const seen = new Map<string, { name: string; ids: string[]; role: string }>()
+    const seen = new Map<string, { name: string; ids: string[]; role: string; approx?: boolean }>()
     for (const r of resolved) {
       if (!r.renderIds.length) continue
-      const name = reg ? fullName(reg, r.used ?? r.requested) : null; if (!name || seen.has(name)) continue
-      seen.set(name, { name, ids: r.renderIds, role: r.entry.role ?? 'lesion' })
+      // An approximation is listed as what was asked for, and says so: it is not that structure that is drawn.
+      const name = reg ? fullName(reg, r.approx ? r.requested : r.used ?? r.requested) : null; if (!name || seen.has(name)) continue
+      seen.set(name, { name, ids: r.renderIds, role: r.entry.role ?? 'lesion', approx: r.approx })
     }
     return [...seen.values()].slice(0, 12)
   }, [resolved, reg])
@@ -238,6 +251,7 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
         <div className="nl-viewer-caption">
           <small>{captionTitle(l)}</small>
           <strong>{caption.name}{caption.more > 0 && <> <span className="nl-more-count">{captionMore(caption.more, l)}</span></>}</strong>
+          {approxNote && <span className="nl-viewer-approx" data-approx>{approxNote}</span>}
         </div>
       )}
       <div className="nl-viewer-canvas" ref={canvasRef}>
@@ -249,6 +263,7 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
           <button type="button" ref={closeBtnRef} className="nl-vbtn nl-vclose" {...tapProps(closeVisor)} aria-label={t('common.action.close')} title={t('common.action.close')}><span aria-hidden="true">←</span> {t('common.action.close')}</button>
         )}
         {full && caption && <div className="nl-vpill" title={caption.name}><span>{caption.name}</span></div>}
+        {full && approxNote && <p className="nl-vapprox" data-approx>{approxNote}</p>}
         {hint && (
           <button type="button" className="nl-viewer-hint" onClick={() => setHint(false)}>
             <Info size={14} aria-hidden="true" />{t(coarse ? 'viewer.hintTouch' : 'viewer.hintMouse')}<X size={14} aria-hidden="true" /><span className="nl-sr">{t('common.action.close')}</span>
@@ -313,7 +328,7 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
               <StructureSearch reg={reg} query={query} setQuery={setQuery} onPick={(id) => { pickId(id); setPanel(false) }} />
               {query.trim().length < 2 && caseList.length > 0 && (
                 <ul className="nl-vfind-list nl-vcase">{caseList.map((c) => (
-                  <li key={c.name}><button type="button" onClick={() => { ref.current?.focusRegion(c.ids); setPanel(false) }}><span className={`nl-swatch nl-role-${c.role}`} aria-hidden="true" />{c.name}</button></li>
+                  <li key={c.name}><button type="button" onClick={() => { ref.current?.focusRegion(c.ids); setPanel(false) }}><span className={`nl-swatch nl-role-${c.role}`} aria-hidden="true" />{c.name}{c.approx && <small> · {t('viewer.approx')}</small>}</button></li>
                 ))}</ul>
               )}
             </>}
@@ -323,10 +338,22 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
       {pick && <Inspector pick={pick} reg={reg} full={full} resolved={resolved} out={out} exam={exam} viewer={ref} isolated={isolate} onIsolate={() => setIsolate((x) => !x)}
         path={path} onPath={showPath} onStep={stepPath}
         onClose={() => { setIsolate(false); setPick(null); setPath(null); ref.current?.selectIds([], false) }} />}
-      {noModel && <p className="nl-notice nl-notice-info nl-viewer-note" role="status"><Info size={16} aria-hidden="true" />{t('viewer.noModel', { name: noModel.charAt(0).toLowerCase() + noModel.slice(1) })}</p>}
+      {noModel && <p className="nl-notice nl-notice-info nl-viewer-note" role="status"><Info size={16} aria-hidden="true" />{t('viewer.noModel', { name: low(noModel) })}</p>}
     </div>
   )
 }
+
+const STEM: Record<string, string> = { medulla: 'bulbo', pons: 'protuberancia', midbrain: 'mesencéfalo' }
+/** The structure asked for and the one drawn instead, told apart when both carry the same name (vestibular nuclei of medulla and pons). */
+const approxNames = (reg: Reg, r: ResolvedEntry): [string, string] => {
+  const a = fullName(reg, r.requested) ?? '', b = fullName(reg, r.used ?? '') ?? ''
+  if (a !== b) return [a, b]
+  const at = (n: string, id = '') => { const z = STEM[id.split('.')[1]]; return !z ? n : n.endsWith(')') ? n.replace(/ \(([^()]*)\)$/, ` (${z}, $1)`) : `${n} (${z})` }
+  return [at(a, r.requested), at(b, r.used)]
+}
+
+/** Structure name inside a sentence; roman numerals and acronyms keep their capitals. */
+const low = (s: string) => (/^[A-ZÁÉÍÓÚ]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1))
 
 /** v3 «Buscar estructura»: any structure with geometry, by its clinical name; a tap selects and centres it. */
 function StructureSearch({ reg, query, setQuery, onPick }: { reg: Reg | null; query: string; setQuery: (q: string) => void; onPick: (id: string) => void }) {
@@ -381,6 +408,7 @@ function Inspector({ pick, reg, full, resolved, out, exam, viewer, isolated, onI
         <button type="button" className="nl-vpanel-x" {...tapProps(onClose)} aria-label={t('common.action.close')} title={t('common.action.close')}><X size={18} aria-hidden="true" /></button>
       </header>
       <p className={`nl-vinsp-role nl-role-tag-${role}`}>{ux(`v3.insp.role.${role}` as UxKey, l)}{h && <> · {hypothesisTitle(h, l)}</>}</p>
+      {best?.approx && reg && <p className="nl-small" data-approx>{t('viewer.approxNote', { name: approxNames(reg, best)[0], used: approxNames(reg, best)[1] })}</p>}
       {card && explains.length > 0 && <div className="nl-small"><strong>{ux('v3.insp.explains', l)}:</strong> {explains.join('; ')}</div>}
       {card && blurb && <p className="nl-small">{blurb}</p>}
       <div className="nl-vinsp-actions">
