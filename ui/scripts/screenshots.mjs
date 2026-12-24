@@ -40,7 +40,7 @@ async function inspectViewer(page) {
     const title = document.querySelector('.nl-result-title')?.textContent?.trim() ?? null
     const caption = document.querySelector('.nl-viewer-caption')?.innerText?.trim() ?? null
     const note = document.querySelector('.nl-viewer-note')?.innerText?.trim() ?? null
-    const loading = !!document.querySelector('.n3d-state')
+    const loading = !!document.querySelector('.n3d[data-loading]')
     const notice = document.querySelector('.n3d-notice')?.innerText?.trim() ?? null
     const layers = [...document.querySelectorAll('.nl-switch-row')].map((el) => ({
       name: el.innerText.trim(),
@@ -93,7 +93,7 @@ async function openExampleAndLocalize(page, example, menuLabel) {
     if (await go.count()) await go.click()
     await page.waitForSelector('.nl-result-title', { timeout: 25000 })
   }
-  await page.waitForFunction(() => !document.querySelector('.n3d-state'), null, { timeout: 60000 }).catch(() => {})
+  await page.waitForFunction(() => !document.querySelector('.n3d[data-loading]'), null, { timeout: 60000 }).catch(() => {})
   await page.waitForTimeout(4000)
   const hint = page.locator('.nl-viewer-hint, .n3d-hint')
   if (await hint.count()) await hint.first().click().catch(() => {})
@@ -155,7 +155,7 @@ for (const [name, vp] of Object.entries(sizesAll)) {
 
   await page.goto(`${BASE}?example=left_mca&localize=1`, { waitUntil: 'networkidle' })
   await page.waitForSelector('.nl-result-title', { timeout: 20000 })
-  await page.waitForFunction(() => !document.querySelector('.n3d-state'), null, { timeout: 60000 }).catch(() => {})
+  await page.waitForFunction(() => !document.querySelector('.n3d[data-loading]'), null, { timeout: 60000 }).catch(() => {})
   await page.waitForTimeout(4000)
   const hint = page.locator('.n3d-hint'); if (await hint.count()) await hint.click().catch(() => {})
   await page.waitForTimeout(800)

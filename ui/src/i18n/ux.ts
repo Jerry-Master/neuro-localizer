@@ -124,7 +124,7 @@ export const UX = {
   'graph.col.findings': e('Hallazgos', 'Findings'), 'graph.col.signs': e('Signos derivados', 'Derived signs'),
   'graph.col.hyps': e('Localizaciones', 'Localizations'), 'graph.col.result': e('Resultado', 'Result'),
   'graph.res.main': e('Localización principal', 'Main localization'), 'graph.res.low': e('Localización aproximada', 'Approximate localization'),
-  'dict.examples': e('Toca una frase para probarla:', 'Tap a phrase to try it:'),
+  'dict.examples': e('Probar con una frase de ejemplo', 'Try a sample phrase'),
   'headline.approx': e('Localización aproximada: ', 'Approximate localization: '),
   'headline.multi': e('{n} lesiones: ', '{n} lesions: '),
   'graph.res.undetermined': e('Sin localización segura', 'No confident localization'),

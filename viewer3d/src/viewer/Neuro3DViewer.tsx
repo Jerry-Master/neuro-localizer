@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode, RefObject } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { AdaptiveDpr, CameraControls, CameraControlsImpl, GizmoHelper, Line, PerformanceMonitor, useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
-import { LAYERS, layerDefaults, type LayerDef } from './layers'
+import { LAYERS, layerDefaults, LOADING_TEXT, loadingState, type LayerDef } from './layers'
 import { Registry, type RegistryJson } from './registry'
 import { lesionColor, ROLE_MIX, SYS_COLORS, territoryTint } from './styles'
 import { computeStats, cssVar, filteredIndex, makeRegionMaterial, type RegionMesh, type RegionSet } from './scene'
@@ -30,6 +30,8 @@ export interface Neuro3DViewerProps {
   debug?: boolean
   /** Cubo de orientación (arriba a la derecha). La app de ui/ lo desactiva: sus controles son Ampliar, Estructuras y Recentrar. */
   gizmo?: boolean
+  /** Idioma de los avisos de carga. */
+  lang?: 'es' | 'en'
   /** v3: exploded view 0 (assembled) – 1 (fully separated). */
   explode?: number
   /** v3: slice plane (null = none). */
@@ -107,6 +109,25 @@ class LayerBoundary extends Component<{ onError: () => void; children: ReactNode
   static getDerivedStateFromError() { return { failed: true } }
   componentDidCatch(e: unknown) { console.error('[Neuro3D] fallo al cargar capa', e); this.props.onError() }
   render() { return this.state.failed ? null : this.props.children }
+}
+
+/** Aviso de carga: aparece si la espera pasa de 130 ms (en caché no parpadea) y se desvanece cuando la capa ya está pintada. */
+const SHOW_MS = 130, FADE_MS = 150
+function LoadStatus({ text, kind }: { text: string | null; kind: 'main' | 'extra' }) {
+  const [shown, setShown] = useState<string | null>(null)
+  const [out, setOut] = useState(false)
+  const visible = shown !== null
+  useEffect(() => {
+    if (text) {
+      if (visible) { setShown(text); setOut(false); return }
+      const id = window.setTimeout(() => { setShown(text); setOut(false) }, SHOW_MS)
+      return () => window.clearTimeout(id)
+    }
+    if (!visible) return
+    let id = 0, raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => { setOut(true); id = window.setTimeout(() => setShown(null), FADE_MS) }) })
+    return () => { cancelAnimationFrame(raf); window.clearTimeout(id) }
+  }, [text, visible])
+  return <div className={`n3d-load is-${kind}${out ? ' is-out' : ''}`} role="status" aria-live="polite">{visible && <><i className="n3d-spin" aria-hidden="true" /><span>{shown}</span></>}</div>
 }
 
 /* ------------------------------------------------------------------ color y apariencia */
@@ -658,7 +679,7 @@ function HeadLight() {
 
 /* ------------------------------------------------------------------ componente */
 export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>(function Neuro3DViewer(props, ref) {
-  const { registryUrl = assetUrl('registry.json'), context = 'solid', autoGhost = true, isolate = false, debug = false, gizmo = true,
+  const { registryUrl = assetUrl('registry.json'), context = 'solid', autoGhost = true, isolate = false, debug = false, gizmo = true, lang = 'es',
     explode = 0, clip = null, onResolved, onRegionSelected, onViewChange, onReady } = props
   const [registry, setRegistry] = useState<Registry | null>(null)
   const [regError, setRegError] = useState(false)
@@ -844,6 +865,7 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
 
   const loading = !regError && !failed.includes('cortex') && (!registry || !baseReady)
   const error = regError || failed.length > 0
+  const waiting = regError || failed.includes('cortex') ? {} : loadingState(payload, !!registry && baseReady, mountList.filter(l => !loadedLayers.has(l.key) && layers[l.key]?.visible).map(l => l.key))
   // «Vía completa»: the pin names the whole station the camera is on (3D-F-05), like the tour, not its first piece
   const pinName = !selected || !registry ? null : selected.path && selected.stop
     ? pathStationLabel(selected.stop, id => registry.label(id), id => registry.shortLabel(id), selected.lang)
@@ -851,7 +873,7 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
   const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches
 
   return (
-    <div className="n3d" style={props.style} tabIndex={0} onKeyDown={onKey} aria-label="Visor 3D del sistema nervioso. Arrastra para rotar, pellizca o usa la rueda para acercar.">
+    <div className="n3d" data-loading={loading ? 'atlas' : undefined} style={props.style} tabIndex={0} onKeyDown={onKey} aria-label="Visor 3D del sistema nervioso. Arrastra para rotar, pellizca o usa la rueda para acercar.">
       <Canvas camera={{ fov: 35, position: [-250, 120, 180], near: 1, far: 6000 }} dpr={dpr} performance={{ min: 0.5 }}
         gl={{ antialias: !e2eLight, alpha: true, preserveDrawingBuffer: true }} frameloop="demand"
         onCreated={st => { if (exposeHooks) (window as unknown as Record<string, unknown>).__n3d = st }}>
@@ -883,7 +905,8 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
         {lesionAnchor && <span className="n3d-label">{lesionAnchor.text}</span>}
       </div>
 
-      {loading && <div className="n3d-state" role="status"><div className="n3d-skeleton" aria-hidden="true" /><p>Preparando el atlas…</p></div>}
+      <LoadStatus kind="main" text={waiting.main ? LOADING_TEXT[lang][waiting.main] : null} />
+      <LoadStatus kind="extra" text={waiting.extra ? LOADING_TEXT[lang][waiting.extra] ?? null : null} />
       {error && !loading && <div className="n3d-notice" role="alert">
         <p>{failed.includes('cortex') || regError ? 'No se ha podido cargar el atlas.' : 'No se ha podido cargar parte del modelo.'} Comprueba la conexión e inténtalo de nuevo.</p>
         <button type="button" onClick={retry}>Reintentar</button>

@@ -9,7 +9,7 @@ import { blockers, serialize } from './model/exam'
 import { abnormalCount } from './model/defaults'
 import { fileName, fromFile, toFile, type Opened } from './model/file'
 import { activeExam, activeIndex, evolutionOf, initialSeries, seriesReducer, toSeries } from './model/series'
-import { countAltered, countWorse, evolutionRows } from './model/evolution-rows'
+import { countWorse, evolutionRows } from './model/evolution-rows'
 import { longDate } from './model/moment'
 import { evo, evoN } from './i18n/evo'
 import { ux, uxn } from './i18n/ux'
@@ -292,13 +292,13 @@ export function App() {
   )
 
   const scale = scalePick?.id === series.active ? scalePick.scale : autoScale(series, at)
-  const nRows = countAltered(rows, at), nWorse = countWorse(rows, at)
+  const nWorse = countWorse(rows, at)
   const evoBar = (
     <div className="nl-actionbar nl-evo-bar" ref={barRef}>
-      <div className="nl-evo-counts"><span>{evoN('altered', nRows, l)}</span>{nWorse > 0 && <b>{evoN('worsen', nWorse, l)}</b>}</div>
+      <div className="nl-evo-counts">{/* same count as the form (fields); how many signs the table groups them in is on its own switch */}<span>{evoN('altered', nAbnormal, l)}</span>{nWorse > 0 && <b>{evoN('worsen', nWorse, l)}</b>}</div>
       <button type="button" className="nl-btn nl-btn-primary-blue" data-evo="date" onClick={() => setDateSheet({ kind: 'new' })}><Plus size={20} aria-hidden="true" />{evo('date', l)}</button>
-      <button type="button" className="nl-btn nl-btn-primary nl-localize" disabled={busy || !canLocalize} onClick={() => setPanel('final')} aria-label={`${t('common.action.localize')}, ${evoN('altered', nRows, l)}`}>
-        {busy ? t('copy.loading.localize') : t('common.action.localize')}{!busy && nRows > 0 && <span className="nl-localize-count" aria-hidden="true">{nRows}</span>}
+      <button type="button" className="nl-btn nl-btn-primary nl-localize" disabled={busy || !canLocalize} onClick={() => setPanel('final')} aria-label={`${t('common.action.localize')}, ${evoN('altered', nAbnormal, l)}`}>
+        {busy ? t('copy.loading.localize') : t('common.action.localize')}{!busy && nAbnormal > 0 && <span className="nl-localize-count" aria-hidden="true">{nAbnormal}</span>}
       </button>
     </div>
   )

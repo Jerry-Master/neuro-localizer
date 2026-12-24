@@ -14,7 +14,7 @@ for (const [slug, ex] of cases) {
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()) })
   await p.goto(`${base}?example=${ex}&localize=1`, { waitUntil: 'networkidle' })
   await p.waitForSelector('.nl-viewer-canvas', { timeout: 30000 })
-  await p.waitForFunction(() => !document.querySelector('.n3d-state'), null, { timeout: 60000 }).catch(() => {})
+  await p.waitForFunction(() => !document.querySelector('.n3d[data-loading]'), null, { timeout: 60000 }).catch(() => {})
   await p.waitForTimeout(6000)
   await p.locator('.nl-viewer-hint').click().catch(() => {})
   await p.waitForTimeout(600)

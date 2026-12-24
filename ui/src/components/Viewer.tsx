@@ -156,7 +156,7 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
   const noModel = useMemo(() => {
     if (!effective || !reg || !resolved.length) return null
     const lesion = resolved.filter((r) => (r.entry.role ?? 'lesion') === 'lesion')
-    if (!lesion.length || lesion.some((r) => r.renderIds.length)) return null
+    if (!lesion.length || lesion.some((r) => r.renderIds.length || r.status === 'layer_unavailable')) return null   // still downloading is not «not in the atlas»
     const first = lesion[0]
     return fullName(reg, first.used ?? first.requested) ?? null
   }, [effective, reg, resolved])
@@ -257,7 +257,7 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
       )}
       <div className="nl-viewer-canvas" ref={canvasRef}>
         <Suspense fallback={<div className="nl-viewer-loading" role="status">…</div>}>
-          <Neuro3DViewer ref={ref} payload={effective} layers={cur} isolate={isolate} autoGhost gizmo onViewChange={setView} onResolved={onResolved}
+          <Neuro3DViewer ref={ref} payload={effective} layers={cur} isolate={isolate} autoGhost gizmo lang={l} onViewChange={setView} onResolved={onResolved}
             explode={explode} clip={clip} onRegionSelected={(p) => { if (!p || p.id !== lastPick.current) { setIsolate(false); setPath(null) } lastPick.current = p?.id ?? null; setPick(p); if (p) setPanel(false) }} />
         </Suspense>
         {full && (

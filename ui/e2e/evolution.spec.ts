@@ -15,7 +15,8 @@ async function loadSeries(page: Page, id: string) {
 
 test('evolución: cuadro que progresa, solo cambios / todo, avisos y resultado con la evolución', async ({ page }) => {
   await loadSeries(page, 'left_frontal_progressive')
-  await expect(page.locator('.nl-evo-counts')).toContainText('5 alterados')
+  await expect(page.locator('.nl-evo-counts')).toContainText(/\d+ alterados/)
+  await expect(page.locator('[data-evo="all"] em')).toHaveText('5')   // signs of the table: only on its switch
   await expect(page.locator('.nl-evo-counts')).toContainText('3 empeoran')
   await expect(cols(page)).toHaveCount((await isDesktopLayout(page)) ? 3 : 2)
   await expect(page.locator('.nl-evo-row')).toHaveCount(3)

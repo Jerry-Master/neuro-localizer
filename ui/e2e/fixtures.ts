@@ -179,7 +179,7 @@ export const isFull = (page: Page) => page.evaluate(() => location.hash === '#/v
 export async function waitForCanvas(page: Page) {
   const canvas = page.locator('.nl-viewer-canvas canvas').first()
   await expect(canvas).toBeVisible({ timeout: 30_000 })
-  await expect(page.locator('.n3d-state')).toHaveCount(0, { timeout: 60_000 })
+  await expect(page.locator('.n3d[data-loading]')).toHaveCount(0, { timeout: 60_000 })
   await expect.poll(() => canvasLooksRendered(page, canvas), { message: '3D canvas is blank', timeout: 60_000 }).toBe(true)
   return canvas
 }
