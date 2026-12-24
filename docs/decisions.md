@@ -124,3 +124,5 @@ Orden: por comienzo del intervalo y, si coincide, la menos precisa primero (`202
 - (6) La evolución compara el signo de primera motoneurona por lado, no por miembro ni por plazo: en un ictus el Babinski y el reflejo del brazo del mismo lado van juntos.
 - (7) `LOC-AUT-001` no resalta T2: el registro del atlas admite ese nivel, pero el visor no tiene su malla (3D-F-09).
 - (8) Citas del síndrome del pronador (cuatro archivos): la revisión proponía «Pronator teres syndrome» como título; el libro solo dice «pronator syndrome» y no es un título de sección. Se cita como «síndrome del pronador».
+
+**Decisión de Jose (2026-12-24):** el motor sigue sin inferir etiología, tampoco a partir de la evolución de los signos. Localizar es suficiente.
