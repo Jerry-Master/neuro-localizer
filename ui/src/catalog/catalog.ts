@@ -840,12 +840,11 @@ const sphincters: Section = {
   }],
 }
 
-const maneuvers: Section = { id: 'maneuvers', title: t('Maniobras y dolor', 'Provocative tests and pain'), folded: true, shortcut: t('Todo normal en este apartado', 'All normal in this section'), groups: NOTE_GROUPS.maneuvers }
-const autonomic: Section = { id: 'autonomic', title: t('Sistema autonómico', 'Autonomic system'), folded: true, shortcut: t('Todo normal en este apartado', 'All normal in this section'), groups: NOTE_GROUPS.autonomic }
+const maneuvers: Section = { id: 'maneuvers', title: t('Maniobras, dolor y autonómico', 'Provocative tests, pain and autonomic'), folded: true, groups: [...NOTE_GROUPS.maneuvers, ...NOTE_GROUPS.autonomic] }
 const withNotes = (s: Section, extra: Group[]): Section => ({ ...s, groups: [...s.groups, ...extra] })
 
 export const SECTIONS: Section[] = [withNotes(mental, NOTE_GROUPS.mental), withNotes(cognition, NOTE_GROUPS.cognition), withNotes(cranial, NOTE_GROUPS.cranial), withNotes(motor, NOTE_GROUPS.motor), reflexes,
-  withNotes(sensory, NOTE_GROUPS.sensory), coordination, withNotes(gait, NOTE_GROUPS.gait), fatigability, meningeal, sphincters, maneuvers, autonomic]
+  withNotes(sensory, NOTE_GROUPS.sensory), coordination, withNotes(gait, NOTE_GROUPS.gait), fatigability, meningeal, sphincters, maneuvers]
 
 /** Objects whose keys become required once the object exists (schema `required`). */
 export const COMPOUNDS: Compound[] = [
