@@ -1,0 +1,26 @@
+{
+  "id": "LOC-BS-038",
+  "claim": "Alteración vesical con parálisis de la mirada horizontal, oftalmoplejía internuclear o VI → tegmento de la protuberancia (aproximado).",
+  "sources": [
+    {
+      "src": "sakakibara1996-8880701",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El ictus del tegmento dorsolateral de la protuberancia produce a menudo dificultad miccional o retención."
+    },
+    {
+      "src": "sakakibara2015-26003249",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Las lesiones del tronco (sustancia gris periacueductal, centro pontino) pueden dar vejiga hiperactiva o retención."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 21, control vesical",
+      "stance": "supports",
+      "says": "La micción coordinada necesita el centro pontino, en el tegmento dorsal de la protuberancia, que proyecta a la médula sacra."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Tope 0,55: la retención tiene muchas causas no neurológicas."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "LOC-CN-012",
+  "claim": "Afectación conjunta de IX, X y XI de un lado → agujero yugular del mismo lado.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "500",
+      "section": "Cap. 12, agujeros de salida de los pares",
+      "stance": "supports",
+      "says": "Los pares IX, X y XI salen del cráneo por el agujero yugular; el XII tiene su propio conducto."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 12, «Jugular Foramen Syndrome (Vernet Syndrome)»",
+      "stance": "supports",
+      "says": "Las lesiones del agujero yugular dañan IX, X y XI (síndrome de Vernet)."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -8,13 +8,13 @@ type Hyp = LocRule["hyp"];
 export interface CranialRow {
   id: string; n: number; part: string; prior: number; when: Cond; text: [string, string]; label: [string, string]; syndrome: [string, string, string];
   explains: string[]; contradicts?: Hyp["contradicts"]; nuclei?: HL[]; alsoLesion?: string[]; focus?: string; view: string;
-  suggest?: Hyp["suggest"]; variants?: LocRule["variants"]; review: string;
+  clearSign?: boolean; suggest?: Hyp["suggest"]; variants?: LocRule["variants"]; review: string;
 }
 export const cranialRule = (r: CranialRow): LocRule => {
   const A = `cn.${r.n}.{s}.${r.part}`;
   return {
     id: r.id, stage: "localize", forEach: "side", validation: "pending", review: r.review, when: r.when, text: { es: r.text[0], en: r.text[1] },
-    hyp: { level: "cranial_nerve", lesionSide: "ipsi", prior: r.prior, lesion_pattern: "focal",
+    hyp: { level: "cranial_nerve", lesionSide: "ipsi", prior: r.prior, ...(r.clearSign ? { clearSign: true } : {}), lesion_pattern: "focal",
       structure: { atlas_id: A, es: r.label[0], en: r.label[1] },
       syndrome: { code: r.syndrome[0], es: r.syndrome[1], en: r.syndrome[2] }, territory: null,
       explains: r.explains, contradicts: r.contradicts ?? [],
@@ -32,7 +32,7 @@ const NOT_FATIGABLE: Hyp["contradicts"] = [{ when: fn("abn", { items: [{ g: "/fa
 
 const XI_WEAK = ["0", "1", "2", "2+", "3-", "3", "3+", "4-", "4", "4+", "5-"]; // MedBot 0.9.0: both sides weak = myopathic/NMJ/ALS pattern, not «two XI»
 export const CN_TABLE: CranialRow[] = [
-  { id: "LOC-CN-003", n: 3, part: "nerve", prior: 0.5, when: palsy(3), review: REV,
+  { id: "LOC-CN-003", n: 3, part: "nerve", prior: 0.5, clearSign: true, when: palsy(3), review: REV,
     text: ["Paresia del III par {S_lado} aislada: nervio oculomotor {s} (en su trayecto o en el seno cavernoso). Con pupila afectada, la compresión (aneurisma de comunicante posterior) obliga a neuroimagen vascular urgente. Una pupila normal solo tranquiliza si la parálisis de párpado y músculos es completa.",
       "Isolated {S} CN III palsy: {s} oculomotor nerve (cisternal or cavernous segment). With a dilated pupil, compression (posterior communicating aneurysm) requires urgent vascular imaging. A normal pupil is only reassuring when the lid and muscle palsy is complete."],
     label: ["Nervio oculomotor (III) {s}", "{s} oculomotor nerve (III)"], syndrome: ["SYN.CN3_PALSY", "Paresia del III par", "Third nerve palsy"],
@@ -42,7 +42,7 @@ export const CN_TABLE: CranialRow[] = [
     variants: [{ when: fn("anyVal", { pointers: ["/cranial_nerves/pupils/size/{S}", "/cranial_nerves/pupils/light_reaction/{S}"], in: ["mydriatic", "nonreactive", "sluggish"] }), set: {
       structure: { atlas_id: "cn.3.{s}.nerve", es: "Nervio oculomotor (III) {s} con afectación pupilar (fibras pupilomotoras superficiales: patrón compresivo)", en: "{s} oculomotor nerve (III) with pupil involvement (superficial pupillomotor fibres: compressive pattern)" },
       syndrome: { code: "SYN.CN3_PALSY_PUPIL", es: "Paresia del III par con afectación pupilar", en: "Pupil-involving third nerve palsy" } } }] },
-  { id: "LOC-CN-006", n: 6, part: "nerve", prior: 0.5, when: palsy(6), review: REV,
+  { id: "LOC-CN-006", n: 6, part: "nerve", prior: 0.5, clearSign: true, when: palsy(6), review: REV,
     text: ["Paresia del VI par {S_lado} (abducción limitada, diplopía horizontal peor de lejos): nervio abducens {s} o su fascículo (el núcleo daría parálisis de la mirada hacia ese lado). Bilateral o con papiledema: considerar hipertensión intracraneal (falso signo localizador).",
       "{S} CN VI palsy (impaired abduction, horizontal diplopia worse at distance): {s} abducens nerve or its fascicle (the nucleus would give a gaze palsy to that side). Bilateral or with papilledema: consider raised intracranial pressure (false localizing sign)."],
     label: ["Nervio abducens (VI) {s}", "{s} abducens nerve (VI)"], syndrome: ["SYN.CN6_PALSY", "Paresia del VI par", "Sixth nerve palsy"],
@@ -69,7 +69,7 @@ export const CN_TABLE: CranialRow[] = [
     suggest: [{ pointer: "/cranial_nerves/VIII/hearing/{S}", es: "Audición del mismo lado: una sordera brusca con vértigo en una persona con riesgo vascular puede deberse a isquemia en el territorio de la AICA, aunque el impulso cefálico sea patológico.", en: "Hearing on the same side: sudden deafness with vertigo in a person at vascular risk can be ischaemia in the AICA territory even with an abnormal head impulse." },
       { pointer: "/cranial_nerves/eom/skew_deviation", es: "Desviación oblicua (cover test): si existe, sospechar lesión central de tronco o cerebelo aunque el impulso sea patológico.", en: "Skew deviation (cover test): if present, suspect brainstem/cerebellar stroke even with an abnormal head impulse." }] },
   // 0.8.0 MedBot batch-03 B14 (pending MedBot). The trochlear nucleus is CONTRALATERAL (fibres decussate): highlighted as pathway.
-  { id: "LOC-CN-004", n: 4, part: "nerve", prior: 0.5, when: { val: "/cranial_nerves/eom/cn4_palsy/{S}", in: ["present", "partial", "complete"] }, review: "0.8.0 MedBot batch-03 (pending MedBot/neurologist review)",
+  { id: "LOC-CN-004", n: 4, part: "nerve", prior: 0.5, clearSign: true, when: { val: "/cranial_nerves/eom/cn4_palsy/{S}", in: ["present", "partial", "complete"] }, review: "0.8.0 MedBot batch-03 (pending MedBot/neurologist review)",
     text: ["Paresia del IV par {S_lado} (diplopía vertical que empeora al mirar abajo y hacia dentro): nervio troclear {s}, o su núcleo en el mesencéfalo contralateral (las fibras se cruzan). La inclinación de la cabeza hacia el lado sano y la prueba de Bielschowsky lo confirman; la desviación oblicua (skew) es el diferencial central.",
       "{S} CN IV palsy (vertical diplopia worse looking down and in): {s} trochlear nerve, or its nucleus in the contralateral midbrain (fibres decussate). Head tilt to the healthy side and the Bielschowsky test confirm it; skew deviation is the central differential."],
     label: ["Nervio troclear (IV) {s}", "{s} trochlear nerve (IV)"], syndrome: ["SYN.CN4_PALSY", "Paresia del IV par", "Fourth nerve palsy"],

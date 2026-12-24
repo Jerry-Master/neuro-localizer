@@ -7,4 +7,4 @@
 // Single-finding rules (ALG-R-02, test/nullkey-single-finding.test.ts): one explained finding + prior 0.5 gives key 1.5 <
 // null 2 → ≈ 0.34, «undetermined», with the right rule still top-1; the sign plus its expected companion (palsy + diplopia)
 // gives ≈ 0.66, «localized». The null never reorders candidates; it asks for two concordant findings (or a higher prior).
-export const CALIBRATION = { temperature: 0.75, nullKey: 2, abstainBelow: 0.4 };
+export const CALIBRATION = { temperature: 0.75, nullKey: 2, nullKeyClear: 1.25, abstainBelow: 0.4 };

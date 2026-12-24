@@ -20,6 +20,10 @@ const DISTAL_DEFINITE: Cond = { any: (["L", "R"] as const).map((side) => fn("wea
 const C8T1 = (X: "S"): Cond => ({ any: [fn("sensIs", { side: X, regions: ["C8", "T1"], is: "abnormal" }), fn("weakIn", { side: X, groups: ["finger_abduction", "thumb_abduction", "finger_flexion_ulnar"], definite: false })] });
 const LMN_LOCAL = (X: "S" | "O"): Cond => abn(`/motor/atrophy/*/{${X}}`, `/motor/fasciculations/*/{${X}}`);
 
+/** Oculosympathetic pathway down to the ciliospinal centre: candidates only, the level stays open. */
+const SYMPATHETIC = [...["midbrain", "pons", "medulla"].map((x) => `bs.${x}.{s}.descending_sympathetic`), ...["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "t1"].map((x) => `sc.${x}.{s}.descending_sympathetic`)]
+  .map((atlas_id) => ({ atlas_id, role: "candidate" as const }));
+
 export const B03_RULES: LocRule[] = [
   // batch-03 §1.2 / P0 #1: arm + leg weakness on one side (other side strong) without pyramidal signs examined or with
   // hypo/areflexia = central motor pathway (acute phase), never multiple roots. Height open (frame).
@@ -192,7 +196,7 @@ export const B03_RULES: LocRule[] = [
       syndrome: { code: "SYN.HORNER", es: "Síndrome de Horner", en: "Horner syndrome" }, territory: null,
       explains: ["/cranial_nerves/pupils/size/{S}", "/cranial_nerves/pupils/anisocoria_greater_in", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/light_reaction/{S}"],
       contradicts: [{ when: { val: "/cranial_nerves/pupils/light_reaction/{S}", in: ["nonreactive", "sluggish"] }, kind: "soft" }, { when: C8T1("S"), kind: "incompatible" }],
-      highlight: [], camera: { focus: "", view: "auto" }, layers: [],
+      highlight: SYMPATHETIC, camera: { focus: "", view: "auto" }, layers: ["brainstem", "spinal_cord"], // 0.18.0 (ALG-F-17): the whole pathway as candidate, no segment as lesion
       suggest: [{ pointer: "/cranial_nerves/V/sensation", always: true, es: "Sensibilidad facial, ataxia y pares bajos: Horner central (bulbo lateral).", en: "Facial sensation, ataxia and lower cranial nerves: central Horner (lateral medulla)." },
         { pointer: "/motor/groups/finger_abduction", always: true, es: "Mano (C8–T1) y dolor cervical: Horner preganglionar (Pancoast, disección).", en: "Hand (C8–T1) and neck pain: preganglionic Horner (Pancoast, dissection)." }] }),
   // 0.9.0 NeuroQA (pending MedBot): isolated crural monoparesis with UMN signs: ipsilateral thoracic hemicord is the other half of

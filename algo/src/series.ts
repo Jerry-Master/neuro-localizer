@@ -85,6 +85,11 @@ const conv = (e: any): string => e?.sensory?.level_convention ?? "last_normal";
 /** First abnormal segment, whatever the convention of that exam. */
 const firstAbnormal = (e: any, v: unknown): string => (conv(e) === "first_abnormal" ? String(v) : segShift(String(v), 1));
 
+/** Removes a value and the objects it leaves empty. */
+const dropPtr = (o: any, ptr: string): void => {
+  const path = ptr.split("/").slice(1), chain = path.slice(0, -1).reduce<any[]>((acc, k) => [...acc, acc.at(-1)?.[k]], [o]);
+  for (let i = path.length - 1; i >= 0; i--) { if (chain[i]) delete chain[i][path[i]]; if (!chain[i] || Object.keys(chain[i]).length) return; }
+};
 export const combine = (seen: Seen[]): { exam: any; carried: { index: number; pointer: string }[] } => {
   const lastI = seen.length - 1, last = seen[lastI];
   const exam = structuredClone(last.exam);
@@ -108,6 +113,17 @@ export const combine = (seen: Seen[]): { exam: any; carried: { index: number; po
     }
     if (!LATEST.test(p) && !pick.ab) pick = [...at].reverse().find((x) => x.ab) ?? pick;
     if (pick.i !== lastI) { setPtr(exam, p, structuredClone(pick.f!.value)); if (pick.ab) carried.push({ index: pick.i, pointer: p }); }
+  }
+  // ALG-F-21: a reflex that was absent or reduced and is normal today. With an upper motor neuron sign in any exam it is on its way from shock to
+  // hyperreflexia: it says nothing (dropped). Without one, the nerve or root is recovering: the earlier reduced reflex still counts.
+  const umn = seen.some((s) => [...s.abnormal].some((p) => /^\/reflexes\/(plantar|clonus|pyramidal_signs)\//.test(p) || (p.startsWith("/reflexes/deep_tendon/") && dtrRank(s.norm.facts.get(p)?.value) > 2)
+    || (p.startsWith("/motor/tone/") && s.norm.facts.get(p)?.value === "spastic")));
+  for (const p of pointers) {
+    if (!p.startsWith("/reflexes/deep_tendon/") || dtrRank(last.norm.facts.get(p)?.value) !== 2) continue;
+    const low = seen.map((s, index) => ({ index, v: s.norm.facts.get(p)?.value })).filter((x) => { const r = dtrRank(x.v); return r >= 0 && r <= 1; }).at(-1);
+    if (!low) continue;
+    if (umn) dropPtr(exam, p);
+    else { setPtr(exam, p, structuredClone(low.v)); carried.push({ index: low.index, pointer: p }); }
   }
   return { exam, carried };
 };

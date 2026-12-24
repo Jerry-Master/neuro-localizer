@@ -158,7 +158,8 @@ describe('level autonomic: título clínico, sin cámara de tronco', () => {
     expect(title).toMatch(/oculosimpática|Horner/i)
     expect(title).not.toMatch(/\bautonomic\b/)
     expect(out.highlight?.camera_hint).toBeFalsy()
-    expect(JSON.stringify(out.highlight ?? {})).not.toMatch(/bs\.(pons|medulla|midbrain)/)
+    // ruleset 0.18.0: toda la vía simpática como posible, ningún tramo como lesión
+    expect((out.highlight?.regions ?? []).every((r: { role: string }) => r.role === 'candidate')).toBe(true)
   })
 })
 

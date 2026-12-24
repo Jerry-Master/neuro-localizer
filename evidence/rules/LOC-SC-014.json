@@ -1,0 +1,28 @@
+{
+  "id": "LOC-SC-014",
+  "claim": "Debilidad de ambas piernas con reflejos vivos y vejiga alterada, sin nivel sensitivo → médula por encima del cono (aproximado).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "245",
+      "section": "KCC 6.3 (paraparesia)",
+      "stance": "supports",
+      "says": "La paraparesia de primera motoneurona se localiza en la médula por debajo de T1 o en las áreas de la pierna de ambos lóbulos frontales mediales."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Neurogenic Bladder with Spinal Cord Lesions», párr. 4",
+      "stance": "supports",
+      "says": "La continencia necesita la vía intacta entre la médula sacra y el centro pontino de la micción."
+    },
+    {
+      "src": "waxman2011",
+      "page": "249-250",
+      "section": "Cap. 20, control de la vejiga",
+      "stance": "supports",
+      "says": "Una lesión medular por encima de los segmentos sacros da una vejiga espástica; la de médula sacra o cola de caballo, una flácida."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Reflejos vivos y simétricos pueden ser normales: por eso es aproximado con tope 0,7."
+}

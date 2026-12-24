@@ -1,7 +1,21 @@
 {
   "id": "left_frontal_progressive",
   "claim": "Debilidad del brazo derecho que progresa en 6 meses, con hiperreflexia y después Babinski y afasia de Broca → corteza frontal perisilviana izquierda.",
-  "sources": [],
-  "verdict": "needs-source",
-  "notes": "Serie de tres exploraciones tomada de la propuesta de diseño. La localización final la cita evidence/rules/LOC-CTX-001.json; falta una fuente para la progresión."
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "728",
+      "section": "Cap. 15, caso clínico, discusión",
+      "stance": "partial",
+      "says": "Un déficit neurológico que avanza despacio sugiere un tumor."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «MCA Syndrome», párr. 3",
+      "stance": "supports",
+      "says": "La combinación de paresia facial y braquial con afasia corresponde al territorio cortical de la cerebral media izquierda."
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Serie propia de tres exploraciones. La fuente apoya que un curso lento sugiere tumor; el ritmo de 6 meses es de ejemplo."
 }

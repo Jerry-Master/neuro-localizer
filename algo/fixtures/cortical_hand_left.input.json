@@ -1,0 +1,80 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "ex-cortical-hand-left",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "provenance": {
+      "/motor": "form",
+      "/reflexes": "form",
+      "/sensory": "form"
+    }
+  },
+  "motor": {
+    "groups": {
+      "shoulder_abduction": {
+        "L": "5",
+        "R": "5"
+      },
+      "elbow_flexion": {
+        "L": "5",
+        "R": "5"
+      },
+      "hip_flexion": {
+        "L": "5",
+        "R": "5"
+      },
+      "finger_abduction": {
+        "L": "5",
+        "R": "4"
+      }
+    }
+  },
+  "reflexes": {
+    "deep_tendon": {
+      "biceps": {
+        "L": "2+",
+        "R": "2+"
+      },
+      "triceps": {
+        "L": "2+",
+        "R": "2+"
+      }
+    }
+  },
+  "sensory": {
+    "areas": {
+      "light_touch": {
+        "hand": {
+          "R": "hypo",
+          "L": "normal"
+        },
+        "face": {
+          "R": "normal",
+          "L": "normal"
+        },
+        "forearm": {
+          "R": "normal",
+          "L": "normal"
+        },
+        "leg": {
+          "R": "normal",
+          "L": "normal"
+        }
+      }
+    },
+    "cortical": {
+      "stereognosis": {
+        "R": "impaired",
+        "L": "intact"
+      },
+      "graphesthesia": {
+        "R": "impaired",
+        "L": "intact"
+      }
+    }
+  }
+}

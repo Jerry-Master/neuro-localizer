@@ -1,0 +1,31 @@
+{
+  "id": "LOC-SUB-008",
+  "claim": "Hipoestesia perioral y de la mano del mismo lado → tálamo ventral posterior opuesto, con protuberancia, corona radiada y corteza como alternativas.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «Lacunar Infarctions», párr. 4",
+      "stance": "supports",
+      "says": "En las lacunas sensitivas es frecuente la distribución de boca y mano, sobre todo por lesión talámica."
+    },
+    {
+      "src": "kim1994-8065565",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Los síndromes sensitivos restringidos (perioral, mano, pie) nacen sobre todo en el tálamo posterolateral y el tegmento de la protuberancia."
+    },
+    {
+      "src": "kim1994-7974596",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El síndrome sensitivo de las partes distales puede venir de tálamo lateral, mesencéfalo, protuberancia, cápsula, corona radiada o corteza."
+    },
+    {
+      "src": "kim1997-9303022",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El patrón de boca y mano es frecuente en lesiones dorsales paramedianas de la protuberancia."
+    }
+  ],
+  "verdict": "supported"
+}

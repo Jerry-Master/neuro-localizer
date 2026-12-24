@@ -24,8 +24,8 @@ const TIE_EPS = 0.10;
 /** A single lesion that wins only because the multifocal gate vetoed a better-scoring pair is CONTESTED (PR #27 review I-03): never above this confidence. */
 const CONTESTED_CAP = 0.6;
 export const SCHEMA_VERSION = "0.5.0";
-export const ENGINE_VERSION = "0.10.0";
-export const RULESET_VERSION = "0.17.0";
+export const ENGINE_VERSION = "0.11.0";
+export const RULESET_VERSION = "0.18.0";
 /** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
  *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
 const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string } } }[]): number[] => {
@@ -301,7 +301,11 @@ export const localize = (examIn: any, options: Options = {}): any => {
   const key = (h: Hyp) => (h.rule.id === CATCH_ALL ? 0 : h.fit) + RANK_RULE.weights.prior * h.prior;
   const sortH = (xs: Hyp[]) => xs.sort((a, b) => key(b) - key(a) || a.order - b.order || (a.S ?? "").localeCompare(b.S ?? ""));
   // 0.4.0 open world: a null term (key = nullKey) competes in the denominator; temperature T scales every key.
-  const TEMP = RANK_RULE.temperature, NULL_KEY = RANK_RULE.nullKey;
+  const TEMP = RANK_RULE.temperature;
+  // ALG-F-13: a sign that localizes on its own (INO, one ocular nerve, homonymous hemianopia; `clearSign`) and leaves nothing unexplained needs no
+  // second concordant finding: the null term weighs less for that exam only.
+  const best = sortH(hyps.filter((h) => !h.rule.coarse))[0];
+  const NULL_KEY = best?.tpl.clearSign && !best.unexplained.length ? RANK_RULE.nullKeyClear : RANK_RULE.nullKey;
   let unknown = 1;
   const rankSet = (xs: Hyp[], cap: number, minC: number) => {
     sortH(xs);

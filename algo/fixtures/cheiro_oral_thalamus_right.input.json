@@ -1,0 +1,110 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "ex-cheiro-oral-thalamus-right",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "provenance": {
+      "/motor": "form",
+      "/cranial_nerves": "form",
+      "/sensory": "form"
+    }
+  },
+  "motor": {
+    "groups": {
+      "shoulder_abduction": {
+        "L": "5",
+        "R": "5"
+      },
+      "finger_abduction": {
+        "L": "5",
+        "R": "5"
+      },
+      "hip_flexion": {
+        "L": "5",
+        "R": "5"
+      }
+    }
+  },
+  "cranial_nerves": {
+    "VII": {
+      "forehead": {
+        "L": "normal",
+        "R": "normal"
+      },
+      "eye_closure": {
+        "L": "normal",
+        "R": "normal"
+      },
+      "lower_face": {
+        "L": "normal",
+        "R": "normal"
+      }
+    }
+  },
+  "sensory": {
+    "areas": {
+      "light_touch": {
+        "perioral": {
+          "L": "hypo",
+          "R": "normal"
+        },
+        "hand": {
+          "L": "hypo",
+          "R": "normal"
+        },
+        "forearm": {
+          "L": "normal",
+          "R": "normal"
+        },
+        "arm": {
+          "L": "normal",
+          "R": "normal"
+        },
+        "leg": {
+          "L": "normal",
+          "R": "normal"
+        },
+        "foot": {
+          "L": "normal",
+          "R": "normal"
+        }
+      },
+      "pain_temp": {
+        "perioral": {
+          "L": "hypo",
+          "R": "normal"
+        },
+        "hand": {
+          "L": "hypo",
+          "R": "normal"
+        },
+        "forearm": {
+          "L": "normal",
+          "R": "normal"
+        },
+        "arm": {
+          "L": "normal",
+          "R": "normal"
+        },
+        "leg": {
+          "L": "normal",
+          "R": "normal"
+        },
+        "foot": {
+          "L": "normal",
+          "R": "normal"
+        }
+      }
+    },
+    "cortical": {
+      "stereognosis": {
+        "L": "intact",
+        "R": "intact"
+      }
+    }
+  }
+}

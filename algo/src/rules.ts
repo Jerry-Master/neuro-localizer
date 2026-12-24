@@ -4,6 +4,7 @@
 // medical_validation per docs/medical-review.md ("01-data-contract v0 — revisión MedBot").
 import { RADIC_ROOTS } from "./data/roots.ts";
 import { B03_RULES } from "./rules-b03.ts";
+import { CENTRAL_RULES } from "./rules-central.ts";
 
 import { PNS_DERIVE, PNS_RULES } from "./rules-pns.ts";
 import { COARSE_RULES } from "./rules-coarse.ts";
@@ -119,17 +120,19 @@ const ROOT_DISC: Record<string, { refs: { id: string; weight: number }[]; covers
 
 const BS031_SENS: Cond = { any: [sign("SIGN.CROSSED_SENSORY_FACE_BODY"), fn("anyVal", { pointers: V_PT("{S}"), in: ["hypo", "anesthesia"] }), { fn: "level", args: { modalities: ["pain_temp"], side: "O" } }, fn("bodyPain", { side: "O" })] };
 const BS031_COMP: Cond[] = [sign("SIGN.BULBAR_LMN_IX_X"), sign("SIGN.APPENDICULAR_ATAXIA"), { val: "/cranial_nerves/eom/nystagmus/present", in: ["present"] }, { val: "/gait/lateropulsion", in: ["{S}"] }];
-const BS031_EXPLAINS = ["/cranial_nerves/VII/lower_face/{S}", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/**", "/cranial_nerves/eom/nystagmus", "/cranial_nerves/eom/skew_deviation", "/cranial_nerves/eom/diplopia", "/cranial_nerves/V/**/{S}", "/cranial_nerves/IX_X/**", "/speech/*", "/sensory/overall/pain_temp", "/sensory/patterns/hemibody", "/sensory/patterns/crossed", "/sensory/regions/pain_temp/**/{O}", "/sensory/level/pain_temp/{O}", "/coordination/**/{S}", "/coordination/truncal_ataxia", "/gait/**"];
+const BS031_EXPLAINS = ["/sphincters/bladder", "/cranial_nerves/VII/lower_face/{S}", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/**", "/cranial_nerves/eom/nystagmus", "/cranial_nerves/eom/skew_deviation", "/cranial_nerves/eom/diplopia", "/cranial_nerves/V/**/{S}", "/cranial_nerves/IX_X/**", "/speech/*", "/sensory/overall/pain_temp", "/sensory/patterns/hemibody", "/sensory/patterns/crossed", "/sensory/regions/pain_temp/**/{O}", "/sensory/level/pain_temp/{O}", "/coordination/**/{S}", "/coordination/truncal_ataxia", "/gait/**"];
 const BS031_2OF: Cond = { atLeast: 2, of: [sign("SIGN.HORNER"), ...BS031_COMP] };
 /** 0.12.1 (PR #27 review B1): a cortical rule never «explains» a non-homonymous field defect. Chiasm (bitemporal, binasal), optic nerve / retina
  *  (monocular, central scotoma, altitudinal) and global constriction are pre-chiasmatic or chiasmatic; only homonymous defects and quadrantanopias are retro-chiasmatic.
  *  Cited as an incompatible finding, so a cortical hypothesis neither explains it nor is penalized as if it did. */
 export const VF_NOT_RETROCHIASMATIC: { when: Cond; kind: "incompatible" } = { when: fn("abn", { items: [{ g: "/cranial_nerves/II/visual_fields", obj: { pattern: [
   "bitemporal_hemianopia", "binasal_hemianopia", "monocular_loss", "central_scotoma", "altitudinal_superior", "altitudinal_inferior", "constricted"] } }] }), kind: "incompatible" };
+/** 0.18.0: a central facial palsy counts as the motor half of a perisylvian syndrome, even with normal limbs. */
+const CENTRAL_FACE: Cond = { all: [{ val: "/cranial_nerves/VII/lower_face/{S}", in: ["weak"] }, { not: { val: "/cranial_nerves/VII/forehead/{S}", in: ["weak"] } }, { not: { val: "/cranial_nerves/VII/eye_closure/{S}", in: ["weak"] } }] };
 export const LOCALIZE: LocRule[] = [
   { id: "LOC-CTX-001", stage: "localize", forEach: "side", validation: "corrected_pending_recheck", review: `${MB} LOC-CTX-001`,
     // PR #33 review 4: an acute hemiplegia can be proportional and still flaccid (no UMN sign yet): left MCA stem, Blumenfeld 3e Table 10.1 p. 398.
-    when: { all: [sign("SIGN.APHASIA", "any"), { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.UMN_PATTERN"), sign("SIGN.HEMIPARESIS_EQUAL"), sign("SIGN.MONOPARESIS_ARM")] }] },
+    when: { all: [sign("SIGN.APHASIA", "any"), { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.UMN_PATTERN"), sign("SIGN.HEMIPARESIS_EQUAL"), sign("SIGN.MONOPARESIS_ARM"), CENTRAL_FACE] }] },
     text: { es: "Afasia + hemiparesia {S_f}: corteza/sustancia blanca perisilviana del hemisferio dominante contralateral ({s}).", en: "Aphasia + {S} hemiparesis: perisylvian cortex/white matter of the contralateral dominant hemisphere ({s})." },
     hyp: { level: "cortex", lesionSide: "dominant", prior: 0, lesion_pattern: "focal",
       structure: { atlas_id: "ctx.{s}.lobe_frontal", es: "Corteza frontal perisilviana {s_f} (opérculo/Broca, precentral, campo ocular frontal)", en: "{s} frontal perisylvian cortex (operculum/Broca, precentral, frontal eye field)" },
@@ -166,7 +169,7 @@ export const LOCALIZE: LocRule[] = [
 
   { id: "LOC-CTX-002", stage: "localize", forEach: "side", validation: "pending", review: `${MB} LOC-CTX-001(c)`,
     // ALG-F-22: an acute flaccid hemiplegia can be proportional and have no pyramidal sign yet, exactly as in LOC-CTX-001.
-    when: { all: [sign("SIGN.NEGLECT"), { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.UMN_PATTERN"), sign("SIGN.HEMIPARESIS_EQUAL"), sign("SIGN.MONOPARESIS_ARM")] }, { not: sign("SIGN.APHASIA", "any") }] },
+    when: { all: [sign("SIGN.NEGLECT"), { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.UMN_PATTERN"), sign("SIGN.HEMIPARESIS_EQUAL"), sign("SIGN.MONOPARESIS_ARM"), CENTRAL_FACE] }, { not: sign("SIGN.APHASIA", "any") }] },
     text: { es: "Heminegligencia + hemiparesia {S_f} sin afasia: corteza hemisférica contralateral ({s}), habitualmente la no dominante.", en: "Neglect + {S} hemiparesis without aphasia: contralateral hemispheric cortex ({s}), usually the non-dominant one." },
     hyp: { level: "cortex", lesionSide: "contra", prior: 0, lesion_pattern: "focal",
       structure: { atlas_id: "ctx.{s}.lobe_parietal", es: "Corteza frontoparietal {s_f} (no dominante)", en: "{s} frontoparietal cortex (non-dominant)" },
@@ -378,6 +381,7 @@ export const LOCALIZE: LocRule[] = [
   ...PNS_RULES,
   ...SYNDROME_RULES,
   ...B03_RULES,
+  ...CENTRAL_RULES,
 
   // Radiculopathies: one rule per root, generated from data/roots.ts.
   ...RADIC_ROOTS.map((r): LocRule => ({
@@ -429,7 +433,7 @@ export const RANK_RULE = { id: "RNK-PARS-001", discId: "RNK-DISC-001", validatio
   // confidence_i = exp(key_i/T) / (Σ_j exp(key_j/T) + exp(nullKey/T)). The null term is «a localization the rules do not
   // model / not enough evidence»: its share is `unknown_mass`. Status `undetermined` when the top hypothesis is below
   // abstainBelow or does not beat the null.
-  temperature: CALIBRATION.temperature, nullKey: CALIBRATION.nullKey, abstainBelow: CALIBRATION.abstainBelow };
+  temperature: CALIBRATION.temperature, nullKey: CALIBRATION.nullKey, nullKeyClear: CALIBRATION.nullKeyClear, abstainBelow: CALIBRATION.abstainBelow };
 export const DISC_RULE = { id: "RNK-DISC-001", validation: "pending" as Validation, review: "VP request (round 3); weights ⚑ for MedBot" };
 export const NRM_RULE = { id: "NRM-SIDE-001", validation: "corrected_pending_recheck" as Validation, review: `${MB} NRM-SIDE-001` };
 LOCALIZE.push(...COARSE_RULES, ...COGNITION_RULES);

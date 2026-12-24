@@ -1,0 +1,34 @@
+{
+  "id": "LOC-CTX-013",
+  "claim": "Hipoestesia de cara y brazo que respeta la pierna → corteza sensitivomotora de la convexidad del lado opuesto; con signo sensitivo cortical, más seguro.",
+  "sources": [
+    {
+      "src": "waxman2011",
+      "page": "164",
+      "section": "Cap. 12, territorio de la cerebral media",
+      "stance": "supports",
+      "says": "Déficit motor y sensitivo de cara y brazo opuestos con la pierna poco o nada afectada señala el territorio de la cerebral media."
+    },
+    {
+      "src": "haines2015",
+      "page": "41",
+      "section": "Fig. 2-7",
+      "stance": "supports",
+      "says": "La cara ocupa el tercio lateral y el brazo el tercio medio de los giros pre y poscentral; la pierna está en la cara medial, así que una lesión de la convexidad la respeta."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «MCA Syndrome», párr. 2",
+      "stance": "supports",
+      "says": "La distribución de cara y brazo, con la pierna menos afectada, es típica del territorio de la cerebral media."
+    },
+    {
+      "src": "bassetti1993-8413950",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "Un ictus parietal inferior y anterior puede imitar al talámico, con pérdida elemental de cara, brazo y pierna."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Sin signo sensitivo cortical, tope 0,65 y aproximado: tálamo y cápsula no se descartan."
+}

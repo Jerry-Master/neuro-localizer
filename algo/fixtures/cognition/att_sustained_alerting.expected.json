@@ -276,7 +276,47 @@
     },
     "layers_hint": []
   },
-  "suggested_exams": [],
+  "suggested_exams": [
+    {
+      "pointer": "/cranial_nerves/VII/eye_closure/L",
+      "code": "DISCRIMINATE",
+      "template_id": "EXAM.CRANIAL_NERVE",
+      "params": {
+        "item": "VII.eye_closure",
+        "side": "L"
+      },
+      "rule_ids": [
+        "LOC-CTX-002"
+      ],
+      "reason": "Hallazgo que la exploración aún no permite localizar: esta prueba orienta hacia «Corteza frontoparietal derecha» o lo descarta."
+    },
+    {
+      "pointer": "/cranial_nerves/VII/forehead/L",
+      "code": "DISCRIMINATE",
+      "template_id": "EXAM.CRANIAL_NERVE",
+      "params": {
+        "item": "VII.forehead",
+        "side": "L"
+      },
+      "rule_ids": [
+        "LOC-CTX-002"
+      ],
+      "reason": "Hallazgo que la exploración aún no permite localizar: esta prueba orienta hacia «Corteza frontoparietal derecha» o lo descarta."
+    },
+    {
+      "pointer": "/cranial_nerves/VII/lower_face/L",
+      "code": "DISCRIMINATE",
+      "template_id": "EXAM.CRANIAL_NERVE",
+      "params": {
+        "item": "VII.lower_face",
+        "side": "L"
+      },
+      "rule_ids": [
+        "LOC-CTX-002"
+      ],
+      "reason": "Hallazgo que la exploración aún no permite localizar: esta prueba orienta hacia «Corteza frontoparietal derecha» o lo descarta."
+    }
+  ],
   "warnings": [
     {
       "code": "COARSE_LOCALIZATION_ONLY",

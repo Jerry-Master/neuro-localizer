@@ -50,7 +50,7 @@ const WANT: Record<string, (o: any) => void> = {
   PR27: (o) => { assert.ok(!(top(o).level === "nmj" && ["localized", "low_confidence"].includes(o.status))); assert.doesNotMatch(o.headline.label ?? "", /neuromuscular/i); },
   PR28: (o) => { assert.doesNotMatch(JSON.stringify(o.summary), /sistema nervioso central/i); assert.equal(top(o).level, "autonomic");
     assert.equal(o.summary.confident?.scope, "system_side"); assert.match(o.summary.confident.label, /oculosimpática, lado derecho \(nivel no determinado\)/);
-    assert.ok(!o.highlight.regions.some((r: any) => /^bs\./.test(r.atlas_id))); assert.equal(o.camera, undefined);
+    assert.ok(o.highlight.regions.every((r: any) => r.role === "candidate")) /* 0.18.0: the whole sympathetic pathway, never a lesion */; assert.equal(o.camera, undefined);
     assert.ok(o.suggested_exams.length > 0, "the suggestion appears even without a headline");
     assert.ok(!top(o).structure.atlas_id, "AUT-001: empty structure.atlas_id (MedBot 0.9.1 §2)"); },
   // ---- 0.9.2 NeuroQA overconfidence round

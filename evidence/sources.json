@@ -144,6 +144,16 @@
     "doi": "10.1111/j.1600-0404.1992.tb05499.x",
     "pmid": "1481650"
   },
+  "cho2015-25627980": {
+    "authors": "Cho HJ, Kang TH, Chang JH, et al.",
+    "title": "Neuroanatomical correlation of urinary retention in lateral medullary infarction",
+    "year": 2015,
+    "publisher": "Ann Neurol 77:726-33",
+    "type": "study",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1002/ana.24379",
+    "pmid": "25627980"
+  },
   "de1999-10525768": {
     "authors": "de Seze J, Lucas C, Leclerc X, et al.",
     "title": "One-and-a-half syndrome in pontine infarcts: MRI correlates",
@@ -448,6 +458,16 @@
     "doi": "10.1212/wnl.38.11.1723",
     "pmid": "2847078"
   },
+  "keane1996-8859057": {
+    "authors": "Keane JR",
+    "title": "Cavernous sinus syndrome. Analysis of 151 cases",
+    "year": 1996,
+    "publisher": "Arch Neurol 53:967-71",
+    "type": "study",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1001/archneur.1996.00550100033012",
+    "pmid": "8859057"
+  },
   "keane2005-15883257": {
     "authors": "Keane JR",
     "title": "Internuclear ophthalmoplegia: unusual causes in 114 of 410 patients",
@@ -457,6 +477,36 @@
     "note": "Leído solo el resumen.",
     "doi": "10.1001/archneur.62.5.714",
     "pmid": "15883257"
+  },
+  "kesserwani2021-33614327": {
+    "authors": "Kesserwani H",
+    "title": "Difficulty Standing on the Tiptoes? Think of an Epiconus Syndrome: A Case Report and a Review of the Pathobiology of the Conus and Epiconus",
+    "year": 2021,
+    "publisher": "Cureus 13:e12724",
+    "type": "case_report",
+    "note": "Leído solo el resumen.",
+    "doi": "10.7759/cureus.12724",
+    "pmid": "33614327"
+  },
+  "kim1994-7974596": {
+    "authors": "Kim JS",
+    "title": "Restricted acral sensory syndrome following minor stroke. Further observation with special reference to differential severity of symptoms among individual digits",
+    "year": 1994,
+    "publisher": "Stroke 25:2497-502",
+    "type": "study",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1161/01.str.25.12.2497",
+    "pmid": "7974596"
+  },
+  "kim1994-8065565": {
+    "authors": "Kim JS, Lee MC",
+    "title": "Stroke and restricted sensory syndromes",
+    "year": 1994,
+    "publisher": "Neuroradiology 36:258-63",
+    "type": "study",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1007/BF00593254",
+    "pmid": "8065565"
   },
   "kim1996-8623123": {
     "authors": "Kim JS",
@@ -497,6 +547,16 @@
     "note": "Leído solo el resumen.",
     "doi": "10.1007/s00415-017-8455-6",
     "pmid": "28314977"
+  },
+  "ko1999-10432259": {
+    "authors": "Ko HY, Ditunno JF Jr, Graziani V, et al.",
+    "title": "The pattern of reflex recovery during spinal shock",
+    "year": 1999,
+    "publisher": "Spinal Cord 37:402-9",
+    "type": "study",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1038/sj.sc.3100840",
+    "pmid": "10432259"
   },
   "krishnan2020-32890049": {
     "authors": "Krishnan KR, Sneag DB, Feinberg JH, et al.",
@@ -763,6 +823,16 @@
     "doi": "10.5435/JAAOS-21-05-268",
     "pmid": "23637145"
   },
+  "romano1996-8866440": {
+    "authors": "Romano JG, Bradley WG, Green B",
+    "title": "High cervical myelopathy presenting with the numb clumsy hand syndrome",
+    "year": 1996,
+    "publisher": "J Neurol Sci 140:137-40",
+    "type": "case_report",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1016/0022-510x(96)00147-5",
+    "pmid": "8866440"
+  },
   "ross2016-27054454": {
     "authors": "Ross DA, Ross MN",
     "title": "Diagnosis and Treatment of C4 Radiculopathy",
@@ -811,6 +881,26 @@
     "note": "Leído solo el resumen.",
     "doi": "10.1001/archneur.1993.00540060049016",
     "pmid": "8503798"
+  },
+  "sakakibara1996-8880701": {
+    "authors": "Sakakibara R, Hattori T, Yasuda K, et al.",
+    "title": "Micturitional disturbance and the pontine tegmental lesion: urodynamic and MRI analyses of vascular cases",
+    "year": 1996,
+    "publisher": "J Neurol Sci 141:105-10",
+    "type": "study",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1016/0022-510x(96)00079-2",
+    "pmid": "8880701"
+  },
+  "sakakibara2015-26003249": {
+    "authors": "Sakakibara R",
+    "title": "Lower urinary tract dysfunction in patients with brain lesions",
+    "year": 2015,
+    "publisher": "Handb Clin Neurol 130:269-87",
+    "type": "review",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1016/B978-0-444-63247-0.00015-8",
+    "pmid": "26003249"
   },
   "sands2016-27061014": {
     "authors": "Sands KA, Shahripour RB, Kumar G, et al.",
@@ -1332,5 +1422,15 @@
     "note": "Leído solo el resumen.",
     "doi": "10.1001/jamaneurol.2018.2734",
     "pmid": "30264146"
+  },
+  "zhuang2019-31564368": {
+    "authors": "Zhuang I, Kini A, Othman BA, et al.",
+    "title": "Abducens nerve palsy and ipsilateral Horner syndrome as the presenting finding of carotid cavernous fistula",
+    "year": 2019,
+    "publisher": "Can J Ophthalmol 54:e247-e249",
+    "type": "case_report",
+    "note": "Leído solo el título.",
+    "doi": "10.1016/j.jcjo.2019.02.003",
+    "pmid": "31564368"
   }
 }

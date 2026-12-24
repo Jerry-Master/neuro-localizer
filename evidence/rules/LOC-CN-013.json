@@ -1,0 +1,32 @@
+{
+  "id": "LOC-CN-013",
+  "claim": "Dos o más de III, IV y VI del mismo lado, o uno de ellos con V1–V2, o VI con Horner → seno cavernoso o fisura orbitaria superior.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "585-586",
+      "section": "KCC 13.7",
+      "stance": "supports",
+      "says": "El síndrome del seno cavernoso afecta III, IV, VI y V1, y a menudo las fibras simpáticas; si se suma el II, vértice de la órbita."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, localización del VI par",
+      "stance": "supports",
+      "says": "Un VI con Horner del mismo lado apunta al seno cavernoso, donde las fibras simpáticas acompañan un tramo al VI."
+    },
+    {
+      "src": "keane1996-8859057",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En 151 casos las causas más frecuentes fueron traumatismo, tumor e inflamación."
+    },
+    {
+      "src": "zhuang2019-31564368",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Caso de fístula carótido-cavernosa cuya primera manifestación fue un VI con Horner del mismo lado."
+    }
+  ],
+  "verdict": "supported"
+}
