@@ -86,3 +86,15 @@ test('visor 3D: otra capa que se activa con el modelo ya a la vista solo pone un
   go()
   await expect(tag).toBeEmpty({ timeout: 30_000 })
 })
+
+test('visor 3D: con el móvil ocupado, un toque en «Estructuras» abre el panel y no lo vuelve a cerrar', async ({ page }) => {
+  await openApp(page)
+  await loadExample(page, 'left_mca')
+  await localize(page)
+  await expect(page.locator('.n3d[data-loading]')).toHaveCount(0, { timeout: 60_000 })
+  // the page is busy for 1.2 s right after the finger is lifted: the click of that same tap arrives late
+  await page.evaluate(() => document.addEventListener('touchend', () => { const t = performance.now(); while (performance.now() - t < 1200) { /* busy */ } }, { once: true, capture: true }))
+  await vbtn(page, 'Estructuras').tap()
+  await page.waitForTimeout(600)
+  await expect(page.locator('.nl-vpanel')).toBeVisible()
+})

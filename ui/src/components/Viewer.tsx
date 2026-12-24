@@ -48,16 +48,17 @@ export interface PathSel { ids: string[]; stations: { ids: string[]; name: strin
  *  handled. Fires on pointerup (if the finger is still over the button) and on click (de-duplicated).
  *  After a touch that already ran the action, the next document click is swallowed so it cannot land on
  *  whatever was under the overlay (e.g. «Editar la exploración»). */
-let lastTap = 0   // module-level: the component re-renders between pointerup and click
-function swallowNextClick(ms = 500) {
-  const t0 = Date.now()
+// Times are those of the touch (event.timeStamp), not of when the handler runs: on a busy phone the click of a tap can be
+// delivered a second later and used to count as a second press (the panel opened and closed).
+let lastTap = -Infinity   // module-level: the component re-renders between pointerup and click
+function swallowNextClick(t0: number, ms = 500) {
   const onClick = (e: Event) => {
-    if (Date.now() - t0 > ms) { cleanup(); return }
+    if (e.timeStamp - t0 > ms) { cleanup(); return }
     e.preventDefault(); e.stopPropagation(); (e as Event & { stopImmediatePropagation?: () => void }).stopImmediatePropagation?.()
     cleanup()
   }
   const cleanup = () => { document.removeEventListener('click', onClick, true); clearTimeout(tid) }
-  const tid = window.setTimeout(cleanup, ms)
+  const tid = window.setTimeout(cleanup, 5000)
   document.addEventListener('click', onClick, true)
 }
 function tapProps(fn: () => void) {
@@ -68,9 +69,9 @@ function tapProps(fn: () => void) {
       if (e.pointerType === 'mouse') return
       e.stopPropagation()
       const el = document.elementFromPoint(e.clientX, e.clientY)
-      if (el && e.currentTarget.contains(el)) { lastTap = Date.now(); swallowNextClick(500); fn() }
+      if (el && e.currentTarget.contains(el)) { lastTap = e.timeStamp; swallowNextClick(e.timeStamp); fn() }
     },
-    onClick: () => { if (Date.now() - lastTap > 700) fn() },
+    onClick: (e: { timeStamp: number }) => { if (e.timeStamp - lastTap > 700) fn() },
   }
 }
 
