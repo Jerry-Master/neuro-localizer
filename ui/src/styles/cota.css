@@ -92,6 +92,7 @@ html, body { font-family: var(--nl-font-sans); }
 .nl-tag, :is(.nl-row-mild, .nl-row-severe, .nl-row-unconfirmed) > :is(.nl-row-head, .nl-rrow-head) > :is(.nl-row-label, .nl-rrow-label) { display: inline-block; padding: 2px 8px; background: var(--nl-tag-bg); color: var(--nl-tag-fg); }
 :is(.nl-row-mild, .nl-row-severe) > .nl-row-head > .nl-row-label { background: var(--nl-tag-abn-bg); color: var(--nl-tag-abn-fg); }
 .nl-row-unconfirmed > :is(.nl-row-head, .nl-rrow-head) > :is(.nl-row-label, .nl-rrow-label) { background: var(--nl-tag-unc-bg); color: var(--nl-tag-unc-fg); }
+.nl-row-review { border: 0; background: var(--nl-surface); } .nl-row-review .nl-rrow-head .nl-badge { padding: 2px 8px; background: var(--nl-tag-abn-bg); color: var(--nl-tag-abn-fg); }
 .nl-mod:not(.is-on) { background: var(--nl-surface-2); }
 .nl-fill-normal { background: var(--nl-primary); border-color: transparent; color: var(--nl-primary-contrast); }
 .nl-fill-mild, .nl-fill-severe { background: var(--nl-accent); border-color: transparent; color: var(--nl-accent-contrast); }
@@ -168,15 +169,20 @@ html, body { font-family: var(--nl-font-sans); }
 .nl-doubt-unknown b { color: var(--nl-text-muted); }
 /* 0.4.0 «no lo sé» head and the next-exam block that leads it */
 .nl-undetermined .nl-result-title { color: var(--nl-warning-fg); }
-.nl-next-lead { margin-top: var(--nl-space-3); padding: var(--nl-space-3); background: var(--nl-warning-bg); }
-.nl-doubt.is-on { background: var(--nl-orange-tint); }
-.nl-doubt-body { margin-top: 6px; padding: 14px 16px; background: var(--nl-orange-tint); display: grid; gap: 10px; }
+.nl-next-lead { margin-top: var(--nl-space-3); padding: var(--nl-space-3); background: var(--nl-surface); }
+.nl-next-lead > h3 { display: table; padding: 3px 8px; background: var(--nl-tag-abn-bg); color: var(--nl-tag-abn-fg); }
+.nl-next-lead .nl-next { margin-bottom: 0; padding: 0; border: 0; } .nl-next-lead .nl-next-item { border: 0; background: var(--nl-surface-2); }
+.nl-doubt.is-on { box-shadow: inset 0 0 0 2px var(--nl-text); }
+.nl-doubt-body { margin-top: 6px; padding: 14px 16px; background: var(--nl-surface); display: grid; gap: 10px; }
+.nl-forcon svg { flex: none; margin-top: 2px; }
+.nl-doubt-body h4 { justify-self: start; display: table; padding: 3px 8px; background: var(--nl-tag-bg); color: var(--nl-tag-fg); }
+.nl-doubt-body .nl-forcon h4 { background: var(--nl-tag-ok-bg); color: var(--nl-tag-ok-fg); } .nl-doubt-body .nl-forcon h4.nl-lbl-or { background: var(--nl-tag-abn-bg); color: var(--nl-tag-abn-fg); }
 .nl-doubt-body .nl-pbar i { background: var(--nl-accent); }
 .nl-forcon { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .nl-forcon p { display: flex; gap: 6px; align-items: flex-start; margin: 2px 0; font-weight: 600; }
 .nl-doubt-body .nl-next h3, .nl-doubt-body .nl-next > .nl-small { display: none; }
 .nl-doubt-body .nl-next ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
-.nl-doubt-body .nl-next-item { width: 100%; text-align: left; border: 0; background: var(--nl-surface); padding: 8px 12px; min-height: 44px; display: grid; gap: 2px; }
+.nl-doubt-body .nl-next-item { width: 100%; text-align: left; border: 0; background: var(--nl-surface-2); padding: 8px 12px; min-height: 44px; display: grid; gap: 2px; }
 .nl-answer { padding: 10px 14px; background: var(--nl-surface-2); font-size: 1.05rem; line-height: 1.4; margin-top: 8px; }
 .nl-result-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .nl-btn-primary-blue { background: var(--nl-primary); color: var(--nl-primary-contrast); }
@@ -287,4 +293,3 @@ html, body { font-family: var(--nl-font-sans); }
 .nl-vinsp, .nl-vinsp * { color: var(--nl-bg); }
 .nl-vinsp { background: var(--nl-text) !important; }
 @media (min-width: 720px) { .nl-only-phone { display: none; } }
-.nl-notice-unconfirmed { background: var(--nl-state-unconfirmed-bg); color: var(--nl-state-unconfirmed-fg); border: 1px solid var(--nl-state-unconfirmed-border); }

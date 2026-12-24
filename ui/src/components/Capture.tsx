@@ -1,4 +1,4 @@
-import { Mic, Square } from 'lucide-react'
+import { Info, Mic, Square, TriangleAlert } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useApp, useT } from '../app/ctx'
 import { ux } from '../i18n/ux'
@@ -81,9 +81,9 @@ export function VoiceCapture({ onDone, stt = defaultStt, initialText = '', dated
     <>
     <div className="nl-capture">
       <p className="nl-muted">{t('voice.help')}</p>
-      {error === 'unsupported' && <p className="nl-notice nl-notice-info" role="status">{t('voice.unsupported')}</p>}
-      {error === 'denied' && <p className="nl-notice nl-notice-warn" role="alert">{t('voice.denied')}</p>}
-      {error === 'failed' && <p className="nl-notice nl-notice-warn" role="alert">{t('voice.denied')}</p>}
+      {error === 'unsupported' && <p className="nl-notice nl-notice-info" role="status"><Info size={16} aria-hidden="true" />{t('voice.unsupported')}</p>}
+      {error === 'denied' && <p className="nl-notice nl-notice-warn" role="alert"><TriangleAlert size={16} aria-hidden="true" />{t('voice.denied')}</p>}
+      {error === 'failed' && <p className="nl-notice nl-notice-warn" role="alert"><TriangleAlert size={16} aria-hidden="true" />{t('voice.denied')}</p>}
       {error !== 'unsupported' && (
         <button type="button" className={`nl-mic${listening ? ' is-on' : ''}`} onClick={listening ? stop : start} aria-pressed={listening}>
           {listening ? <Square size={28} aria-hidden="true" /> : <Mic size={30} aria-hidden="true" />}

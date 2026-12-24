@@ -59,7 +59,7 @@
 .nl-evo-legend { list-style: none; margin: 8px 0 0; padding: 0 12px; display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: .8125rem; line-height: 1.45; color: var(--nl-text-muted); }
 .nl-evo-legend li { display: inline-flex; align-items: center; gap: 5px; }
 .nl-evo-legend i { width: 10px; height: 10px; font-style: normal; font-weight: 700; line-height: 10px; text-align: center; }
-.nl-evo-k-or { background: var(--nl-accent); clip-path: var(--nl-tri-down); } .nl-evo-k-bl { background: var(--nl-primary); clip-path: var(--nl-tri-up); } .nl-evo-k-bk { background: var(--nl-text); }
+.nl-evo-k-or { background: var(--nl-tag-abn-fg); clip-path: var(--nl-tri-down); } .nl-evo-k-bl { background: var(--nl-tag-ok-fg); clip-path: var(--nl-tri-up); } .nl-evo-k-bk { background: var(--nl-text); }
 .nl-evo-legend .nl-evo-k-un { width: 14px; height: 2px; background: var(--nl-text); }
 .nl-evo-table { display: grid; gap: 3px; margin-top: 8px; padding-right: 2px; }
 .nl-evo-tr { display: grid; column-gap: 4px; align-items: stretch; }
@@ -86,9 +86,9 @@
 .nl-evo-from { white-space: nowrap; }
 .nl-evo-v:is(.is-worse, .is-better, .is-expected) small strong { display: inline-block; margin: 2px 0 0; padding: 1px 6px; background: var(--nl-tag-bg); color: var(--nl-tag-fg); font: 700 .8125rem/1.3 var(--nl-font-display); letter-spacing: .06em; text-transform: uppercase; }
 .nl-evo-v.is-worse small strong { background: var(--nl-tag-abn-bg); color: var(--nl-tag-abn-fg); } .nl-evo-v.is-better small strong { background: var(--nl-tag-ok-bg); color: var(--nl-tag-ok-fg); }
-.nl-evo-v:is(.is-worse, .is-better, .is-expected) small strong::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; }
-.nl-evo-v.is-worse small strong::before { background: var(--nl-accent); clip-path: var(--nl-tri-down); } .nl-evo-v.is-better small strong::before { background: var(--nl-primary); clip-path: var(--nl-tri-up); }
-.nl-evo-v.is-expected small strong::before { width: 7px; height: 7px; background: currentColor; }
+.nl-evo-v:is(.is-worse, .is-better, .is-expected) small strong::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; background: currentColor; }   /* the colour of the word: 3:1 or more on the label */
+.nl-evo-v.is-worse small strong::before { clip-path: var(--nl-tri-down); } .nl-evo-v.is-better small strong::before { clip-path: var(--nl-tri-up); }
+.nl-evo-v.is-expected small strong::before { width: 7px; height: 7px; }
 .nl-evo-v.is-same b, .nl-evo-v.is-empty b { color: var(--nl-text-muted); }
 .nl-evo-single { margin: 0; padding: 0 15px 12px; color: var(--nl-text-muted); font-size: .8125rem; line-height: 1.4; }
 .nl-evo-eq { font-style: normal; font-weight: 700; color: var(--nl-text-muted); }
@@ -108,7 +108,7 @@
 
 /* ---- form of one date ---- */
 .nl-evo-editing .nl-evo-act { white-space: nowrap; }
-.nl-evo-editing { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 14px; margin-bottom: 6px; background: var(--nl-blue-tint); }
+.nl-evo-editing { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 14px; margin-bottom: 6px; background: var(--nl-surface); } .nl-evo-editing b { display: inline-block; padding: 2px 8px; background: var(--nl-tag-ok-bg); color: var(--nl-tag-ok-fg); }
 
 /* ---- date sheet ---- */
 .nl-evo-sheet { display: grid; gap: 14px; } .nl-evo-sheet p { margin: 0; }
