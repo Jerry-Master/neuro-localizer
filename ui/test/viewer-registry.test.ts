@@ -13,11 +13,9 @@ const one = (id: string, r = reg, ren = all) => r.resolveOne({ atlas_id: id }, r
 describe('viewer registry fallback', () => {
   it('the compact registry carries every fallback of the draft, in order', () => {
     for (const r of (DRAFT as any).regions) expect(json.fallback?.[r.id] ?? []).toEqual([r.fallback_to, r.fallback_to_secondary].filter(Boolean))
-    expect(json.approx).toContain('ctx.l.grp_fef')
   })
-  it('PICA uses its declared fallback and an approximation says so', () => {
+  it('PICA uses its declared fallback, which is not an approximation', () => {
     expect(one('terr.pica.l.main')).toMatchObject({ status: 'fallback', used: 'terr.vb.l.inferior_cerebellar', renderIds: ['terr.vb.l.inferior_cerebellar'] })
-    expect(one('ctx.l.grp_fef').approx).toBe(true)
     expect(one('terr.pica.l.main').approx).toBeUndefined()
   })
   it('a structure with a side never lights the other side, whatever its ancestor holds', () => {
@@ -35,8 +33,10 @@ describe('viewer registry fallback', () => {
     expect(one('bs.pons.l.x', r, new Set(['bs.pons.l.a', 'bs.pons.l.b', 'bs.pons.r.a'])).renderIds).toEqual(['bs.pons.l.a'])
     expect(one('bs.pons.l.x', r, new Set(['bs.pons.l.b', 'bs.pons.r.a'])).renderIds).toEqual(['bs.pons.l.b'])
   })
-  it('the vestibular nuclei of the medulla draw those of the pons on their side, not the rest of the medulla', () => {
-    for (const s of ['l', 'r']) expect(one(`bs.medulla.${s}.vestibular_nuclei`)).toMatchObject({ status: 'fallback', approx: true, renderIds: [`bs.pons.${s}.vestibular_nuclei`] })
+  it('the vestibular nuclei of the medulla and the frontal eye field have their own mesh, on their side', () => {
+    for (const s of ['l', 'r']) for (const id of [`bs.medulla.${s}.vestibular_nuclei`, `bs.pons.${s}.vestibular_nuclei`, `ctx.${s}.grp_fef`])
+      expect(one(id)).toMatchObject({ status: 'ok', renderIds: [id] })
+    expect(one('ctx.l.caudalmiddlefrontal').renderIds.sort()).toEqual(['ctx.l.caudalmiddlefrontal', 'ctx.l.grp_fef'])
   })
   it('follows a chain of declared substitutes and keeps the «approximate» mark', () => {
     const r = new Registry({ registry_version: 't', approx: ['bs.pons.l.a'], fallback: { 'bs.pons.l.x': ['bs.pons.l.a'], 'bs.pons.l.a': ['bs.pons.l.b'] }, regions: { 'bs.pons.l.x': [null, 'X'], 'bs.pons.l.a': [null, 'A'], 'bs.pons.l.b': [null, 'B'] } })
@@ -44,8 +44,14 @@ describe('viewer registry fallback', () => {
   })
   it('cord: a tract without mesh is drawn at the nearest level that has it, never as its neighbours or the whole cord', () => {
     for (const lv of ['s3', 's4', 's5', 'co1']) expect(one(`sc.${lv}.l.lateral_corticospinal`)).toMatchObject({ approx: true, renderIds: ['sc.s2.l.lateral_corticospinal'] })
-    for (const id of Object.keys(json.regions).filter((x) => /^sc\.[a-z]+\d+\.[lr]\./.test(x))) expect(one(id).renderIds.length, id).toBe(1)
+    for (const id of Object.keys(json.regions).filter((x) => /^sc\.[a-z]+\d+\.[lr]\./.test(x))) { const r = one(id); expect(r.renderIds.length, id).toBe(r.status === 'not_at_level' ? 0 : 1) }
     expect(one('sc.co1.m.cord').used).toBe('sc.s5.m.cord')
+  })
+  it('cord: nothing is drawn at a level where the tract does not exist, instead of its nearest level', () => {
+    for (const id of ['sc.t7.l.fasciculus_cuneatus', 'sc.l1.r.fasciculus_cuneatus', 'sc.c8.l.intermediolateral_column', 'sc.t9.r.anterior_corticospinal', 'sc.l3.l.descending_sympathetic', 'sc.s5.l.onuf', 'sc.s1.r.sacral_parasympathetic'])
+      expect(one(id), id).toMatchObject({ status: 'not_at_level', renderIds: [] })
+    expect(one('sc.t6.l.fasciculus_cuneatus').status).toBe('ok')
+    expect(one('sc.t7.l.anterior_corticospinal')).toMatchObject({ status: 'fallback', approx: true, renderIds: ['sc.t4.l.anterior_corticospinal'] })
   })
   it('a structure named as spared is not painted by a group that contains it', () => {
     const rs = reg.resolve({ regions: [{ atlas_id: 'pns.brachial.r.median', role: 'pathway' }, { atlas_id: 'pns.brachial.r.anterior_interosseous', role: 'spared' }] } as any, all, new Set())

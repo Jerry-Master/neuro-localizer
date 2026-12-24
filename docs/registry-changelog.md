@@ -5,6 +5,16 @@ El registro máquina-legible es `docs/atlas-registry-draft.json`.
 
 ---
 
+## 0.4.5-draft — 2026-12-24 (Europe/Madrid)
+
+Script idempotente: `viewer3d/pipeline/migrations/registry_0_4_5.py`. Ningún ID se borra ni se renombra. **Pendiente de revisión clínica humana.**
+
+- `registry_version`: `0.4.4-draft` → **`0.4.5-draft`**. Regiones enumeradas: 616.
+- `bs.{pons,medulla}.{l,r}.vestibular_nuclei`: malla de NextBrain (CC0). El bulbo pasa de schematic sin malla a **atlas** y pierde su `fallback_to`. La protuberancia cambia de fuente (antes Z-Anatomy).
+- `ctx.{l,r}.grp_fef`: malla propia **schematic** dentro de caudalmiddlefrontal (Bedini 2023, CC BY 4.0); pierde su `fallback_to`.
+- `public/registry.json` gana `cord_levels` (los `levels_valid` de los tractos medulares).
+- `renderable-ids.json`: 1097 → 1101 IDs con geometría.
+
 ## 0.4.4-draft — 2026-12-09 (Europe/Madrid)
 
 Autor: Neuro3D (backlog 3D). Script idempotente: `viewer3d/pipeline/migrations/registry_0_4_4.py`. Copia previa: `docs/_backup/atlas-registry-draft.0.4.3-draft.pre-0.4.4.json`. Ningún ID se borra ni se renombra. **Pendiente de revisión clínica humana.**

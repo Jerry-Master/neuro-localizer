@@ -161,9 +161,9 @@ export function pathwayOf(id: string, all: Iterable<string>): { key: PathwayKey;
     return { key: 'rubrospinal', side: s, ids: [...pick(new RegExp(`^bs\\.midbrain\\.${s}\\.red_nucleus$`)), ...pick(new RegExp(`^sc\\.[a-z0-9]+\\.${opp(s)}\\.rubrospinal$`))] }
   }
   // lateral vestibulospinal: vestibular nuclei → uncrossed → anterior column of the cord on the same side
-  if ((m = id.match(/^(?:bs\.pons\.(l|r)\.vestibular_nuclei|sc\.[a-z0-9]+\.(l|r)\.vestibulospinal|cn\.8\.(l|r)\.nerve)$/))) {
+  if ((m = id.match(/^(?:bs\.(?:pons|medulla)\.(l|r)\.vestibular_nuclei|sc\.[a-z0-9]+\.(l|r)\.vestibulospinal|cn\.8\.(l|r)\.nerve)$/))) {
     const s = (m[1] ?? m[2] ?? m[3])!
-    return { key: 'vestibulospinal', side: s, ids: [...pick(new RegExp(`^cn\\.8\\.${s}\\.nerve$`)), ...pick(new RegExp(`^bs\\.pons\\.${s}\\.vestibular_nuclei$`)), ...pick(new RegExp(`^sc\\.[a-z0-9]+\\.${s}\\.vestibulospinal$`))] }
+    return { key: 'vestibulospinal', side: s, ids: [...pick(new RegExp(`^cn\\.8\\.${s}\\.nerve$`)), ...pick(new RegExp(`^bs\\.(?:pons|medulla)\\.${s}\\.vestibular_nuclei$`)), ...pick(new RegExp(`^sc\\.[a-z0-9]+\\.${s}\\.vestibulospinal$`))] }
   }
   if (/^(cn\.2\.|wm\.(l|r)\.optic_|sub\.(l|r)\.lateral_geniculate|ctx\.(l|r)\.pericalcarine)/.test(id)) {
     // one hemisphere (a tract, LGN, radiation or cortex was chosen): both optic nerves → chiasm → that side's retrochiasmal

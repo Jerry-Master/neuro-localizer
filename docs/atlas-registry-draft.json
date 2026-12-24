@@ -1,7 +1,7 @@
 {
   "schema": "neuroloc.atlas-registry/0.1",
-  "registry_version": "0.4.4-draft",
-  "status": "0.4.4-draft — fidelity alineada con la geometría real del visor (3D-F-04); geometría esquemática para núcleos pontinos, decusaciones del PCS y troclear, simpático descendente C1–T1, espinotalámico anterior, espinocerebeloso dorsal, parasimpático sacro y Onuf S2–S4 (3D-F-01). Pendiente de revisión clínica humana.",
+  "registry_version": "0.4.5-draft",
+  "status": "0.4.5-draft — malla propia para los núcleos vestibulares del bulbo (NextBrain, CC0) y el campo ocular frontal (Bedini 2023). Pendiente de revisión clínica humana.",
   "id_grammar": "[a-z0-9_]+ segmentos separados por '.'; lat in {l,r,m} en posición fija por dominio; jerarquía en parent/members (no inferida del ID); IDs inmutables (renombrar = nuevo ID + deprecated/replaced_by); registry_version semver, cambio incompatible = major",
   "fidelity_values": [
     "atlas",
@@ -630,12 +630,11 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "frontal_eye_field"
+          "label": "frontal_eye_field",
+          "note": "Foco del metaanálisis de Bedini et al. 2023 (Brain Struct Funct, doi 10.1007/s00429-023-02641-y, CC BY 4.0): MNI152 −28 −6 54 (izq.) y 30 −6 50 (der.). Se pinta la parte de caudalmiddlefrontal (Desikan) a ≤14 mm del foco (pipeline/build_cortex.py); el foco real también toca precentral y superiorfrontal, que no se pintan"
         }
       ],
-      "fallback_to": "ctx.l.caudalmiddlefrontal",
-      "note": "MedBot r3. Fallback a caudalmiddlefrontal (no superiorfrontal: esa parcela es enorme e incluye corteza medial, AES/pre-AES). Parte posterior del giro frontal medio en la unión con el surco precentral (⚑ variable). Enseñanza habitual, a menudo BA 8. Puede rozar el borde lateral de superiorfrontal y la orilla anterior de precentral; el fallback es aproximación de visualización (fallback_kind=display_approx). TODO: cuando build_cortex permita una banda de vértices en la unión surco frontal superior–surco precentral, usarla en lugar de la parcela entera. No se regeneran los glb en esta versión.",
-      "fallback_kind": "display_approx",
+      "note": "MedBot r3. Parte posterior del giro frontal medio en la unión con el surco precentral (⚑ variable). Enseñanza habitual, a menudo BA 8. Desde 0.4.5 tiene malla propia dentro de caudalmiddlefrontal (ver sources).",
       "geometry_todo": {
         "kind": "vertex_band",
         "where": "unión surco frontal superior – surco precentral (parte posterior del giro frontal medio)",
@@ -1632,12 +1631,11 @@
       "sources": [
         {
           "atlas": "inhouse_schematic",
-          "label": "frontal_eye_field"
+          "label": "frontal_eye_field",
+          "note": "Foco del metaanálisis de Bedini et al. 2023 (Brain Struct Funct, doi 10.1007/s00429-023-02641-y, CC BY 4.0): MNI152 −28 −6 54 (izq.) y 30 −6 50 (der.). Se pinta la parte de caudalmiddlefrontal (Desikan) a ≤14 mm del foco (pipeline/build_cortex.py); el foco real también toca precentral y superiorfrontal, que no se pintan"
         }
       ],
-      "fallback_to": "ctx.r.caudalmiddlefrontal",
-      "note": "MedBot r3. Fallback a caudalmiddlefrontal (no superiorfrontal: esa parcela es enorme e incluye corteza medial, AES/pre-AES). Parte posterior del giro frontal medio en la unión con el surco precentral (⚑ variable). Enseñanza habitual, a menudo BA 8. Puede rozar el borde lateral de superiorfrontal y la orilla anterior de precentral; el fallback es aproximación de visualización (fallback_kind=display_approx). TODO: cuando build_cortex permita una banda de vértices en la unión surco frontal superior–surco precentral, usarla en lugar de la parcela entera. No se regeneran los glb en esta versión.",
-      "fallback_kind": "display_approx",
+      "note": "MedBot r3. Parte posterior del giro frontal medio en la unión con el surco precentral (⚑ variable). Enseñanza habitual, a menudo BA 8. Desde 0.4.5 tiene malla propia dentro de caudalmiddlefrontal (ver sources).",
       "geometry_todo": {
         "kind": "vertex_band",
         "where": "unión surco frontal superior – surco precentral (parte posterior del giro frontal medio)",
@@ -3454,9 +3452,9 @@
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "z_anatomy_ona",
-          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
-          "label": "bs_n_vestibular"
+          "atlas": "nextbrain_p41_16",
+          "label": "superior + lateral + medial + inferior vestibular",
+          "note": "NextBrain, donante P41-16 (Casamitjana et al., Nature 2025; CC0, doi 10.5522/04/24243835). Unión de los cuatro núcleos, alineada por núcleos comunes con Z-Anatomy; el lado contrario es su espejo (pipeline/nextbrain.py). Posición aproximada, pendiente de revisión clínica"
         }
       ],
       "note": "MedBot r2. Tramo rostral (sobre todo núcleo superior; medial y lateral/Deiters también aquí) del mismo complejo que bs.medulla.l.vestibular_nuclei. No deprecar ni alias. v1 no subdivide los 4 núcleos. Wallenberg usa el ID bulbar.",
@@ -4121,9 +4119,9 @@
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "z_anatomy_ona",
-          "note": "Malla de Z-Anatomy (Open Neuroanatomy Atlas, CC BY-SA 4.0) en ICBM 2009b (pipeline/build_brainstem.py)",
-          "label": "bs_n_vestibular"
+          "atlas": "nextbrain_p41_16",
+          "label": "superior + lateral + medial + inferior vestibular",
+          "note": "NextBrain, donante P41-16 (Casamitjana et al., Nature 2025; CC0, doi 10.5522/04/24243835). Unión de los cuatro núcleos, alineada por núcleos comunes con Z-Anatomy; el lado contrario es su espejo (pipeline/nextbrain.py). Posición aproximada, pendiente de revisión clínica"
         }
       ],
       "note": "MedBot r2. Tramo rostral (sobre todo núcleo superior; medial y lateral/Deiters también aquí) del mismo complejo que bs.medulla.r.vestibular_nuclei. No deprecar ni alias. v1 no subdivide los 4 núcleos. Wallenberg usa el ID bulbar.",
@@ -11038,20 +11036,18 @@
       "parent": "bs.medulla.m.gross",
       "laterality": "l",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "vestibular_nuclei",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "nextbrain_p41_16",
+          "label": "superior + lateral + medial + inferior vestibular",
+          "note": "NextBrain, donante P41-16 (Casamitjana et al., Nature 2025; CC0, doi 10.5522/04/24243835). Unión de los cuatro núcleos, alineada por núcleos comunes con Z-Anatomy; el lado contrario es su espejo (pipeline/nextbrain.py). Posición aproximada, pendiente de revisión clínica"
         }
       ],
       "note": "MedBot r2. Tramo caudal (sobre todo núcleo inferior; medial y lateral/Deiters también aquí) del mismo complejo que bs.pons.l.vestibular_nuclei. Wallenberg usa este ID bulbar. v1 no subdivide los 4 núcleos.",
-      "label_short": "N. vestibular",
-      "fallback_to": "bs.pons.l.vestibular_nuclei",
-      "fallback_kind": "display_approx"
+      "label_short": "N. vestibular"
     },
     {
       "id": "bs.medulla.r.vestibular_nuclei",
@@ -11061,20 +11057,18 @@
       "parent": "bs.medulla.m.gross",
       "laterality": "r",
       "granularity": "fine",
-      "fidelity": "schematic",
+      "fidelity": "atlas",
       "priority": "brainstem_cranial",
       "status": "reviewed_medbot",
       "sources": [
         {
-          "atlas": "inhouse_schematic",
-          "label": "vestibular_nuclei",
-          "note": "Brainstem Navigator NO redistribuible; solo referencia bibliográfica"
+          "atlas": "nextbrain_p41_16",
+          "label": "superior + lateral + medial + inferior vestibular",
+          "note": "NextBrain, donante P41-16 (Casamitjana et al., Nature 2025; CC0, doi 10.5522/04/24243835). Unión de los cuatro núcleos, alineada por núcleos comunes con Z-Anatomy; el lado contrario es su espejo (pipeline/nextbrain.py). Posición aproximada, pendiente de revisión clínica"
         }
       ],
       "note": "MedBot r2. Tramo caudal (sobre todo núcleo inferior; medial y lateral/Deiters también aquí) del mismo complejo que bs.pons.r.vestibular_nuclei. Wallenberg usa este ID bulbar. v1 no subdivide los 4 núcleos.",
-      "label_short": "N. vestibular",
-      "fallback_to": "bs.pons.r.vestibular_nuclei",
-      "fallback_kind": "display_approx"
+      "label_short": "N. vestibular"
     },
     {
       "id": "bs.medulla.l.lateral_group",
