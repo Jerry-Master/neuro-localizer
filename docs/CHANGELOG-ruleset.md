@@ -16,7 +16,7 @@ Correcciones de una revisión externa, cada una reproducida antes de cambiarla. 
 - **Varias exploraciones**: un signo de primera motoneurona solo afecta a la lectura de los reflejos de su mismo lado.
 - **«Por qué no otro nivel»**: VIII, IX y X también descartan la médula; se matizan botulismo, Lambert-Eaton y la lesión pequeña de la protuberancia.
 - **Wallenberg** (BS-031): el texto en inglés decía «sin debilidad» también en la variante de Opalski.
-- **Evidencia**: citas, páginas y autores corregidos, una fuente duplicada fusionada y las tablas de músculos iguales al código, ahora con test.
+- **Evidencia**: citas, páginas, conceptos y autores corregidos, una fuente duplicada fusionada y las tablas de músculos iguales al código, ahora con test.
 
 ## 0.20.0 — 2026-12-24
 Segunda fuente para reglas que tenían una sola o un respaldo parcial. Tres cambian porque la fuente nueva no las apoyaba:
