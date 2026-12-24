@@ -92,6 +92,8 @@ export const STRINGS = {
   'review.nothingAdded': e('No se ha añadido ningún hallazgo.', 'No findings were added.'),
   'review.added.one': e('1 hallazgo añadido', '1 finding added'),
   'review.added.other': e('{count} hallazgos añadidos', '{count} findings added'),
+  'review.confirmN.one': e('Confirmar 1 hallazgo', 'Confirm 1 finding'),
+  'review.confirmN.other': e('Confirmar {count} hallazgos', 'Confirm {count} findings'),
   'review.discarded': e('Descartado', 'Discarded'),
 
   'actionbar.progress': e('{done} de {total} explorados', '{done} of {total} examined'),
