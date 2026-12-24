@@ -15,6 +15,7 @@
   --nl-state-abnormal-mild-bg: #ffe6d3; --nl-state-abnormal-mild-border: #ff6a13; --nl-state-abnormal-mild-fg: #a63c00;
   --nl-state-abnormal-bg: #ffe6d3; --nl-state-abnormal-border: #ff6a13; --nl-state-abnormal-fg: #a63c00;
   --nl-state-unconfirmed-bg: #ece8ff; --nl-state-unconfirmed-border: #6b4eff; --nl-state-unconfirmed-fg: #3a24b8;
+  --nl-tag-abn-bg: #ffe6d3; --nl-tag-abn-fg: #a63c00; --nl-tag-ok-bg: #cbd6ff; --nl-tag-ok-fg: #1237c8; --nl-tag-unc-bg: #e2dcff; --nl-tag-unc-fg: #3a24b8; --nl-tag-bg: #d5dce6; --nl-tag-fg: #0e1620;
   --nl-info-bg: #e2e9ff; --nl-info-fg: #1237c8; --nl-success-bg: #e2e9ff; --nl-success-fg: #1237c8;
   --nl-warning-bg: #ffe6d3; --nl-warning-fg: #a63c00; --nl-danger-bg: #ffe6d3; --nl-danger-fg: #a63c00;
   --nl-viewer-bg-top: #ffffff; --nl-viewer-bg-bottom: #e9eef6;
@@ -31,6 +32,7 @@
     --nl-state-abnormal-mild-bg: #3b2412; --nl-state-abnormal-mild-border: #ff8a3d; --nl-state-abnormal-mild-fg: #ffc39a;
     --nl-state-abnormal-bg: #3b2412; --nl-state-abnormal-border: #ff8a3d; --nl-state-abnormal-fg: #ffc39a;
     --nl-state-unconfirmed-bg: #261d4d; --nl-state-unconfirmed-border: #9a85ff; --nl-state-unconfirmed-fg: #cfc4ff;
+    --nl-tag-abn-bg: #4a2c14; --nl-tag-abn-fg: #ffc39a; --nl-tag-ok-bg: #203667; --nl-tag-ok-fg: #b7c8ff; --nl-tag-unc-bg: #352a68; --nl-tag-unc-fg: #cfc4ff; --nl-tag-bg: #2c384a; --nl-tag-fg: #eaf0f7;
     --nl-info-bg: #16254a; --nl-info-fg: #b7c8ff; --nl-success-bg: #16254a; --nl-success-fg: #b7c8ff;
     --nl-warning-bg: #3b2412; --nl-warning-fg: #ffc39a; --nl-danger-bg: #3b2412; --nl-danger-fg: #ffc39a;
     --nl-viewer-bg-top: #141b25; --nl-viewer-bg-bottom: #0b1017; --nl-shadow-3: 0 8px 24px rgba(0,0,0,.6); }
@@ -45,6 +47,7 @@
   --nl-state-abnormal-mild-bg: #3b2412; --nl-state-abnormal-mild-border: #ff8a3d; --nl-state-abnormal-mild-fg: #ffc39a;
   --nl-state-abnormal-bg: #3b2412; --nl-state-abnormal-border: #ff8a3d; --nl-state-abnormal-fg: #ffc39a;
   --nl-state-unconfirmed-bg: #261d4d; --nl-state-unconfirmed-border: #9a85ff; --nl-state-unconfirmed-fg: #cfc4ff;
+  --nl-tag-abn-bg: #4a2c14; --nl-tag-abn-fg: #ffc39a; --nl-tag-ok-bg: #203667; --nl-tag-ok-fg: #b7c8ff; --nl-tag-unc-bg: #352a68; --nl-tag-unc-fg: #cfc4ff; --nl-tag-bg: #2c384a; --nl-tag-fg: #eaf0f7;
   --nl-info-bg: #16254a; --nl-info-fg: #b7c8ff; --nl-success-bg: #16254a; --nl-success-fg: #b7c8ff;
   --nl-warning-bg: #3b2412; --nl-warning-fg: #ffc39a; --nl-danger-bg: #3b2412; --nl-danger-fg: #ffc39a;
   --nl-viewer-bg-top: #141b25; --nl-viewer-bg-bottom: #0b1017; --nl-shadow-3: 0 8px 24px rgba(0,0,0,.6);
@@ -84,11 +87,12 @@ html, body { font-family: var(--nl-font-sans); }
 .nl-icon-btn:hover, .nl-seg-btn:hover { background: var(--nl-surface-3); }
 
 /* ---- estados: azul normal · naranja alterado ---- */
-.nl-row { border: 0; background: var(--nl-surface); border-left: 4px solid transparent; }
-.nl-row-normal { background: var(--nl-surface); border-left-color: var(--nl-primary); }
-.nl-row-neutral { background: var(--nl-surface); border-left-color: var(--nl-surface-3); }
-.nl-row-mild, .nl-row-severe { border: 0; border-left: 4px solid var(--nl-accent); background: var(--nl-orange-tint); }
-.nl-row-unconfirmed { border: 0; border-left: 4px dashed var(--nl-state-unconfirmed-border); background: var(--nl-state-unconfirmed-bg); }
+/* What stands out is the name, not the box: a soft label on the title, no side bar and no tinted row (if everything is tinted, nothing is). */
+.nl-row, .nl-row-normal, .nl-row-neutral, .nl-row-mild, .nl-row-severe, .nl-row-unconfirmed { border: 0; background: var(--nl-surface); }
+.nl-tag, :is(.nl-row-mild, .nl-row-severe, .nl-row-unconfirmed) > :is(.nl-row-head, .nl-rrow-head) > :is(.nl-row-label, .nl-rrow-label) { display: inline-block; padding: 2px 8px; background: var(--nl-tag-bg); color: var(--nl-tag-fg); }
+:is(.nl-row-mild, .nl-row-severe) > .nl-row-head > .nl-row-label { background: var(--nl-tag-abn-bg); color: var(--nl-tag-abn-fg); }
+.nl-row-unconfirmed > :is(.nl-row-head, .nl-rrow-head) > :is(.nl-row-label, .nl-rrow-label) { background: var(--nl-tag-unc-bg); color: var(--nl-tag-unc-fg); }
+.nl-mod:not(.is-on) { background: var(--nl-surface-2); }
 .nl-fill-normal { background: var(--nl-primary); border-color: transparent; color: var(--nl-primary-contrast); }
 .nl-fill-mild, .nl-fill-severe { background: var(--nl-accent); border-color: transparent; color: var(--nl-accent-contrast); }
 .nl-fill-normal:hover { background: var(--nl-primary); } .nl-fill-mild:hover, .nl-fill-severe:hover { background: var(--nl-accent); }
@@ -140,8 +144,8 @@ html, body { font-family: var(--nl-font-sans); }
 .nl-result-loc { font-size: 1.1rem; font-weight: 600; }
 .nl-result-lead { margin: 2px 0; } .nl-result-loc:empty { display: none; }
 .nl-affected { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px 24px; }
-.nl-affected ul { list-style: none; margin: 4px 0 0; padding: 0; } .nl-affected li { padding: 5px 0 5px 12px; border-left: 3px solid var(--nl-accent); margin-bottom: 3px; line-height: 1.35; } .nl-affected small { color: var(--nl-text-muted); font-size: .875rem; }
-.nl-affected [data-affected="spared"] li { border-left-color: var(--nl-primary); }
+.nl-affected ul { list-style: none; margin: 4px 0 0; padding: 0; } .nl-affected li { padding: 5px 0; margin-bottom: 3px; line-height: 1.35; } .nl-affected small { color: var(--nl-text-muted); font-size: .875rem; }
+.nl-affected h3 { display: table; padding: 3px 8px; background: var(--nl-tag-abn-bg); color: var(--nl-tag-abn-fg); } .nl-affected [data-affected="spared"] h3 { background: var(--nl-tag-ok-bg); color: var(--nl-tag-ok-fg); }
 .nl-evsent { font-size: 1.15rem; line-height: 1.5; }
 .nl-let { display: inline-grid; place-items: center; width: 22px; height: 22px; margin: 0 2px 0 4px; background: var(--nl-blue-tint); color: var(--nl-primary); font: 700 .8rem var(--nl-font-sans); font-style: normal; vertical-align: 2px; }
 .nl-lbl { font: 700 .75rem var(--nl-font-display); letter-spacing: .16em; text-transform: uppercase; margin: 0 0 6px; }
@@ -227,10 +231,12 @@ html, body { font-family: var(--nl-font-sans); }
 .nl-fail-extra b { background: var(--nl-orange-tint); color: var(--nl-state-abnormal-fg); }
 .nl-whynot-fail { color: var(--nl-text); }
 .nl-node-key { display: inline-block; width: 14px; height: 10px; }
-.nl-key-abn { background: var(--nl-orange-tint); box-shadow: inset 3px 0 0 var(--nl-accent); } .nl-key-sign { background: var(--nl-blue-tint); box-shadow: inset 3px 0 0 var(--nl-primary); }
+.nl-key-abn { background: var(--nl-tag-abn-bg); } .nl-key-sign { background: var(--nl-tag-ok-bg); }
 .nl-gnode { border: 0; clip-path: var(--nl-cut); }
-.nl-gnode-abn { background: var(--nl-orange-tint); box-shadow: inset 4px 0 0 var(--nl-accent); }
-.nl-gnode-sign { background: var(--nl-blue-tint); box-shadow: inset 4px 0 0 var(--nl-primary); }
+.nl-gnode-abn, .nl-gnode-sign { background: var(--nl-surface-2); }
+/* the colour of a column is on its title */
+.nl-graph-col-title { display: table; padding: 3px 8px; background: var(--nl-tag-bg); color: var(--nl-tag-fg); }
+.nl-graph-col[data-col="0"] .nl-graph-col-title { background: var(--nl-tag-abn-bg); color: var(--nl-tag-abn-fg); } .nl-graph-col[data-col="1"] .nl-graph-col-title { background: var(--nl-tag-ok-bg); color: var(--nl-tag-ok-fg); }
 .nl-gnode-hyp-main { box-shadow: inset 0 0 0 2px var(--nl-primary); }
 .nl-gnode-res { background: var(--nl-surface-2); box-shadow: inset 0 0 0 2px var(--nl-text); }
 

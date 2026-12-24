@@ -130,7 +130,7 @@ export function DecisionGraph({ out, exam }: { out: any; exam: any }) {
           {paths.map((p, i) => <path key={i} d={p.d} className={`nl-edge nl-edge-${p.kind}${p.on ? ' is-on' : ''}`} />)}
         </svg>
         {cols.map((title, c) => (
-          <div key={c} className="nl-graph-col">
+          <div key={c} className="nl-graph-col" data-col={c}>
             <h4 className="nl-graph-col-title">{title}</h4>
             {g.nodes.filter((n) => n.col === c).map((n) => (
               <button key={n.id} type="button" data-gid={n.id} aria-pressed={sel === n.id}
