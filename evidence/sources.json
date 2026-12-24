@@ -204,15 +204,6 @@
     "doi": "10.1016/j.jhsa.2018.08.008",
     "pmid": "30292717"
   },
-  "ditunno2004": {
-    "authors": "Ditunno JF, Little JW, Tessler A, Burns AS",
-    "title": "Spinal shock revisited: a four-phase model",
-    "year": 2004,
-    "publisher": "Spinal Cord 42:383-395",
-    "type": "review",
-    "doi": "10.1038/sj.sc.3101603",
-    "pmid": "15037862"
-  },
   "ditunno2004-15037862": {
     "authors": "Ditunno JF, Little JW, Tessler A, et al.",
     "title": "Spinal shock revisited: a four-phase model",
@@ -799,7 +790,7 @@
     "authors": "Nadeau SE, Crosson B",
     "title": "Subcortical aphasia",
     "year": 1997,
-    "publisher": "Brain Lang 58:355-402",
+    "publisher": "Brain Lang 58:355-402; discussion 418-23",
     "type": "review",
     "pmid": "9222518"
   },
@@ -844,7 +835,7 @@
     "pmid": "42843217"
   },
   "neuroscience2024": {
-    "authors": "Augustine GJ, Groh JM, Huettel SA, LaMantia AS, White LE (eds.)",
+    "authors": "Purves D, Augustine GJ, Groh JM, Huettel SA, LaMantia AS, White LE (eds.)",
     "title": "Neuroscience",
     "edition": "7.ª ed.",
     "year": 2024,
@@ -1162,12 +1153,14 @@
     "pmid": "17334322"
   },
   "spasticity2019": {
-    "authors": null,
-    "title": "Onset, time course and prediction of spasticity after stroke or traumatic brain injury (revisión de alcance)",
+    "authors": "Sunnerhagen KS, Opheim A, Alt Murphy M",
+    "title": "Onset, time course and prediction of spasticity after stroke or traumatic brain injury",
     "year": 2019,
+    "publisher": "Ann Phys Rehabil Med 62:431-434",
     "type": "review",
-    "url": "https://www.em-consulte.com/article/1337272/onset-time-course-and-prediction-of-spasticity-aft",
-    "note": "Solo se ha leído el resumen. Autores en la página enlazada."
+    "doi": "10.1016/j.rehab.2018.04.004",
+    "pmid": "29753889",
+    "note": "Leído solo el resumen."
   },
   "statpearls-NBK441878": {
     "authors": "Burton MR, De Jesus O, Mesfin FB",
@@ -1206,12 +1199,13 @@
     "pmid": "29939668"
   },
   "statpearls-NBK518994": {
-    "authors": null,
+    "authors": "Ourieff J, Scheckel B, Agarwal A",
     "title": "Anatomy, Back, Trapezius",
     "publisher": "StatPearls Publishing (NCBI Bookshelf)",
     "type": "review",
     "url": "https://www.ncbi.nlm.nih.gov/books/NBK518994/",
-    "note": "Autores y fecha en la página enlazada."
+    "note": "Capítulo que se actualiza: fecha en la página enlazada.",
+    "pmid": "30085536"
   },
   "statpearls-NBK532254": {
     "authors": "Bhatti KS, Maheshwary A, Sun CE",
@@ -1232,20 +1226,22 @@
     "pmid": "30422576"
   },
   "statpearls-NBK537289": {
-    "authors": null,
+    "authors": "Casale J, Geiger Z",
     "title": "Anatomy, Head and Neck, Posterior Neck Triangle",
     "publisher": "StatPearls Publishing (NCBI Bookshelf)",
     "type": "review",
     "url": "https://www.ncbi.nlm.nih.gov/books/NBK537289/",
-    "note": "Autores y fecha en la página enlazada."
+    "note": "Capítulo que se actualiza: fecha en la página enlazada.",
+    "pmid": "30725974"
   },
   "statpearls-NBK537305": {
-    "authors": null,
+    "authors": "Emos MC, Agarwal S",
     "title": "Neuroanatomy, Upper Motor Neuron Lesion",
     "publisher": "StatPearls Publishing (NCBI Bookshelf)",
     "type": "review",
     "url": "https://www.ncbi.nlm.nih.gov/books/NBK537305/",
-    "note": "Autores y fecha en la página enlazada."
+    "note": "Capítulo que se actualiza: fecha en la página enlazada.",
+    "pmid": "30725990"
   },
   "statpearls-NBK541005": {
     "authors": "Park SB, Weishuhn LJ, Taqi M",
@@ -1257,12 +1253,13 @@
     "pmid": "31082049"
   },
   "statpearls-NBK545227": {
-    "authors": null,
+    "authors": "Nene Y, Jilani TN",
     "title": "Neuroanatomy, Conus Medullaris",
     "publisher": "StatPearls Publishing (NCBI Bookshelf)",
     "type": "review",
     "url": "https://www.ncbi.nlm.nih.gov/books/NBK545227/",
-    "note": "Autores y fecha en la página enlazada."
+    "note": "Capítulo que se actualiza: fecha en la página enlazada.",
+    "pmid": "31424811"
   },
   "statpearls-NBK545299": {
     "authors": "Das JM, Dua A, Nadi M",
@@ -1328,12 +1325,13 @@
     "pmid": "32965961"
   },
   "statpearls-NBK562302": {
-    "authors": null,
+    "authors": "Patel P, Pobre T",
     "title": "Electrodiagnostic Evaluation of Neuromuscular Junction Disorder",
     "publisher": "StatPearls Publishing (NCBI Bookshelf)",
     "type": "review",
     "url": "https://www.ncbi.nlm.nih.gov/books/NBK562302/",
-    "note": "Autores y fecha en la página enlazada."
+    "note": "Capítulo que se actualiza: fecha en la página enlazada.",
+    "pmid": "32965973"
   },
   "statpearls-NBK592453": {
     "authors": "Jayaraman DK, Singh J",

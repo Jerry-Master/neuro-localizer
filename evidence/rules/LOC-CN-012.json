@@ -1,11 +1,11 @@
 {
   "id": "LOC-CN-012",
-  "claim": "Afectación conjunta de IX, X y XI de un lado → agujero yugular del mismo lado.",
+  "claim": "Afectación conjunta de IX, X y XI de un lado → agujero yugular del mismo lado; con el XII, extensión al canal del hipogloso o espacio retroparotídeo (Collet-Sicard).",
   "sources": [
     {
       "src": "blumenfeld2021",
-      "page": "500",
-      "section": "Cap. 12, agujeros de salida de los pares",
+      "page": "501-502",
+      "section": "Figura 12.3 y Tabla 12.2, agujeros de salida de los pares",
       "stance": "supports",
       "says": "Los pares IX, X y XI salen del cráneo por el agujero yugular; el XII tiene su propio conducto."
     },
@@ -14,6 +14,12 @@
       "section": "Cap. 12, «Jugular Foramen Syndrome (Vernet Syndrome)»",
       "stance": "supports",
       "says": "Las lesiones del agujero yugular dañan IX, X y XI (síndrome de Vernet)."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 13, Tabla 13-1",
+      "stance": "supports",
+      "says": "Si a IX, X y XI se suma el XII, es el síndrome de Collet-Sicard, casi siempre por una lesión retroparotídea."
     }
   ],
   "verdict": "supported"

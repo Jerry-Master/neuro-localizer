@@ -43,3 +43,24 @@ test("no literal quotes: no «quote» field and no long quoted English text", ()
     for (const m of [doc.claim, doc.notes ?? "", ...doc.sources.map((s) => s.says)].join("\n").matchAll(/[«“"]([^»”"]{40,})[»”"]/g)) assert.ok(!/\b(the|of|with)\b.*\b(the|of|with|is|are)\b/i.test(m[1]), `${file}: ${m[1]}`);
   }
 });
+test("tables: the claim says exactly what the code uses", () => {
+  const claim = new Map(loadEvidence("tables").map((e) => [e.id, e.claim]));
+  for (const m of MUSCLES) assert.equal(claim.get(`TAB-MUS-${m.id}`), `${m.id}: raíces ${m.roots.join(", ")} (principal ${m.main}), nervio ${m.nerve}.`);
+  for (const [k, v] of Object.entries(DTR)) assert.equal(claim.get(`TAB-DTR-${k}`), `Reflejo ${k}: ${JSON.stringify(v)}`);
+});
+test("a contradicting source always says what was done about it, and no work is listed twice", () => {
+  for (const k of KINDS) for (const e of loadEvidence(k)) for (const s of e.sources) if (s.stance === "contradicts") assert.ok((s as any).resolution, `${e.id}: ${s.src}`);
+  const ids = Object.values(SOURCES).map((s: any) => s.pmid).filter(Boolean);
+  assert.deepEqual(ids.filter((x, i) => ids.indexOf(x) !== i), []);
+});
+test("rules only name muscles that exist", () => {
+  const known = new Set(MUSCLES.map((m) => m.id)), bad = new Set<string>();
+  const walk = (x: any, id: string): void => {
+    if (typeof x === "string") { const g = /^\/motor\/groups\/([a-z_]+)\//.exec(x)?.[1]; if (g && !known.has(g)) bad.add(`${id}: ${g}`); return; }
+    if (!x || typeof x !== "object") return;
+    if (Array.isArray(x.groups)) for (const g of x.groups) if (typeof g === "string" && !known.has(g)) bad.add(`${id}: ${g}`);
+    for (const v of Object.values(x)) walk(v, id);
+  };
+  for (const r of [...LOCALIZE, ...DERIVE]) walk(r, r.id);
+  assert.deepEqual([...bad], []);
+});

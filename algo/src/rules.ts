@@ -276,7 +276,7 @@ export const LOCALIZE: LocRule[] = [
     when: { any: [
       { all: [BS031_SENS, BS031_2OF] },
       { all: [sign("SIGN.HORNER"), { any: [BS031_SENS, { atLeast: 1, of: BS031_COMP }] }] }] },
-    text: { es: "Hipoestesia termoalgésica de la cara {S_f} y del hemicuerpo {O}, con Horner, IX–X, ataxia y/o nistagmo/lateropulsión {S_lado}: compatible con síndrome bulbar lateral {s} (Wallenberg). Suele ir sin paresia; una debilidad del mismo lado indica extensión hacia la médula (variante de Opalski).", en: "{S} face + {O} body (pain/temperature) with {S} Horner, CN IX–X, ataxia and/or nystagmus/lateropulsion, without weakness: {s} lateral medulla (Wallenberg)." },
+    text: { es: "Hipoestesia termoalgésica de la cara {S_f} y del hemicuerpo {O}, con Horner, IX–X, ataxia y/o nistagmo/lateropulsión {S_lado}: compatible con síndrome bulbar lateral {s} (Wallenberg). Suele ir sin paresia; una debilidad del mismo lado indica extensión hacia la médula (variante de Opalski).", en: "{S} face + {O} body (pain/temperature) with {S} Horner, CN IX–X, ataxia and/or nystagmus/lateropulsion: consistent with a {s} lateral medullary syndrome (Wallenberg). Weakness is usually absent; same-side weakness indicates extension toward the cord (Opalski variant)." },
     hyp: { level: "brainstem", sublevel: "medulla", lesionSide: "ipsi", prior: 0, cap: 0.6, approximate: true, lesion_pattern: "focal",
       structure: { atlas_id: "bs.medulla.{s}.lateral_group", es: "Bulbo lateral {s}", en: "{s} lateral medulla" },
       syndrome: { code: "SYN.LATERAL_MEDULLARY", es: "Síndrome bulbar lateral (Wallenberg)", en: "Lateral medullary syndrome (Wallenberg)" },

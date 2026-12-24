@@ -312,7 +312,7 @@ const sensShape = (ctx: Ctx, a: any): Res => {
   };
   if (a.shape === "both_hands" || a.shape === "perioral") {
     const L = of("L"), R = of("R");
-    if (a.shape === "perioral") return L.perioral.length && R.perioral.length && ![L, R].some((x) => x.arm.length || x.z.leg.abn.length || x.z.trunk.abn.length) ? yes([...L.perioral, ...R.perioral]) : NO;
+    if (a.shape === "perioral") return L.perioral.length && R.perioral.length && ![L, R].some((x) => x.arm.length || x.z.leg.abn.length || x.z.trunk.abn.length || x.z.sacral.abn.length) ? yes([...L.perioral, ...R.perioral]) : NO;
     if (!L.hand.length || !R.hand.length || [L, R].some((x) => x.face.length || x.z.leg.abn.length || x.z.trunk.abn.length)) return NO;
     // a central sign is needed: position, vibration or object recognition lost in both hands (touch or pinprick alone = nerves first)
     const obj = ["L", "R"].map((s) => `/sensory/cortical/stereognosis/${s}`).filter((p) => get(ctx.exam, p) === "impaired");
@@ -325,7 +325,7 @@ const sensShape = (ctx: Ctx, a: any): Res => {
   const cheiro = x.face.length && x.hand.length && !x.z.arm.abn.length && !leg && !body;
   const ok: Record<string, unknown> = {
     cheiro_oral: cheiro && (x.perioral.length || x.z.arm.nor.length),
-    face_arm: x.face.length && up.length && !leg && !(cheiro && (x.perioral.length || x.z.arm.nor.length)),
+    face_arm: x.face.length && up.length && !leg && !x.z.sacral.abn.length && !(cheiro && (x.perioral.length || x.z.arm.nor.length)),
     leg: leg && !up.length && !x.face.length && !body,
     hand: x.z.hand.abn.length && !x.face.length && !x.z.arm.abn.length && !leg && !body };
   return ok[a.shape] ? yes(x.all) : NO;

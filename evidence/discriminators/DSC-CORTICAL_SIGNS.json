@@ -1,6 +1,6 @@
 {
   "id": "DSC-CORTICAL_SIGNS",
-  "claim": "Dato que distingue hipótesis: signos corticales (desviación de la mirada, campo visual, negligencia).",
+  "claim": "Dato que distingue hipótesis: signos corticales (desviación de la mirada, negligencia). El defecto de campo ya no cuenta.",
   "sources": [
     {
       "src": "blumenfeld2021",

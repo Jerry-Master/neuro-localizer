@@ -98,15 +98,15 @@ export const SYNDROME_RULES: LocRule[] = [
       camera: { focus: "ctx.{s}.lobe_occipital", view: "medial_{s}" }, layers: ["cortex", "vessels"] },
     [{ when: { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_superior_quadrantanopia"] }, set: {
       level: "visual_pathway", sublevel: "retrochiasmal",
-      structure: { atlas_id: "wm.{s}.optic_radiation_meyer", es: "Corteza occipital {s_f} (banco inferior de la calcarina) o asa de Meyer (radiación óptica temporal)", en: "{s} occipital cortex (lower calcarine bank) or Meyer's loop (temporal optic radiation)" },
+      structure: { atlas_id: "ctx.{s}.pericalcarine", es: "Corteza occipital {s_f} (banco inferior de la calcarina) o asa de Meyer (radiación óptica temporal)", en: "{s} occipital cortex (lower calcarine bank) or Meyer's loop (temporal optic radiation)" },
       syndrome: { code: "SYN.SUPERIOR_QUADRANTANOPIA", es: "Cuadrantanopsia homónima superior", en: "Superior homonymous quadrantanopia" },
-      highlight: [{ atlas_id: "wm.{s}.optic_radiation_meyer", role: "lesion" }, { atlas_id: "ctx.{s}.pericalcarine.inferior_bank", role: "lesion" }],
+      highlight: [{ atlas_id: "ctx.{s}.pericalcarine.inferior_bank", role: "lesion" }, { atlas_id: "wm.{s}.optic_radiation_meyer", role: "lesion" }],
       camera: { focus: "wm.{s}.optic_radiation_meyer", view: "lateral_{s}" } } },
     { when: { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_inferior_quadrantanopia"] }, set: {
       level: "visual_pathway", sublevel: "retrochiasmal",
-      structure: { atlas_id: "wm.{s}.optic_radiation_parietal", es: "Corteza occipital {s_f} (banco superior de la calcarina) o radiación óptica parietal", en: "{s} occipital cortex (upper calcarine bank) or parietal optic radiation" },
+      structure: { atlas_id: "ctx.{s}.pericalcarine", es: "Corteza occipital {s_f} (banco superior de la calcarina) o radiación óptica parietal", en: "{s} occipital cortex (upper calcarine bank) or parietal optic radiation" },
       syndrome: { code: "SYN.INFERIOR_QUADRANTANOPIA", es: "Cuadrantanopsia homónima inferior", en: "Inferior homonymous quadrantanopia" },
-      highlight: [{ atlas_id: "wm.{s}.optic_radiation_parietal", role: "lesion" }, { atlas_id: "ctx.{s}.pericalcarine.superior_bank", role: "lesion" }],
+      highlight: [{ atlas_id: "ctx.{s}.pericalcarine.superior_bank", role: "lesion" }, { atlas_id: "wm.{s}.optic_radiation_parietal", role: "lesion" }],
       camera: { focus: "wm.{s}.optic_radiation_parietal", view: "lateral_{s}" } } }]),
 
   // ---- prechiasmal and chiasmal visual loss (Blumenfeld 3e KCC 11.2; evidence/rules/LOC-VIS-001.json, LOC-VIS-002.json)
@@ -488,9 +488,11 @@ export const SYNDROME_RULES: LocRule[] = [
       structure: { atlas_id: "", es: "Músculo (de forma difusa, de predominio proximal)", en: "Muscle (diffuse, proximal predominance)" },
       syndrome: { code: "SYN.MYOPATHY", es: "Síndrome miopático", en: "Myopathic syndrome" }, territory: null,
       explains: ["/motor/groups/**", "/motor/atrophy/**", "/motor/scapular_winging/*", "/reflexes/deep_tendon/**", "/gait/**", "/motor/tone/**", "/cranial_nerves/XI/**"],
-      contradicts: [{ when: abn("/sensory/**"), kind: "incompatible" }],
+      contradicts: [{ when: abn("/sensory/**"), kind: "incompatible" }, // 0.21.0: muscle disease never makes reflexes brisk
+        ...(["L", "R"] as const).map((side) => ({ when: fn("dtrIs", { side, reflexes: ["biceps", "brachioradialis", "triceps", "patellar", "achilles"], is: "brisk" }), kind: "incompatible" as const }))],
       discriminators: [{ id: "DSC-FATIGABLE", weight: -2 }, { id: "DSC-REFLEXES_ABSENT", weight: -2 }],
-      highlight: [], camera: { focus: "", view: "auto" }, layers: [] }),
+      highlight: [], camera: { focus: "", view: "auto" }, layers: [] },
+    [{ when: { any: (["L", "R"] as const).map((side) => fn("dtrIs", { side, reflexes: ["biceps", "brachioradialis", "triceps", "patellar", "achilles"], is: "brisk" })) }, set: { cap: 0.4, approximate: true } }]),
 
   PN("LOC-PN-050"),
 ];

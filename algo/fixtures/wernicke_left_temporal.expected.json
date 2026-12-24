@@ -99,7 +99,7 @@
       "sublevel": "retrochiasmal",
       "side": "L",
       "structure": {
-        "atlas_id": "wm.l.optic_radiation_meyer",
+        "atlas_id": "ctx.l.pericalcarine",
         "label": "Corteza occipital izquierda (banco inferior de la calcarina) o asa de Meyer (radiación óptica temporal)",
         "short_label": "Corteza occipital izquierda o asa de Meyer"
       },
@@ -311,7 +311,7 @@
         "label": "Corteza temporal perisilviana izquierda (área de Wernicke; hemisferio dominante)"
       },
       {
-        "atlas_id": "wm.l.optic_radiation_meyer",
+        "atlas_id": "ctx.l.pericalcarine.inferior_bank",
         "role": "candidate",
         "lesion_type": "unspecified",
         "confidence": 0,
@@ -319,7 +319,7 @@
         "label": "Corteza occipital izquierda (banco inferior de la calcarina) o asa de Meyer (radiación óptica temporal)"
       },
       {
-        "atlas_id": "ctx.l.pericalcarine.inferior_bank",
+        "atlas_id": "wm.l.optic_radiation_meyer",
         "role": "candidate",
         "lesion_type": "unspecified",
         "confidence": 0,

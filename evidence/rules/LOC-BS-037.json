@@ -5,8 +5,8 @@
     {
       "src": "kim2009-19628797",
       "section": "Resumen",
-      "stance": "supports",
-      "says": "En la serie de infartos bulbares mediales la hemiparesia y la alteración sensitiva lemniscal son lo habitual; la parálisis de la lengua falta a menudo."
+      "stance": "partial",
+      "says": "En 86 infartos bulbares mediales hubo alteración motora en el 91 % y sensitiva en el 73 %. El resumen no dice nada de la lengua."
     },
     {
       "src": "kumral2002-11954873",
@@ -16,5 +16,5 @@
     }
   ],
   "verdict": "partial",
-  "notes": "Tope 0,6 y aproximado: el patrón no separa bulbo de médula cervical alta."
+  "notes": "Tope 0,6 y aproximado: el patrón no separa bulbo de médula cervical alta. Que la lengua pueda ser normal se apoya solo en la segunda fuente. 0.21.0: la pérdida posicional debe ser del lado débil."
 }

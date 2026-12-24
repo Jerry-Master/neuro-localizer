@@ -2,7 +2,7 @@
 """No text from the reference books may enter the repo (X-B-01).
 
 Reads plain-text copies of the books from the folder in NEUROLOC_BOOKS (never in the repo; pages do not matter) and looks in
-evidence/ and docs/ (not the bibliography) for any run of 9 words that also appears in a book. Prints the places, exits 1 if any.
+evidence/, docs/ (not the bibliography), RULES.md and the source code (REVIEW-FOR-AI.md is generated from evidence/, bibliography included) for any run of 9 words that also appears in a book. Prints the places, exits 1 if any.
 
     NEUROLOC_BOOKS=~/libros-txt python3 algo/scripts/book-overlap.py
 """
@@ -32,8 +32,13 @@ def texts():
             yield f, s.get("resolution", "")
     for f in sorted(glob.glob(os.path.join(root, "docs", "**", "*.md"), recursive=True)):
         if f.endswith(os.path.join("docs", "evidence", "index.md")): continue  # generated: titles of the works cited
-        for line in open(f):
-            yield f, line
+        # paragraphs, not lines: a copied sentence may be wrapped
+        for par in re.split(r"\n\s*\n", open(f).read()):
+            yield f, par
+    for pat in ("algo/RULES.md", "algo/src/**/*.ts", "ui/src/**/*.ts", "ui/src/**/*.tsx"):
+        for f in sorted(glob.glob(os.path.join(root, pat), recursive=True)):
+            for line in open(f):
+                yield f, line
 
 bad = 0
 for f, t in texts():

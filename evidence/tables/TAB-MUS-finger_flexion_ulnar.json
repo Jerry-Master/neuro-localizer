@@ -1,6 +1,6 @@
 {
   "id": "TAB-MUS-finger_flexion_ulnar",
-  "claim": "finger_flexion_ulnar: raíces C8 (principal C8), nervio ulnar.",
+  "claim": "finger_flexion_ulnar: raíces C7, C8 (principal C8), nervio ulnar.",
   "sources": [
     {
       "src": "blumenfeld2021",

@@ -116,13 +116,14 @@ export const combine = (seen: Seen[]): { exam: any; carried: { index: number; po
   }
   // ALG-F-21: a reflex that was absent or reduced and is normal today. With an upper motor neuron sign in any exam it is on its way from shock to
   // hyperreflexia: it says nothing (dropped). Without one, the nerve or root is recovering: the earlier reduced reflex still counts.
-  const umn = seen.some((s) => [...s.abnormal].some((p) => /^\/reflexes\/(plantar|clonus|pyramidal_signs)\//.test(p) || (p.startsWith("/reflexes/deep_tendon/") && dtrRank(s.norm.facts.get(p)?.value) > 2)
-    || (p.startsWith("/motor/tone/") && s.norm.facts.get(p)?.value === "spastic")));
+  // Same body side only: a left Babinski says nothing about a right root.
+  const umnOn = (side: string) => seen.some((s) => [...s.abnormal].some((p) => p.split("/").includes(side) && (/^\/reflexes\/(plantar|clonus|pyramidal_signs)\//.test(p)
+    || (p.startsWith("/reflexes/deep_tendon/") && dtrRank(s.norm.facts.get(p)?.value) > 2) || (p.startsWith("/motor/tone/") && s.norm.facts.get(p)?.value === "spastic"))));
   for (const p of pointers) {
     if (!p.startsWith("/reflexes/deep_tendon/") || dtrRank(last.norm.facts.get(p)?.value) !== 2) continue;
     const low = seen.map((s, index) => ({ index, v: s.norm.facts.get(p)?.value })).filter((x) => { const r = dtrRank(x.v); return r >= 0 && r <= 1; }).at(-1);
     if (!low) continue;
-    if (umn) dropPtr(exam, p);
+    if (umnOn(p.split("/").at(-1)!)) dropPtr(exam, p);
     else { setPtr(exam, p, structuredClone(low.v)); carried.push({ index: low.index, pointer: p }); }
   }
   return { exam, carried };

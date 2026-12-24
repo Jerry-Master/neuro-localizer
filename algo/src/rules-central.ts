@@ -16,6 +16,11 @@ const CORTICAL_SENS = ["/sensory/cortical/*/{S}", "/sensory/extinction/{S}"];
 const LOWER_FACE: Cond = { all: [{ val: "/cranial_nerves/VII/lower_face/{S}", in: ["weak"] }, { not: { val: "/cranial_nerves/VII/forehead/{S}", in: ["weak"] } }, { not: { val: "/cranial_nerves/VII/eye_closure/{S}", in: ["weak"] } }] };
 const XI_WEAK = ["0", "1", "2", "2+", "3-", "3", "3+", "4-", "4", "4+", "5-"];
 const PALSY = (n: 3 | 4 | 6): Cond => ({ val: `/cranial_nerves/eom/cn${n}_palsy/{S}`, in: ["partial", "complete", "present"] });
+/** Vibration or position impaired on the side opposite the weakness: a crossed picture, not the medial medulla. */
+const DC_OTHER: Cond = abn(...["vibration", "proprioception"].flatMap((m) => [`/sensory/regions/${m}/*/{O}`, `/sensory/areas/${m}/*/{O}`]));
+const ORBIT = ["/cranial_nerves/eom/cn3_palsy/{S}", "/cranial_nerves/eom/cn4_palsy/{S}", "/cranial_nerves/eom/cn6_palsy/{S}", "/cranial_nerves/eom/diplopia", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/**", "/cranial_nerves/V/sensation/*/V1/{S}", "/cranial_nerves/V/corneal_reflex/{S}"];
+const II: Cond = abn("/cranial_nerves/II/acuity/{S}", "/cranial_nerves/II/rapd", "/cranial_nerves/II/fundus/{S}");
+const V2: Cond = abn("/cranial_nerves/V/sensation/*/V2/{S}");
 const V12: Cond = abn("/cranial_nerves/V/sensation/*/V1/{S}", "/cranial_nerves/V/sensation/*/V2/{S}", "/cranial_nerves/V/corneal_reflex/{S}");
 
 export const CENTRAL_RULES: LocRule[] = [
@@ -70,7 +75,7 @@ export const CENTRAL_RULES: LocRule[] = [
     { level: "spinal_cord", lesionSide: "bilateral", span: { from: "C3", to: "C5" }, prior: 0.3, cap: 0.6, approximate: true, lesion_pattern: "posterior_cord",
       structure: { atlas_id: "sc.{from}.m.cord", es: "Médula cervical (cordones posteriores, a menudo C3–C5)", en: "Cervical cord (posterior columns, often C3–C5)" },
       syndrome: { code: "SYN.NUMB_CLUMSY_HANDS", es: "Síndrome de las manos torpes y entumecidas", en: "Numb clumsy hands syndrome" }, territory: null,
-      explains: ["/sensory/**", "/coordination/**", "/reflexes/**", "/motor/groups/**", "/gait/**"], contradicts: [], discriminators: [{ id: "DSC-ROMBERG", weight: 0.5 }],
+      explains: ["/sensory/**", "/coordination/**", "/reflexes/**", "/motor/**", "/gait/**"], contradicts: [], discriminators: [{ id: "DSC-ROMBERG", weight: 0.5 }],
       highlight: (["l", "r"] as const).flatMap((x) => [{ atlas_id: `sc.{from}.${x}.fasciculus_cuneatus`, role: "lesion" as const }]),
       camera: { focus: "sc.{from}.m.cord", view: "posterior" }, layers: ["spinal_cord"],
       suggest: [{ pointer: "/reflexes/pyramidal_signs/hoffmann", es: "Hoffmann, reflejos de las piernas y plantares: apoyan la mielopatía.", en: "Hoffmann, leg reflexes and plantars: support myelopathy." }] }),
@@ -108,7 +113,7 @@ export const CENTRAL_RULES: LocRule[] = [
       camera: { focus: "bs.pons.m.gross", view: "anterior" }, layers: ["brainstem"] }),
 
   L("LOC-BS-037", "side", { all: [sign("SIGN.UMN_PATTERN"), weak("S", "arm"), weak("S", "leg"), { val: "/cranial_nerves/VII/lower_face/{S}", in: ["normal"] }, sign("SIGN.DISSOCIATED_POSTERIOR_COLUMN", "any"),
-      ...NO(weak("O"), APHASIA, NEGLECT, { val: "/cranial_nerves/XII/deviation", in: ["L", "R"] }, fn("level"))] },
+      ...NO(DC_OTHER, weak("O"), APHASIA, NEGLECT, { val: "/cranial_nerves/XII/deviation", in: ["L", "R"] }, fn("level"))] },
     "Hemiparesia {S_f} que respeta la cara, con vibración o posición alteradas y dolor y temperatura conservados: bulbo medial {s} (pirámide y lemnisco medial), aunque la lengua sea normal. La médula cervical alta {S_f} es la alternativa.",
     "{S} hemiparesis sparing the face with impaired vibration or position and preserved pain and temperature: {s} medial medulla (pyramid and medial lemniscus), even with a normal tongue. The {S} upper cervical cord is the alternative.",
     { level: "brainstem", sublevel: "medulla", lesionSide: "contra", prior: 0.3, cap: 0.6, approximate: true, lesion_pattern: "focal",
@@ -125,15 +130,16 @@ export const CENTRAL_RULES: LocRule[] = [
       structure: { atlas_id: "ctx.{s}.lingual", es: "Corteza occipital {s_f} y esplenio del cuerpo calloso", en: "{s} occipital cortex and splenium of the corpus callosum" },
       syndrome: { code: "SYN.ALEXIA_WITHOUT_AGRAPHIA", es: "Alexia sin agrafia", en: "Alexia without agraphia" },
       territory: { atlas_id: "terr.pca.{s}.occipital", es: "ACP {s_f}, ramas occipitales — territorio vascular compatible con el patrón (no implica etiología)", en: "{s} PCA occipital branches — vascular territory compatible with the pattern (does not imply etiology)" },
-      explains: ["/mental_status/language/reading", "/mental_status/language/naming", "/mental_status/language/aphasia_type", "/cranial_nerves/II/visual_fields", "/cranial_nerves/II/visual_extinction"], contradicts: [], discriminators: [{ id: "DSC-VF_MACULAR_SPARING", weight: 1 }],
+      explains: ["/mental_status/language/reading", "/mental_status/language/naming", "/mental_status/language/aphasia_type", "/cranial_nerves/II/visual_fields", "/cranial_nerves/II/visual_extinction"],
+      contradicts: (["L", "R"] as const).map((side) => ({ when: { all: [{ val: "/cranial_nerves/II/visual_fields/hemifield", in: [side] }, fn("dominantIs", { side })] }, kind: "incompatible" as const })), discriminators: [{ id: "DSC-VF_MACULAR_SPARING", weight: 1 }],
       highlight: [{ atlas_id: "ctx.{s}.lingual", role: "lesion" }, { atlas_id: "ctx.{s}.pericalcarine", role: "lesion" }, { atlas_id: "wm.m.corpus_callosum", role: "candidate" }, { atlas_id: "terr.pca.{s}.occipital", role: "territory" }],
       camera: { focus: "ctx.{s}.lingual", view: "medial_{s}" }, layers: ["cortex", "vessels"] }),
 
   // ---- bladder with a pontine sign (ALG-F-19) and epiconus (ALG-C-05)
-  L("LOC-BS-038", "side", { all: [abn("/sphincters/bladder"), { any: [{ val: "/cranial_nerves/eom/horizontal_gaze_palsy", in: ["{S}", "bilateral"] }, { val: "/cranial_nerves/eom/ino/{S}", in: ["present"] }, PALSY(6)] },
+  L("LOC-BS-038", "side", { all: [abn("/sphincters/bladder"), { any: [{ val: "/cranial_nerves/eom/horizontal_gaze_palsy", in: ["{S}", "bilateral"] }, { val: "/cranial_nerves/eom/ino/{S}", in: ["present"] }] },
       ...NO(weak("S", "leg"), weak("O", "leg"), fn("saddle"), fn("level"))] },
-    "Retención o incontinencia de orina junto a una alteración de la mirada horizontal o del VI par {S_lado}: tegmento de la protuberancia {s}, donde el centro pontino de la micción queda cerca del VI y del fascículo longitudinal medial. La causa urológica o farmacológica sigue siendo posible.",
-    "Urinary retention or incontinence with a {S} horizontal gaze or abducens disturbance: {s} pontine tegmentum, where the pontine micturition centre lies near the abducens nucleus and medial longitudinal fasciculus. A urological or drug cause remains possible.",
+    "Retención o incontinencia de orina junto a una alteración de la mirada horizontal {S_lado} (parálisis de la mirada u oftalmoplejía internuclear): tegmento de la protuberancia {s}, donde el centro pontino de la micción queda cerca del VI y del fascículo longitudinal medial. La causa urológica o farmacológica sigue siendo posible.",
+    "Urinary retention or incontinence with a {S} horizontal gaze disturbance (gaze palsy or internuclear ophthalmoplegia): {s} pontine tegmentum, where the pontine micturition centre lies near the abducens nucleus and medial longitudinal fasciculus. A urological or drug cause remains possible.",
     { level: "brainstem", sublevel: "pons", lesionSide: "ipsi", prior: 0, cap: 0.55, approximate: true, lesion_pattern: "focal",
       structure: { atlas_id: "bs.pons.{s}.reticular_formation", es: "Tegmento de la protuberancia {s} (centro pontino de la micción)", en: "{s} pontine tegmentum (pontine micturition centre)" },
       syndrome: null, territory: null, explains: ["/sphincters/bladder", "/cranial_nerves/eom/horizontal_gaze_palsy", "/cranial_nerves/eom/ino/{S}", "/cranial_nerves/eom/cn6_palsy/{S}", "/cranial_nerves/eom/diplopia"],
@@ -142,15 +148,21 @@ export const CENTRAL_RULES: LocRule[] = [
       camera: { focus: "bs.pons.m.gross", view: "posterior" }, layers: ["brainstem"],
       suggest: [{ pointer: "/sphincters/anal_tone", es: "Tono anal y sensibilidad en silla de montar: si están alterados, la vejiga viene de cono o cola de caballo.", en: "Anal tone and saddle sensation: if abnormal, the bladder problem comes from conus or cauda." }] }),
 
-  L("LOC-SC-013", "none", { all: [...(["L", "R"] as const).map((side) => fn("weakIn", { side, groups: ["ankle_dorsiflexion", "ankle_plantarflexion", "toe_extension", "knee_flexion"], definite: false })), UMN_ANY,
-      ...(["L", "R"] as const).map((side) => fn("dtrIs", { side, reflexes: ["patellar"], is: "normal" })), ...NO(...(["L", "R"] as const).map((side) => fn("weakIn", { side, groups: ["hip_flexion"], definite: false })), fn("saddle"), fn("level"))] },
-    "Debilidad distal de las dos piernas (L4–S2) con reflejos rotulianos normales y algún signo de primera motoneurona: epicono medular (L4–S2), justo encima del cono. Los esfínteres pueden estar conservados.",
-    "Distal weakness of both legs (L4–S2) with normal knee jerks and some upper motor neuron sign: epiconus (L4–S2), just above the conus. Sphincters may be spared.",
+  // 0.21.0: an epiconus lesion takes the L5–S1 segments themselves: brisk ankle jerks put the lesion higher (cord above) and lost ones fit it.
+  L("LOC-SC-013", "none", { all: [...(["L", "R"] as const).map((side) => fn("weakIn", { side, groups: ["ankle_dorsiflexion", "ankle_plantarflexion", "hallux_extension", "knee_flexion"], definite: false })),
+      { any: [UMN_ANY, { all: [...(["L", "R"] as const).map((side) => fn("dtrIs", { side, reflexes: ["achilles"], is: "reduced" })), { not: abn("/sensory/**") }] }] },
+      ...(["L", "R"] as const).map((side) => fn("dtrIs", { side, reflexes: ["patellar"], is: "normal" })),
+      ...NO(...(["L", "R"] as const).flatMap((side) => [fn("weakIn", { side, groups: ["hip_flexion"], definite: false }), fn("dtrIs", { side, reflexes: ["achilles"], is: "brisk" })]), fn("saddle"), fn("level"))] },
+    "Debilidad distal de las dos piernas (L4–S2) con reflejos rotulianos normales: epicono medular (L4–S2), justo encima del cono. Los reflejos aquíleos suelen estar disminuidos; si están vivos, la lesión es más alta. Un signo de primera motoneurona lo apoya frente a las raíces o los nervios. Los esfínteres pueden estar conservados.",
+    "Distal weakness of both legs (L4–S2) with normal knee jerks: epiconus (L4–S2), just above the conus. Ankle jerks are usually reduced; if brisk, the lesion is higher. An upper motor neuron sign supports it over the roots or nerves. Sphincters may be spared.",
     { level: "spinal_cord", sublevel: "conus", span: { from: "L4", to: "S2" }, lesionSide: "midline", prior: 0.2, cap: 0.6, approximate: true, lesion_pattern: "focal",
       structure: { atlas_id: "sc.{from}.m.cord", es: "Epicono medular (L4–S2)", en: "Epiconus (L4–S2)" }, syndrome: { code: "SYN.EPICONUS", es: "Síndrome del epicono", en: "Epiconus syndrome" }, territory: null,
       explains: ["/motor/**", "/reflexes/**", "/sensory/**", "/sphincters/*", "/gait/*"], contradicts: [], highlight: [{ atlas_id: "sc.{from}.m.cord", role: "lesion" }],
       camera: { focus: "sc.{from}.m.cord", view: "posterior" }, layers: ["spinal_cord"],
-      suggest: [{ pointer: "/sphincters/anal_tone", es: "Tono anal, silla de montar y residuo posmiccional: si se alteran, la lesión llega al cono.", en: "Anal tone, saddle sensation and post-void residual: if abnormal, the lesion reaches the conus." }] }),
+      suggest: [{ pointer: "/sphincters/anal_tone", es: "Tono anal, silla de montar y residuo posmiccional: si se alteran, la lesión llega al cono.", en: "Anal tone, saddle sensation and post-void residual: if abnormal, the lesion reaches the conus." },
+        { pointer: "/reflexes/plantar", es: "Reflejos plantares: un Babinski apoya la médula frente a raíces o nervios.", en: "Plantar responses: a Babinski supports the cord over roots or nerves." }] },
+    // no upper motor neuron sign: roots (cauda) and a motor neuropathy look the same
+    [{ when: { not: UMN_ANY }, set: { cap: 0.4, prior: -0.3, structure: { atlas_id: "sc.{from}.m.cord", es: "Epicono medular (L4–S2), raíces L5–S1 de los dos lados o nervios motores distales", en: "Epiconus (L4–S2), L5–S1 roots on both sides or distal motor nerves" } } }]),
 
   L("LOC-SC-014", "none", { all: [abn("/sphincters/bladder"), ...(["L", "R"] as const).flatMap((side) => [fn("weakIn", { side, limb: "leg", definite: false }), fn("dtrIs", { side, reflexes: ["patellar", "achilles"], is: "brisk" })]),
       ...NO(fn("saddle"), fn("level"), fn("bilatUmn"), abn("/cranial_nerves/**"), APHASIA, abn("/reflexes/frontal_release/**"))] },
@@ -171,7 +183,11 @@ export const CENTRAL_RULES: LocRule[] = [
       syndrome: { code: "SYN.JUGULAR_FORAMEN", es: "Síndrome del agujero yugular", en: "Jugular foramen syndrome" }, territory: null,
       explains: ["/cranial_nerves/IX_X/**", "/cranial_nerves/XI/**/{S}", "/cranial_nerves/XII/*/{S}", "/cranial_nerves/XII/deviation", "/speech/*", "/motor/scapular_winging/{S}", "/motor/groups/shoulder_abduction/{S}"], contradicts: [{ when: sign("SIGN.CROSSED_SENSORY_FACE_BODY"), kind: "incompatible" }],
       highlight: [9, 10, 11].map((n) => ({ atlas_id: `cn.${n}.{s}.nerve`, role: "lesion" as const })), camera: { focus: "cn.10.{s}.nerve", view: "lateral_{s}" }, layers: ["brainstem"],
-      suggest: [{ pointer: "/cranial_nerves/XII", es: "Lengua (desviación, atrofia) y Horner: indican extensión por la base del cráneo.", en: "Tongue (deviation, atrophy) and Horner: indicate skull-base extension." }] }),
+      suggest: [{ pointer: "/cranial_nerves/XII", es: "Lengua (desviación, atrofia) y Horner: indican extensión por la base del cráneo.", en: "Tongue (deviation, atrophy) and Horner: indicate skull-base extension." }] },
+    [{ when: abn("/cranial_nerves/XII/atrophy/{S}", "/cranial_nerves/XII/fasciculations/{S}", "/signs/cn/tongue_strength/{S}"), set: {
+      structure: { atlas_id: "cn.10.{s}.nerve", es: "Base del cráneo, lado {s}: agujero yugular y canal del hipogloso (pares IX, X, XI y XII), o espacio retroparotídeo", en: "{s} skull base: jugular foramen and hypoglossal canal (CN IX, X, XI and XII), or retroparotid space" },
+      syndrome: { code: "SYN.COLLET_SICARD", es: "Síndrome de Collet-Sicard", en: "Collet-Sicard syndrome" },
+      highlight: [9, 10, 11, 12].map((n) => ({ atlas_id: `cn.${n}.{s}.nerve`, role: "lesion" as const })) } }]),
 
   L("LOC-CN-013", "side", { all: [{ any: [{ atLeast: 2, of: [PALSY(3), PALSY(4), PALSY(6)] }, { all: [{ any: [PALSY(3), PALSY(4), PALSY(6)] }, V12] }, { all: [PALSY(6), sign("SIGN.HORNER")] }] },
       ...NO(weak("S"), weak("O"), abn("/fatigability/**"), sign("SIGN.CROSSED_SENSORY_FACE_BODY"), sign("SIGN.APPENDICULAR_ATAXIA", "any"))] },
@@ -180,7 +196,13 @@ export const CENTRAL_RULES: LocRule[] = [
     { level: "cranial_nerve", lesionSide: "ipsi", prior: 1, cap: 0.9, lesion_pattern: "focal",
       structure: { atlas_id: "cn.6.{s}.nerve", es: "Seno cavernoso o fisura orbitaria superior (lado {s})", en: "{s} cavernous sinus or superior orbital fissure" },
       syndrome: { code: "SYN.CAVERNOUS_SINUS", es: "Síndrome del seno cavernoso", en: "Cavernous sinus syndrome" }, territory: null,
-      explains: ["/cranial_nerves/eom/cn3_palsy/{S}", "/cranial_nerves/eom/cn4_palsy/{S}", "/cranial_nerves/eom/cn6_palsy/{S}", "/cranial_nerves/eom/diplopia", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/**", "/cranial_nerves/V/sensation/*/V1/{S}", "/cranial_nerves/V/sensation/*/V2/{S}", "/cranial_nerves/V/corneal_reflex/{S}", "/cranial_nerves/II/acuity/{S}", "/cranial_nerves/II/rapd", "/cranial_nerves/II/fundus/{S}"], contradicts: [],
+      explains: ORBIT, contradicts: [],
       highlight: [3, 4, 6].map((n) => ({ atlas_id: `cn.${n}.{s}.nerve`, role: "lesion" as const })), camera: { focus: "cn.6.{s}.nerve", view: "anterior" }, layers: ["brainstem"],
-      suggest: [{ pointer: "/cranial_nerves/V/sensation", es: "Sensibilidad de la frente y la mejilla, y reflejo corneal: precisan la extensión.", en: "Forehead and cheek sensation, and corneal reflex: define the extent." }, { pointer: "/cranial_nerves/II/acuity", es: "Agudeza visual: si baja, pensar en el vértice de la órbita.", en: "Visual acuity: if reduced, think of the orbital apex." }] }),
+      suggest: [{ pointer: "/cranial_nerves/V/sensation", es: "Sensibilidad de la frente y la mejilla, y reflejo corneal: precisan la extensión.", en: "Forehead and cheek sensation, and corneal reflex: define the extent." }, { pointer: "/cranial_nerves/II/acuity", es: "Agudeza visual: si baja, pensar en el vértice de la órbita.", en: "Visual acuity: if reduced, think of the orbital apex." }] },
+    // V2 leaves by the foramen rotundum: with the cheek numb it is the cavernous sinus, not the fissure. With II it is the orbital apex.
+    [{ when: V2, set: { structure: { atlas_id: "cn.6.{s}.nerve", es: "Seno cavernoso (lado {s})", en: "{s} cavernous sinus" }, explains: [...ORBIT, "/cranial_nerves/V/sensation/*/V2/{S}"] } },
+     { when: II, set: { structure: { atlas_id: "cn.6.{s}.nerve", es: "Vértice de la órbita (lado {s})", en: "{s} orbital apex" }, syndrome: { code: "SYN.ORBITAL_APEX", es: "Síndrome del vértice orbitario", en: "Orbital apex syndrome" },
+       explains: [...ORBIT, "/cranial_nerves/II/acuity/{S}", "/cranial_nerves/II/rapd", "/cranial_nerves/II/fundus/{S}"], highlight: [2, 3, 4, 6].map((n) => ({ atlas_id: `cn.${n}.{s}.nerve`, role: "lesion" as const })) } },
+     { when: { all: [II, V2] }, set: { structure: { atlas_id: "cn.6.{s}.nerve", es: "Seno cavernoso con extensión al vértice de la órbita (lado {s})", en: "{s} cavernous sinus extending to the orbital apex" },
+       explains: [...ORBIT, "/cranial_nerves/V/sensation/*/V2/{S}", "/cranial_nerves/II/acuity/{S}", "/cranial_nerves/II/rapd", "/cranial_nerves/II/fundus/{S}"] } }]),
 ];

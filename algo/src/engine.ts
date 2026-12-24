@@ -26,8 +26,8 @@ const TIE_EPS = 0.10;
 /** A single lesion that wins only because the multifocal gate vetoed a better-scoring pair is CONTESTED (PR #27 review I-03): never above this confidence. */
 const CONTESTED_CAP = 0.6;
 export const SCHEMA_VERSION = "0.5.0";
-export const ENGINE_VERSION = "0.12.0";
-export const RULESET_VERSION = "0.20.0";
+export const ENGINE_VERSION = "0.12.1";
+export const RULESET_VERSION = "0.21.0";
 /** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
  *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
 const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string } } }[]): number[] => {
@@ -275,7 +275,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
       const contraSet = new Set(contra);
       const explains = norm.abnormal.filter((f: Fact) => !contraSet.has(f.pointer) && explainedBy(globs, f)).map((f) => f.pointer);
       const specGlobs = globs.filter((g) => !BROAD_GLOB.test(g));
-      const explainsSpecific = explains.filter((p) => matches(specGlobs, p));
+      const explainsSpecific = norm.abnormal.filter((f: Fact) => explains.includes(f.pointer) && explainedBy(specGlobs, f)).map((f) => f.pointer);
       const unexplained = norm.abnormal.filter((f) => !contraSet.has(f.pointer) && !explains.includes(f.pointer)).map((f) => f.pointer);
       // MedBot ronda 3 (RNK-PARS-001): findings that are only weak evidence (MRC 4+/5−) weigh 0.5.
       bd.explained = r2(explains.reduce((a, x) => a + wt(x), 0)); bd.unexplained = r2(unexplained.reduce((a, x) => a + wt(x), 0));
