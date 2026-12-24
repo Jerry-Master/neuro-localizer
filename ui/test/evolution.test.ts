@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { localizeSeries } from '../../algo/src/index.ts'
 import { SERIES_EXAMPLES } from '../src/app/examples'
-import { countAltered, countWorse, evolutionRows } from '../src/model/evolution-rows'
+import { countWorse, evolutionRows } from '../src/model/evolution-rows'
 import { addStep, longDate, shortDate, sinceLabel, STEPS } from '../src/model/moment'
 import { mixesPrecision, activeExam, activeIndex, dateProblem, evolutionOf, initialSeries, seriesReducer, toSeries, type SeriesState } from '../src/model/series'
 import { validateExam } from '../src/model/validate'
@@ -73,7 +73,7 @@ describe('evolution table', () => {
   it('progressive case: the rows, values and alerts of the design', () => {
     const s = load('left_frontal_progressive'), rows = rowsOf(s)
     expect(rows.map((r) => r.label)).toEqual(['Fuerza del brazo derecho (MRC)', expect.stringMatching(/Barré/), 'Reflejos del lado derecho', 'Respuesta plantar derecha', 'Lenguaje'])
-    expect([countAltered(rows, 2), countWorse(rows, 2), countWorse(rows, 1)]).toEqual([5, 3, 3])
+    expect([countWorse(rows, 2), countWorse(rows, 1)]).toEqual([3, 3])
     const arm = row(s, /Fuerza del brazo/)
     expect(arm.cells.map((c) => [c.text, c.dir, c.from])).toEqual([['5/5', undefined, undefined], ['4/5', 'worse', '5/5'], ['3/5', 'worse', '4/5']])
     expect(rows.flatMap((r) => r.chips.map((c) => c.code)).sort()).toEqual(['NEW_APHASIA', 'NEW_BABINSKI', 'STRENGTH_LE_3'])

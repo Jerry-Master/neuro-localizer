@@ -44,3 +44,21 @@ export function layerDefaults(p: HighlightPayload | null | undefined): Record<st
   }
   return out
 }
+
+/** Texto mientras se descarga una capa. */
+export const LOADING_TEXT: Record<'es' | 'en', Record<string, string>> = {
+  es: { atlas: 'Preparando el atlas…', spinal: 'Cargando médula espinal…', pns: 'Cargando nervios periféricos…', brainstem: 'Cargando tronco y pares craneales…',
+    deep: 'Cargando núcleos profundos…', vessels: 'Cargando vasos…', territories: 'Cargando territorios arteriales…' },
+  en: { atlas: 'Preparing atlas…', spinal: 'Loading spinal cord…', pns: 'Loading peripheral nerves…', brainstem: 'Loading brainstem and cranial nerves…',
+    deep: 'Loading deep nuclei…', vessels: 'Loading vessels…', territories: 'Loading arterial territories…' },
+}
+/** Qué se está esperando: `main` si falta el atlas base o la capa donde está la lesión (indicador centrado); si no, `extra`
+ *  para otra capa visible que baja en segundo plano (pastilla arriba). `pending`: capas pedidas y aún sin mallas. */
+export function loadingState(p: HighlightPayload | null | undefined, baseReady: boolean, pending: string[]): { main?: string; extra?: string } {
+  if (!baseReady) return { main: 'atlas' }
+  const lesion = [...(p?.regions ?? []), ...(p?.spans ?? [])].filter((r) => (r.role ?? 'lesion') === 'lesion').map((r) => layerForId(r.atlas_id)?.key)
+  // Médula y nervios primero: sin ellos no se ve nada de la lesión.
+  const main = ['spinal', 'pns', 'brainstem', 'deep'].find((k) => pending.includes(k) && lesion.includes(k))
+  if (main) return { main }
+  return pending.length ? { extra: pending[0] } : {}
+}

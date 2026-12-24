@@ -31,6 +31,8 @@ export function VoiceCapture({ onDone, stt = defaultStt, initialText = '', dated
   const [interim, setInterim] = useState('')
   const [listening, setListening] = useState(false)
   const [error, setError] = useState<'denied' | 'unsupported' | 'failed' | null>(stt.supported ? null : 'unsupported')
+  // Phones: the text box is what the first screen is for, so the sample phrases start folded under it.
+  const [examples, setExamples] = useState(() => matchMedia('(min-width: 1100px)').matches)
   const [skip, setSkip] = useState<ReadonlySet<number>>(new Set())
   const act = dated ? activeExam(dated.series) : null
   const parts = dated && act ? timedParts(text, { onset: dated.series.onset?.at, active: act.at }, skip) : []
@@ -83,12 +85,10 @@ export function VoiceCapture({ onDone, stt = defaultStt, initialText = '', dated
         </button>
       )}
       {listening && <p className="nl-listening" role="status"><span className="nl-dot" aria-hidden="true" />{t('voice.listening')} {interim && <em>{interim}</em>}</p>}
-      {!text.trim() && !listening && (
-        <div className="nl-dict-examples" role="group" aria-label={ux('dict.examples', l)}>
-          <p className="nl-small nl-muted">{ux('dict.examples', l)}</p>
-          {DICTATION_EXAMPLES[l].map((x) => <button type="button" key={x} className="nl-chip nl-dict-example" onClick={() => setText(x)}>{x}</button>)}
-        </div>
-      )}
+      <label className="nl-field">
+        <span className="nl-field-label">{t('voice.typed')}</span>
+        <textarea className="nl-textarea" rows={5} value={text} onChange={(e) => { setText(e.target.value); setSkip(new Set()); setNoOnset(false) }} />
+      </label>
       {dated && !text.trim() && <p className="nl-small nl-muted">{evo('when.help', l)}</p>}
       {dated && text.trim() && !listening && (rows.some((r) => r.when) || onset?.at) && (
         <div data-when>
@@ -100,10 +100,14 @@ export function VoiceCapture({ onDone, stt = defaultStt, initialText = '', dated
             </li>))}</ul>
         </div>
       )}
-      <label className="nl-field">
-        <span className="nl-field-label">{t('voice.typed')}</span>
-        <textarea className="nl-textarea" rows={5} value={text} onChange={(e) => { setText(e.target.value); setSkip(new Set()); setNoOnset(false) }} />
-      </label>
+      {!listening && (
+        <details className="nl-dict-try" open={examples} onToggle={(e) => setExamples(e.currentTarget.open)}>
+          <summary>{ux('dict.examples', l)}</summary>
+          <div className="nl-dict-examples">
+            {DICTATION_EXAMPLES[l].map((x) => <button type="button" key={x} className="nl-chip nl-dict-example" onClick={() => { setText(x); setSkip(new Set()); setNoOnset(false); setExamples(false) }}>{x}</button>)}
+          </div>
+        </details>
+      )}
     </div>
     <footer className="nl-sheet-foot">
       <button type="button" className="nl-btn nl-btn-primary nl-grow" disabled={!text.trim() || listening || blocked}

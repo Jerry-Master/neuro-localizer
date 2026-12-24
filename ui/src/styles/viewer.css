@@ -131,3 +131,5 @@ html.nl-viewer-lock, body.nl-viewer-lock { overflow: hidden; overscroll-behavior
 .nl-viewer.is-full .nl-viewer-hint { top: auto; bottom: calc(var(--nl-space-3) + var(--nl-safe-bottom) + 22px); left: auto; right: 12px; max-width: min(360px, calc(100% - 204px)); }
 /* phones, small: the rail runs down to the legend's corner, so the legend starts to its right */
 .nl-viewer.is-compact:not(.is-full) .nl-legend { left: 68px; }
+/* full screen: below the title and the «approximate drawing» notice */
+.nl-viewer.is-full .n3d-load.is-extra { top: calc(120px + var(--nl-safe-top)); }

@@ -128,5 +128,4 @@ function labelOf(kind: string, side: Side | undefined, both: boolean, sideReflex
 }
 
 export const isChanged = (r: Row, i: number) => !!r.cells[i]?.dir
-export const countAltered = (rows: Row[], i: number) => rows.filter((r) => r.cells[i]?.abnormal && !r.cells[i].isDefault).length
 export const countWorse = (rows: Row[], i: number) => rows.filter((r) => r.cells[i]?.dir === 'worse').length

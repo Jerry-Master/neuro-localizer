@@ -191,8 +191,10 @@
 html { scroll-padding-bottom: calc(max(var(--nl-actionbar-h), var(--nl-actionbar-real, 0px)) + var(--nl-space-4, 16px)); scroll-padding-top: calc(var(--nl-header-h) + var(--nl-safe-top) + var(--nl-space-3, 12px)); }
 .nl-sheet-body { min-height: 0; padding-bottom: calc(var(--nl-space-4) + var(--nl-safe-bottom)); }
 /* Every tappable control is at least 44 px */
-.nl-dict-examples { display: flex; flex-wrap: wrap; gap: var(--nl-space-2); margin: var(--nl-space-3) 0; }
-.nl-dict-examples p { flex: 1 0 100%; margin: 0; }
+.nl-dict-try summary { display: flex; align-items: center; gap: var(--nl-space-2); min-height: var(--nl-hit); color: var(--nl-primary); font-weight: var(--nl-weight-semibold); cursor: pointer; list-style: none; }
+.nl-dict-try summary::-webkit-details-marker { display: none; }
+.nl-dict-try summary::before { content: '+'; width: 1ch; font-size: 1.25em; line-height: 1; } .nl-dict-try[open] summary::before { content: '–'; }
+.nl-dict-examples { display: flex; flex-wrap: wrap; gap: var(--nl-space-2); margin: var(--nl-space-1) 0 var(--nl-space-3); }
 .nl-dict-example { min-height: var(--nl-hit); text-align: left; white-space: normal; }
 .nl-app .nl-btn, .nl-app .nl-chip, .nl-app .nl-link, .nl-app .nl-fold-btn, .nl-app .nl-example, .nl-app .nl-seg button, .nl-app .nl-icon-btn { min-height: var(--nl-hit); }
 .nl-app .nl-icon-btn { min-width: var(--nl-hit); }

@@ -17,12 +17,15 @@
 .n3d-anchor .n3d-label { position: absolute; left: 0; bottom: 22px; transform: translateX(-50%); }
 .n3d-anchor:empty::before, .n3d-anchor:empty::after { display: none; }
 .n3d-anchor-lesion .n3d-label { border-color: var(--nl-border-strong); font-weight: var(--nl-weight-semibold); }
-.n3d-state { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--nl-space-3);
-  color: var(--nl-text-muted); font-size: var(--nl-text-md); pointer-events: none; }
-.n3d-skeleton { width: 160px; height: 120px; border-radius: 48% 52% 44% 46% / 55% 55% 45% 45%; background: var(--nl-surface-3);
-  animation: n3d-pulse 1.4s var(--nl-ease) infinite alternate; }
-@keyframes n3d-pulse { from { opacity: .45 } to { opacity: .9 } }
-@media (prefers-reduced-motion: reduce) { .n3d-skeleton { animation: none; } }
+.n3d-load { position: absolute; pointer-events: none; display: flex; align-items: center; gap: 8px; color: var(--nl-text); font-size: var(--nl-text-sm); transition: opacity 150ms linear; z-index: 2; }
+.n3d-load:empty { display: none; } .n3d-load.is-out { opacity: 0; }
+.n3d-load.is-main { left: 50%; top: 50%; transform: translate(-50%, -50%); flex-direction: column; width: max-content; max-width: calc(100% - 168px); text-align: center; font-size: var(--nl-text-md); }
+/* another layer in the background, with a model already on screen: a small tag under the help and the title */
+.n3d-load.is-extra { left: 72px; right: 96px; top: 68px; margin: 0 auto; width: fit-content; padding: 4px 10px; background: var(--nl-surface); border: 1px solid var(--nl-border-strong); }
+.n3d-spin { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--nl-surface-3); border-top-color: var(--nl-accent); animation: n3d-turn .8s linear infinite; }
+.n3d-load.is-main .n3d-spin { width: 28px; height: 28px; }
+@keyframes n3d-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .n3d-spin { animation: none; border-color: var(--nl-accent); } }
 .n3d-notice { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(360px, 88%); display: grid; gap: var(--nl-space-3);
   padding: var(--nl-space-4); border-radius: var(--nl-radius-lg); background: var(--nl-danger-bg); color: var(--nl-danger-fg);
   box-shadow: var(--nl-shadow-3); font-size: var(--nl-text-sm); z-index: var(--nl-z-overlay); }
