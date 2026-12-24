@@ -1,6 +1,6 @@
 // Review model (pure): turns the three rule families of the engine into one list of small, individually reviewable
 // items, grouped for navigation (anatomical level / sign family / first rule that uses a discriminator).
-import { DERIVE, DISCRIMINATORS, LOCALIZE, RULESET_VERSION } from '../../../algo/src/index.ts'
+import { CATCH_ALL, DERIVE, DISCRIMINATORS, LOCALIZE, RULESET_VERSION } from '../../../algo/src/index.ts'
 import { signLabel, templateText } from '../result/explain'
 
 export type Tab = 'loc' | 'sig' | 'dis'
@@ -51,7 +51,8 @@ const hasToken = (obj: unknown, token: string) => JSON.stringify(obj).includes(`
 let cache: Item[] | null = null
 export function allItems(): Item[] {
   if (cache) return cache
-  const locs = (LOCALIZE as any[]).map<Item>((r) => ({ id: r.id, kind: 'loc', title: cap(templateText(r.hyp.structure.es, 'es')), group: levelGroup(r.hyp.level), status: r.validation, coarse: !!r.coarse, rule: r }))
+  // The catch-all only says «does not localize»: nothing to review in it (ALG-R-03).
+  const locs = (LOCALIZE as any[]).filter((r) => r.id !== CATCH_ALL).map<Item>((r) => ({ id: r.id, kind: 'loc', title: cap(templateText(r.hyp.structure.es, 'es')), group: levelGroup(r.hyp.level), status: r.validation, coarse: !!r.coarse, rule: r }))
   const sigs = (DERIVE as any[]).map<Item>((d) => ({
     id: d.id, kind: 'sig', code: d.code, group: familyOf(d.id), status: d.validation, coarse: false, rule: d,
     title: cap(d.code && !String(signLabel(d.code, 'es')).startsWith('signo clínico') ? signLabel(d.code, 'es') : templateText(d.text.es, 'es').split(':')[0]),

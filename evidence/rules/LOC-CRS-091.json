@@ -1,0 +1,19 @@
+{
+  "id": "LOC-CRS-091",
+  "claim": "Debilidad de media lengua → XII del mismo lado o vía del hemisferio opuesto.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 14, «Nuclear Lesions and Intramedullary Cranial Nerve XII Lesions»",
+      "stance": "supports",
+      "says": "La lesión nuclear o periférica del XII da paresia con atrofia y fasciculaciones de la media lengua del mismo lado."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 17, vía corticobulbar",
+      "stance": "supports",
+      "says": "El núcleo del hipogloso recibe sobre todo la corteza opuesta: una lesión central de un lado puede debilitar la lengua del otro."
+    }
+  ],
+  "verdict": "supported"
+}

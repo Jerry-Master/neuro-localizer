@@ -20,18 +20,28 @@ test('patrones sensitivos: el chip abre sus campos justo debajo, sin saltar de s
   await shot(page, 'notas-01-patrones')
 })
 
-test('solo hallazgos anotados: el formulario y el resultado dicen que aún no cuentan para localizar', async ({ page }) => {
+test('un temblor de reposo ya localiza; una cefalea en trueno abre su aviso sin localizar', async ({ page }) => {
   await openApp(page)
   await openSection(page, 'motor')
   await section(page, 'motor').locator('.nl-more').tap()
-  const row = page.locator('[data-ptr="/notes/movement/rest_tremor/{S}"]')
+  const row = page.locator('[data-ptr="/signs/movement/rest_tremor/{S}"]')
   await row.scrollIntoViewIfNeeded()
-  await expect(section(page, 'motor').locator('.nl-note-hint').first()).toContainText('aún no cuenta para localizar')
   await row.getByRole('button', { name: 'Alterado' }).first().tap()
   expect(await smallTapTargets(page, '[data-group="notes.movement"]')).toEqual([])
   expect((await horizontalOverflow(page)).over).toBe(false)
   await localize(page)
-  await expect(resultCard(page)).toContainText('Solo hay hallazgos que aún no cuentan para localizar')
-  await expect(page.locator('[data-result="noted"]')).toContainText('Temblor de reposo')
+  await expect(resultCard(page)).toContainText(/ganglios basales/i)
+  await expect(page.locator('[data-result="context"]')).toHaveCount(0)
   await shot(page, 'notas-02-resultado')
+})
+
+test('solo contexto: el resultado lo dice y muestra el aviso', async ({ page }) => {
+  await openApp(page)
+  await openSection(page, 'maneuvers')
+  await page.locator('[data-ptr="/signs/pain/headache"]').getByRole('button', { name: /trueno/ }).tap()
+  await localize(page)
+  await expect(resultCard(page)).toContainText('Lo marcado es solo contexto')
+  await expect(page.locator('[data-result="context"] .nl-notice')).toHaveCount(1)
+  await expect(page.locator('[data-result="context"]')).toContainText(/hemorragia/i)
+  await shot(page, 'notas-03-contexto')
 })

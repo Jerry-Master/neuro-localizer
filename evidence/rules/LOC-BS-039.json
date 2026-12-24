@@ -1,0 +1,19 @@
+{
+  "id": "LOC-BS-039",
+  "claim": "Hipoestesia facial en capas → núcleo espinal del trigémino del mismo lado.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 9, párr. 3",
+      "stance": "supports",
+      "says": "En el núcleo espinal del trigémino, de la protuberancia baja a C3–C4, la zona perioral es rostral y la periferia de la cara, caudal."
+    },
+    {
+      "src": "inoue2026-41280369",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La pérdida facial en capas indica el núcleo espinal del trigémino y no las ramas del nervio."
+    }
+  ],
+  "verdict": "supported"
+}

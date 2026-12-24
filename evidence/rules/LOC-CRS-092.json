@@ -1,0 +1,20 @@
+{
+  "id": "LOC-CRS-092",
+  "claim": "Trendelenburg → glúteo medio del lado de apoyo: nervio glúteo superior, L5, músculo o cadera.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 2, nervio glúteo superior",
+      "stance": "supports",
+      "says": "En la lesión del nervio glúteo superior la pelvis cae hacia el lado de la pierna levantada."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "250",
+      "section": "KCC 6.5",
+      "stance": "supports",
+      "says": "La debilidad proximal de la cadera por enfermedad del nervio, la unión o el músculo da una marcha de pato o de Trendelenburg."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "LOC-CRS-086",
+  "claim": "Convergencia alterada o pupilas de Argyll-Robertson → mesencéfalo dorsal (poco específico).",
+  "sources": [
+    {
+      "src": "waxman2011",
+      "page": "210",
+      "section": "Cap. 15, Argyll-Robertson",
+      "stance": "supports",
+      "says": "Las pupilas pequeñas e irregulares de Argyll-Robertson, típicas de la neurosífilis, se atribuyen a una lesión pretectal."
+    },
+    {
+      "src": "thompson2006-16845316",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "Se atribuyen al mesencéfalo dorsal, pero la localización no está demostrada y hay que distinguirlas de las pupilas tónicas."
+    },
+    {
+      "src": "shields2017-27778456",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En el síndrome de Parinaud el nistagmo de convergencia-retracción es muy frecuente."
+    }
+  ],
+  "verdict": "supported"
+}

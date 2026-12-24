@@ -1,0 +1,28 @@
+{
+  "id": "LOC-CRS-101",
+  "claim": "Delirium o puntuación baja en MMSE o MoCA → afectación cerebral difusa.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "935",
+      "section": "KCC 19.16",
+      "stance": "supports",
+      "says": "El MMSE y el MoCA sirven para seguir a los pacientes con deterioro cognitivo."
+    },
+    {
+      "src": "nasreddine2005-15817019",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Validación del MoCA como prueba breve de cribado del deterioro cognitivo leve, comparada con el MMSE."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "646",
+      "section": "KCC 14.2",
+      "stance": "supports",
+      "says": "El delirium es un estado confusional global, no una lesión focal."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Cortes: MMSE < 24 y MoCA < 26, los habituales de cribado; no se ajustan por edad ni estudios. La app solo guarda la puntuación, no reproduce las pruebas (tienen derechos de autor)."
+}

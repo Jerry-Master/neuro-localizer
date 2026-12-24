@@ -31,7 +31,7 @@ for (const s of ["L", "R"]) {
 }
 for (const p of ["hemibody", "stocking", "stocking_glove", "saddle", "suspended", "crossed"])
   COMPOUND[`/sensory/patterns/${p}`] = ["L", "R", "bilateral"].map((side) => ({ side, modalities: ["pain_temp"], value: "hypo" }));
-const NUMERIC: Record<string, unknown[]> = { "/mental_status/gcs": [3, 8, 14], "/mental_status/orientation/count": [0, 2, 3] };
+const NUMERIC: Record<string, unknown[]> = { "/mental_status/gcs": [3, 8, 14], "/mental_status/orientation/count": [0, 2, 3], "/signs/cognition/mmse": [12], "/signs/cognition/moca": [15] };
 
 /** All leaf pointers with candidate values, from the schema. */
 export const leaves = (): { ptr: string; values: unknown[] }[] => {

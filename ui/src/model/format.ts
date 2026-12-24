@@ -60,6 +60,7 @@ export function pointerLabel(ptr: string, l: Locale): string {
 export type VisualState = 'unexplored' | 'normal' | 'mild' | 'severe' | 'neutral' | 'unconfirmed'
 export function valueState(fl: Field, v: Value | undefined): Exclude<VisualState, 'unconfirmed'> {
   if (v === undefined) return 'unexplored'
+  if (fl.below !== undefined) return Number(v) < fl.below ? 'mild' : 'normal'
   const eq = (a: Value, b: Value) => String(a) === String(b)
   if (fl.normal !== undefined && eq(fl.normal, v)) return 'normal'
   if (fl.neutral && (fl.neutral.length === 0 || fl.neutral.some((n) => eq(n, v)))) return 'neutral'

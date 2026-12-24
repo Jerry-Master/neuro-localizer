@@ -7,6 +7,8 @@ export type Value = string | number | boolean | string[]
 export type Control = 'mrc' | 'dtr' | 'seg' | 'select' | 'number' | 'multi' | 'bool' | 'segment' | 'measure' | 'hidden'
 
 export interface Field {
+  /** score whose values under this one count as abnormal */
+  below?: number
   /** JSON Pointer template into the exam. '{S}' = body side (L/R). */
   ptr: string
   label: Txt

@@ -13,3 +13,5 @@ export { DISCRIMINATORS } from "./discriminators.ts";
 export { COARSE_CAP } from "./engine.ts";
 export { localizeSeries, isMoment, isBefore, compareMoments, precisionOf, startOf, daysBetween, type Series, type DatedExam, type Moment, type Precision, type Evolution, type Change, type Direction, type Flag } from "./series.ts";
 export { elapsed } from "./series-text.ts";
+export { SCORE_CUT, signAbnormal } from "./signs-data.ts";
+export { CATCH_ALL } from "./rules-coarse.ts";

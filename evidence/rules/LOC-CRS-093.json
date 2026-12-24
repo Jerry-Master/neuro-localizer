@@ -1,0 +1,26 @@
+{
+  "id": "LOC-CRS-093",
+  "claim": "Lasègue o Bragard positivo → raíz L5 o S1 del mismo lado.",
+  "sources": [
+    {
+      "src": "van2010-20166095",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La elevación de la pierna recta es sensible y poco específica para la hernia lumbar; la cruzada es específica y poco sensible."
+    },
+    {
+      "src": "waxman2011",
+      "page": "291",
+      "section": "Cap. 25, caso 5",
+      "stance": "supports",
+      "says": "El dolor ciático que empeora con la tos y al elevar la pierna estirada indica compromiso radicular lumbosacro."
+    },
+    {
+      "src": "statpearls-NBK545299",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La maniobra tensa las raíces L5 y S1."
+    }
+  ],
+  "verdict": "supported"
+}

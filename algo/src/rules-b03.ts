@@ -270,8 +270,8 @@ export const B03_RULES: LocRule[] = [
       suggest: [{ pointer: "/sensory/regions/pain_temp/n.medial_antebrachial_cutaneous", es: "Sensibilidad del borde cubital del antebrazo (T1): apoya el vértice / tronco inferior.", en: "Ulnar forearm sensation (T1): supports the apex / lower trunk." }] }),
 
   // B04: upgaze palsy + light-near dissociation / vertical (convergence-retraction) nystagmus = dorsal midbrain (Parinaud).
-  L("LOC-BS-034", "none", { all: [{ val: "/cranial_nerves/eom/vertical_gaze_palsy", in: ["upgaze", "both"] },
-      { any: [{ all: [{ val: "/cranial_nerves/pupils/light_reaction/L", in: ["sluggish", "nonreactive"] }, { val: "/cranial_nerves/pupils/accommodation/L", in: ["brisk", "normal"] }] },
+  L("LOC-BS-034", "none", { all: [{ any: [{ val: "/cranial_nerves/eom/vertical_gaze_palsy", in: ["upgaze", "both"] }, abn("/signs/eye/convergence_retraction")] },
+      { any: [abn("/signs/eye/convergence_retraction", "/signs/cn/argyll_robertson"), { all: [{ val: "/cranial_nerves/pupils/light_reaction/L", in: ["sluggish", "nonreactive"] }, { val: "/cranial_nerves/pupils/accommodation/L", in: ["brisk", "normal"] }] },
         { all: [{ val: "/cranial_nerves/pupils/light_reaction/R", in: ["sluggish", "nonreactive"] }, { val: "/cranial_nerves/pupils/accommodation/R", in: ["brisk", "normal"] }] },
         { val: "/cranial_nerves/eom/nystagmus/type", in: ["convergence_retraction"] },
         { not: { any: [fn("rigidity", { side: "L" }), fn("rigidity", { side: "R" }), abn("/fatigability/**")] } }] }] }, // MedBot PR #8 #20: upbeat alone is not Parinaud
@@ -286,7 +286,7 @@ export const B03_RULES: LocRule[] = [
       camera: { focus: "bs.midbrain.m.gross", view: "posterior" }, layers: ["brainstem"],
       suggest: [{ pointer: "/cranial_nerves/II/fundus", es: "Fondo de ojo: papiledema sugiere hidrocefalia (tumor pineal).", en: "Fundus: papilledema suggests hydrocephalus (pineal tumour)." }] },
     // 0.17.0: light-near dissociation is not required, but upgaze palsy alone is only a suspicion (limited upgaze is also common in old age).
-    [{ when: { not: { any: [...["L", "R"].map((x) => ({ all: [{ val: `/cranial_nerves/pupils/light_reaction/${x}`, in: ["sluggish", "nonreactive"] }, { val: `/cranial_nerves/pupils/accommodation/${x}`, in: ["brisk", "normal"] }] })),
+    [{ when: { not: { any: [abn("/signs/eye/convergence_retraction", "/signs/cn/argyll_robertson"), ...["L", "R"].map((x) => ({ all: [{ val: `/cranial_nerves/pupils/light_reaction/${x}`, in: ["sluggish", "nonreactive"] }, { val: `/cranial_nerves/pupils/accommodation/${x}`, in: ["brisk", "normal"] }] })),
       { val: "/cranial_nerves/eom/nystagmus/type", in: ["convergence_retraction"] }] } }, set: { prior: -0.5, cap: 0.45, approximate: true } }]),
 
   // C05: fluent aphasia with good comprehension and disproportionately impaired repetition = conduction aphasia, dominant

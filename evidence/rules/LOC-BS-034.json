@@ -27,6 +27,12 @@
       "section": "Resumen",
       "stance": "supports",
       "says": "En el síndrome de Parinaud la parálisis de mirada arriba es constante, el nistagmo convergencia-retracción muy frecuente y la disociación luz-cerca menos; las causas principales son hemorragia, infarto y tumor mesencefálico o pineal."
+    },
+    {
+      "src": "shields2017-27778456",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En 40 casos la parálisis de la mirada hacia arriba fue constante y el nistagmo de convergencia-retracción, muy frecuente."
     }
   ],
   "verdict": "supported"

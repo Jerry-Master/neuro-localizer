@@ -5,6 +5,7 @@
 import { RADIC_ROOTS } from "./data/roots.ts";
 import { B03_RULES } from "./rules-b03.ts";
 import { CENTRAL_RULES } from "./rules-central.ts";
+import { SIGN_RULES, connectSigns } from "./signs.ts";
 
 import { PNS_DERIVE, PNS_RULES } from "./rules-pns.ts";
 import { COARSE_RULES } from "./rules-coarse.ts";
@@ -436,7 +437,8 @@ export const RANK_RULE = { id: "RNK-PARS-001", discId: "RNK-DISC-001", validatio
   temperature: CALIBRATION.temperature, nullKey: CALIBRATION.nullKey, nullKeyClear: CALIBRATION.nullKeyClear, abstainBelow: CALIBRATION.abstainBelow };
 export const DISC_RULE = { id: "RNK-DISC-001", validation: "pending" as Validation, review: "VP request (round 3); weights ⚑ for MedBot" };
 export const NRM_RULE = { id: "NRM-SIDE-001", validation: "corrected_pending_recheck" as Validation, review: `${MB} NRM-SIDE-001` };
-LOCALIZE.push(...COARSE_RULES, ...COGNITION_RULES);
+LOCALIZE.push(...SIGN_RULES.filter((r) => !r.coarse), ...COARSE_RULES, ...COGNITION_RULES, ...SIGN_RULES.filter((r) => r.coarse));
+LOCALIZE.splice(0, LOCALIZE.length, ...LOCALIZE.map(connectSigns)); // ALG-F-07
 export const RULES: Rule[] = [...DERIVE, ...LOCALIZE];
 
 // ---- medical_validation after MedBot recheck of 0.2.0 (medical-review.md "01-data-contract.md v0.2.0 — recheck MedBot").

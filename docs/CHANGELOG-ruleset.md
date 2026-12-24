@@ -2,6 +2,19 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.19.0 — 2026-12-24
+Los campos que solo se anotaban cuentan para localizar (ALG-F-07). Motor 0.12.0. El esquema del examen gana el objeto opcional `signs` y `topognosis` en la sensibilidad cortical; los exámenes anteriores siguen siendo válidos.
+- **Reglas propias**: hemibalismo (SUB-010), corea, atetosis o distonía de un lado (SUB-011), asterixis de un lado (SUB-012), vértigo posicional (CN-014), pupila tónica (CN-015) e hipoestesia facial en capas (BS-039).
+- **Reglas gruesas** (CRS-080 a 098 y 100 a 103): dan una localización aproximada cuando el signo va solo.
+- **Reglas que ya existían**: recogen el signo que les corresponde. El temblor de reposo de un lado basta para el circuito nigroestriatal (SUB-004) y el nistagmo de convergencia-retracción, para el mesencéfalo dorsal (BS-034).
+- **Discriminadores nuevos**: Lasègue y Bragard, Lasègue cruzado, Spurling, Tinel en la muñeca y Phalen, Tinel en el codo, Lhermitte, miotonía y temblor de reposo.
+- **Peso**: las maniobras, los síntomas y las puntuaciones pesan la mitad que un signo observado. MMSE < 24 y MoCA < 26 cuentan como cognición alterada.
+- **Contexto que solo abre avisos**: cefalea, dolor cervical o lumbar, ánimo y comprensión parcial.
+- El prior de los signos meníngeos (CRS-053) se queda en −0,8: son poco sensibles y no focales (ALG-C-03).
+- El comodín LOC-CRS-099 se mantiene como último recurso del motor, pero ya no aparece en la página de revisión (ALG-R-03).
+
+Ninguna localización de los casos existentes cambia.
+
 ## 0.18.0 — 2026-12-24
 Reglas nuevas para patrones que el motor no reconocía (ALG-F-01, F-02, F-13, F-15, F-16, F-17, F-19, F-20, F-21, C-04, C-08 y el epicono de C-05). Motor 0.11.0. Los contratos no cambian.
 - **Sensibilidad central por zonas** (signo `sensShape`): cara y brazo sin pierna (CTX-013), boca y mano (SUB-008), pierna con signo cortical (CTX-014), mano cortical que imita un nervio (CTX-015), las dos manos sin posición ni vibración (SC-012) y alrededor de la boca en los dos lados (BS-036). Un déficit anotado solo por dermatomas o nervios nunca las activa.

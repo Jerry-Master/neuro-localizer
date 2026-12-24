@@ -1,0 +1,14 @@
+{
+  "id": "DSC-TINEL_ELBOW",
+  "claim": "Tinel en el codo apoya la lesión cubital en el codo.",
+  "sources": [
+    {
+      "src": "sato2020-31005383",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "En una serie amplia de neuropatía cubital en el codo se valoraron los signos clínicos para el diagnóstico."
+    }
+  ],
+  "verdict": "partial",
+  "notes": "El rendimiento del Tinel en el codo es modesto: peso 0,5."
+}

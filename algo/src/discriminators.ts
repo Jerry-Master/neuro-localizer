@@ -6,6 +6,8 @@
 // Weights are ⚑ order-of-magnitude judgements (one MRC-grade-level finding ≈ 0.5–1; a finding that
 // is anatomically impossible for the hypothesis ≈ −3). Paraspinal EMG/needle data are not available.
 import { fn, type Cond, type Discriminator } from "./dsl.ts";
+/** One of these manoeuvres is positive (ALG-F-07). */
+const SG = (...g: string[]): Cond => fn("abn", { items: g.map((x) => ({ g: "/signs/maneuvers/" + x })) });
 
 const LR = (c: (side: "L" | "R") => Cond): Cond => ({ any: [c("L"), c("R")] });
 /** ALG-F-09 (a): with a central marker (sensory level above L2, dissociated loss, pyramidal sign, central face, aphasia)
@@ -124,6 +126,15 @@ const LIST: Discriminator[] = [
   // ALG-B-05: «above L2» = first abnormal segment L1 or higher. The cauda equina holds the roots below L1–L2 (Blumenfeld 3e p. 332).
   d("DSC-THORACIC_LEVEL", fn("level", { above: "L2" }), "nivel sensitivo en L1 o por encima (médula, no cola de caballo)", "sensory level at L1 or above (cord, not cauda equina)"),
   d("DSC-ROMBERG", { val: "/gait/romberg/result", in: ["positive"] }, "Romberg positivo (ataxia sensitiva)", "positive Romberg (sensory ataxia)"),
+  // ---- 0.19.0 manoeuvres and signs (signs.ts)
+  d("DSC-SCIATIC_STRETCH", SG("lasegue/{S}", "bragard/{S}"), "Lasègue o Bragard positivo", "positive straight leg raise or Bragard"),
+  d("DSC-CROSSED_STRETCH", SG("crossed_lasegue/{O}"), "Lasègue cruzado positivo", "positive crossed straight leg raise"),
+  d("DSC-SPURLING", SG("spurling/{S}"), "Spurling positivo", "positive Spurling"),
+  d("DSC-CARPAL_PROVOCATION", SG("tinel_wrist/{S}", "phalen/{S}"), "Tinel en la muñeca o Phalen positivo", "positive Tinel at the wrist or Phalen"),
+  d("DSC-TINEL_ELBOW", SG("tinel_elbow/{S}"), "Tinel en el codo positivo", "positive Tinel at the elbow"),
+  d("DSC-LHERMITTE", SG("lhermitte"), "signo de Lhermitte", "Lhermitte sign"),
+  d("DSC-MYOTONIA", fn("abn", { items: [{ g: "/signs/movement/myotonia" }] }), "miotonía", "myotonia"),
+  d("DSC-REST_TREMOR", fn("abn", { items: [{ g: "/signs/movement/rest_tremor/{S}" }] }), "temblor de reposo", "rest tremor"),
   // ---- visual pathway (Blumenfeld 3e KCC 11.2, Figure 11.15; evidence/rules/LOC-VIS-*.json, LOC-CTX-004.json)
   d("DSC-VF_MACULAR_SPARING", { val: "/cranial_nerves/II/visual_fields/macular_sparing", in: [true] },
     "hemianopsia con respeto macular (corteza occipital)", "hemianopia with macular sparing (occipital cortex)"),

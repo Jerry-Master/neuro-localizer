@@ -3,7 +3,8 @@
 // engine; no entry = not examined, omitted). One tap per section turns it into "No explorado".
 import { FIELDS, isSided, leafPtr, leavesOf, lookupLeaf, MODALITIES, SECTIONS } from '../catalog/catalog'
 import type { Field, Locale, Section, Txt, Value } from '../catalog/types'
-import { isNote } from '../catalog/notes'
+import { isSign } from '../catalog/notes'
+import { signAbnormal } from '../../../algo/src/index.ts'
 import { ux, type UxKey } from '../i18n/ux'
 import { valueState, valueText } from './format'
 import type { Entry, ExamState, Patch } from './types'
@@ -100,13 +101,15 @@ export function abnormalItems(entries: Record<string, Entry>, sectionId?: string
   return out.sort((a, b) => (order.get(a.fl)! - order.get(b.fl)!) || (a.side === 'R' ? -1 : 1))
 }
 
-/** Abnormal findings the doctor (or voice) marked; derived default summaries and fields without a rule do not count: they localize nothing. */
-export const abnormalCount = (entries: Record<string, Entry>) => abnormalItems(entries).filter((x) => x.src !== 'default' && !isNote(x.ptr)).length
-/** What was recorded in fields the engine does not use yet, as phrases for the result. */
-export const notedPhrases = (entries: Record<string, Entry>, l: Locale): string[] => {
-  const mine = Object.fromEntries(Object.entries(entries).filter(([p, e]) => { const fl = lookupLeaf(p)?.ref.field; return isNote(p) && !!fl && valueState(fl, e.v) !== 'normal' }))
-  const scores = Object.entries(mine).filter(([p]) => lookupLeaf(p)?.ref.field.control === 'number').map(([p, e]) => `${lookupLeaf(p)!.ref.field.label[l].replace(/ \(.*/, '')} ${e.v}`)
-  return [...SECTIONS.flatMap((s) => abnormalPhrases(mine, s.id, l)), ...scores]
+/** Context for the engine: a named field whose value opens notices at most (headache, mood, a normal score) and does not localize. */
+const isContext = (ptr: string, v: Value) => isSign(ptr) && !signAbnormal(ptr, v)
+/** Abnormal findings the doctor (or voice) marked; derived default summaries and context do not count: they localize nothing. */
+export const abnormalCount = (entries: Record<string, Entry>) => abnormalItems(entries).filter((x) => x.src !== 'default' && !isContext(x.ptr, x.v)).length
+/** Context the doctor recorded, as phrases for the result. Plain negatives are left out; a score is always worth repeating. */
+export const contextPhrases = (entries: Record<string, Entry>, l: Locale): string[] => {
+  const mine = Object.entries(entries).filter(([p, e]) => isContext(p, e.v)).map(([p, e]) => ({ p, e, fl: lookupLeaf(p)?.ref.field }))
+  const said = Object.fromEntries(mine.filter(({ e, fl }) => fl && fl.control !== 'number' && valueState(fl, e.v) !== 'normal').map(({ p, e }) => [p, e]))
+  return [...SECTIONS.flatMap((s) => abnormalPhrases(said, s.id, l)), ...mine.filter(({ fl }) => fl?.control === 'number').map(({ e, fl }) => `${fl!.label[l].replace(/ \(.*/, '')} ${e.v}`)]
 }
 
 // ---------- one-line clinical summary ----------
@@ -211,7 +214,7 @@ export function pendingItems(entries: Record<string, Entry>): PendingItem[] {
   const out: PendingItem[] = []
   for (const sec of SECTIONS) {
     const has = Object.keys(entries).some((p) => sectionOf(p) === sec.id)
-    if (sec.groups.every((g) => g.id.startsWith('notes.'))) continue   // nothing there can localize
+    if (sec.groups.every((g) => g.id.startsWith('notes.'))) continue   // optional manoeuvres
     if (!has) { out.push({ section: sec.id, label: sec.title }); continue }
     for (const g of sec.groups) {
       if (g.more || g.kind === 'regions' || g.id.startsWith('notes.')) continue

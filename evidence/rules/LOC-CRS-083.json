@@ -1,0 +1,13 @@
+{
+  "id": "LOC-CRS-083",
+  "claim": "Miotonía → músculo.",
+  "sources": [
+    {
+      "src": "turner2010-20176601",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La miotonía es un rasgo central de las distrofias miotónicas, enfermedades del músculo."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -2,9 +2,9 @@ import { ChevronDown, ChevronRight, Info, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import type { LesionType } from '../../../viewer3d/src/viewer/types'
 import { useApp, useT, type FocusSide } from '../app/ctx'
-import { abnormalCount, hasDefaults, notedPhrases, pendingItems } from '../model/defaults'
+import { abnormalCount, hasDefaults, contextPhrases, pendingItems } from '../model/defaults'
 import type { Key } from '../i18n/strings'
-import { against, discriminators, headlineAlternatives, headlineTitle, hypothesisTitle, isCoarse, notices, present, reasoningSplit, scaleOf, structureName, suggestions, territoryName, unexplainedPhrases } from '../result/present'
+import { against, discriminators, headlineAlternatives, headlineTitle, hypothesisTitle, isCoarse, contextNotices, notices, present, reasoningSplit, scaleOf, structureName, suggestions, territoryName, unexplainedPhrases } from '../result/present'
 import { SECTIONS } from '../catalog/catalog'
 import { ux } from '../i18n/ux'
 import { ExploreThis, Ladder, Multifocal } from './ResultV3'
@@ -56,8 +56,8 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
     const items = pendingItems(state.entries)
     return (
       <article className="nl-result" data-result="zero">
-        <p className="nl-notice nl-notice-info">{ux(notedPhrases(state.entries, l).length ? 'result.zeroNoted' : 'result.zero', l)}</p>
-        <Noted />
+        <p className="nl-notice nl-notice-info">{ux(contextPhrases(state.entries, l).length ? 'result.zeroContext' : 'result.zero', l)}</p>
+        <Context out={out} />
         <section className="nl-examine">
           <h3>{ux('result.pending.title', l)}</h3>
           {items.length > 0 ? <>
@@ -94,7 +94,7 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
           </ul>
         </section>
       )}
-      <Noted />
+      <Context out={out} />
       <Footer />
     </article>
   )
@@ -139,7 +139,7 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
         {!multi && <MatrixToggle hyps={[h, ...p.others]} exam={exam} />}
         <Cadena out={out} exam={exam} extra={extra} h={h} />
       </div>
-      <Noted />
+      <Context out={out} />
       <Footer />
     </article>
   )
@@ -158,13 +158,20 @@ function Disc({ h }: { h: any }) {
   )
 }
 
-/** Recorded in fields without a rule: said plainly, so nobody thinks the percentage took them into account. */
-function Noted() {
+/** What was recorded as context and the notices it opens: said apart, so nobody thinks the percentage took it into account. */
+function Context({ out }: { out: any }) {
   const { l } = useT()
   const { state } = useApp()
-  const xs = notedPhrases(state.entries, l)
-  if (!xs.length) return null
-  return <section className="nl-noted" data-result="noted"><h3 className="nl-lbl">{ux('result.noted', l)}</h3><p>{xs.join(' · ')}</p><p className="nl-small nl-muted">{ux('result.notedHelp', l)}</p></section>
+  const xs = contextPhrases(state.entries, l), warns = contextNotices(out)
+  if (!xs.length && !warns.length) return null
+  return (
+    <section className="nl-noted" data-result="context">
+      <h3 className="nl-lbl">{ux('result.context', l)}</h3>
+      {xs.length > 0 && <p>{xs.join(' · ')}</p>}
+      {warns.map((w) => <p key={w} className="nl-notice nl-notice-info"><Info size={16} aria-hidden="true" />{w}</p>)}
+      {xs.length > 0 && <p className="nl-small nl-muted">{ux('result.contextHelp', l)}</p>}
+    </section>
+  )
 }
 
 function Footer() {

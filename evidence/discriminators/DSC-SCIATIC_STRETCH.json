@@ -1,0 +1,13 @@
+{
+  "id": "DSC-SCIATIC_STRETCH",
+  "claim": "Lasègue o Bragard apoyan la raíz L5 o S1.",
+  "sources": [
+    {
+      "src": "van2010-20166095",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La elevación de la pierna recta es sensible y poco específica."
+    }
+  ],
+  "verdict": "partial"
+}

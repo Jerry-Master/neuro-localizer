@@ -1,18 +1,19 @@
-// Fields the engine has no rule for yet (UI-F-02 … UI-F-09, UI-F-19). They are recorded, dictated and shown in the result as «noted», but they are
-// never part of the exam sent to the engine: an abnormal finding without a rule would only make every localization look inconsistent.
-// When a rule exists (ALG-F-07) the field moves to the exam schema and its pointer loses the /notes prefix.
+// Named signs, manoeuvres, symptoms and scores (UI-F-02 … UI-F-09, UI-F-19; rules since ALG-F-07). They travel in `signs` of the exam. A few (headache,
+// neck and back pain, mood, comprehension) are context: they open notices in the result and never localize (algo/src/signs-data.ts).
+import { SCORE_CUT } from '../../../algo/src/index.ts'
 import type { Field, Group, Txt, Value } from './types'
 import { t } from './values'
 
-export const NOTES = '/notes/'
-export const isNote = (ptr: string) => ptr.startsWith(NOTES)
-/** Group of noted fields: the form says once, under its title, that they do not count yet. */
+export const SIGNS = '/signs/'
+export const isSign = (ptr: string) => ptr.startsWith(SIGNS)
+/** Groups of these fields: optional, so they are never pre-filled nor listed as pending. */
 export const isNoteGroup = (id: string) => id.startsWith('notes.')
 const title = t
+const CUT: Record<string, number> = Object.fromEntries(Object.entries(SCORE_CUT).map(([k, v]) => [`cognition/${k}`, v]))
 const seg = (path: string, label: Txt, options: Record<string, Txt>, normal: string | null, o: Partial<Field> = {}): Field =>
-  ({ ptr: NOTES + path, label, control: Object.keys(options).length > 4 ? 'select' : 'seg', options: Object.keys(options), optLabels: options, ...(normal === null ? { neutral: [] as Value[] } : { normal }), ...o })
-const yes = (path: string, label: Txt, terms?: string[]): Field => ({ ptr: NOTES + path, label, control: 'seg', options: ['absent', 'present'], normal: 'absent', ...(terms ? { terms } : {}) })
-const num = (path: string, label: Txt, max: number): Field => ({ ptr: NOTES + path, label, control: 'number', min: 0, max, neutral: [] })
+  ({ ptr: SIGNS + path, label, control: Object.keys(options).length > 4 ? 'select' : 'seg', options: Object.keys(options), optLabels: options, ...(normal === null ? { neutral: [] as Value[] } : { normal }), ...o })
+const yes = (path: string, label: Txt, terms?: string[]): Field => ({ ptr: SIGNS + path, label, control: 'seg', options: ['absent', 'present'], normal: 'absent', ...(terms ? { terms } : {}) })
+const num = (path: string, label: Txt, max: number): Field => ({ ptr: SIGNS + path, label, control: 'number', min: 0, max, neutral: [], ...(path in CUT ? { below: CUT[path] } : {}) })
 const N = t('Normal', 'Normal'), NO = t('No', 'No')
 const group = (id: string, name: Txt, fields: Field[]): Group => ({ id, title: name, more: true, fields })
 const MUSCLE: [string, Txt][] = [
@@ -20,7 +21,7 @@ const MUSCLE: [string, Txt][] = [
   ['inferior_rectus', t('Recto inferior', 'Inferior rectus')], ['superior_oblique', t('Oblicuo superior', 'Superior oblique')], ['inferior_oblique', t('Oblicuo inferior', 'Inferior oblique')],
 ]
 
-export const NOTE_GROUPS: Record<'mental' | 'cognition' | 'cranial' | 'motor' | 'sensory' | 'gait' | 'maneuvers' | 'autonomic', Group[]> = {
+export const NOTE_GROUPS: Record<'mental' | 'cognition' | 'cranial' | 'motor' | 'gait' | 'maneuvers' | 'autonomic', Group[]> = {
   mental: [group('notes.uncooperative', title('Paciente que no colabora', 'Uncooperative patient'), [
     seg('response/comprehension', t('Comprensión parcial', 'Partial comprehension'), { full: t('Obedece órdenes complejas', 'Follows complex commands'), simple: t('Solo órdenes sencillas', 'Simple commands only'), axial: t('Solo órdenes axiales', 'Axial commands only'), imitates: t('Imita gestos', 'Imitates gestures'), none: t('Ninguna', 'None') }, 'full'),
     seg('response/pain/{S}', t('Respuesta al dolor', 'Response to pain'), { localizes: t('Localiza', 'Localizes'), withdraws: t('Retira', 'Withdraws'), decorticate: t('Decorticación', 'Decorticate'), decerebrate: t('Descerebración', 'Decerebrate'), none: t('Sin respuesta', 'No response') }, 'localizes'),
@@ -55,7 +56,6 @@ export const NOTE_GROUPS: Record<'mental' | 'cognition' | 'cranial' | 'motor' | 
     yes('movement/asterixis/{S}', t('Asterixis', 'Asterixis')), yes('movement/myotonia', t('Miotonía', 'Myotonia')),
     seg('movement/pull_test', t('Test de retropulsión', 'Pull test'), { normal: N, recovers: t('Da pasos y se recupera', 'Steps, recovers'), falls: t('Se caería', 'Would fall') }, 'normal'),
   ])],
-  sensory: [group('notes.sensory', title('Topognosia', 'Topognosis'), [seg('sensory/topognosis/{S}', t('Localiza el estímulo', 'Localizes the stimulus'), { normal: t('Sí', 'Yes'), impaired: t('No', 'No') }, 'normal')])],
   gait: [group('notes.gait', title('Otros signos de la marcha', 'Other gait signs'), [yes('gait/trendelenburg/{S}', t('Trendelenburg', 'Trendelenburg')), yes('gait/freezing', t('Congelación de la marcha', 'Freezing of gait'), ['freezing'])])],
   maneuvers: [{ id: 'notes.radicular', title: title('Raíz', 'Root'), fields: [
     yes('maneuvers/lasegue/{S}', t('Lasègue', 'Straight leg raise (Lasègue)')), yes('maneuvers/crossed_lasegue/{S}', t('Lasègue cruzado (pierna que se eleva)', 'Crossed straight leg raise (raised leg)')), yes('maneuvers/bragard/{S}', t('Bragard', 'Bragard')), yes('maneuvers/spurling/{S}', t('Spurling', 'Spurling')), yes('maneuvers/lhermitte', t('Lhermitte', 'Lhermitte')),

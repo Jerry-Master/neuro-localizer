@@ -7,7 +7,7 @@ import { leaves, exam } from "./battery.ts";
 const PREFER: [RegExp, string[]][] = [[/^\/motor\/groups\//, ["3", "4"]], [/^\/reflexes\/deep_tendon\//, ["0", "3+"]], [/^\/sensory\/regions\//, ["hypo"]], [/^\/motor\/tone\//, ["reduced", "spastic"]]];
 const out: { p: string; n: unknown; a: unknown[] }[] = [];
 for (const { ptr, values } of leaves()) {
-  if (ptr.startsWith("/sensory/patterns") || ptr.startsWith("/sensory/level") || /\/(gcs|count)$/.test(ptr)) continue;
+  if (ptr.startsWith("/signs/") || ptr.startsWith("/sensory/patterns") || ptr.startsWith("/sensory/level") || /\/(gcs|count)$/.test(ptr)) continue;
   const cls = values.map((v) => ({ v, abn: normalize(exam("x", [{ ptr, value: v, family: "" }])).abnormal.length > 0 }));
   const normal = cls.find((c) => !c.abn); const abn = cls.filter((c) => c.abn).map((c) => c.v);
   if (!normal || !abn.length) continue;

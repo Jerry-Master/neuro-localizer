@@ -263,9 +263,13 @@ const WARN: Record<string, { es: string; en: string }> = {
   MENINGEAL_SIGNS: { es: 'Signos meníngeos: sugieren irritación meníngea (infección o hemorragia subaracnoidea), no una lesión focal; requiere valoración urgente.', en: 'Meningeal signs: suggest meningeal irritation (infection or subarachnoid haemorrhage), not a focal lesion; needs urgent assessment.' },
   NEGLECT_IN_DOMINANT_HEMISPHERE: { es: 'Negligencia con el hemisferio contralateral dominante para el lenguaje: posible, aunque infrecuente.', en: 'Neglect with a language-dominant contralateral hemisphere: possible but uncommon.' },
 }
+/** Notices opened by the named fields (headache, pain, scores…): the engine writes them in the language of the exam. */
+const fromSigns = (w: any) => !!w.pointers?.length && w.pointers.every((p: string) => p.startsWith('/signs/')) && !WARN[w.code]
+export const contextNotices = (out: any): string[] => [...new Set<string>((out?.warnings ?? []).filter(fromSigns).map((w: any) => String(w.text)))]
 export function notices(out: any, l: Locale): string[] {
   return (out.warnings ?? []).flatMap((w: any) => {
     const tpl = WARN[w.code]
+    if (!tpl && fromSigns(w)) return []
     if (!tpl) { if (import.meta.env?.DEV) console.debug('[NeuroUI] aviso sin texto clínico', w.code); return [] }
     const n = w.params?.n ?? (String(w.text ?? '').match(/deja (\d+)/)?.[1] ?? '')
     return [tpl[l].replace('{n}', String(n))]

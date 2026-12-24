@@ -1,10 +1,11 @@
+import { CATCH_ALL } from '../../algo/src/index.ts'
 import { describe, expect, it } from 'vitest'
 import { allItems } from '../src/review/model'
 import { CITATIONS, citationsFor, EVIDENCE_ES } from '../src/review/evidence'
 
 describe('review evidence', () => {
   it('loads every evidence/rules file for a known rule', () => {
-    const loc = new Set(allItems().map((i) => i.id))
+    const loc = new Set([...allItems().map((i) => i.id), CATCH_ALL])
     expect(Object.keys(CITATIONS).length).toBeGreaterThan(150)
     for (const id of Object.keys(CITATIONS)) expect(loc.has(id), id).toBe(true)
   })

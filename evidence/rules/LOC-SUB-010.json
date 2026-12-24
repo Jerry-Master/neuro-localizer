@@ -1,0 +1,33 @@
+{
+  "id": "LOC-SUB-010",
+  "claim": "Hemibalismo → núcleo subtalámico del lado opuesto o sus conexiones estriatales.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 19, «Lesions of the Basal Ganglia», párr. 3",
+      "stance": "supports",
+      "says": "El hemibalismo se debe a lesión subtalámica opuesta; la coreoatetosis, al caudado; la distonía o el temblor de un lado, al pálido; el parkinsonismo, a la sustancia negra."
+    },
+    {
+      "src": "waxman2011",
+      "page": "192",
+      "section": "Cap. 13, Hemibalismo",
+      "stance": "supports",
+      "says": "Los movimientos amplios y violentos de un hemicuerpo se deben normalmente a una lesión del núcleo subtalámico opuesto y suelen remitir en semanas."
+    },
+    {
+      "src": "haines2015",
+      "page": "235",
+      "section": "Lesión en el núcleo subtalámico",
+      "stance": "supports",
+      "says": "Un pequeño infarto subtalámico produce hemibalismo del lado opuesto, más marcado en el brazo."
+    },
+    {
+      "src": "lee1994-7990845",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La mayoría de los casos de hemicorea o hemibalismo corresponden a una lesión subtalámica opuesta."
+    }
+  ],
+  "verdict": "supported"
+}
