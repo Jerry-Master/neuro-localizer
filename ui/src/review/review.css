@@ -181,11 +181,12 @@
 
 @media (max-width: 1099px) {
   /* the first rules of the level are on the first screen: the map is an index, the full 3D is one tap away */
-  .rv-3d { flex: none; } .rv-3d .nl-viewer:not(.is-full) .nl-viewer-canvas { flex: none; height: 136px; }   /* the notes above never squeeze the drawing */
-  .rv-3d .nl-viewer-caption { padding: 6px 12px; } .rv-3d .nl-viewer-caption small { display: none; } .rv-3d .nl-viewer-caption strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rv-3d { flex: none; } .rv-3d .nl-viewer:not(.is-full) .nl-viewer-canvas { flex: none; height: 124px; }   /* the notes above never squeeze the drawing */
+  .rv-3d .nl-viewer-caption { padding: 4px 12px; flex-direction: row; align-items: baseline; gap: 10px; } .rv-3d .nl-viewer-caption strong { min-width: 0; font-size: 15px; } .rv-3d .nl-viewer-approx { display: none; } .rv-3d .nl-viewer-approxtag { display: inline; margin-left: auto; } .rv-3d .nl-viewer-caption small { display: none; } .rv-3d .nl-viewer-caption strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rv-levels { gap: 4px; } .rv-lv { grid-template-columns: minmax(0, 1fr) auto; min-height: 44px; padding: 5px 8px; gap: 2px 6px; } .rv-lv .rv-mono { font-size: 11px; } .rv-lv-name { overflow-wrap: anywhere; }
-  .rv-map { gap: 4px; padding-bottom: 6px; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-map-foot, .rv-app[data-pane="nav"][data-tab="loc"] .rv-searchwrap { display: none; }
-  .rv-app[data-pane="nav"][data-tab="loc"] .rv-list > .rv-pad:first-child { padding-top: 10px; padding-bottom: 6px; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-list > .rv-pad:first-child .rv-lbl { display: none; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-h1 { font-size: 22px; } .rv-list .rv-small { margin-top: 2px; }
+  .rv-map { gap: 4px; padding-bottom: 4px; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-map-foot, .rv-app[data-pane="nav"][data-tab="loc"] .rv-searchwrap { display: none; }
+  .rv-app[data-pane="nav"][data-tab="loc"] .rv-list > .rv-pad:first-child { padding-top: 10px; padding-bottom: 6px; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-list > .rv-pad:first-child .rv-lbl { display: none; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-h1 { font-size: 22px; } .rv-list .rv-small { margin-top: 2px; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-list > .rv-pad:first-child .rv-small { font-size: 11px; letter-spacing: -.02em; }
+  .rv-app[data-pane="nav"][data-tab="loc"] .rv-body { row-gap: 0; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-list > .rv-pad:first-child { padding-top: 4px; padding-bottom: 0; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-list > .rv-chips { padding-bottom: 0; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-levels { padding-top: 4px; }
   /* 44 px for every target */
   .rv-chips .rv-tg, .rv-chips.rv-pad .rv-tg, .rv-tg, .rv-search, .rv-logo, .rv-case, .rv-fold { min-height: 44px; } .rv-search input, .rv-case select { min-height: 44px; }
   .rv-dl { min-height: 44px; min-width: 44px; justify-content: center; padding: 0 10px; white-space: nowrap; flex: none; } .rv-tl { flex-wrap: nowrap; align-items: center; } .rv-tl svg, .rv-dot { margin-top: 0; }

@@ -45,7 +45,14 @@ test('revisión en móvil: mapa y lista juntos, detalle con el veredicto fijo y 
   await expect(page.locator('.rv-row').first()).toBeVisible()
   expect((await page.locator('.rv-top').boundingBox())!.height).toBeLessThan(120)
   expect((await page.locator('.rv-3d canvas, .rv-3d .nl-viewer-canvas').first().boundingBox())!.height).toBeGreaterThan(120)
-  await expect(page.locator('.rv-row').first()).toBeInViewport()   // some rules on the first screen, not only the map
+  await expect(page.locator('.rv-row').first()).toBeInViewport({ ratio: 1 })   // a whole rule on the first screen, not only the map
+  // the shortest phones too, with the «approximate drawing» notice on (Safari leaves 659 px on an iPhone 15)
+  const size = page.viewportSize()!
+  for (const s of [{ width: 390, height: 659 }, { width: 360, height: 640 }]) {
+    await page.setViewportSize(s)
+    await expect(page.locator('.rv-row').first(), `${s.width}×${s.height}`).toBeInViewport({ ratio: 1 })
+  }
+  await page.setViewportSize(size)
   expect(await smallTapTargets(page)).toEqual([])
   await shot(page, 'review-movil-mapa')
   await page.locator('.rv-lv').filter({ hasText: 'Médula' }).tap()

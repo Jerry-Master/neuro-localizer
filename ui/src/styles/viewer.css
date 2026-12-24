@@ -121,6 +121,7 @@ html.nl-viewer-lock, body.nl-viewer-lock { overflow: hidden; overscroll-behavior
 
 /* what is painted is not the structure itself (3D-B-02) */
 .nl-viewer-approx { font-size: var(--nl-text-sm); color: var(--nl-state-abnormal-fg); }
+.nl-viewer-approxtag { display: none; font-size: var(--nl-text-sm); color: var(--nl-state-abnormal-fg); white-space: nowrap; }
 .nl-vapprox { position: absolute; z-index: 2; top: calc(var(--nl-space-3) + var(--nl-safe-top) + var(--nl-hit) + 6px); left: 68px; right: 84px; margin: 0 auto; width: fit-content; max-width: 420px; padding: 4px 10px; background: var(--nl-surface); color: var(--nl-state-abnormal-fg); font-size: var(--nl-text-sm); }
 /* phones: the drawer fits beside the rail and the legend steps aside while it is open */
 .nl-viewer .nl-vpanel { max-width: calc(100% - 80px); }

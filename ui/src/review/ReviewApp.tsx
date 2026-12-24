@@ -152,7 +152,7 @@ export function ReviewApp() {
 
   const setRev = (id: string, v: Review[string]) => setRevAll((s) => ({ ...s, [id]: v }))
   const pick = (id: string, v: Verdict) => setRev(id, { ...rev[id], verdict: rev[id]?.verdict === v ? undefined : v, at: new Date().toISOString() })
-  const go = (i: Item) => { setTab(i.kind); setGk((s) => ({ ...s, [i.kind]: i.group })); setSel(i.id); setQ(''); setPane('detail') }
+  const go = (i: Item) => { setTab(i.kind); setGk((s) => ({ ...s, [i.kind]: i.group })); setSel(i.id); setQ(''); listY.current = 0; setPane('detail') }
   const openGroup = (k: string) => { setGk((s) => ({ ...s, [tab]: k })); setQ(''); const g = groups.find((x) => x.key === k); if (g) setSel(g.items.find((i) => !i.coarse)?.id ?? g.items[0].id); if (tab === 'loc') window.setTimeout(() => { if (window.innerWidth < 1100) document.querySelector('.rv-col-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, 0); else { listY.current = 0; setPane('list') } }
   const switchTab = (t: Tab) => { setTab(t); setQ(''); const g = groupsOf(t, items); const k = g.find((x) => x.key === gk[t])?.key ?? g[0]?.key; const first = g.find((x) => x.key === k)?.items[0]; if (first) setSel(first.id); listY.current = 0; setPane('nav'); window.scrollTo(0, 0) }
   const advance = () => { const n = nextPending(flat, rev, item?.id); if (n) openDetail(n.id) }
@@ -252,7 +252,7 @@ export function ReviewApp() {
         {pane === 'detail' && item && <button type="button" className="rv-mback" onClick={backToList} aria-label="Volver a la lista"><ArrowLeft size={20} aria-hidden="true" /><span className="rv-mono">{item.id}</span></button>}
         <a className="rv-logo" href="./" aria-label="Volver a la exploración"><ArrowLeft size={18} aria-hidden="true" className="rv-back-ic" /><Logo /></a>
         <span className="rv-mtools">
-          <button type="button" className="rv-ic" aria-label="Buscar regla" onClick={() => { setPane('list'); window.setTimeout(() => searchRef.current?.focus(), 0) }}><Search size={20} aria-hidden="true" /></button>
+          <button type="button" className="rv-ic" aria-label="Buscar regla" onClick={() => { listY.current = 0; setPane('list'); window.setTimeout(() => searchRef.current?.focus(), 0) }}><Search size={20} aria-hidden="true" /></button>
           <button type="button" className="rv-ic" aria-label="Caso de prueba, progreso y exportar" aria-expanded={tools} onClick={() => setTools(!tools)}><Ellipsis size={20} aria-hidden="true" /></button>
         </span>
         <span className="rv-lbl rv-mu rv-title">Revisión</span>
