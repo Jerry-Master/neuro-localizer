@@ -1,0 +1,27 @@
+{
+  "id": "COG-MEM-PROC",
+  "claim": "Patrón de memoria → memoria procedimental: ganglios basales y cerebelo.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "843",
+      "section": "§ memoria no declarativa",
+      "stance": "partial",
+      "says": "Las habilidades y hábitos son memoria no declarativa, que rara vez se pierde de forma selectiva por lesión focal."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «Memory Disturbances», párr. 1",
+      "stance": "partial",
+      "says": "La memoria procedimental depende de la corteza prefrontal y los ganglios basales."
+    },
+    {
+      "src": "waxman2011",
+      "page": "189",
+      "section": "Cap. 13, Cerebelo, Función",
+      "stance": "partial",
+      "says": "Datos experimentales indican que el cerebelo es necesario para adquirir y conservar movimientos estereotipados."
+    }
+  ],
+  "verdict": "partial"
+}

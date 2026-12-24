@@ -1,0 +1,20 @@
+{
+  "id": "DSC-FDP45_FCU_WEAK",
+  "claim": "Dato que distingue hipótesis: FDP IV–V o FCU débiles (ramas del cubital en antebrazo).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Lesions at the wrist and in the hand\", párr. 1",
+      "stance": "supports",
+      "says": "Una lesión cubital en la muñeca da la misma debilidad de mano que una proximal pero respeta el flexor cubital del carpo y el flexor profundo de los dedos cubitales."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "364",
+      "section": "Neuropatía cubital",
+      "stance": "partial",
+      "says": "En la lesión en Guyon solo se afectan músculos de la mano; la de codo debilita además flexión de muñeca."
+    }
+  ],
+  "verdict": "supported"
+}

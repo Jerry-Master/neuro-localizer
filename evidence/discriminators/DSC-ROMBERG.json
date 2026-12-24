@@ -1,0 +1,13 @@
+{
+  "id": "DSC-ROMBERG",
+  "claim": "Dato que distingue hipótesis: Romberg positivo (ataxia sensitiva).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Posterolateral column disease\"",
+      "stance": "supports",
+      "says": "La disfunción de cordones posteriores da pérdida de vibración y posición y ataxia sensitiva con Romberg positivo, respetando dolor y temperatura."
+    }
+  ],
+  "verdict": "supported"
+}

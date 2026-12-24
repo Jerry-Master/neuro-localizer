@@ -1,0 +1,20 @@
+{
+  "id": "DSC-INV_SPARED",
+  "claim": "Dato que distingue hipótesis: inversión (tibial posterior, L5-tibial) conservada.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "365",
+      "section": "Peroneo vs L5",
+      "stance": "supports",
+      "says": "Inversión conservada favorece neuropatía peronea frente a L5."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The tibial nerve\", músculos (tibial posterior)",
+      "stance": "supports",
+      "says": "El tibial posterior (L4-L5, nervio tibial) invierte el pie y se explora en flexión plantar completa para anular al tibial anterior."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-hip_flexion",
+  "claim": "hip_flexion: raíces L1, L2, L3 (principal L2), nervio femoral.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "324",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "partial",
+      "says": "El iliopsoas (femoral) recibe L1-L3 (ilíaco) y L2-L4 (psoas); la exploración de la tabla 3.5 lo asigna a L1-L4."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "partial",
+      "says": "El femoral, desde L2-L4, inerva psoas e iliaco."
+    }
+  ],
+  "verdict": "partial"
+}

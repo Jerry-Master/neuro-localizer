@@ -1,0 +1,27 @@
+{
+  "id": "TAB-DTR-triceps",
+  "claim": "Reflejo triceps: {\"roots\":[\"C6\",\"C7\",\"C8\"]}",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "67",
+      "section": "Tabla 3.6",
+      "stance": "partial",
+      "says": "El reflejo tricipital se asigna principalmente a C7."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting C7\"",
+      "stance": "partial",
+      "says": "El reflejo tricipital corresponde a C7-C8."
+    },
+    {
+      "src": "haines2015",
+      "page": "322",
+      "section": "Fig. 8-23, reflejo miotático, párr. 2 (niveles de reflejos)",
+      "stance": "partial",
+      "says": "El reflejo tricipital se asigna a C7-C8."
+    }
+  ],
+  "verdict": "partial"
+}

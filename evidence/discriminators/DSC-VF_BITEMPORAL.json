@@ -1,0 +1,33 @@
+{
+  "id": "DSC-VF_BITEMPORAL",
+  "claim": "Dato que distingue hipótesis: hemianopsia bitemporal (quiasma).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "463",
+      "section": "§ vías visuales",
+      "stance": "supports",
+      "says": "El defecto bitemporal es del quiasma."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 7, defectos bitemporales",
+      "stance": "supports",
+      "says": "Los defectos bitemporales se deben sobre todo a compresión del quiasma."
+    },
+    {
+      "src": "haines2015",
+      "page": "366",
+      "section": "Vías ópticas, adenoma hipofisario",
+      "stance": "supports",
+      "says": "La lesión de las fibras que cruzan en el quiasma, como por un adenoma hipofisario, produce pérdida de ambos campos temporales."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 9, Clinical Applications, quiasma",
+      "stance": "supports",
+      "says": "La lesión de la parte media del quiasma, a menudo por tumor hipofisario, interrumpe las fibras nasales que cruzan y causa hemianopsia bitemporal."
+    }
+  ],
+  "verdict": "supported"
+}

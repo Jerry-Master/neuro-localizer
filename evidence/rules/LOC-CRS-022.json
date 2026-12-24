@@ -1,0 +1,52 @@
+{
+  "id": "LOC-CRS-022",
+  "claim": "Hallazgo poco específico (defecto homónimo del campo visual) → nivel más concreto que permite la exploración: vía visual retroquiasmática del lado de la lesión.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "463",
+      "section": "§ vías visuales",
+      "stance": "supports",
+      "says": "Las lesiones posteriores al quiasma producen hemianopsia homónima."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «PCA Syndrome», párr. 2",
+      "stance": "supports",
+      "says": "El defecto homónimo resulta de lesión de la vía retroquiasmática: geniculado, radiaciones o corteza estriada contralaterales."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 7, «Other Causes of Chiasmal Syndrome», párr. 5",
+      "stance": "supports",
+      "says": "La hemianopsia homónima completa no localiza dentro de la vía retroquiasmática."
+    },
+    {
+      "src": "haines2015",
+      "page": "41",
+      "section": "Fig. 2-7, campo visual",
+      "stance": "supports",
+      "says": "Toda lesión retroquiasmática produce defecto homónimo del lado opuesto, hemianopsia o cuadrantanopsia."
+    },
+    {
+      "src": "haines2015",
+      "page": "366",
+      "section": "Vías pupilares y ópticas, Correlaciones clínicas",
+      "stance": "supports",
+      "says": "Asa temporal: cuadrantanopsia superior; fibras parietales: inferior; corteza calcarina: hemianopsia homónima, semejante a la del tracto salvo respeto macular."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 9, Clinical Applications «Visual Field Deficits»",
+      "stance": "supports",
+      "says": "Las lesiones posteriores al quiasma producen déficit de ambos ojos limitado al hemicampo contralateral."
+    },
+    {
+      "src": "brandt2000-10773642",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El infarto de la cerebral posterior suele asociar a la hemianopsia alteraciones sensitivas, motoras leves o neuropsicológicas, sobre todo si afecta tálamo lateral."
+    }
+  ],
+  "verdict": "supported"
+}

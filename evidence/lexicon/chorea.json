@@ -3,18 +3,18 @@
   "claim": "Corea = ganglios basales (contralateral si focal).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 16.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "758",
-      "quote": "caused by focal basal ganglia lesions such as, infarct, hemorrhage ... the movement disorder is con- tralateral to the basal ganglia lesion",
-      "url": null
+      "section": "KCC 16.1",
+      "stance": "supports",
+      "says": "Un infarto o hemorragia de los ganglios basales puede dar un trastorno del movimiento en el lado opuesto."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 16.1, corea",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "760",
-      "quote": "A major cause of chorea is Huntington’s disease",
-      "url": null
+      "section": "KCC 16.1, corea",
+      "stance": "supports",
+      "says": "La enfermedad de Huntington es una causa principal de corea."
     }
   ],
   "verdict": "supported"

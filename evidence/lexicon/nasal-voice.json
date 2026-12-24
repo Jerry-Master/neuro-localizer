@@ -3,11 +3,9 @@
   "claim": "Voz nasal = disartria flácida (segunda motoneurona bulbar).",
   "sources": [
     {
-      "ref": "StatPearls: Dysarthria",
-      "type": "review",
-      "quote": "Flaccid dysarthria ... slowed speech, hypernasality, and a breathy voice",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK592453/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK592453",
+      "stance": "supports",
+      "says": "La disartria flácida es lenta, nasal y soplada."
     }
   ],
   "verdict": "partial",

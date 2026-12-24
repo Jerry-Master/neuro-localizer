@@ -3,11 +3,30 @@
   "claim": "III par ipsilateral + hemiparesia contralateral → mesencéfalo ventral (Weber); con ataxia/temblor contralateral → Benedikt.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.9",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "662",
-      "quote": "Midbrain basis, Weber's syndrome … Oculomotor nerve fascicles: Ipsilateral third-nerve palsy; Cerebral peduncle: Contralateral hemiparesis … Benedikt's syndrome … Red nucleus, substantia nigra, superior cerebellar peduncle fibers: Contralateral ataxia, tremor, and involuntary movements",
-      "url": null
+      "section": "Tabla 14.9",
+      "stance": "supports",
+      "says": "En la base del mesencéfalo, los fascículos del III y el pedúnculo dan III del mismo lado con hemiparesia opuesta (Weber); si se añade el núcleo rojo, ataxia y temblor opuestos (Benedikt)."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 15, «Ventral Cranial Nerve III Fascicular Syndrome (Weber Syndrome)», párr. 1",
+      "stance": "supports",
+      "says": "Weber: lesión del pedúnculo cerebral ventromedial que daña el fascículo del III y la vía piramidal."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 15, «Dorsal Cranial Nerve III Fascicular Syndromes (Benedikt Syndrome)», párr. 1",
+      "stance": "supports",
+      "says": "Benedikt: lesión del tegmento mesencefálico (núcleo rojo, pedúnculo superior y fascículo del III) con movimientos involuntarios contralaterales."
+    },
+    {
+      "src": "haines2015",
+      "page": "216-217",
+      "section": "Cap. 6, síndrome mesencefálico medial (Weber), tabla",
+      "stance": "supports",
+      "says": "La lesión ventromedial del mesencéfalo produce parálisis del III con midriasis en el lado lesionado y hemiplejía del lado contrario."
     }
   ],
   "verdict": "supported"

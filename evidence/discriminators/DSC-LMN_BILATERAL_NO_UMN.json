@@ -1,0 +1,20 @@
+{
+  "id": "DSC-LMN_BILATERAL_NO_UMN",
+  "claim": "Dato que distingue hipótesis: segunda motoneurona en ambas piernas sin signos de primera motoneurona.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "326-327",
+      "section": "KCC 8.1",
+      "stance": "supports",
+      "says": "El Guillain-Barré da debilidad ascendente progresiva, arreflexia y parestesias en manos y pies, con variantes que afectan a ojos, equilibrio o sensibilidad."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "Table 17.1",
+      "stance": "supports",
+      "says": "Motoneurona inferior: atrofia marcada, hiporreflexia, fasciculaciones/fibrilaciones y distribución segmentaria o de nervio. Motoneurona superior: poca atrofia, hiperreflexia tras el choque, Babinski y clonus, distribución extensa."
+    }
+  ],
+  "verdict": "supported"
+}

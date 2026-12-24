@@ -3,11 +3,36 @@
   "claim": "Heminegligencia aislada → corteza parietal inferior no dominante contralateral (división inferior de la ACM).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "399",
-      "quote": "Right MCA inferior division: Profound left hemineglect. Left visual field and somatosensory deficits are often present … Some mild, left-sided weakness may be present.",
-      "url": null
+      "section": "Tabla 10.1",
+      "stance": "supports",
+      "says": "El infarto de la división inferior de la ACM derecha da negligencia izquierda intensa, a menudo con déficit visual y sensitivo y poca debilidad."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «SENSORY INATTENTION», párr. 7",
+      "stance": "supports",
+      "says": "La heminegligencia es especialmente propia de lesiones del lóbulo parietal inferior derecho, con gravedad proporcional al tamaño de la lesión."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «SENSORY INATTENTION», párr. 3",
+      "stance": "supports",
+      "says": "El paciente con inatención multimodal desatiende el hemiespacio contralateral a la lesión al vestirse o dibujar."
+    },
+    {
+      "src": "karnath2011-21156661",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El mapeo lesión-síntoma vincula la negligencia aguda y crónica con giros temporales superior y medio, ganglios basales y vías fronto-occipitales, no solo con parietal."
+    },
+    {
+      "src": "waxman2011",
+      "page": "260",
+      "section": "Cap. 21, Agnosia / negligencia unilateral",
+      "stance": "partial",
+      "says": "La desatención del hemiespacio opuesto a la lesión se ve sobre todo con daño parietal y es más intensa cuando la lesión es derecha."
     }
   ],
   "verdict": "supported"

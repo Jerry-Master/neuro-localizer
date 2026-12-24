@@ -3,18 +3,44 @@
   "claim": "Debilidad de un brazo con signos de primera motoneurona y sin cara → hemimédula cervical ipsilateral, como alternativa de baja probabilidad.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14E (monoparesia braquial)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "243",
-      "quote": "LOCATIONS RULED OUT: Unlikely anywhere along the corticospinal tract (internal capsule, brainstem, spinal cord) because in that case the face and/or lower extremity would also likely be involved. Rare cases of foramen magnum tumors may initially affect one arm. LOCATIONS RULED IN: Arm area of the primary motor cortex or peripheral nerves supplying the arm.",
-      "url": null
+      "section": "KCC 6.3, Figura 6.14E (monoparesia braquial)",
+      "stance": "supports",
+      "says": "La debilidad aislada de un brazo hace poco probable una lesión de la vía corticoespinal compacta, que afectaría también a cara o pierna; apunta a la corteza del brazo o a sus nervios."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14C (hemiparesia que respeta la cara)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "241-242",
-      "quote": "LOCATIONS RULED IN: Arm and leg area of the motor cortex; corticospinal tract from the lower medulla to the C5 level of cervical spinal cord … Cervical spinal cord (below the pyramidal decussation): ipsilateral to weakness.",
-      "url": null
+      "section": "KCC 6.3, Figura 6.14C (hemiparesia que respeta la cara)",
+      "stance": "supports",
+      "says": "La hemiparesia que respeta la cara se localiza en la corteza de brazo y pierna o en la vía corticoespinal entre el bulbo bajo y C5."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, «Motor Signs and Symptoms and Their Localization», párr. 12",
+      "stance": "supports",
+      "says": "Un déficit de un solo miembro puede ser de motoneurona superior por lesión medular extramedular."
+    },
+    {
+      "src": "haines2015",
+      "page": "287",
+      "section": "Fig. 8-11, correlaciones clínicas, párr. 2",
+      "stance": "partial",
+      "says": "La lesión corticoespinal cervical unilateral debilita brazo y pierna del mismo lado y con el tiempo añade hiperreflexia, espasticidad y Babinski."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 17, Figure 17.4 (leyenda)",
+      "stance": "partial",
+      "says": "La vía corticoespinal cruza mayoritariamente en el bulbo caudal y baja por el cordón lateral; una lesión de ese cordón en la médula causaría déficit motor de brazo del mismo lado."
+    },
+    {
+      "src": "waxman2011",
+      "page": "37",
+      "section": "Cap. 4, «Localización rostrocaudal»",
+      "stance": "partial",
+      "says": "La vía corticoespinal cruza en la unión entre bulbo y médula, por lo que un daño medular debilita el mismo lado, mientras que las fibras espinotalámicas ya han cruzado cerca de su entrada."
     }
   ],
   "verdict": "partial",

@@ -1,0 +1,39 @@
+{
+  "id": "LOC-CRS-035",
+  "claim": "Hallazgo poco específico (hipogloso (XII)) → nivel más concreto que permite la exploración: nervio hipogloso (XII) … o su núcleo en el bulbo.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "563",
+      "section": "KCC 12.x XII",
+      "stance": "supports",
+      "says": "La lesión del nervio hipogloso desvía la lengua protruida hacia el lado lesionado."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 14, «Nuclear Lesions and Intramedullary Cranial Nerve XII Lesions», párr. 1",
+      "stance": "supports",
+      "says": "La lesión del núcleo o nervio XII produce atrofia y fasciculaciones de la hemilengua ipsilateral; las bulbares dorsales suelen ser bilaterales."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 14, «Peripheral Lesions of Cranial Nerve XII», párr. 1",
+      "stance": "supports",
+      "says": "Las lesiones de base de cráneo pueden afectar el XII aisladamente o con IX-XI."
+    },
+    {
+      "src": "haines2015",
+      "page": "310",
+      "section": "Cap. 8, correlaciones clínicas XII",
+      "stance": "supports",
+      "says": "Tanto la lesión del núcleo o fibras como la periférica del XII desvían la lengua hacia el lado dañado."
+    },
+    {
+      "src": "stino2016-27214783",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La parálisis del XII periférico es sobre todo posquirúrgica, idiopática o neoplásica; antecedente de cáncer predice causa tumoral."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "DSC-MABC_LOSS",
+  "claim": "Dato que distingue hipótesis: hipoestesia cara medial del antebrazo (C8–T1 / tronco inferior, no cubital).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "364",
+      "section": "Diagnóstico diferencial cubital",
+      "stance": "partial",
+      "says": "Déficit T1 medial del brazo, Horner o músculos medianos apuntan a plexo inferior o raíz, no a nervio cubital."
+    }
+  ],
+  "verdict": "partial"
+}

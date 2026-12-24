@@ -3,11 +3,41 @@
   "claim": "Síndrome vestibular agudo con impulso cefálico normal, nistagmo que cambia de dirección o skew → origen central (tronco/cerebelo).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 12.6 (HINTS)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "530",
-      "quote": "presence of either normal head impulse test, direction-changing nystagmus in eccentric gaze, or skew deviation is highly sensitive and specific for central lesions, particularly stroke.",
-      "url": null
+      "section": "KCC 12.6 (HINTS)",
+      "stance": "supports",
+      "says": "En el vértigo agudo, un impulso cefálico normal, un nistagmo que cambia de dirección o una desviación oblicua apuntan con mucha fuerza a una causa central, sobre todo ictus."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 11, «Vascular Causes of the Central Vestibular Syndrome», párr. 2",
+      "stance": "supports",
+      "says": "HINTS (impulso cefálico, nistagmo, skew) supera a la RM precoz para descartar ictus posterior; impulso normal, skew, nistagmo cambiante o ataxia troncal grave indican causa central."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 11, «Central Causes of Vertigo», párr. 1",
+      "stance": "supports",
+      "says": "El síndrome vestibular central suele ser más prolongado, con signos de tronco o cerebelo, nistagmo que puede ser vertical o bidireccional y no suprimido por la fijación."
+    },
+    {
+      "src": "shah2023-36453134",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En el síndrome vestibular agudo, HINTS por explorador entrenado es muy sensible para causa central, y un nistagmo bidireccional, vertical o torsional puro y el skew son muy específicos aunque poco sensibles."
+    },
+    {
+      "src": "kim2017-28314977",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Un síndrome vestibular aislado puede deberse a infarto de núcleo vestibular/prepósito, flóculo, amígdala, nódulo o pedúnculo cerebeloso."
+    },
+    {
+      "src": "gottlieb2023-37916744",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La revisión Cochrane respalda HINTS con buena sensibilidad y especificidad razonable en manos entrenadas, con certeza baja."
     }
   ],
   "verdict": "supported"

@@ -1,0 +1,14 @@
+{
+  "id": "DSC-HIT_NORMAL",
+  "claim": "Dato que distingue hipótesis: impulso cefálico normal con vértigo/nistagmo (en el síndrome vestibular agudo, signo central).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "530",
+      "section": "HINTS",
+      "stance": "supports",
+      "says": "En el vértigo, un impulso cefálico normal, nistagmo cambiante o skew son muy indicativos de causa central."
+    }
+  ],
+  "verdict": "supported"
+}

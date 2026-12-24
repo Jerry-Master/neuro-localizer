@@ -1,0 +1,20 @@
+{
+  "id": "DRV-PN-041",
+  "claim": "Caída de dedos de un lado con extensión de muñeca relativamente conservada (desviación radial).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "363",
+      "section": "Neuropatía del interóseo posterior",
+      "stance": "supports",
+      "says": "El interóseo posterior es motor puro: debilidad radial sin afectar tríceps ni sensibilidad."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, anatomía del nervio interóseo posterior",
+      "stance": "supports",
+      "says": "El interóseo posterior es exclusivamente motor (supinador, extensores de dedos y pulgar, cubital posterior)."
+    }
+  ],
+  "verdict": "supported"
+}

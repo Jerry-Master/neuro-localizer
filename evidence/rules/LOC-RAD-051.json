@@ -3,18 +3,43 @@
   "claim": "Debilidad de dorsiflexión, extensión del dedo gordo, eversión E inversión, sin reflejo alterado, hipoestesia del dorso del pie → raíz L5.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 8.6",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "333",
-      "quote": "L4: Iliopsoas, quadriceps; Patellar tendon (knee jerk); Knee, medial lower leg … L5: Foot dorsiflexion, big toe extension, foot eversion, inversion; None; Dorsum of foot, big toe … S1: Foot plantar flexion; Achilles tendon (ankle jerk); Lateral foot, small toe, sole",
-      "url": null
+      "section": "Tabla 8.6",
+      "stance": "supports",
+      "says": "L4: psoas y cuádriceps, rotuliano y rodilla; L5: dorsiflexión, primer dedo, eversión e inversión, sin reflejo, dorso del pie; S1: flexión plantar, aquíleo, borde lateral y planta."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "365",
-      "quote": "In fibular nerve palsy, there is foot drop, with weakness of foot dorsiflexion and eversion, and sensory loss over the dorsolateral foot and shin … L5 radiculopathy includes weakness of foot dorsiflexion, eversion, and inversion, while in fibular nerve palsy, foot inversion is spared",
-      "url": null
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "El peroneo común da pie caído con eversión débil e hipoestesia del dorso del pie; la raíz L5 debilita además la inversión, que el peroneo respeta."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting L5\"",
+      "stance": "supports",
+      "says": "La radiculopatía L5 debilita glúteo medio, tibial posterior y anterior, peroneos y extensor del primer dedo, con rotuliano y aquíleo conservados."
+    },
+    {
+      "src": "haines2015",
+      "page": "439",
+      "section": "Cap. 9, Fig. 9-12",
+      "stance": "partial",
+      "says": "Una hernia L4-L5 medial al receso puede respetar L4 y comprimir raíces que bajan, como L5 y sacras, con déficit de varios miotomas."
+    },
+    {
+      "src": "van2010-20166095",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "Aisladamente, paresia, atrofia, reflejos y sensibilidad discriminan poco la hernia discal como causa de radiculopatía."
+    },
+    {
+      "src": "tawa2017-28231784",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "En radiculopatía lumbosacra los reflejos son bastante específicos y la fuerza y sensibilidad poco sensibles."
     }
   ],
   "verdict": "supported",

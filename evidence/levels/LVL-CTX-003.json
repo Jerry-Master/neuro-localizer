@@ -1,0 +1,21 @@
+{
+  "id": "LVL-CTX-003",
+  "claim": "Contra el nivel «cortex»: la hipoestesia es cruzada (cara de un lado, cuerpo del otro).",
+  "sources": [
+    {
+      "src": "waxman2011",
+      "page": "110",
+      "section": "Cap. 8, par V, correlaciones",
+      "stance": "supports",
+      "says": "Analgesia de la cara ipsilateral y del cuerpo contralateral indica lesión lateral de bulbo o protuberancia baja."
+    },
+    {
+      "src": "haines2015",
+      "page": "277",
+      "section": "Cap. 8, vías trigeminales (Fig. 8-7), correlaciones clínicas, párr. 2",
+      "stance": "supports",
+      "says": "La disociación cruzada del dolor y la temperatura (hemicara de un lado, cuerpo del otro) es típica del territorio de la PICA."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-hip_extension",
+  "claim": "hip_extension: raíces L5, S1, S2 (principal S1), nervio inferior_gluteal.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "325",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "El glúteo mayor depende del glúteo inferior, L5-S2."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "El glúteo mayor (L5-S2) depende del glúteo inferior."
+    }
+  ],
+  "verdict": "supported"
+}

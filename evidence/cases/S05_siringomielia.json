@@ -3,18 +3,16 @@
   "claim": "Siringomielia cervical: pérdida termoalgésica suspendida en esclavina + atrofia de manos + arreflexia de brazos → Sustancia gris central/comisura anterior cervical (C4–T2)",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "291-292",
-      "quote": "In small lesions, damage to spinothalamic fibers crossing in the ventral (anterior) commissure causes bilateral regions of suspended sensory loss to pain and temperature. Lesions of the cervical cord produce the classic cape distribution … With larger lesions, the anterior horn cells are damaged, producing lower motor neuron deficits at the level of the lesion.",
-      "url": null
+      "section": "KCC 7.4 y Figura 7.10",
+      "stance": "supports",
+      "says": "Una lesión centromedular pequeña daña las fibras que cruzan y da una banda de pérdida termoalgésica (en capa si es cervical); si crece, añade signos de segunda motoneurona en su nivel."
     },
     {
-      "ref": "StatPearls: Central Cord Syndrome",
-      "type": "review",
-      "quote": "motor deficits that are disproportionately greater in the upper extremities than the lower extremities … usually maximal in the distal hand muscles",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK441932/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK441932",
+      "stance": "supports",
+      "says": "El síndrome centromedular debilita más los brazos que las piernas, sobre todo las manos."
     }
   ],
   "verdict": "supported",

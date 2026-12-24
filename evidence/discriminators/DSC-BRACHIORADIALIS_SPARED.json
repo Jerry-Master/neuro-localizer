@@ -1,0 +1,19 @@
+{
+  "id": "DSC-BRACHIORADIALIS_SPARED",
+  "claim": "Dato que distingue hipótesis: braquiorradial conservado.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Lesions within the spiral groove\" (lesiones distales al canal)",
+      "stance": "supports",
+      "says": "Las lesiones distales al origen de las ramas del braquiorradial y del extensor radial largo dejan esos músculos y el reflejo radial indemnes."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, lesiones del radial en el codo (interóseo posterior)",
+      "stance": "supports",
+      "says": "En la lesión del interóseo posterior se conserva la extensión radial de muñeca, por lo que no hay muñeca péndula completa."
+    }
+  ],
+  "verdict": "supported"
+}

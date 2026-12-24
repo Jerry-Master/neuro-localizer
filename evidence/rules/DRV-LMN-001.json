@@ -1,0 +1,39 @@
+{
+  "id": "DRV-LMN-001",
+  "claim": "Debilidad de un lado clara con signos de segunda motoneurona (arreflexia o reflejo menor que el del otro lado, atrofia o fasciculaciones; la hipotonía solo apoya).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "63",
+      "section": "Tabla 3.3 y exploración",
+      "stance": "supports",
+      "says": "Atrofia y fasciculaciones son signos de motoneurona inferior."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Motor disturbances\"",
+      "stance": "supports",
+      "says": "La lesión de fibras motoras produce paresia de segunda motoneurona con atrofia e hipotonía."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 1, lesión de motoneurona inferior",
+      "stance": "supports",
+      "says": "La lesión de motoneurona inferior combina debilidad, flacidez, hipotonía, hipo/arreflexia y atrofia tardía."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 16, Concept 16.6, apartado del síndrome de neurona motora inferior, párr. 2",
+      "stance": "supports",
+      "says": "El daño del soma o del axón de la motoneurona inferior produce debilidad con arreflexia, hipotonía, fasciculaciones y fibrilaciones, y más tarde atrofia por denervación."
+    },
+    {
+      "src": "haines2015",
+      "page": "176",
+      "section": "Siringomielia, párr. sobre extensión al asta anterior",
+      "stance": "partial",
+      "says": "La cavidad que alcanza el asta anterior produce una parálisis de tipo motoneurona inferior en los miembros del nivel afectado."
+    }
+  ],
+  "verdict": "supported"
+}

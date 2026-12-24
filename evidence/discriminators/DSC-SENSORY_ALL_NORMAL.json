@@ -1,0 +1,13 @@
+{
+  "id": "DSC-SENSORY_ALL_NORMAL",
+  "claim": "Dato que distingue hipótesis: sensibilidad explorada y normal (va en contra de nervio periférico sensitivo-motor).",
+  "sources": [
+    {
+      "src": "kanji2010-20407062",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En diabéticos, la vibración con diapasón de 128 Hz y el monofilamento son los signos más útiles; su normalidad hace menos probable la neuropatía de fibra gruesa."
+    }
+  ],
+  "verdict": "partial"
+}

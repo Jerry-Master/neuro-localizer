@@ -1,0 +1,33 @@
+{
+  "id": "DSC-VF_QUADRANTANOPIA",
+  "claim": "Dato que distingue hipótesis: cuadrantanopsia homónima (radiación óptica: temporal si superior, parietal si inferior).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "474",
+      "section": "Radiaciones ópticas",
+      "stance": "supports",
+      "says": "Lesión temporal da cuadrantanopsia superior contralateral; parietal, inferior."
+    },
+    {
+      "src": "haines2015",
+      "page": "366",
+      "section": "Vías ópticas, radiaciones",
+      "stance": "supports",
+      "says": "El daño temporal (asa de Meyer) da cuadrantanopsia superior y el parietal cuadrantanopsia inferior, homónimas."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 9, Clinical Applications, asa de Meyer",
+      "stance": "supports",
+      "says": "El daño temporal que alcanza el asa de Meyer produce cuadrantanopsia homónima superior contralateral, y el de la radiación óptica bajo la corteza parietal, inferior."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 7, cuadrantanopsia superior",
+      "stance": "partial",
+      "says": "La cuadrantanopsia superior se asocia a radiaciones ópticas o labio inferior de la cisura calcarina; en series, la mayoría de lesiones son occipitales."
+    }
+  ],
+  "verdict": "supported"
+}

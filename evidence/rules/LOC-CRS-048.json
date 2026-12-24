@@ -1,0 +1,26 @@
+{
+  "id": "LOC-CRS-048",
+  "claim": "Hallazgo poco específico (apraxia constructiva) → nivel más concreto que permite la exploración: corteza parietal de cualquier hemisferio (más grave si es el derecho).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "907",
+      "section": "KCC 19.10",
+      "stance": "supports",
+      "says": "La construcción visuoespacial alterada predomina en lesiones parietales derechas pero puede verse en otras áreas."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «CONSTRUCTIONAL APRAXIA», párr. 1",
+      "stance": "supports",
+      "says": "La apraxia constructiva es característica de lesiones parietales, con rasgos distintos según el lado y más marcada tras lesión derecha."
+    },
+    {
+      "src": "black1984-6723320",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La apraxia constructiva aparece con lesiones de ambos hemisferios, con peor rendimiento en lesiones posteriores derechas sin diferencias estadísticas claras."
+    }
+  ],
+  "verdict": "supported"
+}

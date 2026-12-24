@@ -1,0 +1,20 @@
+{
+  "id": "DSC-TIBIAL_TERRITORY_LOSS",
+  "claim": "Dato que distingue hipótesis: hipoestesia plantar/sural (territorio tibial/S1).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Sciatic nerve\", síndrome de lesión completa",
+      "stance": "supports",
+      "says": "La lesión ciática completa debilita la flexión de rodilla, todos los músculos bajo la rodilla (incluida la flexión plantar) y altera la sensibilidad correspondiente."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "333",
+      "section": "Tabla 8.6",
+      "stance": "partial",
+      "says": "El pie lateral y la planta son territorio sensitivo S1."
+    }
+  ],
+  "verdict": "supported"
+}

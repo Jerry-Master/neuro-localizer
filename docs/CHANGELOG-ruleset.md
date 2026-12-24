@@ -2,6 +2,15 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.16.1 — 2026-12-24
+Fuentes para todo y sin texto ajeno (X-B-01, parte de ALG-F-20). Ninguna regla cambia de comportamiento.
+- **Formato nuevo de `evidence/`**: las citas literales se sustituyen por lo que dice la fuente con palabras propias, y la referencia completa (autores, edición, año, página, DOI o PMID) vive una sola vez en `evidence/sources.json`. También se quitan las citas literales de `docs/medbot-batch-03.md`.
+- **Cobertura**: las 192 reglas y signos, los 79 discriminadores, las 17 exclusiones por nivel y las tablas de músculos, reflejos y raíces tienen fuente. La mayoría tiene dos o más obras distintas (cifra exacta en `docs/evidence/index.md`).
+- **Fuentes en contra**: quedan anotadas con `stance: contradicts`. Las correcciones van en el PR siguiente.
+- **Páginas corregidas** de Blumenfeld: nervio mediano (363), cubital (364), polineuropatía (326) y Parkinson (765).
+- **Página de revisión**: muestra si cada fuente apoya, apoya en parte o va en contra, con el apartado.
+- **Control**: `algo/scripts/book-overlap.py` busca frases copiadas de los libros locales.
+
 ## 0.16.0 — 2026-12-24
 Hallazgos bien explicados, bien contados y con su «por qué no» (ALG-B-06, B-08, B-12, B-13, F-11, F-14, F-22, R-04; UI-F-13, UI-F-18). Motor 0.10.0. El contrato `localization` no cambia; el esquema de exploración añade un campo opcional.
 - **Zonas del cuerpo** (`/sensory/areas/{modalidad}/{zona}/{lado}`): cara, perioral, hombro, brazo, antebrazo, mano, dedos, tórax, abdomen, muslo, pierna, pie y periné. Anotar «cara y brazo» ya no obliga a elegir un dermatoma o un nervio. Las reglas de raíz, nervio, polineuropatía, silla de montar y hemisferio las leen (`algo/src/sensory.ts`). El formulario tiene el grupo «Zonas del cuerpo» y el dictado las entiende.

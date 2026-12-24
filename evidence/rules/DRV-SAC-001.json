@@ -1,0 +1,27 @@
+{
+  "id": "DRV-SAC-001",
+  "claim": "Hipoestesia en silla de montar (S3–S5).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "332",
+      "section": "KCC 8.4 cola de caballo",
+      "stance": "supports",
+      "says": "La pérdida S2-S5 se llama anestesia en silla de montar y puede darse sin debilidad de piernas."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Disturbances of sphincter function\"",
+      "stance": "supports",
+      "says": "La pérdida precoz de esfínteres con anestesia en silla es típica de cono y cola de caballo; lesiones altas extensas también afectan esfínteres."
+    },
+    {
+      "src": "haines2015",
+      "page": "440",
+      "section": "Síndrome de la cola de caballo",
+      "stance": "supports",
+      "says": "La anestesia en silla de montar abarca periné, genitales, nalgas y cara interna de muslos, por afectación de S2 a coccígea."
+    }
+  ],
+  "verdict": "supported"
+}

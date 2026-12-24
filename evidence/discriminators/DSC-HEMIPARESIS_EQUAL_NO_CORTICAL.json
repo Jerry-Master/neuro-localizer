@@ -1,0 +1,27 @@
+{
+  "id": "DSC-HEMIPARESIS_EQUAL_NO_CORTICAL",
+  "claim": "Dato que distingue hipótesis: hemiparesia proporcionada cara = brazo = pierna sin signos corticales.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "241",
+      "section": "Fig. 6.14A hemiparesia pura",
+      "stance": "supports",
+      "says": "La hemiparesia completa sin otros déficits es poco probable que sea cortical."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 1, \"General principles\", localización de la debilidad",
+      "stance": "supports",
+      "says": "La hemiplejía proporcionada (cara, brazo, pierna) motora pura es típica de cápsula interna; también base del puente, pedúnculo y pirámide bulbar."
+    },
+    {
+      "src": "haines2015",
+      "page": "392",
+      "section": "Cápsula interna, brazo posterior",
+      "stance": "partial",
+      "says": "La lesión del brazo posterior puede afectar brazo y pierna opuestos; salvo afectación de la rodilla no hay déficit de nervios craneales."
+    }
+  ],
+  "verdict": "supported"
+}

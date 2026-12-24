@@ -1,0 +1,33 @@
+{
+  "id": "LOC-CRS-067",
+  "claim": "Hallazgo poco específico (desviación lingual sin atrofia) → nivel más concreto que permite la exploración: vía corticolingual del lado de la lesión (desviación hacia el lado débil sin atrofia).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 14, «Supranuclear Lesions», párr. 1",
+      "stance": "supports",
+      "says": "La parálisis lingual central puede deberse a lesión corticobulbar en cualquier punto; la desviación es frecuente tras infarto y suele ir con paresia faciobraquial."
+    },
+    {
+      "src": "haines2015",
+      "page": "236",
+      "section": "Cap. 6, lesiones vasculares del prosencéfalo, cápsula interna (lenticuloestriadas)",
+      "stance": "supports",
+      "says": "El daño de la rodilla de la cápsula interna puede limitar parcialmente los movimientos de la lengua del lado opuesto a la lesión."
+    },
+    {
+      "src": "durieu1994-7676121",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En lesiones hemisféricas la desviación lingual suele verse solo al protruir y se asoció a lesión de cápsula interna posterior y lenticular posterior."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "540",
+      "section": "§12, control supranuclear de pares craneales",
+      "stance": "partial",
+      "says": "El núcleo del XII recibe control cortical predominantemente contralateral, por lo que una lesión corticobulbar debilita el lado opuesto."
+    }
+  ],
+  "verdict": "supported"
+}

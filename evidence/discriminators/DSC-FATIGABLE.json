@@ -1,0 +1,33 @@
+{
+  "id": "DSC-FATIGABLE",
+  "claim": "Dato que distingue hipótesis: fatigabilidad objetiva.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "326-327",
+      "section": "KCC 8.1 miastenia",
+      "stance": "supports",
+      "says": "La debilidad fatigable es propia de la unión neuromuscular."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 1, patrones de debilidad",
+      "stance": "supports",
+      "says": "La debilidad fluctuante, de ojos y proximal, que empeora con el ejercicio y mejora con reposo es característica de la miastenia."
+    },
+    {
+      "src": "haines2015",
+      "page": "287",
+      "section": "Miastenia grave",
+      "stance": "supports",
+      "says": "La debilidad que empeora progresivamente durante el día es el rasgo distintivo de la miastenia."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 6, Clinical Applications, miastenia gravis",
+      "stance": "supports",
+      "says": "La debilidad que aumenta con la actividad sostenida es el rasgo de la miastenia, enfermedad de la unión neuromuscular."
+    }
+  ],
+  "verdict": "supported"
+}

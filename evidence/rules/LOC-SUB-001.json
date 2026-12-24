@@ -3,11 +3,49 @@
   "claim": "Hemiparesia contralateral de cara, brazo y pierna con signos piramidales y sin déficit sensitivo, cortical ni visual → vía corticoespinal (brazo posterior de la cápsula interna o base de la protuberancia; hemiparesia motora pura).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.8 y p. 661",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "660-661",
-      "quote": "Infarction of the corticospinal and corticobulbar tracts causes a lacunar syndrome of contralateral face, arm, and leg weakness, together with dysarthria, also known as dysarthria hemiparesis or pure motor hemiparesis … also commonly seen with lacunar infarcts of the posterior limb of the internal capsule",
-      "url": null
+      "section": "Tabla 14.8 y p. 661",
+      "stance": "supports",
+      "says": "Un infarto lacunar pontino o del brazo posterior de la cápsula da debilidad opuesta de cara, brazo y pierna con disartria (hemiparesia motora pura)."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "241",
+      "section": "KCC 6.3, patrón de hemiparesia pura (Fig. 6.14A)",
+      "stance": "supports",
+      "says": "Una debilidad de cara, brazo y pierna sin otros déficits sitúa la lesión en las fibras corticoespinales y corticobulbares entre la corona radiada y la protuberancia basal (incluidos el brazo posterior de la cápsula y el tercio medio del pedúnculo), en el lado opuesto; suele haber signos de motoneurona superior y disartria."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, «Motor Signs and Symptoms and Their Localization», párr. 9",
+      "stance": "supports",
+      "says": "La hemiplejía capsular suele ser proporcionada y motora pura; base de la protuberancia, pedúnculo y pirámide bulbar dan el mismo cuadro."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «Lacunar Infarctions», párr. 4",
+      "stance": "supports",
+      "says": "El ictus motor puro es el síndrome lacunar más frecuente y procede de cápsula interna, corona radiada o base pontina."
+    },
+    {
+      "src": "schonewille1999-10512908",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En 43 síndromes lacunares estudiados con difusión, el déficit motor puro correspondió a brazo posterior de la cápsula interna, protuberancia, corona radiada o bulbo medial."
+    },
+    {
+      "src": "haines2015",
+      "page": "293-294",
+      "section": "Fig. 8-13, correlaciones clínicas",
+      "stance": "partial",
+      "says": "La lesión capsular (lacunar o lenticuloestriada) debilita brazo y pierna contrarios junto con hemicara inferior y lengua."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 17, Concept 17.2, apartado «The corticospinal and corticobulbar tracts», párr. 3",
+      "stance": "partial",
+      "says": "La vía motora cortical a médula pasa sucesivamente por el brazo posterior de la cápsula interna, el pedúnculo cerebral, la base de la protuberancia (donde va dispersa en haces) y la pirámide bulbar."
     }
   ],
   "verdict": "supported"

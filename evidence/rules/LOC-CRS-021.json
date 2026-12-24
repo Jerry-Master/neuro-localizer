@@ -3,11 +3,31 @@
   "claim": "Visión alterada de un ojo (agudeza, DPAR, defecto monocular o fondo) → ojo o nervio óptico ipsilateral. El papiledema bilateral no cuenta: es hipertensión intracraneal (LOC-CRS-069).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 3, exploración en coma (CN II)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "76",
-      "quote": "Examine both retinas carefully with an ophthalmoscope, looking especially for papilledema, which suggests elevated intracranial pressure.",
-      "url": null
+      "section": "cap. 3, exploración en coma (CN II)",
+      "stance": "supports",
+      "says": "El edema de papila en el fondo de ojo sugiere hipertensión intracraneal."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "473",
+      "section": "§ lesiones retina y nervio óptico",
+      "stance": "supports",
+      "says": "La pérdida visual de un solo ojo sitúa la lesión en ojo, retina o nervio óptico homolateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 7, «Localization of Visual Field Defects», párr. 1",
+      "stance": "supports",
+      "says": "Un defecto monocular suele indicar retina o nervio óptico; el binocular, quiasma o detrás."
+    },
+    {
+      "src": "haines2015",
+      "page": "366",
+      "section": "Cap. 8, vías pupilares/ópticas, correlaciones clínicas",
+      "stance": "supports",
+      "says": "La sección del nervio óptico causa ceguera de ese ojo y abole la respuesta fotomotora al iluminarlo."
     }
   ],
   "verdict": "partial",

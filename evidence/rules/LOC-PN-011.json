@@ -3,11 +3,29 @@
   "claim": "Debilidad de dorsiflexión y extensión del dedo gordo con eversión conservada → nervio peroneo profundo.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "365",
-      "quote": "In fibular nerve palsy, there is foot drop, with weakness of foot dorsiflexion and eversion, and sensory loss over the dorsolateral foot and shin … L5 radiculopathy includes weakness of foot dorsiflexion, eversion, and inversion, while in fibular nerve palsy, foot inversion is spared",
-      "url": null
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "El peroneo común da pie caído con eversión débil e hipoestesia del dorso del pie; la raíz L5 debilita además la inversión, que el peroneo respeta."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The common peroneal nerve\", división profunda y superficial",
+      "stance": "supports",
+      "says": "El peroneo profundo lleva la dorsiflexión del pie y dedos; la eversión depende del peroneo superficial, así que se conserva en lesiones del profundo."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, rotura del tibial anterior frente a causas neurógenas de pie caído",
+      "stance": "supports",
+      "says": "La debilidad de abducción de cadera, eversión o extensores de dedos orienta a lesión neurógena y ayuda a separar peroneo, plexo lumbosacro y raíz L5."
+    },
+    {
+      "src": "masakado2008-18677088",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El sitio más habitual de lesión peronea es la cabeza del peroné, y el pie caído obliga a descartar radiculopatía y causas centrales."
     }
   ],
   "verdict": "partial",

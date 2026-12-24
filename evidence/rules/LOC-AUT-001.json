@@ -3,11 +3,36 @@
   "claim": "Horner aislado → vía oculosimpática ipsilateral, nivel no determinable (central, preganglionar o posganglionar).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.5",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "582-583",
-      "quote": "Horner's syndrome can be caused by lesions anywhere along the sympathetic pathway … 1. Lateral hypothalamus or brainstem 2. Spinal cord 3. First and second thoracic roots (e.g., apical lung tumor [Pancoast syndrome] …) 4. Sympathetic chain 5. Carotid plexus (e.g., carotid dissection)",
-      "url": null
+      "section": "KCC 13.5",
+      "stance": "supports",
+      "says": "El síndrome de Horner puede deberse a una lesión en cualquier punto de la vía simpática: hipotálamo o tronco, médula, raíces T1-T2 (vértice pulmonar), cadena simpática o plexo carotídeo."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «Sympathetic Dysfunction (Horner Syndrome)», párr. 1",
+      "stance": "supports",
+      "says": "El retraso de dilatación de la pupila menor en oscuridad distingue Horner de anisocoria fisiológica, aunque solo se ve en la mitad de los casos."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «Sympathetic Dysfunction (Horner Syndrome)», párr. 5",
+      "stance": "supports",
+      "says": "El Horner puede originarse en cualquiera de tres neuronas: central (hipotálamo a médula C8-T2), preganglionar (raíz, vértice pulmonar, cadena) o posganglionar (carótida, seno cavernoso)."
+    },
+    {
+      "src": "haines2015",
+      "page": "416",
+      "section": "Cap. 8, conexiones hipotalámicas descendentes",
+      "stance": "supports",
+      "says": "El Horner ipsilateral puede originarse en mesencéfalo, tegmento pontino lateral, bulbo lateral o médula cervical; los signos acompañantes fijan el nivel."
+    },
+    {
+      "src": "maloney1980-7425056",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "Muchos síndromes de Horner quedan sin causa; el dolor en brazo (Pancoast) identifica a la mayoría de los debidos a tumor no detectado."
     }
   ],
   "verdict": "supported",

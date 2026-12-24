@@ -3,11 +3,31 @@
   "claim": "Disfunción ejecutiva aislada → corteza prefrontal, con prior −0,3: otros trastornos alejados del lóbulo frontal la imitan.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 19.11, Tabla 19.12",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "921",
-      "quote": "Other disorders, some of which have lesions located remotely from the frontal lobes, may also mimic frontal lobe pathology (see Table 19.12, part III).",
-      "url": null
+      "section": "KCC 19.11, Tabla 19.12",
+      "stance": "supports",
+      "says": "Trastornos situados lejos de los lóbulos frontales pueden imitar un cuadro frontal."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "57",
+      "section": "§3 funciones frontales",
+      "stance": "supports",
+      "says": "Las alteraciones de secuencias, perseveración y cambios de conducta orientan a lóbulos frontales."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «Disturbances of Goal-Oriented Behavior (Executive Function Loss)», párr. 12",
+      "stance": "supports",
+      "says": "El síndrome de la convexidad prefrontal altera funciones ejecutivas."
+    },
+    {
+      "src": "waxman2011",
+      "page": "140",
+      "section": "Cap. 10, corteza prefrontal",
+      "stance": "supports",
+      "says": "La corteza prefrontal planifica, secuencia, prioriza e inhibe la conducta dirigida a metas."
     }
   ],
   "verdict": "partial",

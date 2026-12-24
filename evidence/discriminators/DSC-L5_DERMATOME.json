@@ -1,0 +1,20 @@
+{
+  "id": "DSC-L5_DERMATOME",
+  "claim": "Dato que distingue hipótesis: hipoestesia en dermatoma L5 (cara lateral de pierna incluida).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting L5\"",
+      "stance": "supports",
+      "says": "El dermatoma L5 incluye pierna lateral, dorsomedial del pie y primer dedo."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "347",
+      "section": "L5 vs peroneo",
+      "stance": "partial",
+      "says": "La neuropatía peronea puede imitar la sensibilidad y el pie caído de L5; la sensibilidad sola no discrimina."
+    }
+  ],
+  "verdict": "supported"
+}

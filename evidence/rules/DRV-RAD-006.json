@@ -1,0 +1,33 @@
+{
+  "id": "DRV-RAD-006",
+  "claim": "Alteración sensitiva limitada al dermatoma … de un lado (mapas solapados; zonas autónomas como referencia).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "330",
+      "section": "KCC 8.3 radiculopatía",
+      "stance": "supports",
+      "says": "Por solapamiento de dermatomas, una sola raíz rara vez produce anestesia completa; el pinchazo es más sensible que el tacto."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Sensory symptoms\" de raíz dorsal",
+      "stance": "supports",
+      "says": "Por el solapamiento entre raíces, la lesión de una sola raíz dorsal puede dar poca o ninguna pérdida sensitiva objetiva; su ausencia no la excluye."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 12, Clinical Applications, Dermatomes",
+      "stance": "supports",
+      "says": "Los dermatomas varían entre personas y se solapan mucho, así que lesionar una sola raíz no anestesia por completo su territorio; el solapamiento es mayor para tacto y vibración que para dolor."
+    },
+    {
+      "src": "haines2015",
+      "page": "438",
+      "section": "Fig. 9-11, hernia C5-C6",
+      "stance": "partial",
+      "says": "La radiculopatía cervical altera la sensibilidad solo en la franja cutánea de la raíz comprimida; para C6 incluye el pulgar."
+    }
+  ],
+  "verdict": "supported"
+}

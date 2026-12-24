@@ -1,0 +1,33 @@
+{
+  "id": "LOC-CRS-002",
+  "claim": "Hallazgo poco específico (debilidad o signos de segunda motoneurona) → nivel más concreto que permite la exploración: nervio periférico, plexo o raíz … (o asta anterior); sin reflejos ni tono no se distingue de una lesión central.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323-325",
+      "section": "Tabla 8.1",
+      "stance": "supports",
+      "says": "La debilidad con reparto de nervio o raíz orienta a sistema nervioso periférico homolateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, «Motor Signs and Symptoms and Their Localization», párr. 7",
+      "stance": "supports",
+      "says": "El patrón de motoneurona inferior (flacidez, arreflexia, atrofia, fasciculaciones, sin reflejos patológicos) indica lesión de la neurona o de su axón."
+    },
+    {
+      "src": "haines2015",
+      "page": "33",
+      "section": "Cap. 2, radiculopatía",
+      "stance": "partial",
+      "says": "La radiculopatía da dolor dermatómico y debilidad con hiporreflexia en los músculos de esa raíz, del mismo lado."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 16, Concept 16.6",
+      "stance": "partial",
+      "says": "El daño de motoneuronas inferiores (soma o axón periférico) da paresia, arreflexia, hipotonía, fasciculaciones y atrofia tardía de los músculos afectados."
+    }
+  ],
+  "verdict": "supported"
+}

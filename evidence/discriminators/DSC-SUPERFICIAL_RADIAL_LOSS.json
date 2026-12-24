@@ -1,0 +1,14 @@
+{
+  "id": "DSC-SUPERFICIAL_RADIAL_LOSS",
+  "claim": "Dato que distingue hipótesis: hipoestesia dorso radial de la mano (radial superficial).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "363",
+      "section": "Nervio radial superficial",
+      "stance": "supports",
+      "says": "La compresión de la rama superficial da déficit sensitivo aislado dorsolateral de la mano."
+    }
+  ],
+  "verdict": "supported"
+}

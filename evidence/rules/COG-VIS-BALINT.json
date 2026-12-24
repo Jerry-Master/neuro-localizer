@@ -1,0 +1,26 @@
+{
+  "id": "COG-VIS-BALINT",
+  "claim": "Patrón de visuoespacial → síndrome de Bálint: región parieto-occipital bilateral.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "925",
+      "section": "KCC 19.12",
+      "stance": "supports",
+      "says": "El síndrome de Balint (simultagnosia, ataxia óptica, apraxia ocular) se debe a lesiones parietooccipitales dorsolaterales bilaterales."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «PCA Syndrome», párr. 6",
+      "stance": "supports",
+      "says": "El infarto bilateral occipitoparietal puede originar síndrome de Bálint."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «VISUAL SIMULTANAGNOSIA», párr. 2",
+      "stance": "supports",
+      "says": "El síndrome de Bálint sigue a lesiones parietooccipitales bilaterales de la convexidad."
+    }
+  ],
+  "verdict": "supported"
+}

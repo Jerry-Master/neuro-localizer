@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-shoulder_initial_abduction",
+  "claim": "shoulder_initial_abduction: raíces C5, C6 (principal C5), nervio suprascapular.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "El supraespinoso depende del nervio supraescapular (C5-C6) e inicia la abducción."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "El supraescapular (C5-C6) inerva supraespinoso e infraespinoso."
+    }
+  ],
+  "verdict": "supported"
+}

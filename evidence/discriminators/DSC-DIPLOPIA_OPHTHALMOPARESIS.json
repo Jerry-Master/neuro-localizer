@@ -1,0 +1,26 @@
+{
+  "id": "DSC-DIPLOPIA_OPHTHALMOPARESIS",
+  "claim": "Dato que distingue hipótesis: diplopía u oftalmoparesia (orienta a la unión neuromuscular).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 8, miopatías y motilidad ocular",
+      "stance": "supports",
+      "says": "La mayoría de distrofias (Duchenne, Becker, facioescapulohumeral) respetan los músculos extraoculares."
+    },
+    {
+      "src": "haines2015",
+      "page": "309",
+      "section": "Eferencias craneales, miastenia",
+      "stance": "supports",
+      "says": "En la miastenia, diplopía o ptosis son la presentación en cerca de la mitad de los casos y aparecen en la gran mayoría a lo largo de la enfermedad."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 6, Clinical Applications, miastenia gravis",
+      "stance": "supports",
+      "says": "La miastenia afecta con frecuencia la musculatura ocular y los párpados, con diplopía y ptosis."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "LOC-CRS-037",
+  "claim": "Hallazgo poco específico (síndrome de Horner) → nivel más concreto que permite la exploración: vía simpática … (síndrome de Horner: hipotálamo, tronco, médula cervical, ápex pulmonar o carótida; nivel no determinable).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "585",
+      "section": "KCC 13.5",
+      "stance": "supports",
+      "says": "La ptosis de Horner es leve y debe distinguirse de III par, miastenia, masa orbitaria o causa senil."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «Sympathetic Dysfunction (Horner Syndrome)», párr. 5",
+      "stance": "supports",
+      "says": "La vía oculosimpática va del hipotálamo posterolateral por tronco y médula lateral a la cadena y la carótida."
+    },
+    {
+      "src": "haines2015",
+      "page": "416",
+      "section": "Conexiones hipotalámicas, fibras hipotalamoespinales",
+      "stance": "supports",
+      "says": "Horner homolateral por daño de fibras hipotalamoespinales en mesencéfalo, puente lateral, bulbo lateral o médula cervical."
+    },
+    {
+      "src": "haines2015",
+      "page": "475",
+      "section": "Cap. 11, respuesta razonada 15",
+      "stance": "supports",
+      "says": "El Horner es del mismo lado que la lesión, tanto en tronco lateral como en médula cervical."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 21, Clinical Applications «Horner’s Syndrome»",
+      "stance": "supports",
+      "says": "El Horner (miosis, ptosis, enoftalmos ipsilaterales) puede originarse en cualquier punto de la vía simpática: tronco, médula torácica alta, cadena o ganglio cervical superior; causas típicas en vértice pulmonar, cuello o tiroides."
+    },
+    {
+      "src": "maloney1980-7425056",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "Muchos síndromes de Horner quedan sin causa; el dolor en brazo (Pancoast) identifica a la mayoría de los debidos a tumor no detectado."
+    }
+  ],
+  "verdict": "supported"
+}

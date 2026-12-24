@@ -3,11 +3,9 @@
   "claim": "Distrofia miotónica tipo 1: debilidad facial bilateral + ptosis + debilidad distal + cuello, miotonía (sin campo) → Músculo (distrofia miotónica, patrón distal + facial)",
   "sources": [
     {
-      "ref": "StatPearls: Myopathy",
-      "type": "review",
-      "quote": "myopathies typically involve motor impairment without sensory symptoms",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562290/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK562290",
+      "stance": "supports",
+      "says": "Las miopatías dan déficit motor sin síntomas sensitivos."
     }
   ],
   "verdict": "partial",

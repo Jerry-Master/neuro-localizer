@@ -1,0 +1,27 @@
+{
+  "id": "LOC-CRS-036",
+  "claim": "Hallazgo poco específico (debilidad facial inferior aislada) → nivel más concreto que permite la exploración: nervio facial (VII) … (parálisis periférica parcial o incipiente: poco probable si la frente y el cierre ocular son normales).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 10, lesiones supranucleares (parálisis facial central), párr. 1",
+      "stance": "supports",
+      "says": "En la lesión central la debilidad facial predomina en la zona peribucal, aunque puede afectar parcialmente al orbicular."
+    },
+    {
+      "src": "haines2015",
+      "page": "392",
+      "section": "Cap. 8, cápsula interna, correlaciones clínicas",
+      "stance": "contradicts",
+      "says": "La debilidad limitada a la mitad inferior de la cara corresponde a lesión de fibras corticonucleares del lado opuesto, a diferencia de la parálisis de Bell."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "245",
+      "section": "§ debilidad facial aislada",
+      "stance": "partial",
+      "says": "Con sensibilidad u otros pares o signos motores alterados hay que buscar lesión central; el patrón periférico aislado es el que localiza en el nervio."
+    }
+  ],
+  "verdict": "supported"
+}

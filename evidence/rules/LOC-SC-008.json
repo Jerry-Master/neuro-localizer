@@ -3,11 +3,37 @@
   "claim": "Monoparesia crural con signos de primera motoneurona sin otros hallazgos → hemimédula torácica ipsilateral (por debajo de T1), a distinguir de la corteza paracentral contralateral.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14F (monoparesia crural)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "243",
-      "quote": "LOCATIONS RULED IN: Leg area of the primary motor cortex along the medial surface of the frontal lobe, lateral corticospinal tract below T1 in the spinal cord, or peripheral nerves supplying the leg. SIDE OF LESION: Motor cortex: contralateral to weakness. Spinal cord or peripheral nerves: ipsilateral to weakness.",
-      "url": null
+      "section": "KCC 6.3, Figura 6.14F (monoparesia crural)",
+      "stance": "supports",
+      "says": "La debilidad aislada de una pierna puede venir de la corteza frontal medial opuesta, de la médula por debajo de T1 o de los nervios de ese lado."
+    },
+    {
+      "src": "haines2015",
+      "page": "288",
+      "section": "Fig. 8-11, correlaciones clínicas",
+      "stance": "supports",
+      "says": "Una lesión de un solo lado a altura torácica puede causar parálisis de la pierna de ese mismo lado."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, «Motor Signs and Symptoms and Their Localization», párr. 12",
+      "stance": "partial",
+      "says": "La debilidad de un solo miembro puede deberse a lesión medular de la vía corticoespinal ipsilateral (como en Brown-Séquard)."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 17, Figure 17.4 (leyenda)",
+      "stance": "partial",
+      "says": "La vía corticoespinal cruza mayoritariamente en el bulbo caudal y baja por el cordón lateral; una lesión de ese cordón en la médula causaría déficit motor de pierna del mismo lado."
+    },
+    {
+      "src": "waxman2011",
+      "page": "37",
+      "section": "Cap. 4, «Localización rostrocaudal»",
+      "stance": "partial",
+      "says": "Una pierna débil aislada puede deberse a sus nervios o a la vía corticoespinal en cualquier punto desde la corteza hasta la médula lumbar."
     }
   ],
   "verdict": "supported"

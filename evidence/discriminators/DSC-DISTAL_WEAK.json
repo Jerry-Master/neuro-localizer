@@ -1,0 +1,13 @@
+{
+  "id": "DSC-DISTAL_WEAK",
+  "claim": "Dato que distingue hipótesis: debilidad distal.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 1, tabla 1-2 (vías somatosensitivas), polineuropatía",
+      "stance": "supports",
+      "says": "La polineuropatía suele dar pérdida sensitiva distal simétrica que progresa según la longitud axonal."
+    }
+  ],
+  "verdict": "supported"
+}

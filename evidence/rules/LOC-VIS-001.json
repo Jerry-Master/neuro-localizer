@@ -3,13 +3,40 @@
   "claim": "Pérdida visual monocular (escotoma, defecto altitudinal o agudeza reducida con DPAR) → nervio óptico ipsilateral.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 11.2 y Figura 11.15",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "473",
-      "quote": "Lesions of the optic nerve cause monocular visual loss or monocular scotomas, which may be partial or incomplete … Common causes include glaucoma, optic neuritis, elevated intracranial pressure, anterior ischemic optic neuropathy",
-      "url": null
+      "section": "KCC 11.2 y Figura 11.15",
+      "stance": "supports",
+      "says": "La lesión del nervio óptico da pérdida visual o escotoma de un solo ojo; entre sus causas están la neuritis, la isquemia y el glaucoma."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 7, «Localization of Visual Field Defects», párr. 1",
+      "stance": "supports",
+      "says": "El defecto campimétrico monocular localiza en retina o nervio óptico."
+    },
+    {
+      "src": "haines2015",
+      "page": "366",
+      "section": "Cap. 8, vías ópticas/pupilares, Correlaciones clínicas (Fig. 8-45/8-47)",
+      "stance": "supports",
+      "says": "La sección del nervio óptico deja ciego ese ojo y suprime la respuesta pupilar directa de él y la consensual del otro, mientras que iluminar el ojo sano contrae ambas pupilas."
+    },
+    {
+      "src": "haines2015",
+      "page": "89",
+      "section": "Cap. 2, relaciones vasculares del quiasma, párr. 1",
+      "stance": "supports",
+      "says": "Dañar un nervio óptico causa amaurosis del mismo ojo con pérdida de la aferencia del reflejo fotomotor."
+    },
+    {
+      "src": "waxman2011",
+      "page": "208",
+      "section": "Cap. 15, Correlaciones clínicas, párr. 2",
+      "stance": "supports",
+      "says": "Cuando la alteración visual se limita a un ojo, el origen suele estar en el propio globo, la retina o el nervio óptico de ese lado."
     }
   ],
   "verdict": "supported",
-  "notes": "Sin DPAR, un defecto monocular puede ser retiniano («A lesion of the retina causes a monocular scotoma»); la regla lo dice en el texto."
+  "notes": "Sin DPAR, un defecto monocular puede ser retiniano; la regla lo dice en el texto."
 }

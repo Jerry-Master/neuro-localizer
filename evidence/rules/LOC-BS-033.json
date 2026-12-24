@@ -3,11 +3,31 @@
   "claim": "III par ipsilateral + ataxia contralateral sin hemiparesia → tegmento mesencefálico (Claude).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.9",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "662",
-      "quote": "Midbrain tegmentum, Claude's syndrome … Oculomotor nerve fascicles: Ipsilateral third-nerve palsy; Red nucleus, superior cerebellar peduncle fibers: Contralateral ataxia",
-      "url": null
+      "section": "Tabla 14.9",
+      "stance": "supports",
+      "says": "En el tegmento mesencefálico (Claude) coinciden el III del mismo lado y ataxia opuesta por afectación del núcleo rojo y el pedúnculo cerebeloso superior."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 15, «Dorsal Cranial Nerve III Fascicular Syndromes (Benedikt Syndrome)», párr. 2",
+      "stance": "supports",
+      "says": "Claude: lesión tegmental dorsal (núcleo rojo dorsal y brachium conjunctivum) con III y ataxia cerebelosa marcada sin hemibalismo."
+    },
+    {
+      "src": "haines2015",
+      "page": "217",
+      "section": "Cap. 6, síndrome de Claude, tabla",
+      "stance": "supports",
+      "says": "La lesión mesencefálica que afecta III y núcleo rojo con sus fibras cerebelotalámicas da oftalmoparesia con midriasis del mismo lado y ataxia o temblor del opuesto."
+    },
+    {
+      "src": "haines2015",
+      "page": "482",
+      "section": "Cap. 11, respuesta 47",
+      "stance": "supports",
+      "says": "En un caso con III izquierdo y ataxia-temblor derechos sin déficit sensitivo, la lesión se sitúa en el mesencéfalo izquierdo, por la vecindad entre fibras del III y el haz cerebelotalámico."
     }
   ],
   "verdict": "supported"

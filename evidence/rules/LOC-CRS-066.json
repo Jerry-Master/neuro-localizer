@@ -1,0 +1,20 @@
+{
+  "id": "LOC-CRS-066",
+  "claim": "Hallazgo poco específico (reflejo mandibular exaltado) → nivel más concreto que permite la exploración: vía corticobulbar bilateral (supranuclear, pseudobulbar).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 9, «Supranuclear Lesions», párr. 1",
+      "stance": "supports",
+      "says": "La parálisis seudobulbar por lesión bilateral de motoneurona superior cursa con reflejo mandibular exaltado y paresia masticatoria."
+    },
+    {
+      "src": "haines2015",
+      "page": "326",
+      "section": "Fig. 8-28, reflejo mandibular",
+      "stance": "partial",
+      "says": "El reflejo mandibular tiene conexiones bilaterales al núcleo motor del V y suele estar exaltado en la ELA."
+    }
+  ],
+  "verdict": "supported"
+}

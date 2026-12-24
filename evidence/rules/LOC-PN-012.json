@@ -3,11 +3,29 @@
   "claim": "Pie caído con afectación peronea + bíceps femoral (cabeza corta) o reflejo aquíleo → nervio ciático, división peronea.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "364",
-      "quote": "There is weakness of all foot and ankle muscles and of knee flexion, loss of the Achilles tendon reflex, and sensory loss in the foot and lateral leg below the knee",
-      "url": null
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "La lesión del ciático debilita todo el pie y el tobillo y la flexión de la rodilla, con aquíleo abolido e hipoestesia del pie y de la cara lateral de la pierna."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Sciatic nerve\", lesiones",
+      "stance": "supports",
+      "says": "En las lesiones del ciático la división peronea se afecta más que la tibial en la mayoría de casos, por lo que pueden simular una peronea."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Sciatic nerve\", síndrome de lesión completa",
+      "stance": "supports",
+      "says": "La lesión ciática completa debilita la flexión de rodilla, todos los músculos bajo la rodilla (incluida la flexión plantar) y altera la sensibilidad correspondiente."
+    },
+    {
+      "src": "goh1996-8893932",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La neuropatía ciática afecta a menudo de forma preferente a la división peronea y puede imitar una lesión peronea distal."
     }
   ],
   "verdict": "partial",

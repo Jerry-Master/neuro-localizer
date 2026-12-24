@@ -3,11 +3,43 @@
   "claim": "Debilidad facio-braquial contralateral con heminegligencia → corteza frontoparietal no dominante (división superior de la ACM derecha).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "399",
-      "quote": "Right MCA superior division: Left face and arm weakness of the upper motor neuron type. Left hemineglect is present to a variable extent.",
-      "url": null
+      "section": "Tabla 10.1",
+      "stance": "supports",
+      "says": "El infarto de la división superior de la ACM derecha da debilidad de cara y brazo izquierdos con negligencia de grado variable."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «MCA Syndrome», párr. 5",
+      "stance": "supports",
+      "says": "El infarto de la división inferior derecha de la cerebral media puede causar negligencia visual izquierda además de defecto campimétrico contralateral."
+    },
+    {
+      "src": "beume2018-30355088",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Afasia y negligencia son marcadores de afectación cortical y detectan oclusión de gran vaso mejor que el déficit motor."
+    },
+    {
+      "src": "vidale2018-29430622",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En la revisión de escalas prehospitalarias, las que incluyen heminegligencia predicen mejor la oclusión de gran vaso."
+    },
+    {
+      "src": "waxman2011",
+      "page": "41",
+      "section": "Cap. 4, ejemplo clínico 4-5",
+      "stance": "supports",
+      "says": "Desatención del hemicuerpo y hemiespacio izquierdos con apraxia del vestir y hemiparesia izquierda leve apunta a una lesión hemisférica derecha."
+    },
+    {
+      "src": "waxman2011",
+      "page": "302",
+      "section": "Cap. 25, caso 26",
+      "stance": "supports",
+      "says": "Parálisis flácida, pérdida sensitiva y negligencia izquierdas de instauración brusca se interpretan como infarto de la cerebral media derecha, cortical o de la sustancia blanca subyacente."
     }
   ],
   "verdict": "supported",

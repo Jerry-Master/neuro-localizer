@@ -1,0 +1,33 @@
+{
+  "id": "DSC-THORACIC_LEVEL",
+  "claim": "Dato que distingue hipótesis: nivel sensitivo en L1 o por encima (médula, no cola de caballo).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Cauda equina lesions\"",
+      "stance": "supports",
+      "says": "La cola de caballo corresponde a raíces lumbosacras por debajo de L3, con reflejos rotulianos variables y aquíleos ausentes."
+    },
+    {
+      "src": "hellmann2013-22575059",
+      "section": "Resumen",
+      "stance": "contradicts",
+      "says": "Un nivel sensitivo torácico puede originarse en la médula cervical o en el encéfalo, varios segmentos por encima."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "332",
+      "section": "KCC 8.4",
+      "stance": "partial",
+      "says": "La cola de caballo comprende raíces bajo L1-L2."
+    },
+    {
+      "src": "haines2015",
+      "page": "440",
+      "section": "Fig. 9-13, cisterna lumbar",
+      "stance": "partial",
+      "says": "Las raíces de la cola de caballo se sitúan en el saco lumbar, desde alrededor de L1-L2 hasta S2; por tanto su compresión no explica un nivel por encima."
+    }
+  ],
+  "verdict": "supported"
+}

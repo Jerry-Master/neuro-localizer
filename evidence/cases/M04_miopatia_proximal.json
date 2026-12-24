@@ -3,11 +3,9 @@
   "claim": "Miopatía proximal simétrica (cintura escapular y pélvica + flexores del cuello), ROT y sensibilidad normales → Músculo (miopatía proximal)",
   "sources": [
     {
-      "ref": "StatPearls: Myopathy",
-      "type": "review",
-      "quote": "myopathies typically involve motor impairment without sensory symptoms … sensory nerve conduction studies fall within the normal range",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562290/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK562290",
+      "stance": "supports",
+      "says": "Las miopatías dan déficit motor sin síntomas sensitivos y con conducción sensitiva normal."
     }
   ],
   "verdict": "supported",

@@ -1,0 +1,27 @@
+{
+  "id": "TAB-MUS-hallux_extension",
+  "claim": "hallux_extension: raíces L4, L5, S1 (principal L5), nervio common_peroneal.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "325",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "partial",
+      "says": "El extensor largo del dedo gordo depende del peroneo profundo, L5-S1."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "partial",
+      "says": "El extensor largo del primer dedo (L5-S1) es del peroneo profundo."
+    },
+    {
+      "src": "haines2015",
+      "page": "439",
+      "section": "Cap. 9, Fig. 9-12, hernia L4-L5 medial",
+      "stance": "partial",
+      "says": "Si una hernia alcanza las raíces descendentes L5 y sacras, se debilita la extensión del primer dedo del pie."
+    }
+  ],
+  "verdict": "partial"
+}

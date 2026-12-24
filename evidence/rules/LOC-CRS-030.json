@@ -1,0 +1,34 @@
+{
+  "id": "LOC-CRS-030",
+  "claim": "Hallazgo poco específico (debilidad facial inferior) → nivel más concreto que permite la exploración: vía corticobulbar del lado de la lesión (corteza motora facial, corona radiada/cápsula interna o tronco alto).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "244",
+      "section": "Fig. 6.14H, debilidad facial central",
+      "stance": "supports",
+      "says": "La debilidad facial que respeta relativamente la frente indica lesión de motoneurona superior en corteza motora o rodilla capsular contralateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, «Motor Signs and Symptoms and Their Localization», párr. 9",
+      "stance": "supports",
+      "says": "Los músculos faciales superiores tienen inervación cortical bilateral, por lo que la debilidad solo inferior indica lesión supranuclear contralateral."
+    },
+    {
+      "src": "haines2015",
+      "page": "475",
+      "section": "Cap. 11, respuesta 17",
+      "stance": "supports",
+      "says": "Una debilidad facial limitada a la parte baja indica daño supranuclear contralateral, p. ej. en la rodilla de la cápsula interna."
+    },
+    {
+      "src": "waxman2011",
+      "page": "111",
+      "section": "Cap. 8, par VII, correlaciones clínicas",
+      "stance": "supports",
+      "says": "La debilidad facial de tipo central puede originarse, por ejemplo, en una isquemia de la corteza motora del hemisferio opuesto o en cualquier punto de la vía corticobulbar antes del núcleo."
+    }
+  ],
+  "verdict": "supported"
+}

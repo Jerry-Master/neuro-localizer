@@ -3,11 +3,11 @@
   "claim": "Neuropatía femoral izquierda (cuádriceps + psoas, rotuliano abolido, safeno), aductores normales → Nervio femoral izquierdo (aductores respetados lo separan de L3–L4)",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "364",
-      "quote": "Abnormalities include weakness of thigh flexion and knee extension, loss of the patellar reflex, and sensory loss in the anterior thigh … L3 or L4 radiculopathy, however, may include weakness of thigh adduction (obturator nerve), a feature not associated with femoral neuropathy",
-      "url": null
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "La neuropatía femoral debilita la flexión de cadera y la extensión de rodilla y abole el rotuliano; si falla la aducción del muslo hay que pensar en L3-L4."
     }
   ],
   "verdict": "supported",

@@ -1,0 +1,27 @@
+{
+  "id": "DSC-FRONTAL_RELEASE",
+  "claim": "Dato que distingue hipótesis: reflejos de liberación frontal (prensión, palmomentoniano…).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "44",
+      "section": "§ frontal",
+      "stance": "supports",
+      "says": "Los reflejos de liberación reaparecen en adultos con lesiones frontales."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 20, lóbulo frontal, cara medial",
+      "stance": "supports",
+      "says": "Las lesiones frontales mediales pueden dar reflejo de prensión de mano y pie."
+    },
+    {
+      "src": "haines2015",
+      "page": "328",
+      "section": "Fig. 8-31, reflejos primitivos",
+      "stance": "supports",
+      "says": "Los reflejos de succión y hociqueo pueden reaparecer en el adulto con disfunción frontal, demencia o degeneración."
+    }
+  ],
+  "verdict": "supported"
+}

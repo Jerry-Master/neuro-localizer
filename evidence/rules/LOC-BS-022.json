@@ -3,11 +3,42 @@
   "claim": "Aducción limitada de un ojo con nistagmo del ojo abductor y convergencia conservada → fascículo longitudinal medial del mismo lado (OIN).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.8",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "589",
-      "quote": "By definition, the side of the INO is the side of the lesion in the MLF … In an INO, eye adduction on the affected side is impaired with horizontal gaze but is often spared during convergence",
-      "url": null
+      "section": "KCC 13.8",
+      "stance": "supports",
+      "says": "El lado de la oftalmoplejía internuclear es el del fascículo longitudinal medial dañado: ese ojo no aduce al mirar de lado, pero suele converger."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 15, «RAYMOND–CESTAN SYNDROME», párr. 1",
+      "stance": "supports",
+      "says": "Raymond-Cestan (puente rostral): INO ipsilateral, ataxia/temblor contralateral e hipoestesia contralateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «MLF Syndrome or INO», párr. 8",
+      "stance": "supports",
+      "says": "La INO da déficit de aducción ipsilesional con nistagmo del ojo abductor contralateral, convergencia habitualmente conservada y posible skew con el ojo ipsilesional más alto."
+    },
+    {
+      "src": "haines2015",
+      "page": "294",
+      "section": "Cap. 8, vías corticonucleares, correlaciones clínicas",
+      "stance": "supports",
+      "says": "La oftalmoplejía internuclear se debe a una lesión del fascículo longitudinal medial en cualquier punto entre los núcleos del VI y del III."
+    },
+    {
+      "src": "keane2005-15883257",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La oftalmoplejía internuclear es muy localizadora; sus causas principales son infarto y esclerosis múltiple, con más de un cuarto por otras."
+    },
+    {
+      "src": "de1999-10525768",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El síndrome del uno y medio (parálisis de mirada a un lado e INO al otro) indica tegmento pontino dorsal ipsilateral (PPRF/núcleo VI y FLM), a menudo con parálisis facial."
     }
   ],
   "verdict": "supported"

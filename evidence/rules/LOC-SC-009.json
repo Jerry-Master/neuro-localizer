@@ -3,11 +3,37 @@
   "claim": "Horner + déficit C8–T1 ipsilateral ± signos piramidales o pérdida disociada → médula C8–T2 (centro ciliospinal).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.5",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "582-583",
-      "quote": "Horner's syndrome can be caused by lesions anywhere along the sympathetic pathway … 1. Lateral hypothalamus or brainstem 2. Spinal cord 3. First and second thoracic roots (e.g., apical lung tumor [Pancoast syndrome] …) 4. Sympathetic chain 5. Carotid plexus (e.g., carotid dissection)",
-      "url": null
+      "section": "KCC 13.5",
+      "stance": "supports",
+      "says": "El síndrome de Horner puede deberse a una lesión en cualquier punto de la vía simpática: hipotálamo o tronco, médula, raíces T1-T2 (vértice pulmonar), cadena simpática o plexo carotídeo."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Lesions of the Eighth Cervical and First Thoracic Segments», párr. 1",
+      "stance": "supports",
+      "says": "Las lesiones medulares C8-T1 pueden producir síndrome de Horner con debilidad de la mano."
+    },
+    {
+      "src": "haines2015",
+      "page": "366-367",
+      "section": "Vías pupilares, correlaciones clínicas",
+      "stance": "partial",
+      "says": "Interrumpir la vía descendente del hipotálamo hasta la columna intermediolateral torácica alta (p. ej. siringobulbia o lesión bulbar) produce Horner del mismo lado."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 21, Clinical Applications «Horner’s Syndrome»",
+      "stance": "partial",
+      "says": "El síndrome de Horner es ipsilateral a la lesión de la cadena simpática; puede originarse en las neuronas preganglionares de la columna intermediolateral torácica alta, que para pupila y párpado están en T1–T3, o en la vía descendente del tronco, la cadena o el ganglio cervical superior."
+    },
+    {
+      "src": "waxman2011",
+      "page": "247",
+      "section": "Cap. 20, «Síndrome de Horner»",
+      "stance": "partial",
+      "says": "El Horner es ipsolateral a la interrupción simpática, que puede estar en tronco encefálico, médula torácica alta, cadena cervical o plexo carotídeo."
     }
   ],
   "verdict": "partial",

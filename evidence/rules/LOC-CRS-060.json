@@ -1,0 +1,40 @@
+{
+  "id": "LOC-CRS-060",
+  "claim": "Hallazgo poco específico (parálisis de la mirada horizontal) → nivel más concreto que permite la exploración: protuberancia … (centro de la mirada horizontal).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "589",
+      "section": "Fig. 13.13",
+      "stance": "supports",
+      "says": "La lesión del núcleo del VI o de la FRPP causa parálisis de la mirada horizontal homolateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «P ONTINE LESIONS», párr. 1",
+      "stance": "supports",
+      "says": "La lesión pontina del núcleo del VI da parálisis de mirada conjugada ipsilateral, no vencible con maniobras vestibulares."
+    },
+    {
+      "src": "haines2015",
+      "page": "103",
+      "section": "Cap. 3, Fig. 3-8, lesiones 4 y 5",
+      "stance": "supports",
+      "says": "Las lesiones del núcleo del VI o de la formación reticular paramediana del puente impiden mirar hacia el lado lesionado."
+    },
+    {
+      "src": "haines2015",
+      "page": "294",
+      "section": "Cap. 8, correlaciones clínicas corticonucleares, párr. 1",
+      "stance": "contradicts",
+      "says": "Una lesión cortical también causa paresia transitoria de la mirada, con los ojos desviados hacia el hemisferio dañado y alejados de la hemiplejía."
+    },
+    {
+      "src": "de1999-10525768",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El síndrome del uno y medio (parálisis de mirada a un lado e INO al otro) indica tegmento pontino dorsal ipsilateral (PPRF/núcleo VI y FLM), a menudo con parálisis facial."
+    }
+  ],
+  "verdict": "supported"
+}

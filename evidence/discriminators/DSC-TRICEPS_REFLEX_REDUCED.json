@@ -1,0 +1,27 @@
+{
+  "id": "DSC-TRICEPS_REFLEX_REDUCED",
+  "claim": "Dato que distingue hipótesis: reflejo tricipital disminuido (C7).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "332",
+      "section": "Tabla 8.5",
+      "stance": "supports",
+      "says": "La radiculopatía C7 reduce el reflejo tricipital."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting C7\"",
+      "stance": "supports",
+      "says": "Un reflejo tricipital disminuido apoya raíz C7."
+    },
+    {
+      "src": "haines2015",
+      "page": "322",
+      "section": "Fig. 8-23, reflejos miotáticos",
+      "stance": "supports",
+      "says": "El reflejo tricipital depende de C7 y C8."
+    }
+  ],
+  "verdict": "supported"
+}

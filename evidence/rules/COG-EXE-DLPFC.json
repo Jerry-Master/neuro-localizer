@@ -1,0 +1,33 @@
+{
+  "id": "COG-EXE-DLPFC",
+  "claim": "Patrón de funciones ejecutivas → circuito prefrontal dorsolateral (planificación, abstracción, flexibilidad, fluidez fonémica).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «Disturbances of Goal-Oriented Behavior (Executive Function Loss)», párr. 12",
+      "stance": "supports",
+      "says": "La convexidad prefrontal lateral sostiene control temporal de la acción, inhibición, automonitorización y flexibilidad cognitiva."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "918",
+      "section": "Tabla 19.10",
+      "stance": "partial",
+      "says": "Perseveración y cambio de set se exploran como función frontal, aunque las pruebas no son específicas."
+    },
+    {
+      "src": "godefroy2023-37207410",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La fluidez verbal se asocia a lesiones izquierdas de frontal inferior, ínsula, lenticular, polo temporal y tractos/tálamo, no solo a la corteza dorsolateral."
+    },
+    {
+      "src": "waxman2011",
+      "page": "257",
+      "section": "Cap. 21, Funciones del lóbulo frontal",
+      "stance": "partial",
+      "says": "Los frontales sostienen abstracción, planificación, solución de problemas y secuenciación; el daño dorsolateral cursa sobre todo con apatía."
+    }
+  ],
+  "verdict": "supported"
+}

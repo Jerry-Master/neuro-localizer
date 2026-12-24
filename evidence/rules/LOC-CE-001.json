@@ -3,46 +3,97 @@
   "claim": "Debilidad de las piernas de segunda motoneurona (a menudo asimétrica) con anestesia en silla de montar o disfunción esfinteriana → cola de caballo. Sin signos de primera motoneurona y con todas las modalidades afectadas.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.4",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "332",
-      "quote": "Impaired function of multiple nerve roots below L1 or L2 is called cauda equina syndrome … Sensory loss in an S2 to S5 distribution is sometimes called saddle anesthesia.",
-      "url": null
+      "section": "KCC 8.4",
+      "stance": "supports",
+      "says": "La cola de caballo es la afectación de varias raíces por debajo de L1-L2; la pérdida sensitiva S2-S5 da la anestesia en silla de montar."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 6 (paraparesia)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "246",
-      "quote": "Cauda equina syndrome is associated with sphincter and erectile dysfunction, sensory loss in lumbar or sacral dermatomes, and lower motor neuron signs",
-      "url": null
+      "section": "cap. 6 (paraparesia)",
+      "stance": "supports",
+      "says": "La cola de caballo asocia disfunción de esfínteres y eréctil, déficit sensitivo lumbar o sacro y signos de segunda motoneurona."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 (síndrome medular anterior)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "292",
-      "quote": "Damage to the anterolateral pathways causes loss of pain and temperature sensation below the level of the lesion",
-      "url": null
+      "section": "KCC 7.4 (síndrome medular anterior)",
+      "stance": "supports",
+      "says": "El daño de las vías anterolaterales de la médula quita dolor y temperatura por debajo de la lesión."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 (síndrome centromedular)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "292",
-      "quote": "Because the anterolateral pathways are compressed from their medial surface by large lesions, there may be near-complete loss of pain and temperature sensation below the lesion except for in a region of sacral sparing",
-      "url": null
+      "section": "KCC 7.4 (síndrome centromedular)",
+      "stance": "supports",
+      "says": "Una lesión centromedular grande comprime las vías anterolaterales desde dentro y puede quitar casi toda la sensibilidad termoalgésica salvo en la zona sacra."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 8 (anatomía: cola de caballo)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "318",
-      "quote": "The roots of the cauda equina are organized such that the most centrally located roots are from the most caudal segments of the spinal cord",
-      "url": null
+      "section": "cap. 8 (anatomía: cola de caballo)",
+      "stance": "supports",
+      "says": "En la cola de caballo las raíces más centrales son las de los segmentos más caudales."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), caso 8.11 (silla de montar)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "348",
-      "quote": "Since the lower nerve roots are located more medially in the cauda equina (see Figure 8.3C), a central disc herniation tends to compress the lower nerve roots.",
-      "url": null
+      "section": "caso 8.11 (silla de montar)",
+      "stance": "supports",
+      "says": "Una hernia discal central comprime sobre todo las raíces sacras bajas, que van en el centro de la cola de caballo."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Cauda Equina Lesions», párr. 1",
+      "stance": "supports",
+      "says": "La cauda equina (raíces bajo L3 vertebral) da dolor radicular precoz, unilateral o asimétrico, que aumenta con Valsalva."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Cauda Equina Lesions», párr. 2",
+      "stance": "supports",
+      "says": "En la cauda se pierden aquíleos, los rotulianos varían y los esfínteres se afectan tarde."
+    },
+    {
+      "src": "haines2015",
+      "page": "440",
+      "section": "Fig. 9-13, síndrome de la cola de caballo, párr. 2-3",
+      "stance": "supports",
+      "says": "La causa principal es un gran disco medial L4-L5; cursa con alteración vesical y anal temprana, anestesia perineal, debilidad de piernas, a veces aquíleo perdido y dolor irradiado."
+    },
+    {
+      "src": "haines2015",
+      "page": "439",
+      "section": "Fig. 9-12, raíces que atraviesan en niveles lumbosacros",
+      "stance": "supports",
+      "says": "Una hernia central L4-L5 puede respetar la raíz L4 y dañar L5 y las sacras: flaqueza de flexión de rodilla y plantar, pérdida de aquíleo y de reflejos anal y bulbocavernoso."
+    },
+    {
+      "src": "boktor2023-37121596",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Ante sospecha de cauda equina, un residuo posmiccional superior a 200 ml aumenta la sospecha, pero no sirve aislado para excluirla."
+    },
+    {
+      "src": "tabrah2022-35180641",
+      "section": "Resumen",
+      "stance": "contradicts",
+      "says": "El tono anal al tacto rectal es poco sensible para compresión de la cauda."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "Apéndice, Concept A.2, apartado «External anatomy of the spinal cord»",
+      "stance": "partial",
+      "says": "Por ser la médula más corta que el canal vertebral, las raíces lumbares y sacras descienden largo trecho bajo ella formando la cola de caballo, donde una punción apenas amenaza la médula."
+    },
+    {
+      "src": "waxman2011",
+      "page": "250",
+      "section": "Cap. 20, figura 20-11",
+      "stance": "partial",
+      "says": "Una lesión de la cola de caballo puede producir vejiga neurógena de tipo flácido, igual que una lesión de la médula sacra."
     }
   ],
   "verdict": "partial",

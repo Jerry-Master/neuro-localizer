@@ -1,0 +1,33 @@
+{
+  "id": "COG-PRX-LIMB",
+  "claim": "Patrón de praxis → apraxia de los miembros: supramarginal, parietal inferior y premotor del hemisferio dominante.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «Anterior (Frontal) Apraxias», párr. 1",
+      "stance": "supports",
+      "says": "La apraxia ideomotora deriva de lesiones parietales o premotoras; las del área motora suplementaria izquierda pueden causarla bilateralmente."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "56",
+      "section": "§ apraxia",
+      "stance": "partial",
+      "says": "La apraxia es habitual en lesiones del área del lenguaje y adyacentes del hemisferio dominante, aunque puede tener otras localizaciones."
+    },
+    {
+      "src": "metaireau2024-38754714",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El metaanálisis de mapeo lesional sitúa la apraxia de miembros en una red izquierda en la que el lóbulo parietal inferior es crítico para todas las tareas; la imitación implica además la corteza occipitotemporal lateral y participa el frontal inferior."
+    },
+    {
+      "src": "waxman2011",
+      "page": "262",
+      "section": "Cap. 21, Apraxia",
+      "stance": "partial",
+      "says": "La apraxia ideacional se asocia a lesión temporoparietooccipital izquierda, y la ideomotora a sitios diversos (Broca, arqueado, calloso)."
+    }
+  ],
+  "verdict": "supported"
+}

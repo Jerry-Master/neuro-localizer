@@ -1,0 +1,27 @@
+{
+  "id": "LOC-CRS-020",
+  "claim": "Hallazgo poco específico (olfatorio) → nivel más concreto que permite la exploración: bulbo o tracto olfatorio … (fosa craneal anterior) o causa nasal.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "58",
+      "section": "§ olfacción",
+      "stance": "supports",
+      "says": "La hiposmia puede ser por obstrucción nasal, lesión de los filetes en la mucosa o lámina cribosa, bulbo olfatorio o enfermedad neurodegenerativa."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 6, «Lesions Causing Anosmia», párr. 2",
+      "stance": "supports",
+      "says": "La hiposmia aumenta mucho con la edad (cerca de la mitad entre 65 y 80 años), por lo que aislada tiene escaso valor localizador."
+    },
+    {
+      "src": "haines2015",
+      "page": "282",
+      "section": "Cap. 8, gusto/olfato, correlaciones clínicas, último párr.",
+      "stance": "partial",
+      "says": "La lesión del nervio o tracto olfatorio causa anosmia o disosmia; la congestión nasal también altera la percepción."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "DSC-APB_INTEROSSEI_SPARED",
+  "claim": "Dato que distingue hipótesis: abductor corto del pulgar e interóseos conservados (C8–T1).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting C8\"",
+      "stance": "supports",
+      "says": "C8 afecta a la vez musculatura intrínseca mediana (abductor corto del pulgar) y cubital (interóseos)."
+    }
+  ],
+  "verdict": "supported"
+}

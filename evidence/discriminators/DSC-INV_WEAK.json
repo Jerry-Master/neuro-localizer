@@ -1,0 +1,26 @@
+{
+  "id": "DSC-INV_WEAK",
+  "claim": "Dato que distingue hipótesis: inversión débil (tibial posterior: L5 vía n. tibial).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "347",
+      "section": "Diagnóstico diferencial L5-peroneo",
+      "stance": "supports",
+      "says": "La debilidad de inversión puede aparecer en radiculopatía L5 y no en parálisis peronea."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The tibial nerve\", músculos (tibial posterior)",
+      "stance": "supports",
+      "says": "El tibial posterior (L4-L5, nervio tibial) invierte el pie y se explora en flexión plantar completa para anular al tibial anterior."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, rotura del tibial anterior frente a causas neurógenas de pie caído",
+      "stance": "supports",
+      "says": "La debilidad de abducción de cadera, eversión o extensores de dedos orienta a lesión neurógena y ayuda a separar peroneo, plexo lumbosacro y raíz L5."
+    }
+  ],
+  "verdict": "supported"
+}

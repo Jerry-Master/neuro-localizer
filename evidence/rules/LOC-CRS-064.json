@@ -1,0 +1,27 @@
+{
+  "id": "LOC-CRS-064",
+  "claim": "Hallazgo poco específico (campo visual sin patrón lateralizado) → nivel más concreto que permite la exploración: vía visual (campo sin patrón lateralizado: retina, nervios ópticos, quiasma o corteza visual).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "463",
+      "section": "§ vías visuales",
+      "stance": "supports",
+      "says": "El patrón del campo visual distingue lesiones prequiasmáticas, quiasmáticas y retroquiasmáticas."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 7, «Clinical Features and Etiologies of Bilateral Superior or Inferior Altitudinal Defects», párr. 3",
+      "stance": "partial",
+      "says": "Los defectos altitudinales monoculares son propios de isquemia retiniana o neuropatía óptica isquémica."
+    },
+    {
+      "src": "haines2015",
+      "page": "366",
+      "section": "Vías pupilares, Correlaciones clínicas",
+      "stance": "partial",
+      "says": "Una lesión en el borde lateral del quiasma afecta fibras no cruzadas y da hemianopsia nasal de ese lado."
+    }
+  ],
+  "verdict": "supported"
+}

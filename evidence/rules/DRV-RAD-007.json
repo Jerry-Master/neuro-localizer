@@ -1,0 +1,13 @@
+{
+  "id": "DRV-RAD-007",
+  "claim": "Músculos débiles de … nervios distintos con raíz común: compatible con raíz o plexo/tronco.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 3, \"Lesions of the lumbosacral plexus\", párr. 1",
+      "stance": "supports",
+      "says": "El déficit que abarca varios nervios y raíces es propio de plexo o raíz, no de un nervio aislado."
+    }
+  ],
+  "verdict": "supported"
+}

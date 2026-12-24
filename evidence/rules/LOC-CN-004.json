@@ -3,11 +3,43 @@
   "claim": "Diplopía vertical con hipertropia que mejora inclinando la cabeza al lado contrario → nervio troclear (IV) ipsilateral.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.3",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "576",
-      "quote": "in trochlear nerve palsy there is vertical diplopia. If the weakness is severe, the affected eye may show hypertropia … Patients … can improve the diplopia by looking up (chin tuck) and by tilting the head away from the affected eye",
-      "url": null
+      "section": "KCC 13.3",
+      "stance": "supports",
+      "says": "La parálisis del IV da diplopía vertical, con el ojo afectado más alto si es intensa; mejora inclinando la cabeza hacia el lado sano y bajando el mentón."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «Subjective Testing», párr. 2",
+      "stance": "supports",
+      "says": "La parálisis del oblicuo superior se compensa inclinando la cabeza hacia el lado contrario."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «Infections», párr. 9",
+      "stance": "supports",
+      "says": "Las lesiones del núcleo o fascículo troclear antes de la decusación afectan al oblicuo superior contralateral."
+    },
+    {
+      "src": "haines2015",
+      "page": "93",
+      "section": "Cap. 3, Fig. 3-3, texto",
+      "stance": "supports",
+      "says": "El IV emerge dorsalmente y su núcleo es el único que inerva solo un músculo del lado opuesto."
+    },
+    {
+      "src": "haines2015",
+      "page": "309",
+      "section": "Cap. 8, eferencias III/IV/VI, correlaciones clínicas",
+      "stance": "contradicts",
+      "says": "Sitúa la diplopía por lesión del IV en la infraversión con la mirada hacia fuera, con ojo algo elevado y compensación inclinando la cabeza."
+    },
+    {
+      "src": "dosunmu2018-29102606",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La parálisis aislada del IV es sobre todo congénita descompensada, seguida de HTA y trauma; no fue forma de presentación de tumor."
     }
   ],
   "verdict": "supported"

@@ -1,0 +1,27 @@
+{
+  "id": "LOC-CRS-025",
+  "claim": "Hallazgo poco específico (troclear (IV)) → nivel más concreto que permite la exploración: nervio troclear (IV) … (si la lesión fuera nuclear o fascicular, estaría en el mesencéfalo del lado opuesto: el IV se cruza).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "609",
+      "section": "§ troclear",
+      "stance": "supports",
+      "says": "Los fascículos del IV se decusan antes de salir por el dorso del tronco y el nervio es vulnerable a traumatismo."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «Infections», párr. 9",
+      "stance": "supports",
+      "says": "Lesiones del mesencéfalo dorsal o velo medular superior pueden dar paresia del IV, incluso bilateral; la lesión nuclear/fascicular antes de la decusación afecta al oblicuo superior contralateral, a veces con Horner ipsilesional."
+    },
+    {
+      "src": "haines2015",
+      "page": "93",
+      "section": "Cap. 3, Fig. 3-3, texto",
+      "stance": "supports",
+      "says": "El IV inerva un músculo del lado opuesto a su núcleo y sale por la cara dorsal."
+    }
+  ],
+  "verdict": "supported"
+}

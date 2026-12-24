@@ -1,0 +1,27 @@
+{
+  "id": "TAB-MUS-finger_flexion",
+  "claim": "finger_flexion: raíces C7, C8, T1 (principal C8), nervio median.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "El flexor superficial de los dedos depende del mediano, C7-T1."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "El flexor superficial de los dedos (C7-T1) es mediano."
+    },
+    {
+      "src": "haines2015",
+      "page": "322",
+      "section": "Fig. 8-23, reflejo miotático, párr. 2 (niveles de reflejos)",
+      "stance": "partial",
+      "says": "El reflejo de flexores digitales integra C7-C8."
+    }
+  ],
+  "verdict": "supported"
+}

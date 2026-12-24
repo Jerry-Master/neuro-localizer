@@ -3,11 +3,44 @@
   "claim": "Incoordinación de un lado → hemisferio cerebeloso ipsilateral o sus vías, salvo que haya debilidad < 4/5 en ese mismo lado (la dismetría no es valorable).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 3, coordinación apendicular",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "70",
-      "quote": "This test can help distinguish between irregular, wavering movements caused by limb weakness and abnormal movements caused by ataxia.",
-      "url": null
+      "section": "cap. 3, coordinación apendicular",
+      "stance": "supports",
+      "says": "Hay que distinguir el movimiento irregular por debilidad del movimiento anormal por ataxia."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "717",
+      "section": "KCC 15.2, localización ipsilateral",
+      "stance": "supports",
+      "says": "La ataxia de las extremidades por lesión hemisférica cerebelosa o peduncular es ipsilateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 16, «Causes of Acute Ataxia», párr. 24",
+      "stance": "supports",
+      "says": "La ataxia cerebelosa persiste con ayuda visual, a diferencia de la sensitiva, que empeora con ojos cerrados."
+    },
+    {
+      "src": "haines2015",
+      "page": "342",
+      "section": "Fig. 8-36, correlaciones clínicas",
+      "stance": "supports",
+      "says": "La incoordinación unilateral de origen cerebeloso cae en el lado de la lesión."
+    },
+    {
+      "src": "haines2015",
+      "page": "261",
+      "section": "Fig. 8-2, correlaciones clínicas del cordón posterior",
+      "stance": "supports",
+      "says": "La falta de información propioceptiva produce una ataxia que mejora con la vista."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 19, Summary",
+      "stance": "supports",
+      "says": "La localización de la lesión cerebelosa determina qué movimientos se descoordinan, siempre del mismo lado que la lesión."
     }
   ],
   "verdict": "partial",

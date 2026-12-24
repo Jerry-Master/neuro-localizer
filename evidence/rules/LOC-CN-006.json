@@ -3,11 +3,42 @@
   "claim": "Abducción limitada de un ojo con diplopía horizontal → nervio abducens (VI) ipsilateral.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.8",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "588",
-      "quote": "Lesions of the abducens nerve cause impaired abduction of the ipsilateral eye … should be distinguished from lesions of the abducens nucleus, which produce an ipsilateral lateral gaze palsy involving both eyes",
-      "url": null
+      "section": "KCC 13.8",
+      "stance": "supports",
+      "says": "La lesión del nervio VI limita la abducción de ese ojo; la del núcleo paraliza la mirada de ambos ojos hacia ese lado."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «Testing for Diplopia», párr. 2",
+      "stance": "supports",
+      "says": "La diplopía del VI es horizontal, mayor de lejos y en la mirada hacia el lado parético."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «Neoplasm», párr. 17",
+      "stance": "supports",
+      "says": "La hipertensión intracraneal es causa frecuente de paresia aislada del VI; la lesión cisternal puede dar hemiparesia contralateral."
+    },
+    {
+      "src": "haines2015",
+      "page": "102",
+      "section": "Cap. 3, Fig. 3-8, lesión de la raíz del VI (1)",
+      "stance": "supports",
+      "says": "La lesión radicular del VI impide abducir el ojo del mismo lado, con diplopía horizontal que aumenta al mirar hacia ese lado."
+    },
+    {
+      "src": "patel2004-15019392",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La parálisis aislada del VI es casi siempre neuropática: causa indeterminada, hipertensión/diabetes o trauma dominan y el tumor es poco frecuente; los casos no aislados requieren neuroimagen urgente."
+    },
+    {
+      "src": "patel2005-15878054",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La diabetes multiplica por unas seis la probabilidad de parálisis aislada del VI."
     }
   ],
   "verdict": "supported"

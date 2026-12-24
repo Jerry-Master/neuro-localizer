@@ -3,11 +3,43 @@
   "claim": "Ataxia ipsilateral, vértigo/nistagmo, hipoalgesia facial ipsilateral y corporal contralateral, Horner ipsilateral, disfagia/disfonía → bulbo lateral ipsilateral (Wallenberg).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.7 y KCC 14.3",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "658-659",
-      "quote": "Lateral medulla … Wallenberg's syndrome … Ipsilateral ataxia, vertigo, nystagmus, nausea … Ipsilateral facial decreased pain and temperature sense … Contralateral body decreased pain and temperature sense … Ipsilateral Horner's syndrome … Hoarseness, dysphagia",
-      "url": null
+      "section": "Tabla 14.7 y KCC 14.3",
+      "stance": "supports",
+      "says": "El bulbo lateral (Wallenberg) da, en el lado de la lesión, ataxia, vértigo, nistagmo, hipoestesia termoalgésica facial, Horner, disfonía y disfagia, y en el cuerpo opuesto pérdida termoalgésica."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, «The Localization of Lesions Affecting the Somatosensory Pathways», párr. 33",
+      "stance": "supports",
+      "says": "En el bulbo lateral se pierde dolor y temperatura en hemicuerpo contralateral y, por afectación del trigémino espinal, en la cara ipsilateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «Vertebrobasilar Artery Syndromes of the Brainstem and Cerebellum», párr. 20",
+      "stance": "supports",
+      "says": "El síndrome de Wallenberg no cursa con debilidad de miembros; existen variantes sensitivas atípicas (facial contralateral o bilateral, nivel sensitivo en tronco)."
+    },
+    {
+      "src": "haines2015",
+      "page": "189",
+      "section": "Cap. 6, síndrome bulbar lateral, tabla déficit/estructura",
+      "stance": "supports",
+      "says": "El infarto dorsolateral del bulbo (PICA) da analgesia de la cara del lado lesionado y del cuerpo del lado opuesto, con Horner, afectación de IX-X, ataxia y signos vestibulares ipsilesionales; no figura debilidad de miembros."
+    },
+    {
+      "src": "haines2015",
+      "page": "277",
+      "section": "Cap. 8, vías trigeminales (Fig. 8-7), correlaciones clínicas, párr. 2",
+      "stance": "supports",
+      "says": "La disociación cruzada del dolor y la temperatura (hemicara de un lado, cuerpo del otro) es típica del territorio de la PICA."
+    },
+    {
+      "src": "sacco1993-8503798",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "En 33 síndromes de Wallenberg con RM, Horner, ataxia ipsilateral e hipoalgesia contralateral forman la tríada más fiable; la debilidad facial y los síntomas oculares son frecuentes y no implican extensión fuera del bulbo lateral."
     }
   ],
   "verdict": "supported",

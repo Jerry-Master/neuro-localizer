@@ -3,11 +3,11 @@
   "claim": "Horner derecho aislado (miosis, ptosis parcial, anisocoria mayor en oscuridad) → Vía oculosimpática derecha (1.ª, 2.ª o 3.ª neurona)",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.5",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "582-583",
-      "quote": "Horner's syndrome can be caused by lesions anywhere along the sympathetic pathway … 1. Lateral hypothalamus or brainstem 2. Spinal cord 3. First and second thoracic roots (e.g., apical lung tumor [Pancoast syndrome] …) 4. Sympathetic chain 5. Carotid plexus (e.g., carotid dissection)",
-      "url": null
+      "section": "KCC 13.5",
+      "stance": "supports",
+      "says": "El síndrome de Horner puede deberse a una lesión en cualquier punto de la vía simpática: hipotálamo o tronco, médula, raíces T1-T2 (vértice pulmonar), cadena simpática o plexo carotídeo."
     }
   ],
   "verdict": "supported",

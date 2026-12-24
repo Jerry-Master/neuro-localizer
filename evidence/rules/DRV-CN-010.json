@@ -1,0 +1,33 @@
+{
+  "id": "DRV-CN-010",
+  "claim": "Paladar asimétrico (débil de un lado, úvula hacia el lado sano) con náusea disminuida/disfagia/disfonía: IX–X de un lado (núcleo ambiguo o nervio).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "539",
+      "section": "KCC 12.8 paladar",
+      "stance": "supports",
+      "says": "Lesión unilateral de X o núcleo ambiguo: paladar caído del lado afectado y úvula desviada al sano."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 12, lesiones vagales unilaterales",
+      "stance": "supports",
+      "says": "La lesión vagal unilateral aplana el velo ipsilateral, que no se eleva, y la úvula se desvía hacia el lado sano; hay disfagia y disfonía."
+    },
+    {
+      "src": "haines2015",
+      "page": "294",
+      "section": "Fibras corticonucleares, lesiones capsulares",
+      "stance": "partial",
+      "says": "Las lesiones supranucleares hemisféricas también pueden paralizar el paladar opuesto, con la úvula desplazada hacia el lado de la lesión al fonar (esto es, hacia el lado sano del paladar)."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "Appendix, Table A2, pares IX y X",
+      "stance": "partial",
+      "says": "IX y X comparten el núcleo ambiguo del bulbo rostral para la musculatura faríngea; se exploran con deglución, reflejo nauseoso, voz y observación de úvula y paladar."
+    }
+  ],
+  "verdict": "supported"
+}

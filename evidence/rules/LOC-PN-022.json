@@ -3,11 +3,29 @@
   "claim": "Imposibilidad de flexionar la falange distal de pulgar e índice (signo del OK) sin pérdida sensitiva → nervio interóseo anterior.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
-      "page": "361",
-      "quote": "The anterior interosseous nerve is a purely motor branch of the median nerve that can occasionally become entrapped or injured in the forearm, causing forearm pain and difficulty forming the first two fingers into the \"OK sign.\"",
-      "url": null
+      "src": "blumenfeld2021",
+      "page": "363",
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "El interóseo anterior es una rama motora pura del mediano: su lesión impide hacer la pinza en «O» con pulgar e índice."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The anterior interosseous nerve syndrome (Kiloh–Nevin)\"",
+      "stance": "supports",
+      "says": "El síndrome del interóseo anterior es un déficit motor aislado (flexor largo del pulgar, flexor profundo de II-III, pronador cuadrado) con sensibilidad normal y signo de la pinza anómalo."
+    },
+    {
+      "src": "rodner2013-23637145",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El interóseo anterior da déficit motor, mientras el síndrome del pronador cursa con dolor volar y sin debilidad clara."
+    },
+    {
+      "src": "krishnan2020-32890049",
+      "section": "Resumen",
+      "stance": "contradicts",
+      "says": "El síndrome del interóseo anterior corresponde a una forma de amiotrofia neurálgica con constricciones fasciculares al nivel del epicóndilo o más arriba, no a compresión en antebrazo."
     }
   ],
   "verdict": "supported"

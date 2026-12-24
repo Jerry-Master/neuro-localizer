@@ -1,0 +1,46 @@
+{
+  "id": "DRV-SEN-004",
+  "claim": "Hipoestesia termoalgésica con vibración y posición normales: disociación espinotalámica (el tacto conservado no la descarta).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "291",
+      "section": "KCC 7.4 lesión medular central",
+      "stance": "supports",
+      "says": "La lesión pequeña de la comisura anterior produce pérdida termoalgésica suspendida bilateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Brown-Séquard syndrome\"",
+      "stance": "supports",
+      "says": "Espinotalámico y cordones posteriores se afectan por separado; el nivel sensitivo termoalgésico queda por debajo de la lesión."
+    },
+    {
+      "src": "haines2015",
+      "page": "175",
+      "section": "Siringomielia",
+      "stance": "supports",
+      "says": "La cavitación central interrumpe la comisura blanca anterior y suprime dolor y temperatura en ambos lados en los niveles afectados, con distribución en capa si es cervical."
+    },
+    {
+      "src": "haines2015",
+      "page": "174",
+      "section": "Síndrome medular cervical central agudo / arteria espinal anterior",
+      "stance": "supports",
+      "says": "En la isquemia del territorio espinal anterior se pierde dolor y temperatura mientras se conservan vibración y posición."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 13, Concept 13.3 y Figure 13.4",
+      "stance": "supports",
+      "says": "Dolor y temperatura cruzan en la médula y suben por el cordón anterolateral contralateral, mientras vibración y posición suben ipsilaterales por cordones posteriores; por eso pueden perderse por separado."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 13, Concept 13.4, tacto no discriminativo",
+      "stance": "supports",
+      "says": "La vía anterolateral y la columna dorsal comparten el transporte de tacto: cuando falta una persiste una forma grosera de tacto por la otra."
+    }
+  ],
+  "verdict": "supported"
+}

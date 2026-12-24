@@ -3,11 +3,43 @@
   "claim": "Ataxia apendicular (dismetría, disdiadococinesia) de un hemicuerpo → hemisferio cerebeloso ipsilateral.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 15.2",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "717",
-      "quote": "lesions of the cerebellar hemispheres cause ataxia in the extremities ipsilateral to the side of the lesion. Similarly, in lesions of the cerebellar peduncles, the ataxia is ipsilateral to the lesion.",
-      "url": null
+      "section": "KCC 15.2",
+      "stance": "supports",
+      "says": "Las lesiones del hemisferio cerebeloso o de los pedúnculos dan ataxia de los miembros del mismo lado."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "717",
+      "section": "KCC 15.2, localización ipsilateral de la ataxia",
+      "stance": "supports",
+      "says": "Las lesiones del hemisferio cerebeloso o de sus pedúnculos producen ataxia apendicular en el mismo lado; una lesión lateral pura puede no dar déficit apreciable."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 16, «Hemispheric Syndrome», párr. 1",
+      "stance": "supports",
+      "says": "El síndrome hemisférico cerebeloso da incoordinación apendicular ipsilateral, más en movimientos finos y del habla."
+    },
+    {
+      "src": "haines2015",
+      "page": "342",
+      "section": "Fig. 8-36, correlaciones clínicas",
+      "stance": "supports",
+      "says": "Las lesiones de la corteza o núcleos cerebelosos laterales causan ataxia del mismo lado y caída hacia él, por un doble cruce de las vías."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 19, Concept 19.6, apartado «Motor and non-motor consequences of cerebellar lesions», párr. 1",
+      "stance": "supports",
+      "says": "Los errores de movimiento por daño cerebeloso aparecen en los miembros de ese lado (ipsilaterales)."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 19, Concept 19.6, párr. sobre el síndrome cerebeloso motor",
+      "stance": "supports",
+      "says": "El daño del espinocerebelo produce ataxia y dismetría, con temblor de intención y torpeza para movimientos alternantes rápidos; lesiones de vías aferentes o eferentes cerebelosas dan signos parecidos."
     }
   ],
   "verdict": "supported"

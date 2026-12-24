@@ -1,0 +1,14 @@
+{
+  "id": "DSC-ORBICULARIS_WEAK",
+  "claim": "Dato que distingue hipótesis: debilidad del orbicular de los ojos.",
+  "sources": [
+    {
+      "src": "haines2015",
+      "page": "287",
+      "section": "Miastenia grave",
+      "stance": "partial",
+      "says": "La musculatura facial y bucofaríngea se afecta en más de la mitad de los pacientes miasténicos."
+    }
+  ],
+  "verdict": "partial"
+}

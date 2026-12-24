@@ -1,0 +1,20 @@
+{
+  "id": "LVL-PNS-002",
+  "claim": "Contra el nivel «root_plexus_nerve»: hay un nivel sensitivo, propio de la médula.",
+  "sources": [
+    {
+      "src": "waxman2011",
+      "page": "287-288",
+      "section": "Cap. 25, Localización de la lesión",
+      "stance": "supports",
+      "says": "Fatigabilidad orienta a placa; patrón distal en guante y calcetín con arreflexia, a nervio; nivel sensitivo, a médula; pares craneales más vías largas, a tronco; coordinación alterada del mismo lado, a cerebelo; afasia o negligencia, a corteza."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Sensory Disturbances», párr. 1",
+      "stance": "supports",
+      "says": "En la sección transversa se afectan todas las modalidades bajo la lesión y el nivel al pinchazo es lo más útil para localizar."
+    }
+  ],
+  "verdict": "supported"
+}

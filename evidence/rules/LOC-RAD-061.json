@@ -3,11 +3,36 @@
   "claim": "Debilidad de flexión plantar, aquíleo disminuido, hipoestesia del borde lateral del pie y planta → raíz S1.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 8.6",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "333",
-      "quote": "L4: Iliopsoas, quadriceps; Patellar tendon (knee jerk); Knee, medial lower leg … L5: Foot dorsiflexion, big toe extension, foot eversion, inversion; None; Dorsum of foot, big toe … S1: Foot plantar flexion; Achilles tendon (ankle jerk); Lateral foot, small toe, sole",
-      "url": null
+      "section": "Tabla 8.6",
+      "stance": "supports",
+      "says": "L4: psoas y cuádriceps, rotuliano y rodilla; L5: dorsiflexión, primer dedo, eversión e inversión, sin reflejo, dorso del pie; S1: flexión plantar, aquíleo, borde lateral y planta."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting S1\"",
+      "stance": "supports",
+      "says": "La radiculopatía S1 debilita glúteo mayor, isquiotibiales y flexión plantar, con sensibilidad del borde lateral y planta y aquíleo deprimido."
+    },
+    {
+      "src": "haines2015",
+      "page": "322",
+      "section": "Cap. 8, Fig. 8-23, reflejo miotático, párr. 2",
+      "stance": "partial",
+      "says": "El reflejo aquíleo corresponde a S1."
+    },
+    {
+      "src": "van2010-20166095",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "Aisladamente, paresia, atrofia, reflejos y sensibilidad discriminan poco la hernia discal como causa de radiculopatía."
+    },
+    {
+      "src": "tawa2017-28231784",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "En radiculopatía lumbosacra los reflejos son bastante específicos y la fuerza y sensibilidad poco sensibles."
     }
   ],
   "verdict": "supported"

@@ -3,11 +3,11 @@
   "claim": "ELA: atrofia y fasciculaciones + hiperreflexia y Babinski, lengua atrófica → Motoneurona superior + inferior (≥2 regiones)",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.7",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "252",
-      "quote": "ALS is characterized by gradual degeneration of both upper motor neurons and lower motor neurons … Initial symptoms are usually weakness or clumsiness, which often begins focally and then spreads to adjacent muscle groups. Painful muscle cramping and fasciculations are also common.",
-      "url": null
+      "section": "KCC 6.7",
+      "stance": "supports",
+      "says": "La ELA degenera las dos motoneuronas; suele empezar con debilidad o torpeza focal que se extiende, con calambres y fasciculaciones."
     }
   ],
   "verdict": "supported",

@@ -3,11 +3,11 @@
   "claim": "Mujer de 71 años, 10 meses de evolución: paraparesia de predominio izquierdo con espasticidad izquierda, ataxia talón-rodilla izquierda, algesia disminuida a la derecha desde T10, tacto, vibración y posición disminuidos en la pierna izquierda, urgencia con incontinencia y estreñimiento → una sola lesión medular torácica hacia T8–T10, de predominio izquierdo.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 (hemimédula: Brown-Séquard)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "291",
-      "quote": "Interruption of the anterolateral systems, however, causes contralateral loss of pain and temperature sensation. This often begins slightly below the lesion because the anterolateral fibers ascend two to three segments as they cross in the ventral (anterior) commissure",
-      "url": null
+      "section": "KCC 7.4 (hemimédula: Brown-Séquard)",
+      "stance": "supports",
+      "says": "En la hemisección, la pérdida termoalgésica opuesta empieza algo por debajo de la lesión, porque las fibras suben dos o tres segmentos al cruzar."
     }
   ],
   "verdict": "partial",

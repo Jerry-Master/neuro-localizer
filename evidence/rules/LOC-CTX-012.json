@@ -3,25 +3,38 @@
   "claim": "Paraparesia con primera motoneurona en ambas piernas y brazos normales → ambos lóbulos paracentrales (cara medial frontal; meningioma parasagital, territorio de ambas cerebrales anteriores). Apoya la liberación frontal; un nivel sensitivo, la disociación termoalgésica, la silla de montar o el tono anal reducido la descartan.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3 (paraparesia)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "245",
-      "quote": "LOCATIONS RULED IN: Bilateral leg areas of the primary motor cortex along the medial surface of the frontal lobes; lateral corticospinal tracts below T1 in the spinal cord",
-      "url": null
+      "section": "KCC 6.3 (paraparesia)",
+      "stance": "supports",
+      "says": "La paraparesia de primera motoneurona se localiza en las áreas de la pierna de ambos lóbulos frontales mediales o en la médula por debajo de T1."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3 (paraparesia, causas)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "246",
-      "quote": "Bilateral medial frontal lesions: Parasagittal meningioma (see KCC 5.8), bilateral anterior cerebral artery infarcts (see Figure 10.5), cerebral palsy (bilateral periventricular leukomalacia).",
-      "url": null
+      "section": "KCC 6.3 (paraparesia, causas)",
+      "stance": "supports",
+      "says": "La paraparesia puede deberse a lesiones frontales mediales bilaterales: meningioma parasagital, infartos de ambas ACA o parálisis cerebral."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.5 (vejiga neurógena)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "294",
-      "quote": "Lesions affecting bilateral medial frontal micturition centers result in reflex activation of pontine and spinal micturition centers when the bladder is full. Urine flow and bladder emptying are normal; however, they are no longer under voluntary control",
-      "url": null
+      "section": "KCC 7.5 (vejiga neurógena)",
+      "stance": "supports",
+      "says": "Las lesiones frontales mediales bilaterales dejan un vaciado vesical reflejo y completo, pero sin control voluntario."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, «Motor Signs and Symptoms and Their Localization», párr. 11",
+      "stance": "supports",
+      "says": "Una paraparesia puede ser cerebral (p. ej., meningioma parasagital), medular cervical o torácica, o periférica."
+    },
+    {
+      "src": "waxman2011",
+      "page": "140",
+      "section": "Cap. 10, homúnculo motor",
+      "stance": "partial",
+      "says": "La representación motora del pie, la pierna distal y los genitales queda en la cara interhemisférica."
     }
   ],
   "verdict": "partial",

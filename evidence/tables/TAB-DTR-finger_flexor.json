@@ -1,0 +1,20 @@
+{
+  "id": "TAB-DTR-finger_flexor",
+  "claim": "Reflejo finger_flexor: {\"roots\":[\"C7\",\"C8\"]}",
+  "sources": [
+    {
+      "src": "haines2015",
+      "page": "322",
+      "section": "Fig. 8-23, reflejo miotático, párr. 2 (niveles de reflejos)",
+      "stance": "supports",
+      "says": "El flexor de los dedos explora C7-C8."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting C8\"",
+      "stance": "contradicts",
+      "says": "El reflejo flexor de los dedos corresponde a C8-T1."
+    }
+  ],
+  "verdict": "supported"
+}

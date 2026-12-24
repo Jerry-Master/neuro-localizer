@@ -3,11 +3,75 @@
   "claim": "Debilidad de primera motoneurona y pérdida vibratoria/propioceptiva ipsilaterales con pérdida termoalgésica contralateral → hemimédula ipsilateral (Brown-Séquard).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "291",
-      "quote": "Damage to the lateral corticospinal tract causes ipsilateral upper motor neuron–type weakness. Interruption of the posterior columns causes ipsilateral loss of vibration and joint position sense. Interruption of the anterolateral systems, however, causes contralateral loss of pain and temperature sensation.",
-      "url": null
+      "section": "KCC 7.4 y Figura 7.10",
+      "stance": "supports",
+      "says": "La hemisección medular da debilidad y pérdida de vibración y posición en su lado, y pérdida termoalgésica en el opuesto."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Hemisection of the Spinal Cord (Brown–Séquard Syndrome)», párr. 1",
+      "stance": "supports",
+      "says": "La hemisección medular produce pérdida de dolor y temperatura contralateral por interrupción del espinotalámico cruzado."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Hemisection of the Spinal Cord (Brown–Séquard Syndrome)», párr. 2",
+      "stance": "supports",
+      "says": "El nivel sensitivo suele quedar uno o dos segmentos por debajo de la lesión."
+    },
+    {
+      "src": "haines2015",
+      "page": "175",
+      "section": "Síndrome de Brown-Séquard, párr. único",
+      "stance": "supports",
+      "says": "Si se daña una mitad medular, del mismo lado quedan debilidad y déficit de tacto fino y posición; del lado opuesto falla el dolor y la temperatura, comenzando uno o dos metámeros más abajo."
+    },
+    {
+      "src": "haines2015",
+      "page": "474-475",
+      "section": "Cap. 11, explicación de la pregunta 13",
+      "stance": "supports",
+      "says": "Caso: pierna izquierda débil y analgesia derecha desde T8 sitúan el daño en la hemimédula izquierda hacia T6, porque las fibras del dolor cruzan mientras suben."
+    },
+    {
+      "src": "roth1991-1787982",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En lesiones cervicales traumáticas tipo hemisección (completa o 'plus'), la debilidad es asimétrica y la hipoalgesia predomina en el lado menos parético."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 13, Concept 13.3, texto de Figure 13.4 y párr. siguiente",
+      "stance": "supports",
+      "says": "Una hemisección medular deja pérdida ipsilateral de tacto, vibración y posición y pérdida contralateral de dolor y temperatura por debajo de la lesión; la combinación, junto a signos dermatómicos locales, permite fijar el nivel."
+    },
+    {
+      "src": "waxman2011",
+      "page": "64",
+      "section": "Cap. 5, «Síndrome de Brown-Séquard»",
+      "stance": "supports",
+      "says": "Al cortar media médula quedan del lado lesionado la paresia central infralesional y la pérdida de propiocepción y vibración; el dolor y la temperatura se pierden en el lado opuesto. En el propio segmento se añaden signos de neurona motora inferior y una franja ipsolateral anestésica."
+    },
+    {
+      "src": "waxman2011",
+      "page": "54-55",
+      "section": "Cap. 5, ejemplo clínico 5-1 y texto que lo sigue",
+      "stance": "supports",
+      "says": "Una herida del lado derecho en la unión cervicotorácica produce déficit motor y de posición-vibración a la derecha y pérdida termoalgésica a la izquierda que arranca algo más abajo, porque las fibras cruzan unos segmentos por encima de su entrada."
+    },
+    {
+      "src": "pouw2010-20065980",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "Muchos tetrapléjicos traumáticos incompletos presentan la variante 'plus' de hemisección, con recuperación similar a otras lesiones incompletas de igual gravedad."
+    },
+    {
+      "src": "novy2006-16908737",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La isquemia medular adopta patrones anterior, posterior, unilateral, central y transverso; los unilaterales anteriores y posteriores no son raros."
     }
   ],
   "verdict": "supported",

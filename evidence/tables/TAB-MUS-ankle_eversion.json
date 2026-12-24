@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-ankle_eversion",
+  "claim": "ankle_eversion: raíces L5, S1 (principal L5), nervio common_peroneal.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "325",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "Los peroneos largo y corto evierten el pie: peroneo superficial, L5-S1."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "Los peroneos (L5-S1) son del peroneo superficial."
+    }
+  ],
+  "verdict": "supported"
+}

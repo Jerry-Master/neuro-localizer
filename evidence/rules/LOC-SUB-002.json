@@ -3,18 +3,41 @@
   "claim": "Afasia no fluente + hemiparesis de predominio braquial sin otros signos corticales → región estriatocapsular dominante.",
   "sources": [
     {
-      "ref": "The striatocapsular infarction and its aftermaths (PMC3027325)",
-      "type": "review",
-      "quote": "hemiparesis, usually worse in the arm, with cortical signs such as nonfluent aphasia, neglect, and apraxia",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3027325/",
-      "accessed": "2026-12-07"
+      "src": "amin2010",
+      "stance": "supports",
+      "says": "El infarto estriatocapsular da hemiparesia de predominio braquial con signos corticales como afasia no fluente, negligencia o apraxia."
     },
     {
-      "ref": "Nadeau & Crosson, Subcortical aphasia (Brain Lang 1997; PubMed 9222518)",
-      "type": "review",
-      "quote": "language deficits are mainly tied to cortical hypoperfusion and infarction that standard imaging doesn't show",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/9222518/",
-      "accessed": "2026-12-07"
+      "src": "nadeau1997",
+      "stance": "supports",
+      "says": "La afasia de los infartos subcorticales se explica sobre todo por hipoperfusión o infarto cortical que la imagen habitual no muestra."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "896",
+      "section": "KCC 19.2, introducción sobre conexiones subcorticales del lenguaje",
+      "stance": "supports",
+      "says": "Lesiones del tálamo, ganglios basales o sustancia blanca del hemisferio dominante pueden producir afasia que simula una lesión cortical."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "404",
+      "section": "KCC 10.4, diferenciación cortical frente a subcortical",
+      "stance": "supports",
+      "says": "La presencia o ausencia de signos corticales (afasia, negligencia, hemianopsia, pérdida sensitiva cortical) orienta a corteza o profundidad, aunque ninguno es exclusivo de la corteza."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «MCA Syndrome», párr. 7",
+      "stance": "supports",
+      "says": "Los infartos estriatocapsulares dan hemiparesia de predominio braquial con signos corticales como afasia o negligencia."
+    },
+    {
+      "src": "haines2015",
+      "page": "396",
+      "section": "Tálamo, correlaciones clínicas, lesiones anteriores y mediales",
+      "stance": "partial",
+      "says": "Las lesiones talámicas anteromediales pueden causar afasia y ataxia pasajeras."
     }
   ],
   "verdict": "partial",

@@ -3,11 +3,11 @@
   "claim": "Distonía = ganglios basales.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 16.1, distonía",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "759",
-      "quote": "Dystonia can also be seen in other disorders known to involve the basal ganglia, such as tumor, abscess",
-      "url": null
+      "section": "KCC 16.1, distonía",
+      "stance": "supports",
+      "says": "La distonía puede deberse a lesiones de los ganglios basales, como tumores o abscesos."
     }
   ],
   "verdict": "supported",

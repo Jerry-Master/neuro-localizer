@@ -3,11 +3,9 @@
   "claim": "Mielopatía cervical espondilótica: Hoffmann bilateral, hiperreflexia, marcha espástica, manos torpes → Médula cervical (C3–C6)",
   "sources": [
     {
-      "ref": "StatPearls: Cervical Myelopathy",
-      "type": "review",
-      "quote": "A positive Hoffmann sign points to an upper motor neuron lesion and corticospinal dysfunction, usually from cervical cord compression; hand numbness and paresthesias are the most frequent symptoms",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482312/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK482312",
+      "stance": "supports",
+      "says": "El signo de Hoffmann indica lesión corticoespinal, casi siempre por compresión cervical; el adormecimiento de las manos es el síntoma más frecuente."
     }
   ],
   "verdict": "supported",

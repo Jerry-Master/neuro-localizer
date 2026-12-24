@@ -1,0 +1,27 @@
+{
+  "id": "TAB-DTR-achilles",
+  "claim": "Reflejo achilles: {\"roots\":[\"S1\",\"S2\"]}",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting S1\"",
+      "stance": "supports",
+      "says": "La radiculopatía S1 deprime el reflejo aquíleo (S1-S2)."
+    },
+    {
+      "src": "haines2015",
+      "page": "475",
+      "section": "Cap. 11, respuesta razonada 14",
+      "stance": "supports",
+      "says": "El aquíleo depende sobre todo de S1 con aporte de L5 y S2."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "67",
+      "section": "Tabla 3.6",
+      "stance": "partial",
+      "says": "El reflejo aquíleo se asigna principalmente a S1."
+    }
+  ],
+  "verdict": "supported"
+}

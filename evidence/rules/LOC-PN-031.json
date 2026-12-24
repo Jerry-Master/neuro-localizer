@@ -3,11 +3,23 @@
   "claim": "Debilidad de interóseos sin pérdida sensitiva → nervio cubital en la muñeca (canal de Guyon).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
-      "page": "362",
-      "quote": "Guyon's canal can occur from prolonged leaning forward while cycling. The result is weakness of finger adduction and abduction without sensory loss because the cutaneous branches of the ulnar nerve are given off more proximally.",
-      "url": null
+      "src": "blumenfeld2021",
+      "page": "364",
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "En el canal de Guyon se debilitan los interóseos sin pérdida sensitiva, porque las ramas cutáneas salen antes."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Lesions at the wrist and in the hand\", párr. 1",
+      "stance": "supports",
+      "says": "Una lesión cubital en la muñeca da la misma debilidad de mano que una proximal pero respeta el flexor cubital del carpo y el flexor profundo de los dedos cubitales."
+    },
+    {
+      "src": "lee2022-35654688",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El síndrome del canal de Guyon es raro y en series quirúrgicas la causa más habitual es una masa como un ganglión."
     }
   ],
   "verdict": "supported"

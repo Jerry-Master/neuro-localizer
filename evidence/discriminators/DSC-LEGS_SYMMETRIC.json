@@ -1,0 +1,13 @@
+{
+  "id": "DSC-LEGS_SYMMETRIC",
+  "claim": "Dato que distingue hipótesis: afectación de piernas simétrica.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, conus vs cauda",
+      "stance": "partial",
+      "says": "Se enseña que el cono da esfínteres precoces, dolor tardío y sensibilidad simétrica, y la cauda lo contrario, pero la distinción es poco fiable."
+    }
+  ],
+  "verdict": "partial"
+}

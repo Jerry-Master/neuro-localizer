@@ -3,11 +3,10 @@
   "claim": "En el síndrome de Guillain-Barré los reflejos pueden estar conservados al inicio y perderse después.",
   "sources": [
     {
-      "ref": "Leonhard SE et al., Diagnosis and management of Guillain–Barré syndrome in ten steps. Nat Rev Neurol 2019;15:671–683 (PMC6821638), paso 1 (rasgos clínicos típicos)",
-      "type": "review",
-      "quote": "Reflexes are decreased or absent in most patients at presentation and in almost all patients at nadir",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/",
-      "accessed": "2026-12-12"
+      "src": "leonhard2019",
+      "section": "paso 1 (rasgos clínicos típicos)",
+      "stance": "supports",
+      "says": "En el Guillain-Barré los reflejos están reducidos o ausentes en la mayoría al inicio y en casi todos en el momento peor."
     }
   ],
   "verdict": "supported",

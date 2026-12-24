@@ -1,0 +1,39 @@
+{
+  "id": "DSC-DISSOCIATED_SENSORY",
+  "claim": "Dato que distingue hipótesis: pérdida disociada (dolor y temperatura sin tacto): lesión medular intrínseca.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "291",
+      "section": "Síndrome cordonal central",
+      "stance": "supports",
+      "says": "La pérdida termoalgésica suspendida indica lesión intramedular de la comisura."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Central cord syndrome\" / siringomielia",
+      "stance": "supports",
+      "says": "La lesión centromedular cervical da anestesia termoalgésica suspendida con tacto y propiocepción conservados y atrofia segmentaria."
+    },
+    {
+      "src": "haines2015",
+      "page": "175",
+      "section": "Siringomielia",
+      "stance": "supports",
+      "says": "La pérdida aislada de dolor y temperatura en niveles concretos es propia de una cavidad dentro de la médula."
+    },
+    {
+      "src": "zalewski2019-30264146",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "En el infarto medular la pérdida sensitiva es selectiva de dolor y temperatura en menos de la mitad de los casos, así que su ausencia no excluye el origen intramedular."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 13, Concept 13.3, disociación sensitiva",
+      "stance": "partial",
+      "says": "La disociación entre modalidades refleja que sus vías cruzan a distinto nivel dentro del sistema nervioso central, y es característica de lesiones medulares."
+    }
+  ],
+  "verdict": "supported"
+}

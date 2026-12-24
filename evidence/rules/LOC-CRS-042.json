@@ -1,0 +1,39 @@
+{
+  "id": "LOC-CRS-042",
+  "claim": "Hallazgo poco específico (estado mental o liberación frontal) → nivel más concreto que permite la exploración: afectación cerebral difusa o bihemisférica (no localiza una lesión focal).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «Sucking, Snout, Rooting Reflexes», párr. 1",
+      "stance": "supports",
+      "says": "Los reflejos de succión reflejan enfermedad frontal premotora difusa; el de hocico, afectación corticobulbar."
+    },
+    {
+      "src": "haines2015",
+      "page": "261",
+      "section": "Cordón posterior, Correlaciones clínicas",
+      "stance": "contradicts",
+      "says": "La astereognosia suele señalar lesión del lóbulo parietal, es decir, focal."
+    },
+    {
+      "src": "van2006-16511641",
+      "section": "Resumen",
+      "stance": "contradicts",
+      "says": "Los reflejos primitivos son muy frecuentes en adultos sanos, aumentan con la edad y no predicen deterioro cognitivo."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 33, consecuencias del daño prefrontal",
+      "stance": "contradicts",
+      "says": "Lesiones prefrontales por ictus, trauma o tumor quirúrgico pueden cambiar conducta, iniciativa y atención con percepción, lenguaje y motor normales: el patrón apunta a prefrontal lateral u orbitofrontal/medial."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "44",
+      "section": "§ corteza de asociación frontal",
+      "stance": "partial",
+      "says": "Los reflejos primitivos en adultos reaparecen con lesiones frontales."
+    }
+  ],
+  "verdict": "supported"
+}

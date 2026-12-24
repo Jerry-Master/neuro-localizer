@@ -1,13 +1,13 @@
 {
   "id": "ageusia",
-  "claim": "Gusto de los 2/3 anteriores de la lengua = VII (cuerda del tímpano).",
+  "claim": "Gusto en la parte anterior de la lengua (dos tercios) = VII (cuerda del tímpano).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 12.1, CN VII",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "515",
-      "quote": "Visceral sensory (special) Taste from anterior two-thirds of tongue",
-      "url": null
+      "section": "Tabla 12.1, CN VII",
+      "stance": "supports",
+      "says": "El VII recoge el gusto en la parte anterior de la lengua."
     }
   ],
   "verdict": "supported"

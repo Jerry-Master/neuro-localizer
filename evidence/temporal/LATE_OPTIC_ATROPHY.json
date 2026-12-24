@@ -3,11 +3,9 @@
   "claim": "La palidez papilar aparece semanas después de la lesión del nervio óptico: es esperable (≥ 28 días) en un ojo con agudeza ya afectada. Antes sugiere una lesión previa.",
   "sources": [
     {
-      "ref": "StatPearls, Optic Atrophy (NBK559130)",
-      "type": "review",
-      "quote": "Usually, 4-6 weeks are required following axonal damage for the optic disc pallor to start developing.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/32644556/",
-      "accessed": "2026-12-23"
+      "src": "statpearls-NBK559130",
+      "stance": "supports",
+      "says": "La palidez de la papila tarda unas 4-6 semanas en aparecer tras el daño axonal."
     }
   ],
   "verdict": "supported",

@@ -3,11 +3,11 @@
   "claim": "Wallenberg derecho mínimo + paladar derecho débil + nistagmo (sin fuerza explorada) → Bulbo lateral derecho",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.7 y KCC 14.3",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "658-659",
-      "quote": "Lateral medulla … Wallenberg's syndrome … Ipsilateral ataxia, vertigo, nystagmus, nausea … Ipsilateral facial decreased pain and temperature sense … Contralateral body decreased pain and temperature sense … Ipsilateral Horner's syndrome … Hoarseness, dysphagia",
-      "url": null
+      "section": "Tabla 14.7 y KCC 14.3",
+      "stance": "supports",
+      "says": "El bulbo lateral (Wallenberg) da, en el lado de la lesión, ataxia, vértigo, nistagmo, hipoestesia termoalgésica facial, Horner, disfonía y disfagia, y en el cuerpo opuesto pérdida termoalgésica."
     }
   ],
   "verdict": "supported",

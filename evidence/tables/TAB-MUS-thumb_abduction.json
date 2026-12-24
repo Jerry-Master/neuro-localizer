@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-thumb_abduction",
+  "claim": "thumb_abduction: raíces C8, T1 (principal T1), nervio median.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "El abductor corto del pulgar depende del mediano, C8-T1."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "El abductor corto del pulgar (C8-T1) es mediano."
+    }
+  ],
+  "verdict": "supported"
+}

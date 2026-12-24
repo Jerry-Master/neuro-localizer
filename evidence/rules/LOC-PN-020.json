@@ -3,11 +3,29 @@
   "claim": "Debilidad del abductor corto del pulgar + hipoestesia en dedos 1–3 → nervio mediano en el túnel carpiano.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
-      "page": "361",
-      "quote": "the abductor pollicis brevis, which abducts the thumb perpendicular to the plane of the palm … Symptoms often include sensory loss in the first, second, and third digits, as well as prominent paresthesias that are most bothersome at night",
-      "url": null
+      "src": "blumenfeld2021",
+      "page": "363",
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "En el túnel carpiano se debilita el abductor corto del pulgar y se altera la sensibilidad de los tres primeros dedos, con parestesias sobre todo nocturnas."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The carpal tunnel syndrome\", párr. 1 y signos",
+      "stance": "supports",
+      "says": "El mediano se comprime sobre todo a su paso bajo el ligamento transverso del carpo, con síntomas sensitivos en su territorio distal y debilidad/atrofia tenar."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The median nerve\", anatomía (rama cutánea palmar)",
+      "stance": "supports",
+      "says": "La rama cutánea palmar, que inerva la piel de la eminencia tenar, se desprende antes del retináculo flexor y no pasa por el túnel carpiano."
+    },
+    {
+      "src": "nez2022-35722757",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Phalen y Tinel son útiles pero la maniobra de compresión con elevación de la mano rindió mejor en túnel carpiano."
     }
   ],
   "verdict": "supported"
