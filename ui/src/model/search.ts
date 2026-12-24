@@ -5,6 +5,7 @@ import dict from '../../../docs/abbreviations-draft.json'
 import { FIELDS, isSided, SECTIONS, SYNDROMES } from '../catalog/catalog'
 import type { Field, Group, Locale, Preset, Section, Txt } from '../catalog/types'
 import { lado } from '../i18n/side'
+import { BUILDERS, type Builder } from '../catalog/builders'
 import { NAMES } from '../parse/catalogRules'
 import { stripAccents } from '../parse/normalize'
 
@@ -18,6 +19,7 @@ export type Hit =
   | { kind: 'item'; field: Field; section: Section; group: Group; label: Txt; rank: number; order: number; side?: HitSide }
   | { kind: 'group'; section: Section; group: Group; label: Txt; rank: number; order: number }
   | { kind: 'section'; section: Section; label: Txt; rank: number; order: number }
+  | { kind: 'builder'; builder: Builder; label: Txt; rank: number; order: number; side?: HitSide }
   | { kind: 'syndrome'; preset: Preset; label: Txt; rank: number; order: number; side?: HitSide }
 
 type DistOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never
@@ -42,7 +44,9 @@ function docs(): Doc[] {
   if (DOCS) return DOCS
   const out: Doc[] = []
   let order = 0
-  SYNDROMES.filter((p) => !p.hidden).forEach((p) => out.push({ hit: { kind: 'syndrome', preset: p, label: p.group === 'cn.VII' ? { es: `Parálisis facial ${p.label.es.toLowerCase()}`, en: `${p.label.en} facial palsy` } : p.label, order: order++ },
+  // Words that need concreting (where, side, grade) open a sheet that asks; «hemiparesia» is one of them, so its fixed pattern stays for dictation.
+  BUILDERS.forEach((b) => out.push({ hit: { kind: 'builder', builder: b, label: b.label, order: order++ }, labels: [], exact: [b.label.es, b.label.en, ...(b.zones || b.grade ? b.terms : [])], syn: b.zones || b.grade ? [] : b.terms, weak: [] }))
+  SYNDROMES.filter((p) => !p.hidden && p.id !== 'hemiparesis').forEach((p) => out.push({ hit: { kind: 'syndrome', preset: p, label: p.group === 'cn.VII' ? { es: `Parálisis facial ${p.label.es.toLowerCase()}`, en: `${p.label.en} facial palsy` } : p.label, order: order++ },
     labels: [], exact: [p.label.es, p.label.en, ...(p.group === 'cn.VII' ? [`paralisis facial ${p.label.es}`] : [])], syn: p.terms ?? [], weak: [p.help?.es ?? ''] }))
   for (const section of SECTIONS) {
     out.push({ hit: { kind: 'section', section, label: section.title, order: order++ }, labels: [section.title.es, section.title.en], exact: [], syn: section.terms ?? [], weak: [] })
@@ -107,6 +111,7 @@ export function search(query: string, limit = 12): Hit[] {
     const rank = Math.min(...ranks)
     const h = { ...d.hit, rank } as Hit
     if (side && h.kind === 'item' && isSided(h.field)) h.side = side
+    if (side && h.kind === 'builder' && !h.builder.side) h.side = side
     if (side && h.kind === 'syndrome' && h.preset.sides && (side !== 'both' || h.preset.sides === 'lrb')) h.side = side
     hits.push(h)
   }
@@ -114,7 +119,7 @@ export function search(query: string, limit = 12): Hit[] {
 }
 
 /** Label of a hit; a pattern carries the side asked for («Hemiparesia · lado izquierdo»). */
-export const hitLabel = (h: Hit, l: Locale) => (h.kind === 'syndrome' && h.side ? `${h.label[l]} · ${lado(h.side === 'both' ? 'bilateral' : h.side, l)}` : h.label[l])
+export const hitLabel = (h: Hit, l: Locale) => ((h.kind === 'syndrome' || h.kind === 'builder') && h.side ? `${h.label[l]} · ${lado(h.side === 'both' ? 'bilateral' : h.side, l)}` : h.label[l])
 /** Where the hit lives, for the result line («Pares craneales · VII · Paresia facial»), and the side asked for. */
 export function hitPath(h: Hit, l: Locale): string {
   if (h.kind === 'item') return [h.section.title[l], h.group.title?.[l], h.side && lado(h.side === 'both' ? 'bilateral' : h.side, l)].filter(Boolean).join(' · ')

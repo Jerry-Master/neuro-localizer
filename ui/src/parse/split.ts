@@ -9,7 +9,7 @@ const STARTERS = new RegExp('^(?:' + [
   'marcha', 'tandem', 'lateropulsion', 'dedo[ -]nariz', 'talon[ -](?:rodilla|tibia)', 'dismetria', 'disdiadococinesia', 'ataxia', 'sensibilidad', 'hipoestesia',
   'hemihipoestesia', 'anestesia', 'parestesias', 'nivel (?:sensitivo|de consciencia|tactil|vibratorio)', 'pupilas?\\b', 'picnr', 'perrla', 'moe\\b', 'nistagmo', 'ptosis', 'diplopia',
   'pares craneales', 'glasgow', 'gcs\\b', 'nihss', 'orientad[oa]', 'consciente', 'afasia', 'disartria', 'disfagia', 'disfonia', 'paralisis facial', 'facial', 'campos visuales', 'hemianopsia',
-  'rotulian[oa]s?\\b', 'aquile[oa]s?\\b', 'bicipital(?:es)?\\b', 'tricipital(?:es)?\\b', 'estilorradial(?:es)?\\b', 'tono\\b', 'atrofia', 'fasciculaciones', 'desviacion', 'uvula', 'weber', 'rinne', 'olfato', 'audicion', 'fondo de ojo', 'agudeza visual', 'esfinter', 'vejiga', 'ashworth',
+  'rotulian[oa]s?\\b', 'aquile[oa]s?\\b', 'bicipital(?:es)?\\b', 'tricipital(?:es)?\\b', 'estilorradial(?:es)?\\b', 'tono\\b', 'atrofia', 'fasciculaciones', 'desviacion', 'uvula', 'weber', 'rinne', 'hipoacusia', 'cofosis', 'olfato', 'audicion', 'fondo de ojo', 'agudeza visual', 'esfinter', 'vejiga', 'ashworth',
 ].join('|') + ')')
 
 const TOPIC_ANY = new RegExp(STARTERS.source.slice(1) + '|\\b(?:biceps|triceps|deltoides|cuadriceps|psoas|tibial|bicipital|tricipital|rotulian\\w*|aquile\\w*|estilorradial)\\b')

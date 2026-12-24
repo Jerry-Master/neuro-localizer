@@ -215,3 +215,6 @@ html { scroll-padding-bottom: calc(max(var(--nl-actionbar-h), var(--nl-actionbar
 .nl-confirm p { margin: 0 0 var(--nl-space-4); }
 .nl-confirm-actions { display: flex; gap: var(--nl-space-3); justify-content: flex-end; flex-wrap: wrap; }
 .nl-confirm-actions .nl-btn { min-height: var(--nl-hit); min-width: var(--nl-hit); }
+
+/* word → where, side, grade */
+.nl-builder-limb { display: flex; flex-wrap: wrap; gap: 6px; } .nl-builder-chip { min-height: 44px; min-width: 44px; } .nl-syndrome > .nl-field-label { margin-top: 4px; }
