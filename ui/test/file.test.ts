@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { fileName, fromFile, toFile } from '../src/model/file'
+import { evolutionOf, initialSeries, seriesReducer, toSeries } from '../src/model/series'
+
+const src = JSON.parse(readFileSync(new URL('../../algo/fixtures/series/left_frontal_progressive.series.json', import.meta.url), 'utf8'))
+const loaded = () => { let s = seriesReducer(initialSeries(), { type: 'loadSeries', series: src, kind: 'approx' }); s = seriesReducer(s, { type: 'selectDate', id: s.exams[1].id }); return seriesReducer(s, { type: 'set', ptr: '/notes/cognition/moca', v: 21 }) }
+const edit = (f: (j: any) => void) => { const j = JSON.parse(toFile(loaded())); f(j); return JSON.stringify(j) }
+
+describe('save and open a file (UI-F-21)', () => {
+  it('gives the same screen back: dates, onset, active date, values, noted fields and course', () => {
+    const a = loaded(), { series: b, skipped } = fromFile(toFile(a))
+    expect(skipped).toBe(0); expect(b.onset).toEqual(a.onset)
+    expect(b.exams.map((d) => d.at)).toEqual(a.exams.map((d) => d.at))
+    expect(b.exams.findIndex((d) => d.id === b.active)).toBe(1)
+    const strip = (s: typeof a) => toSeries(s, { locale: 'es', upTo: 2 }).exams.map((e) => ({ ...e.exam, meta: { provenance: e.exam.meta.provenance } }))
+    expect(strip(b)).toEqual(strip(a))
+    expect(b.exams[1].state.entries['/notes/cognition/moca'].v).toBe(21)
+    expect(evolutionOf(b, 'es')?.text).toBe(evolutionOf(a, 'es')?.text)
+    expect(fileName(a)).toBe('neurospot-2026-06-12.json')
+  })
+  it('unknown fields and impossible values are left out and counted', () => {
+    const o = fromFile(edit((j) => { j.exams[0].entries['/x/y'] = { v: 'a', src: 'form', ok: true }; j.exams[0].entries['/motor/groups/elbow_flexion/R'].v = '9'; j.exams[0].entries['/notes/cognition/mmse'] = { v: 99, src: 'form', ok: true } }))
+    expect(o.skipped).toBe(3); expect(o.series.exams[0].state.entries['/motor/groups/elbow_flexion/R']).toBeUndefined()
+  })
+  it('anything that is not one of our files is refused', () => {
+    for (const bad of ['', '{}', '[]', 'hola', JSON.stringify(src), edit((j) => { j.exams = [] }), edit((j) => { j.exams[0].at = 'ayer' }), edit((j) => { j.exams[1].at = j.exams[0].at }), edit((j) => { j.onset.at = '2027-01' })]) expect(() => fromFile(bad), bad.slice(0, 40)).toThrow()
+  })
+})

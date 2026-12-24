@@ -251,7 +251,8 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
         <div className="nl-viewer-caption">
           <small>{captionTitle(l)}</small>
           <strong>{caption.name}{caption.more > 0 && <> <span className="nl-more-count">{captionMore(caption.more, l)}</span></>}</strong>
-          {approxNote && <span className="nl-viewer-approx" data-approx>{approxNote}</span>}
+          {/* the short tag replaces the sentence only where the panel is an index (phone, review page); the sentence is in «Ampliar» */}
+          {approxNote && <><span className="nl-viewer-approx" data-approx>{approxNote}</span><span className="nl-viewer-approxtag" title={approxNote}>{t('viewer.approx')}</span></>}
         </div>
       )}
       <div className="nl-viewer-canvas" ref={canvasRef}>

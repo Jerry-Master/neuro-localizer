@@ -1,6 +1,8 @@
 import { Check } from 'lucide-react'
 import { useMemo } from 'react'
 import { SECTIONS } from '../catalog/catalog'
+import { isNoteGroup } from '../catalog/notes'
+import { ux } from '../i18n/ux'
 import { useApp } from '../app/ctx'
 import { sectionSummary } from '../model/defaults'
 import { shortcutPatches } from '../model/store'
@@ -13,13 +15,15 @@ export function SectionGrid({ onOpen }: { onOpen: (id: string) => void }) {
     const st = sectionStats(sec, state.entries, openMore)
     const sum = sectionSummary(sec, state.entries, l)
     const alts = sum.phrases
-    const fresh = shortcutPatches(sec.id, openMore, sec.id === 'motor').filter((p) => !state.entries[p.ptr])
+    // Nothing there counts to localize: offering «rest normal» would only fill fields for nothing.
+    const noteOnly = sec.groups.every((g) => isNoteGroup(g.id))
+    const fresh = noteOnly ? [] : shortcutPatches(sec.id, openMore, sec.id === 'motor').filter((p) => !state.entries[p.ptr])
     const a = Math.min(alts.length, st.total)
-    return { sec, n: i + 1, st, alts, a, fresh, total: Math.max(st.total, st.done, 1) }
+    return { sec, n: i + 1, noteOnly, st, alts, a, fresh, total: Math.max(st.total, st.done, 1) }
   }), [state.entries, openMore, l])
   return (
     <div className="nl-grid3" role="list">
-      {tiles.map(({ sec, n, st, alts, a, fresh, total }) => (
+      {tiles.map(({ sec, n, noteOnly, st, alts, a, fresh, total }) => (
         <div key={sec.id} role="listitem" className="nl-tile-wrap" style={{ display: 'flex' }}>
           <div className="nl-tile" role="button" tabIndex={0} data-section-tile={sec.id} onClick={() => onOpen(sec.id)}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(sec.id) } }}>
@@ -35,6 +39,7 @@ export function SectionGrid({ onOpen }: { onOpen: (id: string) => void }) {
             <div className="nl-tile-foot">
               {fresh.length > 0
                 ? <button type="button" className="nl-btn" onClick={(e) => { e.stopPropagation(); dispatch({ type: 'shortcut', patches: fresh }) }}><Check size={16} aria-hidden="true" />{l === 'es' ? 'Resto normal' : 'Rest normal'}</button>
+                : noteOnly ? <span className="nl-small nl-muted">{ux('tile.noteOnly', l)}</span>
                 : st.done > 0 ? <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Check size={18} aria-hidden="true" />{l === 'es' ? 'Completo' : 'Complete'}</span> : null}
             </div>
           </div>

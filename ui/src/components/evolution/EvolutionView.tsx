@@ -1,5 +1,5 @@
 // Course of the patient: onset, timeline and one table (signs × dates). Faithful to the approved proposal (UI-F-14).
-import { Plus } from 'lucide-react'
+import { Mic, Plus } from 'lucide-react'
 import { Fragment, useMemo, useState } from 'react'
 import { useT } from '../../app/ctx'
 import { evo, evoN, type EvoKey } from '../../i18n/evo'
@@ -17,8 +17,8 @@ export const Bold = ({ text }: { text: string }) => <>{text.split('|').map((x, i
 const MODE = 'nl-evo-mode'
 const savedOnly = () => { try { return localStorage.getItem(MODE) !== 'all' } catch { return true } }
 
-export function EvolutionView({ series, rows, scale, picked, onScale, desktop, onSelect, onOnset, onEditDate, onAddChange, onCell }: {
-  series: SeriesState; rows: Row[]; scale: Scale; /** the doctor chose the scale for this date */ picked: boolean; onScale: (s: Scale) => void; desktop: boolean; onSelect: (id: string) => void; onOnset: () => void; onEditDate: (id: string) => void; onAddChange: () => void; onCell: (ptr: string) => void
+export function EvolutionView({ series, rows, scale, picked, onScale, desktop, onSelect, onOnset, onEditDate, onAddChange, onDictate, onCell }: {
+  series: SeriesState; rows: Row[]; scale: Scale; /** the doctor chose the scale for this date */ picked: boolean; onScale: (s: Scale) => void; desktop: boolean; onSelect: (id: string) => void; onOnset: () => void; onEditDate: (id: string) => void; onAddChange: () => void; onDictate: () => void; onCell: (ptr: string) => void
 }) {
   const { l } = useT()
   const i = activeIndex(series), act = series.exams[i], prev = series.exams[i - 1]
@@ -93,7 +93,10 @@ export function EvolutionView({ series, rows, scale, picked, onScale, desktop, o
         </div>
         {!visible.length && <p className="nl-evo-empty">{evo(rows.length ? 'none.changes' : 'none.all', l)}</p>}
         {only && rest > 0 && <button type="button" className="nl-evo-rest" onClick={() => setOnly(false)}><span>{evoN('rest', rest, l)}</span><b className="nl-evo-act">{evo('see', l)}</b></button>}
-        <button type="button" className="nl-evo-add nl-evo-cut" data-evo="change" onClick={onAddChange}><Plus size={18} aria-hidden="true" />{evo('addChange', l)}</button>
+        <div className="nl-evo-adds">
+          <button type="button" className="nl-evo-add nl-evo-cut" data-evo="change" onClick={onAddChange}><Plus size={18} aria-hidden="true" />{evo('addChange', l)}</button>
+          <button type="button" className="nl-evo-add nl-evo-cut" data-evo="dictate" onClick={onDictate}><Mic size={18} aria-hidden="true" />{evo('dictate', l)}</button>
+        </div>
         {n > 1 && <p className="nl-evo-single" data-evo="single">{evo('single', l)}</p>}
       </section>
       {why && <Sheet title={evo(`chip.${why}` as EvoKey, l)} onClose={() => setWhy(null)} variant="dialog"><p>{evo(`why.${why}` as EvoKey, l)}</p><p className="nl-small nl-muted">{evo('why.note', l)}</p></Sheet>}

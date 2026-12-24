@@ -1,3 +1,4 @@
+import { isNote } from '../src/catalog/notes'
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { allLeaves, FIELDS, isSided, leafPtr } from '../src/catalog/catalog'
@@ -47,7 +48,7 @@ describe('catalog covers the schema', () => {
   it('every leaf, with every option, validates (with required siblings)', () => {
     const leaves = new Set(allLeaves())
     for (const { field } of FIELDS) {
-      if (field.control === 'hidden') continue
+      if (field.control === 'hidden' || isNote(field.ptr)) continue   // never sent: notes.test.ts
       const vals = field.options ?? (field.control === 'bool' ? [true] : field.control === 'number' ? [field.min ?? 0] : field.control === 'measure' ? ['20/40', 0.5] : [])
       for (const v of vals.length ? vals : ['x']) {
         const ptr = isSided(field) ? leafPtr(field, 'L') : field.ptr

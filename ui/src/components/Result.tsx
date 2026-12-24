@@ -2,14 +2,14 @@ import { ChevronDown, ChevronRight, Info, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import type { LesionType } from '../../../viewer3d/src/viewer/types'
 import { useApp, useT, type FocusSide } from '../app/ctx'
-import { abnormalCount, hasDefaults, pendingItems } from '../model/defaults'
+import { abnormalCount, hasDefaults, notedPhrases, pendingItems } from '../model/defaults'
 import type { Key } from '../i18n/strings'
 import { against, discriminators, headlineAlternatives, headlineTitle, hypothesisTitle, isCoarse, notices, present, reasoningSplit, scaleOf, structureName, suggestions, territoryName, unexplainedPhrases } from '../result/present'
 import { SECTIONS } from '../catalog/catalog'
 import { ux } from '../i18n/ux'
 import { ExploreThis, Ladder, Multifocal } from './ResultV3'
 import { EvolutionNote, TimeNote } from './evolution/EvolutionNote'
-import { Cadena, CotaHead, Doubts, MatrixToggle, Questions, UndeterminedHead } from './ResultCota'
+import { AffectedLists, Cadena, CotaHead, Doubts, MatrixToggle, Questions, UndeterminedHead } from './ResultCota'
 
 // Optional, entered by the doctor; never inferred by the engine and never changes the ranking.
 export const NATURES: { id: string; es: string; en: string; viewer: LesionType }[] = [
@@ -56,7 +56,8 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
     const items = pendingItems(state.entries)
     return (
       <article className="nl-result" data-result="zero">
-        <p className="nl-notice nl-notice-info">{ux('result.zero', l)}</p>
+        <p className="nl-notice nl-notice-info">{ux(notedPhrases(state.entries, l).length ? 'result.zeroNoted' : 'result.zero', l)}</p>
+        <Noted />
         <section className="nl-examine">
           <h3>{ux('result.pending.title', l)}</h3>
           {items.length > 0 ? <>
@@ -93,6 +94,7 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
           </ul>
         </section>
       )}
+      <Noted />
       <Footer />
     </article>
   )
@@ -123,19 +125,21 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
           <div className="nl-result-head"><h2 id="res-title" className="nl-result-title">{title ?? ux('graph.res.multi', l, { n: p.lesions?.length ?? 0 })}</h2></div>
           <Multifocal out={out} lesions={p.lesions ?? []} exam={exam} />
         </>
-      ) : p.undetermined ? <UndeterminedHead out={out} /> : <CotaHead h={h} out={out} label={title} />}
+      ) : p.undetermined ? <UndeterminedHead out={out} /> : <CotaHead h={h} out={out} exam={exam} label={title} />}
       <EvolutionNote out={out} />
       <TimeNote out={out} onExamine={onExamine} />
       {p.undetermined && (
         <ExploreThis exam={exam} out={out} onExamine={onExamine} lead={ux('undetermined.next', l)} />
       )}
       <Ladder out={out} />
+      {!multi && !p.undetermined && <AffectedLists out={out} h={h} exam={exam} />}
       {!multi && <Doubts out={out} others={(p.undetermined || (headlineAlternatives(out).length >= 2 && !out?.summary?.most_likely)) ? [h, ...p.others].filter(Boolean) : p.others} exam={exam} onExamine={onExamine} title={p.undetermined ? ux('undetermined.closest', l) : (headlineAlternatives(out).length >= 2 && !out?.summary?.most_likely ? (l === 'es' ? 'Candidatas' : 'Candidates') : undefined)} />}
       {!multi && !p.undetermined && <Questions h={h} others={p.others} out={out} />}
       <div className="nl-result-actions">
-        {!multi && <MatrixToggle hyps={[h, ...p.others]} />}
+        {!multi && <MatrixToggle hyps={[h, ...p.others]} exam={exam} />}
         <Cadena out={out} exam={exam} extra={extra} h={h} />
       </div>
+      <Noted />
       <Footer />
     </article>
   )
@@ -152,6 +156,15 @@ function Disc({ h }: { h: any }) {
       {d.con.length > 0 && <p className="nl-small nl-disc-con">{t('result.con', { list: list(d.con) })}</p>}
     </div>
   )
+}
+
+/** Recorded in fields without a rule: said plainly, so nobody thinks the percentage took them into account. */
+function Noted() {
+  const { l } = useT()
+  const { state } = useApp()
+  const xs = notedPhrases(state.entries, l)
+  if (!xs.length) return null
+  return <section className="nl-noted" data-result="noted"><h3 className="nl-lbl">{ux('result.noted', l)}</h3><p>{xs.join(' · ')}</p><p className="nl-small nl-muted">{ux('result.notedHelp', l)}</p></section>
 }
 
 function Footer() {

@@ -3,7 +3,8 @@ import { canvasLooksRendered, expect, isTouch, loadExample, localize, openApp, s
 // Light fullscreen-viewer check (one page, one app load per project): Localizar an example, then ONE open→leave cycle per
 // exit (Cerrar, Reducir, Esc on desktop, browser back), and on touch screens the ghost click (tap Cerrar / Reducir ×3
 // must not end on «Editar la exploración»). No retries: the ghost click repeats inside the test.
-const RENDER_BUDGET_MS = Number(process.env.E2E_CANVAS_MS ?? 10000)
+// Only «never drawn» must fail: with both CPUs busy the first frame plus its sample takes 6–8 s, so 10 s measured the runner.
+const RENDER_BUDGET_MS = Number(process.env.E2E_CANVAS_MS ?? 30000)
 const GHOST_REPEAT = Number(process.env.E2E_GHOST_REPEAT ?? 3)
 
 const QUIET_MS = Number(process.env.E2E_QUIET_MS ?? 5000)

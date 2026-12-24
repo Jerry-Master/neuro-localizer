@@ -14,7 +14,10 @@ export interface Dated { id: string; at: Moment; state: ExamState }
 export interface SeriesState { onset?: Onset; exams: Dated[]; active: string }
 export type SeriesAction =
   | { type: 'addDate'; at: Moment } | { type: 'moveDate'; id: string; at: Moment } | { type: 'removeDate'; id: string } | { type: 'selectDate'; id: string }
+  /** go to that date, creating it when it does not exist yet */
+  | { type: 'goDate'; at: Moment }
   | { type: 'setOnset'; onset?: Onset } | { type: 'loadSeries'; series: Series; kind?: OnsetKind }
+  | { type: 'openFile'; series: SeriesState }
 
 let seq = 0
 const dated = (at: Moment, state: ExamState): Dated => ({ id: `d${++seq}`, at, state })
@@ -24,6 +27,12 @@ export const activeIndex = (s: SeriesState) => Math.max(0, s.exams.findIndex((d)
 export const activeExam = (s: SeriesState) => s.exams[activeIndex(s)]
 /** The exam a new date copies: the last one before it, else the first one. */
 export const copySource = (s: SeriesState, at: Moment): Dated => [...s.exams].reverse().find((d) => compareMoments(d.at, at) <= 0) ?? s.exams[0]
+
+/** A series from ready states (an opened file). `active` = index in the given order. */
+export const seriesOf = (xs: { at: Moment; state: ExamState }[], onset?: Onset, active?: number): SeriesState => {
+  const ds = xs.map((x) => dated(x.at, x.state)), exams = sorted(ds)
+  return { ...(onset ? { onset } : {}), exams, active: (ds[active ?? -1] ?? exams[exams.length - 1]).id }
+}
 
 export type DateProblem = 'same' | 'before' | null
 export const dateProblem = (s: SeriesState, at: Moment, own?: string): DateProblem =>
@@ -41,6 +50,7 @@ export function seriesReducer(s: SeriesState, a: Action | SeriesAction): SeriesS
       const d = dated(a.at, { entries: { ...src.entries }, pending: [], unparsed: [], sources: [] })
       return { ...s, exams: sorted([...s.exams, d]), active: d.id }
     }
+    case 'goDate': { const d = s.exams.find((x) => x.at === a.at); return d ? { ...s, active: d.id } : seriesReducer(s, { type: 'addDate', at: a.at }) }
     case 'moveDate': return dateProblem(s, a.at, a.id) ? s : { ...s, exams: sorted(s.exams.map((d) => (d.id === a.id ? { ...d, at: a.at } : d))) }
     case 'removeDate': {
       if (s.exams.length < 2) return s
@@ -49,6 +59,7 @@ export function seriesReducer(s: SeriesState, a: Action | SeriesAction): SeriesS
     }
     case 'selectDate': return s.exams.some((d) => d.id === a.id) ? { ...s, active: a.id } : s
     case 'setOnset': return { ...s, onset: a.onset }
+    case 'openFile': return a.series
     case 'loadSeries': {
       const exams = sorted(a.series.exams.map((e) => dated(e.at, reducer(initialState(), { type: 'load', exam: e.exam }))))
       return { ...(a.series.onset ? { onset: { at: a.series.onset, kind: a.kind ?? 'approx' } } : {}), exams, active: exams[exams.length - 1].id }

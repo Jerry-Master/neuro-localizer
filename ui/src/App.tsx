@@ -7,6 +7,7 @@ import { EXAMPLES, EXAMPLE_GROUPS, SERIES_EXAMPLES } from './app/examples'
 import { tr, trn } from './i18n/strings'
 import { blockers, serialize } from './model/exam'
 import { abnormalCount } from './model/defaults'
+import { fileName, fromFile, toFile, type Opened } from './model/file'
 import { activeExam, activeIndex, evolutionOf, initialSeries, seriesReducer, toSeries } from './model/series'
 import { countAltered, countWorse, evolutionRows } from './model/evolution-rows'
 import { longDate } from './model/moment'
@@ -24,7 +25,8 @@ import { NATURES, ResultCard } from './components/Result'
 import { viewerPayload } from './result/highlight'
 import { present } from './result/present'
 import { ReviewBody, ReviewFooter, reviewCounts } from './components/Review'
-import { SearchBox, SyndromeBody } from './components/Search'
+import { SearchBox, BuilderBody, SyndromeBody } from './components/Search'
+import type { Builder } from './catalog/builders'
 import type { Hit } from './model/search'
 import { proposePreset, type PresetSide } from './model/presets'
 import type { Preset } from './catalog/types'
@@ -34,7 +36,7 @@ import { Sheet } from './components/Sheet'
 import { ConfirmDialog } from './components/ConfirmDialog'
 import { ViewerPanel } from './components/Viewer'
 
-type Panel = null | 'voice' | 'review' | 'final' | 'examples' | 'syndrome'
+type Panel = null | 'voice' | 'review' | 'final' | 'examples' | 'syndrome' | 'builder'
 const useDesktop = () => {
   const q = '(min-width: 1100px)'
   const [d, setD] = useState(() => typeof matchMedia !== 'undefined' && matchMedia(q).matches)
@@ -68,6 +70,7 @@ export function App() {
   const [toastMsg, setToastMsg] = useState<string | null>(null)
   const [menu, setMenu] = useState(false)
   const [syn, setSyn] = useState<Preset | null>(null)
+  const [builder, setBuilder] = useState<Builder | null>(null)
   const [synSide, setSynSide] = useState<PresetSide | undefined>(undefined)
   const [mobileResult, setMobileResult] = useState(false)
   // The fixed «Localizar» bar can wrap and grow: publish its real height so nothing (checkbox, last cards, Anosognosia) hides under it.
@@ -84,6 +87,8 @@ export function App() {
   })
   const [resView, setResView] = useState(false) // desktop: result on its own screen (viewer left, result right)
   const desktop = useDesktop()
+  /** Something was lost or refused: it stays until the doctor closes it (a toast is gone in 2 s). */
+  const [alertMsg, setAlertMsg] = useState<string | null>(null)
   const toastT = useRef<number | undefined>(undefined)
   const t = (k: Parameters<typeof tr>[0], p?: Record<string, string | number>) => tr(k, l, p)
 
@@ -96,13 +101,15 @@ export function App() {
   const ctx: AppCtx = useMemo(() => ({ l, state, dispatch, toast, openMore, toggleMore, focus }), [l, state, toast, openMore, toggleMore, focus])
 
   const nFindings = Object.keys(state.entries).length
+  /** Anything the doctor put there: findings (noted ones too), questions, an onset or more dates. Opening another case would lose it. */
+  const started = multi || !!series.onset || state.pending.length > 0 || state.unparsed.length > 0 || Object.values(state.entries).some((e) => e.src !== 'default')
   const nAbnormal = useMemo(() => abnormalCount(state.entries), [state.entries])
   const progressText = uxn('bar.abnormal', nAbnormal, l)
   const { unconf } = reviewCounts(state.entries, state.pending.length)
   const toReview = unconf + state.pending.length
   const blocked = blockers(state).length > 0
   const canLocalize = nFindings > 0 || state.pending.length > 0
-  const [confirmAsk, setConfirmAsk] = useState<null | { kind: 'new' } | { kind: 'example'; id: string } | { kind: 'date'; id: string }>(null)
+  const [confirmAsk, setConfirmAsk] = useState<null | { kind: 'new' } | { kind: 'example'; id: string } | { kind: 'date'; id: string } | { kind: 'file'; opened: Opened }>(null)
   const inEvo = evoView && !(desktop ? resView : mobileResult)
   const ev = useMemo(() => (inEvo ? evolutionOf(series, l, confirmDefaults) : null), [inEvo, series, l, confirmDefaults])
   const rows = useMemo(() => (inEvo ? evolutionRows(series.exams, ev, l) : []), [inEvo, series, ev, l])
@@ -157,7 +164,27 @@ export function App() {
     if (s) dispatch({ type: 'loadSeries', series: await s.load(), kind: s.kind })
     setResult(null); setMobileResult(false); setResView(false); setOpen(''); setPanel(null); setEvoView(!!s)
   }
-  const askExample = (id: string) => { if (nAbnormal > 0 || multi) setConfirmAsk({ kind: 'example', id }); else void openExample(id) }
+  const fileRef = useRef<HTMLInputElement>(null)
+  const saveFile = () => {
+    const url = URL.createObjectURL(new Blob([toFile(series)], { type: 'application/json' }))
+    const a = document.createElement('a'); a.href = url; a.download = fileName(series); a.click()
+    window.setTimeout(() => URL.revokeObjectURL(url), 30_000)
+    const open = series.exams.reduce((n, d) => n + d.state.pending.length, 0)
+    toast(open ? ux('file.savedOpen', l, { n: open }) : ux('file.saved', l))
+  }
+  const openFile = (o: Opened) => {
+    dispatch({ type: 'openFile', series: o.series })
+    setConfirmDefaults(false); setResult(null); setMobileResult(false); setResView(false); setOpen(''); setPanel(null); setEvoView(o.series.exams.length > 1)
+    if (o.skipped) setAlertMsg(ux('file.skipped', l, { n: o.skipped })); else { setAlertMsg(null); toast(ux('file.opened', l)) }
+  }
+  const pickFile = async (f?: File) => {
+    if (fileRef.current) fileRef.current.value = ''   // the same file can be chosen again
+    if (!f) return
+    let o: Opened
+    try { if (f.size > 5e6) throw new Error('too big'); o = fromFile(await f.text()) } catch (e) { console.warn('[NeuroUI] archivo', e); setAlertMsg(ux('file.bad', l)); return }
+    if (started) setConfirmAsk({ kind: 'file', opened: o }); else openFile(o)
+  }
+  const askExample = (id: string) => { if (started) setConfirmAsk({ kind: 'example', id }); else void openExample(id) }
   const showEvo = () => { setMobileResult(false); setResView(false); setEvoView(true); window.scrollTo(0, 0) }
 
   const header = (
@@ -177,6 +204,8 @@ export function App() {
             <span className="nl-menu-pop nl-menu-right" role="menu">
               <button type="button" role="menuitem" onClick={() => { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('nl-theme', r.dataset.theme) } catch { /* ignore */ } setMenu(false) }}>{l === 'es' ? 'Tema claro / oscuro' : 'Light / dark theme'}</button>
               <a role="menuitem" className="nl-menu-link" href="./revision.html">{ux('review.link', l)}</a>
+              <button type="button" role="menuitem" data-file="save" onClick={() => { setMenu(false); saveFile() }}>{ux('file.save', l)}</button>
+              <button type="button" role="menuitem" data-file="open" onClick={() => { setMenu(false); fileRef.current?.click() }}>{ux('file.open', l)}</button>
               <button type="button" role="menuitem" onClick={() => { setMenu(false); if (!nFindings && !multi) { startNew() } else setConfirmAsk({ kind: 'new' }) }}>{t('app.newExam')}</button>
             </span>
           )}
@@ -207,6 +236,7 @@ export function App() {
   }
   const onPick = (h: Hit) => {
     if (h.kind === 'syndrome') { setSyn(h.preset); setSynSide(h.side); setPanel('syndrome'); return }
+    if (h.kind === 'builder') { setBuilder(h.builder); setSynSide(h.side); setPanel('builder'); return }
     if (h.kind === 'item') goTo(h.section.id, h.field.ptr, h.group.id, !!h.group.more || !!h.field.more, h.side)
     else if (h.kind === 'group') goTo(h.section.id, undefined, h.group.id, !!h.group.more)
     else goTo(h.section.id)
@@ -264,14 +294,21 @@ export function App() {
   const evoMain = (
     <main className="nl-evo-main">
       {engineError && <p className="nl-notice nl-notice-warn" role="alert">{t('copy.error.engine')}</p>}
+      {series.exams.map((d) => ({ d, n: reviewCounts(d.state.entries, d.state.pending.length).unconf + d.state.pending.length })).filter((x) => x.n > 0).map(({ d, n }) => (
+        <button key={d.id} type="button" className="nl-review-banner" data-review-date={d.at} onClick={() => { dispatch({ type: 'selectDate', id: d.id }); setPanel('review') }}>
+          <ListChecks size={20} aria-hidden="true" />{longDate(d.at, l)}: {trn('actionbar.pending', n, l)}<span className="nl-review-banner-cta">{t('actionbar.review')}</span>
+        </button>))}
       <EvolutionView series={series} rows={rows} scale={scale} picked={scalePick?.id === series.active} onScale={(s) => setScalePick({ id: series.active, scale: s })} desktop={desktop} onSelect={(id) => dispatch({ type: 'selectDate', id })} onOnset={() => setDateSheet({ kind: 'onset' })}
-        onEditDate={(id) => setDateSheet({ kind: 'edit', id })} onAddChange={() => { setEvoView(false); setOpen(''); window.scrollTo(0, 0) }}
+        onDictate={() => setPanel('voice')} onEditDate={(id) => setDateSheet({ kind: 'edit', id })} onAddChange={() => { setEvoView(false); setOpen(''); window.scrollTo(0, 0) }}
         onCell={(ptr) => { const hit = lookupLeaf(ptr); if (hit) goTo(hit.ref.section.id, hit.ref.field.ptr, hit.ref.group.id, !!hit.ref.group.more || !!hit.ref.field.more, hit.side) }} />
     </main>
   )
 
+  // Over the course every date has its own review: say which one, and go on to the next date with something to confirm.
+  const nextReview = inEvo ? series.exams.find((d) => d.id !== series.active && reviewCounts(d.state.entries, d.state.pending.length).unconf + d.state.pending.length > 0) : undefined
   const reviewSheet = panel === 'review' && (
-    <Sheet title={t('review.title')} subtitle={reviewSubtitle} onClose={() => setPanel(null)} tall footer={<ReviewFooter onKeep={() => setPanel(null)} />}>
+    <Sheet key={inEvo ? series.active : 'one'} title={inEvo ? evo('review.date', l, { d: longDate(activeExam(series).at, l) }) : t('review.title')}
+      subtitle={[reviewSubtitle, nextReview && evo('review.next', l, { d: longDate(nextReview.at, l) })].filter(Boolean).join(' · ')} onClose={() => setPanel(null)} tall variant={desktop ? 'dialog' : 'sheet'} footer={<ReviewFooter onKeep={() => setPanel(null)} onDone={() => { if (nextReview) dispatch({ type: 'selectDate', id: nextReview.id }); else setPanel(null) }} />}>
       <ReviewBody />
     </Sheet>
   )
@@ -327,10 +364,10 @@ export function App() {
             {localizeBtn}
           </div>
         )}
-        {reviewSheet && !desktop && reviewSheet}
+        {reviewSheet && (!desktop || inEvo) && reviewSheet}
         {panel === 'voice' && (
           <Sheet title={t('voice.title')} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
-            <VoiceCapture initialText={params.get('review') ?? ''} onDone={() => setPanel('review')} />
+            <VoiceCapture initialText={params.get('review') ?? ''} dated={inEvo ? { series, dispatch } : undefined} onDone={() => setPanel('review')} />
           </Sheet>
         )}
         {panel === 'examples' && (
@@ -362,6 +399,11 @@ export function App() {
             <SyndromeBody key={`${syn.id}:${synSide ?? ''}`} preset={syn} initialSide={synSide} onApply={(side) => applySyndrome(syn, side)} />
           </Sheet>
         )}
+        {panel === 'builder' && builder && (
+          <Sheet title={builder.label[l]} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
+            <BuilderBody key={`${builder.id}:${synSide ?? ''}`} builder={builder} initialSide={synSide} onApply={(patches) => { dispatch({ type: 'propose', patches, raw: builder.label[l] }); setBuilder(null); setPanel('review') }} />
+          </Sheet>
+        )}
         {panel === 'final' && (
           <Sheet title={t('final.title')} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'} tall
             footer={<>
@@ -375,11 +417,12 @@ export function App() {
         <button id="nl-localize-direct" type="button" hidden onClick={localize} />
         {confirmAsk && (
           <ConfirmDialog
-            title={confirmAsk.kind === 'new' ? t('app.newExam') : confirmAsk.kind === 'date' ? evo('remove', l) : ux('examples.title', l)}
-            message={confirmAsk.kind === 'new' ? t('app.newExamConfirm') : confirmAsk.kind === 'date' ? evo('removed.ask', l, { d: longDate(series.exams.find((d) => d.id === confirmAsk.id)?.at ?? '', l) }) : ux('examples.replace', l)}
+            title={confirmAsk.kind === 'new' ? t('app.newExam') : confirmAsk.kind === 'date' ? evo('remove', l) : confirmAsk.kind === 'file' ? ux('file.open', l) : ux('examples.title', l)}
+            message={confirmAsk.kind === 'new' ? t('app.newExamConfirm') : confirmAsk.kind === 'date' ? evo('removed.ask', l, { d: longDate(series.exams.find((d) => d.id === confirmAsk.id)?.at ?? '', l) }) : confirmAsk.kind === 'file' ? ux('file.replace', l) : ux('examples.replace', l)}
             onClose={() => setConfirmAsk(null)}
             onConfirm={async () => {
               const ask = confirmAsk
+              if (ask.kind === 'file') { setConfirmAsk(null); openFile(ask.opened); return }
               setConfirmAsk(null)
               if (ask.kind === 'new') startNew()
               else if (ask.kind === 'date') dispatch({ type: 'removeDate', id: ask.id })
@@ -390,7 +433,9 @@ export function App() {
         {dateSheet && <DateSheet mode={dateSheet} series={series} scale={scale} desktop={desktop} onClose={() => setDateSheet(null)}
           onAdd={(m) => { dispatch({ type: 'addDate', at: m }); setDateSheet(null) }} onMove={(id, m) => { dispatch({ type: 'moveDate', id, at: m }); setDateSheet(null) }}
           onOnset={(onset) => { dispatch({ type: 'setOnset', onset }); setDateSheet(null) }} onRemove={(id) => { setDateSheet(null); setConfirmAsk({ kind: 'date', id }) }} />}
-        {toastMsg && <div className="nl-toast" role="status">{toastMsg}</div>}
+        <input ref={fileRef} type="file" accept=".json,application/json" hidden data-file="input" onChange={(e) => void pickFile(e.target.files?.[0])} />
+        {alertMsg && <div className="nl-toast nl-toast-stay" role="alert"><span>{alertMsg}</span><button type="button" onClick={() => setAlertMsg(null)}>{t('common.action.close')}</button></div>}
+        {toastMsg && !alertMsg && <div className="nl-toast" role="status">{toastMsg}</div>}
       </div>
     </Ctx.Provider>
   )

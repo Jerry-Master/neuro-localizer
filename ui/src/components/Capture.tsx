@@ -6,6 +6,10 @@ import { DICTATION_EXAMPLES } from '../model/dictation-examples'
 import { parseText } from '../parse/parser'
 import { defaultStt, type SttProvider, type SttSession } from '../providers/stt'
 import type { Source } from '../model/types'
+import { evo } from '../i18n/evo'
+import { longDate, withPrecision, type Moment } from '../model/moment'
+import { activeExam, dateProblem, isBefore, type SeriesAction, type SeriesState } from '../model/series'
+import { onsetIn, timedParts } from '../parse/when'
 
 /** Text → deterministic parser → findings proposed as "Sin confirmar" (never sent to the engine directly). */
 export function useImport() {
@@ -16,14 +20,42 @@ export function useImport() {
   }
 }
 
-export function VoiceCapture({ onDone, stt = defaultStt, initialText = '' }: { onDone: () => void; stt?: SttProvider; initialText?: string }) {
-  const { l } = useApp()
+/** The onset cannot be after an exam: it loses the hour when an exam of that day has none, and is not offered when it is later still. */
+const fits = (at: Moment, exams: Moment[]): Moment | null => [at, withPrecision(at, 'day')].find((x) => x.length <= at.length && !exams.some((d) => isBefore(d, x))) ?? null
+
+export function VoiceCapture({ onDone, stt = defaultStt, initialText = '', dated }: { onDone: () => void; stt?: SttProvider; initialText?: string; /** dictating over the course: time expressions choose the date */ dated?: { series: SeriesState; dispatch: (a: SeriesAction) => void } }) {
+  const { l, toast } = useApp()
   const { t } = useT()
   const imp = useImport()
   const [text, setText] = useState(initialText)
   const [interim, setInterim] = useState('')
   const [listening, setListening] = useState(false)
   const [error, setError] = useState<'denied' | 'unsupported' | 'failed' | null>(stt.supported ? null : 'unsupported')
+  const [skip, setSkip] = useState<ReadonlySet<number>>(new Set())
+  const act = dated ? activeExam(dated.series) : null
+  const parts = dated && act ? timedParts(text, { onset: dated.series.onset?.at, active: act.at }, skip) : []
+  const rows = parts.map((p) => {
+    const w = p.when, at = w ? w.at : act!.at
+    const known = !!at && dated!.series.exams.some((d) => d.at === at)
+    const bad = w?.problem ?? (at && !known && dateProblem(dated!.series, at) === 'before' ? 'before' as const : null)
+    return { ...p, at, known, bad }
+  })
+  const blocked = rows.some((r) => r.bad)
+  // «inicio brusco hace 2 horas»: offered as the onset when none is given yet. An exam of that same day stays valid (only the day is kept).
+  const [noOnset, setNoOnset] = useState(false)
+  const found = dated && !dated.series.onset && !noOnset ? onsetIn(text) : null
+  const onset = found && act ? { ...found, at: fits(found.at, [...dated!.series.exams.map((d) => d.at), ...rows.map((r) => r.at).filter((x): x is Moment => !!x)]) } : null
+  const process = () => {
+    if (!dated || !act) { imp('voice', text); onDone(); return }
+    // Only a time expression, or nothing the rules can read: say so and keep the text.
+    if (!rows.some((r) => { const p = parseText(r.text); return p.findings.length || p.pending.length || p.unparsed.length }) && !onset) { toast(evo('when.nothing', l)); return }
+    if (onset?.at) dated.dispatch({ type: 'setOnset', onset: { at: onset.at, kind: /brusc|subit|sudden/i.test(text) ? 'sudden' : 'approx' } })
+    for (const r of rows) { dated.dispatch(r.when ? { type: 'goDate', at: r.at! } : { type: 'selectDate', id: act.id }); imp('voice', r.text) }
+    // Several dates: the review starts at the first one with something to confirm and goes on date by date.
+    const first = rows.find((r) => { const p = parseText(r.text); return p.findings.length || p.pending.length })
+    if (rows.length > 1 && first) dated.dispatch({ type: 'goDate', at: first.at! })
+    onDone()
+  }
   const session = useRef<SttSession | null>(null)
   const base = useRef('')
   useEffect(() => () => session.current?.stop(), [])
@@ -57,14 +89,25 @@ export function VoiceCapture({ onDone, stt = defaultStt, initialText = '' }: { o
           {DICTATION_EXAMPLES[l].map((x) => <button type="button" key={x} className="nl-chip nl-dict-example" onClick={() => setText(x)}>{x}</button>)}
         </div>
       )}
+      {dated && !text.trim() && <p className="nl-small nl-muted">{evo('when.help', l)}</p>}
+      {dated && text.trim() && !listening && (rows.some((r) => r.when) || onset?.at) && (
+        <div data-when>
+          <p className="nl-field-label">{evo('when.title', l)}</p>
+          <ul className="nl-when">{onset?.at && <li data-when-onset><p><b>{evo('when.onset', l)}</b>: {longDate(onset.at, l)}</p><button type="button" className="nl-evo-act" onClick={() => setNoOnset(true)}>{evo('when.not', l)}</button></li>}{rows.map((r, i) => (
+            <li key={i} className={r.bad ? 'is-bad' : ''}>
+              <p>{r.bad ? evo(`when.${r.bad}`, l, { x: r.when!.raw }) : <><b>{longDate(r.at!, l)}</b>{!r.known && ` (${evo('when.new', l)})`}: {r.text}</>}</p>
+              {r.when && <button type="button" className="nl-evo-act" onClick={() => setSkip(new Set([...skip, r.when!.n]))}>{evo('when.not', l)}</button>}
+            </li>))}</ul>
+        </div>
+      )}
       <label className="nl-field">
         <span className="nl-field-label">{t('voice.typed')}</span>
-        <textarea className="nl-textarea" rows={5} value={text} onChange={(e) => setText(e.target.value)} />
+        <textarea className="nl-textarea" rows={5} value={text} onChange={(e) => { setText(e.target.value); setSkip(new Set()); setNoOnset(false) }} />
       </label>
     </div>
     <footer className="nl-sheet-foot">
-      <button type="button" className="nl-btn nl-btn-primary nl-grow" disabled={!text.trim() || listening}
-        onClick={() => { imp('voice', text); onDone() }}>{t('voice.process')}</button>
+      <button type="button" className="nl-btn nl-btn-primary nl-grow" disabled={!text.trim() || listening || blocked}
+        onClick={process}>{t('voice.process')}</button>
     </footer>
     </>
   )

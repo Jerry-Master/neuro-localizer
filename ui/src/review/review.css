@@ -158,3 +158,50 @@
 .rv-evref { display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; } .rv-evref a { color: var(--nl-primary); }
 .rv-evsrc blockquote { margin: 0; font-size: 13px; line-height: 1.35; color: var(--nl-text-muted); font-style: italic; overflow-wrap: anywhere; }
 .rv-evnotes { font-size: 13px; line-height: 1.35; display: flex; flex-direction: column; gap: 4px; }
+
+/* ---- phones, as board «VR3 · Móvil»: one-row header, compact map + list, detail with the verdict fixed below (UI-F-12) ---- */
+.rv-mback, .rv-mtools, .rv-tshort { display: none; }
+.rv-blockh { display: flex; width: 100%; align-items: center; justify-content: space-between; text-align: left; pointer-events: none; } .rv-blockh svg { display: none; }
+@media (max-width: 1099px) {
+  .rv-top { padding: 4px 12px 0; gap: 0 8px; min-height: 0; margin-bottom: 6px; flex-wrap: wrap; } .rv-top > .rv-flex { display: none; }
+  .rv-logo { margin-right: auto; } .rv-mtools { display: inline-flex; } .rv-ic { width: 44px; height: 44px; display: grid; place-items: center; }
+  .rv-tabs { order: 5; flex: 1 0 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0 -12px; } .rv-tabs .rv-tg { margin: 0; justify-content: center; min-height: 44px; padding: 0 6px; font-weight: 700; }
+  .rv-tlong { display: none; } .rv-tshort { display: inline; } .rv-tabfire { top: 2px; right: 2px; }
+  .rv-top > .rv-progress, .rv-top > .rv-case, .rv-top > .rv-export { display: none; order: 4; } .rv-top.is-tools > .rv-progress, .rv-top.is-tools > .rv-case, .rv-top.is-tools > .rv-export { display: flex; margin-bottom: 6px; }
+  .rv-app[data-pane="detail"] .rv-logo, .rv-app[data-pane="detail"] .rv-tabs { display: none; } .rv-app[data-pane="detail"] .rv-mback { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto; font-size: 16px; } .rv-mback .rv-mono { font-size: 15px; font-weight: 700; }
+  .rv-app[data-pane="nav"][data-tab="loc"] .rv-col-list { display: flex; margin-top: 6px; } .rv-col-list { scroll-margin-top: 104px; }
+  .rv-body { align-content: start; } .rv-3d { flex: 0 0 210px; min-height: 0; } .rv-3d .nl-viewer:not(.is-full) .nl-vctl .nl-vbtn:not(:first-child):not(:last-child), .rv-3d .nl-viewer:not(.is-full) .nl-legend, .rv-3d .nl-viewer:not(.is-full) .nl-viewer-hint { display: none; } .rv-map { gap: 8px; padding-bottom: 10px; }
+  .rv-levels { grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 12px 0; } .rv-lv { padding: 8px; gap: 4px; min-height: 48px; min-width: 0; } .rv-lv-name { font-size: 13px; line-height: 1.15; } .rv-lv { grid-template-columns: 1fr; }
+  .rv-dtitle, .rv-h1, .rv-h2 { font-size: 28px; line-height: 1.1; } .rv-search kbd, .rv-next kbd, .rv-vbtn b { display: none; }
+  .rv-scroll { padding-bottom: 190px; flex: none; } .rv-col-detail > .rv-detail { flex: none; }
+  .rv-verdict { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; padding: 8px 12px max(10px, env(safe-area-inset-bottom)); } .rv-vrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; } .rv-vbtn { min-height: 48px; padding: 0 4px; justify-content: center; gap: 6px; letter-spacing: .04em; min-width: 0; } .rv-ta { height: 46px; min-height: 46px; }
+  .rv-blocks { gap: 6px; } .rv-blockh { pointer-events: auto; min-height: 44px; } .rv-blockh svg { display: block; } .rv-block.is-open .rv-blockh svg { transform: rotate(180deg); } .rv-block:not(.is-open) .rv-block-body { display: none; }
+}
+.rv-lv .rv-seg i:last-child { background: var(--nl-surface-3) !important; }
+
+@media (max-width: 1099px) {
+  /* the first rules of the level are on the first screen: the map is an index, the full 3D is one tap away */
+  .rv-3d { flex: none; } .rv-3d .nl-viewer:not(.is-full) .nl-viewer-canvas { flex: none; height: 124px; }   /* the notes above never squeeze the drawing */
+  .rv-3d .nl-viewer-caption { padding: 4px 12px; flex-direction: row; align-items: baseline; gap: 10px; } .rv-3d .nl-viewer-caption strong { min-width: 0; font-size: 15px; } .rv-3d .nl-viewer-approx { display: none; } .rv-3d .nl-viewer-approxtag { display: inline; margin-left: auto; } .rv-3d .nl-viewer-caption small { display: none; } .rv-3d .nl-viewer-caption strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rv-levels { gap: 4px; } .rv-lv { grid-template-columns: minmax(0, 1fr) auto; min-height: 44px; padding: 5px 8px; gap: 2px 6px; } .rv-lv .rv-mono { font-size: 11px; } .rv-lv-name { overflow-wrap: anywhere; }
+  .rv-map { gap: 4px; padding-bottom: 4px; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-map-foot, .rv-app[data-pane="nav"][data-tab="loc"] .rv-searchwrap { display: none; }
+  .rv-app[data-pane="nav"][data-tab="loc"] .rv-list > .rv-pad:first-child { padding-top: 10px; padding-bottom: 6px; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-list > .rv-pad:first-child .rv-lbl { display: none; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-h1 { font-size: 22px; } .rv-list .rv-small { margin-top: 2px; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-list > .rv-pad:first-child .rv-small { font-size: 11px; letter-spacing: -.02em; }
+  .rv-app[data-pane="nav"][data-tab="loc"] .rv-body { row-gap: 0; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-list > .rv-pad:first-child { padding-top: 4px; padding-bottom: 0; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-list > .rv-chips { padding-bottom: 0; } .rv-app[data-pane="nav"][data-tab="loc"] .rv-levels { padding-top: 4px; }
+  /* 44 px for every target */
+  .rv-chips .rv-tg, .rv-chips.rv-pad .rv-tg, .rv-tg, .rv-search, .rv-logo, .rv-case, .rv-fold { min-height: 44px; } .rv-search input, .rv-case select { min-height: 44px; }
+  .rv-dl { min-height: 44px; min-width: 44px; justify-content: center; padding: 0 10px; white-space: nowrap; flex: none; } .rv-tl { flex-wrap: nowrap; align-items: center; } .rv-tl svg, .rv-dot { margin-top: 0; }
+  .rv-evref a, .rv-quote summary { min-height: 44px; display: inline-flex; align-items: center; } .rv-quote summary { display: flex; }
+}
+.rv-app .rv-next { color: var(--nl-primary-contrast); }
+@media (min-width: 1100px) { .rv-3d .nl-viewer:not(.is-full) .nl-legend { left: auto; right: 12px; } .rv-3d .nl-viewer:not(.is-full) .nl-vctl .nl-vbtn { height: 40px; } }
+/* laptops (1280×800): the levels take three columns so the 3D keeps its whole rail, and the three verdicts share the width */
+@media (min-width: 1100px) {
+  .rv-app .rv-levels { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rv-app .rv-lv { padding: 8px 10px; } .rv-app .rv-lv-name { font-size: 14px; line-height: 1.15; min-width: 0; }
+  .rv-app .rv-3d { flex: 1 0 380px; min-height: 0; } .rv-app .rv-levels { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+  .rv-app .rv-vrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .rv-app .rv-vbtn { min-width: 0; padding: 0 8px; justify-content: center; }
+  .rv-app .rv-dl { white-space: nowrap; flex: none; } .rv-app .rv-tl { flex-wrap: nowrap; } .rv-app .rv-tl > span { min-width: 0; }
+}
+@media (min-width: 1100px) and (max-width: 1439px) {
+  .rv-body { grid-template-columns: 420px 360px minmax(0, 1fr); } .rv-scroll { padding: 20px 20px 12px; } .rv-verdict { padding: 12px 20px 16px; }
+  .rv-app .rv-vbtn { letter-spacing: .03em; gap: 6px; font-size: 16px; } .rv-app .rv-vbtn b { display: none; }   /* the keys are in the footer */
+}

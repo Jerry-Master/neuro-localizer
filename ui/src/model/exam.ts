@@ -2,6 +2,7 @@
 import { allLeaves, COMPOUNDS, lookupLeaf, SCHEMA_VERSION, UI_VERSION } from '../catalog/catalog'
 import type { Locale, Txt } from '../catalog/types'
 import { t } from '../catalog/values'
+import { isNote } from '../catalog/notes'
 import { flatten, setAt } from './pointer'
 import type { Entry, ExamState, Source } from './types'
 
@@ -36,6 +37,7 @@ export function serialize(state: ExamState, o: SerializeOpts): any {
   // Clinical (catalog) order, deterministic.
   const order = new Map(allLeaves().map((p, i) => [p, i]))
   for (const [ptr, e] of entries.sort(([a], [b]) => (order.get(a) ?? 1e9) - (order.get(b) ?? 1e9))) {
+    if (isNote(ptr)) continue   // no rule and no schema field yet: shown in the result, never sent
     setAt(exam, ptr, e.v)
     const m = method(e.src, o.confirmDefaults, o.acceptsDefault)
     provenance[ptr] = m

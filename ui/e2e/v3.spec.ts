@@ -98,7 +98,12 @@ test('revisión clínica de las reglas: tres familias, prueba con un caso, árbo
   await page.goto('./revision.html', { waitUntil: 'networkidle' })
   // three families (localization · derived signs · discriminators), each with its own count
   await expect(page.locator('.rv-tabs .rv-tg')).toHaveCount(3)
-  await page.locator('.rv-case select').selectOption('wallenberg_right')
+  const tryCase = async () => {   // phones: the test case lives under «…»
+    const sel = page.locator('.rv-case select')
+    if (!(await sel.isVisible())) await page.getByRole('button', { name: 'Caso de prueba, progreso y exportar' }).tap()
+    await sel.selectOption('wallenberg_right')
+  }
+  await tryCase()
   await expect(page.locator('.rv-tabfire').first()).toBeVisible()
   // the level map marks how many rules fire with the case; open that level (phones: map → list → detail)
   await page.locator('.rv-lv').filter({ has: page.locator('.rv-badge') }).first().tap()
@@ -117,7 +122,7 @@ test('revisión clínica de las reglas: tres familias, prueba con un caso, árbo
   await page.reload({ waitUntil: 'networkidle' })
   await expect(page.locator('.rv-progress b')).toHaveText('1')
   if (!(await page.locator('.rv-row', { hasText: title }).first().isVisible())) {
-    await page.locator('.rv-case select').selectOption('wallenberg_right')
+    await tryCase()
     await page.locator('.rv-lv').filter({ has: page.locator('.rv-badge') }).first().tap()
   }
   await page.locator('.rv-row', { hasText: title }).first().tap()
@@ -129,4 +134,19 @@ test('dibujo aproximado: el visor dice qué se pinta en lugar de la estructura, 
   await expect(page.locator('.nl-viewer-caption [data-approx]')).toContainText('Núcleos vestibulares (bulbo, lado derecho): dibujo aproximado, se pinta «Núcleos vestibulares (protuberancia, lado derecho)»')
   await ampliar(page).tap()
   await expect(page.locator('.nl-viewer.is-full .nl-vapprox')).toBeVisible()
+})
+
+test('cabecera del resultado: «Localización propuesta», afectado y respetado, y las letras coinciden con la matriz (UI-F-22, UI-F-17)', async ({ page }) => {
+  await openCase(page, 'lacunar_pure_motor_right')
+  await expect(resultCard(page).locator('.nl-result-lead')).toHaveText(/Localización propuesta · \d+ %/i)
+  await expect(page.locator('[data-affected="lesion"] li').first()).toBeVisible()
+  await expect(page.locator('[data-affected="spared"] li')).toHaveCount(1)
+  const said = await page.locator('.nl-evsent > span').evaluateAll((xs) => xs.map((x) => [x.querySelector('.nl-let')!.textContent, x.querySelector('b')!.textContent]))
+  await page.getByRole('button', { name: /Matriz de evidencia/i }).tap()
+  const rows = page.locator('.nl-mx-label')
+  await expect(rows.first()).toBeVisible()
+  const lettered = await rows.evaluateAll((xs) => xs.map((x) => x.querySelector('.nl-let')?.textContent ?? '').filter(Boolean))
+  expect(lettered.length).toBeGreaterThan(0)
+  for (const x of lettered) expect(said.map((y) => y[0])).toContain(x)
+  expect(await technicalLeaks(page)).toEqual([])
 })

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { BUILDERS, builderPatches, GRADES, zonesOf } from '../src/catalog/builders'
+import { lookupLeaf } from '../src/catalog/catalog'
 import { hitLabel, search, splitSide } from '../src/model/search'
 
 const first = (q: string) => search(q)[0]
@@ -44,9 +46,26 @@ describe('search with a side (UI-B-07)', () => {
   })
   it('a side alone gives nothing; a pattern with sides carries it', () => {
     expect(search('derecho')).toEqual([])
-    const h = search('hemiparesia izquierda').find((x) => x.kind === 'syndrome')
-    expect(h?.kind === 'syndrome' && h.side).toBe('L')
+    const h = search('hemiparesia izquierda')[0]
+    expect(h?.kind === 'builder' && h.side).toBe('L')
     expect(hitLabel(h!, 'es')).toBe('Hemiparesia · lado izquierdo')
     expect(search('codo der').length).toBeGreaterThan(0)
+  })
+})
+
+describe('words that need concreting (UI-F-15)', () => {
+  const b = (id: string) => BUILDERS.find((x) => x.id === id)!
+  it('«debilidad», «hemiparesia»… open the sheet first; the strength section is still offered', () => {
+    for (const q of ['debilidad', 'hemiparesia', 'paraplejía', 'arreflexia', 'reflejos vivos']) expect(first(q)?.kind, q).toBe('builder')
+    expect(search('debilidad').some((h) => h.kind === 'section' && h.section.id === 'motor')).toBe(true)
+  })
+  it('nothing is filled in until where, side and grade are known', () => {
+    expect(builderPatches(b('weakness'), { zones: ['foot'], side: 'L' })).toEqual([])
+    expect(builderPatches(b('weakness'), { zones: [], side: 'L', grade: '3' })).toEqual([])
+    expect(builderPatches(b('weakness'), { zones: ['foot'], side: 'L', grade: '3' }).map((x) => x.ptr)).toEqual(['/motor/groups/ankle_dorsiflexion/L', '/motor/groups/ankle_plantarflexion/L', '/motor/groups/hallux_extension/L'])
+    expect(builderPatches(b('areflexia'), { zones: ['achilles'], side: 'both', grade: '0' })).toHaveLength(2)
+  })
+  it('every field a sheet can fill exists in the form with that value', () => {
+    for (const x of BUILDERS) for (const g of GRADES[x.kind]) for (const p of builderPatches(x, { zones: zonesOf(x.kind).map((z) => z.id), side: 'both', grade: g.v })) expect(lookupLeaf(p.ptr)?.ref.field.options, p.ptr).toContain(p.v)
   })
 })
