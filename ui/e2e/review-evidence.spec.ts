@@ -57,6 +57,10 @@ test('revisión en móvil: mapa y lista juntos, detalle con el veredicto fijo y 
   await shot(page, 'review-movil-mapa')
   await page.locator('.rv-lv').filter({ hasText: 'Médula' }).tap()
   await expect(page.locator('.rv-col-list .rv-h1')).toContainText(/Médula/i)
+  // the level's name and its first rule are in view, below the sticky header (it covers neither)
+  const headBottom = (await page.locator('.rv-top').boundingBox())!
+  await expect.poll(async () => (await page.locator('.rv-col-list .rv-h1').boundingBox())!.y - headBottom.height).toBeGreaterThanOrEqual(0)
+  await expect(page.locator('.rv-row').first()).toBeInViewport({ ratio: 1 })
   const row = page.locator('.rv-row').nth(4), id = await row.locator('.rv-mono').first().textContent()
   await row.tap()
   await expect(page.locator('.rv-mback')).toContainText(id!)
@@ -88,4 +92,20 @@ test('revisión en móvil: el menú «…» se cierra solo, «Siguiente pendient
   await page.locator('.rv-next').scrollIntoViewIfNeeded()
   await page.locator('.rv-tabs .rv-tg').nth(1).tap()
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+})
+
+test('revisión en un portátil (1280×800): el 3D muestra todos sus botones y los tres veredictos caben', async ({ page }) => {
+  test.skip(await page.evaluate(() => window.innerWidth < 1100), 'desktop layout')
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await lightViewer(page)
+  await page.goto('./revision.html', { waitUntil: 'networkidle' })
+  await expect(page.locator('.rv-vbtn')).toHaveCount(3)
+  const canvas = (await page.locator('.rv-3d .nl-viewer-canvas').boundingBox())!, last = (await page.locator('.rv-3d .nl-vctl .nl-vbtn').last().boundingBox())!
+  expect(last.y + last.height).toBeLessThanOrEqual(canvas.y + canvas.height)
+  const col = (await page.locator('.rv-col-detail').boundingBox())!
+  for (const b of await page.locator('.rv-vbtn').all()) {
+    const x = (await b.boundingBox())!
+    expect(x.x + x.width).toBeLessThanOrEqual(col.x + col.width)
+    expect(await b.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0)
+  }
 })
