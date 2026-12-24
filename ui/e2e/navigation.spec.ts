@@ -76,3 +76,28 @@ test('la ayuda del visor no tapa los botones, la leyenda ni el cubo, en pequeño
   await expect(page.locator('.nl-viewer.is-full')).toBeVisible()
   expect(await clear()).toEqual([])
 })
+
+test('visor en móvil: los botones no tapan la leyenda y el cubo sale entero', async ({ page }) => {
+  await openApp(page)
+  const check = () => page.evaluate(() => {
+    const box = (s: string) => document.querySelector(s)?.getBoundingClientRect()
+    const v = box('.nl-viewer-canvas')!, r = box('.nl-vctl')!, g = box('.nl-legend'), cube = { left: v.right - 90, bottom: v.top + 90 }
+    return { rail: !g || r.right <= g.left || r.bottom <= g.top, cube: v.top >= 0 && (!g || g.right <= cube.left || g.top >= cube.bottom) && r.right <= cube.left }
+  })
+  await loadExample(page, 'wallenberg_right')
+  await localize(page)
+  await expect(page.locator('.nl-legend')).toBeVisible()
+  expect(await check()).toEqual({ rail: true, cube: true })
+})
+
+test('dictar «debilidad brazo derecho 3/5» no deja sin salida: se completa con el brazo, el lado y el grado ya puestos', async ({ page }) => {
+  await openApp(page)
+  await inputBtn(page, 'Dictar').tap()
+  await page.locator('.nl-sheet textarea').fill('debilidad brazo derecho 3/5')
+  await page.getByRole('button', { name: 'Revisar lo dictado' }).tap()
+  await page.getByRole('button', { name: 'Completar' }).tap()
+  const on = page.locator('.nl-sheet [aria-pressed="true"], .nl-sheet [aria-checked="true"]')
+  await expect(on.filter({ hasText: 'Todo el brazo' })).toHaveCount(1)
+  await expect(on.filter({ hasText: /^D$/ })).toHaveCount(1)
+  await expect(on.filter({ hasText: '3/5' })).toHaveCount(1)
+})

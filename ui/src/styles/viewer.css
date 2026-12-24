@@ -129,3 +129,5 @@ html.nl-viewer-lock, body.nl-viewer-lock { overflow: hidden; overscroll-behavior
 /* the help sits where nothing else is: between the rail and the cube when compact, beside the legend when full */
 .nl-viewer.is-compact:not(.is-full) .nl-viewer-hint { top: 12px; bottom: auto; left: 72px; right: 84px; max-width: none; }
 .nl-viewer.is-full .nl-viewer-hint { top: auto; bottom: calc(var(--nl-space-3) + var(--nl-safe-bottom) + 22px); left: auto; right: 12px; max-width: min(360px, calc(100% - 204px)); }
+/* phones, small: the rail runs down to the legend's corner, so the legend starts to its right */
+.nl-viewer.is-compact:not(.is-full) .nl-legend { left: 68px; }

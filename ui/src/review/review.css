@@ -205,3 +205,4 @@
   .rv-body { grid-template-columns: 420px 360px minmax(0, 1fr); } .rv-scroll { padding: 20px 20px 12px; } .rv-verdict { padding: 12px 20px 16px; }
   .rv-app .rv-vbtn { letter-spacing: .03em; gap: 6px; font-size: 16px; } .rv-app .rv-vbtn b { display: none; }   /* the keys are in the footer */
 }
+@media (min-width: 1100px) and (max-width: 1219px) { .rv-app .rv-vbtn { font-size: 14px; letter-spacing: 0; padding: 0 4px; } .rv-app .rv-vbtn > svg, .rv-app .rv-vbtn > span { display: none; } }
