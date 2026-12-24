@@ -15,6 +15,7 @@ export function FinalCheck({ problems, confirmDefaults, setConfirmDefaults, date
   const { t } = useT()
   const bl = blockers(state)
   const warn = softWarnings(state), lost = lostWarnings(state)
+  const unconfirmed = Object.values(state.entries).some((e) => !e.ok)   // its notice is the first of softWarnings and has the violet of «sin confirmar»
   const untouched = untouchedSections(state.entries)
   const per = SECTIONS.map((s) => ({ s, n: Object.keys(state.entries).filter((p) => lookupLeaf(p)?.ref.section.id === s.id).length, sum: sectionSummary(s, state.entries, l) }))
   return (
@@ -27,7 +28,7 @@ export function FinalCheck({ problems, confirmDefaults, setConfirmDefaults, date
       )}
       {problems.length > 0 && <p className="nl-notice nl-notice-warn" role="alert"><OctagonAlert size={16} aria-hidden="true" />{t('copy.error.validation', { list: problems.join(', ') })}</p>}
       {lost.map((w, i) => <p key={`l${i}`} className="nl-notice nl-notice-warn" data-lost><TriangleAlert size={16} aria-hidden="true" />{tx(w, l)}</p>)}
-      {warn.map((w, i) => <p key={i} className="nl-notice nl-notice-info"><TriangleAlert size={16} aria-hidden="true" />{tx(w, l)}</p>)}
+      {warn.map((w, i) => <p key={i} className={`nl-notice ${i === 0 && unconfirmed ? 'nl-notice-unconfirmed' : 'nl-notice-info'}`}><TriangleAlert size={16} aria-hidden="true" />{tx(w, l)}</p>)}
       <h3 className="nl-group-title">{t('final.recorded')}</h3>
       <ul className="nl-final-list">
         {per.filter((x) => x.n > 0).map(({ s, sum }) => {

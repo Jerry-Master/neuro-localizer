@@ -281,3 +281,4 @@ html, body { font-family: var(--nl-font-sans); }
 .nl-vinsp, .nl-vinsp * { color: var(--nl-bg); }
 .nl-vinsp { background: var(--nl-text) !important; }
 @media (min-width: 720px) { .nl-only-phone { display: none; } }
+.nl-notice-unconfirmed { background: var(--nl-state-unconfirmed-bg); color: var(--nl-state-unconfirmed-fg); border: 1px solid var(--nl-state-unconfirmed-border); }
