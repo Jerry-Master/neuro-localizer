@@ -1,0 +1,132 @@
+{
+  "schema_version": "0.3.0",
+  "meta": {
+    "exam_id": "ex-mca-superior-sensorimotor-left",
+    "locale": "es",
+    "input_methods": [
+      "form"
+    ],
+    "confirmed_by_user": true,
+    "provenance": {
+      "/mental_status": "form",
+      "/cranial_nerves": "form",
+      "/motor": "form",
+      "/reflexes": "form",
+      "/sensory": "form"
+    }
+  },
+  "mental_status": {
+    "consciousness": "alert",
+    "language": {
+      "fluency": "nonfluent",
+      "comprehension": "intact",
+      "repetition": "impaired",
+      "aphasia_type": "broca"
+    }
+  },
+  "cranial_nerves": {
+    "II": {
+      "visual_fields": {
+        "pattern": "full"
+      }
+    },
+    "VII": {
+      "forehead": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "eye_closure": {
+        "R": "normal",
+        "L": "normal"
+      },
+      "lower_face": {
+        "R": "weak",
+        "L": "normal"
+      }
+    }
+  },
+  "motor": {
+    "groups": {
+      "shoulder_abduction": {
+        "R": "3",
+        "L": "5"
+      },
+      "elbow_flexion": {
+        "R": "3+",
+        "L": "5"
+      },
+      "wrist_extension": {
+        "R": "2",
+        "L": "5"
+      },
+      "finger_abduction": {
+        "R": "2",
+        "L": "5"
+      },
+      "hip_flexion": {
+        "R": "4+",
+        "L": "5"
+      },
+      "ankle_dorsiflexion": {
+        "R": "4+",
+        "L": "5"
+      }
+    }
+  },
+  "reflexes": {
+    "plantar": {
+      "R": {
+        "response": "extensor"
+      },
+      "L": {
+        "response": "flexor"
+      }
+    }
+  },
+  "sensory": {
+    "areas": {
+      "light_touch": {
+        "face": {
+          "R": "hypo",
+          "L": "normal"
+        },
+        "arm": {
+          "R": "hypo",
+          "L": "normal"
+        },
+        "hand": {
+          "R": "hypo",
+          "L": "normal"
+        },
+        "leg": {
+          "R": "normal",
+          "L": "normal"
+        }
+      },
+      "proprioception": {
+        "face": {
+          "R": "hypo",
+          "L": "normal"
+        },
+        "arm": {
+          "R": "hypo",
+          "L": "normal"
+        },
+        "hand": {
+          "R": "hypo",
+          "L": "normal"
+        },
+        "leg": {
+          "R": "normal",
+          "L": "normal"
+        }
+      }
+    },
+    "cortical": {
+      "graphesthesia": {
+        "R": "impaired",
+        "L": "intact"
+      }
+    }
+  }
+}

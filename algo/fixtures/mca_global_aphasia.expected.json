@@ -172,7 +172,7 @@
         {
           "id": "DSC-CORTICAL_SIGNS",
           "weight": -1,
-          "label": "signos corticales (desviación de la mirada, campo visual, negligencia)",
+          "label": "signos corticales (desviación de la mirada, negligencia)",
           "findings": [
             "/cranial_nerves/eom/gaze_deviation"
           ]
@@ -408,7 +408,7 @@
         "lesion_side": "L",
         "discriminators": "DSC-CORTICAL_SIGNS:-1"
       },
-      "text": "Afasia + hemiparesia derecha sin signos corticales obligados: alternativa subcortical estriatocapsular del hemisferio dominante (izquierdo); la afasia suele indicar además afectación o hipoperfusión de la corteza perisilviana. En contra: signos corticales (desviación de la mirada, campo visual, negligencia).",
+      "text": "Afasia + hemiparesia derecha sin signos corticales obligados: alternativa subcortical estriatocapsular del hemisferio dominante (izquierdo); la afasia suele indicar además afectación o hipoperfusión de la corteza perisilviana. En contra: signos corticales (desviación de la mirada, negligencia).",
       "supporting_findings": [
         "/mental_status/language/aphasia_type",
         "/mental_status/language/fluency",

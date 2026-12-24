@@ -1,6 +1,6 @@
 {
   "schema_version": "0.5.0",
-  "registry_version": "0.4.4-draft",
+  "registry_version": "0.4.5-draft",
   "exam_id": "ex-ideomotor-dominant-parietal",
   "engine": {
     "version": "<engine>",
@@ -41,7 +41,7 @@
         "discriminators": 0
       },
       "discriminators": [],
-      "confidence": 0.41,
+      "confidence": 0.48,
       "explains": [
         "/mental_status/praxis/overall",
         "/mental_status/praxis/ideomotor"
@@ -61,35 +61,37 @@
     {
       "id": "h2",
       "rank": 2,
-      "level": "undetermined",
-      "side": "bilateral",
+      "level": "cortex",
+      "side": "L",
       "structure": {
-        "label": "afectación cerebral difusa o bihemisférica (no localiza una lesión focal)",
-        "short_label": "Afectación cerebral difusa o bihemisférica"
+        "atlas_id": "ctx.l.hemisphere",
+        "label": "hemisferio dominante para el lenguaje izquierda",
+        "short_label": "Hemisferio dominante para el lenguaje izquierda"
       },
       "compatibility": "less",
       "specificity": "coarse",
       "syndrome": null,
       "vascular_territory": null,
-      "lesion_pattern": "diffuse",
+      "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 2,
-      "prior": -0.8,
+      "score": 0,
+      "prior": 0,
       "score_breakdown": {
-        "explained": 2,
-        "unexplained": 0,
+        "explained": 1,
+        "unexplained": 1,
         "hard": 0,
         "incompatible": 0,
         "soft": 0,
         "discriminators": 0
       },
       "discriminators": [],
-      "confidence": 0.14,
+      "confidence": 0.03,
       "explains": [
-        "/mental_status/praxis/overall",
+        "/mental_status/praxis/overall"
+      ],
+      "unexplained": [
         "/mental_status/praxis/ideomotor"
       ],
-      "unexplained": [],
       "contradicting": [],
       "reasoning_step_ids": [
         "S1",
@@ -97,7 +99,7 @@
         "S4"
       ],
       "rule_ids": [
-        "LOC-CRS-042",
+        "LOC-CRS-040",
         "RNK-PARS-001"
       ]
     }
@@ -142,17 +144,16 @@
     {
       "id": "S3",
       "stage": "localize",
-      "template_id": "loc.crs.042",
+      "template_id": "loc.crs.040",
       "params": {
-        "lesion_side": "bilateral"
+        "lesion_side": "L"
       },
-      "text": "Hallazgo poco específico (estado mental o liberación frontal) → nivel más concreto que permite la exploración: afectación cerebral difusa o bihemisférica (no localiza una lesión focal).",
+      "text": "Hallazgo poco específico (lenguaje o praxias) → nivel más concreto que permite la exploración: hemisferio dominante para el lenguaje izquierda.",
       "supporting_findings": [
-        "/mental_status/praxis/overall",
-        "/mental_status/praxis/ideomotor"
+        "/mental_status/praxis/overall"
       ],
       "rule_ids": [
-        "LOC-CRS-042"
+        "LOC-CRS-040"
       ],
       "supporting_steps": []
     },
@@ -161,7 +162,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "COG-PRX-LIMB:2:0:0.41,LOC-CRS-042:2:-0.8:0.14"
+        "ranking": "COG-PRX-LIMB:2:0:0.48,LOC-CRS-040:0:0:0.03"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
@@ -176,14 +177,14 @@
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.4.4-draft",
+    "registry_version": "0.4.5-draft",
     "case_id": "ex-ideomotor-dominant-parietal",
     "regions": [
       {
         "atlas_id": "ctx.l.supramarginal",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.41,
+        "confidence": 0.48,
         "hypothesis": "h1",
         "label": "apraxia de los miembros: supramarginal, parietal inferior y premotor del hemisferio dominante"
       },
@@ -191,7 +192,7 @@
         "atlas_id": "ctx.l.inferiorparietal",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.41,
+        "confidence": 0.48,
         "hypothesis": "h1",
         "label": "apraxia de los miembros: supramarginal, parietal inferior y premotor del hemisferio dominante"
       },
@@ -199,9 +200,17 @@
         "atlas_id": "ctx.l.caudalmiddlefrontal",
         "role": "candidate",
         "lesion_type": "unspecified",
-        "confidence": 0.41,
+        "confidence": 0.48,
         "hypothesis": "h1",
         "label": "apraxia de los miembros: supramarginal, parietal inferior y premotor del hemisferio dominante"
+      },
+      {
+        "atlas_id": "ctx.l.hemisphere",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.03,
+        "hypothesis": "h2",
+        "label": "hemisferio dominante para el lenguaje izquierda"
       }
     ],
     "camera_hint": {
@@ -222,10 +231,10 @@
     },
     {
       "code": "UNDETERMINED",
-      "text": "No lo sé: con estos hallazgos ninguna localización es claramente más probable (la mejor alcanza 41 %; 42 % corresponde a localizaciones no modeladas o a falta de datos). Conviene completar la exploración."
+      "text": "No lo sé: con estos hallazgos ninguna localización es claramente más probable (la mejor alcanza 48 %; 49 % corresponde a localizaciones no modeladas o a falta de datos). Conviene completar la exploración."
     }
   ],
-  "unknown_mass": 0.42,
+  "unknown_mass": 0.49,
   "summary": {
     "confident": null,
     "most_likely": null,
@@ -234,25 +243,25 @@
         "scope": "system",
         "code": "cns",
         "label": "sistema nervioso central",
-        "probability": 0.44
+        "probability": 0.52
       },
       {
         "scope": "system_side",
         "code": "cns.L",
         "label": "sistema nervioso central, lado izquierdo",
-        "probability": 0.44
+        "probability": 0.52
       },
       {
         "scope": "level",
         "code": "cortex",
         "label": "corteza cerebral",
-        "probability": 0.44
+        "probability": 0.52
       },
       {
         "scope": "side",
         "code": "cortex.L",
         "label": "corteza cerebral izquierda",
-        "probability": 0.44
+        "probability": 0.52
       }
     ],
     "indeterminate": "side_system"

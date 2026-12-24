@@ -21,7 +21,8 @@
       "page": "393",
       "section": "Síndrome de la arteria coroidea anterior",
       "stance": "contradicts",
-      "says": "El infarto coroideo anterior, que es capsular profundo, asocia hemiplejía y hemianopsia homónima opuestas, con posible hemianestesia."
+      "says": "El infarto coroideo anterior, que es capsular profundo, asocia hemiplejía y hemianopsia homónima opuestas, con posible hemianestesia.",
+      "resolution": "0.17.0: el defecto de campo deja de contar como signo cortical."
     },
     {
       "src": "neuroscience2024",
@@ -30,5 +31,5 @@
       "says": "La lesión del campo ocular frontal desvía la mirada hacia el lado lesionado, lo que apunta a afectación cortical."
     }
   ],
-  "verdict": "supported"
+  "verdict": "corrected"
 }

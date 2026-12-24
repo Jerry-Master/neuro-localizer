@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Médula torácica"
+    "label": "Médula torácica, o cervical con brazos aún normales"
   },
   "derived_signs": [
     {
@@ -51,8 +51,8 @@
       "side": "bilateral",
       "structure": {
         "atlas_id": "sc.t6.m.cord",
-        "label": "Médula torácica (altura no determinable: falta nivel sensitivo)",
-        "short_label": "Médula torácica"
+        "label": "Médula torácica, o cervical con brazos aún normales (altura no determinable: falta nivel sensitivo)",
+        "short_label": "Médula torácica, o cervical con brazos aún normales"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -417,7 +417,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.7,
         "hypothesis": "h1",
-        "label": "Médula torácica (altura no determinable: falta nivel sensitivo)"
+        "label": "Médula torácica, o cervical con brazos aún normales (altura no determinable: falta nivel sensitivo)"
       },
       {
         "atlas_id": "sc.t6.r.lateral_corticospinal",
@@ -425,7 +425,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.7,
         "hypothesis": "h1",
-        "label": "Médula torácica (altura no determinable: falta nivel sensitivo)"
+        "label": "Médula torácica, o cervical con brazos aún normales (altura no determinable: falta nivel sensitivo)"
       },
       {
         "atlas_id": "ctx.l.paracentral",
@@ -499,7 +499,7 @@
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Médula torácica (altura no determinable: falta nivel sensitivo)",
+      "label": "Médula torácica, o cervical con brazos aún normales (altura no determinable: falta nivel sensitivo)",
       "probability": 0.7
     },
     "most_likely": null,
@@ -531,7 +531,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Médula torácica (altura no determinable: falta nivel sensitivo)",
+        "label": "Médula torácica, o cervical con brazos aún normales (altura no determinable: falta nivel sensitivo)",
         "probability": 0.7
       }
     ]

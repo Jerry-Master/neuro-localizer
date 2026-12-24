@@ -1,0 +1,34 @@
+{
+  "id": "mca_superior_sensorimotor_left",
+  "claim": "Afasia no fluente con repetición alterada, debilidad de la cara inferior y del brazo derechos mayor que de la pierna, e hipoestesia de cara, brazo y mano que respeta la pierna → corteza frontal perisilviana izquierda (división superior de la ACM), una sola lesión.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "398",
+      "section": "Tabla 10.1",
+      "stance": "supports",
+      "says": "El infarto de la división superior de la ACM izquierda da debilidad de cara y brazo derechos y afasia no fluente."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "398",
+      "section": "Tabla 10.1 (tronco de la ACM izquierda)",
+      "stance": "supports",
+      "says": "El infarto del tronco de la ACM izquierda da hemiplejia, hemianestesia y hemianopsia derechas con afasia global."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «MCA Syndrome», párr. 3",
+      "stance": "supports",
+      "says": "Los infartos de la cerebral media izquierda pueden producir afasia (de Broca, Wernicke, conducción o global) junto al déficit contralateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «M OTOR (F RONTOPARIETAL) APHASIAS», párr. 6",
+      "stance": "supports",
+      "says": "La presencia de hemiplejía derecha ayuda a localizar: la afasia global con hemiplejía refleja daño extenso perisilviano anterior y posterior, incluidos ganglios basales e ínsula, del hemisferio dominante."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Caso propio, sintético. Comprueba que un déficit sensitivo anotado por zonas del cuerpo no añade una raíz."
+}

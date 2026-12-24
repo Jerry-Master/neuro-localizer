@@ -12,7 +12,8 @@
       "src": "hellmann2013-22575059",
       "section": "Resumen",
       "stance": "contradicts",
-      "says": "Un nivel sensitivo torácico puede originarse en la médula cervical o en el encéfalo, varios segmentos por encima."
+      "says": "Un nivel sensitivo torácico puede originarse en la médula cervical o en el encéfalo, varios segmentos por encima.",
+      "resolution": "0.17.0: el nivel solo separa médula de cola de caballo; LOC-SC-001 dice que la lesión puede estar más arriba."
     },
     {
       "src": "blumenfeld2021",

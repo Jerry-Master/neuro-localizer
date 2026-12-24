@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Hemimédula izquierda T8–T9"
+    "label": "Hemimédula izquierda T5–T6"
   },
   "derived_signs": [
     {
@@ -17,6 +17,7 @@
       "code": "SIGN.UMN_PATTERN",
       "body_side": "L",
       "supporting_findings": [
+        "/reflexes/plantar/L",
         "/motor/tone/lower_limb/L"
       ],
       "rule_id": "DRV-UMN-001"
@@ -33,7 +34,8 @@
       "id": "D3",
       "code": "SIGN.SPHINCTER_DYSFUNCTION",
       "supporting_findings": [
-        "/sphincters/voluntary_anal_contraction"
+        "/sphincters/voluntary_anal_contraction",
+        "/sphincters/bladder"
       ],
       "rule_id": "DRV-SAC-002"
     }
@@ -44,14 +46,14 @@
       "rank": 1,
       "level": "spinal_cord",
       "span": {
-        "from": "t8",
-        "to": "t9"
+        "from": "t5",
+        "to": "t6"
       },
       "side": "L",
       "structure": {
-        "atlas_id": "sc.t8.l.hemicord",
-        "label": "Hemimédula izquierda T8–T9",
-        "short_label": "Hemimédula izquierda T8–T9"
+        "atlas_id": "sc.t5.l.hemicord",
+        "label": "Hemimédula izquierda T5–T6",
+        "short_label": "Hemimédula izquierda T5–T6"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -62,10 +64,10 @@
       "vascular_territory": null,
       "lesion_pattern": "hemisection",
       "lesion_type": "unspecified",
-      "score": 30,
+      "score": 22.5,
       "prior": 0,
       "score_breakdown": {
-        "explained": 30,
+        "explained": 22.5,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
@@ -91,20 +93,15 @@
         "/sensory/overall/vibration",
         "/sensory/overall/proprioception",
         "/sensory/level/pain_temp/R",
-        "/sensory/regions/vibration/L4/L",
         "/sensory/regions/vibration/L5/L",
         "/sensory/regions/vibration/S1/L",
-        "/sensory/regions/proprioception/L4/L",
         "/sensory/regions/proprioception/L5/L",
         "/sensory/regions/proprioception/S1/L",
-        "/sensory/regions/light_touch/L4/L",
-        "/sensory/regions/light_touch/L5/L",
         "/sensory/regions/light_touch/S1/L",
-        "/coordination/heel_shin/L",
         "/gait/pattern",
         "/sphincters/voluntary_anal_contraction",
         "/sphincters/bladder",
-        "/sphincters/bowel"
+        "/reflexes/plantar/L"
       ],
       "unexplained": [],
       "contradicting": [],
@@ -124,14 +121,14 @@
       "rank": 2,
       "level": "spinal_cord",
       "span": {
-        "from": "t8",
-        "to": "t9"
+        "from": "t5",
+        "to": "t6"
       },
       "side": "bilateral",
       "structure": {
-        "atlas_id": "sc.t8.m.cord",
-        "label": "Médula a nivel T10 o por encima, transversa (con frecuencia T8–T10)",
-        "short_label": "Médula a nivel T10 o por encima, transversa"
+        "atlas_id": "sc.t5.m.cord",
+        "label": "Médula a nivel T7 o por encima, transversa (con frecuencia T5–T7)",
+        "short_label": "Médula a nivel T7 o por encima, transversa"
       },
       "compatibility": "also",
       "specificity": "specific",
@@ -139,10 +136,10 @@
       "vascular_territory": null,
       "lesion_pattern": "transverse",
       "lesion_type": "unspecified",
-      "score": 29,
+      "score": 21.5,
       "prior": 0,
       "score_breakdown": {
-        "explained": 30,
+        "explained": 22.5,
         "unexplained": 0,
         "hard": 0,
         "incompatible": 0,
@@ -186,20 +183,15 @@
         "/sensory/overall/vibration",
         "/sensory/overall/proprioception",
         "/sensory/level/pain_temp/R",
-        "/sensory/regions/vibration/L4/L",
         "/sensory/regions/vibration/L5/L",
         "/sensory/regions/vibration/S1/L",
-        "/sensory/regions/proprioception/L4/L",
         "/sensory/regions/proprioception/L5/L",
         "/sensory/regions/proprioception/S1/L",
-        "/sensory/regions/light_touch/L4/L",
-        "/sensory/regions/light_touch/L5/L",
         "/sensory/regions/light_touch/S1/L",
-        "/coordination/heel_shin/L",
         "/gait/pattern",
         "/sphincters/voluntary_anal_contraction",
         "/sphincters/bladder",
-        "/sphincters/bowel"
+        "/reflexes/plantar/L"
       ],
       "unexplained": [],
       "contradicting": [],
@@ -222,11 +214,11 @@
       "stage": "normalize",
       "template_id": "nrm.side.001",
       "params": {
-        "n_abnormal": 30,
+        "n_abnormal": 25,
         "n_head": 0,
-        "n_L": 16,
+        "n_L": 12,
         "n_R": 6,
-        "n_global": 8
+        "n_global": 7
       },
       "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
       "supporting_findings": [
@@ -246,20 +238,15 @@
         "/sensory/overall/vibration",
         "/sensory/overall/proprioception",
         "/sensory/level/pain_temp/R",
-        "/sensory/regions/vibration/L4/L",
         "/sensory/regions/vibration/L5/L",
         "/sensory/regions/vibration/S1/L",
-        "/sensory/regions/proprioception/L4/L",
         "/sensory/regions/proprioception/L5/L",
         "/sensory/regions/proprioception/S1/L",
-        "/sensory/regions/light_touch/L4/L",
-        "/sensory/regions/light_touch/L5/L",
         "/sensory/regions/light_touch/S1/L",
-        "/coordination/heel_shin/L",
         "/gait/pattern",
         "/sphincters/voluntary_anal_contraction",
         "/sphincters/bladder",
-        "/sphincters/bowel"
+        "/reflexes/plantar/L"
       ],
       "rule_ids": [
         "NRM-SIDE-001"
@@ -272,11 +259,12 @@
       "params": {
         "side": "L",
         "opposite_side": "R",
-        "n_strong": 1,
+        "n_strong": 2,
         "n_support": 0
       },
       "text": "Debilidad del lado izquierdo con signos de primera motoneurona: compatible con afectación de la vía corticoespinal.",
       "supporting_findings": [
+        "/reflexes/plantar/L",
         "/motor/tone/lower_limb/L"
       ],
       "rule_ids": [
@@ -291,9 +279,9 @@
       "stage": "derive",
       "template_id": "drv.sen.001",
       "params": {
-        "level": "T10"
+        "level": "T7"
       },
-      "text": "Nivel sensitivo en T10 (primer segmento alterado, con los inferiores también alterados).",
+      "text": "Nivel sensitivo en T7 (primer segmento alterado, con los inferiores también alterados).",
       "supporting_findings": [
         "/sensory/level/pain_temp/R"
       ],
@@ -311,7 +299,8 @@
       "params": {},
       "text": "Disfunción esfinteriana o reflejos sacros (anal/bulbocavernoso) abolidos.",
       "supporting_findings": [
-        "/sphincters/voluntary_anal_contraction"
+        "/sphincters/voluntary_anal_contraction",
+        "/sphincters/bladder"
       ],
       "rule_ids": [
         "DRV-SAC-002"
@@ -327,15 +316,16 @@
       "params": {
         "side": "L",
         "opposite_side": "R",
-        "n_strong": 1,
+        "n_strong": 2,
         "n_support": 0,
-        "level": "T10",
+        "level": "T7",
         "lesion_side": "L",
-        "from": "T8",
-        "to": "T9"
+        "from": "T5",
+        "to": "T6"
       },
-      "text": "Signos de primera motoneurona y cordones posteriores del lado izquierdo con vía espinotalámica del lado derecho: hemisección medular izquierda; segmento T8–T9 = intersección de niveles (±1).",
+      "text": "Signos de primera motoneurona y cordones posteriores del lado izquierdo con vía espinotalámica del lado derecho: hemisección medular izquierda; segmento T5–T6 = intersección de niveles (±1).",
       "supporting_findings": [
+        "/reflexes/plantar/L",
         "/motor/tone/lower_limb/L",
         "/sensory/level/pain_temp/R"
       ],
@@ -351,17 +341,18 @@
       "stage": "localize",
       "template_id": "loc.sc.001",
       "params": {
-        "level": "T10",
-        "n_strong": 1,
+        "level": "T7",
+        "n_strong": 2,
         "n_support": 0,
         "lesion_side": "bilateral",
-        "from": "T8",
-        "to": "T9",
+        "from": "T5",
+        "to": "T6",
         "discriminators": "DSC-LEGS_ASYMMETRIC:-0.5"
       },
-      "text": "Nivel sensitivo y paresia o signos de primera motoneurona en miembros inferiores: médula transversa T8–T9 (1–2 segmentos por encima del nivel termoalgésico). En contra: afectación de piernas asimétrica (radicular).",
+      "text": "Nivel sensitivo y paresia o signos de primera motoneurona en miembros inferiores: médula transversa T5–T6. El nivel sensitivo es un límite inferior: la lesión está en él o más arriba, a veces en la médula cervical aunque el nivel sea torácico; la resonancia debe cubrir toda la médula por encima. En contra: afectación de piernas asimétrica (radicular).",
       "supporting_findings": [
         "/sensory/level/pain_temp/R",
+        "/reflexes/plantar/L",
         "/motor/tone/lower_limb/L",
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/ankle_dorsiflexion/R",
@@ -386,7 +377,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-SC-002:30:0:0.79,LOC-SC-001:29:0:0.21"
+        "ranking": "LOC-SC-002:22.5:0:0.79,LOC-SC-001:21.5:0:0.21"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
@@ -406,44 +397,44 @@
     "case_id": "ex-brown-sequard-incomplete-left-sphincters",
     "regions": [
       {
-        "atlas_id": "sc.t8.l.lateral_corticospinal",
+        "atlas_id": "sc.t5.l.lateral_corticospinal",
         "role": "pathway",
         "hypothesis": "h1",
         "order": 1
       },
       {
-        "atlas_id": "sc.t8.l.fasciculus_gracilis",
+        "atlas_id": "sc.t5.l.fasciculus_gracilis",
         "role": "pathway",
         "hypothesis": "h1",
         "order": 2
       },
       {
-        "atlas_id": "sc.t8.l.lateral_spinothalamic",
+        "atlas_id": "sc.t5.l.lateral_spinothalamic",
         "role": "pathway",
         "hypothesis": "h1",
         "order": 3
       },
       {
-        "atlas_id": "sc.t8.m.cord",
+        "atlas_id": "sc.t5.m.cord",
         "role": "candidate",
         "lesion_type": "unspecified",
         "confidence": 0.21,
         "hypothesis": "h2",
-        "label": "Médula a nivel T10 o por encima, transversa (con frecuencia T8–T10)"
+        "label": "Médula a nivel T7 o por encima, transversa (con frecuencia T5–T7)"
       }
     ],
     "spans": [
       {
         "atlas_id": "sc.l.hemicord",
-        "from": "t8",
-        "to": "t9",
+        "from": "t5",
+        "to": "t6",
         "role": "lesion",
         "lesion_type": "unspecified",
         "hypothesis": "h1"
       }
     ],
     "camera_hint": {
-      "focus": "sc.t8.m.cord",
+      "focus": "sc.t5.m.cord",
       "view": "posterior"
     },
     "layers_hint": [
@@ -458,14 +449,43 @@
   ],
   "warnings": [
     {
+      "code": "MRC_SUBGRADE_NORMALIZED",
+      "text": "Subgrado MRC informal normalizado: 3+ → base 3, sub 1 (5- = evidencia débil de paresia).",
+      "pointers": [
+        "/motor/groups/hip_flexion/L"
+      ]
+    },
+    {
+      "code": "MRC_SUBGRADE_NORMALIZED",
+      "text": "Subgrado MRC informal normalizado: 5- → base 5, sub -1 (5- = evidencia débil de paresia).",
+      "pointers": [
+        "/motor/groups/knee_extension/R"
+      ]
+    },
+    {
+      "code": "MRC_SUBGRADE_NORMALIZED",
+      "text": "Subgrado MRC informal normalizado: 5- → base 5, sub -1 (5- = evidencia débil de paresia).",
+      "pointers": [
+        "/motor/groups/ankle_plantarflexion/R"
+      ]
+    },
+    {
+      "code": "MRC_SUBGRADE_NORMALIZED",
+      "text": "Subgrado MRC informal normalizado: 3+ → base 3, sub 1 (5- = evidencia débil de paresia).",
+      "pointers": [
+        "/motor/groups/ankle_plantarflexion/L"
+      ]
+    },
+    {
       "code": "SEGMENT_NOT_VERTEBRAL",
-      "text": "Segmento medular T8–T9 ≠ nivel vertebral: ≈ cuerpo vertebral T5–T7, ±1 nivel (variable entre individuos; no confundir con la apófisis espinosa)."
+      "text": "Segmento medular T5–T6 ≠ nivel vertebral: ≈ cuerpo vertebral T3–T4, ±1 nivel (variable entre individuos; no confundir con la apófisis espinosa)."
     },
     {
       "code": "CONUS_CAUDA_IMAGING",
       "text": "Silla de montar o alteración esfinteriana: la exploración no separa con fiabilidad cono, epicono y cola de caballo; requiere imagen urgente de la columna lumbar y el cono.",
       "pointers": [
-        "/sphincters/voluntary_anal_contraction"
+        "/sphincters/voluntary_anal_contraction",
+        "/sphincters/bladder"
       ]
     }
   ],
@@ -474,7 +494,7 @@
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Hemimédula izquierda T8–T9",
+      "label": "Hemimédula izquierda T5–T6",
       "probability": 0.79
     },
     "most_likely": null,
@@ -512,7 +532,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Hemimédula izquierda T8–T9",
+        "label": "Hemimédula izquierda T5–T6",
         "probability": 0.79
       }
     ]

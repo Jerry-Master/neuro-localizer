@@ -19,8 +19,9 @@
       "page": "294",
       "section": "Cap. 8, correlaciones clínicas corticonucleares",
       "stance": "contradicts",
-      "says": "En lesiones capsulares la lengua protruida se va hacia el hemicuerpo débil, es decir, al lado contrario de la lesión."
+      "says": "En lesiones capsulares la lengua protruida se va hacia el hemicuerpo débil, es decir, al lado contrario de la lesión.",
+      "resolution": "0.17.0: baja de prior y la vía corticolingual del lado opuesto (LOC-CRS-067) va primero."
     }
   ],
-  "verdict": "supported"
+  "verdict": "corrected"
 }

@@ -39,8 +39,9 @@
       "src": "babyar2019-31009350",
       "section": "Resumen",
       "stance": "contradicts",
-      "says": "En el mapeo de lesiones, la lateropulsión postictus se asoció sobre todo al parietal inferior (unión poscentral–área 40)."
+      "says": "En el mapeo de lesiones, la lateropulsión postictus se asoció sobre todo al parietal inferior (unión poscentral–área 40).",
+      "resolution": "0.17.0: se añaden protuberancia, tálamo y corteza parietal."
     }
   ],
-  "verdict": "supported"
+  "verdict": "corrected"
 }
