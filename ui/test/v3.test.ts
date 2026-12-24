@@ -129,7 +129,7 @@ describe('3D anatomy helpers', () => {
     // every drawn structure whose fidelity still differs from the old regex is listed and justified in registry_0_4_4.py
     const drawn = new Set((RENDERABLE as { ids: string[] }).ids)
     const differ = reg.regions.filter((r: any) => drawn.has(r.id) && (r.fidelity === 'schematic') !== isSchematicByPattern(r.id)).map((r: any) => r.id).sort()
-    expect(differ.every((id: string) => /^(wm\.[lr]\.internal_capsule_|sub\.[lr]\.lateral_geniculate|wm\.[lr]\.optic_tract|cn\.2\.m\.chiasm|bs\.)/.test(id)), differ.join()).toBe(true)
+    expect(differ.every((id: string) => /^(ctx\.[lr]\.grp_fef$|wm\.[lr]\.internal_capsule_|sub\.[lr]\.lateral_geniculate|wm\.[lr]\.optic_tract|cn\.2\.m\.chiasm|bs\.)/.test(id)), differ.join()).toBe(true)
     // registry wins over the old regex when they disagree
     const synthetic = { regions: [{ id: 'pns.brachial.l.median', fidelity: 'atlas' }, { id: 'sub.l.thalamus', fidelity: 'schematic' }] }
     expect(fidelityOf('pns.brachial.l.median', synthetic)).toBe('atlas')

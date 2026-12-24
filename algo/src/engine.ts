@@ -40,9 +40,9 @@ const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string }
 export const COARSE_CAP = 0.5;
 export const COARSE_APPENDED = 0.05;
 /** Fallback when no registry is passed (= pinned version; explicit bump to 0.4.4-draft). */
-export const DEFAULT_REGISTRY_VERSION = "0.4.4-draft";
+export const DEFAULT_REGISTRY_VERSION = "0.4.5-draft";
 /** Registry version the test suite is pinned to. Bump only with an explicit change and green tests (VP P3). */
-export const TESTED_REGISTRY_VERSION = "0.4.4-draft";
+export const TESTED_REGISTRY_VERSION = "0.4.5-draft";
 export interface Options { registry?: { registry_version: string; regions: any[] };
   /** Days since onset when known (localizeSeries). Without it the exam is read without presuming any time. */ timing?: Timing; }
 

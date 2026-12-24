@@ -130,10 +130,16 @@ test('revisión clínica de las reglas: tres familias, prueba con un caso, árbo
 })
 
 test('dibujo aproximado: el visor dice qué se pinta en lugar de la estructura, también a pantalla completa (3D-B-02)', async ({ page }) => {
-  await openCase(page, 'wallenberg_right')
-  await expect(page.locator('.nl-viewer-caption [data-approx]')).toContainText('Núcleos vestibulares (bulbo, lado derecho): dibujo aproximado, se pinta «Núcleos vestibulares (protuberancia, lado derecho)»')
+  await openCase(page, 'central_cord')
+  await expect(page.locator('.nl-viewer-caption [data-approx]')).toContainText(/Comisura blanca anterior.*: dibujo aproximado, se pinta «/)
   await ampliar(page).tap()
   await expect(page.locator('.nl-viewer.is-full .nl-vapprox')).toBeVisible()
+})
+
+test('síndrome de Wallenberg: los núcleos vestibulares del bulbo tienen dibujo propio y no hay aviso', async ({ page }) => {
+  await openCase(page, 'wallenberg_right')
+  await expect(page.locator('.nl-viewer-caption strong')).not.toBeEmpty()
+  await expect(page.locator('[data-approx]')).toHaveCount(0)
 })
 
 test('cabecera del resultado: «Localización propuesta», afectado y respetado, y las letras coinciden con la matriz (UI-F-22, UI-F-17)', async ({ page }) => {

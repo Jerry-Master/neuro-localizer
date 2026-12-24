@@ -15,6 +15,9 @@ PROTOTIPO — NO APTO PARA USO CLÍNICO. Atlas promedio poblacional; no represen
 - Modificaciones: conversión a glTF, ejes RAS -> Y-up, normales recalculadas, etiquetas -> atributo `_REGION`
   con IDs neurospot, compresión meshopt + cuantización (glTF-Transform).
 
+- Campo ocular frontal (esquema): vértices de la parcela caudalmiddlefrontal a ≤ 14 mm del foco publicado en Bedini M et al. (2023)
+  Brain Struct Funct, doi:10.1007/s00429-023-02641-y, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
 ## Territorios arteriales (atributo `_TERR` de la corteza y assets/territories_deep.glb)
 - **Digital 3D Brain MRI Arterial Territories Atlas** © 2021 The Johns Hopkins University. Liu CF, Hsu J, Xu X, Kim G,
   Sheppard SM, Meier EL, Miller MI, Hillis AE, Faria AV. Sci Data 10, 74 (2023). doi:10.1038/s41597-022-01923-0.
@@ -49,8 +52,12 @@ PROTOTIPO — NO APTO PARA USO CLÍNICO. Atlas promedio poblacional; no represen
   **BodyParts3D**, © DBCLS, CC BY-SA 2.1 Japan (https://creativecommons.org/licenses/by-sa/2.1/jp/), https://lifesciencedb.jp/bp3d/.
   Mallas ajustadas a espacio MNI por **Open Neuroanatomy Atlas** (https://openneuroatlas.net/brainstem/, ficheros
   verificados por sha256 en `pipeline/ona.sha256`). Usado para: superficie exterior del tronco, pirámides, olivas,
-  colículos, núcleos de pares craneales (III, IV, Edinger-Westphal, VI, VII motor, vestibulares, cocleares, ambiguo,
+  colículos, núcleos de pares craneales (III, IV, Edinger-Westphal, VI, VII motor, cocleares, ambiguo,
   XII, solitario) y raíces de los pares III–XII.
+- **NextBrain**, donante P41-16, etiquetas histológicas de los bloques 6, 16 y 38. Casamitjana A et al. (2025) A probabilistic
+  histological atlas of the human brain for MRI segmentation. Nature 648:678-685, doi:10.1038/s41586-025-09708-2. Datos:
+  doi:10.5522/04/24243835, CC0 1.0 (copia usada: github.com/UCL/brainatlas-p41-16, commit 9c29e15e). Usado para: núcleos
+  vestibulares (unión de los cuatro, alineada por los núcleos comunes con Z-Anatomy y reflejada al otro lado; posición aproximada).
 - Modificaciones: reflejo izq./der. (Allen), recorte al tronco, remallado (marching cubes), suavizado gaussiano y de
   Taubin, atenuación de los extremos cortados, MNI152 -> fsaverage (MNI305), etiquetas -> `_REGION` con IDs neurospot,
   decimación y compresión meshopt. Las partes derivadas de obras CC BY-SA se comparten bajo la misma licencia.

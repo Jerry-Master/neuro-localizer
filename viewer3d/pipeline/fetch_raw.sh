@@ -124,6 +124,9 @@ if want bs_sc || want brainstem; then
       mv "${_top%/}" "$RAW/bs_sc/PAM50"; rm -rf "$RAW/bs_sc/PAM50_unz"; : > "$RAW/bs_sc/.PAM50.unzipped"
     else echo "  ERROR: unzip falló en PAM50.zip" >&2; MISSING="$MISSING bs_sc/PAM50.zip"; fi
   fi
+  # NextBrain, donante P41-16 (UCL, CC0, doi 10.5522/04/24243835): etiquetas manuales de tres bloques del tronco, fijadas a commit
+  NBR=https://raw.githubusercontent.com/UCL/brainatlas-p41-16/9c29e15e2eef6db902296f53de636d57fc5aa6a1/P41-16/labels_blocks
+  for n in 06 16 38; do get "bs_sc/nextbrain/P41-16_block${n}_LABELS.nii.gz" "$NBR/${n#0}/LABELS.nii.gz" "https://github.com/UCL/brainatlas-p41-16"; done
   # HRA CCF v1.2: médula segmentada C1–S5 del varón VH (HuBMAP, CC BY 4.0), fijada a commit
   get hra/VH_M_Spinal_Cord.glb "https://cdn.jsdelivr.net/gh/hubmapconsortium/ccf-releases@b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.2/models/VH_M_Spinal_Cord.glb" "https://github.com/hubmapconsortium/ccf-releases/tree/main/v1.2/models"
   # Open Neuroanatomy Atlas (Z-Anatomy sobre BodyParts3D, CC BY-SA 4.0): sin versión publicada -> fijado por sha256 (raw.sha256 / ona.sha256)

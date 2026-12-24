@@ -2,11 +2,11 @@
  "tolerance_pct": 0.5,
  "files": {
   "assets/brainstem.high.glb": {
-   "sha256": "a7bd2ded3a3cb898e1f58a360a3fd1716adb68bec3ae3d6279c979c34122d3a0",
-   "bytes": 385184,
+   "sha256": "0f2dd1351424f7a763a183875a11db6665a5dc485aa1cf55c8b7042ea152d3cb",
+   "bytes": 385756,
    "meshes": 3,
-   "triangles": 56353,
-   "vertices": 29154,
+   "triangles": 56430,
+   "vertices": 29175,
    "regions": [
     "bs.medulla.l.cn12_fascicle",
     "bs.medulla.l.cochlear_nuclei",
@@ -27,6 +27,7 @@
     "bs.medulla.l.spinal_trigeminal_tract",
     "bs.medulla.l.spinothalamic_tract",
     "bs.medulla.l.ventral_trigeminothalamic_tract",
+    "bs.medulla.l.vestibular_nuclei",
     "bs.medulla.m.area_postrema",
     "bs.medulla.m.medial_lemniscus_decussation",
     "bs.medulla.m.pyramidal_decussation",
@@ -50,6 +51,7 @@
     "bs.medulla.r.spinal_trigeminal_tract",
     "bs.medulla.r.spinothalamic_tract",
     "bs.medulla.r.ventral_trigeminothalamic_tract",
+    "bs.medulla.r.vestibular_nuclei",
     "bs.midbrain.l.cn3_fascicle",
     "bs.midbrain.l.corticobulbar_tract",
     "bs.midbrain.l.corticospinal_tract",
@@ -157,11 +159,11 @@
    ]
   },
   "assets/brainstem.low.glb": {
-   "sha256": "7ca0e5e9ea8f3c1fa16fcc8fe14d353726005be14fba23f34e395f2e3fc12490",
-   "bytes": 173276,
+   "sha256": "c515244bd3920606a59864164bbc069a6443a3cedfe14234763741b81dd27b95",
+   "bytes": 173296,
    "meshes": 3,
-   "triangles": 23410,
-   "vertices": 12554,
+   "triangles": 23404,
+   "vertices": 12535,
    "regions": [
     "bs.medulla.l.cn12_fascicle",
     "bs.medulla.l.cochlear_nuclei",
@@ -182,6 +184,7 @@
     "bs.medulla.l.spinal_trigeminal_tract",
     "bs.medulla.l.spinothalamic_tract",
     "bs.medulla.l.ventral_trigeminothalamic_tract",
+    "bs.medulla.l.vestibular_nuclei",
     "bs.medulla.m.area_postrema",
     "bs.medulla.m.medial_lemniscus_decussation",
     "bs.medulla.m.pyramidal_decussation",
@@ -205,6 +208,7 @@
     "bs.medulla.r.spinal_trigeminal_tract",
     "bs.medulla.r.spinothalamic_tract",
     "bs.medulla.r.ventral_trigeminothalamic_tract",
+    "bs.medulla.r.vestibular_nuclei",
     "bs.midbrain.l.cn3_fascicle",
     "bs.midbrain.l.corticobulbar_tract",
     "bs.midbrain.l.corticospinal_tract",
@@ -312,8 +316,8 @@
    ]
   },
   "assets/cortex.10k.glb": {
-   "sha256": "1044a15a8d93e4355d6b630abb5e7b0eb682ae096f2448f3e43226a870d4208a",
-   "bytes": 258872,
+   "sha256": "62e8f792dfe53a414beb08ecd9040ae34d89032c0c527b9a41a6d8392a7f793c",
+   "bytes": 258920,
    "meshes": 2,
    "triangles": 40960,
    "vertices": 20484,
@@ -325,6 +329,7 @@
     "ctx.l.entorhinal",
     "ctx.l.frontalpole",
     "ctx.l.fusiform",
+    "ctx.l.grp_fef",
     "ctx.l.hemisphere",
     "ctx.l.inferiorparietal",
     "ctx.l.inferiortemporal",
@@ -360,6 +365,7 @@
     "ctx.r.entorhinal",
     "ctx.r.frontalpole",
     "ctx.r.fusiform",
+    "ctx.r.grp_fef",
     "ctx.r.hemisphere",
     "ctx.r.inferiorparietal",
     "ctx.r.inferiortemporal",
@@ -407,8 +413,8 @@
    ]
   },
   "assets/cortex.41k.glb": {
-   "sha256": "86ef8804d29f4408e1654778ed84a8a53b99fd596086a37356bfeaf792ba9ede",
-   "bytes": 974192,
+   "sha256": "5559b4eb35a81bcb4148a289ebd5f0d2349886f0a7729807b42e3d14a00699a2",
+   "bytes": 974272,
    "meshes": 2,
    "triangles": 163840,
    "vertices": 81924,
@@ -420,6 +426,7 @@
     "ctx.l.entorhinal",
     "ctx.l.frontalpole",
     "ctx.l.fusiform",
+    "ctx.l.grp_fef",
     "ctx.l.hemisphere",
     "ctx.l.inferiorparietal",
     "ctx.l.inferiortemporal",
@@ -455,6 +462,7 @@
     "ctx.r.entorhinal",
     "ctx.r.frontalpole",
     "ctx.r.fusiform",
+    "ctx.r.grp_fef",
     "ctx.r.hemisphere",
     "ctx.r.inferiorparietal",
     "ctx.r.inferiortemporal",
@@ -2174,10 +2182,10 @@
    ]
   },
   "registry.json": {
-   "sha256": "8238e5f93846ac2bf512cce7f7459c3a1a9989255c88439201957c8146d39cb7",
-   "bytes": 151189,
+   "sha256": "78f6b592e5bb6e62bc4c852f6797800a8109e981003cf5b28144a521fff8e759",
+   "bytes": 151088,
    "ids": 1763,
-   "registry_version": "0.4.4-draft"
+   "registry_version": "0.4.5-draft"
   }
  }
 }

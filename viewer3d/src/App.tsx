@@ -18,7 +18,7 @@ const CASES = [
   { file: 'demo/cortical-frontoparietal-izq.json', name: 'Lesión cortical frontoparietal izquierda' },
 ]
 const DEBUG_CASES = ['demo/ids-no-disponibles.json', 'demo/perf-combinada.json', 'demo/alineacion-tronco-medula.json']
-const STATUS: Record<ResolvedEntry['status'], string> = { ok: 'ok', fallback: 'fallback', layer_unavailable: 'capa no disponible', unknown_id: 'ID desconocido' }
+const STATUS: Record<ResolvedEntry['status'], string> = { ok: 'ok', fallback: 'fallback', layer_unavailable: 'capa no disponible', unknown_id: 'ID desconocido', not_at_level: 'no existe en ese nivel' }
 /** Panel «Estructuras» (diseño §8.2 v0.2 / MedBot §3.1): orden y nombres exactos. Cada fila se enlaza con la capa de
  *  layers.ts cuya clave coincide; solo se listan las que tienen malla (url). Sin venas. */
 const STRUCTURES: { name: string; keys: string[] }[] = [
