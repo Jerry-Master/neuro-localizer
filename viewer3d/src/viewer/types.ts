@@ -27,7 +27,8 @@ export interface HighlightPayload {
   layers_hint?: string[]
 }
 
-export type ResolutionStatus = 'ok' | 'fallback' | 'layer_unavailable' | 'unknown_id'
+/** not_at_level: el tracto medular no existe en ese nivel (registro, levels_valid); no se dibuja ni es un error. */
+export type ResolutionStatus = 'ok' | 'fallback' | 'layer_unavailable' | 'unknown_id' | 'not_at_level'
 export interface ResolvedEntry {
   requested: string
   status: ResolutionStatus

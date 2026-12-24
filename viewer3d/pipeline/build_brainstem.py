@@ -24,6 +24,7 @@ from skimage import measure
 import fast_simplification as fs
 import trimesh
 from bs_schematic import build_schematic
+from nextbrain import vestibular
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "out"
@@ -206,7 +207,7 @@ ZA_SURFACE = [("bs_pyramid", "bs.medulla.{s}.corticospinal_tract", 0.9),
               ("bs_inferior_colliculus", "bs.midbrain.{s}.tectum", 0.6)]
 ZA_NUCLEI = [("bs_n_oculomotor", "bs.midbrain.{s}.oculomotor_nucleus"), ("bs_n_trochlear", "bs.midbrain.{s}.trochlear_nucleus"),
              ("bs_n_edinger_westphal", "bs.midbrain.{s}.edinger_westphal_nucleus"), ("bs_n_abducens", "bs.pons.{s}.abducens_nucleus"),
-             ("bs_n_facial", "bs.pons.{s}.facial_motor_nucleus"), ("bs_n_vestibular", "bs.pons.{s}.vestibular_nuclei"),
+             ("bs_n_facial", "bs.pons.{s}.facial_motor_nucleus"),
              ("bs_n_cochlear_ant", "bs.medulla.{s}.cochlear_nuclei"), ("bs_n_cochlear_post", "bs.medulla.{s}.cochlear_nuclei"),
              ("bs_n_ambiguus", "bs.medulla.{s}.nucleus_ambiguus"), ("bs_n_hypoglossal", "bs.medulla.{s}.hypoglossal_nucleus"),
              ("bs_n_solitary", "bs.medulla.{s}.solitary_nucleus")]
@@ -248,8 +249,8 @@ def build(budget, lod="high"):
                decimate=lambda v, f, n: taubin(*decimate(v, f, n), it=5))
     schem, cut_nerves = build_schematic(ctx, lod)
     budget = budget - sum(len(f) for _, f, _, _ in schem)
-    W = dict(ext=14, cb=4.5, nucleus=0.45, nerve=0.9, allen=1.0, aan=0.6, hcp=0.8)
-    tot = (W["ext"] + W["cb"] + sum(w for *_, w in ZA_SURFACE) * 2 + len(ZA_NUCLEI) * 2 * W["nucleus"]
+    W = dict(ext=14, cb=4.5, nucleus=0.45, vest=0.9, nerve=0.9, allen=1.0, aan=0.6, hcp=0.8)
+    tot = (W["ext"] + W["cb"] + sum(w for *_, w in ZA_SURFACE) * 2 + len(ZA_NUCLEI) * 2 * W["nucleus"] + 2 * W["vest"]
            + len(ZA_NERVES) * 2 * W["nerve"] + sum(w for *_, w in ALLEN_STRUCT) * 2 + len(AAN) * 2 * W["aan"]
            + sum(len(m) for _, m in HCP) * 2 * W["hcp"])
     unit = budget / tot
@@ -271,6 +272,15 @@ def build(budget, lod="high"):
             for s, (v, f) in (cut_nerves.get(fn) or ona(fn)).items():
                 rid = tpl.format(s=s); assert rid in known, rid
                 v, f = decimate(v, f, max(60, int(w * unit))); B.add(v, f, rid); rep.append((f"{fn}_{s} -> {rid}", len(f)))
+    # 3b) núcleos vestibulares de NextBrain (histología, CC0): una pieza por lado, repartida entre protuberancia y bulbo por
+    # nivel. Los de Z-Anatomy quedaban por encima del núcleo del VI y no llegaban al bulbo.
+    vest, info = vestibular(RAW, ona, [trimesh.Trimesh(*ona(n)["l"]) for n in ("bs_medulla", "bs_pons")], iso)
+    print("vestibulares NextBrain:", info)
+    for s, (v, f) in vest.items():
+        v, f = decimate(*taubin(v, f, it=20), max(120, int(W["vest"] * unit)))
+        ids = [f"bs.{'medulla' if x == 3 else 'pons'}.{s}.vestibular_nuclei" for x in level_at(v)]
+        for rid in set(ids): assert rid in known, rid
+        B.add(v, f, ids); rep.append((f"NextBrain vestibulares_{s} -> pons {sum('pons' in i for i in ids)} / medulla {sum('medulla' in i for i in ids)} vértices", len(f)))
     # 4) estructuras internas de Allen (izq. + espejo der.), suavizado fuerte
     for acr, tpl, w in ALLEN_STRUCT:
         m = lab(acr).astype(np.float32)
@@ -324,7 +334,7 @@ def build(budget, lod="high"):
     return B, rep
 
 SRC = ("Z-Anatomy/BodyParts3D fitted to ICBM2009b by Open Neuroanatomy Atlas (CC BY-SA 4.0) + Allen Human Reference Atlas 3D "
-       "2020 (CC BY 4.0) + Harvard AAN v2.0 (CC0) + HCP-YA tract atlas (Yeh 2018, CC BY-SA 4.0); MNI152 -> MNI305 (FreeSurfer)")
+       "2020 (CC BY 4.0) + Harvard AAN v2.0 (CC0) + HCP-YA tract atlas (Yeh 2018, CC BY-SA 4.0) + NextBrain P41-16 histology labels (CC0); MNI152 -> MNI305 (FreeSurfer)")
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)

@@ -7,8 +7,17 @@ import sys, pathlib
 import numpy as np, nibabel as nb
 from glb_lib import normals, write_glb
 from paths import raw_dir, OUT
+from terr_lib import M305_152
 RAW = raw_dir(); OUT.mkdir(exist_ok=True)
+# Campo ocular frontal: foco del metaanálisis de Bedini et al. 2023 (MNI152, CC BY 4.0, doi 10.1007/s00429-023-02641-y)
+FEF_MNI152 = {"L": (-28, -6, 54), "R": (30, -6, 50)}; FEF_MM = 14.0
 DROP = {"unknown", "corpuscallosum"}  # pared medial -> ctx.<lat>.hemisphere
+
+def fef(pos, h):
+    """Vértices a <= FEF_MM del foco publicado (MNI152 -> MNI305 con la matriz de FreeSurfer). El registro cuelga grp_fef de
+    caudalmiddlefrontal, así que solo se toman vértices de esa parcela: encender la parcela sigue encendiendo también el campo."""
+    c = (np.linalg.inv(M305_152) @ [*FEF_MNI152[h], 1])[:3]
+    return np.linalg.norm(pos - c, axis=1) <= FEF_MM
 
 def hemi(den, h, atlas=None):
     s = nb.load(RAW / f"tpl-fsaverage_hemi-{h}_den-{den}_pial.surf.gii")
@@ -19,6 +28,7 @@ def hemi(den, h, atlas=None):
     regions = [f"ctx.{lat}.hemisphere"] + [f"ctx.{lat}.{n}" for k, n in sorted(names.items()) if n not in DROP]
     idx = {r: i for i, r in enumerate(regions)}
     reg = np.array([idx[f"ctx.{lat}.{names[int(k)]}"] if names[int(k)] not in DROP else 0 for k in v], np.uint16)
+    reg[fef(pos, h) & (reg == idx[f"ctx.{lat}.caudalmiddlefrontal"])] = len(regions); regions.append(f"ctx.{lat}.grp_fef")
     nrm = normals(pos, tri)
     attrs = {"_REGION": (reg, regions)}
     if atlas is not None:
