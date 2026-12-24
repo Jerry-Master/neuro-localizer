@@ -3,6 +3,7 @@
 // engine; no entry = not examined, omitted). One tap per section turns it into "No explorado".
 import { FIELDS, isSided, leafPtr, leavesOf, lookupLeaf, MODALITIES, SECTIONS } from '../catalog/catalog'
 import type { Field, Locale, Section, Txt, Value } from '../catalog/types'
+import { isNote } from '../catalog/notes'
 import { ux, type UxKey } from '../i18n/ux'
 import { valueState, valueText } from './format'
 import type { Entry, ExamState, Patch } from './types'
@@ -99,8 +100,14 @@ export function abnormalItems(entries: Record<string, Entry>, sectionId?: string
   return out.sort((a, b) => (order.get(a.fl)! - order.get(b.fl)!) || (a.side === 'R' ? -1 : 1))
 }
 
-/** Abnormal findings the doctor (or voice) marked; derived default summaries do not count. */
-export const abnormalCount = (entries: Record<string, Entry>) => abnormalItems(entries).filter((x) => x.src !== 'default').length
+/** Abnormal findings the doctor (or voice) marked; derived default summaries and fields without a rule do not count: they localize nothing. */
+export const abnormalCount = (entries: Record<string, Entry>) => abnormalItems(entries).filter((x) => x.src !== 'default' && !isNote(x.ptr)).length
+/** What was recorded in fields the engine does not use yet, as phrases for the result. */
+export const notedPhrases = (entries: Record<string, Entry>, l: Locale): string[] => {
+  const mine = Object.fromEntries(Object.entries(entries).filter(([p, e]) => { const fl = lookupLeaf(p)?.ref.field; return isNote(p) && !!fl && valueState(fl, e.v) !== 'normal' }))
+  const scores = Object.entries(mine).filter(([p]) => lookupLeaf(p)?.ref.field.control === 'number').map(([p, e]) => `${lookupLeaf(p)!.ref.field.label[l].replace(/ \(.*/, '')} ${e.v}`)
+  return [...SECTIONS.flatMap((s) => abnormalPhrases(mine, s.id, l)), ...scores]
+}
 
 // ---------- one-line clinical summary ----------
 const FEM = new Set(['muñeca', 'cadera', 'rodilla', 'plantar', 'escapular', 'pronación', 'supinación', 'cubital', 'pierna', 'mano', 'cara', 'pupila', 'lengua', 'mandíbula', 'comisura', 'frente', 'visión', 'marcha', 'fuerza', 'sensibilidad'])
@@ -204,9 +211,10 @@ export function pendingItems(entries: Record<string, Entry>): PendingItem[] {
   const out: PendingItem[] = []
   for (const sec of SECTIONS) {
     const has = Object.keys(entries).some((p) => sectionOf(p) === sec.id)
+    if (sec.groups.every((g) => g.id.startsWith('notes.'))) continue   // nothing there can localize
     if (!has) { out.push({ section: sec.id, label: sec.title }); continue }
     for (const g of sec.groups) {
-      if (g.more || g.kind === 'regions') continue
+      if (g.more || g.kind === 'regions' || g.id.startsWith('notes.')) continue
       for (const fl of g.fields) {
         if (fl.more || fl.requires || fl.visibleIf || fl.control === 'hidden') continue
         const leaves = isSided(fl) ? [leafPtr(fl, 'R'), leafPtr(fl, 'L')] : [fl.ptr]

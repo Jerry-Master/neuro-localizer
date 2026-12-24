@@ -2,7 +2,7 @@ import { ChevronDown, ChevronRight, Info, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import type { LesionType } from '../../../viewer3d/src/viewer/types'
 import { useApp, useT, type FocusSide } from '../app/ctx'
-import { abnormalCount, hasDefaults, pendingItems } from '../model/defaults'
+import { abnormalCount, hasDefaults, notedPhrases, pendingItems } from '../model/defaults'
 import type { Key } from '../i18n/strings'
 import { against, discriminators, headlineAlternatives, headlineTitle, hypothesisTitle, isCoarse, notices, present, reasoningSplit, scaleOf, structureName, suggestions, territoryName, unexplainedPhrases } from '../result/present'
 import { SECTIONS } from '../catalog/catalog'
@@ -56,7 +56,8 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
     const items = pendingItems(state.entries)
     return (
       <article className="nl-result" data-result="zero">
-        <p className="nl-notice nl-notice-info">{ux('result.zero', l)}</p>
+        <p className="nl-notice nl-notice-info">{ux(notedPhrases(state.entries, l).length ? 'result.zeroNoted' : 'result.zero', l)}</p>
+        <Noted />
         <section className="nl-examine">
           <h3>{ux('result.pending.title', l)}</h3>
           {items.length > 0 ? <>
@@ -93,6 +94,7 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
           </ul>
         </section>
       )}
+      <Noted />
       <Footer />
     </article>
   )
@@ -137,6 +139,7 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
         {!multi && <MatrixToggle hyps={[h, ...p.others]} exam={exam} />}
         <Cadena out={out} exam={exam} extra={extra} h={h} />
       </div>
+      <Noted />
       <Footer />
     </article>
   )
@@ -153,6 +156,15 @@ function Disc({ h }: { h: any }) {
       {d.con.length > 0 && <p className="nl-small nl-disc-con">{t('result.con', { list: list(d.con) })}</p>}
     </div>
   )
+}
+
+/** Recorded in fields without a rule: said plainly, so nobody thinks the percentage took them into account. */
+function Noted() {
+  const { l } = useT()
+  const { state } = useApp()
+  const xs = notedPhrases(state.entries, l)
+  if (!xs.length) return null
+  return <section className="nl-noted" data-result="noted"><h3 className="nl-lbl">{ux('result.noted', l)}</h3><p>{xs.join(' · ')}</p><p className="nl-small nl-muted">{ux('result.notedHelp', l)}</p></section>
 }
 
 function Footer() {

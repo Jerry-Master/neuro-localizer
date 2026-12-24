@@ -4,6 +4,7 @@ import type { Compound, Field, Group, Preset, Section, Txt, Value } from './type
 import { SEVERITY, SEVERITY_LABELS, t } from './values'
 import schema from '../../../algo/schema/exam.schema.json'
 import { MEDBOT_ENTRIES } from './medbot-lexicon'
+import { NOTE_GROUPS } from './notes'
 
 /** Taken from the contract itself so a schema bump does not need a code change here. */
 export const SCHEMA_VERSION: string = (schema as any).properties.schema_version.const
@@ -188,6 +189,10 @@ const BASE_SYNDROMES: Preset[] = [
   { id: 'hemihypesthesia', sides: 'lr', label: t('Hemihipoestesia', 'Hemisensory loss'), terms: ['hemihipoestesia', 'hipoestesia hemicorporal', 'hemianestesia', 'déficit sensitivo hemicorporal'],
     help: t('Patrón hemicorporal hipoestésico del lado elegido; elige después las modalidades', 'Hemibody hypoesthesia on the chosen side; then choose the modalities'),
     values: { '/sensory/patterns/hemibody/side': '{S}', '/sensory/patterns/hemibody/value': 'hypo' } },
+  { id: 'hemiface', sides: 'lr', label: t('Hipoestesia de la hemicara', 'Hemifacial sensory loss'), terms: ['hemicara', 'hipoestesia facial', 'hipoestesia hemifacial', 'anestesia facial'],
+    phrases: ['hip(?:o)?estesia (?:de|en) (?:la )?(?:hemicara|media cara)', 'hipoestesia (?:hemi)?facial'], ask: t('Hipoestesia de la hemicara', 'Hemifacial sensory loss'),
+    help: t('V1, V2 y V3 del lado elegido, tacto y dolor-temperatura; quita la modalidad que esté conservada', 'V1, V2 and V3 on the chosen side, touch and pain-temperature; remove the modality that is spared'),
+    values: Object.fromEntries(['light_touch', 'pain_temp'].flatMap((m) => ['V1', 'V2', 'V3'].map((b) => [`/cranial_nerves/V/sensation/${m}/${b}/{S}`, 'hypo']))) },
   // --- Eponyms and named syndromes. Proposals «sin confirmar»: only the DEFINING signs, none invented. Pending MedBot: docs/medbot-batch-03.md. ---
   { id: 'wallenberg', sides: 'lr', label: t('Síndrome de Wallenberg', 'Wallenberg syndrome'), terms: ['Wallenberg', 'síndrome bulbar lateral', 'síndrome medular lateral', 'infarto bulbar lateral'],
     phrases: ['wallenberg', 'sindrome (?:bulbar|medular) lateral', 'infarto (?:bulbar|medular) lateral'], ask: t('Wallenberg', 'Wallenberg'),
@@ -543,7 +548,7 @@ const cranial: Section = {
       presets: SYNDROMES.filter((x) => x.group === 'cn.VII'),
       fields: [
         f('/cranial_nerves/VII/forehead/{S}', t('Frente', 'Forehead'), 'seg', NWEAK, { normal: 'normal' }),
-        f('/cranial_nerves/VII/eye_closure/{S}', t('Cierre ocular', 'Eye closure'), 'seg', NWEAK, { normal: 'normal' }),
+        f('/cranial_nerves/VII/eye_closure/{S}', t('Cierre ocular', 'Eye closure'), 'seg', NWEAK, { normal: 'normal', terms: ['lagoftalmos', 'lagophthalmos'] }),
         f('/cranial_nerves/VII/lower_face/{S}', t('Tercio inferior', 'Lower face'), 'seg', NWEAK, { normal: 'normal' }),
       ],
     },
@@ -690,6 +695,7 @@ const PATTERNS: [string, Txt][] = [
   ['hemibody', t('Hemicorporal', 'Hemibody')], ['stocking', t('En calcetín', 'Stocking')], ['stocking_glove', t('En guante y calcetín', 'Glove and stocking')],
   ['saddle', t('En silla de montar', 'Saddle')], ['suspended', t('Suspendido', 'Suspended')], ['crossed', t('Cruzado (cara y cuerpo)', 'Crossed (face and body)')],
 ]
+export const PATTERN_GROUPS = PATTERNS.map(([p, title]) => ({ id: `sens.more.pattern.${p}`, label: title }))
 const segOpts = SEGMENTS as readonly string[]
 const sensory: Section = {
   id: 'sensory', title: t('Sensibilidad', 'Sensation'),
@@ -834,7 +840,12 @@ const sphincters: Section = {
   }],
 }
 
-export const SECTIONS: Section[] = [mental, cognition, cranial, motor, reflexes, sensory, coordination, gait, fatigability, meningeal, sphincters]
+const maneuvers: Section = { id: 'maneuvers', title: t('Maniobras y dolor', 'Provocative tests and pain'), folded: true, shortcut: t('Todo normal en este apartado', 'All normal in this section'), groups: NOTE_GROUPS.maneuvers }
+const autonomic: Section = { id: 'autonomic', title: t('Sistema autonómico', 'Autonomic system'), folded: true, shortcut: t('Todo normal en este apartado', 'All normal in this section'), groups: NOTE_GROUPS.autonomic }
+const withNotes = (s: Section, extra: Group[]): Section => ({ ...s, groups: [...s.groups, ...extra] })
+
+export const SECTIONS: Section[] = [withNotes(mental, NOTE_GROUPS.mental), withNotes(cognition, NOTE_GROUPS.cognition), withNotes(cranial, NOTE_GROUPS.cranial), withNotes(motor, NOTE_GROUPS.motor), reflexes,
+  withNotes(sensory, NOTE_GROUPS.sensory), coordination, withNotes(gait, NOTE_GROUPS.gait), fatigability, meningeal, sphincters, maneuvers, autonomic]
 
 /** Objects whose keys become required once the object exists (schema `required`). */
 export const COMPOUNDS: Compound[] = [

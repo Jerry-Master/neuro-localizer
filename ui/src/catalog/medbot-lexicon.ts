@@ -54,6 +54,7 @@ export const MEDBOT_ENTRIES: Preset[] = [
   // ⚑ MedBot: Signo de Gowers / levantarse de la silla
   {"id":"mb_140","hidden":true,"sides":"lr","label":{"es":"miopatía proximal","en":"proximal myopathy"},"phrases":["\\bmiopatia\\s+proximal\\b","\\bno\\s+se\\s+levanta\\s+de\\s+la\\s+silla\\b","\\bgowers\\b"],"ask":{"es":"miopatía proximal","en":"proximal myopathy"},"grades":["4","3","2","1","0"],"values":{"/motor/groups/hip_flexion/{S}":"{G}","/motor/groups/shoulder_abduction/{S}":"{G}"}},
   {"id":"mb_141","hidden":true,"sides":"lr","label":{"es":"esclerosis lateral amiotrófica","en":"amyotrophic lateral sclerosis"},"phrases":["\\besclerosis\\s+lateral\\s+amiotrofica\\b","\\benfermedad\\s+de\\s+motoneurona\\b"],"ask":{"es":"esclerosis lateral amiotrófica","en":"amyotrophic lateral sclerosis"},"values":{"/motor/fasciculations/knee_extension/{S}":"present","/reflexes/plantar/{S}/response":"extensor"}},
-  // ⚑ MedBot: Bradicinesia (tapping) y temblor de reposo
-  {"id":"mb_142","hidden":true,"sides":"lr","label":{"es":"parkinsonismo","en":"parkinsonism"},"phrases":["\\bparkinsonismo\\b","\\bsindrome\\s+rigido-acinetico\\b","\\bbradicinesia\\b"],"ask":{"es":"parkinsonismo","en":"parkinsonism"},"values":{"/motor/tone/upper_limb/{S}":"rigid_cogwheel","/gait/pattern":"parkinsonian"}},
+  // ⚑ MedBot: Bradicinesia (tapping) y temblor de reposo. «Bradicinesia» sola es un signo (/notes/movement/bradykinesia), no el síndrome:
+  // leerla como parkinsonismo inventaba la rueda dentada y la marcha.
+  {"id":"mb_142","hidden":true,"sides":"lr","label":{"es":"parkinsonismo","en":"parkinsonism"},"phrases":["\\bparkinsonismo\\b","\\bsindrome\\s+rigido-acinetico\\b"],"ask":{"es":"parkinsonismo","en":"parkinsonism"},"values":{"/motor/tone/upper_limb/{S}":"rigid_cogwheel","/gait/pattern":"parkinsonian"}},
 ]

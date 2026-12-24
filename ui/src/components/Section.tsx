@@ -1,6 +1,7 @@
 import { Check, ChevronDown, CircleDashed, CircleHelp, OctagonAlert, Plus, Sparkles, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { isSided, leafPtr, leavesOf, MODALITIES, MODALITY_LABELS } from '../catalog/catalog'
+import { isSided, leafPtr, leavesOf, MODALITIES, MODALITY_LABELS, PATTERN_GROUPS, SECTIONS, SYNDROMES } from '../catalog/catalog'
+import { isNoteGroup } from '../catalog/notes'
 import type { Field, Group, Section } from '../catalog/types'
 import { useApp, useT } from '../app/ctx'
 import { shortcutPatches } from '../model/store'
@@ -8,6 +9,7 @@ import { isDefaultSection, sectionSummary } from '../model/defaults'
 import { ux } from '../i18n/ux'
 import { SensoryLevel } from './SensoryLevel'
 import { FieldRow } from './FieldRow'
+import { presetPatches } from '../model/presets'
 import { PresetBar } from './PresetBar'
 
 const fieldHasValue = (fl: Field, entries: Record<string, unknown>) => leavesOf(fl).some((p) => p in entries) || Object.keys(entries).some((k) => k.startsWith(fl.ptr.replace('/{S}', '') + '/'))
@@ -82,8 +84,33 @@ function GroupView({ g, showMoreFields }: { g: Group; showMoreFields: boolean })
   return (
     <div className="nl-group" id={`grp-${g.id}`} data-group={g.id}>
       {g.title && <h4 className="nl-group-title">{g.title[l]}</h4>}
+      {isNoteGroup(g.id) && <p className="nl-small nl-muted nl-note-hint">{ux('notes.hint', l)}</p>}
       {g.presets && <PresetBar presets={g.presets} />}
+      {g.id === 'sens.overall' && <SensoryPatterns />}
       <div className="nl-group-grid">{fields.map((fl) => <FieldRow key={fl.ptr} fl={fl} />)}</div>
+    </div>
+  )
+}
+
+const isPattern = (id: string) => id.startsWith('sens.more.pattern.')
+
+/** Patterns one tap away (UI-F-09): each chip opens its rows right below; half of the face fills the trigeminal fields. */
+function SensoryPatterns() {
+  const { l, dispatch, state, openMore, toast } = useApp()
+  const [sel, setSel] = useState<string | null>(null)
+  const more = openMore.has('sensory.more')
+  /** Opens or folds a pattern; on a short screen it scrolls just enough to show that something opened below. */
+  const pick = (id: string) => { const next = sel === id ? null : id; setSel(next); if (next) window.setTimeout(() => document.querySelector(`[id="grp-${id}"] .nl-group-title`)?.scrollIntoView({ block: 'nearest' }), 0) }
+  const has = (id: string) => Object.keys(state.entries).some((k) => k.startsWith(`/sensory/patterns/${id.split('.').pop()}/`))
+  const groups = SECTIONS.find((s) => s.id === 'sensory')!.groups.filter((g) => isPattern(g.id) && (g.id === sel || more || has(g.id)))
+  const face = SYNDROMES.find((x) => x.id === 'hemiface')!
+  const noted = (s: 'R' | 'L') => presetPatches(face, s).every((p) => state.entries[p.ptr]?.v === p.v)
+  return (
+    <div className="nl-presets" role="group" aria-label={ux('sens.patterns', l)}>
+      {PATTERN_GROUPS.map((p) => { const on = has(p.id), shown = groups.some((g) => g.id === p.id); return <button key={p.id} type="button" data-pattern={p.id} aria-expanded={shown} aria-controls={shown ? `grp-${p.id}` : undefined} className={`nl-chip${on ? ' is-on' : ''}`} onClick={() => pick(p.id)}>{p.label[l]}</button> })}
+      {(['R', 'L'] as const).map((s) => { const on = noted(s), name = ux('sens.hemiface', l, { s: l === 'es' ? (s === 'R' ? 'derecha' : 'izquierda') : s === 'R' ? 'Right' : 'Left' }); return <button key={s} type="button" data-pattern={`hemiface.${s}`} aria-pressed={on} className={`nl-chip${on ? ' is-on' : ''}`} onClick={() => { if (on) return; dispatch({ type: 'propose', patches: presetPatches(face, s), raw: face.label[l] }); toast(ux('sens.hemifaceNoted', l, { s: name })) }}>{name}</button> })}
+      {(noted('R') || noted('L')) && <p className="nl-small nl-muted nl-presets-note" role="status">{ux('sens.hemifaceWhere', l)}</p>}
+      {groups.map((g) => <GroupView key={g.id} g={g} showMoreFields />)}
     </div>
   )
 }
@@ -91,7 +118,8 @@ function GroupView({ g, showMoreFields }: { g: Group; showMoreFields: boolean })
 export function SectionView({ sec, open, onToggle }: { sec: Section; open: boolean; onToggle: () => void; desktop?: boolean }) {
   const { state, dispatch, openMore, toggleMore, l } = useApp()
   const { t, tn } = useT()
-  const moreGroups = sec.groups.filter((g) => g.more && !(g.id === 'sens.more.level'))
+  // The sensory patterns open right under their chips (SensoryPatterns), not at the end of «Más».
+  const moreGroups = sec.groups.filter((g) => g.more && g.id !== 'sens.more.level' && !isPattern(g.id))
   const levelGroup = sec.groups.find((g) => g.id === 'sens.more.level')
   const hasMoreFields = sec.groups.some((g) => !g.more && g.fields.some((f) => f.more))
   const moreId = `${sec.id}.more`
@@ -100,7 +128,7 @@ export function SectionView({ sec, open, onToggle }: { sec: Section; open: boole
   const sum = useMemo(() => sectionSummary(sec, state.entries, l), [sec, state.entries, l])
   const byDefault = isDefaultSection(sec.id)
   // Second level: the groups actually shown now (titled, with something to show) are jump links.
-  const groupNav = sec.groups.filter((g) => g.title && g.id !== 'sens.more.level' && (!g.more || moreOpen || g.fields.some((fl) => fieldHasValue(fl, state.entries))))
+  const groupNav = sec.groups.filter((g) => g.title && g.id !== 'sens.more.level' && !isPattern(g.id) && (!g.more || moreOpen || g.fields.some((fl) => fieldHasValue(fl, state.entries))))
   const shortcut = () => {
     const mrcOnly = sec.id === 'motor'
     dispatch({ type: 'shortcut', patches: shortcutPatches(sec.id, openMore, mrcOnly) })
