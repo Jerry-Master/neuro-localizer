@@ -1185,6 +1185,13 @@ AND NOT sign SIGN.UMN_PATTERN
   - INCOMPATIBLE (−1 per abnormal finding it cites) if: `weakIn(side=S)`
   - INCOMPATIBLE (−1 per abnormal finding it cites) if: `sensoryDeficit(side=S)`
 - Discriminators (weight added to fit; + supports, − against): REST_TREMOR +1
+- Variant: when
+  ```
+  NOT
+       rigidity()
+    OR abn(items=[{"g":"/signs/movement/bradykinesia/{S}"}, {"g":"/signs/face/hypomimia"}, {"g":"/signs/movement/pull_test"}, {"g":"/signs/gait/freezing"}])
+    OR exam[/gait/pattern] ∈ {parkinsonian}
+  ``` → overrides cap
 - Evidence (`evidence/rules/LOC-SUB-004.json`): **SUPPORTED** — Bradicinesia + rigidez (± temblor de reposo) asimétricas → vía nigroestriada contralateral.
   - Blumenfeld H. Neuroanatomy through Clinical Cases, 3.ª ed. Sinauer Associates / Oxford University Press, 2021, p. 765 , KCC 16.2 (textbook, supports): La enfermedad de Parkinson, por pérdida de neuronas de la sustancia negra, da temblor de reposo asimétrico, bradicinesia, rigidez e inestabilidad postural.
   - Blumenfeld H. Neuroanatomy through Clinical Cases, 3.ª ed. Sinauer Associates / Oxford University Press, 2021, p. 758 , KCC 16.1, introducción (lado de los trastornos del movimiento unilaterales) (textbook, supports): Un trastorno del movimiento unilateral por lesión focal de los ganglios basales aparece en el lado opuesto a la lesión.

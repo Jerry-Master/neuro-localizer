@@ -49,3 +49,18 @@ test("a manoeuvre supports the diagnosis it tests and does not displace it", () 
   const a = top(run(carpal)), b = top(run([...carpal, ["/signs/maneuvers/phalen/R", R]]));
   assert.equal(b.rule_ids[0], a.rule_ids[0]); assert.ok(b.explains.includes("/signs/maneuvers/phalen/R"));
 });
+
+test("no field of the exam is inert: each one is explained by a possibility or opens a notice", () => {
+  const used = new Map<string, boolean>();
+  for (const s of oneSigns()) {
+    const o: any = localize(exam("inert", [s]), { registry: REGISTRY }), key = s.ptr.replace(/\/[LR](?=\/|$)/, "/{S}");
+    used.set(key, !!used.get(key) || o.hypotheses.some((h: any) => h.explains.includes(s.ptr)) || o.warnings.some((w: any) => w.pointers?.includes(s.ptr)));
+  }
+  assert.ok(used.size > 450, String(used.size));
+  assert.deepEqual([...used].filter(([, u]) => !u).map(([k]) => k), []);
+});
+
+test("rest tremor alone stays below «sure»; with bradykinesia it rises", () => {
+  const a = top(run([["/signs/movement/rest_tremor/R", R]])), b = top(run([["/signs/movement/rest_tremor/R", R], ["/signs/movement/bradykinesia/R", R]]));
+  assert.equal(a.rule_ids[0], "LOC-SUB-004"); assert.ok(a.confidence <= 0.6, String(a.confidence)); assert.ok(b.confidence > a.confidence, `${a.confidence} ${b.confidence}`);
+});

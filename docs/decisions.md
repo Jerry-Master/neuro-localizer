@@ -84,3 +84,26 @@ Orden: por comienzo del intervalo y, si coincide, la menos precisa primero (`202
 **(8) Atrofia óptica aparte.** Es sistema nervioso central y tarda 4–6 semanas; antes de 28 días sugiere una lesión previa.
 **(9) Un único episodio.** La serie no distingue un segundo ictus de la evolución del primero; la interfaz lo dice.
 **Fuentes.** Blumenfeld 3e pp. 239, 286 y 398; Ditunno 2004 (fases del shock medular); Neuroscience 7e, concepto 16.6; StatPearls, Optic Atrophy. El tope 0,8, las 12 semanas, los 21 días de la atrofia muscular y los 7 de las fasciculaciones no tienen cifra en la fuente.
+
+## D-0.19.0 — Rulesets 0.17.0 a 0.19.0 / motores 0.10.0 a 0.12.0: decisiones tomadas sin consultar, para revisar (2026-12-24, ⚑ pendientes de Jose y de validación clínica)
+**Reglas y pesos**
+- (1) Un signo claro solo (oftalmoplejía internuclear, III, IV, VI, hemianopsia homónima) baja el término nulo a 1,25; el valor y la lista son criterio propio.
+- (2) Los topes y priors de las reglas nuevas (CTX-013 a 016, SUB-008 a 012, SC-012 a 014, BS-035 a 039, CN-012 a 015) son criterio propio. BS-034 con solo la mirada hacia arriba se queda en 0,45.
+- (3) CTX-014 y 015 exigen un signo cortical: sin él, el nervio periférico es más probable. El epicono (SC-013) solo tiene artículos detrás.
+- (4) Una parálisis facial central aislada sigue sin fijar la altura. CTX-001 y 002 aceptan la cara sola si hay afasia o negligencia.
+- (5) Los esfínteres dejan de distinguir cono y cola. Los reflejos vivos son incompatibles con la cola.
+- (6) Lambert-Eaton, Guillain-Barré y miopatía comparten los reflejos algo disminuidos: ya no separan.
+- (7) Las reglas gruesas CRS-010, 012, 021, 026, 029, 032 y 033 siguen sin signos en contra: describen justo el hallazgo suelto.
+- (8) Sin cambios tras revisarlas: CN-004, CRS-046, el empate CRS-060/061, el «incompatible» de SUB-001 y el prior −0,8 de los signos meníngeos.
+**Signos con nombre (0.19.0)**
+- (9) Cortes MMSE < 24 y MoCA < 26 sin ajuste por edad ni estudios. Las dos pruebas tienen derechos de autor: la app solo guarda la puntuación.
+- (10) Maniobras, síntomas y puntuaciones pesan 0,5.
+- (11) Cefalea, dolor cervical y lumbar, ánimo y comprensión solo abren avisos.
+- (12) Los signos nuevos no se proponen como «siguiente exploración»: su rendimiento no está medido.
+- (13) El esquema del examen sigue en 0.3.0 porque el cambio solo añade campos.
+**Varias exploraciones**
+- (14) Un reflejo que vuelve a ser normal no borra la arreflexia previa, y se trata como paso intermedio si hay signos de primera motoneurona.
+**Evidencia**
+- (15) La comprobación es por página y por términos; de casi todos los artículos se ha leído solo el resumen. Falta el visto bueno de un neurólogo (ALG-C-07).
+- (16) StatPearls tiene licencia no comercial: se cita, no se copia. Los casos propios que reproducían los de un libro se rehicieron o se borraron.
+- (17) La historia de git, pública, aún contiene citas literales, esos casos y la carpeta `chats/`. Borrarla reescribe la historia y no se ha hecho: decidir antes de comercializar, con consejo legal.

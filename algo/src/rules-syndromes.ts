@@ -76,7 +76,9 @@ export const SYNDROME_RULES: LocRule[] = [
       highlight: [{ atlas_id: "bs.midbrain.{s}.substantia_nigra", role: "lesion" }, { atlas_id: "sub.{s}.putamen", role: "lesion" }, { atlas_id: "sub.{s}.caudate", role: "pathway", order: 1 },
         { atlas_id: "sub.{s}.globus_pallidus", role: "pathway", order: 2 }, { atlas_id: "sub.{s}.subthalamic_nucleus", role: "pathway", order: 3 }],
       camera: { focus: "sub.{s}.putamen", view: "superior" }, layers: ["subcortical", "brainstem"],
-      suggest: [{ pointer: "/cranial_nerves/eom/vertical_gaze_palsy", es: "Mirada vertical: su paresia orienta a parkinsonismo atípico (PSP).", en: "Vertical gaze: palsy points to atypical parkinsonism (PSP)." }] }),
+      suggest: [{ pointer: "/cranial_nerves/eom/vertical_gaze_palsy", es: "Mirada vertical: su paresia orienta a parkinsonismo atípico (PSP).", en: "Vertical gaze: palsy points to atypical parkinsonism (PSP)." }] },
+    // Rest tremor on its own: likely, not certain (essential, dystonic and drug-induced tremor can look alike).
+    [{ when: { not: { any: [fn("rigidity"), SGN("movement/bradykinesia/{S}", "face/hypomimia", "movement/pull_test", "gait/freezing"), { val: "/gait/pattern", in: ["parkinsonian"] }] } }, set: { cap: 0.6 } }]),
 
   L("LOC-CTX-004", "side", { all: [{ val: "/cranial_nerves/II/visual_fields/pattern", in: HEMIANOPIA }, { val: "/cranial_nerves/II/visual_fields/hemifield", in: ["{S}"] },
     { not: fn("weakIn", { side: "S" }) }, { not: fn("weakIn", { side: "O" }) }] },

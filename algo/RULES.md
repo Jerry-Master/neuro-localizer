@@ -236,7 +236,7 @@ Discriminator weights (RNK-DISC-001, pending ⚑) add to fit: + supports, − ag
 | `LOC-CRS-095` | localize | spinal_cord · sc.c5.m.cord · prior 0.3 | pending |  |
 | `LOC-CRS-096` | localize | peripheral_nerve · pns.brachial.{s}.median.carpal_tunnel · prior 0.3 | pending |  |
 | `LOC-CRS-097` | localize | peripheral_nerve · pns.brachial.{s}.ulnar.cubital_tunnel · prior 0.3 | pending |  |
-| `LOC-CRS-098` | localize | root ·  · prior -0.3 | pending |  |
+| `LOC-CRS-098` | localize | pns_unspecified ·  · prior -0.3 | pending |  |
 | `LOC-CRS-100` | localize | autonomic ·  · prior -0.5 | pending |  |
 | `LOC-CRS-101` | localize | undetermined ·  · prior -0.8 | pending |  |
 | `LOC-CRS-102` | localize | cortex/medial_frontal ·  · prior -0.5 | pending |  |

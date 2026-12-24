@@ -6,7 +6,7 @@ Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 =
 Los campos que solo se anotaban cuentan para localizar (ALG-F-07). Motor 0.12.0. El esquema del examen gana el objeto opcional `signs` y `topognosis` en la sensibilidad cortical; los exámenes anteriores siguen siendo válidos.
 - **Reglas propias**: hemibalismo (SUB-010), corea, atetosis o distonía de un lado (SUB-011), asterixis de un lado (SUB-012), vértigo posicional (CN-014), pupila tónica (CN-015) e hipoestesia facial en capas (BS-039).
 - **Reglas gruesas** (CRS-080 a 098 y 100 a 103): dan una localización aproximada cuando el signo va solo.
-- **Reglas que ya existían**: recogen el signo que les corresponde. El temblor de reposo de un lado basta para el circuito nigroestriatal (SUB-004) y el nistagmo de convergencia-retracción, para el mesencéfalo dorsal (BS-034).
+- **Reglas que ya existían**: recogen el signo que les corresponde. El temblor de reposo de un lado basta para el circuito nigroestriatal, con tope 0,6 si va solo (SUB-004) y el nistagmo de convergencia-retracción, para el mesencéfalo dorsal (BS-034).
 - **Discriminadores nuevos**: Lasègue y Bragard, Lasègue cruzado, Spurling, Tinel en la muñeca y Phalen, Tinel en el codo, Lhermitte, miotonía y temblor de reposo.
 - **Peso**: las maniobras, los síntomas y las puntuaciones pesan la mitad que un signo observado. MMSE < 24 y MoCA < 26 cuentan como cognición alterada.
 - **Contexto que solo abre avisos**: cefalea, dolor cervical o lumbar, ánimo y comprensión parcial.

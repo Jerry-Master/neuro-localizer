@@ -20,7 +20,7 @@ test('patrones sensitivos: el chip abre sus campos justo debajo, sin saltar de s
   await shot(page, 'notas-01-patrones')
 })
 
-test('un temblor de reposo ya localiza; una cefalea en trueno abre su aviso sin localizar', async ({ page }) => {
+test('un temblor de reposo ya cuenta para localizar', async ({ page }) => {
   await openApp(page)
   await openSection(page, 'motor')
   await section(page, 'motor').locator('.nl-more').tap()
@@ -30,7 +30,7 @@ test('un temblor de reposo ya localiza; una cefalea en trueno abre su aviso sin 
   expect(await smallTapTargets(page, '[data-group="notes.movement"]')).toEqual([])
   expect((await horizontalOverflow(page)).over).toBe(false)
   await localize(page)
-  await expect(resultCard(page)).toContainText(/ganglios basales/i)
+  await expect(resultCard(page)).toContainText('Vía nigroestriada izquierda')
   await expect(page.locator('[data-result="context"]')).toHaveCount(0)
   await shot(page, 'notas-02-resultado')
 })
@@ -38,7 +38,9 @@ test('un temblor de reposo ya localiza; una cefalea en trueno abre su aviso sin 
 test('solo contexto: el resultado lo dice y muestra el aviso', async ({ page }) => {
   await openApp(page)
   await openSection(page, 'maneuvers')
-  await page.locator('[data-ptr="/signs/pain/headache"]').getByRole('button', { name: /trueno/ }).tap()
+  const row = page.locator('[data-ptr="/signs/pain/headache"]')
+  await row.getByRole('button', { name: 'Alterado' }).tap()
+  await row.getByRole('radio', { name: /trueno/ }).tap()
   await localize(page)
   await expect(resultCard(page)).toContainText('Lo marcado es solo contexto')
   await expect(page.locator('[data-result="context"] .nl-notice')).toHaveCount(1)
