@@ -13,6 +13,8 @@ export const UX = {
   'result.pending.help': e('Toca un elemento para abrir su sección en la exploración.', 'Tap an item to open its section in the examination.'),
   'result.pending.none': e('No queda nada sin explorar.', 'Nothing is left unexamined.'),
   'result.coarse': e('Localización aproximada', 'Approximate localization'),
+  'result.proposed': e('Localización propuesta', 'Proposed localization'), 'result.moreFindings': e('y {n} hallazgos más', 'and {n} more findings'), 'result.moreFindings.one': e('y 1 hallazgo más', 'and 1 more finding'),
+  'result.affected': e('Afectado', 'Affected'), 'result.affectedMaybe': e('Probablemente afectado', 'Probably affected'), 'result.spared': e('Respetado', 'Spared'),
   'result.unexplained': e('Sin explicar', 'Not explained'),
   'result.examine.title': e('Explora estas secciones', 'Examine these sections'),
   'result.examine.help': e('Toca una sección para abrirla en la exploración.', 'Tap a section to open it in the examination.'),

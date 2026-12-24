@@ -126,6 +126,9 @@ export class Registry {
       const a = LEVELS.indexOf(s.from), b = LEVELS.indexOf(s.to)
       for (let i = a; i >= 0 && i <= b; i++) entries.push({ ...s, atlas_id: `sc.${LEVELS[i]}.${lat}.${tract}` })
     }
-    return entries.map(e => this.resolveOne(e, renderable, loadedLayers))
+    const out = entries.map(e => this.resolveOne(e, renderable, loadedLayers))
+    // «Respetado» pedido por su nombre gana a quien solo lo hereda por encender un grupo entero (nervio mediano → interóseo anterior).
+    const spared = new Set(out.filter((r) => r.entry.role === 'spared' && r.status === 'ok').flatMap((r) => r.renderIds))
+    return !spared.size ? out : out.map((r) => (r.entry.role === 'spared' ? r : { ...r, renderIds: r.renderIds.filter((id) => id === r.requested || !spared.has(id)) }))
   }
 }
