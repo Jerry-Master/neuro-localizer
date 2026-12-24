@@ -45,21 +45,18 @@ const layerOf = (id: string) => LAYERS.find((L) => L.domains.includes(id.split('
 export interface PathSel { ids: string[]; stations: { ids: string[]; name: string }[]; i: number; label: string }
 
 /** Activation that does not depend on `click` alone: iOS Safari can drop the click after a touch that something else
- *  handled. Fires on pointerup (if the finger is still over the button) and on click (de-duplicated).
- *  After a touch that already ran the action, the next document click is swallowed so it cannot land on
- *  whatever was under the overlay (e.g. «Editar la exploración»). */
-// Times are those of the touch (event.timeStamp), not of when the handler runs: on a busy phone the click of a tap can be
-// delivered a second later and used to count as a second press (the panel opened and closed).
-let lastTap = -Infinity   // module-level: the component re-renders between pointerup and click
-function swallowNextClick(t0: number, ms = 500) {
-  const onClick = (e: Event) => {
-    if (e.timeStamp - t0 > ms) { cleanup(); return }
-    e.preventDefault(); e.stopPropagation(); (e as Event & { stopImmediatePropagation?: () => void }).stopImmediatePropagation?.()
-    cleanup()
+ *  handled. Fires on pointerup (if the finger is still over the button); the click that belongs to that same touch is
+ *  then swallowed, so it neither counts as a second press (the panel opened and closed) nor lands on whatever was under
+ *  the overlay (e.g. «Editar la exploración»). No clocks: on a busy phone that click can arrive a second later, and
+ *  Safari stamps it with the time it is sent. It is the one that comes before the next pointerdown. */
+function swallowOwnClick() {
+  const onClick = (e: MouseEvent) => {
+    if (e.detail === 0) return   // keyboard or script: not the click of the touch
+    e.preventDefault(); e.stopImmediatePropagation(); done()
   }
-  const cleanup = () => { document.removeEventListener('click', onClick, true); clearTimeout(tid) }
-  const tid = window.setTimeout(cleanup, 5000)
+  const done = () => { document.removeEventListener('click', onClick, true); document.removeEventListener('pointerdown', done, true) }
   document.addEventListener('click', onClick, true)
+  document.addEventListener('pointerdown', done, true)
 }
 function tapProps(fn: () => void) {
   return {
@@ -69,9 +66,9 @@ function tapProps(fn: () => void) {
       if (e.pointerType === 'mouse') return
       e.stopPropagation()
       const el = document.elementFromPoint(e.clientX, e.clientY)
-      if (el && e.currentTarget.contains(el)) { lastTap = e.timeStamp; swallowNextClick(e.timeStamp); fn() }
+      if (el && e.currentTarget.contains(el)) { swallowOwnClick(); fn() }
     },
-    onClick: (e: { timeStamp: number }) => { if (e.timeStamp - lastTap > 700) fn() },
+    onClick: () => fn(),
   }
 }
 
