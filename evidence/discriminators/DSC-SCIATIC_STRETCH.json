@@ -7,7 +7,14 @@
       "section": "Resumen",
       "stance": "supports",
       "says": "La elevación de la pierna recta es sensible y poco específica."
+    },
+    {
+      "src": "nee2026-42843217",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La elevación de la pierna recta, simple o cruzada, tiene baja precisión para el dolor radicular lumbosacro."
     }
   ],
-  "verdict": "partial"
+  "verdict": "partial",
+  "notes": "0.20.0: el peso baja de 0,5 a 0,3."
 }

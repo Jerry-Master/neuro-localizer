@@ -21,7 +21,13 @@
       "section": "Cap. 13, Cerebelo, Función",
       "stance": "partial",
       "says": "Datos experimentales indican que el cerebelo es necesario para adquirir y conservar movimientos estereotipados."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 30, concepto 30.5",
+      "stance": "supports",
+      "says": "Las habilidades motoras y otras memorias no declarativas dependen de la corteza premotora, los ganglios basales y el cerebelo."
     }
   ],
-  "verdict": "partial"
+  "verdict": "supported"
 }

@@ -7,8 +7,15 @@
       "section": "Cap. 6, «Lesions Causing Parosmia and Cacosmia»",
       "stance": "supports",
       "says": "La parosmia y la cacosmia son raras y pueden aparecer tras un traumatismo craneal."
+    },
+    {
+      "src": "waxman2011",
+      "page": "231",
+      "section": "Cap. 19, Sistema olfatorio",
+      "stance": "supports",
+      "says": "Las alucinaciones olfatorias pueden aparecer con lesiones de la corteza olfatoria primaria, el uncus o el hipocampo, y asociarse a crisis parciales."
     }
   ],
   "verdict": "partial",
-  "notes": "La causa infecciosa y las crisis temporales son conocimiento general; falta una cita directa."
+  "notes": "La causa infecciosa es conocimiento general; falta una cita directa."
 }

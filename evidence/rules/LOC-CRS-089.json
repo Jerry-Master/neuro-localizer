@@ -1,6 +1,6 @@
 {
   "id": "LOC-CRS-089",
-  "claim": "Sin parpadeo a la amenaza desde un lado → vía visual opuesta (poco específico).",
+  "claim": "Sin parpadeo a la amenaza desde un lado → vía visual opuesta o áreas de atención parietal y frontal opuestas (poco específico).",
   "sources": [
     {
       "src": "blumenfeld2021",
@@ -8,6 +8,18 @@
       "section": "Cap. 3, exploración en el coma",
       "stance": "supports",
       "says": "En el paciente que no colabora, el parpadeo a la amenaza desde distintas direcciones permite un mapa aproximado del campo visual."
+    },
+    {
+      "src": "liu1992-1532602",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El reflejo necesita la corteza visual primaria y la atención visual del lóbulo parietal inferior y los campos oculares frontales: dos pacientes con negligencia no parpadeaban ante la amenaza del lado opuesto."
+    },
+    {
+      "src": "vanballegoij2015-25670870",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "Su ausencia no siempre indica un defecto del campo visual, porque también lo abolen lesiones fuera de la corteza visual."
     }
   ],
   "verdict": "supported"

@@ -7,7 +7,14 @@
       "section": "Resumen",
       "stance": "supports",
       "says": "La elevación cruzada es específica y poco sensible para la hernia lumbar."
+    },
+    {
+      "src": "nee2026-42843217",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La elevación de la pierna recta, simple o cruzada, tiene baja precisión para el dolor radicular lumbosacro."
     }
   ],
-  "verdict": "partial"
+  "verdict": "partial",
+  "notes": "0.20.0: el peso baja de 1 a 0,6."
 }

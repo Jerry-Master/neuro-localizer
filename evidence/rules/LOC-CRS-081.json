@@ -15,6 +15,13 @@
       "section": "KCC 16.1",
       "stance": "partial",
       "says": "Las mioclonías pueden nacer en corteza, tronco o médula y aparecen también en encefalopatías difusas."
+    },
+    {
+      "src": "haines2015",
+      "page": "354",
+      "section": "Conexiones estriatales, enfermedad de Wilson",
+      "stance": "partial",
+      "says": "La asterixis es un movimiento aislado de la mano o el brazo que se ve en la enfermedad de Wilson."
     }
   ],
   "verdict": "supported"

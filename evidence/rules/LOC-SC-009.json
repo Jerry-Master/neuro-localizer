@@ -34,8 +34,14 @@
       "section": "Cap. 20, «Síndrome de Horner»",
       "stance": "partial",
       "says": "El Horner es ipsolateral a la interrupción simpática, que puede estar en tronco encefálico, médula torácica alta, cadena cervical o plexo carotídeo."
+    },
+    {
+      "src": "waxman2011",
+      "page": "57",
+      "section": "Cap. 5, tabla de reflejos",
+      "stance": "supports",
+      "says": "El reflejo cilioespinal usa los segmentos T1 y T2 y el simpático cervical."
     }
   ],
-  "verdict": "partial",
-  "notes": "Blumenfeld respalda «médula espinal» como causa; la asociación con siringomielia y pérdida disociada está en KCC 7.4 (central cord). Falta cita explícita del centro ciliospinal C8–T2 (Budge)."
+  "verdict": "supported"
 }

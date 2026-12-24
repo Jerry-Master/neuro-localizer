@@ -7,6 +7,13 @@
       "section": "cap. 1, tabla 1-2 (vías somatosensitivas), polineuropatía",
       "stance": "supports",
       "says": "La polineuropatía suele dar pérdida sensitiva distal simétrica que progresa según la longitud axonal."
+    },
+    {
+      "src": "waxman2011",
+      "page": "287",
+      "section": "Cap. 25, localización de la lesión",
+      "stance": "supports",
+      "says": "Pérdida sensitiva en media y guante, ausencia de reflejos distales y debilidad distal indican afectación de los nervios periféricos."
     }
   ],
   "verdict": "supported"
