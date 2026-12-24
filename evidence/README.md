@@ -28,5 +28,6 @@ Cada regla del motor (`evidence/rules/<ID>.json`), cada caso dorado (`evidence/c
   - Blumenfeld 3e: hoja del PDF = impresa + 24.
   - Waxman: hoja = impresa + 17 (el visor suele mostrar ya la impresa).
   - Haines: coinciden.
+  - ten Donkelaar: la diferencia varía a lo largo del libro (11-15 hojas); el visor suele mostrar ya la impresa.
   - Brazis 8.ª y *Neuroscience* 7.ª: ediciones digitales repartidas en hojas propias, sin página impresa. Se cita capítulo y apartado o concepto, sin `page`; se busca por el título o por una palabra del texto.
 - Las citas son cortas (≤ 2 frases).
