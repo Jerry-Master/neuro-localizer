@@ -7,7 +7,7 @@ import { fn, sign, type Cond, type HL, type LocRule } from "../dsl.ts";
 type Hyp = LocRule["hyp"];
 export interface CranialRow {
   id: string; n: number; part: string; prior: number; when: Cond; text: [string, string]; label: [string, string]; syndrome: [string, string, string];
-  explains: string[]; contradicts?: Hyp["contradicts"]; nuclei?: HL[]; alsoLesion?: string[]; focus?: string; view: string;
+  explains: string[]; never?: string[]; contradicts?: Hyp["contradicts"]; nuclei?: HL[]; alsoLesion?: string[]; focus?: string; view: string;
   clearSign?: boolean; suggest?: Hyp["suggest"]; variants?: LocRule["variants"]; review: string;
 }
 export const cranialRule = (r: CranialRow): LocRule => {
@@ -17,7 +17,7 @@ export const cranialRule = (r: CranialRow): LocRule => {
     hyp: { level: "cranial_nerve", lesionSide: "ipsi", prior: r.prior, ...(r.clearSign ? { clearSign: true } : {}), lesion_pattern: "focal",
       structure: { atlas_id: A, es: r.label[0], en: r.label[1] },
       syndrome: { code: r.syndrome[0], es: r.syndrome[1], en: r.syndrome[2] }, territory: null,
-      explains: r.explains, contradicts: r.contradicts ?? [],
+      explains: r.explains, ...(r.never ? { never: r.never } : {}), contradicts: r.contradicts ?? [],
       highlight: [{ atlas_id: A, role: "lesion" }, ...(r.alsoLesion ?? []).map((atlas_id) => ({ atlas_id, role: "lesion" as const })), ...(r.nuclei ?? [])],
       camera: { focus: r.focus ?? A, view: r.view }, layers: ["brainstem"],
       ...(r.suggest ? { suggest: r.suggest } : {}) },
@@ -36,6 +36,7 @@ export const CN_TABLE: CranialRow[] = [
     text: ["Paresia del III par {S_lado} aislada: nervio oculomotor {s} (en su trayecto o en el seno cavernoso). Con pupila afectada, la compresión (aneurisma de comunicante posterior) obliga a neuroimagen vascular urgente. Una pupila normal solo tranquiliza si la parálisis de párpado y músculos es completa.",
       "Isolated {S} CN III palsy: {s} oculomotor nerve (cisternal or cavernous segment). With a dilated pupil, compression (posterior communicating aneurysm) requires urgent vascular imaging. A normal pupil is only reassuring when the lid and muscle palsy is complete."],
     label: ["Nervio oculomotor (III) {s}", "{s} oculomotor nerve (III)"], syndrome: ["SYN.CN3_PALSY", "Paresia del III par", "Third nerve palsy"],
+    never: ["/cranial_nerves/pupils/*/{O}"],
     explains: ["/cranial_nerves/eom/cn3_palsy/{S}", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/**", "/cranial_nerves/eom/diplopia"], contradicts: NOT_FATIGABLE,
     nuclei: [{ atlas_id: "bs.midbrain.{s}.oculomotor_nucleus", role: "pathway", order: 1 }, { atlas_id: "bs.midbrain.{s}.edinger_westphal_nucleus", role: "pathway", order: 2 }],
     view: "anterior",
@@ -61,6 +62,7 @@ export const CN_TABLE: CranialRow[] = [
     text: ["Síndrome vestibular agudo con impulso cefálico patológico hacia el lado {S}, nistagmo horizontal unidireccional y sin desviación oblicua (HINTS periférico): nervio vestibular {s} (neuritis vestibular; laberintitis si hay hipoacusia).",
       "Acute vestibular syndrome with abnormal head impulse to the {S}, unidirectional horizontal nystagmus and no skew (peripheral HINTS): {s} vestibular nerve (vestibular neuritis; labyrinthitis if hearing is reduced)."],
     label: ["Nervio vestibular (VIII) {s}", "{s} vestibular nerve (VIII)"], syndrome: ["SYN.VESTIBULAR_NEURITIS", "Neuritis vestibular (síndrome vestibular agudo periférico)", "Vestibular neuritis (peripheral acute vestibular syndrome)"],
+    never: ["/cranial_nerves/VIII/*/{O}"],
     explains: ["/cranial_nerves/VIII/**", "/cranial_nerves/eom/nystagmus", "/gait/lateropulsion", "/gait/pattern", "/gait/romberg", "/gait/tandem", "/coordination/truncal_ataxia"],
     // HINTS: any central sign (skew, central-type nystagmus) argues strongly against a peripheral cause (hard, not just unexplained).
     contradicts: [{ when: { val: "/cranial_nerves/eom/skew_deviation", in: ["present"] }, kind: "hard" }, { when: sign("SIGN.APPENDICULAR_ATAXIA", "any"), kind: "hard" },

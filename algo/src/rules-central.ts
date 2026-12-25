@@ -20,7 +20,7 @@ const PALSY = (n: 3 | 4 | 6): Cond => ({ val: `/cranial_nerves/eom/cn${n}_palsy/
 const DC_OTHER: Cond = abn(...["vibration", "proprioception"].flatMap((m) => [`/sensory/regions/${m}/*/{O}`, `/sensory/areas/${m}/*/{O}`]));
 const ORBIT = ["/cranial_nerves/eom/cn3_palsy/{S}", "/cranial_nerves/eom/cn4_palsy/{S}", "/cranial_nerves/eom/cn6_palsy/{S}", "/cranial_nerves/eom/diplopia", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/**", "/cranial_nerves/V/sensation/*/V1/{S}", "/cranial_nerves/V/corneal_reflex/{S}"];
 /** Optic nerve of the SAME side: a relative afferent defect or a monocular field loss of the other eye does not count. */
-const II: Cond = fn("abn", { items: [{ g: "/cranial_nerves/II/acuity/{S}" }, { g: "/cranial_nerves/II/fundus/{S}" }, { g: "/cranial_nerves/II/rapd", v: ["{S}"] }, { g: "/cranial_nerves/II/visual_fields", obj: { eye: "{S}" } }, { g: "/signs/cn/red_desaturation/{S}" }] });
+const II: Cond = fn("abn", { items: [{ g: "/cranial_nerves/II/acuity/{S}" }, { g: "/cranial_nerves/II/fundus/{S}" }, { g: "/cranial_nerves/II/rapd", v: ["{S}"] }, { g: "/cranial_nerves/II/visual_fields", obj: { eye: "{S}", pattern: "monocular_loss" } }, { g: "/cranial_nerves/II/visual_fields", obj: { eye: "{S}", pattern: "central_scotoma" } }, { g: "/cranial_nerves/II/visual_fields", obj: { eye: "{S}", pattern: "altitudinal_superior" } }, { g: "/cranial_nerves/II/visual_fields", obj: { eye: "{S}", pattern: "altitudinal_inferior" } }, { g: "/cranial_nerves/II/visual_fields", obj: { eye: "{S}", pattern: "constricted" } }, { g: "/signs/cn/red_desaturation/{S}" }] });
 const II_EXPL = ["/cranial_nerves/II/acuity/{S}", "/cranial_nerves/II/acuity_measured/{S}", "/cranial_nerves/II/rapd#{S}", "/cranial_nerves/II/fundus/{S}", "/cranial_nerves/II/visual_fields#{S}", "/signs/cn/red_desaturation/{S}"];
 const V2: Cond = abn("/cranial_nerves/V/sensation/*/V2/{S}");
 const V12: Cond = abn("/cranial_nerves/V/sensation/*/V1/{S}", "/cranial_nerves/V/sensation/*/V2/{S}", "/cranial_nerves/V/corneal_reflex/{S}");
@@ -56,6 +56,7 @@ export const CENTRAL_RULES: LocRule[] = [
     { level: "cortex", lesionSide: "contra", prior: 0.3, cap: 0.7, lesion_pattern: "focal",
       structure: { atlas_id: "ctx.{s}.paracentral", es: "Corteza paracentral {s_f} (zona de la pierna)", en: "{s} paracentral cortex (leg area)" },
       syndrome: null, territory: { atlas_id: "terr.aca.{s}.main", es: "ACA {s_f} — territorio vascular compatible con el patrón (no implica etiología)", en: "{s} ACA — vascular territory compatible with the pattern (does not imply etiology)" },
+      never: ["/reflexes/frontal_release/grasp/{O}"],
       explains: [...HEMI_SENSORY, "/reflexes/**/{S}", "/reflexes/frontal_release/**", "/gait/*"], contradicts: [], discriminators: [{ id: "DSC-FRONTAL_RELEASE", weight: 0.5 }],
       highlight: [{ atlas_id: "ctx.{s}.paracentral", role: "lesion" }, { atlas_id: "ctx.{s}.postcentral.leg", role: "lesion" }, { atlas_id: "terr.aca.{s}.main", role: "territory" }],
       camera: { focus: "ctx.{s}.paracentral", view: "medial_{s}" }, layers: ["cortex", "vessels"] }),
@@ -183,6 +184,7 @@ export const CENTRAL_RULES: LocRule[] = [
     { level: "cranial_nerve", lesionSide: "ipsi", prior: 1, cap: 0.9, lesion_pattern: "focal",
       structure: { atlas_id: "cn.10.{s}.nerve", es: "Agujero yugular {s} (pares IX, X y XI)", en: "{s} jugular foramen (CN IX, X and XI)" },
       syndrome: { code: "SYN.JUGULAR_FORAMEN", es: "Síndrome del agujero yugular", en: "Jugular foramen syndrome" }, territory: null,
+      never: ["/cranial_nerves/IX_X/*/{O}"],
       explains: ["/cranial_nerves/IX_X/**", "/cranial_nerves/XI/**/{S}", "/cranial_nerves/XII/*/{S}", "/cranial_nerves/XII/deviation", "/speech/*", "/motor/scapular_winging/{S}", "/motor/groups/shoulder_abduction/{S}"], contradicts: [{ when: sign("SIGN.CROSSED_SENSORY_FACE_BODY"), kind: "incompatible" }],
       highlight: [9, 10, 11].map((n) => ({ atlas_id: `cn.${n}.{s}.nerve`, role: "lesion" as const })), camera: { focus: "cn.10.{s}.nerve", view: "lateral_{s}" }, layers: ["brainstem"],
       suggest: [{ pointer: "/cranial_nerves/XII", es: "Lengua (desviación, atrofia) y Horner: indican extensión por la base del cráneo.", en: "Tongue (deviation, atrophy) and Horner: indicate skull-base extension." }] },
@@ -198,6 +200,7 @@ export const CENTRAL_RULES: LocRule[] = [
     { level: "cranial_nerve", lesionSide: "ipsi", prior: 1, cap: 0.9, lesion_pattern: "focal",
       structure: { atlas_id: "cn.6.{s}.nerve", es: "Seno cavernoso o fisura orbitaria superior (lado {s})", en: "{s} cavernous sinus or superior orbital fissure" },
       syndrome: { code: "SYN.CAVERNOUS_SINUS", es: "Síndrome del seno cavernoso", en: "Cavernous sinus syndrome" }, territory: null,
+      never: ["/cranial_nerves/II/visual_fields=bitemporal_hemianopia|binasal_hemianopia|homonymous_hemianopia|homonymous_superior_quadrantanopia|homonymous_inferior_quadrantanopia", "/cranial_nerves/pupils/*/{O}"],
       explains: ORBIT, contradicts: [],
       highlight: [3, 4, 6].map((n) => ({ atlas_id: `cn.${n}.{s}.nerve`, role: "lesion" as const })), camera: { focus: "cn.6.{s}.nerve", view: "anterior" }, layers: ["brainstem"],
       suggest: [{ pointer: "/cranial_nerves/V/sensation", es: "Sensibilidad de la frente y la mejilla, y reflejo corneal: precisan la extensión.", en: "Forehead and cheek sensation, and corneal reflex: define the extent." }, { pointer: "/cranial_nerves/II/acuity", es: "Agudeza visual: si baja, pensar en el vértice de la órbita.", en: "Visual acuity: if reduced, think of the orbital apex." }] },

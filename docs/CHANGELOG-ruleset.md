@@ -2,6 +2,16 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.24.0 — 2026-12-25
+Quinta ronda de pruebas: una lesión ya no da por explicado lo que está en el otro lado. Motor 0.14.0. Cada fallo se reprodujo antes de cambiarlo.
+- **Lado de lo explicado** (campo nuevo `never`): cerebelo (CB-001), AICA (BS-021), Wallenberg (BS-031), mesencéfalo (BS-011), III par (CN-003), VIII par (CN-008), pares bajos (CN-012), seno cavernoso (CN-013), corteza no dominante y parietal (CTX-002, CTX-006), frontal medial (CTX-005, CTX-014) y hemimédula (SC-002) dejan sin explicar los hallazgos del lado contrario.
+- **Reflejo 4+**: va en contra de raíz, plexo, nervio, unión neuromuscular, músculo y cono, con tope 0,5. Un 3+ queda sin explicar, porque puede ser normal.
+- **Hallazgo incompatible**: una sola lesión con un hallazgo que no puede producir no pasa de 0,6 y sale como aproximada (polineuropatía con nivel sensitivo, miastenia con pérdida sensitiva).
+- **Corteza no dominante con afasia** (CTX-002, SUB-006): negligencia y afasia ya no dan «hemiparesia motora pura»; sale la corteza del lado de la negligencia, con la afasia sin explicar.
+- **Nervio óptico** (CN-013, VIS-001): una hemianopsia bitemporal u homónima no cuenta como pérdida de un ojo.
+- **III par con las dos pupilas dilatadas** (CN-003): se mantiene el III par, con tope 0,6.
+- **Textos**: Wallenberg, Brown-Séquard y miastenia no afirman hallazgos que no constan (campo nuevo `text` en las variantes).
+
 ## 0.23.0 — 2026-12-25
 Correcciones de la cuarta ronda de pruebas, cada una reproducida antes de cambiarla. Motor 0.13.1.
 - **Pie caído** (PN-014, nueva): con la hipoestesia registrada por zona y un solo músculo peroneo débil daba «no localizable» en los dos lados. Ahora propone nervio peroneo común o raíz L5, y pide la inversión y la abducción de la cadera.

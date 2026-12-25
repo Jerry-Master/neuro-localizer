@@ -27,7 +27,12 @@ export interface HypTemplate {
   clearSign?: boolean;
   structure: { atlas_id: string } & Text; syndrome: ({ code: string } & Text) | null;
   territory: ({ atlas_id: string } & Text) | null; lesion_pattern: string; prior: number;
-  explains: string[]; contradicts: { when: Cond; kind: "hard" | "incompatible" | "soft"; perFinding?: boolean }[];
+  explains: string[];
+  /** 0.24.0: findings this lesion never explains, whatever `explains` says: mostly those of the other side («…/{O}», or «…#{O}» when the side is in the value). */
+  never?: string[];
+  /** 0.24.0: replaces the rule's sentence (variants only), when the usual one would name findings that are not there. */
+  text?: Text;
+  contradicts: { when: Cond; kind: "hard" | "incompatible" | "soft"; perFinding?: boolean }[];
   highlight: HL[]; spans?: { tract: string; side: "s" | "o" | "l" | "r"; role: "lesion" | "pathway"; whole?: boolean }[];
   camera: { focus: string; view: string }; layers: string[];
   /** `always`: shown even if the pointer is already in the exam (advice to RE-examine); `with`: only when one of these rules is a non-leading hypothesis ≥ 0.25. */
