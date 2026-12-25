@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Región perisilviana frontotemporal izquierda"
+    "label": "Corteza izquierda: giro frontal inferior, giro precentral, giro frontal medio posterior y giro temporal superior posterior"
   },
   "derived_signs": [
     {
@@ -68,8 +68,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "ctx.l.hemisphere",
-        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)",
-        "short_label": "Región perisilviana frontotemporal izquierda"
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y giro temporal superior posterior (área de Wernicke)",
+        "short_label": "Corteza izquierda: giro frontal inferior, giro precentral, giro frontal medio posterior y giro temporal superior posterior"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -121,6 +121,59 @@
         "/reflexes/deep_tendon/achilles/R",
         "/reflexes/plantar/R",
         "/gait/pattern"
+      ],
+      "parts": [
+        {
+          "atlas_id": "ctx.l.parsopercularis",
+          "label": "giro frontal inferior (porciones opercular y triangular, área de Broca)",
+          "findings": [
+            "/mental_status/language/aphasia_type"
+          ]
+        },
+        {
+          "atlas_id": "ctx.l.precentral.face",
+          "label": "giro precentral (cara)",
+          "findings": [
+            "/cranial_nerves/VII/lower_face/R"
+          ]
+        },
+        {
+          "atlas_id": "ctx.l.precentral.hand",
+          "label": "giro precentral (mano y brazo)",
+          "findings": [
+            "/motor/groups/shoulder_abduction/R",
+            "/motor/groups/elbow_flexion/R",
+            "/motor/groups/elbow_extension/R",
+            "/motor/groups/wrist_extension/R",
+            "/motor/groups/finger_flexion/R",
+            "/motor/groups/finger_abduction/R"
+          ]
+        },
+        {
+          "atlas_id": "ctx.l.caudalmiddlefrontal",
+          "label": "giro frontal medio posterior (campo ocular frontal)",
+          "findings": [
+            "/cranial_nerves/eom/gaze_deviation"
+          ]
+        },
+        {
+          "atlas_id": "ctx.l.grp_wernicke",
+          "label": "giro temporal superior posterior (área de Wernicke)",
+          "findings": [
+            "/mental_status/language/aphasia_type"
+          ]
+        },
+        {
+          "atlas_id": "wm.l.corona_radiata",
+          "findings": [
+            "/motor/groups/hip_flexion/R",
+            "/motor/groups/knee_extension/R",
+            "/motor/groups/knee_flexion/R",
+            "/motor/groups/ankle_dorsiflexion/R",
+            "/motor/groups/ankle_plantarflexion/R"
+          ],
+          "label": "sustancia blanca subyacente (fibras de la pierna)"
+        }
       ],
       "unexplained": [],
       "contradicting": [],
@@ -456,12 +509,44 @@
     "case_id": "ex-mca-global-aphasia",
     "regions": [
       {
-        "atlas_id": "ctx.l.grp_broca",
+        "atlas_id": "ctx.l.parsopercularis",
         "role": "lesion",
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)"
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y giro temporal superior posterior (área de Wernicke)"
+      },
+      {
+        "atlas_id": "ctx.l.parstriangularis",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y giro temporal superior posterior (área de Wernicke)"
+      },
+      {
+        "atlas_id": "ctx.l.precentral.face",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y giro temporal superior posterior (área de Wernicke)"
+      },
+      {
+        "atlas_id": "ctx.l.precentral.hand",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y giro temporal superior posterior (área de Wernicke)"
+      },
+      {
+        "atlas_id": "ctx.l.caudalmiddlefrontal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y giro temporal superior posterior (área de Wernicke)"
       },
       {
         "atlas_id": "ctx.l.grp_wernicke",
@@ -469,23 +554,15 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)"
-      },
-      {
-        "atlas_id": "ctx.l.precentral",
-        "role": "lesion",
-        "lesion_type": "unspecified",
-        "confidence": 0.95,
-        "hypothesis": "h1",
-        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)"
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y giro temporal superior posterior (área de Wernicke)"
       },
       {
         "atlas_id": "ctx.l.insula",
-        "role": "lesion",
+        "role": "candidate",
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)"
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y giro temporal superior posterior (área de Wernicke)"
       },
       {
         "atlas_id": "terr.mca.l.territory",
@@ -530,11 +607,11 @@
       },
       {
         "atlas_id": "ctx.l.grp_fef",
-        "role": "lesion",
+        "role": "candidate",
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)"
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y giro temporal superior posterior (área de Wernicke)"
       },
       {
         "atlas_id": "wm.l.optic_radiation_parietal",
@@ -542,7 +619,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)"
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y giro temporal superior posterior (área de Wernicke)"
       },
       {
         "atlas_id": "sub.l.putamen",
@@ -628,7 +705,7 @@
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)",
+      "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y giro temporal superior posterior (área de Wernicke)",
       "probability": 0.99
     },
     "most_likely": null,
@@ -660,7 +737,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Región perisilviana frontotemporal izquierda (hemisferio dominante)",
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y giro temporal superior posterior (área de Wernicke)",
         "probability": 0.99
       }
     ]

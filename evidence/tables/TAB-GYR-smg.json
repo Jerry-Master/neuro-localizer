@@ -1,0 +1,20 @@
+{
+  "id": "TAB-GYR-smg",
+  "claim": "Afasia de conducción → giro supramarginal dominante.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "901",
+      "section": "KCC 19.6",
+      "stance": "supports",
+      "says": "La lesión que la causa interrumpe el fascículo arcuato u otras vías cerca del giro supramarginal."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 20, Tabla 20-6, «Parietal Lobe»",
+      "stance": "supports",
+      "says": "La afasia de conducción se asigna a la cara lateral parietal del hemisferio dominante."
+    }
+  ],
+  "verdict": "supported"
+}

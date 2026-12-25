@@ -1,0 +1,21 @@
+{
+  "id": "TAB-GYR-m1_arm",
+  "claim": "Debilidad de mano o brazo → parte media del giro precentral contralateral.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "222",
+      "section": "cap. 6, corteza motora primaria",
+      "stance": "supports",
+      "says": "La corteza motora primaria está en el giro precentral y su lesión da déficit motor contralateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 20, «Pyramidal» weakness, párr. 2",
+      "stance": "supports",
+      "says": "Las lesiones rolándicas más altas que las de la cara debilitan brazo, mano y dedos."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "La debilidad de hombro y cadera sin afectar la mano también se ha atribuido a la corteza premotora (Brazis, cap. 20); el motor no la separa."
+}

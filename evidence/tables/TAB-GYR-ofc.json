@@ -1,0 +1,21 @@
+{
+  "id": "TAB-GYR-ofc",
+  "claim": "Alteración del juicio o de la inhibición → corteza orbitofrontal.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "917",
+      "section": "KCC 19.11",
+      "stance": "supports",
+      "says": "Las lesiones orbitofrontales ventromediales tienden a dar impulsividad, desinhibición y mal juicio."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 20, Tabla 20-6, «Frontal Lobe»",
+      "stance": "supports",
+      "says": "El polo frontal y el área orbitofrontal se asocian a pérdida de los matices sociales."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Hay muchas excepciones a la separación entre dorsolateral y orbitofrontal (Blumenfeld 3e, p. 917)."
+}

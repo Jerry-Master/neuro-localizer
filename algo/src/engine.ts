@@ -1,5 +1,6 @@
 // NeuroLoc engine: normalize → derive signs → localize → discriminators → rank → output.
 // Deterministic: rule order, side order (L, R) and stable sorting fix every tie.
+import { gyriOf, type GyrusPart } from "./gyri.ts";
 import { normalize, opp, SIDES, get, mrc, type Side, type Fact } from "./normalize.ts";
 import { signNotices, signWeight } from "./signs-data.ts";
 import { PREDICATES, dominantHemisphere, type Ctx, type Sign, type Params } from "./predicates.ts";
@@ -26,8 +27,8 @@ const TIE_EPS = 0.10;
 /** A single lesion that wins only because the multifocal gate vetoed a better-scoring pair is CONTESTED (PR #27 review I-03): never above this confidence. */
 const CONTESTED_CAP = 0.6;
 export const SCHEMA_VERSION = "0.5.0";
-export const ENGINE_VERSION = "0.14.0";
-export const RULESET_VERSION = "0.24.0";
+export const ENGINE_VERSION = "0.15.0";
+export const RULESET_VERSION = "0.25.0";
 /** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
  *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
 const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string } } }[]): number[] => {
@@ -156,6 +157,7 @@ interface DiscHit { id: string; weight: number; label: string; findings: string[
 interface Hyp {
   rule: LocRule; order: number; S?: Side; root?: string; tpl: HypTemplate; lesion: SideCode; span?: { from: string; to: string; sens?: string };
   explains: string[]; /** subset of explains matched by a non-broad glob (PR #27 gate) */ explainsSpecific: string[]; unexplained: string[]; contradicting: string[]; signIds: string[]; cites: string[]; discs: DiscHit[];
+  /** cortical findings by gyrus */ parts: GyrusPart[];
   /** only findings of the other side are left unexplained */ otherSide: boolean;
   breakdown: { explained: number; unexplained: number; hard: number; incompatible: number; soft: number; discriminators: number };
   fit: number; prior: number; params: Params; ctx: Ctx;
@@ -312,6 +314,21 @@ export const localize = (examIn: any, options: Options = {}): any => {
       const specGlobs = globs.filter((g) => !BROAD_GLOB.test(g));
       const explainsSpecific = norm.abnormal.filter((f: Fact) => explains.includes(f.pointer) && explainedBy(specGlobs, f)).map((f) => f.pointer);
       const unexplained = norm.abnormal.filter((f) => !contraSet.has(f.pointer) && !explains.includes(f.pointer)).map((f) => f.pointer);
+      let parts: GyrusPart[] = [];
+      if (tpl.gyri && (lesion === "L" || lesion === "R")) {
+        const g = gyriOf(norm.abnormal.filter((f: Fact) => explains.includes(f.pointer)), S ?? opp(lesion), lesion, locale, !!tpl.gyri.medial);
+        parts = g.parts;
+        if (parts.length) {
+          const base = tpl.gyri, known = new Set(g.atlas);
+          const has = (x: string) => g.atlas.some((a) => a.includes(x));
+          if (has(".precentral.")) known.add(`ctx.${lesion.toLowerCase()}.precentral`);
+          if (has(".parsopercularis")) known.add(`ctx.${lesion.toLowerCase()}.grp_broca`);
+          const area = (id: string) => subSide(id, S).replace("{s}", lesion.toLowerCase());
+          // 3D: the gyri with a finding are the lesion; the rest of the rule's cortex stays as a candidate
+          const rest = tpl.highlight.filter((h) => !known.has(area(h.atlas_id))).map((h) => (h.role === "lesion" && h.atlas_id.startsWith("ctx.") ? { ...h, role: "candidate" as const } : h));
+          tpl = { ...tpl, structure: { ...tpl.structure, es: `${base.es}: ${g.name.es}`, en: `${base.en}: ${g.name.en}` }, highlight: [...g.atlas.map((atlas_id) => ({ atlas_id, role: "lesion" as const })), ...rest] };
+        }
+      }
       // a sign that localizes on its own stays valid with something of the other side left over, but is not sure any more
       const otherSide = !!tpl.clearSign && unexplained.length > 0 && norm.abnormal.filter((f) => unexplained.includes(f.pointer)).every((f) => neverBy(never, f));
       if (otherSide) tpl = { ...tpl, cap: Math.min(tpl.cap ?? 1, INCOMPATIBLE_CAP), approximate: true };
@@ -319,7 +336,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
       bd.explained = r2(explains.reduce((a, x) => a + wt(x), 0)); bd.unexplained = r2(unexplained.reduce((a, x) => a + wt(x), 0));
       const w = RANK_RULE.weights;
       const fit = r2(bd.explained * w.explained - bd.unexplained * w.unexplained - bd.hard * w.hard - bd.incompatible * w.incompatible - bd.soft * w.soft + bd.discriminators);
-      return { rule, order, S, root: rule.root, otherSide, tpl, lesion, span, explains, explainsSpecific, unexplained, contradicting: uniq(contra), signIds: uniq(r.signIds),
+      return { rule, order, S, root: rule.root, otherSide, parts, tpl, lesion, span, explains, explainsSpecific, unexplained, contradicting: uniq(contra), signIds: uniq(r.signIds),
         cites: uniq(r.cites), discs, breakdown: bd, fit, prior: tpl.prior, params: { ...r.params }, ctx,
         incClauses, disc: discs.map((d) => ({ weight: d.weight, findings: d.findings })) };
     };
@@ -487,7 +504,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
       vascular_territory: h.tpl.territory ? { atlas_id: A(h.tpl.territory.atlas_id), label: L(h.tpl.territory[locale]) } : null,
       lesion_pattern: h.tpl.lesion_pattern, lesion_type: "unspecified",
       score: h.fit, prior: h.prior, score_breakdown: { ...h.breakdown }, discriminators: h.discs,
-      confidence: c, explains: h.explains, unexplained: mf && i < nLesions ? mf.unexplained : h.unexplained,
+      confidence: c, explains: h.explains, ...(h.parts.length ? { parts: h.parts } : {}), unexplained: mf && i < nLesions ? mf.unexplained : h.unexplained,
       contradicting: mf && i < nLesions ? h.contradicting.filter((p) => !mf!.explains.includes(p)) : h.contradicting,
       reasoning_step_ids: uniq([s1, ...h.signIds.map((d) => signStep.get(d)!), locSteps[i], ...(rankStep ? [rankStep] : [])]),
       rule_ids: [h.rule.id, RANK_RULE.id, ...(h.discs.length ? [RANK_RULE.discId] : [])],
@@ -652,6 +669,9 @@ export const localize = (examIn: any, options: Options = {}): any => {
   // 0.4.3/0.9.2: a TIE (see tieIdx above) must not pick one: label = «A o B» and headline.alternatives = the tied short labels.
   const tied: string[] = [];
   if ((view === "localized" || view === "approximate") && tieIdx.length > 1) for (const i of tieIdx) { const lb = hypotheses[i]?.structure?.short_label as string | undefined; if (lb && !tied.includes(lb)) tied.push(lb); }
+  // 0.25.0: «A, B y C o D» is ambiguous, so a tie names the region of a cortical lesion without its gyri (unless two regions are the same)
+  const tieRegions = tieIdx.map((i) => { const h: any = hypotheses[i]; return h?.parts ? h.structure.short_label.split(": ")[0] : h?.structure?.short_label; });
+  if (tied.length > 1 && tied.length === tieIdx.length && new Set(tieRegions).size === tied.length) tied.splice(0, tied.length, ...tieRegions);
   const lcFirst = (t: string) => (/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
   const tieLabel = tied.length > 1 ? tied.map((t, i) => (i ? lcFirst(t) : t)).reduce((a, b, i, arr) => (i === 0 ? b : `${a}${i === arr.length - 1 ? (locale === "es" ? " o " : " or ") : ", "}${b}`), "") : null;
   const headline: any = { view, label: view === "localized" || view === "approximate" ? tieLabel ?? hypotheses[0]?.structure.short_label ?? null

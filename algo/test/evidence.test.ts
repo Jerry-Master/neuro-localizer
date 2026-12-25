@@ -7,13 +7,14 @@ import { LOCALIZE, DERIVE } from "../src/rules.ts";
 import { DISCRIMINATORS } from "../src/discriminators.ts";
 import { LEVEL_CLAUSES } from "../src/why-not.ts";
 import { MUSCLES, DTR } from "../src/data/muscles.ts";
+import { GYRI } from "../src/gyri.ts";
 import { KINDS, loadEvidence, loadSources, ROOT, TIER1, type Kind } from "../scripts/evidence-lib.ts";
 
 const validate = new Ajv2020({ allErrors: true, strict: false }).compile(JSON.parse(readFileSync(`${ROOT}evidence/schema.json`, "utf8")));
 const SOURCES = loadSources();
 const WANT: Partial<Record<Kind, string[]>> = {
   rules: [...LOCALIZE, ...DERIVE].map((r) => r.id), discriminators: Object.keys(DISCRIMINATORS), levels: LEVEL_CLAUSES.map((c) => c.id),
-  tables: [...MUSCLES.map((m) => `TAB-MUS-${m.id}`), ...Object.keys(DTR).map((k) => `TAB-DTR-${k}`)],
+  tables: [...MUSCLES.map((m) => `TAB-MUS-${m.id}`), ...Object.keys(DTR).map((k) => `TAB-DTR-${k}`), ...GYRI.map((g) => `TAB-GYR-${g.id}`)],
 };
 for (const kind of KINDS) test(`evidence/${kind}: schema, file name, catalogue, tier-1 source`, () => {
   for (const { file, ...doc } of loadEvidence(kind)) {

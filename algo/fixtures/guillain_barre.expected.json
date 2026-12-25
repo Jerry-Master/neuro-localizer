@@ -207,8 +207,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "ctx.r.paracentral",
-        "label": "Corteza frontal medial derecha (lóbulo paracentral)",
-        "short_label": "Corteza frontal medial derecha"
+        "label": "Corteza frontal medial derecha: lóbulo paracentral (pierna)",
+        "short_label": "Corteza frontal medial derecha: lóbulo paracentral (pierna)"
       },
       "compatibility": "less",
       "specificity": "specific",
@@ -252,6 +252,29 @@
         "/sensory/positive/S1/L",
         "/sensory/positive/C7/L",
         "/gait/pattern"
+      ],
+      "parts": [
+        {
+          "atlas_id": "ctx.r.paracentral.m1_leg",
+          "label": "lóbulo paracentral (pierna)",
+          "findings": [
+            "/motor/groups/hip_flexion/L",
+            "/motor/groups/knee_extension/L",
+            "/motor/groups/knee_flexion/L",
+            "/motor/groups/ankle_dorsiflexion/L",
+            "/motor/groups/ankle_plantarflexion/L"
+          ]
+        },
+        {
+          "atlas_id": "wm.r.corona_radiata",
+          "findings": [
+            "/motor/groups/shoulder_abduction/L",
+            "/motor/groups/elbow_flexion/L",
+            "/motor/groups/wrist_extension/L",
+            "/motor/groups/finger_abduction/L"
+          ],
+          "label": "sustancia blanca subyacente (fibras de cara y brazo)"
+        }
       ],
       "unexplained": [
         "/motor/groups/shoulder_abduction/R",
@@ -647,12 +670,20 @@
         "label": "Raíces y nervios periféricos, de forma difusa"
       },
       {
+        "atlas_id": "ctx.r.paracentral.m1_leg",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Corteza frontal medial derecha: lóbulo paracentral (pierna)"
+      },
+      {
         "atlas_id": "ctx.r.paracentral",
         "role": "candidate",
         "lesion_type": "unspecified",
         "confidence": 0,
         "hypothesis": "h2",
-        "label": "Corteza frontal medial derecha (lóbulo paracentral)"
+        "label": "Corteza frontal medial derecha: lóbulo paracentral (pierna)"
       },
       {
         "atlas_id": "ctx.r.superiorfrontal",
@@ -660,7 +691,7 @@
         "lesion_type": "unspecified",
         "confidence": 0,
         "hypothesis": "h2",
-        "label": "Corteza frontal medial derecha (lóbulo paracentral)"
+        "label": "Corteza frontal medial derecha: lóbulo paracentral (pierna)"
       },
       {
         "atlas_id": "terr.aca.r.main",

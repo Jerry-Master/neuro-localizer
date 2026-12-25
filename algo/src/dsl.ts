@@ -30,6 +30,8 @@ export interface HypTemplate {
   explains: string[];
   /** 0.24.0: findings this lesion never explains, whatever `explains` says: mostly those of the other side («…/{O}», or «…#{O}» when the side is in the value). */
   never?: string[];
+  /** 0.25.0: cortical rule named after the gyri its findings point to (gyri.ts): «<this>: giro…». Without any such finding, `structure` stays. */
+  gyri?: Text & { /** the lesion is on the medial surface: its motor area is the leg's (paracentral lobule) */ medial?: boolean };
   /** 0.24.0: replaces the rule's sentence (variants only), when the usual one would name findings that are not there. */
   text?: Text;
   contradicts: { when: Cond; kind: "hard" | "incompatible" | "soft"; perFinding?: boolean }[];

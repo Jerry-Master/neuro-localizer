@@ -1,0 +1,20 @@
+{
+  "id": "TAB-GYR-m1_leg",
+  "claim": "Debilidad de la pierna → lóbulo paracentral contralateral.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "914",
+      "section": "KCC 19.11",
+      "stance": "supports",
+      "says": "La corteza motora primaria continúa en la cara medial, en la parte anterior del lóbulo paracentral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 20, «Pyramidal» weakness, párr. 2",
+      "stance": "supports",
+      "says": "La debilidad de pierna y pie se debe a la zona rolándica que mira a la cisura interhemisférica."
+    }
+  ],
+  "verdict": "supported"
+}

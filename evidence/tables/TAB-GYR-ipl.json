@@ -1,0 +1,21 @@
+{
+  "id": "TAB-GYR-ipl",
+  "claim": "Heminegligencia → lobulillo parietal inferior, sobre todo del hemisferio no dominante.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 20, Tabla 20-6, «Parietal Lobe»",
+      "stance": "supports",
+      "says": "La heminegligencia se asigna a la cara lateral parietal del hemisferio no dominante."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "907",
+      "section": "cap. 19, hemisferio no dominante",
+      "stance": "supports",
+      "says": "Las alteraciones del análisis espacial son más frecuentes con lesiones parietales derechas, aunque no exclusivas."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "También la causan lesiones frontales, talámicas y de ganglios basales."
+}

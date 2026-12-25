@@ -1,0 +1,14 @@
+{
+  "id": "TAB-GYR-wernicke",
+  "claim": "Afasia de Wernicke o global → parte posterior del giro temporal superior dominante.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "895",
+      "section": "cap. 19, áreas del lenguaje",
+      "stance": "supports",
+      "says": "El área de Wernicke, área 22, ocupa los dos tercios posteriores del giro temporal superior dominante."
+    }
+  ],
+  "verdict": "supported"
+}
