@@ -195,6 +195,8 @@ test('evolución en una ventana baja: la primera fila de la tabla se lee por enc
   const name = await page.locator('.nl-evo-row > *').first().evaluate((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getClientRects()[0].bottom })
   const bar = (await page.locator('.nl-evo-bar').boundingBox())!.y
   expect(name).toBeLessThanOrEqual(bar - 8)
-  await evo(page, 'days').or(page.getByRole('button', { name: /^Días$/i })).first().tap()      // the scale buttons are not covered by the timeline
+const months = page.getByRole('radio', { name: 'Meses' })      // the scale buttons are not covered by the timeline
+  await months.tap()
+  await expect(months).toHaveAttribute('aria-checked', 'true')
   await shot(page, 'evo-07-ventana-baja')
 })
