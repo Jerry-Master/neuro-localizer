@@ -157,7 +157,10 @@ export const SYNDROME_RULES: LocRule[] = [
     // 0.9.0 (NeuroQA Brown-Séquard shortcut): an ISOLATED crural monoparesis with UMN signs (no frontal release, mental status,
     // sphincter, cortical or any sensory finding) cannot separate paracentral cortex from an ipsilateral thoracic hemicord (LOC-SC-006)
     // → approximate, capped 0.55 (two-way differential; DISCRIMINATE asks for the sensation that decides).
-    [{ when: { all: [sign("SIGN.MONOPARESIS_LEG"), { not: abn("/sensory/**", "/reflexes/frontal_release/**", "/mental_status/**", "/cranial_nerves/**", "/speech/**", "/coordination/**") }] }, // 0.9.2: incontinence alone does not lift the cap (MedBot 0.9.1 §3)
+    [// 0.26.0: the anterior cerebral artery gives a transcortical motor aphasia; a perisylvian type is left for the middle cerebral territory. An anomic one does not localize, so it takes nothing away.
+      { when: { any: [{ val: "/mental_status/language/aphasia_type", in: ["broca", "wernicke", "global", "conduction", "transcortical_sensory", "mixed_transcortical"] }, abn("/mental_status/language/repetition", "/mental_status/language/comprehension")] },
+      set: { never: ["/reflexes/frontal_release/grasp/{O}", "/mental_status/language/**"], once: ["/mental_status/language/**"] } },
+      { when: { all: [sign("SIGN.MONOPARESIS_LEG"), { not: abn("/sensory/**", "/reflexes/frontal_release/**", "/mental_status/**", "/cranial_nerves/**", "/speech/**", "/coordination/**") }] }, // 0.9.2: incontinence alone does not lift the cap (MedBot 0.9.1 §3)
       set: { cap: 0.55, approximate: true } }]),
 
   // ------------------------------------------------------------ brainstem (S = side of the cranial nerve = lesion side)
@@ -283,7 +286,9 @@ export const SYNDROME_RULES: LocRule[] = [
       highlight: [{ atlas_id: "bs.pons.l.vestibular_nuclei", role: "lesion" }, { atlas_id: "bs.pons.r.vestibular_nuclei", role: "lesion" }, { atlas_id: "cb.m.vermis", role: "lesion" },
         { atlas_id: "bs.pons.l.medial_longitudinal_fasciculus", role: "pathway", order: 1 }, { atlas_id: "bs.pons.r.medial_longitudinal_fasciculus", role: "pathway", order: 1 }],
       camera: { focus: "bs.pons.m.gross", view: "posterior" }, layers: ["brainstem"],
-      suggest: [{ pointer: "/coordination", es: "Dismetría, ataxia de tronco y pares bajos: precisan cerebelo frente a bulbo lateral.", en: "Dysmetria, truncal ataxia and lower cranial nerves: cerebellum vs lateral medulla." }] }),
+      suggest: [{ pointer: "/coordination", es: "Dismetría, ataxia de tronco y pares bajos: precisan cerebelo frente a bulbo lateral.", en: "Dysmetria, truncal ataxia and lower cranial nerves: cerebellum vs lateral medulla." }] },
+    // 0.26.0: ataxia of the limbs on both sides is not given to one midline lesion
+    [{ when: { all: [abn("/coordination/*/L"), abn("/coordination/*/R")] }, set: { never: ["/coordination/*/L", "/coordination/*/R"] } }]),
 
   // ------------------------------------------------------------ spinal cord
   L("LOC-SC-004", "none", { all: [fn("bilatUmn", { limbs: "legs" }), { any: [fn("weakIn", { side: "L", limb: "arm", definite: false }), fn("weakIn", { side: "R", limb: "arm", definite: false }),

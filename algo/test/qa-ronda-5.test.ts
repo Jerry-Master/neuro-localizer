@@ -92,3 +92,18 @@ test("one-sided rules: every sided finding they explain with a side-blind patter
     for (const p of SIDED) if (r.hyp.explains.some((g: string) => !/\{/.test(g) && hit(g, `${p}/O`)) && !(r.hyp.never ?? []).some((g: string) => hit(g.replace("{O}", "O"), `${p}/O`))) bad.push(`${r.id} ${p}`);
   assert.deepEqual(bad, []);
 });
+
+// 0.26.0: any tendon reflex at 4+ limits every peripheral lesion; a 3+ does not count as much.
+import { readFileSync } from "node:fs";
+const withReflex = (fixture: string, reflex: string, side: string, v: string) => {
+  const e = JSON.parse(readFileSync(new URL(`../fixtures/${fixture}.input.json`, import.meta.url), "utf8"));
+  ((e.reflexes ??= {}).deep_tendon ??= {})[reflex] = { ...(e.reflexes.deep_tendon[reflex] ?? {}), [side]: v };
+  return (localize(e, { registry: REGISTRY }) as any).hypotheses[0];
+};
+test("4+ in any reflex: root and cauda equina at 0.5 at most", () => {
+  for (const [f, r, s] of [["foot_drop_l5_dermatome", "patellar", "L"], ["s1_radiculopathy_left", "patellar", "L"], ["s1_radiculopathy_left", "achilles", "R"], ["cauda_equina", "patellar", "L"]] as const)
+    assert.ok(withReflex(f, r, s, "4+").confidence <= 0.5, `${f} ${r}/${s}`);
+});
+test("a 3+ limits less than a 4+", () => {
+  assert.ok(withReflex("s1_radiculopathy_left", "achilles", "L", "3+").confidence > withReflex("s1_radiculopathy_left", "achilles", "L", "4+").confidence);
+});

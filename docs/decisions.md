@@ -133,6 +133,14 @@ Orden: por comienzo del intervalo y, si coincide, la menos precisa primero (`202
 - (3) Hemiparesia con pérdida de posición en el lado contrario: ninguna lesión única del motor la explica; el hallazgo se muestra como no explicado.
 - (4) No reproducido en esta ronda (el pie caído sí se reprodujo después, ver D-0.23.0): el Lasègue con Lhermitte mantiene L5 en 0,95 con el Lhermitte sin explicar.
 
+## D-0.26.0 — Ruleset 0.26.0: revisión externa (2026-12-25, ⚑ pendiente de Jose y de validación clínica)
+- (1) La abulia con una lesión de la ACM no nombra giro: puede venir de la convexidad dorsolateral (Blumenfeld 3e, p. 917), no solo del cíngulo.
+- (2) La grafestesia con una lesión de la ACA tampoco: el formulario no dice si se exploró la mano o la pierna.
+- (3) Con hemiparesia, la negligencia sigue apuntando al lobulillo parietal inferior. Aislada, no: también puede ser frontal o subcortical.
+- (4) Criterio propio: tope 0,6 de Broca con defecto campimétrico y tope 0,6 con un 3+ en el reflejo de la propia raíz (antes 0,5, igual que un 4+).
+- (6) Criterio propio: tope 0,6 de la afasia perisilviana con paresia de predominio crural. Se plantea una lesión extensa o dos, sin elegir una arteria.
+- (5) Un 4+ en cualquier reflejo limita toda lesión periférica, aunque sea de otro nivel o del otro lado: indica otra lesión, y una sola no lo explica todo.
+
 ## D-0.25.0 — Ruleset 0.25.0: corteza por giros (2026-12-25, ⚑ pendiente de Jose y de validación clínica)
 - (1) El nombre dice a qué giro apunta cada hallazgo, no la extensión de la lesión. Por eso solo aparecen giros con un hallazgo registrado.
 - (2) No separan giros y no nombran ninguno: reflejos, tono, Babinski, defecto campimétrico, afasia anómica y afasia sin clasificar.
