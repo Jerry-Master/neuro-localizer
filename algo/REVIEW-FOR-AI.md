@@ -600,6 +600,12 @@ AND (sign SIGN.HEMIPARESIS_ARM_GT_LEG
      exam[/mental_status/language/aphasia_type] ∈ {wernicke, conduction, transcortical_sensory, anomic}
   AND (weakIn(side=S; limb=arm; maxBase=3) OR abn(items=[{"g":"/cranial_nerves/eom/horizontal_gaze_palsy"}, {"g":"/cranial_nerves/eom/gaze_deviation"}]))
   ``` → overrides territory
+- Variant: when `exam[/mental_status/language/aphasia_type] ∈ {anomic}` → overrides territory
+- Variant: when
+  ```
+     exam[/mental_status/language/aphasia_type] ∈ {broca, wernicke, global, conduction, transcortical_sensory, mixed_transcortical}
+  AND (sign SIGN.HEMIPARESIS_LEG_GT_ARM OR sign SIGN.MONOPARESIS_LEG)
+  ``` → overrides cap, approximate, gyri, structure, territory, explains, never, highlight, camera (structure `ctx.{s}.hemisphere` “Corteza perisilviana y frontal medial {s_f}: lesión extensa o dos lesiones”)
 - Evidence (`evidence/rules/LOC-CTX-001.json`): **SUPPORTED** — Afasia con debilidad contralateral facio-braquial (división superior de la ACM) o hemiplejia proporcionada, también en fase flácida (tronco de la ACM) → corteza frontal perisilviana dominante.
   - Blumenfeld H. Neuroanatomy through Clinical Cases, 3.ª ed. Sinauer Associates / Oxford University Press, 2021, p. 398 , Tabla 10.1 (textbook, supports): El infarto de la división superior de la ACM izquierda da debilidad de cara y brazo derechos y afasia no fluente.
   - Blumenfeld H. Neuroanatomy through Clinical Cases, 3.ª ed. Sinauer Associates / Oxford University Press, 2021, p. 398 , Tabla 10.1 (tronco de la ACM izquierda) (textbook, supports): El infarto del tronco de la ACM izquierda da hemiplejia, hemianestesia y hemianopsia derechas con afasia global.
@@ -1346,9 +1352,9 @@ OR (exam[/cranial_nerves/II/rapd] ∈ {{S}} AND exam[/cranial_nerves/II/acuity/{
 - Discriminators (weight added to fit; + supports, − against): FRONTAL_RELEASE +1
 - Variant: when
   ```
-     exam[/mental_status/language/aphasia_type] ∈ {broca, wernicke, global, conduction, transcortical_sensory, mixed_transcortical, anomic}
+     exam[/mental_status/language/aphasia_type] ∈ {broca, wernicke, global, conduction, transcortical_sensory, mixed_transcortical}
   OR abn(items=[{"g":"/mental_status/language/repetition"}, {"g":"/mental_status/language/comprehension"}])
-  ``` → overrides never
+  ``` → overrides never, once
 - Variant: when
   ```
      sign SIGN.MONOPARESIS_LEG

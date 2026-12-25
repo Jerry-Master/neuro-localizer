@@ -138,6 +138,7 @@ Orden: por comienzo del intervalo y, si coincide, la menos precisa primero (`202
 - (2) La grafestesia con una lesión de la ACA tampoco: el formulario no dice si se exploró la mano o la pierna.
 - (3) Con hemiparesia, la negligencia sigue apuntando al lobulillo parietal inferior. Aislada, no: también puede ser frontal o subcortical.
 - (4) Criterio propio: tope 0,6 de Broca con defecto campimétrico y tope 0,6 con un 3+ en el reflejo de la propia raíz (antes 0,5, igual que un 4+).
+- (6) Criterio propio: tope 0,6 de la afasia perisilviana con paresia de predominio crural. Se plantea una lesión extensa o dos, sin elegir una arteria.
 - (5) Un 4+ en cualquier reflejo limita toda lesión periférica, aunque sea de otro nivel o del otro lado: indica otra lesión, y una sola no lo explica todo.
 
 ## D-0.25.0 — Ruleset 0.25.0: corteza por giros (2026-12-25, ⚑ pendiente de Jose y de validación clínica)

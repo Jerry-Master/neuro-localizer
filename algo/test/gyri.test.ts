@@ -1,6 +1,7 @@
 // 0.25.0: a cortical result is named after the gyri its findings point to, and says which finding goes to which gyrus.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { localize } from "../src/index.ts";
 import { GYRI } from "../src/gyri.ts";
 import { REGISTRY } from "./helpers.ts";
@@ -55,6 +56,7 @@ test("no gyrus contradicts the territory of its hypothesis", () => {
   let seen = 0;
   for (const c of cases) for (const h of run(c).hypotheses) for (const id of ids(h)) {
     const t = h.vascular_territory?.atlas_id ?? h.vascular_territory?.code ?? h.vascular_territory?.label; seen++;
+    if (/ACM y ACA/.test(h.vascular_territory?.label)) continue; // extensive lesion: the two surfaces
     if (/aca|ACA/.test(t)) assert.ok(!LATERAL.test(id), `${id} in ${t}`); else assert.ok(!MEDIAL.test(id), `${id} in ${t}`);
   }
   assert.ok(seen > 6);
@@ -72,4 +74,28 @@ test("Broca with a field defect is never a sure inferior frontal lesion", () => 
 });
 test("an unknown aphasia type is not repeated in the text", () => {
   assert.doesNotMatch(JSON.stringify(run({ [APH]: "other" })), /Afasia other/);
+});
+
+const aca = (type: string, fields: object = {}) => {
+  const e = JSON.parse(readFileSync(new URL("../fixtures/aca_left_crural.input.json", import.meta.url), "utf8"));
+  (e.mental_status ??= {}).language = { ...fields, aphasia_type: type };
+  return localize(e, { registry: REGISTRY }) as any;
+};
+test("anterior cerebral syndrome with an anomic aphasia: still the medial frontal cortex", () => {
+  const o = aca("anomic");
+  assert.equal(o.hypotheses[0].rule_ids[0], "LOC-CTX-005"); assert.ok(o.hypotheses[0].confidence >= 0.8);
+});
+test("anterior cerebral syndrome with a perisylvian aphasia: extensive or two lesions, never a division of the middle cerebral", () => {
+  for (const t of ["broca", "wernicke", "global", "conduction"]) {
+    const [h, ...rest] = aca(t).hypotheses;
+    assert.match(h.structure.label, /extensa o dos lesiones/, t); assert.match(h.vascular_territory.label, /ACM y ACA/, t);
+    assert.ok(h.confidence <= 0.6, t); assert.ok(!h.unexplained.includes("/sphincters/bladder"), t);
+    assert.ok(rest.slice(0, 2).some((x: any) => x.rule_ids[0] === "LOC-CTX-005"), `${t}: the ACA stays in the differential`);
+  }
+});
+test("the same with every language field filled in: the ACA stays in the differential", () => {
+  assert.equal(aca("anomic", { fluency: "fluent", naming: "impaired" }).hypotheses[0].rule_ids[0], "LOC-CTX-005");
+  const o = aca("broca", { fluency: "nonfluent", repetition: "impaired", naming: "impaired" });
+  assert.match(o.hypotheses[0].structure.label, /extensa o dos lesiones/); assert.ok(o.hypotheses[0].confidence <= 0.6);
+  assert.ok(o.hypotheses.slice(0, 3).some((x: any) => x.rule_ids[0] === "LOC-CTX-005"));
 });

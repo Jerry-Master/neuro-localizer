@@ -5,7 +5,8 @@ Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 =
 ## 0.26.0 — 2026-12-25
 Revisión externa de 0.24.0 y 0.25.0. Motor 0.16.0. Cada punto se reprodujo antes de cambiarlo.
 - **Un giro nunca contradice el territorio** (`algo/src/gyri.ts`): cada giro es de la cara medial (ACA) o de la lateral (ACM), y una regla solo nombra los de su territorio. El hallazgo que apunta a la otra cara sigue explicado, sin giro.
-- **Afasia en la ACA** (CTX-005): solo explica la afasia transcortical motora. El resto queda para la ACM.
+- **Afasia en la ACA** (CTX-005): explica la transcortical motora y la anómica, que no localiza. Las perisilvianas (Broca, Wernicke, global, conducción) quedan para la ACM.
+- **Afasia perisilviana con paresia de predominio crural** (CTX-001): lesión extensa o dos lesiones (ACM y ACA), con tope 0,6 y la ACA en el diferencial.
 - **Afasia transcortical motora aislada** (CTX-003): por delante o por encima del área de Broca, o área motora suplementaria; territorio ACA o frontera ACA–ACM.
 - **Broca con defecto campimétrico** (CTX-003): lesión extensa o dos lesiones, con tope 0,6.
 - **Afasia fluente con brazo débil o paresia de la mirada** (CTX-001): territorio de la ACM completa, no solo la división inferior.

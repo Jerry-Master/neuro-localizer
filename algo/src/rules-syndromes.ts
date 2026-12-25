@@ -157,9 +157,9 @@ export const SYNDROME_RULES: LocRule[] = [
     // 0.9.0 (NeuroQA Brown-Séquard shortcut): an ISOLATED crural monoparesis with UMN signs (no frontal release, mental status,
     // sphincter, cortical or any sensory finding) cannot separate paracentral cortex from an ipsilateral thoracic hemicord (LOC-SC-006)
     // → approximate, capped 0.55 (two-way differential; DISCRIMINATE asks for the sensation that decides).
-    [// 0.26.0: the anterior cerebral artery gives a transcortical motor aphasia; any other type is left for the middle cerebral territory.
-      { when: { any: [{ val: "/mental_status/language/aphasia_type", in: ["broca", "wernicke", "global", "conduction", "transcortical_sensory", "mixed_transcortical", "anomic"] }, abn("/mental_status/language/repetition", "/mental_status/language/comprehension")] },
-      set: { never: ["/reflexes/frontal_release/grasp/{O}", "/mental_status/language/**"] } },
+    [// 0.26.0: the anterior cerebral artery gives a transcortical motor aphasia; a perisylvian type is left for the middle cerebral territory. An anomic one does not localize, so it takes nothing away.
+      { when: { any: [{ val: "/mental_status/language/aphasia_type", in: ["broca", "wernicke", "global", "conduction", "transcortical_sensory", "mixed_transcortical"] }, abn("/mental_status/language/repetition", "/mental_status/language/comprehension")] },
+      set: { never: ["/reflexes/frontal_release/grasp/{O}", "/mental_status/language/**"], once: ["/mental_status/language/**"] } },
       { when: { all: [sign("SIGN.MONOPARESIS_LEG"), { not: abn("/sensory/**", "/reflexes/frontal_release/**", "/mental_status/**", "/cranial_nerves/**", "/speech/**", "/coordination/**") }] }, // 0.9.2: incontinence alone does not lift the cap (MedBot 0.9.1 §3)
       set: { cap: 0.55, approximate: true } }]),
 
