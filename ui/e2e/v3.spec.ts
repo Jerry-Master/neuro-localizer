@@ -45,6 +45,21 @@ test('cómo se ha llegado: grafo hallazgos → signos → localizaciones → res
   await expect(resultCard(page)).toBeVisible()
 })
 
+test('grafo de un caso cortical: cada hallazgo va a su giro y el giro a la localización', async ({ page }) => {
+  await openCase(page, 'left_mca')
+  await page.getByRole('button', { name: 'Grafo de síntomas' }).tap()
+  const g = page.locator('.nl-graph')
+  await expect(g.locator('.nl-graph-col')).toHaveCount(5)
+  await expect(g.locator('[data-col="gyri"] .nl-gnode').first()).toBeVisible()
+  await g.locator('.nl-gnode-gyrus', { hasText: /precentral \(cara\)/ }).tap()
+  await expect(g.locator('.nl-gnode-abn:not(.is-dim)')).toHaveCount(1)      // only the face lights up
+  await expect(g.locator('.nl-gnode-hyp-main:not(.is-dim)')).toHaveCount(1)
+  await g.locator('.nl-gnode-hyp-main').tap()
+  await expect(g.locator('.nl-graph-detail [data-gyrus]').first()).toBeVisible()
+  expect(await technicalLeaks(page)).toEqual([])
+  await shot(page, 'v3-02b-grafo-giros')
+})
+
 test('qué es seguro y siguiente exploración: escalera de certeza y sugerencias sin jerga', async ({ page }) => {
   await openApp(page)
   await markElbowFlexion(page, 3)

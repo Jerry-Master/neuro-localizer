@@ -37,9 +37,28 @@ describe('multifocal presentation', () => {
   })
   it('decision graph: four columns, result linked to both lesions, labels without technical text', () => {
     const g = buildGraph(out, mf, 'es')
-    expect(new Set(g.nodes.map((n) => n.col))).toEqual(new Set([0, 1, 2, 3]))
+    expect(new Set(g.nodes.map((n) => n.col))).toEqual(new Set(['findings', 'signs', 'hyps', 'result']))
     expect(g.edges.filter((e) => e.to === 'r')).toHaveLength(2)
     for (const n of g.nodes) { expect(clean(n.label), n.label).toBe(true); if (n.sub) expect(clean(n.sub), n.sub).toBe(true) }
+  })
+})
+
+describe('decision graph: gyri', () => {
+  const out = localize(mca as any, { registry: reg as any }) as any
+  const g = buildGraph(out, mca, 'es')
+  const gyri = g.nodes.filter((n) => n.col === 'gyri')
+  it('each cortical finding goes to its gyrus, and the gyrus to the main localization', () => {
+    expect(gyri.map((n) => n.label).join(' | ')).toMatch(/Giro frontal inferior.*Giro precentral \(cara\).*Giro precentral \(mano y brazo\)/)
+    const face = gyri.find((n) => /\(cara\)/.test(n.label))!
+    expect(g.edges.filter((e) => e.to === face.id).map((e) => e.from)).toEqual(['f:/cranial_nerves/VII/lower_face/R'])
+    expect(g.edges.filter((e) => e.from === face.id).map((e) => e.to)).toEqual([`h:${out.hypotheses[0].id}`])
+    for (const n of gyri) expect(clean(n.label), n.label).toBe(true)
+  })
+  it('a finding that goes through a gyrus has no direct link as well; the others keep it', () => {
+    const h = `h:${out.hypotheses[0].id}`, via = new Set(g.edges.filter((e) => e.to.startsWith('g:')).map((e) => e.from))
+    const direct = g.edges.filter((e) => e.to === h && e.kind === 'explains').map((e) => e.from)
+    expect(direct.filter((f) => via.has(f))).toEqual([])
+    expect(direct.length + via.size).toBe(out.hypotheses[0].explains.filter((p: string) => g.nodes.some((n) => n.id === `f:${p}`)).length)
   })
 })
 
