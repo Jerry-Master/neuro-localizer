@@ -27,7 +27,7 @@
 @keyframes n3d-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .n3d-spin { animation: none; border-color: var(--nl-accent); } }
 .n3d-notice { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(360px, 88%); display: grid; gap: var(--nl-space-3);
-  padding: var(--nl-space-4); border-radius: var(--nl-radius-lg); background: var(--nl-danger-bg); color: var(--nl-danger-fg);
+  padding: var(--nl-space-4); border-radius: var(--nl-radius-lg); background: var(--nl-surface); color: var(--nl-text);
   box-shadow: var(--nl-shadow-3); font-size: var(--nl-text-sm); z-index: var(--nl-z-overlay); }
 .n3d-notice p { margin: 0; }
 .n3d-notice button { min-height: var(--nl-hit); border-radius: var(--nl-radius-md); border: 0; background: var(--nl-primary); color: var(--nl-primary-contrast);

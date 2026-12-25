@@ -17,6 +17,9 @@ export const Bold = ({ text }: { text: string }) => <>{text.split('|').map((x, i
 const MODE = 'nl-evo-mode'
 const savedOnly = () => { try { return localStorage.getItem(MODE) !== 'all' } catch { return true } }
 
+/** Directions with a symbol in their label (triangle down, triangle up, square). */
+const TAGGED: string[] = ['worse', 'better', 'expected']
+
 export function EvolutionView({ series, rows, scale, picked, onScale, desktop, onSelect, onOnset, onEditDate, onAddChange, onDictate, onCell }: {
   series: SeriesState; rows: Row[]; scale: Scale; /** the doctor chose the scale for this date */ picked: boolean; onScale: (s: Scale) => void; desktop: boolean; onSelect: (id: string) => void; onOnset: () => void; onEditDate: (id: string) => void; onAddChange: () => void; onDictate: () => void; onCell: (ptr: string) => void
 }) {
@@ -110,7 +113,7 @@ function CellBody({ c, first, unchanged, l }: { c: Cell; first: boolean; unchang
   return (
     <>
       <span className={`nl-evo-v is-${c.empty ? 'empty' : c.dir ?? (first ? 'base' : 'same')}`}><b className={first && c.abnormal ? 'is-under' : ''}>{c.empty ? '—' : c.text}</b>
-        {c.dir ? <small><strong>{evo(c.dir, l)}</strong>{note(c, l) && ` · ${note(c, l)}`}</small> : c.empty ? <small>{evo('unexplored', l)}</small> : c.isDefault ? <small>{evo('default', l)}</small> : null}</span>
+        {c.dir ? <small><strong>{evo(c.dir, l)}</strong>{note(c, l) && (TAGGED.includes(c.dir) ? <> <span className="nl-evo-from">{note(c, l)}</span></> : ` · ${note(c, l)}`)}</small> : c.empty ? <small>{evo('unexplored', l)}</small> : c.isDefault ? <small>{evo('default', l)}</small> : null}</span>
       {unchanged && !c.empty && <i className="nl-evo-eq" role="img" aria-label={evo('same', l)} title={evo('same', l)}>=</i>}
     </>
   )

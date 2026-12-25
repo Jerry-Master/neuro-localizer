@@ -8,6 +8,7 @@ Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d
 - [ ] UI-B-15 · Respetado: cono medular — en `cauda_equina` el 3D pinta el cono como respetado y la lista sale vacía: `provenSpared()` no contempla `sc.conus` (`ui/src/result/affected.ts:76`). En el mismo archivo, `Math.min`/`Math.max` une niveles medulares no contiguos (:64) (revisión de #34–#40, ronda 2).
 - [ ] UI-B-16 · Texto perdido en silencio — el dictado descarta fragmentos antes de llegar a `unparsed` («Rinne negativo, derecho positivo» pierde el primer valor; «sin debilidad») y nadie avisa; con varias fechas, la comprobación final solo mira la activa (`ui/src/parse/hearing.ts`, `ask-where.ts`, `ui/src/components/FinalCheck.tsx`) (revisión de #34–#40, ronda 2).
 - [ ] UI-B-17 · Textos — «del octubre 2026» → «de octubre», «1 campos no se reconocen», botón «Editar la exploración» cuando se vuelve a Evolución, y `isDenial` solo en español (`ui/src/i18n/ux.ts:26`, `ui/src/App.tsx:198`, `ui/src/parse/ask-where.ts:14`) (revisión de #34–#40, ronda 2).
+- [ ] UI-B-19 · Leyenda de Evolución en modo oscuro — «Negro: esperable» describe un cuadrado que en oscuro es blanco (`ui/src/i18n/evo.ts`, `lg.expected`).
 - [ ] UI-B-18 · Detalles visuales — a 360 px cinco títulos de apartado sobresalen 1–6 px de su baldosa (`cota.css`); en escritorio alguna baldosa dice «Resto normal» sin «Sin confirmar» (`SectionGrid.tsx:42`); el chip de patrón sensitivo no marca que su panel está abierto (revisión de #34–#40, ronda 2).
 
 ## Feature
