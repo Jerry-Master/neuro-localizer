@@ -6,7 +6,7 @@ import type { Field, Locale, Section, Txt, Value } from '../catalog/types'
 import { isSign } from '../catalog/notes'
 import { signAbnormal } from '../../../algo/src/index.ts'
 import { ux, type UxKey } from '../i18n/ux'
-import { valueState, valueText } from './format'
+import { fieldName, valueState, valueText } from './format'
 import type { Entry, ExamState, Patch } from './types'
 import { emptyState } from './types'
 
@@ -125,7 +125,7 @@ const lowerFirst = (s: string) => (/^\p{Lu}\p{Ll}/u.test(s) ? s.charAt(0).toLowe
 export function findingPhrase(fl: Field, v: Value, side: 'L' | 'R' | 'both' | undefined, l: Locale): string {
   if (fl.control === 'mrc') return ux('mrc.phrase', l, { v: String(v), muscle: lowerFirst(fl.label[l]), side: side ? sideWord(fl.label.es, side, l) : '' }).trim()
   const suffix = side ? ux(`side.suffix.${side}` as UxKey, l) : ''
-  return ux('finding.phrase', l, { label: fl.label[l], value: lowerFirst(valueText(fl, v, l)), side: suffix })
+  return ux('finding.phrase', l, { label: fieldName(fl, l), value: lowerFirst(valueText(fl, v, l)), side: suffix })
 }
 
 /** Phrases of a section's abnormal findings; equal values on both sides collapse into one. */

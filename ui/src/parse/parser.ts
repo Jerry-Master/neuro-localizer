@@ -935,6 +935,20 @@ function recoverDropped(seg: Seg, o: Out, f0: number, p0: number) {
     o.pending.push(...own.pending.filter((q) => q.options.length > 0 && q.options.every((x) => x.patch.every(fresh))))
   }
 }
+/** «pie caído derecho 2/5», «hemiparesia derecha 3/5»: the phrase gives the muscles and asks for the grade, the number gives the grade
+ *  and asks for the muscles. In one sentence with exactly one of each, they answer each other. */
+function gradeSaid(o: Out, p0: number) {
+  const ps = o.pending.slice(p0)
+  const muscles = ps.filter((q) => q.options.some((x) => x.patch.length) && q.options.every((x) => x.patch.every((f) => f.ptr.startsWith('/motor/groups/')) && new Set(x.patch.map((f) => f.v)).size <= 1))   // «weak, ungraded» has an empty patch
+  const grades = ps.filter((q) => !q.options.length && /^Fuerza \d[+-]?: /.test(q.question.es))
+  // Two grades in the number's own words («3/5 y 2/5») are two muscles: the question stays.
+  if (muscles.length !== 1 || grades.length !== 1 || (grades[0].raw.match(/\d[+-]?\s*\/\s*5/g) ?? []).length !== 1) return
+  const v = /^Fuerza (\d[+-]?)/.exec(grades[0].question.es)![1]
+  const opt = muscles[0].options.find((x) => x.patch.length > 0 && x.patch.every((f) => f.v === v))
+  if (!opt) return
+  o.findings.push(...opt.patch.map((f) => ({ ...f, raw: muscles[0].raw })))
+  o.pending = o.pending.filter((q) => q !== muscles[0] && q !== grades[0])
+}
 const TAIL_FILLER = /^(?:y|e|o|de|del|en|el|la|los|las|a|al|con|derech[oa]s?|izquierd[oa]s?|bilateral(?:es|mente)?|lado|ambos|ambas|normal(?:es)?|presentes?|ausentes?|positiv[oa]s?|negativ[oa]s?)$/
 
 export function parseText(typed: string): ParseOutput {
@@ -974,6 +988,7 @@ export function parseText(typed: string): ParseOutput {
         if (tail) { unparsed.push(tail); if (!deniesClause(seg.low)) unresolved.push(tail) }
       }
     }
+    gradeSaid(o, p0)
     if (face.mode && !applyFace(o, f0, p0, face.mode, face.raw)) { unparsed.push(face.raw); unresolved.push(face.raw) }
   }
   for (const q of o.pending) if (!q.options.length && !TERM_NOTES.has(q) && !unresolved.includes(q.raw)) unresolved.push(q.raw)

@@ -85,7 +85,7 @@ export function NextExams({ exam, out, onExamine, bare, lead }: { exam: any; out
     return () => { alive = false }
   }, [exam, out])
   if (items && !items.length) return null
-  const outLabel = (o: any) => (o?.top ? `${hypothesisTitle(o.top, l)} — ${o.confident ?? structureName({ structure: { label: o.top.label } }, l)}` : ux('next.same', l))
+  const outLabel = (o: any) => (o?.top ? [...new Set([hypothesisTitle(o.top, l), o.confident ?? structureName({ structure: { label: o.top.label } }, l)].filter(Boolean))].join(' — ') : ux('next.same', l))
   const body = (
     <section className="nl-next" aria-labelledby="nl-next-title">
       {!bare && <h3 id="nl-next-title"><Microscope size={18} aria-hidden="true" />{ux('next.title', l)}</h3>}
@@ -129,14 +129,15 @@ export function ExploreThis({ exam, out, onExamine, lead }: { exam: any; out: an
       <h3 className="nl-lbl">{lead}</h3>
       <section className="nl-next">
         <ul>
-          {disc.map((x) => {
+          {disc.map((x, i) => {
             const hit = lookupLeaf(x.pointer)
             const section = hit?.ref.section.id ?? SECTIONS[0].id
             return (
               <li key={x.pointer}>
                 <button type="button" className="nl-next-item" data-next={section} onClick={() => onExamine?.(section, hit?.ref.field.ptr, hit?.side)}>
                   <span className="nl-next-what">{leafLabel(x.pointer, l)}<ChevronRight size={18} aria-hidden="true" /></span>
-                  {!x.ifNormal && !x.ifAbnormal && x.reason && <span className="nl-next-if">{x.reason}</span>}
+                  {/* the same sentence for the next test is said once */}
+                  {!x.ifNormal && !x.ifAbnormal && x.reason && x.reason !== disc[i - 1]?.reason && <span className="nl-next-if">{x.reason}</span>}
                   {x.ifNormal && <span className="nl-next-if"><b>{ux('next.ifNormal', l)}:</b> {x.ifNormal}</span>}
                   {x.ifAbnormal && <span className="nl-next-if"><b>{ux('next.ifAbnormal', l)}:</b> {x.ifAbnormal}</span>}
                 </button>

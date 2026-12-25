@@ -4,7 +4,7 @@ import type { Direction, Evolution } from '../../../algo/src/index.ts'
 import { FIELDS, lookupLeaf, LOWER_DEFAULT, MUSCLES, SECTIONS, UPPER_DEFAULT } from '../catalog/catalog'
 import type { Field, Locale, Txt, Value } from '../catalog/types'
 import { evo, type EvoKey } from '../i18n/evo'
-import { optionLabel, valueState } from './format'
+import { fieldName, optionLabel, valueState } from './format'
 import type { Dated } from './series'
 
 export interface Cell { text: string; abnormal: boolean; /** pre-filled by the form: the engine reads it as not examined */ isDefault: boolean; dir?: Direction; from?: string; empty: boolean }
@@ -120,7 +120,7 @@ function labelOf(kind: string, side: Side | undefined, both: boolean, sideReflex
   if (kind === '/motor/tone/upper_limb/{S}') return both ? evo('row.toneU', l) : put('row.toneu', w)
   if (kind === '/motor/tone/lower_limb/{S}') return both ? evo('row.toneL', l) : put('row.tonel', fem(w))
   const fl = lookupLeaf(ptr)!.ref.field
-  const base = kind.startsWith('/reflexes/deep_tendon/') ? (l === 'es' ? `${evo('row.reflex', l)} ${fl.label.es.toLowerCase()}` : `${fl.label.en} reflex`) : fl.label[l]
+  const base = kind.startsWith('/reflexes/deep_tendon/') ? (l === 'es' ? `${evo('row.reflex', l)} ${fl.label.es.toLowerCase()}` : `${fl.label.en} reflex`) : fieldName(fl, l)
   if (both) return `${base} ${evo('both', l)}`
   if (!side) return base
   if (kind.startsWith('/reflexes/plantar/')) return l === 'es' ? `${base} ${fem(w)}` : `${base}, ${w}`

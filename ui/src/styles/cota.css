@@ -213,7 +213,8 @@ html, body { font-family: var(--nl-font-sans); }
 .nl-audit-bar b { font-variant-numeric: tabular-nums; text-align: right; }
 .nl-pbar.is-neg i { background: var(--nl-accent); }
 .nl-audit-loo { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.nl-audit-loo li { display: grid; grid-template-columns: 1.6fr 1fr auto; gap: 10px; align-items: center; padding: 8px 12px; background: var(--nl-surface-2); }
+.nl-audit-loo li { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto; gap: 4px 10px; overflow-wrap: anywhere; align-items: center; padding: 8px 12px; background: var(--nl-surface-2); }
+@media (max-width: 520px) { .nl-audit-loo li { grid-template-columns: minmax(0, 1fr) auto; } .nl-audit-what { grid-column: 1 / -1; } }
 .nl-audit-changes { color: var(--nl-state-abnormal-fg); font-weight: 700; }
 
 /* ---- Resultado a pantalla propia: visor a la izquierda, resultado a la derecha ---- */
