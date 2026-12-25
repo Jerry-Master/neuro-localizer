@@ -71,6 +71,8 @@ function Breakdown({ h, l }: { h: any; l: Locale }) {
   )
 }
 
+/** Something the rule asks for is present in this exam (not just the absence of what it forbids). */
+const metSome = (n: any, want = true): boolean => (n.children ? n.children.some((c: any) => metSome(c, n.op === 'not' ? !want : want)) : want && n.ok)
 /** Localization rules that did not fire, closest first, with the conditions that failed (non-coarse, ≤ 3 failures). */
 export function nearMisses(exam: any, out: any, l: Locale, max = 6) {
   const fired = new Set((out.hypotheses ?? []).map((h: any) => h.rule_ids[0]))
@@ -80,12 +82,12 @@ export function nearMisses(exam: any, out: any, l: Locale, max = 6) {
   const relevant = (t: any) => {
     const rule = LOCALIZE.find((r: any) => r.id === t.rule_id); if (!rule) return false
     const S = t.side ?? 'L', O = S === 'L' ? 'R' : 'L'
-    // it must explain at least a third of what is abnormal: a tonic pupil is no near miss for a lost ankle jerk
+    // it must explain at least a third of what is abnormal
     const globs = rule.hyp.explains.filter((g: string) => !g.includes('{ROOT_MUSCLES}')).map((g: string) => re(g.replaceAll('{S}', S).replaceAll('{O}', O)))
     const n = abn.filter((p) => globs.some((g: RegExp) => g.test(p))).length
     return (n > 0 && n * 3 >= abn.length) || (rule.root && abn.some((p) => p.startsWith('/motor/groups/') && p.endsWith(`/${S}`)))
   }
-  const tr = runTrace(exam).filter((t: any) => !t.fired && !t.coarse && t.failed.length <= 3 && !fired.has(t.rule_id) && relevant(t))
+  const tr = runTrace(exam).filter((t: any) => !t.fired && !t.coarse && t.failed.length <= 3 && !fired.has(t.rule_id) && metSome(t.tree) && relevant(t))
   const seen = new Set<string>(); const out2: { title: string; side: string; failed: { text: string; kind: 'missing' | 'extra' }[] }[] = []
   for (const t of tr.sort((a: any, b: any) => a.failed.length - b.failed.length || (a.rule_id < b.rule_id ? -1 : 1))) {
     const rule = LOCALIZE.find((r: any) => r.id === t.rule_id); if (!rule) continue

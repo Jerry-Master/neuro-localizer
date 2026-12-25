@@ -1,4 +1,4 @@
-import { expect, inputBtn, localizeButton, markElbowFlexion, openApp, test } from './fixtures'
+import { expect, inputBtn, loadExample, localize, localizeButton, markElbowFlexion, openApp, reachability, test } from './fixtures'
 import type { Locator, Page } from '@playwright/test'
 
 type Box = { x: number; y: number; width: number; height: number }
@@ -73,4 +73,20 @@ test('el toast no tapa «Casos de ejemplo» ni la cabecera de la hoja', async ({
     return el?.closest('.nl-sheet-head, .nl-sheet-wrap')?.className ?? el?.className ?? ''
   }, { x: closeBox!.x + closeBox!.width / 2, y: closeBox!.y + closeBox!.height / 2 })
   expect(top, 'la X de la hoja queda encima del toast').toMatch(/nl-sheet/)
+})
+
+test('resultado: nada tapa los botones de «En duda» ni lo que abren', async ({ page }) => {
+  await openApp(page)
+  await loadExample(page, 'foot_drop_l5_dermatome')
+  await localize(page)
+  const btns = page.locator('button.nl-doubt')
+  await expect(btns.first()).toBeVisible()
+  for (let i = 0; i < await btns.count(); i++) {
+    await btns.nth(i).scrollIntoViewIfNeeded()
+    expect((await reachability(btns.nth(i))).topmost).toBe(true)
+  }
+  await btns.first().tap()
+  const last = page.locator('.nl-doubt-body > *').last()
+  await last.scrollIntoViewIfNeeded()
+  expect((await reachability(last)).coveredBy).toBeNull()
 })
