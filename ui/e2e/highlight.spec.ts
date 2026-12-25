@@ -30,7 +30,7 @@ const plain = async (page: Page) => { expect(await sideBars(page)).toEqual([]); 
 test('lo destacado no lleva barra lateral: formulario, revisión del dictado, evolución, resultado y grafo', async ({ page }) => {
   await openApp(page)
   await inputBtn(page, 'Dictar').tap()
-  await page.locator('.nl-sheet textarea').fill('Fuerza 3 de 5 en flexión de codo derecho. Babinski derecho. Lasègue positivo derecho.')
+  await page.locator('.nl-sheet textarea').fill('Fuerza 3 de 5 en flexión de codo derecho. Babinski derecho. Dolor cervical.')
   await page.getByRole('button', { name: 'Revisar lo dictado' }).tap()
   await page.getByRole('button', { name: 'Ver texto original' }).first().tap()
   await plain(page)
