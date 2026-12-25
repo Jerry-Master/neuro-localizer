@@ -22,7 +22,7 @@ import { VoiceCapture } from './components/Capture'
 import { Logo } from './components/Logo'
 import { FinalCheck } from './components/FinalCheck'
 import { NATURES, ResultCard } from './components/Result'
-import { viewerPayload } from './result/highlight'
+import { shownPayload } from './result/affected'
 import { present } from './result/present'
 import { ReviewBody, ReviewFooter, reviewCounts } from './components/Review'
 import { SearchBox, BuilderBody, SyndromeBody } from './components/Search'
@@ -158,7 +158,7 @@ export function App() {
   const lesionType = NATURES.find((n) => n.id === nature)?.viewer
   // The engine abstains («No puedo localizar con seguridad»): the viewer must not paint a candidate as if it were the result.
   const viewerOut = useMemo(() => (result && /^undetermined/.test(present(result).headline) ? { ...result, hypotheses: [], highlight: undefined } : result), [result])
-  const payload = useMemo(() => viewerPayload(result), [result])
+  const payload = useMemo(() => shownPayload(result, sentExam), [result, sentExam])
   const reviewSubtitle = trn('review.subtitle', toReview, l, { pending: state.pending.length })
 
   const startNew = () => { dispatch({ type: 'reset' }); setConfirmDefaults(false); setResult(null); setMobileResult(false); setResView(false); setEvoView(false); setOpen('') }

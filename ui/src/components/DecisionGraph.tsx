@@ -80,7 +80,10 @@ export function nearMisses(exam: any, out: any, l: Locale, max = 6) {
   const relevant = (t: any) => {
     const rule = LOCALIZE.find((r: any) => r.id === t.rule_id); if (!rule) return false
     const S = t.side ?? 'L', O = S === 'L' ? 'R' : 'L'
-    return rule.hyp.explains.some((g: string) => !g.includes('{ROOT_MUSCLES}') && abn.some((p) => re(g.replaceAll('{S}', S).replaceAll('{O}', O)).test(p))) || (rule.root && abn.some((p) => p.startsWith('/motor/groups/') && p.endsWith(`/${S}`)))
+    // it must explain at least a third of what is abnormal: a tonic pupil is no near miss for a lost ankle jerk
+    const globs = rule.hyp.explains.filter((g: string) => !g.includes('{ROOT_MUSCLES}')).map((g: string) => re(g.replaceAll('{S}', S).replaceAll('{O}', O)))
+    const n = abn.filter((p) => globs.some((g: RegExp) => g.test(p))).length
+    return (n > 0 && n * 3 >= abn.length) || (rule.root && abn.some((p) => p.startsWith('/motor/groups/') && p.endsWith(`/${S}`)))
   }
   const tr = runTrace(exam).filter((t: any) => !t.fired && !t.coarse && t.failed.length <= 3 && !fired.has(t.rule_id) && relevant(t))
   const seen = new Set<string>(); const out2: { title: string; side: string; failed: { text: string; kind: 'missing' | 'extra' }[] }[] = []

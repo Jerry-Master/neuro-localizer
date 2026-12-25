@@ -3,7 +3,7 @@
 import { Check, ChevronDown, GitBranch, Minus, X } from 'lucide-react'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useApp, useT, type FocusSide } from '../app/ctx'
-import { against, discriminators, headlineAlternatives, hypothesisTitle, reasoningSplit, renderStep, scaleOf, structureName, suggestions, territoryName } from '../result/present'
+import { discriminators, headlineAlternatives, hypothesisTitle, reasoningSplit, renderStep, scaleOf, structureName, suggestions, territoryName } from '../result/present'
 import { pointerLabel } from '../model/format'
 import { runEngine } from '../engine/run'
 import { DecisionGraph } from './DecisionGraph'
@@ -93,8 +93,11 @@ export function Doubts({ out, others, exam, onExamine, title }: { out: any; othe
   const o = others.find((x) => x.id === open)
   const unknown = typeof out?.unknown_mass === 'number' ? Math.round(out.unknown_mass * 100) : 0
   if (!others.length && unknown < 5) return null
-  const pro = o ? discriminators(o, l).pro : []
-  const con = o ? [...new Set([...discriminators(o, l).con, ...against(o, l).split(', ').filter(Boolean)])] : []
+  // The findings themselves count too: what it explains is in favour, what it leaves out is against. An empty column is not drawn.
+  const names = (ps?: string[]) => [...new Set((ps ?? []).map((p) => pointerLabel(p, l)).filter(Boolean))]
+  const some = (xs: string[]) => [...new Set(xs)].slice(0, 6)
+  const pro = o ? some([...discriminators(o, l).pro, ...names(o.explains)]) : []
+  const con = o ? some([...discriminators(o, l).con, ...names(o.contradicting), ...names(o.unexplained)]) : []
   return (
     <section className="nl-doubts" aria-label={l === 'es' ? 'En duda' : 'In doubt'}>
       <h3 className="nl-lbl">{title ?? (l === 'es' ? 'En duda' : 'In doubt')}</h3>
@@ -115,8 +118,8 @@ export function Doubts({ out, others, exam, onExamine, title }: { out: any; othe
           <div className="nl-pbar"><i style={{ width: `${pct(o)}%` }} /></div>
           <p className="nl-small">{structureName(o, l)}{territoryName(o, l) ? ` · ${territoryName(o, l)}` : ''}</p>
           <div className="nl-forcon">
-            <div><h4 className="nl-lbl">{l === 'es' ? 'A favor' : 'For'}</h4>{pro.length ? pro.map((x) => <p key={x}><Check size={16} aria-hidden="true" />{x}</p>) : <p>—</p>}</div>
-            <div><h4 className="nl-lbl nl-lbl-or">{l === 'es' ? 'En contra' : 'Against'}</h4>{con.length ? con.map((x) => <p key={x}><X size={16} aria-hidden="true" />{x}</p>) : <p>—</p>}</div>
+            {pro.length > 0 && <div><h4 className="nl-lbl">{l === 'es' ? 'A favor' : 'For'}</h4>{pro.map((x) => <p key={x}><Check size={16} aria-hidden="true" />{x}</p>)}</div>}
+            {con.length > 0 && <div><h4 className="nl-lbl nl-lbl-or">{l === 'es' ? 'En contra' : 'Against'}</h4>{con.map((x) => <p key={x}><X size={16} aria-hidden="true" />{x}</p>)}</div>}
           </div>
           <h4 className="nl-lbl">{l === 'es' ? 'Explorar para decidir' : 'Examine to decide'}</h4>
           <NextExams exam={exam} out={out} onExamine={onExamine} bare />
@@ -135,7 +138,7 @@ export function Questions({ h, others, out }: { h: any; others: any[]; out: any 
   const o = others[0]
   const sug = suggestions(out, l, Object.entries(state.entries).filter(([, e]) => e.src === 'default').map(([ptr]) => ptr))
   const answer = q === 'why' ? split.main.slice(0, 2).join(' ')
-    : q === 'whynot' && o ? ([...discriminators(o, l).con, ...against(o, l).split(', ').filter(Boolean)].slice(0, 3).join('; ') || (l === 'es' ? 'No hay hallazgos claramente en contra.' : 'Nothing clearly against.'))
+    : q === 'whynot' && o ? ([...discriminators(o, l).con, ...[...new Set((o.contradicting ?? []).map((p: string) => pointerLabel(p, l)).filter(Boolean))] as string[]].slice(0, 3).join('; ') || (l === 'es' ? 'No hay hallazgos claramente en contra.' : 'Nothing clearly against.'))
     : q === 'missing' ? (sug || (l === 'es' ? 'Nada relevante pendiente.' : 'Nothing relevant pending.')) : ''
   const chip = (id: typeof q, label: string) => <button type="button" className={`nl-chip${q === id ? ' is-on' : ''}`} aria-pressed={q === id} onClick={() => setQ(q === id ? '' : id)}>{label}</button>
   return (
@@ -229,10 +232,9 @@ function ChainAudit({ h, out, exam }: { h: any; out: any; exam: any }) {
       <ol className="nl-audit-steps">
         {steps.map(({ st, text }, i) => (
           <li key={st.id}><span className="nl-audit-n">{i + 1}</span><span>{text}</span>
-            <small className="nl-audit-meta">{(st.supporting_findings?.length ?? 0) > 0 && `${st.supporting_findings.length} ${l === 'es' ? 'hallazgos' : 'findings'}`}{st.rule_ids?.length ? ` · ${st.rule_ids.join(', ')}` : ''}</small></li>
+            <small className="nl-audit-meta">{(st.supporting_findings?.length ?? 0) > 0 && `${st.supporting_findings.length} ${l === 'es' ? 'hallazgos' : 'findings'}`}</small></li>
         ))}
       </ol>
-      <p className="nl-small nl-audit-rules">{l === 'es' ? 'Reglas aplicadas' : 'Rules applied'}: <b>{(h.rule_ids ?? []).join(' · ')}</b></p>
       <h3 className="nl-lbl">{l === 'es' ? 'Qué suma cada parte' : 'What each part adds'}</h3>
       <div className="nl-audit-bars">
         {rows.map(([k, lab, v]) => (

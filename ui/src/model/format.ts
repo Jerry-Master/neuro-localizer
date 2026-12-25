@@ -25,7 +25,9 @@ export function valueText(fl: Field, v: Value, l: Locale): string {
 export function leafLabel(ptr: string, l: Locale): string {
   const hit = lookupLeaf(ptr)
   if (!hit) return pointerLabel(ptr, l)
-  return hit.side ? `${hit.ref.field.label[l]} ${SIDE_SHORT[hit.side][l]}` : hit.ref.field.label[l]
+  // atrophy and fasciculations list muscles: without the sign, «Extensión de rodilla D: Presente» would read as movement
+  const sign = /^\/motor\/(atrophy|fasciculations)\//.test(ptr) ? `${hit.ref.group.title?.[l]} · ` : ''
+  return sign + (hit.side ? `${hit.ref.field.label[l]} ${SIDE_SHORT[hit.side][l]}` : hit.ref.field.label[l])
 }
 export function findingText(ptr: string, v: Value, l: Locale): string {
   const hit = lookupLeaf(ptr)
