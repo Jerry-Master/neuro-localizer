@@ -3,11 +3,11 @@
   "claim": "Síndrome sensitivo puro izquierdo (hemicuerpo y cara) → Tálamo derecho (VPL/VPM)",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.3",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "404",
-      "quote": "Pure sensory stroke (thalamic lacune): Sensory loss to all primary modalities in the contralateral face and body; Ventral posterior lateral and medial nuclei of the thalamus (VPL + VPM)",
-      "url": null
+      "section": "Tabla 10.3",
+      "stance": "supports",
+      "says": "El lacunar talámico (núcleos VPL y VPM) da pérdida de todas las modalidades en la cara y el cuerpo opuestos."
     }
   ],
   "verdict": "supported",

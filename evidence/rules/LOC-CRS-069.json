@@ -3,18 +3,37 @@
   "claim": "Papiledema bilateral → hipertensión intracraneal; no localiza una lesión focal del nervio óptico.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 3, exploración en coma (CN II)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "76",
-      "quote": "Examine both retinas carefully with an ophthalmoscope, looking especially for papilledema, which suggests elevated intracranial pressure.",
-      "url": null
+      "section": "cap. 3, exploración en coma (CN II)",
+      "stance": "supports",
+      "says": "El edema de papila en el fondo de ojo sugiere hipertensión intracraneal."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 5.3, Figura 5.17",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "144",
-      "quote": "Papilledema in a patient with elevated intracranial pressure (left eye).",
-      "url": null
+      "section": "KCC 5.3, Figura 5.17",
+      "stance": "supports",
+      "says": "La hipertensión intracraneal puede dar edema de papila."
+    },
+    {
+      "src": "mollan2018-29903905",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El papiledema bilateral exige el estudio de hipertensión intracraneal, incluida la idiopática, antes de atribuir causa."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 7, «Stages of Papilledema», párr. 31",
+      "stance": "partial",
+      "says": "El papiledema de un lado con atrofia del otro (Foster-Kennedy) orienta a tumor basofrontal con hipertensión intracraneal; el edema de disco puede coexistir con compresión óptica."
+    },
+    {
+      "src": "haines2015",
+      "page": "432",
+      "section": "Cap. 9, hernia cerebelosa ascendente (Fig. 9-7)",
+      "stance": "partial",
+      "says": "La hipertensión intracraneal de una masa de fosa posterior produce papiledema, con cefalea y vómitos."
     }
   ],
   "verdict": "supported",

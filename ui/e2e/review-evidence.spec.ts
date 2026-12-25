@@ -11,7 +11,7 @@ async function openRule(page: Page, id: string) {
   return ev
 }
 
-test('revisión: bloque «Evidencia» con veredicto, fuente y página, o «Sin evidencia todavía»', async ({ page }) => {
+test('revisión: bloque «Evidencia» con veredicto, fuente y página', async ({ page }) => {
   test.slow()
   // The review page draws the whole neuraxis in 3D; on software WebGL the full meshes keep the worker's browser busy
   // after the test and starve the next spec (CI pixel7: review-proposal timed out on «Dictar»). Same light mode as v3.spec.
@@ -21,7 +21,7 @@ test('revisión: bloque «Evidencia» con veredicto, fuente y página, o «Sin e
   await expect(ev.locator('.rv-evv')).toHaveText('Confirmada')
   await expect(ev.locator('.rv-evref').first()).toContainText('Blumenfeld')
   await expect(ev.locator('.rv-evref').first()).toContainText('p. 658-659')
-  await expect(ev.locator('blockquote').first()).toBeVisible()
+  await expect(ev.locator('.rv-evsays').first()).toBeVisible()
   const box = await ev.boundingBox(), vp = page.viewportSize()!
   expect(box!.x + box!.width).toBeLessThanOrEqual(vp.width + 1) // no horizontal overflow on phones
   await ev.scrollIntoViewIfNeeded()
@@ -33,8 +33,8 @@ test('revisión: bloque «Evidencia» con veredicto, fuente y página, o «Sin e
   ev = await openRule(page, 'LOC-BS-023')
   await expect(ev.locator('.rv-evv')).toHaveText('Corregida')
   if (await page.locator('.rv-mback').isVisible()) await page.locator('.rv-mback').tap()
-  ev = await openRule(page, 'LOC-CRS-099')
-  await expect(ev.locator('.rv-evv')).toHaveText('Sin evidencia todavía')
+  ev = await openRule(page, 'LOC-CRS-010')
+  await expect(ev.locator('.rv-evsrc').first()).toBeVisible()
 })
 
 test('revisión en móvil: mapa y lista juntos, detalle con el veredicto fijo y vuelta a la misma regla (UI-F-12)', async ({ page }) => {

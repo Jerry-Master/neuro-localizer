@@ -1,0 +1,33 @@
+{
+  "id": "DSC-CORTICAL_SENSORY",
+  "claim": "Dato que distingue hipótesis: sensibilidad cortical alterada o extinción (corteza parietal).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "288",
+      "section": "KCC 7.3",
+      "stance": "supports",
+      "says": "Extinción, astereognosia y agrafestesia indican afectación cortical parietal."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 18, sensibilidad talámica frente a parietal",
+      "stance": "supports",
+      "says": "Estereognosia, grafestesia y discriminación de dos puntos se afectan más en lesiones parietales, aunque hay solapamiento con las talámicas."
+    },
+    {
+      "src": "haines2015",
+      "page": "261",
+      "section": "Cordón posterior, terminología",
+      "stance": "partial",
+      "says": "La astereognosia se usa sobre todo para indicar lesión parietal, aunque el cordón posterior también altera la discriminación táctil."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 29, extinción en la negligencia",
+      "stance": "partial",
+      "says": "En la negligencia, un estímulo aislado del lado izquierdo suele percibirse pero se omite al estimular ambos lados a la vez; es un defecto de atención más que sensitivo primario."
+    }
+  ],
+  "verdict": "supported"
+}

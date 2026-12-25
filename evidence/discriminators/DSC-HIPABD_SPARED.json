@@ -1,0 +1,13 @@
+{
+  "id": "DSC-HIPABD_SPARED",
+  "claim": "Dato que distingue hipótesis: abducción de cadera (glúteo medio, L5) conservada.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, rotura del tibial anterior frente a causas neurógenas de pie caído",
+      "stance": "supports",
+      "says": "La debilidad de abducción de cadera, eversión o extensores de dedos orienta a lesión neurógena y ayuda a separar peroneo, plexo lumbosacro y raíz L5."
+    }
+  ],
+  "verdict": "supported"
+}

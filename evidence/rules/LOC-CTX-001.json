@@ -3,20 +3,59 @@
   "claim": "Afasia con debilidad contralateral facio-braquial (división superior de la ACM) o hemiplejia proporcionada, también en fase flácida (tronco de la ACM) → corteza frontal perisilviana dominante.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "398",
-      "quote": "Left MCA superior division: Right face and arm weakness of the upper motor neuron type and a nonfluent, or Broca's, aphasia.",
-      "url": null
+      "section": "Tabla 10.1",
+      "stance": "supports",
+      "says": "El infarto de la división superior de la ACM izquierda da debilidad de cara y brazo derechos y afasia no fluente."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1 (tronco de la ACM izquierda)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "398",
-      "quote": "Left MCA stem: Combination of the above, with right hemiplegia, right hemianesthesia, right homonymous hemianopia, and global aphasia.",
-      "url": null
+      "section": "Tabla 10.1 (tronco de la ACM izquierda)",
+      "stance": "supports",
+      "says": "El infarto del tronco de la ACM izquierda da hemiplejia, hemianestesia y hemianopsia derechas con afasia global."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «MCA Syndrome», párr. 3",
+      "stance": "supports",
+      "says": "Los infartos de la cerebral media izquierda pueden producir afasia (de Broca, Wernicke, conducción o global) junto al déficit contralateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «M OTOR (F RONTOPARIETAL) APHASIAS», párr. 6",
+      "stance": "supports",
+      "says": "La presencia de hemiplejía derecha ayuda a localizar: la afasia global con hemiplejía refleja daño extenso perisilviano anterior y posterior, incluidos ganglios basales e ínsula, del hemisferio dominante."
+    },
+    {
+      "src": "beume2018-30355088",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Afasia y negligencia son marcadores de afectación cortical y detectan oclusión de gran vaso mejor que el déficit motor."
+    },
+    {
+      "src": "waxman2011",
+      "page": "258",
+      "section": "Cap. 21, Afasia de Broca, párr. 2",
+      "stance": "supports",
+      "says": "Las lesiones del área de Broca suelen extenderse a la corteza motora vecina, por lo que la afasia no fluida se asocia a hemiplejía de predominio braquial; la causa habitual es un ictus de la cerebral media."
+    },
+    {
+      "src": "waxman2011",
+      "page": "174",
+      "section": "Cap. 12, Localización en síndromes embólicos; carótidas",
+      "stance": "supports",
+      "says": "En la patología carotídea aparecen déficits motores o sensitivos del lado opuesto, con afasia o apraxia cuando el hemisferio afectado es el dominante."
+    },
+    {
+      "src": "haines2015",
+      "page": "236",
+      "section": "Cap. 6, oclusión de ramas distales de ACA o ACM",
+      "stance": "partial",
+      "says": "El infarto distal de la cerebral media produce déficit motor y sensitivo de cara, tronco y brazo del lado opuesto, respetando la extremidad inferior, con los ojos desviados hacia el hemisferio dañado."
     }
   ],
   "verdict": "supported",
-  "notes": "0.12.1 (revisión PR #27): un defecto campimétrico no homónimo (bitemporal, binasal, monocular, escotoma central, altitudinal, constricción) es hallazgo incompatible con esta regla (quiasma / nervio óptico, no corteza; cita de LOC-VIS-002: «Damage to the optic chiasm typically causes a bitemporal hemianopia»). ⚑ pendiente de MedBot. 0.15.0 (revisión PR #33): dispara también con hemiparesia proporcionada sin signos piramidales; antes solo salía LOC-SUB-002. ⚑ pendiente de MedBot."
+  "notes": "0.12.1 (revisión PR #27): un defecto campimétrico no homónimo (bitemporal, binasal, monocular, escotoma central, altitudinal, constricción) es hallazgo incompatible con esta regla (quiasma / nervio óptico, no corteza; cita de LOC-VIS-002). ⚑ pendiente de MedBot. 0.15.0 (revisión PR #33): dispara también con hemiparesia proporcionada sin signos piramidales; antes solo salía LOC-SUB-002. ⚑ pendiente de MedBot."
 }

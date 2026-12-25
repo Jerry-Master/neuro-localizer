@@ -1,0 +1,21 @@
+{
+  "id": "LVL-SC-001",
+  "claim": "Contra el nivel «spinal_cord»: hay signos por encima del agujero magno (lenguaje, negligencia o pares craneales).",
+  "sources": [
+    {
+      "src": "waxman2011",
+      "page": "287-288",
+      "section": "Cap. 25, Localización de la lesión",
+      "stance": "supports",
+      "says": "Fatigabilidad orienta a placa; patrón distal en guante y calcetín con arreflexia, a nervio; nivel sensitivo, a médula; pares craneales más vías largas, a tronco; coordinación alterada del mismo lado, a cerebelo; afasia o negligencia, a corteza."
+    },
+    {
+      "src": "haines2015",
+      "page": "103",
+      "section": "Déficits en los movimientos oculares horizontales, tras lesión pontina basilar",
+      "stance": "supports",
+      "says": "Déficit de un par craneal en un lado con parálisis de brazo y pierna del otro es propio del tronco del encéfalo."
+    }
+  ],
+  "verdict": "supported"
+}

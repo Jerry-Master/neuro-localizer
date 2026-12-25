@@ -3,11 +3,42 @@
   "claim": "Síndrome vestibular agudo con impulso cefálico patológico, nistagmo unidireccional y sin skew → nervio vestibular ipsilateral (neuritis vestibular).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 12.6 (HINTS)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "530",
-      "quote": "In patients with vertigo, presence of either normal head impulse test, direction-changing nystagmus in eccentric gaze, or skew deviation is highly sensitive and specific for central lesions, particularly stroke.",
-      "url": null
+      "section": "KCC 12.6 (HINTS)",
+      "stance": "supports",
+      "says": "En el vértigo agudo, un impulso cefálico normal, un nistagmo que cambia de dirección o una desviación oblicua indican causa central; lo contrario apoya la periférica."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 11, «Vascular Causes of the Central Vestibular Syndrome», párr. 2",
+      "stance": "supports",
+      "says": "Un impulso cefálico normal no apoya lesión vestibular periférica; el skew puede revelar ictus aunque el impulso parezca periférico."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 11, «Peripheral Vestibulopathy», párr. 3",
+      "stance": "supports",
+      "says": "La laberintitis se parece a la neuritis vestibular pero añade acúfeno e hipoacusia."
+    },
+    {
+      "src": "shah2023-36453134",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En el síndrome vestibular agudo, HINTS por explorador entrenado es muy sensible para causa central, y un nistagmo bidireccional, vertical o torsional puro y el skew son muy específicos aunque poco sensibles."
+    },
+    {
+      "src": "kim2017-28314977",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Un síndrome vestibular aislado puede deberse a infarto de núcleo vestibular/prepósito, flóculo, amígdala, nódulo o pedúnculo cerebeloso."
+    },
+    {
+      "src": "haines2015",
+      "page": "384",
+      "section": "Cap. 8, vías vestibulares, correlaciones clínicas, párr. 1",
+      "stance": "partial",
+      "says": "La lesión del receptor o nervio vestibular causa vértigo, nistagmo, náuseas y caída hacia el lado dañado, sin signos cerebelosos como temblor intencional."
     }
   ],
   "verdict": "supported"

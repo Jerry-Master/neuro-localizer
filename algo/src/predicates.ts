@@ -774,7 +774,7 @@ const areflexia = (ctx: Ctx, a: any): Res => {
   for (const s of ["L", "R"] as Side[]) for (const r of [...ARM_DTR, ...LEG_DTR]) {
     if (DTR[r].lowReliability) continue;
     const v = dtrRank(get(ctx.exam, `/reflexes/deep_tendon/${r}/${s}`));
-    if (v >= 0 && v <= 1) c.push(`/reflexes/deep_tendon/${r}/${s}`);
+    if (v >= 0 && v <= (a?.absent ? 0 : 1)) c.push(`/reflexes/deep_tendon/${r}/${s}`);
   }
   const sides = new Set(c.map((p) => p.slice(-1)));
   return c.length >= (a?.min ?? 4) && sides.size === 2 ? yes(c) : NO;

@@ -1,0 +1,20 @@
+{
+  "id": "DRV-PN-010",
+  "claim": "Dorsiflexión, extensión del hallux y eversión débiles con inversión (pie en flexión plantar) ≥1 grado mejor y flexión plantar normal: patrón peroneo de un lado.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "365",
+      "section": "Neuropatía del peroneo común",
+      "stance": "supports",
+      "says": "La parálisis peronea produce pie caído con debilidad de dorsiflexión y eversión, inversión respetada y déficit dorsolateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Lesions of the common peroneal nerve\"",
+      "stance": "supports",
+      "says": "La parálisis del peroneo común, típica en la cabeza del peroné, produce pie caído con déficit de dorsiflexión y eversión."
+    }
+  ],
+  "verdict": "supported"
+}

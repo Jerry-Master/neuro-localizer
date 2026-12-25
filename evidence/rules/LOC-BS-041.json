@@ -3,11 +3,29 @@
   "claim": "OIN bilateral → fascículo longitudinal medial bilateral.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.8",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "589",
-      "quote": "By definition, the side of the INO is the side of the lesion in the MLF.",
-      "url": null
+      "section": "KCC 13.8",
+      "stance": "supports",
+      "says": "El lado de una oftalmoplejía internuclear se nombra por el fascículo longitudinal medial lesionado."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «MLF Syndrome or INO», párr. 8",
+      "stance": "supports",
+      "says": "La INO bilateral asocia nistagmo vertical evocado y alteración de los movimientos verticales, a veces con exotropia."
+    },
+    {
+      "src": "keane2005-15883257",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La forma bilateral predomina en esclerosis múltiple y es minoritaria en el ictus."
+    },
+    {
+      "src": "wu2015-25308307",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La variante bilateral con exotropía en posición primaria (WEBINO) combina déficit de aducción y nistagmo del ojo abductor."
     }
   ],
   "verdict": "partial",

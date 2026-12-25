@@ -230,7 +230,7 @@
       "params": {
         "lesion_side": "bilateral"
       },
-      "text": "Debilidad fatigable (ptosis, diplopía, bulbar o de miembros) con pupilas, sensibilidad y reflejos normales: unión neuromuscular (patrón de miastenia gravis).",
+      "text": "Debilidad fatigable (ptosis, diplopía, bulbar o de miembros) con pupilas y sensibilidad normales y reflejos conservados (a veces algo disminuidos): unión neuromuscular (patrón de miastenia gravis).",
       "supporting_findings": [
         "/fatigability/ptosis/L",
         "/fatigability/diplopia",
@@ -249,7 +249,7 @@
         "lesion_side": "bilateral",
         "discriminators": "DSC-FATIGABLE:-2"
       },
-      "text": "Debilidad proximal y simétrica de cinturas con reflejos y sensibilidad conservados: músculo (patrón miopático). En contra: fatigabilidad objetiva.",
+      "text": "Debilidad proximal y simétrica de cinturas con sensibilidad normal y reflejos conservados o disminuidos en proporción a la debilidad: músculo (patrón miopático). En contra: fatigabilidad objetiva.",
       "supporting_findings": [
         "/motor/groups/neck_flexion/L",
         "/motor/groups/shoulder_abduction/L",

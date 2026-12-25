@@ -1,6 +1,6 @@
 {
   "schema_version": "0.5.0",
-  "registry_version": "0.4.4-draft",
+  "registry_version": "0.4.5-draft",
   "exam_id": "ex-abulia-medial-frontal",
   "engine": {
     "version": "<engine>",
@@ -21,7 +21,7 @@
       "side": "bilateral",
       "structure": {
         "atlas_id": "ctx.l.superiorfrontal",
-        "label": "corteza frontal medial o cíngulo anterior",
+        "label": "corteza frontal medial o cíngulo anterior (también prefrontal dorsolateral, caudado o tálamo anterior)",
         "short_label": "Corteza frontal medial o cíngulo anterior"
       },
       "compatibility": "most",
@@ -64,8 +64,8 @@
       "level": "undetermined",
       "side": "bilateral",
       "structure": {
-        "label": "afectación cerebral difusa o bihemisférica (no localiza una lesión focal)",
-        "short_label": "Afectación cerebral difusa o bihemisférica"
+        "label": "afectación cerebral, a menudo difusa o de ambos hemisferios (no localiza por sí sola; no descarta una lesión focal frontal o temporal)",
+        "short_label": "Afectación cerebral, a menudo difusa o de ambos hemisferios (no localiza por sí sola"
       },
       "compatibility": "less",
       "specificity": "coarse",
@@ -130,7 +130,7 @@
       "params": {
         "lesion_side": "bilateral"
       },
-      "text": "Hallazgo poco específico (abulia o apatía) → nivel más concreto que permite la exploración: corteza frontal medial o cíngulo anterior.",
+      "text": "Hallazgo poco específico (abulia o apatía) → nivel más concreto que permite la exploración: corteza frontal medial o cíngulo anterior (también prefrontal dorsolateral, caudado o tálamo anterior).",
       "supporting_findings": [
         "/mental_status/executive/abulia"
       ],
@@ -146,7 +146,7 @@
       "params": {
         "lesion_side": "bilateral"
       },
-      "text": "Hallazgo poco específico (estado mental o liberación frontal) → nivel más concreto que permite la exploración: afectación cerebral difusa o bihemisférica (no localiza una lesión focal).",
+      "text": "Hallazgo poco específico (estado mental) → nivel más concreto que permite la exploración: afectación cerebral, a menudo difusa o de ambos hemisferios (no localiza por sí sola; no descarta una lesión focal frontal o temporal).",
       "supporting_findings": [
         "/mental_status/executive/overall",
         "/mental_status/executive/abulia"
@@ -176,7 +176,7 @@
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.4.4-draft",
+    "registry_version": "0.4.5-draft",
     "case_id": "ex-abulia-medial-frontal",
     "regions": [
       {
@@ -185,7 +185,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.42,
         "hypothesis": "h1",
-        "label": "corteza frontal medial o cíngulo anterior"
+        "label": "corteza frontal medial o cíngulo anterior (también prefrontal dorsolateral, caudado o tálamo anterior)"
       },
       {
         "atlas_id": "ctx.r.superiorfrontal",
@@ -193,7 +193,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.42,
         "hypothesis": "h1",
-        "label": "corteza frontal medial o cíngulo anterior"
+        "label": "corteza frontal medial o cíngulo anterior (también prefrontal dorsolateral, caudado o tálamo anterior)"
       },
       {
         "atlas_id": "ctx.l.caudalanteriorcingulate",
@@ -201,7 +201,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.42,
         "hypothesis": "h1",
-        "label": "corteza frontal medial o cíngulo anterior"
+        "label": "corteza frontal medial o cíngulo anterior (también prefrontal dorsolateral, caudado o tálamo anterior)"
       },
       {
         "atlas_id": "ctx.r.caudalanteriorcingulate",
@@ -209,7 +209,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.42,
         "hypothesis": "h1",
-        "label": "corteza frontal medial o cíngulo anterior"
+        "label": "corteza frontal medial o cíngulo anterior (también prefrontal dorsolateral, caudado o tálamo anterior)"
       }
     ],
     "camera_hint": {

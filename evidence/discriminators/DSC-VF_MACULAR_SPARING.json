@@ -1,0 +1,33 @@
+{
+  "id": "DSC-VF_MACULAR_SPARING",
+  "claim": "Dato que distingue hipótesis: hemianopsia con respeto macular (corteza occipital).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "475",
+      "section": "§ respeto macular",
+      "stance": "supports",
+      "says": "El respeto macular suele verse en lesiones de corteza visual primaria por irrigación colateral del polo occipital."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 7, lesiones del lóbulo occipital",
+      "stance": "supports",
+      "says": "La hemianopsia homónima con respeto macular es frecuente en lesiones occipitales."
+    },
+    {
+      "src": "haines2015",
+      "page": "366",
+      "section": "Vías ópticas, corteza visual",
+      "stance": "partial",
+      "says": "La hemianopsia por corteza calcarina se distingue de la del tracto óptico cuando deja libre la visión macular."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 9, Clinical Applications, respeto macular",
+      "stance": "partial",
+      "says": "El respeto de la visión foveal es frecuente en lesiones corticales, pero puede verse con daño en cualquier punto de la vía visual."
+    }
+  ],
+  "verdict": "supported"
+}

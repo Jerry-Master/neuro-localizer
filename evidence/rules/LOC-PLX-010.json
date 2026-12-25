@@ -3,11 +3,35 @@
   "claim": "Debilidad de deltoides, bíceps, infraespinoso y extensores de muñeca (C5–C6) con mano respetada → tronco superior del plexo braquial (Erb).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "362",
-      "quote": "Damage to the upper trunk of the brachial plexus causes loss of function in C5- and C6-innervated muscles, resulting in prominent weakness of the deltoid, biceps, infraspinatus, and wrist extensors … Finger and hand movements are relatively spared.",
-      "url": null
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "La lesión del tronco superior del plexo braquial debilita los músculos C5-C6 (deltoides, bíceps, infraespinoso, extensores de la muñeca) y respeta bastante la mano."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 3, \"Upper plexus paralysis (Erb–Duchenne type)\"",
+      "stance": "supports",
+      "says": "La parálisis de tronco superior (C5-C6) debilita deltoides, bíceps, braquiorradial, braquial y a veces supra/infraespinoso."
+    },
+    {
+      "src": "moghekar2007-17989587",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En series electrodiagnósticas la mayoría de plexopatías braquiales son supraclaviculares y el tronco superior es el sitio aislado más frecuente."
+    },
+    {
+      "src": "van2006-16371410",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La amiotrofia neurálgica comienza con dolor intenso de unas semanas y luego paresia parcheada, con preferencia por plexo alto y nervios torácico largo y supraescapular."
+    },
+    {
+      "src": "bertelli2017-28412188",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "En lesiones traumáticas por estiramiento predomina la afectación del plexo superior, a menudo extendida a C7-C8 o todo el plexo."
     }
   ],
   "verdict": "supported"

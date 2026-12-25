@@ -1,0 +1,39 @@
+{
+  "id": "DSC-LEG_AREFLEXIA",
+  "claim": "Dato que distingue hipótesis: arreflexia o hiporreflexia de la pierna (segunda motoneurona; también posible en el shock medular).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "286",
+      "section": "KCC 7.2 shock medular",
+      "stance": "supports",
+      "says": "El shock medular agudo cursa con parálisis flácida y arreflexia, que luego evolucionan a espasticidad."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, lesión medular aguda",
+      "stance": "supports",
+      "says": "El shock espinal da parálisis flácida al inicio pese a ser lesión medular."
+    },
+    {
+      "src": "haines2015",
+      "page": "174",
+      "section": "Trombosis de la arteria espinal anterior",
+      "stance": "supports",
+      "says": "Una lesión medular aguda puede empezar como paraplejía flácida y volverse espástica e hiperrefléxica días o semanas después."
+    },
+    {
+      "src": "ditunno2004-15037862",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El shock medular evoluciona en fases y no termina en un instante; los reflejos reaparecen progresivamente."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 17, Concept 17.5, choque espinal",
+      "stance": "supports",
+      "says": "Justo después de una lesión de vía motora central puede haber hipotonía y abolición de reflejos por choque espinal, antes de que aparezca el patrón espástico."
+    }
+  ],
+  "verdict": "supported"
+}

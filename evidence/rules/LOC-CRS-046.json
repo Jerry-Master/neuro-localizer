@@ -1,0 +1,35 @@
+{
+  "id": "LOC-CRS-046",
+  "claim": "Hallazgo poco específico (signos visuoespaciales o apraxia del vestir) → nivel más concreto que permite la exploración: corteza parietal del hemisferio no dominante del lado de la lesión.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «DRESSING APRAXIA», párr. 1",
+      "stance": "supports",
+      "says": "La apraxia del vestir se observa en lesiones parietales derechas, ligada a la heminegligencia."
+    },
+    {
+      "src": "waxman2011",
+      "page": "41",
+      "section": "Cap. 4, ejemplo clínico 4-5 (cierre)",
+      "stance": "supports",
+      "says": "La dificultad para vestirse junto a hemi-inatención orienta al hemisferio no dominante, en especial a su lóbulo parietal."
+    },
+    {
+      "src": "waxman2011",
+      "page": "306",
+      "section": "Apéndice A, Estado mental",
+      "stance": "contradicts",
+      "says": "El apéndice de exploración atribuye la desorientación espacial al parietal dominante.",
+      "resolution": "Se mantiene la regla: el resto de las fuentes, y otro capítulo del mismo libro, lo sitúan en el hemisferio no dominante."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "907",
+      "section": "KCC 19.10",
+      "stance": "partial",
+      "says": "Los déficits visuoespaciales y constructivos son más típicos de lesiones parietales derechas, aunque aparecen con otras lesiones."
+    }
+  ],
+  "verdict": "supported"
+}

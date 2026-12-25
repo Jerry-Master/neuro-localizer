@@ -1,0 +1,27 @@
+{
+  "id": "TAB-MUS-ankle_plantarflexion",
+  "claim": "ankle_plantarflexion: raíces S1, S2 (principal S1), nervio tibial.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "324",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "Gastrocnemio y sóleo: nervio tibial, S1-S2."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "Gastrocnemios y sóleo (S1-S2) son del tibial."
+    },
+    {
+      "src": "haines2015",
+      "page": "439",
+      "section": "Cap. 9, Fig. 9-12, hernia L4-L5 medial",
+      "stance": "partial",
+      "says": "Si una hernia alcanza las raíces descendentes L5 y sacras, se debilita la flexión plantar."
+    }
+  ],
+  "verdict": "supported"
+}

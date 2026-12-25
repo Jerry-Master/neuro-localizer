@@ -3,13 +3,92 @@
   "claim": "Nivel sensitivo + paraparesia o signos de primera motoneurona en piernas → médula transversa a la altura del nivel o por encima.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "290-291",
-      "quote": "All sensory and motor pathways are either partially or completely interrupted. There is often a sensory level, meaning diminished sensation in all pathways … dermatomes below the level of the lesion",
-      "url": null
+      "section": "KCC 7.4 y Figura 7.10",
+      "stance": "supports",
+      "says": "La lesión medular transversa interrumpe todas las vías y suele dejar un nivel por debajo del cual falla toda la sensibilidad."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Sensory Disturbances», párr. 1",
+      "stance": "supports",
+      "says": "En la sección transversa se afectan todas las modalidades bajo la lesión y el nivel al pinchazo es lo más útil para localizar."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Motor Disturbances», párr. 1",
+      "stance": "supports",
+      "says": "La paraplejía o tetraplejía es flácida en fase aguda (choque medular) y después espástica con Babinski bilateral."
+    },
+    {
+      "src": "haines2015",
+      "page": "176",
+      "section": "Lesiones de la médula espinal, conceptos generales",
+      "stance": "supports",
+      "says": "La sección funcional completa anula en ambos lados la motricidad y la sensibilidad caudales al nivel afectado."
+    },
+    {
+      "src": "haines2015",
+      "page": "478-479",
+      "section": "Cap. 11, explicación de la pregunta 31",
+      "stance": "supports",
+      "says": "Un nivel termoalgésico en T10 corresponde a una lesión próxima a T8: la altura real queda por encima del nivel explorado."
+    },
+    {
+      "src": "zalewski2019-30264146",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El infarto medular espontáneo suele alcanzar el máximo déficit en menos de 12 h; hay pérdida sensitiva en casi todos y a menudo solo termoalgésica."
+    },
+    {
+      "src": "waxman2011",
+      "page": "287",
+      "section": "Cap. 25, «Médula espinal»",
+      "stance": "supports",
+      "says": "Un nivel dermatómico de sensibilidad alterada orienta a lesión medular situada a esa altura o más arriba; en el segmento lesionado aparecen signos de neurona motora inferior y por debajo, de la superior."
+    },
+    {
+      "src": "waxman2011",
+      "page": "69",
+      "section": "Cap. 6, ejemplo clínico 6-1",
+      "stance": "supports",
+      "says": "Un absceso epidural que comprime la médula se manifiesta con paraparesia flácida arrefléxica, plantares extensores y nivel sensitivo torácico medio; el dolor a la percusión vertebral estaba algo más abajo."
+    },
+    {
+      "src": "adams1996-8912489",
+      "section": "Resumen",
+      "stance": "contradicts",
+      "says": "La compresión cervical puede dar paraparesia con un nivel sensitivo torácico nítido sin síntomas en los brazos.",
+      "resolution": "0.17.0: el texto presenta el nivel sensitivo como límite inferior y pide ver toda la médula por encima."
+    },
+    {
+      "src": "hellmann2013-22575059",
+      "section": "Resumen",
+      "stance": "contradicts",
+      "says": "Un nivel sensitivo torácico puede originarse en la médula cervical o en el encéfalo, varios segmentos por encima.",
+      "resolution": "0.17.0: el texto presenta el nivel sensitivo como límite inferior y pide ver toda la médula por encima."
+    },
+    {
+      "src": "simmons1986-3824062",
+      "section": "Resumen",
+      "stance": "contradicts",
+      "says": "La mielopatía cervical compresiva indolora puede presentarse con nivel sensitivo torácico.",
+      "resolution": "0.17.0: el texto presenta el nivel sensitivo como límite inferior y pide ver toda la médula por encima."
+    },
+    {
+      "src": "snider2023-36819931",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "Incluso entre clínicos, clasificar el nivel sensitivo por ISNCSCI es bastante fiable, mientras la zona de preservación parcial y el grado AIS fallan más."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 12, Clinical Applications «Dermatomes»",
+      "stance": "partial",
+      "says": "Los dermatomas se solapan y varían entre personas; como el solapamiento es menor para dolor y temperatura que para tacto y vibración, la prueba dolorosa es la más precisa para fijar el nivel de una lesión medular."
     }
   ],
-  "verdict": "supported",
+  "verdict": "corrected",
   "notes": "La lesión suele estar 1–2 segmentos por encima del nivel termoalgésico (las fibras ascienden 2–3 segmentos al cruzar)."
 }

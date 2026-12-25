@@ -3,11 +3,29 @@
   "claim": "Hipoestesia/parestesias en la cara lateral del muslo sin déficit motor ni reflejo → nervio femorocutáneo lateral (meralgia parestésica).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "364",
-      "quote": "The lateral femoral cutaneous nerve can be entrapped as it passes under the inguinal ligament or fascia lata, producing pain, paresthesias, and loss of sensation in the lateral thigh … This entrapment syndrome includes no motor involvement or reflex changes.",
-      "url": null
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "El atrapamiento del cutáneo femoral lateral da dolor e hipoestesia en la cara lateral del muslo, sin debilidad ni cambios de reflejos."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Lesions of the lateral femoral cutaneous nerve\" (meralgia parestésica)",
+      "stance": "supports",
+      "says": "La compresión del femorocutáneo lateral produce parestesias y pérdida sensitiva aislada en la cara anterolateral del muslo, sin debilidad."
+    },
+    {
+      "src": "scholz2023-37534445",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La meralgia parestésica se diagnostica sobre todo por la clínica sensitiva típica apoyada en bloqueo anestésico."
+    },
+    {
+      "src": "chalk2024-38697741",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La disfunción del cutáneo femoral lateral produce alteración sensitiva, a menudo dolorosa, en el muslo; factores: obesidad, ropa ajustada, diabetes."
     }
   ],
   "verdict": "supported"

@@ -3,20 +3,60 @@
   "claim": "Paraparesia con signos de primera motoneurona en ambas piernas (la disfunción de esfínteres sola no basta), brazos explorados normales y sin nivel sensitivo → médula torácica, altura no determinable (tope 0,7; tope 0,3 y aproximada si hay disartria, nervios craneales, estado mental o dismetría de brazos); alternativa: ambos lóbulos paracentrales.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3 (paraparesia)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "245",
-      "quote": "LOCATIONS RULED IN: Bilateral leg areas of the primary motor cortex along the medial surface of the frontal lobes; lateral corticospinal tracts below T1 in the spinal cord",
-      "url": null
+      "section": "KCC 6.3 (paraparesia)",
+      "stance": "supports",
+      "says": "La paraparesia de primera motoneurona se localiza en las áreas de la pierna de ambos lóbulos frontales mediales o en la médula por debajo de T1."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3 (paraparesia, causas)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "246",
-      "quote": "Bilateral medial frontal lesions: Parasagittal meningioma (see KCC 5.8), bilateral anterior cerebral artery infarcts (see Figure 10.5), cerebral palsy (bilateral periventricular leukomalacia).",
-      "url": null
+      "section": "KCC 6.3 (paraparesia, causas)",
+      "stance": "supports",
+      "says": "La paraparesia puede deberse a lesiones frontales mediales bilaterales: meningioma parasagital, infartos de ambas ACA o parálisis cerebral."
+    },
+    {
+      "src": "adams1996-8912489",
+      "section": "Resumen",
+      "stance": "contradicts",
+      "says": "La compresión cervical puede dar paraparesia con un nivel sensitivo torácico nítido sin síntomas en los brazos.",
+      "resolution": "0.17.0: se añade la médula cervical con brazos aún normales."
+    },
+    {
+      "src": "hellmann2013-22575059",
+      "section": "Resumen",
+      "stance": "contradicts",
+      "says": "Un nivel sensitivo torácico puede originarse en la médula cervical o en el encéfalo, varios segmentos por encima.",
+      "resolution": "0.17.0: se añade la médula cervical con brazos aún normales."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Lesions of the Thoracic Segments», párr. 1",
+      "stance": "partial",
+      "says": "Las lesiones torácicas cursan con paraplejía, nivel sensitivo y disfunción esfinteriana, a menudo con dolor radicular en cinturón; por encima de T6 puede haber disreflexia autonómica."
+    },
+    {
+      "src": "haines2015",
+      "page": "288",
+      "section": "Fig. 8-11, correlaciones clínicas",
+      "stance": "partial",
+      "says": "La afectación torácica de ambos lados puede paralizar las dos piernas, dejando libres los brazos."
+    },
+    {
+      "src": "houten2019-31513953",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "Una minoría de mielopatías cervicales operadas no tiene síntomas en miembros superiores y muestra solo alteración de marcha, debilidad y sensibilidad en tronco o piernas."
+    },
+    {
+      "src": "waxman2011",
+      "page": "57",
+      "section": "Cap. 5, cuadro 5-5 (reflejos)",
+      "stance": "partial",
+      "says": "Los reflejos cutáneos abdominales se integran entre T7 y T12 (superiores T7-T10, inferiores T10-T12)."
     }
   ],
-  "verdict": "partial",
+  "verdict": "corrected",
   "notes": "0.14.0 (ALG-B-07): con brazos normales, la vía corticoespinal está afectada por debajo de T1 o en la cara medial de ambos lóbulos frontales (p. 245); las lesiones medulares son la causa frecuente y grave (p. 246). Sin nivel sensitivo no se fija la altura (T1–T12 abierto) y se pide. Con pérdida termoalgésica y tacto conservado dispara LOC-SC-005, no esta. El tope 0,7 y los pesos de discriminadores son criterio de revisión. 0.14.1 (revisión PR #29; MedBot B-1 (b), I-5): exige signos de primera motoneurona en ambas piernas (un signo esfinteriano solo hacía «médula torácica 0,70» de una cola de caballo flácida); los hallazgos supraespinales (habla, nervios craneales, estado mental, dismetría de brazos) son incompatibles y limitan la regla a 0,3 aproximada: una médula por debajo de T1 no los produce (neuroanatomía básica, sin cita; criterio de revisión)."
 }

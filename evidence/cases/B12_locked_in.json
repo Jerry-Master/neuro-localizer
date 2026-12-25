@@ -3,11 +3,11 @@
   "claim": "Enclaustramiento: tetraplejía + anartria + diplejía facial + parálisis de mirada horizontal bilateral, consciente → Base de la protuberancia bilateral (basilar)",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 14.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "627",
-      "quote": "The usual cause is an infarct in the ventral pons affecting the bilateral corticospinal and corticobulbar tracts … locked-in syndrome often spares vertical eye movements and eye opening.",
-      "url": null
+      "section": "KCC 14.1",
+      "stance": "supports",
+      "says": "El síndrome de cautiverio suele deberse a un infarto pontino ventral que corta ambas vías corticoespinales y corticobulbares y respeta la mirada vertical y la apertura de los ojos."
     }
   ],
   "verdict": "supported",

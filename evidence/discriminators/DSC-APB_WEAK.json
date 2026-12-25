@@ -1,0 +1,20 @@
+{
+  "id": "DSC-APB_WEAK",
+  "claim": "Dato que distingue hipótesis: abductor corto del pulgar débil (mediano, C8–T1).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323",
+      "section": "Tabla 8.1",
+      "stance": "supports",
+      "says": "El abductor corto del pulgar depende del mediano (C8-T1)."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting C8\"",
+      "stance": "supports",
+      "says": "C8 afecta a la vez musculatura intrínseca mediana (abductor corto del pulgar) y cubital (interóseos)."
+    }
+  ],
+  "verdict": "supported"
+}

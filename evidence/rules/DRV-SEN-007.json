@@ -1,0 +1,33 @@
+{
+  "id": "DRV-SEN-007",
+  "claim": "Vibración/posición alteradas con dolor/temperatura normales: disociación de cordones posteriores.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "292",
+      "section": "Síndrome cordonal posterior",
+      "stance": "supports",
+      "says": "La lesión de cordones posteriores quita vibración y posición por debajo del nivel; B12 y tabes los afectan preferentemente."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Brown-Séquard syndrome\"",
+      "stance": "supports",
+      "says": "Espinotalámico y cordones posteriores se afectan por separado; el nivel sensitivo termoalgésico queda por debajo de la lesión."
+    },
+    {
+      "src": "haines2015",
+      "page": "261",
+      "section": "Sistema del cordón posterior, lesiones",
+      "stance": "supports",
+      "says": "El daño del cordón posterior quita vibración, posición y tacto fino del mismo lado por debajo de la lesión, y puede dar ataxia sensitiva."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 13, Concept 13.3, lesión unilateral de médula",
+      "stance": "supports",
+      "says": "La lesión de la columna dorsal suprime tacto fino, presión, vibración y propiocepción del mismo lado, sin afectar dolor ni temperatura, que viajan por otra vía."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "TAB-MUS-elbow_flexion_brachioradialis",
+  "claim": "elbow_flexion_brachioradialis: raíces C5, C6 (principal C6), nervio radial.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "El braquiorradial flexiona el antebrazo y depende del radial (C5-C6)."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "El braquiorradial (C5-C6) depende del radial."
+    },
+    {
+      "src": "haines2015",
+      "page": "322",
+      "section": "Fig. 8-23, reflejo miotático, párr. 2 (niveles de reflejos)",
+      "stance": "partial",
+      "says": "El reflejo del braquiorradial integra C5-C6."
+    }
+  ],
+  "verdict": "supported"
+}

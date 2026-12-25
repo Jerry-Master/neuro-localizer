@@ -3,25 +3,25 @@
   "claim": "El mismo cuadro de paraparesia espástica con prensión bilateral, abulia e incontinencia de urgencia, sin nivel ni alteración sensitiva → ambos lóbulos paracentrales (meningioma parasagital).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3 (paraparesia, causas)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "246",
-      "quote": "Bilateral medial frontal lesions: Parasagittal meningioma (see KCC 5.8), bilateral anterior cerebral artery infarcts (see Figure 10.5), cerebral palsy (bilateral periventricular leukomalacia).",
-      "url": null
+      "section": "KCC 6.3 (paraparesia, causas)",
+      "stance": "supports",
+      "says": "La paraparesia puede deberse a lesiones frontales mediales bilaterales: meningioma parasagital, infartos de ambas ACA o parálisis cerebral."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.5 (vejiga neurógena)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "294",
-      "quote": "Lesions affecting bilateral medial frontal micturition centers result in reflex activation of pontine and spinal micturition centers when the bladder is full. Urine flow and bladder emptying are normal; however, they are no longer under voluntary control",
-      "url": null
+      "section": "KCC 7.5 (vejiga neurógena)",
+      "stance": "supports",
+      "says": "Las lesiones frontales mediales bilaterales dejan un vaciado vesical reflejo y completo, pero sin control voluntario."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 3 (exploración: reflejos)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "68",
-      "quote": "Frontal release signs support the localization of lesions to the frontal lobes",
-      "url": null
+      "section": "cap. 3 (exploración: reflejos)",
+      "stance": "supports",
+      "says": "Los reflejos de liberación frontal apoyan una lesión de los lóbulos frontales."
     }
   ],
   "verdict": "partial",

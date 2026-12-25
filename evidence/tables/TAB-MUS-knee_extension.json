@@ -1,0 +1,27 @@
+{
+  "id": "TAB-MUS-knee_extension",
+  "claim": "knee_extension: raíces L2, L3, L4 (principal L3), nervio femoral.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "El cuádriceps (L2-L4, femoral) sostiene el reflejo rotuliano."
+    },
+    {
+      "src": "haines2015",
+      "page": "475",
+      "section": "Cap. 11, respuesta razonada 14",
+      "stance": "supports",
+      "says": "La contracción del cuádriceps del reflejo rotuliano depende de L2-L4."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "324",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "partial",
+      "says": "El cuádriceps depende del femoral, L2-L4."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-wrist_flexion_ulnar",
+  "claim": "wrist_flexion_ulnar: raíces C7, C8, T1 (principal C8), nervio ulnar.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "324",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "El flexor cubital del carpo depende del cubital, C7-T1."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "El flexor cubital del carpo (C7-T1) es cubital."
+    }
+  ],
+  "verdict": "supported"
+}

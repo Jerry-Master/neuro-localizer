@@ -65,9 +65,9 @@ export const COGNITION_RULES: LocRule[] = [
   N({ id: "COG-MEM-SEM", dom: MEM, net: ["memoria semántica: lóbulo temporal anterior (predominio izquierdo)", "semantic memory: anterior temporal lobe (left-predominant)"],
     when: abn("memory/semantic"), explains: ["memory/overall", "memory/semantic"], sublevel: "anterior_temporal", lesionSide: "bilateral",
     main: LR("ctx.{}.temporalpole"), cand: LR("ctx.{}.inferiortemporal") }),
-  N({ id: "COG-MEM-PROC", dom: MEM, net: ["memoria procedimental: ganglios basales y cerebelo", "procedural memory: basal ganglia and cerebellum"],
+  N({ id: "COG-MEM-PROC", dom: MEM, net: ["memoria procedimental: ganglios basales, corteza prefrontal y cerebelo (una lesión focal rara vez la altera sola)", "procedural memory: basal ganglia, prefrontal cortex and cerebellum (a focal lesion rarely impairs it alone)"],
     when: abn("memory/procedural"), explains: ["memory/overall", "memory/procedural"], level: "subcortical", sublevel: "procedural_circuit", lesionSide: "bilateral",
-    main: [...LR("sub.{}.caudate"), ...LR("sub.{}.putamen")], cand: LR("cb.{}.hemisphere") }),
+    main: [...LR("sub.{}.caudate"), ...LR("sub.{}.putamen")], cand: [...LR("ctx.{}.rostralmiddlefrontal"), ...LR("cb.{}.hemisphere")] }),
   // ---- executive
   N({ id: "COG-EXE-DLPFC", dom: EXE, net: ["circuito prefrontal dorsolateral (planificación, abstracción, flexibilidad, fluidez fonémica)", "dorsolateral prefrontal circuit (planning, abstraction, flexibility, phonemic fluency)"],
     when: abn("executive/planning", "executive/abstraction", "executive/flexibility", "executive/phonemic_fluency"),

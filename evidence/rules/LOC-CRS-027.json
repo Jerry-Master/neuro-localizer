@@ -1,0 +1,33 @@
+{
+  "id": "LOC-CRS-027",
+  "claim": "Hallazgo poco específico (oftalmoplejía internuclear) → nivel más concreto que permite la exploración: fascículo longitudinal medial … (protuberancia o mesencéfalo).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "589",
+      "section": "KCC 13.8 INO",
+      "stance": "supports",
+      "says": "La oftalmoplejía internuclear corresponde a una lesión del FLM del lado del ojo que no aduce."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «MLF Syndrome or INO», párr. 8",
+      "stance": "supports",
+      "says": "El lado de la INO es el del ojo que no aduce."
+    },
+    {
+      "src": "haines2015",
+      "page": "294",
+      "section": "Cap. 8, correlaciones clínicas corticonucleares",
+      "stance": "supports",
+      "says": "La oftalmoplejía internuclear localiza en el fascículo longitudinal medial entre los núcleos del III y VI."
+    },
+    {
+      "src": "keane2005-15883257",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La oftalmoplejía internuclear es muy localizadora; sus causas principales son infarto y esclerosis múltiple, con más de un cuarto por otras."
+    }
+  ],
+  "verdict": "supported"
+}

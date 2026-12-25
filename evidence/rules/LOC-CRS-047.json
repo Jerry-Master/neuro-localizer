@@ -1,0 +1,20 @@
+{
+  "id": "LOC-CRS-047",
+  "claim": "Hallazgo poco específico (apraxia bucofacial) → nivel más concreto que permite la exploración: opérculo frontal o ínsula del hemisferio dominante del lado de la lesión.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «OPERCULAR SYNDROME, P SEUDOBULBAR P ALSY», párr. 1",
+      "stance": "partial",
+      "says": "Las lesiones del opérculo frontoparietal causan disartria y disfagia (afasia si dominante); bilaterales, parálisis seudobulbar persistente."
+    },
+    {
+      "src": "waxman2011",
+      "page": "262",
+      "section": "Cap. 21, Apraxia",
+      "stance": "partial",
+      "says": "La apraxia ideomotora, ilustrada con la incapacidad de enseñar los dientes a la orden, puede deberse a lesión del área de Broca, del fascículo arqueado o del cuerpo calloso."
+    }
+  ],
+  "verdict": "partial"
+}

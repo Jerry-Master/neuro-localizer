@@ -1,0 +1,27 @@
+{
+  "id": "LOC-CRS-031",
+  "claim": "Hallazgo poco específico (facial (VII)) → nivel más concreto que permite la exploración: nervio facial (VII) … o su núcleo en el tronco.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "244",
+      "section": "Fig. 6.14 parálisis facial periférica",
+      "stance": "supports",
+      "says": "La lesión del nervio o núcleo facial debilita toda la hemicara homolateral, incluida la frente."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 10, «Posterior Fossa Lesions (Cerebellopontine Angle Lesions)», párr. 1",
+      "stance": "supports",
+      "says": "En el ángulo pontocerebeloso la parálisis facial periférica ipsilateral se acompaña de signos del VIII y pérdida de gusto."
+    },
+    {
+      "src": "haines2015",
+      "page": "315",
+      "section": "Cap. 8, correlaciones clínicas VII",
+      "stance": "supports",
+      "says": "La lesión del nervio facial paraliza la cara del mismo lado."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "DSC-SACRAL_SPARING",
+  "claim": "Dato que distingue hipótesis: respeto sacro (S3–S5 normales con déficit por debajo de un nivel o en las piernas): lesión intramedular.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "292",
+      "section": "Síndrome cordonal central",
+      "stance": "supports",
+      "says": "En lesiones centrales grandes puede respetarse la sensibilidad sacra."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, siringomielia / síndrome centromedular",
+      "stance": "supports",
+      "says": "Por la laminación espinotalámica, una lesión central respeta la sensibilidad sacra."
+    },
+    {
+      "src": "haines2015",
+      "page": "176",
+      "section": "Lesiones de la médula espinal, completas vs incompletas",
+      "stance": "partial",
+      "says": "La conservación de función sacra al inicio define una lesión medular incompleta."
+    }
+  ],
+  "verdict": "supported"
+}

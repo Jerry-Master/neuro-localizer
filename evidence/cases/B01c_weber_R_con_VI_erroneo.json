@@ -3,18 +3,18 @@
   "claim": "Weber derecho + VI derecho marcado por error («ojo abajo y afuera») → Mesencéfalo ventral derecho; el VI no encaja (el formulario debería avisar)",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.9",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "662",
-      "quote": "Midbrain basis, Weber's syndrome … Oculomotor nerve fascicles: Ipsilateral third-nerve palsy; Cerebral peduncle: Contralateral hemiparesis … Benedikt's syndrome … Red nucleus, substantia nigra, superior cerebellar peduncle fibers: Contralateral ataxia, tremor, and involuntary movements",
-      "url": null
+      "section": "Tabla 14.9",
+      "stance": "supports",
+      "says": "En la base del mesencéfalo, los fascículos del III y el pedúnculo dan III del mismo lado con hemiparesia opuesta (Weber); si se añade el núcleo rojo, ataxia y temblor opuestos (Benedikt)."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.8",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "588",
-      "quote": "Lesions of the abducens nerve cause impaired abduction of the ipsilateral eye … should be distinguished from lesions of the abducens nucleus, which produce an ipsilateral lateral gaze palsy involving both eyes",
-      "url": null
+      "section": "KCC 13.8",
+      "stance": "supports",
+      "says": "La lesión del nervio VI limita la abducción de ese ojo; la del núcleo paraliza la mirada de ambos ojos hacia ese lado."
     }
   ],
   "verdict": "supported",

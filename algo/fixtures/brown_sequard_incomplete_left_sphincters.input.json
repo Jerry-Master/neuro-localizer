@@ -8,13 +8,14 @@
     ],
     "confirmed_by_user": true,
     "provenance": {
-      "/coordination": "form",
       "/cranial_nerves": "form",
       "/gait": "form",
       "/mental_status": "form",
       "/motor": "form",
       "/sensory": "form",
-      "/sphincters": "form"
+      "/sphincters": "form",
+      "/coordination": "form",
+      "/reflexes": "form"
     }
   },
   "mental_status": {
@@ -63,24 +64,24 @@
         "L": "5"
       },
       "hip_flexion": {
-        "R": "4",
-        "L": "3"
+        "R": "4+",
+        "L": "3+"
       },
       "knee_extension": {
-        "R": "4",
-        "L": "3"
+        "R": "5-",
+        "L": "4-"
       },
       "knee_flexion": {
-        "R": "4",
+        "R": "4+",
         "L": "3"
       },
       "ankle_dorsiflexion": {
-        "R": "4",
+        "R": "4+",
         "L": "3"
       },
       "ankle_plantarflexion": {
-        "R": "4",
-        "L": "3"
+        "R": "5-",
+        "L": "3+"
       }
     },
     "tone": {
@@ -103,15 +104,12 @@
     },
     "level": {
       "pain_temp": {
-        "R": "T10"
+        "R": "T7"
       }
     },
     "level_convention": "first_abnormal",
     "regions": {
       "vibration": {
-        "L4": {
-          "L": "hypo"
-        },
         "L5": {
           "L": "hypo"
         },
@@ -120,9 +118,6 @@
         }
       },
       "proprioception": {
-        "L4": {
-          "L": "hypo"
-        },
         "L5": {
           "L": "hypo"
         },
@@ -131,12 +126,6 @@
         }
       },
       "light_touch": {
-        "L4": {
-          "L": "hypo"
-        },
-        "L5": {
-          "L": "hypo"
-        },
         "S1": {
           "L": "hypo"
         }
@@ -150,7 +139,7 @@
     },
     "heel_shin": {
       "R": "normal",
-      "L": "ataxic"
+      "L": "normal"
     }
   },
   "gait": {
@@ -158,8 +147,17 @@
   },
   "sphincters": {
     "anal_tone": "normal",
-    "voluntary_anal_contraction": "absent",
-    "bladder": "urgency_incontinence",
-    "bowel": "constipation"
+    "voluntary_anal_contraction": "reduced",
+    "bladder": "retention"
+  },
+  "reflexes": {
+    "plantar": {
+      "L": {
+        "response": "extensor"
+      },
+      "R": {
+        "response": "flexor"
+      }
+    }
   }
 }

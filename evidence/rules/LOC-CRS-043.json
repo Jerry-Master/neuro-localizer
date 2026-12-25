@@ -1,0 +1,40 @@
+{
+  "id": "LOC-CRS-043",
+  "claim": "Hallazgo poco específico (memoria) → nivel más concreto que permite la exploración: lóbulo temporal medial o circuito de Papez (hipocampo, tálamo).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "845",
+      "section": "KCC 18.1, amnesia",
+      "stance": "supports",
+      "says": "La incapacidad de fijar hechos y episodios nuevos indica lesión bilateral temporal medial o diencefálica medial."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «Syndromes of Thalamic Infarction», párr. 2",
+      "stance": "supports",
+      "says": "Los infartos talámicos (anteriores o paramedianos) alteran memoria y conducta, además de las lesiones temporales mediales."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «Memory Disturbances», párr. 4",
+      "stance": "supports",
+      "says": "El síndrome amnésico suele deberse a daño temporal medial (hipocampo, amígdala), de núcleos anterior y dorsomedial del tálamo o de sus conexiones."
+    },
+    {
+      "src": "haines2015",
+      "page": "399",
+      "section": "Cap. 8, conexiones del hipocampo (Fig. 8-54), Correlaciones clínicas",
+      "stance": "supports",
+      "says": "Las alteraciones de memoria se asocian a daño hipocámpico (trauma temporal, alcohol, demencias) y, en el Korsakoff, también a estructuras diencefálicas."
+    },
+    {
+      "src": "waxman2011",
+      "page": "262",
+      "section": "Cap. 21, Memoria y correlaciones clínicas",
+      "stance": "supports",
+      "says": "La amnesia anterógrada aparece con daño bilateral temporal medial o del tálamo medial (núcleos dorsomediales); la fijación a largo plazo depende del hipocampo."
+    }
+  ],
+  "verdict": "supported"
+}

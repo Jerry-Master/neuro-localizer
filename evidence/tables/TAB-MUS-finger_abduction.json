@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-finger_abduction",
+  "claim": "finger_abduction: raíces C8, T1 (principal T1), nervio ulnar.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "324",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "Interóseos dorsales y abductor del meñique: cubital, C8-T1."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "Interóseos y abductor del meñique (C8-T1) son cubitales."
+    }
+  ],
+  "verdict": "supported"
+}

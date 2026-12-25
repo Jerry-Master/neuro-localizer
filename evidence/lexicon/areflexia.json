@@ -3,11 +3,11 @@
   "claim": "Arreflexia generalizada = segunda motoneurona difusa (p. ej. Guillain-Barré).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "327",
-      "quote": "Presentation is with ascending progressive weakness, areflexia, and tingling paresthesias of the hands and feet",
-      "url": null
+      "section": "KCC 8.1",
+      "stance": "supports",
+      "says": "El Guillain-Barré da debilidad ascendente progresiva, arreflexia y parestesias en manos y pies."
     }
   ],
   "verdict": "supported"

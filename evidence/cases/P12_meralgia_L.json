@@ -3,11 +3,11 @@
   "claim": "Meralgia parestésica izquierda → Femorocutáneo lateral izquierdo",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "364",
-      "quote": "The lateral femoral cutaneous nerve can be entrapped as it passes under the inguinal ligament or fascia lata, producing pain, paresthesias, and loss of sensation in the lateral thigh … This entrapment syndrome includes no motor involvement or reflex changes.",
-      "url": null
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "El atrapamiento del cutáneo femoral lateral da dolor e hipoestesia en la cara lateral del muslo, sin debilidad ni cambios de reflejos."
     }
   ],
   "verdict": "supported",

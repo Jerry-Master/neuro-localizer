@@ -1,0 +1,33 @@
+{
+  "id": "DRV-CRB-002",
+  "claim": "Ataxia de tronco sin ataxia apendicular: vermis/línea media.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "69",
+      "section": "§ coordinación",
+      "stance": "supports",
+      "says": "La ataxia troncal refleja daño del vermis en la línea media."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 16, signos cerebelosos (marcha y tronco)",
+      "stance": "supports",
+      "says": "La ataxia truncal y el titubeo orientan a lesión cerebelosa de línea media."
+    },
+    {
+      "src": "haines2015",
+      "page": "341",
+      "section": "Fig. 8-36, lesiones de línea media",
+      "stance": "supports",
+      "says": "Las lesiones de vermis, fastigio o lóbulo floculonodular causan sobre todo inestabilidad troncal, marcha de base ancha y nistagmo."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 19, Concept 19.6 y Figure 19.15 (vermis anterior alcohólico)",
+      "stance": "partial",
+      "says": "La degeneración del vermis anterior produce marcha amplia e inestable por afectación de los miembros inferiores, con brazos y habla casi normales."
+    }
+  ],
+  "verdict": "supported"
+}

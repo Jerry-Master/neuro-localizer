@@ -1,0 +1,27 @@
+{
+  "id": "LOC-CRS-034",
+  "claim": "Hallazgo poco específico (accesorio (XI)) → nivel más concreto que permite la exploración: nervio accesorio (XI) … o su núcleo en la médula cervical alta (C1–C5).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "536",
+      "section": "§ XI, núcleo accesorio espinal",
+      "stance": "supports",
+      "says": "El XI nace de un núcleo en la médula cervical alta, sale por el agujero yugular e inerva esternocleidomastoideo y trapecio superior."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 13, «Localization of Lesions Affecting Cranial Nerve XI», párr. 1",
+      "stance": "supports",
+      "says": "La lesión del XI debilita esternocleidomastoideo y trapecio: cuesta girar la cabeza al lado contrario."
+    },
+    {
+      "src": "haines2015",
+      "page": "310",
+      "section": "Cap. 8, correlaciones clínicas XI",
+      "stance": "supports",
+      "says": "La debilidad de esternocleidomastoideo y trapecio puede provenir de lesión central del núcleo o fibras, o del agujero yugular."
+    }
+  ],
+  "verdict": "supported"
+}

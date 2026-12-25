@@ -3,18 +3,26 @@
   "claim": "Pie caído con debilidad de L5 fuera del territorio peroneo (inversión, abducción de cadera) y patrón multirradicular sin dolor lumbar → plexo lumbosacro (tronco lumbosacro).",
   "sources": [
     {
-      "ref": "StatPearls: Lumbosacral Plexopathy",
-      "type": "review",
-      "quote": "Lumbosacral plexopathy generally produces a multiroot, multinerve pattern of weakness and sensory abnormality that cannot be explained by a single nerve root or peripheral nerve",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK556030/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK556030",
+      "stance": "supports",
+      "says": "La plexopatía lumbosacra afecta a varias raíces y varios nervios, de modo que ni una raíz ni un nervio la explican."
     },
     {
-      "ref": "Foot Drop: An Anatomical, Clinical, and Electrodiagnostic Approach to Localization (PMC)",
-      "type": "review",
-      "quote": "inversion weakness raises concern for a more proximal localization … Hip abduction weakness … not independently diagnostic",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13591402/",
-      "accessed": "2026-12-07"
+      "src": "saber2026",
+      "stance": "supports",
+      "says": "En el pie caído, la debilidad de la inversión sugiere una lesión más proximal que el peroneo; la de la abducción de cadera no basta por sí sola."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 3, \"Lesions of the lumbosacral plexus\", párr. 1",
+      "stance": "supports",
+      "says": "Una plexopatía lumbosacra se reconoce por dolor y déficit sensitivomotor que abarca varios nervios periféricos y raíces en la pierna."
+    },
+    {
+      "src": "dyck2014-25299286",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La plexopatía lumbosacra a menudo se extiende a raíz y nervio, y sus signos dependen de la porción afectada y el curso."
     }
   ],
   "verdict": "partial",

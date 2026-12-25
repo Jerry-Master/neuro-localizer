@@ -3,11 +3,11 @@
   "claim": "Brown-Séquard derecho T10 → Hemimédula derecha T10",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "291",
-      "quote": "Damage to the lateral corticospinal tract causes ipsilateral upper motor neuron–type weakness. Interruption of the posterior columns causes ipsilateral loss of vibration and joint position sense. Interruption of the anterolateral systems, however, causes contralateral loss of pain and temperature sensation.",
-      "url": null
+      "section": "KCC 7.4 y Figura 7.10",
+      "stance": "supports",
+      "says": "La hemisección medular da debilidad y pérdida de vibración y posición en su lado, y pérdida termoalgésica en el opuesto."
     }
   ],
   "verdict": "supported",

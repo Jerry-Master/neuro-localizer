@@ -1,0 +1,13 @@
+{
+  "id": "DSC-PATELLAR_KEPT_ACHILLES_LOST",
+  "claim": "Dato que distingue hipótesis: rotulianos normales con aquíleo disminuido (patrón sacro/epicono: no separa cono de cola baja).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, lesiones de S1-S2 y cola de caballo",
+      "stance": "supports",
+      "says": "En lesiones bajas los aquíleos se pierden y los rotulianos se comportan de forma variable."
+    }
+  ],
+  "verdict": "supported"
+}

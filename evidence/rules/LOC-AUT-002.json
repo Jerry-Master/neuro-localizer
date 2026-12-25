@@ -3,11 +3,23 @@
   "claim": "Horner + déficit C8–T1 ipsilateral sin signos piramidales → preganglionar C8–T1 (raíz T1 / vértice pulmonar, Pancoast).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.5",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "582-583",
-      "quote": "Horner's syndrome can be caused by lesions anywhere along the sympathetic pathway … 1. Lateral hypothalamus or brainstem 2. Spinal cord 3. First and second thoracic roots (e.g., apical lung tumor [Pancoast syndrome] …) 4. Sympathetic chain 5. Carotid plexus (e.g., carotid dissection)",
-      "url": null
+      "section": "KCC 13.5",
+      "stance": "supports",
+      "says": "El síndrome de Horner puede deberse a una lesión en cualquier punto de la vía simpática: hipotálamo o tronco, médula, raíces T1-T2 (vértice pulmonar), cadena simpática o plexo carotídeo."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «Etiologies of Preganglionic Intermediate Horner Syndrome», párr. 1",
+      "stance": "supports",
+      "says": "Las causas preganglionares incluyen tumores pulmonares y de plexo braquial, costilla cervical y lesiones cervicotorácicas (incluida parálisis de Klumpke)."
+    },
+    {
+      "src": "maloney1980-7425056",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El dolor braquial con Horner es un marcador fiable de tumor de ápex pulmonar."
     }
   ],
   "verdict": "supported",

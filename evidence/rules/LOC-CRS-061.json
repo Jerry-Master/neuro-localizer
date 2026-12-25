@@ -1,0 +1,34 @@
+{
+  "id": "LOC-CRS-061",
+  "claim": "Hallazgo poco específico (parálisis de la mirada horizontal) → nivel más concreto que permite la exploración: campo ocular frontal del lado de la lesión (lesión del lado opuesto a la parálisis de la mirada).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "591",
+      "section": "KCC 13.10",
+      "stance": "supports",
+      "says": "Las lesiones hemisféricas limitan la mirada hacia el lado contrario y la desvían hacia la lesión."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «Movements», párr. 1",
+      "stance": "supports",
+      "says": "Las lesiones del campo ocular frontal causan desviación ipsilesional transitoria, superable con estímulo vestibular."
+    },
+    {
+      "src": "haines2015",
+      "page": "236",
+      "section": "Cap. 6, oclusión de ramas distales de ACA o ACM",
+      "stance": "supports",
+      "says": "Una lesión hemisférica con afectación del campo ocular frontal desvía los ojos hacia el lado de la lesión."
+    },
+    {
+      "src": "waxman2011",
+      "page": "105",
+      "section": "Cap. 8, centros de la mirada",
+      "stance": "partial",
+      "says": "El campo ocular frontal actúa sobre la mirada contraria, mientras cada formación reticular pontina paramediana mueve los ojos hacia su propio lado."
+    }
+  ],
+  "verdict": "supported"
+}

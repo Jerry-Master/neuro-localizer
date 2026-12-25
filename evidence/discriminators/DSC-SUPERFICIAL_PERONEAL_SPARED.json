@@ -1,0 +1,13 @@
+{
+  "id": "DSC-SUPERFICIAL_PERONEAL_SPARED",
+  "claim": "Dato que distingue hipótesis: peroneo superficial indemne (eversión normal, dorso del pie sin déficit): favorece peroneo profundo.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, anatomía de ramas peroneas",
+      "stance": "supports",
+      "says": "El profundo solo recoge sensibilidad del primer espacio interdigital; el dorso del pie depende del superficial."
+    }
+  ],
+  "verdict": "supported"
+}

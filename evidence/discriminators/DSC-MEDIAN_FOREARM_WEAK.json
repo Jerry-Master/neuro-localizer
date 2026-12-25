@@ -1,0 +1,20 @@
+{
+  "id": "DSC-MEDIAN_FOREARM_WEAK",
+  "claim": "Dato que distingue hipótesis: músculos del mediano en antebrazo débiles (FPL, FDP II–III, pronador, FCR).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "363",
+      "section": "Neuropatía mediana",
+      "stance": "supports",
+      "says": "La lesión mediana proximal debilita flexión de muñeca, oposición y flexión de 2.º-3.er dedos."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The pronator syndrome\" y lesiones proximales del mediano",
+      "stance": "supports",
+      "says": "La afectación de músculos del antebrazo indica lesión del mediano por encima del carpo."
+    }
+  ],
+  "verdict": "supported"
+}

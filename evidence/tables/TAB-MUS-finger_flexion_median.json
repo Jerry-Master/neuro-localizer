@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-finger_flexion_median",
+  "claim": "finger_flexion_median: raíces C7, C8 (principal C8), nervio median.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "324",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "El flexor profundo de 2.º-3.er dedos depende del interóseo anterior, C7-C8."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "El interóseo anterior inerva el flexor largo del pulgar y el profundo radial (C7-C8)."
+    }
+  ],
+  "verdict": "supported"
+}

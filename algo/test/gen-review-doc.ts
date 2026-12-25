@@ -16,7 +16,7 @@ const citeMd = (id: string): string => {
   const c = CITES[id];
   if (!c) return "- Evidence: none — no file `evidence/rules/" + id + ".json` yet (no cited source).";
   const L = [`- Evidence (\`evidence/rules/${id}.json\`): **${c.verdict.toUpperCase()}** — ${c.claim}`];
-  for (const s of c.sources) L.push(`  - ${s.ref}${s.page ? `, p. ${s.page}` : ""} (${s.type})${s.url ? ` <${s.url}>` : ""}: “${s.quote.replace(/\s+/g, " ")}”`);
+  for (const s of c.sources) L.push(`  - ${s.ref}${s.page ? `, p. ${s.page}` : ""} ${s.section ? `, ${s.section}` : ""} (${s.type}, ${s.stance})${s.url ? ` <${s.url}>` : ""}: ${s.says}${s.resolution ? ` [${s.resolution}]` : ""}`);
   if (c.notes) L.push(`  - Notes: ${c.notes.replace(/\s+/g, " ")}`);
   return L.join("\n");
 };

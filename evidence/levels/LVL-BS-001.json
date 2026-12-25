@@ -1,0 +1,14 @@
+{
+  "id": "LVL-BS-001",
+  "claim": "Contra el nivel «brainstem»: la afasia, la negligencia y la pérdida de sensibilidad cortical son signos de hemisferio.",
+  "sources": [
+    {
+      "src": "waxman2011",
+      "page": "287-288",
+      "section": "Cap. 25, Localización de la lesión",
+      "stance": "supports",
+      "says": "Fatigabilidad orienta a placa; patrón distal en guante y calcetín con arreflexia, a nervio; nivel sensitivo, a médula; pares craneales más vías largas, a tronco; coordinación alterada del mismo lado, a cerebelo; afasia o negligencia, a corteza."
+    }
+  ],
+  "verdict": "supported"
+}

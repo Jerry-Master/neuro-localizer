@@ -225,7 +225,7 @@
         "sensory_checked": 0,
         "lesion_side": "R"
       },
-      "text": "Hipoestesia termoalgésica de la cara derecha y del hemicuerpo izquierdo, con Horner, IX–X, ataxia y/o nistagmo/lateropulsión del lado derecho, sin paresia: compatible con síndrome bulbar lateral derecho (Wallenberg).",
+      "text": "Hipoestesia termoalgésica de la cara derecha y del hemicuerpo izquierdo, con Horner, IX–X, ataxia y/o nistagmo/lateropulsión del lado derecho: compatible con síndrome bulbar lateral derecho (Wallenberg). Suele ir sin paresia; una debilidad del mismo lado indica extensión hacia la médula (variante de Opalski).",
       "supporting_findings": [
         "/sensory/patterns/hemibody",
         "/cranial_nerves/eyelids/ptosis/R",
@@ -251,7 +251,7 @@
         "opposite_side": "L",
         "lesion_side": "R"
       },
-      "text": "Miosis y ptosis parcial derecha (anisocoria mayor en la oscuridad): síndrome de Horner, vía oculosimpática derecha. La exploración no fija el nivel (central, preganglionar o posganglionar): los signos acompañantes lo deciden.",
+      "text": "Miosis y ptosis parcial derecha (anisocoria mayor en la oscuridad): síndrome de Horner, vía oculosimpática derecha. La exploración no fija el nivel (central, preganglionar o posganglionar): los signos acompañantes lo deciden. Con dolor de hombro o brazo, descartar un tumor del vértice pulmonar.",
       "supporting_findings": [
         "/cranial_nerves/eyelids/ptosis/R",
         "/cranial_nerves/pupils/size/R"

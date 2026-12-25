@@ -1,0 +1,26 @@
+{
+  "id": "COG-ATT-ALERT",
+  "claim": "Patrón de atención → red de alerta (mantenimiento; lateralizada a la derecha): formación reticular, locus coeruleus, tálamo y frontoparietal derecho.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "632",
+      "section": "Tabla 14, sistemas de proyección",
+      "stance": "partial",
+      "says": "La formación reticular rostral, los núcleos intralaminares y de línea media sostienen la alerta."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «Nonspatial Inattention», párr. 1",
+      "stance": "partial",
+      "says": "La inatención no espacial (impersistencia motora) es más probable con lesiones hemisféricas derechas."
+    },
+    {
+      "src": "petersen2012-22524787",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El modelo atencional distingue redes separadas de alerta, orientación y control ejecutivo."
+    }
+  ],
+  "verdict": "partial"
+}

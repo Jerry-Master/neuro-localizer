@@ -1,0 +1,33 @@
+{
+  "id": "DSC-SENSORY_LEVEL",
+  "claim": "Dato que distingue hipótesis: nivel sensitivo (lesión medular).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "72",
+      "section": "§ sensibilidad",
+      "stance": "supports",
+      "says": "Un nivel sensitivo indica lesión medular."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, tumores medulares, nivel sensitivo",
+      "stance": "supports",
+      "says": "Debe buscarse un nivel termoalgésico en toda sospecha medular; no distingue intra de extramedular."
+    },
+    {
+      "src": "haines2015",
+      "page": "176",
+      "section": "Lesiones de la médula espinal",
+      "stance": "supports",
+      "says": "La lesión medular completa marca un límite bajo el cual desaparece la sensibilidad en ambos lados."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 13, Concept 13.3",
+      "stance": "partial",
+      "says": "El déficit que abarca todo lo situado por debajo de un segmento procede de interrumpir las vías ascendentes en la médula."
+    }
+  ],
+  "verdict": "supported"
+}

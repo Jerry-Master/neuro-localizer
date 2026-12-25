@@ -3,18 +3,18 @@
   "claim": "Paraplejía flácida y arrefléxica con plantares mudos, retención e incontinencia fecal, pérdida termoalgésica con tacto, vibración y posición normales, brazos normales y sin nivel explorado → médula anterior torácica (infarto de la arteria espinal anterior en shock medular), altura no determinable.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 (síndrome medular anterior)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "292",
-      "quote": "Incontinence is common because the descending pathways controlling sphincter function tend to be more ventrally located",
-      "url": null
+      "section": "KCC 7.4 (síndrome medular anterior)",
+      "stance": "supports",
+      "says": "En la médula anterior la incontinencia es frecuente, porque las vías de los esfínteres van en la parte ventral."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.2 (shock medular)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "286",
-      "quote": "In acute, severe lesions such as trauma, there is often initially a phase of spinal shock characterized by flaccid paralysis below the lesion, loss of tendon reflexes",
-      "url": null
+      "section": "KCC 7.2 (shock medular)",
+      "stance": "supports",
+      "says": "En la lesión medular aguda grave hay primero una fase de shock, con parálisis flácida y reflejos abolidos por debajo."
     }
   ],
   "verdict": "supported",

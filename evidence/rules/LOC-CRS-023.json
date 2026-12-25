@@ -1,0 +1,46 @@
+{
+  "id": "LOC-CRS-023",
+  "claim": "Hallazgo poco específico (hemianopsia bitemporal) → nivel más concreto que permite la exploración: quiasma óptico.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "463",
+      "section": "§ vías visuales",
+      "stance": "supports",
+      "says": "Las lesiones del quiasma producen defectos bitemporales."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 7, «Clinical Features and Etiologies of Bilateral Superior or Inferior Altitudinal Defects», párr. 5",
+      "stance": "supports",
+      "says": "El defecto bitemporal se debe habitualmente a una masa que comprime el quiasma, como un tumor hipofisario."
+    },
+    {
+      "src": "haines2015",
+      "page": "366",
+      "section": "Vías pupilares, Correlaciones clínicas",
+      "stance": "supports",
+      "says": "La compresión de las fibras que cruzan en el quiasma, p. ej. por adenoma, da hemianopsia bitemporal."
+    },
+    {
+      "src": "haines2015",
+      "page": "420",
+      "section": "Hipófisis, Correlaciones clínicas",
+      "stance": "supports",
+      "says": "El defecto visual más común de las lesiones hipofisarias es la hemianopsia bitemporal."
+    },
+    {
+      "src": "touz2021-33183775",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El síndrome quiasmático se debe mayoritariamente a causas tumorales compresivas de la región hipofisaria."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 9, déficits campimétricos, quiasma",
+      "stance": "supports",
+      "says": "El daño de la parte central del quiasma (a menudo tumor hipofisario) causa hemianopsia bitemporal."
+    }
+  ],
+  "verdict": "supported"
+}

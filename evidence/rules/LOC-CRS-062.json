@@ -1,0 +1,47 @@
+{
+  "id": "LOC-CRS-062",
+  "claim": "Hallazgo poco específico (lateropulsión) → nivel más concreto que permite la exploración: bulbo lateral, cerebelo o sistema vestibular ….",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "249",
+      "section": "Tabla 6.6, marcha atáxica",
+      "stance": "supports",
+      "says": "Las lesiones de vermis y línea media hacen caer hacia el lado más afectado."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 15, «Ocular Motor Abnormalities in Wallenberg Lateral Medullary Syndrome», párr. 4",
+      "stance": "supports",
+      "says": "En el bulbo lateral hay sensación de tracción corporal y ocular hacia el lado de la lesión."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «SKEW DEVIATION», párr. 12",
+      "stance": "supports",
+      "says": "La lateropulsión es disfunción del reflejo vestibuloocular en el plano de giro, cuyo sustrato incluye núcleos vestibulares, FLM y núcleo intersticial de Cajal."
+    },
+    {
+      "src": "haines2015",
+      "page": "189",
+      "section": "Síndrome bulbar lateral",
+      "stance": "supports",
+      "says": "El infarto bulbar lateral hace caer hacia el lado de la lesión."
+    },
+    {
+      "src": "haines2015",
+      "page": "384",
+      "section": "Vías vestibulares, Correlaciones clínicas",
+      "stance": "supports",
+      "says": "Lesiones vestibulares o floculonodulares-fastigiales causan tendencia a caer al lado dañado."
+    },
+    {
+      "src": "babyar2019-31009350",
+      "section": "Resumen",
+      "stance": "contradicts",
+      "says": "En el mapeo de lesiones, la lateropulsión postictus se asoció sobre todo al parietal inferior (unión poscentral–área 40).",
+      "resolution": "0.17.0: se añaden protuberancia, tálamo y corteza parietal."
+    }
+  ],
+  "verdict": "corrected"
+}

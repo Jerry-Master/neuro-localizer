@@ -3,11 +3,37 @@
   "claim": "Hemiparesia sin signos piramidales ni otros hallazgos → vía corticoespinal contralateral, altura no determinable.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14C (hemiparesia que respeta la cara)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "241-242",
-      "quote": "LOCATIONS RULED IN: Arm and leg area of the motor cortex; corticospinal tract from the lower medulla to the C5 level of cervical spinal cord … Cervical spinal cord (below the pyramidal decussation): ipsilateral to weakness.",
-      "url": null
+      "section": "KCC 6.3, Figura 6.14C (hemiparesia que respeta la cara)",
+      "stance": "supports",
+      "says": "La hemiparesia que respeta la cara se localiza en la corteza de brazo y pierna o en la vía corticoespinal entre el bulbo bajo y C5."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "239",
+      "section": "KCC 6.1, signos de motoneurona superior en fase aguda",
+      "stance": "supports",
+      "says": "Una lesión aguda de motoneurona superior puede cursar al principio con parálisis flácida y reflejos disminuidos, y la espasticidad aparece después."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, «Motor Signs and Symptoms and Their Localization», párr. 4",
+      "stance": "supports",
+      "says": "El daño de motoneurona superior produce al principio músculos débiles y flácidos que después se vuelven espásticos."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 17, Concept 17.5, párr. sobre shock espinal",
+      "stance": "supports",
+      "says": "Tras una lesión de neurona motora superior en corteza o cápsula interna, al principio hay flacidez y abolición de reflejos en el hemicuerpo contralateral (brazo y pierna); los signos piramidales aparecen días después."
+    },
+    {
+      "src": "haines2015",
+      "page": "287",
+      "section": "Fig. 8-11, correlaciones clínicas, párr. 2",
+      "stance": "partial",
+      "says": "También una lesión cervical debilita brazo y pierna, en ese caso del mismo lado, y los signos piramidales pueden tardar en aparecer."
     }
   ],
   "verdict": "supported",

@@ -1,0 +1,19 @@
+{
+  "id": "COG-ATT-EXEC",
+  "claim": "Patrón de atención → red de control ejecutivo (atención alternante y dividida): cíngulo anterior, prefrontal dorsolateral y caudado.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «Disturbances of Attention», párr. 4",
+      "stance": "partial",
+      "says": "El cíngulo detecta conflictos durante la tarea, dentro de la red atencional."
+    },
+    {
+      "src": "petersen2012-22524787",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El modelo atencional distingue redes separadas de alerta, orientación y control ejecutivo."
+    }
+  ],
+  "verdict": "partial"
+}

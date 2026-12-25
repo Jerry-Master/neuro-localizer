@@ -1,0 +1,26 @@
+{
+  "id": "COG-PRX-CALLOSAL",
+  "claim": "Patrón de praxis → apraxia ideomotora solo de la mano no dominante: cuerpo calloso.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «P ARIETAL APRAXIA», párr. 3",
+      "stance": "supports",
+      "says": "La apraxia de la mano izquierda puede deberse a lesión del cuerpo calloso, habitualmente con daño frontal medial que confunde."
+    },
+    {
+      "src": "watson1983-6850274",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Un infarto del cuerpo calloso produjo apraxia y agrafia limitadas a la mano izquierda."
+    },
+    {
+      "src": "waxman2011",
+      "page": "262",
+      "section": "Cap. 21, Apraxia",
+      "stance": "partial",
+      "says": "El cuerpo calloso figura entre las localizaciones capaces de causar apraxia ideomotora."
+    }
+  ],
+  "verdict": "supported"
+}

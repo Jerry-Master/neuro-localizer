@@ -1,0 +1,13 @@
+{
+  "id": "DSC-FDP45_FCU_SPARED",
+  "claim": "Dato que distingue hipótesis: FDP IV–V y FCU conservados (frecuente también en el codo por afectación fascicular).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The ulnar nerve\", anatomía (ramas palmar y dorsal cutáneas)",
+      "stance": "supports",
+      "says": "La rama cutánea dorsal del cubital sale en el antebrazo distal, antes de la muñeca, por lo que su territorio se conserva en lesiones de Guyon."
+    }
+  ],
+  "verdict": "supported"
+}

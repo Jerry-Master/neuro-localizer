@@ -3,11 +3,11 @@
   "claim": "Afasia anómica aislada → Hemisferio dominante, poco localizadora (temporal inferior/angular); incierto es aceptable",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "398",
-      "quote": "Left MCA inferior division: Fluent, or Wernicke's, aphasia and a right visual field deficit … Motor findings are usually absent",
-      "url": null
+      "section": "Tabla 10.1",
+      "stance": "supports",
+      "says": "El infarto de la división inferior de la ACM izquierda da afasia fluente y defecto del campo visual derecho, casi siempre sin debilidad."
     }
   ],
   "verdict": "supported",

@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-ankle_dorsiflexion",
+  "claim": "ankle_dorsiflexion: raíces L4, L5 (principal -), nervio common_peroneal.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "El tibial anterior (L4-L5) es del peroneo profundo."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "325",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "partial",
+      "says": "El tibial anterior depende del peroneo profundo, L4-L5."
+    }
+  ],
+  "verdict": "supported"
+}

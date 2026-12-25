@@ -3,18 +3,15 @@
   "claim": "Síndrome del cono medular: anestesia en silla de montar simétrica + retención + reflejo anal abolido, fuerza casi normal → Cono medular (S3–S5)",
   "sources": [
     {
-      "ref": "StatPearls: Conus and Cauda Equina Tumors (tabla de historia clínica)",
-      "type": "review",
-      "quote": "bladder dysfunction and impotence early in CMS … later in CES; symmetric weakness and saddle anesthesia in conus, asymmetric in cauda equina",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK441878/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK441878",
+      "section": "tabla de historia clínica",
+      "stance": "supports",
+      "says": "En el cono la vejiga y la impotencia son precoces y el déficit simétrico; en la cola de caballo son más tardías y el déficit asimétrico."
     },
     {
-      "ref": "StatPearls: Neuroanatomy, Conus Medullaris",
-      "type": "review",
-      "quote": "conus medullaris syndrome causes both upper and lower motor neuron features, whereas cauda equina syndrome causes predominantly lower motor neuron features",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK545227/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK545227",
+      "stance": "supports",
+      "says": "El cono puede mezclar signos de las dos motoneuronas; la cola de caballo da sobre todo signos de segunda."
     }
   ],
   "verdict": "partial",

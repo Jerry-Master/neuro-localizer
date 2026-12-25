@@ -3,11 +3,11 @@
   "claim": "Radial derecho en el canal de torsión («parálisis del sábado noche») → Radial derecho en el canal de torsión",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "363",
-      "quote": "fracture of the humerus damaging the nerve as it travels in the spiral groove. There is weakness of all extensors of the arm, hand, and fingers below the shoulder, weakness of forearm supination … The triceps may be spared, depending on how distal the lesion is in the arm.",
-      "url": null
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "La lesión del radial en el canal de torsión debilita los extensores de muñeca y dedos y la supinación; el tríceps puede respetarse según la altura."
     }
   ],
   "verdict": "supported",

@@ -1,0 +1,33 @@
+{
+  "id": "DRV-UMN-002",
+  "claim": "Debilidad de un lado sin signos de primera motoneurona (plantar flexor): por sí sola no permite localizar.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "239",
+      "section": "KCC 6.1",
+      "stance": "supports",
+      "says": "La ausencia de signos de motoneurona superior no excluye lesión central aguda, que puede cursar flácida e hiporrefléxica."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 1, síndrome de motoneurona superior",
+      "stance": "supports",
+      "says": "El síndrome de motoneurona superior se acompaña de reflejo plantar extensor y otros signos patológicos; su ausencia no lo descarta en lesiones piramidales aisladas sin espasticidad."
+    },
+    {
+      "src": "haines2015",
+      "page": "174",
+      "section": "Síndromes vasculares de la médula espinal, trombosis de la arteria espinal anterior",
+      "stance": "partial",
+      "says": "En un infarto medular la parálisis puede ser inicialmente flácida y solo entre un día y varias semanas después adquirir rasgos de motoneurona superior."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 17, Concept 17.5, párr. sobre flacidez inicial y choque espinal",
+      "stance": "partial",
+      "says": "La ausencia de hipertonía e hiperreflexia es esperable en los primeros días tras una lesión de primera motoneurona, porque los circuitos espinales quedan deprimidos."
+    }
+  ],
+  "verdict": "supported"
+}

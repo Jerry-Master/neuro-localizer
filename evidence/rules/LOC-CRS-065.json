@@ -1,0 +1,52 @@
+{
+  "id": "LOC-CRS-065",
+  "claim": "Hallazgo poco específico (disartria) → nivel más concreto que permite la exploración: cerebelo, tronco, vía corticobulbar bilateral, ganglios basales o fármacos (disartria no localiza por sí sola).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "538",
+      "section": "KCC 12.8",
+      "stance": "supports",
+      "says": "La disartria puede deberse a lesiones corticobulbares, motoneurona inferior, unión neuromuscular, músculo, cerebelo o ganglios basales, y tóxicos."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 15, «DYSARTHRIA–CLUMSY HAND SYNDROME», párr. 1",
+      "stance": "supports",
+      "says": "Las lesiones pontinas pueden dar disartria grave con mano torpe y paresia facial."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 14, «Dysarthria», párr. 1",
+      "stance": "supports",
+      "says": "La disartria puede ser de motoneurona superior o inferior, cerebelosa, extrapiramidal o muscular, con rasgos localizadores."
+    },
+    {
+      "src": "haines2015",
+      "page": "342",
+      "section": "Cerebelo, Correlaciones clínicas",
+      "stance": "supports",
+      "says": "Las lesiones de hemisferio cerebeloso o núcleos profundos cursan con disartria."
+    },
+    {
+      "src": "haines2015",
+      "page": "354",
+      "section": "Ganglios basales, Parkinson y Wilson",
+      "stance": "supports",
+      "says": "Parkinson y Wilson pueden alterar el habla (disartria, hipofonía)."
+    },
+    {
+      "src": "urban2001-11320172",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La disartria aislada o asociada por infarto puede localizarse en corteza motora inferior, centro semioval, cápsula, pedúnculo, base del puente o cerebelo rostral paravermiano; las extracerebelosas siguen la vía piramidal."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 19, Concept 19.6",
+      "stance": "partial",
+      "says": "Las lesiones del cerebrocerebelo alteran secuencias motoras aprendidas como el habla."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "DSC-SERRATUS_SPARED",
+  "claim": "Dato que distingue hipótesis: serrato anterior respetado (lesión distal a las raíces).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 3, \"Upper plexus paralysis\", signos motores",
+      "stance": "supports",
+      "says": "La debilidad de serrato anterior o romboides indica una lesión muy proximal (raíz), no limitada al tronco superior."
+    }
+  ],
+  "verdict": "supported"
+}

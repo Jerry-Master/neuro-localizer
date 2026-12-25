@@ -3,11 +3,11 @@
   "claim": "Incontinencia por rebosamiento (vejiga atónica, lesión periférica/sacra) vs de urgencia (lesión suprasacra): hay que preguntar.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.5, Fig. 7.13",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "294",
-      "quote": "Areflexic, acontractile (atonic) bladder. Overflow incontinence",
-      "url": null
+      "section": "KCC 7.5, Fig. 7.13",
+      "stance": "supports",
+      "says": "La vejiga arrefléxica no se contrae y pierde orina por rebosamiento."
     }
   ],
   "verdict": "supported"

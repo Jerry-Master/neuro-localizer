@@ -1,0 +1,27 @@
+{
+  "id": "DSC-PATELLAR_REDUCED",
+  "claim": "Dato que distingue hipótesis: rotuliano disminuido (L3–L4: raíces por encima del cono).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Cauda equina lesions\"",
+      "stance": "supports",
+      "says": "La cola de caballo corresponde a raíces lumbosacras por debajo de L3, con reflejos rotulianos variables y aquíleos ausentes."
+    },
+    {
+      "src": "haines2015",
+      "page": "322",
+      "section": "Fig. 8-23, reflejos miotáticos",
+      "stance": "supports",
+      "says": "El reflejo rotuliano explora los segmentos L2 a L4."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "333",
+      "section": "Tabla 8.6",
+      "stance": "partial",
+      "says": "El reflejo rotuliano reducido corresponde a L4."
+    }
+  ],
+  "verdict": "supported"
+}

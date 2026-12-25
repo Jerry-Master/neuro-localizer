@@ -1,0 +1,39 @@
+{
+  "id": "DRV-CTX-001",
+  "claim": "Afasia …: hemisferio dominante para el lenguaje (cortical o perisilviano/subcortical).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "893",
+      "section": "§ hemisferio dominante",
+      "stance": "supports",
+      "says": "El lenguaje depende de la red perisilviana del hemisferio dominante, habitualmente izquierdo."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 22, división superior de la arteria cerebral media",
+      "stance": "supports",
+      "says": "El infarto de la división superior dominante produce afasia no fluente."
+    },
+    {
+      "src": "haines2015",
+      "page": "472",
+      "section": "Cap. 11, respuesta razonada 1",
+      "stance": "supports",
+      "says": "La afasia no fluente se atribuye a lesión de las áreas 44 y 45 del hemisferio dominante para el lenguaje."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 31, Concept 31.1, lengua de signos y lesiones hemisféricas",
+      "stance": "supports",
+      "says": "Las afasias, también en lengua de signos, se producen con lesiones frontales o temporales del hemisferio izquierdo; lesiones equivalentes derechas alteran lo visoespacial y la prosodia emocional sin causar afasia."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 31, Concept 31.2, Wernicke",
+      "stance": "supports",
+      "says": "La comprensión alterada con habla fluida corresponde sobre todo a lesión temporal posterosuperior izquierda, a diferencia del déficit de producción por lesión frontal."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "LOC-CRS-053",
+  "claim": "Hallazgo poco específico (signos meníngeos) → nivel más concreto que permite la exploración: meninges (irritación meníngea; no es una lesión focal; valoración urgente).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "141",
+      "section": "KCC 5.9 meningismo",
+      "stance": "supports",
+      "says": "Cefalea con fiebre o rigidez de nuca exige evaluar meningitis con urgencia."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «Subarachnoid Hemorrhage», párr. 2",
+      "stance": "supports",
+      "says": "Rigidez de nuca, Kernig y Brudzinski son frecuentes pero no constantes en la hemorragia subaracnoidea."
+    },
+    {
+      "src": "thomas2002-12060874",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Kernig, Brudzinski y rigidez de nuca tienen muy poco valor para descartar o confirmar meningitis en adultos; solo la rigidez fue útil con inflamación muy intensa."
+    }
+  ],
+  "verdict": "supported"
+}

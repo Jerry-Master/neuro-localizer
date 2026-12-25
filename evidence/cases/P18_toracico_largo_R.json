@@ -3,11 +3,9 @@
   "claim": "Escápula alada derecha aislada (torácico largo) → Nervio torácico largo derecho (serrato anterior)",
   "sources": [
     {
-      "ref": "StatPearls: Winging of the Scapula",
-      "type": "review",
-      "quote": "Serratus anterior paralysis after an insult to the long thoracic nerve is the most common cause of scapular winging … worse with forward arm flexion or pushing the outstretched arm against a wall",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK541005/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK541005",
+      "stance": "supports",
+      "says": "La parálisis del serrato anterior por lesión del torácico largo es la causa más común de escápula alada y se acentúa al empujar contra una pared."
     }
   ],
   "verdict": "supported",

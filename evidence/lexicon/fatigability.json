@@ -3,11 +3,9 @@
   "claim": "Fatigabilidad (empeora con la actividad, mejora con reposo) = unión neuromuscular; se pregunta dónde.",
   "sources": [
     {
-      "ref": "StatPearls: Myasthenia Gravis",
-      "type": "review",
-      "quote": "fluctuating muscle weakness that varies in severity, worsens with physical activity, and improves with rest",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK559331/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK559331",
+      "stance": "supports",
+      "says": "La miastenia da debilidad que fluctúa, empeora con el esfuerzo y mejora con el reposo."
     }
   ],
   "verdict": "supported"

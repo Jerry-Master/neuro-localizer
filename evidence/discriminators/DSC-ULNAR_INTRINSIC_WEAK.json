@@ -1,0 +1,20 @@
+{
+  "id": "DSC-ULNAR_INTRINSIC_WEAK",
+  "claim": "Dato que distingue hipótesis: interóseos/ADM débiles (cubital).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "364",
+      "section": "Neuropatía cubital",
+      "stance": "supports",
+      "says": "La neuropatía cubital debilita abducción y aducción de los dedos."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting C8\"",
+      "stance": "supports",
+      "says": "C8 afecta a la vez musculatura intrínseca mediana (abductor corto del pulgar) y cubital (interóseos)."
+    }
+  ],
+  "verdict": "supported"
+}

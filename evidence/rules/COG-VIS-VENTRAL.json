@@ -1,0 +1,33 @@
+{
+  "id": "COG-VIS-VENTRAL",
+  "claim": "Patrón de visuoespacial → vía visual ventral (agnosia de objetos, prosopagnosia): fusiforme, lingual y occipital lateral.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "923",
+      "section": "KCC 19.12",
+      "stance": "supports",
+      "says": "La prosopagnosia suele deberse a lesión bilateral occipitotemporal inferior (fusiforme), con mayor peso derecho."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «PCA Syndrome», párr. 6",
+      "stance": "supports",
+      "says": "Los infartos hemisféricos de la cerebral posterior pueden asociar agnosia visual y de color o prosopagnosia."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «P ROSOPAGNOSIA», párr. 1",
+      "stance": "supports",
+      "says": "La prosopagnosia aparece con lesiones inferooccipitotemporales bilaterales o del temporal anterior derecho."
+    },
+    {
+      "src": "waxman2011",
+      "page": "260-261",
+      "section": "Cap. 21, Agnosia y prosopagnosia",
+      "stance": "supports",
+      "says": "La agnosia visual se debe a lesiones parietooccipitales o esplenio-callosas; la incapacidad de reconocer caras, a daño temporooccipital a menudo bilateral."
+    }
+  ],
+  "verdict": "supported"
+}

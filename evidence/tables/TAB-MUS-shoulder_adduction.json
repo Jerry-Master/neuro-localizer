@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-shoulder_adduction",
+  "claim": "shoulder_adduction: raíces C5, C6, C7, C8, T1 (principal C7), nervio pectoral_thoracodorsal.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "Pectoral mayor (nervios pectorales, C5 a T1 entre ambas porciones) y dorsal ancho (toracodorsal, C6-C8) son los aductores del hombro."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "El dorsal ancho depende del toracodorsal (C6-C8) y el pectoral de los torácicos anteriores (C5-T1)."
+    }
+  ],
+  "verdict": "supported"
+}

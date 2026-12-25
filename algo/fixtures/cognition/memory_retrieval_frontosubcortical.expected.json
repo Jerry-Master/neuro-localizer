@@ -1,6 +1,6 @@
 {
   "schema_version": "0.5.0",
-  "registry_version": "0.4.4-draft",
+  "registry_version": "0.4.5-draft",
   "exam_id": "ex-memory-retrieval-frontosubcortical",
   "engine": {
     "version": "<engine>",
@@ -65,8 +65,8 @@
       "level": "undetermined",
       "side": "bilateral",
       "structure": {
-        "label": "afectación cerebral difusa o bihemisférica (no localiza una lesión focal)",
-        "short_label": "Afectación cerebral difusa o bihemisférica"
+        "label": "afectación cerebral, a menudo difusa o de ambos hemisferios (no localiza por sí sola; no descarta una lesión focal frontal o temporal)",
+        "short_label": "Afectación cerebral, a menudo difusa o de ambos hemisferios (no localiza por sí sola"
       },
       "compatibility": "also",
       "specificity": "coarse",
@@ -151,7 +151,7 @@
       "params": {
         "lesion_side": "bilateral"
       },
-      "text": "Hallazgo poco específico (estado mental o liberación frontal) → nivel más concreto que permite la exploración: afectación cerebral difusa o bihemisférica (no localiza una lesión focal).",
+      "text": "Hallazgo poco específico (estado mental) → nivel más concreto que permite la exploración: afectación cerebral, a menudo difusa o de ambos hemisferios (no localiza por sí sola; no descarta una lesión focal frontal o temporal).",
       "supporting_findings": [
         "/mental_status/memory/overall",
         "/mental_status/memory/short_term",
@@ -182,7 +182,7 @@
   ],
   "highlight": {
     "schema": "neuroloc.highlight/0.1",
-    "registry_version": "0.4.4-draft",
+    "registry_version": "0.4.5-draft",
     "case_id": "ex-memory-retrieval-frontosubcortical",
     "regions": [
       {

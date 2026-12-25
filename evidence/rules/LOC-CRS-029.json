@@ -1,0 +1,26 @@
+{
+  "id": "LOC-CRS-029",
+  "claim": "Hallazgo poco específico (trigémino (V)) → nivel más concreto que permite la exploración: nervio trigémino (V) … o su núcleo en el tronco.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 9, «Nuclear Lesions», párr. 1",
+      "stance": "supports",
+      "says": "Las lesiones nucleares del trigémino (puente, bulbo, médula cervical alta) se reconocen por los signos vecinos."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 9, «Lesions Affecting the Preganglionic Trigeminal Nerve Roots», párr. 1",
+      "stance": "supports",
+      "says": "La lesión de la raíz preganglionar del V se sugiere por afectación de pares vecinos (VI, VII, VIII)."
+    },
+    {
+      "src": "haines2015",
+      "page": "315",
+      "section": "Cap. 8, correlaciones clínicas V",
+      "stance": "supports",
+      "says": "La lesión del V produce anestesia facial, debilidad masticatoria con desviación mandibular hacia el lado dañado y pérdida del componente sensitivo corneal."
+    }
+  ],
+  "verdict": "supported"
+}

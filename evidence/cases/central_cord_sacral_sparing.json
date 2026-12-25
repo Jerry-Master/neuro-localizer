@@ -3,11 +3,11 @@
   "claim": "Lesión centromedular grande: brazos más débiles que piernas con Babinski, pérdida termoalgésica desde C5 con S3–S5 conservados, tacto y vibración normales, retención urinaria → médula central cervical; el respeto sacro apoya la lesión intramedular.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 (síndrome centromedular)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "292",
-      "quote": "Because the anterolateral pathways are compressed from their medial surface by large lesions, there may be near-complete loss of pain and temperature sensation below the lesion except for in a region of sacral sparing",
-      "url": null
+      "section": "KCC 7.4 (síndrome centromedular)",
+      "stance": "supports",
+      "says": "Una lesión centromedular grande comprime las vías anterolaterales desde dentro y puede quitar casi toda la sensibilidad termoalgésica salvo en la zona sacra."
     }
   ],
   "verdict": "supported",

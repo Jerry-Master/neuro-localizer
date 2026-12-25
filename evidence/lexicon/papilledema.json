@@ -3,11 +3,11 @@
   "claim": "Papiledema = edema de papila por hipertensión intracraneal.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Cap. 3, exploración de CN II",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "76",
-      "quote": "looking especially for papilledema, which suggests elevated intracranial pressure",
-      "url": null
+      "section": "Cap. 3, exploración de CN II",
+      "stance": "supports",
+      "says": "El edema de papila en el fondo de ojo sugiere hipertensión intracraneal."
     }
   ],
   "verdict": "supported"

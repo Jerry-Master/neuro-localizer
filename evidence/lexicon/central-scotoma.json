@@ -3,18 +3,18 @@
   "claim": "Escotoma central monocular → nervio óptico.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 11.2 / caso 11.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "480",
-      "quote": "Monocular visual loss or a monocular scotoma can be caused by a lesion in any location anterior to",
-      "url": null
+      "section": "KCC 11.2 / caso 11.1",
+      "stance": "supports",
+      "says": "La pérdida visual o el escotoma de un solo ojo sitúa la lesión por delante del quiasma."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Neuritis óptica",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "477",
-      "quote": "a monocular central scotoma (visual loss in the center of the visual field)",
-      "url": null
+      "section": "Neuritis óptica",
+      "stance": "supports",
+      "says": "La neuritis óptica suele dar un escotoma central en un solo ojo."
     }
   ],
   "verdict": "supported"

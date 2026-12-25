@@ -1,0 +1,27 @@
+{
+  "id": "DSC-SUSPENDED",
+  "claim": "Dato que distingue hipótesis: hipoestesia suspendida (en capa).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "291",
+      "section": "Síndrome cordonal central",
+      "stance": "supports",
+      "says": "El déficit termoalgésico suspendido es propio de la lesión central."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Central cord syndrome\" / siringomielia",
+      "stance": "supports",
+      "says": "La lesión centromedular cervical da anestesia termoalgésica suspendida con tacto y propiocepción conservados y atrofia segmentaria."
+    },
+    {
+      "src": "haines2015",
+      "page": "175",
+      "section": "Siringomielia",
+      "stance": "supports",
+      "says": "La termoanalgesia en capa sobre hombros y brazos apunta a una cavidad centromedular cervical."
+    }
+  ],
+  "verdict": "supported"
+}

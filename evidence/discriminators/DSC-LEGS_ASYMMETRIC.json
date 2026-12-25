@@ -1,0 +1,13 @@
+{
+  "id": "DSC-LEGS_ASYMMETRIC",
+  "claim": "Dato que distingue hipótesis: afectación de piernas asimétrica (radicular).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Cauda equina lesions\"",
+      "stance": "supports",
+      "says": "La cola de caballo (raíces bajo L3) da dolor radicular precoz asimétrico, parálisis arrefléxica e hipoestesia en silla asimétrica."
+    }
+  ],
+  "verdict": "supported"
+}

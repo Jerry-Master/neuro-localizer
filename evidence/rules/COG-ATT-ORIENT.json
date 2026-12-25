@@ -1,0 +1,26 @@
+{
+  "id": "COG-ATT-ORIENT",
+  "claim": "Patrón de atención → red de orientación (atención selectiva): sistema dorsal frontoparietal y unión temporoparietal derecha, colículo superior y pulvinar.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "929",
+      "section": "Fig. 19.14, redes atencionales",
+      "stance": "partial",
+      "says": "La atención se reparte en una red dorsal descendente dirigida a metas y otra ascendente."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «Disturbances of Attention», párr. 4",
+      "stance": "partial",
+      "says": "La atención se sustenta en una red distribuida: parietal inferior, premotora frontal y cíngulo, además de áreas sensoriales activadas."
+    },
+    {
+      "src": "petersen2012-22524787",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El modelo atencional distingue redes separadas de alerta, orientación y control ejecutivo."
+    }
+  ],
+  "verdict": "partial"
+}

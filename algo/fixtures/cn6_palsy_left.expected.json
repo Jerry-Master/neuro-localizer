@@ -126,7 +126,7 @@
         "opposite_side": "R",
         "lesion_side": "L"
       },
-      "text": "Paresia del VI par del lado izquierdo (abducción limitada, diplopía horizontal peor de lejos): nervio abducens izquierdo. Bilateral o con papiledema: considerar hipertensión intracraneal (falso signo localizador).",
+      "text": "Paresia del VI par del lado izquierdo (abducción limitada, diplopía horizontal peor de lejos): nervio abducens izquierdo o su fascículo (el núcleo daría parálisis de la mirada hacia ese lado). Bilateral o con papiledema: considerar hipertensión intracraneal (falso signo localizador).",
       "supporting_findings": [
         "/cranial_nerves/eom/cn6_palsy/L"
       ],
@@ -166,7 +166,7 @@
         "label": "Nervio abducens (VI) izquierdo"
       },
       {
-        "atlas_id": "bs.pons.l.abducens_nucleus",
+        "atlas_id": "bs.pons.l.cn6_fascicle",
         "role": "pathway",
         "hypothesis": "h1",
         "order": 1

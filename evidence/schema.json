@@ -7,11 +7,14 @@
     "id": { "type": "string", "minLength": 1 },
     "claim": { "type": "string", "minLength": 10 },
     "sources": { "type": "array", "items": {
-      "type": "object", "required": ["ref", "type", "quote"], "additionalProperties": false,
+      "type": "object", "required": ["src", "stance", "says"], "additionalProperties": false,
       "properties": {
-        "ref": { "type": "string" }, "type": { "enum": ["textbook", "review", "guideline", "case_report", "atlas"] },
-        "page": { "type": "string" }, "quote": { "type": "string", "minLength": 10 }, "url": { "type": ["string", "null"] },
-        "accessed": { "type": "string" } } } },
+        "src": { "type": "string" },
+        "page": { "type": "string", "pattern": "^[0-9]" },
+        "section": { "type": "string" },
+        "stance": { "enum": ["supports", "partial", "contradicts"] },
+        "says": { "type": "string", "minLength": 15, "maxLength": 600 },
+        "resolution": { "type": "string", "minLength": 10 } } } },
     "verdict": { "enum": ["supported", "corrected", "partial", "needs-source"] },
     "notes": { "type": "string" }
   }

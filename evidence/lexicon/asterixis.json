@@ -3,11 +3,11 @@
   "claim": "Asterixis = encefalopatía tóxico-metabólica; bilateral no localiza.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 16.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "762",
-      "quote": "Asterixis ... is another form of brief rapid movement that is often seen in toxic or metabolic encepha- lopathies, particularly in hepatic failure",
-      "url": null
+      "section": "KCC 16.1",
+      "stance": "supports",
+      "says": "La asterixis es frecuente en las encefalopatías tóxicas y metabólicas, sobre todo en la insuficiencia hepática."
     }
   ],
   "verdict": "supported"

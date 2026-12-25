@@ -1,0 +1,33 @@
+{
+  "id": "LVL-CTX-001",
+  "claim": "Contra el nivel «cortex»: la sensibilidad termoalgésica está alterada y la táctil o la posicional no: esa disociación apunta a la médula o al bulbo lateral.",
+  "sources": [
+    {
+      "src": "haines2015",
+      "page": "268",
+      "section": "Fig. 8-4, Correlaciones clínicas (sistema anterolateral)",
+      "stance": "supports",
+      "says": "En bulbo el haz espinotalámico y el lemnisco medial están separados y con riego distinto, así que un infarto bulbar no suele tocar ambos; en mesencéfalo van juntos y la pérdida afecta a todas las modalidades del cuerpo."
+    },
+    {
+      "src": "waxman2011",
+      "page": "53",
+      "section": "Cap. 5, Correlaciones clínicas",
+      "stance": "supports",
+      "says": "Pérdida de dolor de un lado con déficit del resto de modalidades del otro indica médula; desde el tronco hacia arriba todas quedan en el mismo lado, contrario a la lesión."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 13, Concept 13.3, apartado sobre lesión unilateral medular",
+      "stance": "supports",
+      "says": "Una hemisección medular produce pérdida de tacto/vibración/propiocepción ipsilateral y de dolor/temperatura contralateral por debajo de la lesión; este patrón disociado es propio de la médula y sirve para fijar el nivel."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, apartado sin título detectado, ver pdf_page, párr. 4",
+      "stance": "supports",
+      "says": "La lesión cortical da pérdida localizada en parte del hemicuerpo; el tálamo, de todas las modalidades; lesión anterolateral medular o bulbar lateral dan pérdida disociada contralateral."
+    }
+  ],
+  "verdict": "supported"
+}

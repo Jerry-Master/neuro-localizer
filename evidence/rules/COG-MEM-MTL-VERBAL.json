@@ -1,0 +1,20 @@
+{
+  "id": "COG-MEM-MTL-VERBAL",
+  "claim": "Patrón de memoria → lóbulo temporal medial dominante (memoria verbal).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "843",
+      "section": "§ memoria, lateralización",
+      "stance": "supports",
+      "says": "Lesiones temporales mediales o diencefálicas izquierdas alteran la memoria verbal."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «Memory Disturbances», párr. 10",
+      "stance": "supports",
+      "says": "Las lesiones temporales izquierdas afectan sobre todo la memoria verbal (más evidente con el tiempo; en agudo pueden afectarse ambas)."
+    }
+  ],
+  "verdict": "supported"
+}

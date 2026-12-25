@@ -1,0 +1,13 @@
+{
+  "id": "DSC-PROXIMAL_WEAK",
+  "claim": "Dato que distingue hipótesis: debilidad proximal simétrica.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 1, patrones de debilidad",
+      "stance": "supports",
+      "says": "La debilidad proximal generalizada orienta a miopatía o trastorno de la unión neuromuscular."
+    }
+  ],
+  "verdict": "supported"
+}

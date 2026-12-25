@@ -3,17 +3,17 @@
   "claim": "La atrofia muscular (≥ 21 días) y las fasciculaciones (≥ 7 días) aparecen después de la debilidad: son esperables en un territorio ya afectado.",
   "sources": [
     {
-      "ref": "Augustine GJ et al., Neuroscience 7e (Oxford University Press, 2024), concepto 16.6 (síndrome de segunda motoneurona)",
-      "type": "textbook",
-      "quote": "A somewhat later effect of lower motor neuron damage is atrophy of the affected muscles due to long-term denervation and disuse.",
-      "url": null
+      "src": "neuroscience2024",
+      "section": "concepto 16.6 (síndrome de segunda motoneurona)",
+      "stance": "supports",
+      "says": "La atrofia por denervación y desuso es un efecto algo más tardío de la lesión de segunda motoneurona."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 3.1 y Tabla 3.3",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "64",
-      "quote": "Signs of lower motor neuron lesions (see Table 3.3) include weakness, atrophy, fasciculations, and hyporeflexia",
-      "url": null
+      "section": "KCC 3.1 y Tabla 3.3",
+      "stance": "supports",
+      "says": "Los signos de segunda motoneurona son debilidad, atrofia, fasciculaciones e hiporreflexia."
     }
   ],
   "verdict": "partial",

@@ -1,0 +1,39 @@
+{
+  "id": "DSC-ARMS_GT_LEGS",
+  "claim": "Dato que distingue hipótesis: brazos más débiles que piernas en ambos lados (patrón centromedular).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Central cord syndrome\" / siringomielia",
+      "stance": "supports",
+      "says": "La lesión centromedular cervical da anestesia termoalgésica suspendida con tacto y propiocepción conservados y atrofia segmentaria."
+    },
+    {
+      "src": "haines2015",
+      "page": "435",
+      "section": "Fig. 9-9, síndrome medular central",
+      "stance": "supports",
+      "says": "El síndrome centromedular cervical debilita más los brazos que las piernas, con trastorno termoalgésico irregular y retención urinaria."
+    },
+    {
+      "src": "engelhaber2023-37015975",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El síndrome centromedular se define por debilidad desproporcionadamente mayor en brazos que en piernas; no hay criterio universal."
+    },
+    {
+      "src": "pouw2010-20048754",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Revisión sistemática: en el centromedular traumático la suma motora de brazos es en promedio unos 10 puntos menor que la de piernas."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "245",
+      "section": "Debilidad bilateral de brazos",
+      "stance": "partial",
+      "says": "El síndrome cordonal central (siringomielia, tumor intrínseco, mielitis) da debilidad bilateral de brazos."
+    }
+  ],
+  "verdict": "supported"
+}

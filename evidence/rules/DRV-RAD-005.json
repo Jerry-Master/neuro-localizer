@@ -1,0 +1,20 @@
+{
+  "id": "DRV-RAD-005",
+  "claim": "Debilidad en … músculos de nervios distintos con raíz principal … y músculos de raíces vecinas mejor conservados: compatible con miotomo … de un lado.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 3, \"Lesions of the lumbosacral plexus\", párr. 1",
+      "stance": "supports",
+      "says": "El déficit que abarca varios nervios y raíces es propio de plexo o raíz, no de un nervio aislado."
+    },
+    {
+      "src": "haines2015",
+      "page": "438",
+      "section": "Fig. 9-11, hernia C5-C6",
+      "stance": "partial",
+      "says": "La compresión de una raíz (ejemplo C6) produce debilidad del miotoma e hipoestesia del dermatoma de ese solo nivel."
+    }
+  ],
+  "verdict": "supported"
+}

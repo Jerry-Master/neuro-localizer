@@ -1,0 +1,46 @@
+{
+  "id": "DRV-CTX-002",
+  "claim": "Desviación conjugada de la mirada …; su atribución (hemisferio vs tronco) depende del lado de la hemiparesia.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "591-592",
+      "section": "KCC 13.10, Fig. 13.15",
+      "stance": "supports",
+      "says": "Lesión hemisférica desvía la mirada hacia la lesión (lejos de la hemiparesia); lesión pontina la desvía hacia el lado hemiparético."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 22, división superior de la arteria cerebral media",
+      "stance": "supports",
+      "says": "El ictus de la división superior de la ACM da hemiparesia facio-braquial, hemisensitiva y desviación conjugada de la mirada."
+    },
+    {
+      "src": "haines2015",
+      "page": "294",
+      "section": "Fibras corticonucleares, lesiones y déficits, párr. 1-2",
+      "stance": "supports",
+      "says": "Una lesión cortical pura puede desviar transitoriamente la mirada hacia el hemisferio dañado, alejándola del hemicuerpo parético."
+    },
+    {
+      "src": "haines2015",
+      "page": "203",
+      "section": "Síndrome pontino medial, parálisis de la mirada",
+      "stance": "supports",
+      "says": "En el puente, la lesión de la formación reticular paramediana impide la mirada conjugada hacia el lado lesionado, y se asocia a hemiparesia del lado opuesto."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 20, Concept 20.4, campo ocular frontal y colículo superior",
+      "stance": "supports",
+      "says": "La lesión del campo ocular frontal impide las sacadas hacia el lado contrario y deja la mirada desviada hacia el hemisferio lesionado; en monos se recupera en semanas."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 20, Clinical Applications (lesiones y mirada conjugada), lesiones 1-4",
+      "stance": "supports",
+      "says": "Una lesión del tegmento pontino paramediano (FRPP) impide la mirada conjugada hacia su mismo lado, al revés que la del campo ocular frontal o colículo, que afecta a la mirada contralateral."
+    }
+  ],
+  "verdict": "supported"
+}

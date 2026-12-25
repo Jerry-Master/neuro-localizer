@@ -1,0 +1,27 @@
+{
+  "id": "TAB-ROOT-L4",
+  "claim": "Raíz L4: músculos, reflejo y dermatoma de la tabla de raíces (algo/src/data/roots.ts).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "333",
+      "section": "Tabla 8.6, fila L4",
+      "stance": "supports",
+      "says": "La radiculopatía L4 reduce el reflejo rotuliano."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting L4\"",
+      "stance": "supports",
+      "says": "La radiculopatía L4 puede deprimir el reflejo rotuliano."
+    },
+    {
+      "src": "haines2015",
+      "page": "439",
+      "section": "Cap. 9, Fig. 9-12",
+      "stance": "partial",
+      "says": "El reflejo rotuliano puede bajar ya por lesión de L3."
+    }
+  ],
+  "verdict": "supported"
+}

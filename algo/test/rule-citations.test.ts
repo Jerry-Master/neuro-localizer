@@ -6,23 +6,25 @@ import { toRuleCitations, VERDICTS } from "../src/evidence.ts";
 import { loadRuleCitations, ROOT } from "../scripts/evidence-lib.ts";
 import { RULES } from "../src/rules.ts";
 
+const CAT = { b: { authors: "Autor A", title: "Libro", edition: "3.ª ed.", publisher: "Ed", year: 2021, type: "textbook" }, w: { authors: null, title: "Web", type: "review", url: "https://x" } } as any;
 const doc = (o: Record<string, unknown> = {}) => ({
   id: "LOC-X-001", claim: "c", verdict: "supported",
-  sources: [{ ref: "Blumenfeld 3e", type: "textbook", page: "10-11", quote: "q", url: null }], ...o,
+  sources: [{ src: "b", page: "10-11", stance: "supports", says: "s" }], ...o,
 });
 
 test("toRuleCitations: keyed by rule ID, drops empty optional fields", () => {
-  const m = toRuleCitations([doc(), doc({ id: "LOC-X-002", verdict: "partial", notes: "n", sources: [{ ref: "r", type: "review", quote: "q", url: "https://x" }] })]);
+  const m = toRuleCitations([doc(), doc({ id: "LOC-X-002", verdict: "partial", notes: "n", sources: [{ src: "w", stance: "partial", says: "s" }] })], CAT);
   assert.deepEqual(Object.keys(m), ["LOC-X-001", "LOC-X-002"]);
-  assert.deepEqual(m["LOC-X-001"], { ruleId: "LOC-X-001", claim: "c", verdict: "supported", sources: [{ ref: "Blumenfeld 3e", type: "textbook", page: "10-11", quote: "q" }] });
+  assert.deepEqual(m["LOC-X-001"], { ruleId: "LOC-X-001", claim: "c", verdict: "supported", sources: [{ src: "b", ref: "Autor A. Libro, 3.ª ed. Ed, 2021", type: "textbook", page: "10-11", stance: "supports", says: "s" }] });
   assert.equal(m["LOC-X-002"].notes, "n");
   assert.equal(m["LOC-X-002"].sources[0].url, "https://x");
   assert.equal(m["LOC-X-002"].sources[0].page, undefined);
 });
 
 test("toRuleCitations: rejects duplicates and unknown verdicts", () => {
-  assert.throws(() => toRuleCitations([doc(), doc()]), /duplicate/);
-  assert.throws(() => toRuleCitations([doc({ verdict: "maybe" })]), /unknown verdict/);
+  assert.throws(() => toRuleCitations([doc(), doc()], CAT), /duplicate/);
+  assert.throws(() => toRuleCitations([doc({ verdict: "maybe" })], CAT), /unknown verdict/);
+  assert.throws(() => toRuleCitations([doc()], {}), /unknown source/);
 });
 
 test("loadRuleCitations: every evidence/rules file is loaded with a known verdict and ≥1 source", () => {

@@ -1,0 +1,13 @@
+{
+  "id": "DSC-SENSORY_ANY",
+  "claim": "Dato que distingue hipótesis: alteración sensitiva objetiva.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Polyneuropathy\"",
+      "stance": "partial",
+      "says": "La polineuropatía combina trastorno sensitivo e hipo/arreflexia, lo que la separa de unión neuromuscular o músculo."
+    }
+  ],
+  "verdict": "partial"
+}

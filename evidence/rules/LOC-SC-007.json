@@ -3,18 +3,63 @@
   "claim": "Pérdida vibratoria/propioceptiva (Romberg) + signos piramidales bilaterales en piernas con termoalgesia conservada → cordones posteriores y laterales (degeneración combinada subaguda).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "292",
-      "quote": "Lesions of the posterior columns cause loss of vibration and position sense below the level of the lesion. With larger lesions, there may also be encroachment on the lateral corticospinal tracts, causing upper motor neuron–type weakness … vitamin B12 deficiency and tabes dorsalis preferentially affect the posterior cord.",
-      "url": null
+      "section": "KCC 7.4 y Figura 7.10",
+      "stance": "supports",
+      "says": "La lesión de los cordones posteriores quita vibración y posición por debajo; si crece, añade debilidad de primera motoneurona. El déficit de B12 y la tabes los afectan de preferencia."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 19 (causas metabólicas)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "939",
-      "quote": "Vitamin B12 deficiency causes megaloblastic anemia, along with subacute combined degeneration of the spinal cord (posterior columns more than corticospinal tracts).",
-      "url": null
+      "section": "cap. 19 (causas metabólicas)",
+      "stance": "supports",
+      "says": "El déficit de B12 daña los cordones posteriores más que la vía corticoespinal."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Posterolateral Column Syndrome», párr. 1",
+      "stance": "supports",
+      "says": "El síndrome posterolateral se debe a compresión, déficit de B12, óxido nitroso, VIH, HTLV-1 o déficit de cobre."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Posterolateral Column Syndrome», párr. 4",
+      "stance": "supports",
+      "says": "El síndrome posterolateral muestra pérdida de posición y vibración con ataxia sensitiva y Romberg, con dolor y temperatura conservados."
+    },
+    {
+      "src": "haines2015",
+      "page": "261",
+      "section": "Fig. 8-2, correlaciones clínicas del cordón posterior",
+      "stance": "supports",
+      "says": "En la degeneración combinada subaguda fallan primero los cordones posteriores y después la vía piramidal: piernas espásticas, hiperreflexia y Babinski; la tabes es otra causa bilateral, con reflejos perdidos."
+    },
+    {
+      "src": "healton1991-1648656",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En el déficit de cobalamina lo objetivo más frecuente es la hipopalestesia y pérdida posicional en piernas; los reflejos pueden estar disminuidos o exaltados y suelen coexistir varios síndromes."
+    },
+    {
+      "src": "marsden2022-35695047",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La toxicidad por óxido nitroso afecta a jóvenes y combina mielopatía de cordones posteriores con polineuropatía sensitivomotora, a menudo con B12 sérica normal."
+    },
+    {
+      "src": "waxman2011",
+      "page": "64",
+      "section": "Cap. 5, «Degeneración combinada subaguda»",
+      "stance": "supports",
+      "says": "El déficit de vitamina B12 daña cordones posteriores y laterales: se pierden posición y vibración, la marcha es atáxica y hay debilidad, espasticidad, hiperreflexia y plantar extensor."
+    },
+    {
+      "src": "waxman2011",
+      "page": "289",
+      "section": "Cap. 25, «Trastornos tóxicos, por deficiencia y metabólicos»",
+      "stance": "supports",
+      "says": "La falta de B12 produce degeneración axonal selectiva de las columnas posterior y lateral de la médula."
     }
   ],
   "verdict": "supported"

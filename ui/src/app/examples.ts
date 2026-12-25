@@ -19,6 +19,7 @@ const NAMES: Record<string, Name> = {
   // ---- cortex and hemispheres
   left_mca: n('cortex', 'Afasia y hemiparesia derecha', 'Aphasia and right hemiparesis'),
   mca_global_aphasia: n('cortex', 'Afasia global con hemiplejia derecha', 'Global aphasia with right hemiplegia'),
+  mca_superior_sensorimotor_left: n('cortex', 'Afasia no fluente con debilidad e hipoestesia de cara y brazo derechos', 'Non-fluent aphasia with right face and arm weakness and numbness'),
   right_mca_neglect: n('cortex', 'Heminegligencia y hemiparesia izquierda', 'Neglect and left hemiparesis'),
   neglect_isolated_left: n('cortex', 'Heminegligencia izquierda aislada', 'Isolated left neglect'),
   wernicke_left_temporal: n('cortex', 'Afasia fluente con defecto del campo superior derecho', 'Fluent aphasia with right upper field defect'),
@@ -49,7 +50,7 @@ const NAMES: Record<string, Name> = {
   asa_infarct_day0_flaccid: n('spinal', 'Paraplejia flácida aguda sin nivel, con tacto conservado', 'Acute flaccid paraplegia without a level, touch preserved'),
   asa_infarct_day7_spastic: n('spinal', 'Paraparesia espástica sin nivel, con tacto conservado', 'Spastic paraparesis without a level, touch preserved'),
   spastic_paraparesis_no_level: n('spinal', 'Paraparesia espástica sin nivel sensitivo', 'Spastic paraparesis without a sensory level'),
-  brown_sequard_incomplete_left_sphincters: n('spinal', 'Paraparesia de predominio izquierdo con algesia derecha desde T10', 'Left-predominant paraparesis with right pain loss from T10'),
+  brown_sequard_incomplete_left_sphincters: n('spinal', 'Paraparesia de predominio izquierdo con algesia derecha disminuida desde T7', 'Left-predominant paraparesis with right pain loss from T7'),
   central_cord: n('spinal', 'Brazos más débiles que piernas e hipoestesia en capa', 'Arms weaker than legs and cape sensory loss'),
   central_cord_sacral_sparing: n('spinal', 'Brazos más débiles que piernas con respeto sacro', 'Arms weaker than legs with sacral sparing'),
   subacute_combined_degeneration: n('spinal', 'Romberg positivo con plantares extensores', 'Positive Romberg with extensor plantars'),

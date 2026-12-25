@@ -3,18 +3,31 @@
   "claim": "Hipoacusia neurosensorial o signo vestibular de un lado → nervio VIII u oído ipsilateral. Con Rinne negativo en ese oído la hipoacusia es de conducción (LOC-CRS-070) y no dispara esta regla.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 12.5 (Rinne y Weber)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "528",
-      "quote": "In sensorineural hearing loss, air conduction is greater than bone conduction in both ears (as in normal hearing); however, hearing is decreased in the affected ear.",
-      "url": null
+      "section": "KCC 12.5 (Rinne y Weber)",
+      "stance": "supports",
+      "says": "En la hipoacusia neurosensorial la conducción aérea sigue siendo mejor que la ósea, pero se oye menos por ese oído."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 12.5 (Rinne y Weber)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "528",
-      "quote": "In conductive hearing loss, bone conduction is greater than air conduction because bone conduction bypasses problems in the external or middle ear.",
-      "url": null
+      "section": "KCC 12.5 (Rinne y Weber)",
+      "stance": "supports",
+      "says": "En la hipoacusia de transmisión la conducción ósea supera a la aérea porque evita el oído externo y medio."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 11, «Sensorineural Deafness», párr. 1",
+      "stance": "supports",
+      "says": "La hipoacusia neurosensorial unilateral puede ser progresiva (Ménière, schwannoma) o brusca (viral, vascular)."
+    },
+    {
+      "src": "haines2015",
+      "page": "380-381",
+      "section": "Cap. 8, sordera: categorías y correlaciones",
+      "stance": "supports",
+      "says": "Las lesiones de cóclea o porción coclear del VIII dan acúfenos o hipoacusia ipsilaterales; las centrales rara vez causan sordera unilateral."
     }
   ],
   "verdict": "supported",

@@ -1,0 +1,20 @@
+{
+  "id": "DSC-TRICEPS_WEAK",
+  "claim": "Dato que distingue hipótesis: tríceps débil (radial en axila, cordón posterior o C7).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "363",
+      "section": "Neuropatía radial",
+      "stance": "supports",
+      "says": "El tríceps puede quedar respetado en lesiones radiales distales y siempre en el interóseo posterior."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, radial en el canal espiral",
+      "stance": "supports",
+      "says": "Las ramas del tríceps nacen en o por encima del canal espiral; su debilidad sugiere lesión más proximal."
+    }
+  ],
+  "verdict": "supported"
+}

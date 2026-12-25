@@ -3,18 +3,18 @@
   "claim": "Infarto de la arteria espinal anterior a la semana: paraparesia espástica con Babinski y clonus, pérdida termoalgésica con tacto, vibración y posición normales, sin nivel explorado → médula anterior torácica, altura no determinable.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 (síndrome medular anterior)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "292",
-      "quote": "Damage to the anterolateral pathways causes loss of pain and temperature sensation below the level of the lesion, and damage to the anterior horn cells produces lower motor neuron weakness at the level of the lesion. With larger lesions, the lateral corticospinal tracts may also be involved",
-      "url": null
+      "section": "KCC 7.4 (síndrome medular anterior)",
+      "stance": "supports",
+      "says": "La lesión medular anterior quita dolor y temperatura por debajo y debilita los músculos de su nivel; si es mayor, añade signos de primera motoneurona."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.2 (shock medular)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "286",
-      "quote": "In acute, severe lesions such as trauma, there is often initially a phase of spinal shock characterized by flaccid paralysis below the lesion, loss of tendon reflexes",
-      "url": null
+      "section": "KCC 7.2 (shock medular)",
+      "stance": "supports",
+      "says": "En la lesión medular aguda grave hay primero una fase de shock, con parálisis flácida y reflejos abolidos por debajo."
     }
   ],
   "verdict": "supported",

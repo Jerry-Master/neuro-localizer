@@ -1,0 +1,20 @@
+{
+  "id": "TAB-ROOT-L5",
+  "claim": "Raíz L5: músculos, reflejo y dermatoma de la tabla de raíces (algo/src/data/roots.ts).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "333",
+      "section": "Tabla 8.6, fila L5",
+      "stance": "partial",
+      "says": "Para L5 no se describe ningún reflejo clínico habitual alterado."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting L5\"",
+      "stance": "partial",
+      "says": "En la radiculopatía L5 rotuliano y aquíleo se conservan."
+    }
+  ],
+  "verdict": "partial"
+}

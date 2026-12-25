@@ -1,0 +1,20 @@
+{
+  "id": "DSC-HIPABD_WEAK",
+  "claim": "Dato que distingue hipótesis: abducción de cadera débil (n. glúteo superior, proximal al ciático).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "325",
+      "section": "Tabla 8.1",
+      "stance": "supports",
+      "says": "El glúteo medio depende del nervio glúteo superior, proximal al ciático."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, rotura del tibial anterior frente a causas neurógenas de pie caído",
+      "stance": "supports",
+      "says": "La debilidad de abducción de cadera, eversión o extensores de dedos orienta a lesión neurógena y ayuda a separar peroneo, plexo lumbosacro y raíz L5."
+    }
+  ],
+  "verdict": "supported"
+}

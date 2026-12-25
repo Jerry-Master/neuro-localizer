@@ -1,0 +1,27 @@
+{
+  "id": "LOC-CRS-013",
+  "claim": "Hallazgo poco específico (patrón sensitivo cruzado cara-cuerpo) → nivel más concreto que permite la exploración: tronco del encéfalo … (patrón cruzado cara-cuerpo).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "288",
+      "section": "Fig. 7.9B",
+      "stance": "supports",
+      "says": "El déficit cruzado de cara y cuerpo para dolor-temperatura indica lesión pontina lateral o bulbar."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, «The Localization of Lesions Affecting the Somatosensory Pathways», párr. 28",
+      "stance": "supports",
+      "says": "Los síndromes cruzados (par craneal o cara de un lado y cuerpo del opuesto) apuntan al tronco."
+    },
+    {
+      "src": "haines2015",
+      "page": "277",
+      "section": "Cap. 8, vías trigeminales, correlaciones clínicas, párr. 2",
+      "stance": "supports",
+      "says": "El patrón cruzado de dolor-temperatura entre cara y cuerpo indica tronco, típicamente bulbo lateral en el territorio de la PICA."
+    }
+  ],
+  "verdict": "supported"
+}

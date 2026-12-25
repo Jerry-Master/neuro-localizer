@@ -1,0 +1,20 @@
+{
+  "id": "DRV-RAD-008",
+  "claim": "Debilidad de segunda motoneurona en miotomas no contiguos de las piernas: polirradicular.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, poliradiculopatía lumbosacra aguda (SIDA)",
+      "stance": "supports",
+      "says": "Una poliradiculopatía da paraparesia flácida arrefléctica, a menudo con esfínteres afectados."
+    },
+    {
+      "src": "haines2015",
+      "page": "440",
+      "section": "Síndrome de la cola de caballo",
+      "stance": "supports",
+      "says": "Una hernia central grande u otra masa en la cisterna lumbar lesiona varias raíces motoras y sensitivas a la vez."
+    }
+  ],
+  "verdict": "supported"
+}

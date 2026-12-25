@@ -1,0 +1,27 @@
+{
+  "id": "TAB-DTR-biceps",
+  "claim": "Reflejo biceps: {\"roots\":[\"C5\",\"C6\"]}",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "67",
+      "section": "Tabla 3.6",
+      "stance": "supports",
+      "says": "El reflejo bicipital explora C5-C6."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting C5\"",
+      "stance": "supports",
+      "says": "Los reflejos bicipital y estilorradial dependen de C5-C6 y pueden disminuir en la radiculopatía C5."
+    },
+    {
+      "src": "haines2015",
+      "page": "322",
+      "section": "Fig. 8-23, reflejo miotático, párr. 2 (niveles de reflejos)",
+      "stance": "supports",
+      "says": "El arco bicipital se integra en C5 y C6."
+    }
+  ],
+  "verdict": "supported"
+}

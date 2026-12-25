@@ -1,0 +1,27 @@
+{
+  "id": "DSC-SACRAL_LEVEL",
+  "claim": "Dato que distingue hipótesis: nivel sensitivo en segmentos sacros (orienta al cono medular).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "332",
+      "section": "KCC 8.4",
+      "stance": "supports",
+      "says": "La cola de caballo es la afectación de varias raíces por debajo de L1-L2; la pérdida sensitiva S2-S5 da la anestesia en silla de montar."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "333",
+      "section": "KCC 8.4",
+      "stance": "supports",
+      "says": "La cola de caballo puede ser difícil de distinguir del cono, porque la lesión de los segmentos sacros da déficits parecidos."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Conus Medullaris Lesions», párr. 1",
+      "stance": "supports",
+      "says": "El cono medular causa parálisis del suelo pélvico y disfunción esfinteriana precoz con vejiga autónoma, disfunción sexual y anestesia simétrica."
+    }
+  ],
+  "verdict": "supported"
+}

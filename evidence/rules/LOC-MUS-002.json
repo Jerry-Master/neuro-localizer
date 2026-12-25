@@ -3,11 +3,28 @@
   "claim": "Miopatía con debilidad facial → músculo (distrofia miotónica, FSH u otras).",
   "sources": [
     {
-      "ref": "StatPearls: Myopathy",
-      "type": "review",
-      "quote": "myopathies typically involve motor impairment without sensory symptoms",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562290/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK562290",
+      "stance": "supports",
+      "says": "Las miopatías dan déficit motor sin síntomas sensitivos."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 8, miopatías con ptosis",
+      "stance": "partial",
+      "says": "La distrofia miotónica suele asociar ptosis y leve alteración de la motilidad ocular; otras distrofias suelen respetar los músculos extraoculares."
+    },
+    {
+      "src": "turner2010-20176601",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La distrofia miotónica tiene dos tipos; la tipo 2 es de predominio proximal y más leve."
+    },
+    {
+      "src": "waxman2011",
+      "page": "30",
+      "section": "Cap. 3, «Miotonía»",
+      "stance": "partial",
+      "says": "En las miotonías un solo estímulo provoca una contracción que se prolonga de forma anómala."
     }
   ],
   "verdict": "partial",

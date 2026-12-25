@@ -1,0 +1,20 @@
+{
+  "id": "DRV-PN-013",
+  "claim": "Dorsiflexión y extensión del dedo gordo débiles con eversión normal: patrón peroneo profundo de un lado.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The common peroneal nerve\", división profunda y superficial",
+      "stance": "supports",
+      "says": "El peroneo profundo lleva la dorsiflexión del pie y dedos; la eversión depende del peroneo superficial, así que se conserva en lesiones del profundo."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "325",
+      "section": "Tabla 8.1",
+      "stance": "partial",
+      "says": "El peroneo profundo mueve tibial anterior y extensores de dedos; la eversión depende del superficial."
+    }
+  ],
+  "verdict": "supported"
+}

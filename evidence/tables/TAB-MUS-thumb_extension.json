@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-thumb_extension",
+  "claim": "thumb_extension: raíces C7, C8 (principal C7), nervio radial.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "El extensor largo del pulgar depende del interóseo posterior, C7-C8."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "Extensor común de los dedos y extensor largo del pulgar (C7-C8) dependen del interóseo posterior."
+    }
+  ],
+  "verdict": "supported"
+}

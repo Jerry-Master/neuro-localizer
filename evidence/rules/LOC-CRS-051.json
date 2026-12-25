@@ -1,0 +1,40 @@
+{
+  "id": "LOC-CRS-051",
+  "claim": "Hallazgo poco específico (marcha o equilibrio) → nivel más concreto que permite la exploración: marcha o equilibrio sin lado: vermis cerebeloso, vías propioceptivas o sistema vestibular (otros patrones de marcha no localizan por sí solos).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "69",
+      "section": "§ ataxia troncal",
+      "stance": "supports",
+      "says": "La ataxia troncal y de la marcha se debe a lesión del vermis y sus vías."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 16, «Rostral Vermis Syndrome», párr. 1",
+      "stance": "supports",
+      "says": "El vermis rostral produce ataxia de la marcha con poca afectación de brazos; el caudal (floculonodular), desequilibrio axial."
+    },
+    {
+      "src": "haines2015",
+      "page": "341",
+      "section": "Cerebelo, Correlaciones clínicas",
+      "stance": "supports",
+      "says": "Lesiones vermianas dan ataxia de tronco, base ancha y fallo en tándem."
+    },
+    {
+      "src": "haines2015",
+      "page": "261",
+      "section": "Cordón posterior, Correlaciones clínicas",
+      "stance": "supports",
+      "says": "La pérdida propioceptiva causa ataxia compensable con la vista."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 19, Concept 19.6",
+      "stance": "partial",
+      "says": "La degeneración del vermis anterior provoca marcha de base amplia y tambaleante con brazos casi normales."
+    }
+  ],
+  "verdict": "supported"
+}

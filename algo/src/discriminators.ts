@@ -81,8 +81,11 @@ const LIST: Discriminator[] = [
   d("DSC-HEMIPARESIS_EQUAL_NO_CORTICAL", { all: [fn("hemiparesis", { mode: "equal" }), { val: "/cranial_nerves/VII/lower_face/{S}", in: ["weak"] },
     { not: { any: [fn("gaze"), fn("aphasia"), fn("neglect", { side: "S" }), { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_hemianopia", "homonymous_inferior_quadrantanopia", "homonymous_superior_quadrantanopia"] }] } }] },
     "hemiparesia proporcionada cara = brazo = pierna sin signos corticales", "proportional face = arm = leg hemiparesis without cortical signs"),
-  d("DSC-CORTICAL_SIGNS", { any: [fn("gaze"), { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_hemianopia", "homonymous_inferior_quadrantanopia", "homonymous_superior_quadrantanopia"] }, fn("neglect", { side: "S" })] },
-    "signos corticales (desviación de la mirada, campo visual, negligencia)", "cortical signs (gaze deviation, visual field, neglect)"),
+  // 0.17.0: a homonymous field defect alone is not cortical (tract, geniculate and capsule give it too: anterior choroidal territory, thalamus).
+  d("DSC-CORTICAL_SIGNS", { any: [fn("gaze"), fn("neglect", { side: "S" })] },
+    "signos corticales (desviación de la mirada, negligencia)", "cortical signs (gaze deviation, neglect)"),
+  d("DSC-REPETITION_SPARED", { all: [fn("aphasia"), { val: "/mental_status/language/repetition", in: ["intact", "normal"] }] },
+    "afasia con repetición conservada (perisilviana respetada: subcortical o territorio frontera)", "aphasia with spared repetition (perisylvian cortex spared: subcortical or border zone)"),
   // ---- 0.4.0 syndromes (rules-syndromes.ts; pending clinical review)
   d("DSC-FRONTAL_RELEASE", fn("abn", { items: [{ g: "/reflexes/frontal_release/**" }] }), "reflejos de liberación frontal (prensión, palmomentoniano…)", "frontal release signs (grasp, palmomental…)"),
   d("DSC-CORTICAL_SENSORY", fn("abn", { items: [{ g: "/sensory/cortical/**" }, { g: "/sensory/extinction/*" }] }), "sensibilidad cortical alterada o extinción (corteza parietal)", "impaired cortical sensation or extinction (parietal cortex)"),
@@ -100,7 +103,7 @@ const LIST: Discriminator[] = [
   d("DSC-PROXIMAL_WEAK", fn("proximalSym"), "debilidad proximal simétrica", "symmetric proximal weakness"),
   d("DSC-SENSORY_LEVEL", fn("level"), "nivel sensitivo (lesión medular)", "sensory level (spinal cord lesion)"),
   d("DSC-FATIGABLE", fn("abn", { items: [{ g: "/fatigability/**" }] }), "fatigabilidad objetiva", "objective fatigability"),
-  d("DSC-AREFLEXIA", fn("areflexia"), "hipo/arreflexia generalizada", "generalized hypo/areflexia"),
+  d("DSC-REFLEXES_ABSENT", fn("areflexia", { absent: true }), "reflejos abolidos de forma generalizada", "generalized loss of reflexes"),
   // ---- 0.7.0 MedBot batch-03 (pending)
   d("DSC-SENSORY_ALL_NORMAL", { all: [{ atLeast: 3, of: ["pain_temp", "light_touch", "vibration", "proprioception"].map((m) => ({ val: `/sensory/overall/${m}`, in: ["normal"] })) }, { not: fn("abn", { items: [{ g: "/sensory/**" }] }) }] },
     "sensibilidad explorada y normal (va en contra de nervio periférico sensitivo-motor)", "sensation examined and normal (argues against a sensorimotor nerve process)"),
@@ -125,11 +128,11 @@ const LIST: Discriminator[] = [
   d("DSC-VF_MACULAR_SPARING", { val: "/cranial_nerves/II/visual_fields/macular_sparing", in: [true] },
     "hemianopsia con respeto macular (corteza occipital)", "hemianopia with macular sparing (occipital cortex)"),
   d("DSC-VF_QUADRANTANOPIA", { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_superior_quadrantanopia", "homonymous_inferior_quadrantanopia"] },
-    "cuadrantanopsia homónima (radiación óptica: temporal si superior, parietal si inferior)", "homonymous quadrantanopia (optic radiation: temporal if upper, parietal if lower)"),
+    "cuadrantanopsia homónima (corteza calcarina o radiación óptica)", "homonymous quadrantanopia (calcarine cortex or optic radiation)"),
   d("DSC-VF_BITEMPORAL", { val: "/cranial_nerves/II/visual_fields/pattern", in: ["bitemporal_hemianopia"] },
     "hemianopsia bitemporal (quiasma)", "bitemporal hemianopia (chiasm)"),
   d("DSC-VF_MONOCULAR", { all: [{ val: "/cranial_nerves/II/visual_fields/pattern", in: ["monocular_loss", "central_scotoma", "altitudinal_superior", "altitudinal_inferior"] }, { val: "/cranial_nerves/II/visual_fields/eye", in: ["{S}"] }] },
     "defecto monocular del campo (nervio óptico o retina)", "monocular field defect (optic nerve or retina)"),
-  d("DSC-RAPD_SAME", { val: "/cranial_nerves/II/rapd", in: ["{S}"] }, "defecto pupilar aferente relativo del mismo ojo (nervio óptico)", "relative afferent pupillary defect in the same eye (optic nerve)"),
+  d("DSC-RAPD_SAME", { val: "/cranial_nerves/II/rapd", in: ["{S}"] }, "defecto pupilar aferente relativo del mismo ojo (nervio óptico o retina extensa; más leve, también cintilla óptica del lado opuesto)", "relative afferent pupillary defect in the same eye (optic nerve or extensive retina; if mild, also the opposite optic tract)"),
 ];
 export const DISCRIMINATORS: Record<string, Discriminator> = Object.fromEntries(LIST.map((x) => [x.id, x]));

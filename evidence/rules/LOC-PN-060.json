@@ -3,11 +3,17 @@
   "claim": "Debilidad del deltoides con hipoestesia en el hombro y bíceps respetado → nervio axilar.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "362",
-      "quote": "Dislocation or fracture of the proximal humerus can compress the axillary nerve, causing deltoid weakness and numbness in the shoulder … Differential diagnosis includes C5 radiculopathy (although axillary neuropathy does not involve the biceps, while C5 radiculopathy does).",
-      "url": null
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "La lesión del axilar debilita el deltoides y adormece el hombro; a diferencia de la raíz C5, respeta el bíceps."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Axillary nerve\", anatomía y lesiones",
+      "stance": "supports",
+      "says": "El axilar inerva deltoides y redondo menor y la piel lateral alta del brazo; su lesión aislada suele ser traumática (hombro, húmero)."
     }
   ],
   "verdict": "supported"

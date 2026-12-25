@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-hip_abduction",
+  "claim": "hip_abduction: raíces L4, L5, S1 (principal L5), nervio superior_gluteal.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "325",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "Glúteo medio: nervio glúteo superior, L4-S1."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "El glúteo medio (L4-S1) depende del glúteo superior."
+    }
+  ],
+  "verdict": "supported"
+}

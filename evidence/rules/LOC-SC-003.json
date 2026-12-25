@@ -3,32 +3,61 @@
   "claim": "Anestesia en silla de montar + disfunción esfinteriana precoz, simétrica, con rotulianos conservados → cono medular (S2–Co1).",
   "sources": [
     {
-      "ref": "StatPearls: Conus and Cauda Equina Tumors (tabla de historia clínica)",
-      "type": "review",
-      "quote": "bladder dysfunction and impotence early in CMS … later in CES; symmetric weakness and saddle anesthesia in conus, asymmetric in cauda equina",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK441878/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK441878",
+      "section": "tabla de historia clínica",
+      "stance": "supports",
+      "says": "En el cono la vejiga y la impotencia son precoces y el déficit simétrico; en la cola de caballo son más tardías y el déficit asimétrico."
     },
     {
-      "ref": "StatPearls: Neuroanatomy, Conus Medullaris",
-      "type": "review",
-      "quote": "conus medullaris syndrome causes both upper and lower motor neuron features, whereas cauda equina syndrome causes predominantly lower motor neuron features",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK545227/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK545227",
+      "stance": "supports",
+      "says": "El cono puede mezclar signos de las dos motoneuronas; la cola de caballo da sobre todo signos de segunda."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 (síndrome centromedular)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "292",
-      "quote": "Because the anterolateral pathways are compressed from their medial surface by large lesions, there may be near-complete loss of pain and temperature sensation below the lesion except for in a region of sacral sparing",
-      "url": null
+      "section": "KCC 7.4 (síndrome centromedular)",
+      "stance": "supports",
+      "says": "Una lesión centromedular grande comprime las vías anterolaterales desde dentro y puede quitar casi toda la sensibilidad termoalgésica salvo en la zona sacra."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.4 (síndrome de la cola de caballo)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "333",
-      "quote": "Cauda equina syndrome can sometimes be difficult to differentiate from conus medullaris syndrome, in which similar deficits occur as the result of a lesion in the sacral segments of the spinal cord",
-      "url": null
+      "section": "KCC 8.4 (síndrome de la cola de caballo)",
+      "stance": "supports",
+      "says": "La cola de caballo puede ser difícil de distinguir del cono, porque la lesión de los segmentos sacros da déficits parecidos."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Conus Medullaris Lesions», párr. 1",
+      "stance": "supports",
+      "says": "El cono medular causa parálisis del suelo pélvico y disfunción esfinteriana precoz con vejiga autónoma, disfunción sexual y anestesia simétrica."
+    },
+    {
+      "src": "haines2015",
+      "page": "440",
+      "section": "Fig. 9-13, síndrome de la cola de caballo",
+      "stance": "partial",
+      "says": "También en la compresión de la cola de caballo aparecen pronto y de forma casi constante la retención o incontinencia y la hipotonía anal."
+    },
+    {
+      "src": "kameyama2021-34127563",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El epicono (L4-S2) da debilidad y atrofia segmentaria en una o ambas piernas, a menudo pie caído, a veces sin pérdida sensitiva; el cono (S3-S5) da sobre todo alteración vesical e intestinal."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 21, apartado «Autonomic regulation of the bladder»",
+      "stance": "partial",
+      "says": "El esfínter uretral externo depende de motoneuronas de los segmentos sacros S2–S4; la vejiga y la función sexual dependen de salida parasimpática sacra."
+    },
+    {
+      "src": "waxman2011",
+      "page": "250",
+      "section": "Cap. 20, figura 20-11 y texto sobre control de la micción",
+      "stance": "partial",
+      "says": "Tanto el daño de los segmentos sacros de la médula como el de la cola de caballo dejan una vejiga neurógena flácida; por sí sola no separa cono de cola."
     }
   ],
   "verdict": "partial",

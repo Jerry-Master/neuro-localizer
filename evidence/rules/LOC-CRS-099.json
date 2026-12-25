@@ -1,0 +1,13 @@
+{
+  "id": "LOC-CRS-099",
+  "claim": "Hallazgo poco específico (hallazgo aislado) → nivel más concreto que permite la exploración: sistema nervioso, nivel no determinable con esta exploración.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 11, «Benign Paroxysmal Positioning Vertigo», párr. 7",
+      "stance": "partial",
+      "says": "El vértigo matutino puede ser central o periférico y por sí solo no localiza."
+    }
+  ],
+  "verdict": "partial"
+}

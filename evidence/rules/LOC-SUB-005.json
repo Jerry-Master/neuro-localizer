@@ -3,11 +3,37 @@
   "claim": "Déficit sensitivo + hemiparesia contralaterales sin signos corticales → región talamocapsular contralateral (ictus sensitivomotor).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.3",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "404",
-      "quote": "Sensorimotor stroke (thalamocapsular lacune): Combination of thalamic lacune and pure motor hemiparesis; Posterior limb of the internal capsule, and either thalamic VPL",
-      "url": null
+      "section": "Tabla 10.3",
+      "stance": "supports",
+      "says": "El lacunar talamocapsular suma pérdida sensitiva y hemiparesia opuestas, por afectar el brazo posterior de la cápsula y el tálamo."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "404",
+      "section": "Tabla 10.3, ictus sensitivomotor (lacuna talamocapsular)",
+      "stance": "supports",
+      "says": "El déficit sensitivo más hemiparesia contralateral sin otros datos corresponde a lesión del brazo posterior de la cápsula junto con VPL/VPM o las radiaciones somatosensitivas talámicas."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «Syndromes of Thalamic Infarction», párr. 1",
+      "stance": "supports",
+      "says": "Las oclusiones talamogeniculadas pueden causar también ictus sensitivomotor, además del sensitivo puro."
+    },
+    {
+      "src": "haines2015",
+      "page": "396",
+      "section": "Síndrome talámico (Déjerine-Roussy)",
+      "stance": "supports",
+      "says": "Al déficit sensitivo talámico puede sumarse hemiplejía contraria, por presión sobre la cápsula vecina, y a veces hemianopsia."
+    },
+    {
+      "src": "schonewille1999-10512908",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El síndrome sensitivomotor lacunar se asoció a brazo posterior de la cápsula interna y también a bulbo lateral."
     }
   ],
   "verdict": "supported"

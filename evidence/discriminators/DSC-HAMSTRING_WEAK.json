@@ -1,0 +1,26 @@
+{
+  "id": "DSC-HAMSTRING_WEAK",
+  "claim": "Dato que distingue hipótesis: isquiotibiales débiles (ciático por encima de la rodilla).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "361",
+      "section": "Tabla 9.3 y texto",
+      "stance": "supports",
+      "says": "Los isquiotibiales se inervan del ciático antes de dividirse en tibial y peroneo."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Sciatic nerve\", síndrome de lesión completa",
+      "stance": "supports",
+      "says": "La lesión ciática completa debilita la flexión de rodilla, todos los músculos bajo la rodilla (incluida la flexión plantar) y altera la sensibilidad correspondiente."
+    },
+    {
+      "src": "goh1996-8893932",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La neuropatía ciática afecta a menudo de forma preferente a la división peronea y puede imitar una lesión peronea distal."
+    }
+  ],
+  "verdict": "supported"
+}

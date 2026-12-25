@@ -3,11 +3,11 @@
   "claim": "Heminegligencia izquierda aislada → Lóbulo parietal inferior / unión temporoparietal derecha",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "399",
-      "quote": "Right MCA inferior division: Profound left hemineglect. Left visual field and somatosensory deficits are often present … Some mild, left-sided weakness may be present.",
-      "url": null
+      "section": "Tabla 10.1",
+      "stance": "supports",
+      "says": "El infarto de la división inferior de la ACM derecha da negligencia izquierda intensa, a menudo con déficit visual y sensitivo y poca debilidad."
     }
   ],
   "verdict": "supported",

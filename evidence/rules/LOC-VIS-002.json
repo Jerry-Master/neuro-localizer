@@ -3,11 +3,44 @@
   "claim": "Hemianopsia bitemporal → quiasma óptico.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 11.2 y Figura 11.15",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "473",
-      "quote": "Damage to the optic chiasm typically causes a bitemporal hemianopia, which is often more asymmetrical than shown in the figure. Common lesions in this area include pituitary adenoma, meningioma, craniopharyngioma",
-      "url": null
+      "section": "KCC 11.2 y Figura 11.15",
+      "stance": "supports",
+      "says": "La lesión del quiasma da hemianopsia bitemporal, a menudo asimétrica; la causa típica es un tumor de la región selar."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 7, «Clinical Features and Etiologies of Bilateral Superior or Inferior Altitudinal Defects», párr. 5",
+      "stance": "supports",
+      "says": "La hemianopsia bitemporal es sobre todo compresiva quiasmática (p. ej. adenoma); la forma completa y pura es rara."
+    },
+    {
+      "src": "haines2015",
+      "page": "366",
+      "section": "Cap. 8, vías ópticas/pupilares, Correlaciones clínicas (Fig. 8-45/8-47)",
+      "stance": "supports",
+      "says": "Un adenoma hipofisario que afecta las fibras que se cruzan en el quiasma causa hemianopsia de ambos campos temporales."
+    },
+    {
+      "src": "touz2021-33183775",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El síndrome quiasmático se debe mayoritariamente a causas tumorales compresivas de la región hipofisaria."
+    },
+    {
+      "src": "waxman2011",
+      "page": "208-209",
+      "section": "Cap. 15, lesión del quiasma",
+      "stance": "supports",
+      "says": "La compresión quiasmática, con frecuencia por tumor hipofisario o de la región selar, interrumpe las fibras nasales cruzadas y deja ciegos ambos hemicampos temporales."
+    },
+    {
+      "src": "waxman2011",
+      "page": "293",
+      "section": "Cap. 25, caso 10",
+      "stance": "supports",
+      "says": "Una hemianopsia bitemporal indica una masa en la base cerebral junto al quiasma, con adenoma hipofisario y craneofaringioma entre las causas."
     }
   ],
   "verdict": "supported"

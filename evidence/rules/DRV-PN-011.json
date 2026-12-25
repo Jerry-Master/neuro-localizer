@@ -1,0 +1,20 @@
+{
+  "id": "DRV-PN-011",
+  "claim": "Alteración sensitiva de un lado limitada a territorio(s) nervioso(s): ….",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "364-365",
+      "section": "Neuropatías de miembros inferiores",
+      "stance": "supports",
+      "says": "El déficit sensitivo limitado al territorio de un nervio identifica mononeuropatías."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 1, tabla 1-2, mononeuropatía",
+      "stance": "supports",
+      "says": "En la mononeuropatía la pérdida sensitiva se limita al territorio del nervio, con síntomas que pueden irradiar fuera."
+    }
+  ],
+  "verdict": "supported"
+}

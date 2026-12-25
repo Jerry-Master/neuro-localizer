@@ -1,0 +1,27 @@
+{
+  "id": "TAB-DTR-patellar",
+  "claim": "Reflejo patellar: {\"roots\":[\"L2\",\"L3\",\"L4\"]}",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "El cuádriceps (L2-L4, femoral) sostiene el reflejo rotuliano."
+    },
+    {
+      "src": "haines2015",
+      "page": "322",
+      "section": "Fig. 8-23, reflejo miotático, párr. 2 (niveles de reflejos)",
+      "stance": "supports",
+      "says": "El rotuliano explora de L2 a L4."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "67",
+      "section": "Tabla 3.6",
+      "stance": "partial",
+      "says": "El reflejo rotuliano se asigna principalmente a L4."
+    }
+  ],
+  "verdict": "supported"
+}

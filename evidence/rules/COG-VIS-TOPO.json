@@ -1,0 +1,13 @@
+{
+  "id": "COG-VIS-TOPO",
+  "claim": "Patrón de visuoespacial → desorientación topográfica: parahipocampo, retroesplenial y precúneo no dominantes.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «LANDMARK AGNOSIA», párr. 1",
+      "stance": "supports",
+      "says": "La desorientación por agnosia de puntos de referencia suele deberse a lesiones temporooccipitales derechas (lingual/parahipocampal)."
+    }
+  ],
+  "verdict": "supported"
+}

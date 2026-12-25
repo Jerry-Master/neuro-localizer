@@ -1,0 +1,27 @@
+{
+  "id": "DSC-BULBAR_LMN",
+  "claim": "Dato que distingue hipótesis: atrofia o fasciculaciones linguales (segunda motoneurona bulbar).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "63",
+      "section": "§ lengua",
+      "stance": "supports",
+      "says": "Atrofia y fasciculaciones linguales son signos de motoneurona inferior."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Combined anterior horn cell and corticospinal tract disease\"",
+      "stance": "partial",
+      "says": "En la ELA casi cualquier músculo estriado puede afectarse, salvo los esfínteres pélvicos."
+    },
+    {
+      "src": "haines2015",
+      "page": "188",
+      "section": "Síndrome bulbar medial, tabla de déficits",
+      "stance": "partial",
+      "says": "La lesión del núcleo o nervio hipogloso causa desviación de la lengua al mismo lado con atrofia muscular."
+    }
+  ],
+  "verdict": "supported"
+}

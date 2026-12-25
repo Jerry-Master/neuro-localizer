@@ -63,7 +63,7 @@
 - Con hemiparesia y signos piramidales izquierdos: ✅ `localized` LOC-CTX-002 | ctx.r.lobe_parietal | R | 0,94 | SYN.NONDOMINANT_HEMISPHERE.
 - **Esperado** (fuente): parietal posterior/unión temporoparietal derecha. **Veredicto:** lado y lóbulo correctos, confianza muy baja; **fallo de diseño:** los signos que confirman la negligencia (extinción, desviación de la mirada) se tratan como hallazgos no explicados y bajan la confianza. **Arreglo:** que LOC-CRS-041 (o una regla LOC-CTX nueva) *explique* `sensory/extinction/{S}`, `II/visual_extinction` y `gaze_deviation={O}`.
 
-**Fuentes.** StatPearls, *Spatial Neglect* — https://www.ncbi.nlm.nih.gov/books/NBK562184/ (verificada vía buscador: «failure to attend, respond, or perceive stimuli within the space contralateral to a cerebral lesion… most often involving the right posterior parietal cortex… in the absence of primary sensory or motor impairments»). Li K, Malhotra PA, *Spatial neglect*, Pract Neurol — https://pmc.ncbi.nlm.nih.gov/articles/PMC4602245/ (vía buscador: la negligencia «should be distinguished from the related phenomenon of sensory extinction»; los pacientes graves desvían la mirada hacia el lado de la lesión).
+**Fuentes.** StatPearls, *Spatial Neglect* — https://www.ncbi.nlm.nih.gov/books/NBK562184/ (verificada vía buscador). Li K, Malhotra PA, *Spatial neglect*, Pract Neurol — https://pmc.ncbi.nlm.nih.gov/articles/PMC4602245/ (vía buscador: la negligencia; los pacientes graves desvían la mirada hacia el lado de la lesión).
 
 ---
 
@@ -93,7 +93,7 @@
 
 **Respuesta ⚑ a la pregunta 2 de fase 3:** el grado MRC no debe inventarse; proponer `4` preseleccionado pero pendiente es aceptable si queda «sin confirmar». Plantar y tono no entran en «hemiparesia», pero la UI debería sugerir explorarlos (el motor los necesita).
 
-**Fuentes.** StatPearls, *Lacunar Syndromes* — https://www.statpearls.com/kb/viewarticle/44336/ (**descargada**: «Pure Motor Hemiparesis: weakness on one side of the body (face, arm, and leg) without cortical signs and sensory symptoms… most commonly the internal capsule… or… the ventral pons»). StatPearls, *Neuroanatomy, Motor Neuron* — https://www.ncbi.nlm.nih.gov/books/NBK554616/ (vía buscador: síndrome de motoneurona superior con hiperreflexia, espasticidad, Babinski; lesiones por encima de la decusación → déficit contralateral). StatPearls, *Cerebrovascular Disease* — https://www.ncbi.nlm.nih.gov/books/NBK430927/ (vía buscador: «subtle arm weakness can be picked up by performing a pronator drift»).
+**Fuentes.** StatPearls, *Lacunar Syndromes* — https://www.statpearls.com/kb/viewarticle/44336/ (**descargada**). StatPearls, *Neuroanatomy, Motor Neuron* — https://www.ncbi.nlm.nih.gov/books/NBK554616/ (vía buscador: síndrome de motoneurona superior con hiperreflexia, espasticidad, Babinski; lesiones por encima de la decusación → déficit contralateral). StatPearls, *Cerebrovascular Disease* — https://www.ncbi.nlm.nih.gov/books/NBK430927/ (vía buscador: «subtle arm weakness can be picked up by performing a pronator drift»).
 
 ---
 
@@ -120,7 +120,7 @@
 
 **Motor:** `R` (todas las variantes, también + Hoffmann): `undetermined` + `COARSE_LOCALIZATION_ONLY` — LOC-CRS-001 | cns_unspecified | L | 0,50; resumen «sistema nervioso central, lado izquierdo». **Esperado:** vía corticoespinal izquierda, altura indeterminada sin más datos. **Veredicto:** ✅ correcto para lo que hay (grueso pero honesto). **Arreglo:** ninguno en motor; en la UI, el botón «síndrome piramidal» debe proponer la expansión con opciones (hoy la pregunta no ofrece ninguna).
 
-**Fuentes.** StatPearls, *Neuroanatomy, Pyramidal Tract Lesions* — https://www.ncbi.nlm.nih.gov/books/NBK540976/ (resumen **descargado** de Europe PMC, PMID 31082020: «spasticity, hyperactive reflexes, weakness, and a Babinski sign… characteristic of an upper motor neuron (UMN) lesion»). StatPearls, *Neuroanatomy, Motor Neuron* — https://www.ncbi.nlm.nih.gov/books/NBK554616/ (vía buscador).
+**Fuentes.** StatPearls, *Neuroanatomy, Pyramidal Tract Lesions* — https://www.ncbi.nlm.nih.gov/books/NBK540976/ (resumen **descargado** de Europe PMC, PMID 31082020). StatPearls, *Neuroanatomy, Motor Neuron* — https://www.ncbi.nlm.nih.gov/books/NBK554616/ (vía buscador).
 
 ---
 
@@ -170,7 +170,7 @@
 
 **Arreglo de parser (4a+4b):** tratar «frente normal/conservada/respetada», «respeta la frente» como → central y «afecta/incluye la frente», «no arruga la frente» como → periférica; «comisura desviada a X» → lado débil = opuesto a X.
 
-**Fuentes.** StatPearls, *Facial Nerve Palsy* — https://www.ncbi.nlm.nih.gov/books/NBK549815/ (vía buscador: los ictus corticales causan «contralateral weakness of the lower two-thirds of the face, with preservation of forehead and eyelid function in about 75% of patients»; los ictus pontinos imitan una periférica). StatPearls, *Facial Nerve Anatomy and Clinical Applications* — https://www.ncbi.nlm.nih.gov/books/NBK554569/ (vía buscador: inervación bilateral del cuadrante superior; en la lesión de motoneurona superior solo se paraliza el cuadrante inferior contralateral). Merck Manual Professional, *Facial Nerve Palsy* — https://www.merckmanuals.com/professional/neurologic-disorders/neuro-ophthalmologic-and-cranial-nerve-disorders/facial-nerve-palsy (vía buscador: la central respeta la frente y permite cerrar los ojos con fuerza).
+**Fuentes.** StatPearls, *Facial Nerve Palsy* — https://www.ncbi.nlm.nih.gov/books/NBK549815/ (vía buscador: los ictus corticales debilitan la mitad baja de la cara y suelen respetar la frente; los pontinos imitan una periférica). StatPearls, *Facial Nerve Anatomy and Clinical Applications* — https://www.ncbi.nlm.nih.gov/books/NBK554569/ (vía buscador: inervación bilateral del cuadrante superior; en la lesión de motoneurona superior solo se paraliza el cuadrante inferior contralateral). Merck Manual Professional, *Facial Nerve Palsy* — https://www.merckmanuals.com/professional/neurologic-disorders/neuro-ophthalmologic-and-cranial-nerve-disorders/facial-nerve-palsy (vía buscador: la central respeta la frente y permite cerrar los ojos con fuerza).
 
 ---
 
@@ -197,7 +197,7 @@
 
 **Motor:** `req·min`: ✅ `localized` — LOC-CTX-003 | ctx.l.lobe_frontal | L | 0,79 | SYN.ISOLATED_APHASIA; resumen «Corteza frontal perisilviana izquierda (área de Broca; hemisferio dominante)». Con opcionales/completa → 0,95. En zurdo: igual + aviso `ASSUMPTION_LEFT_LANGUAGE_DOMINANCE` (correcto). Con hemiparesia y facial central derechas → LOC-CTX-001 frontal perisilviano izq. 0,79 (SYN.DOMINANT_FRONTAL_PERISYLVIAN) / putamen izq. 0,21. **Veredicto:** ✅.
 
-**Fuentes.** StatPearls, *Aphasia* — https://ncbi.nlm.nih.gov/books/NBK559315 (vía buscador: «Broca aphasia: … nonfluent, telegraphic, effortful, and dysprosodic speech… intact comprehension, varying degrees of anomia, and are unable to repeat»). StatPearls, *Neuroanatomy, Broca Area* — https://www.ncbi.nlm.nih.gov/books/NBK526096/ (vía buscador: giro frontal inferior posterior del hemisferio dominante, BA 44/45).
+**Fuentes.** StatPearls, *Aphasia* — https://ncbi.nlm.nih.gov/books/NBK559315 (vía buscador). StatPearls, *Neuroanatomy, Broca Area* — https://www.ncbi.nlm.nih.gov/books/NBK526096/ (vía buscador: giro frontal inferior posterior del hemisferio dominante, BA 44/45).
 
 ---
 
@@ -223,7 +223,7 @@
 
 **Motor:** `req·min`: ✅ `localized` — LOC-CTX-003 | ctx.l.lobe_temporal | L | 0,79 | SYN.ISOLATED_APHASIA; resumen «Corteza temporal perisilviana izquierda (área de Wernicke; hemisferio dominante)». Con opcionales → 0,95. **Veredicto:** ✅.
 
-**Fuentes.** StatPearls, *Wernicke Aphasia* — https://www.ncbi.nlm.nih.gov/books/NBK441951/ (vía buscador: «fluent aphasia characterized by markedly impaired auditory–verbal comprehension with relatively preserved rate, prosody, and grammar but frequent semantic and phonemic paraphasias, neologisms, and jargon»). StatPearls, *Aphasia* — https://ncbi.nlm.nih.gov/books/NBK559315 (vía buscador: lesión posterior → afasia fluente con comprensión alterada y parafasias).
+**Fuentes.** StatPearls, *Wernicke Aphasia* — https://www.ncbi.nlm.nih.gov/books/NBK441951/ (vía buscador). StatPearls, *Aphasia* — https://ncbi.nlm.nih.gov/books/NBK559315 (vía buscador: lesión posterior → afasia fluente con comprensión alterada y parafasias).
 
 ---
 
@@ -252,7 +252,7 @@
 
 **Motor:** `R req·min`: `undetermined` — LOC-CRS-050 | cb.r.hemisphere | R | 0,50 (resumen «cerebelo derecho»). `req+opt·min`: 0,21 + `MULTIFOCAL_OR_UNEXPLAINED` (⚑ los opcionales —marcha, lateropulsión, disartria escándida— restan en vez de sumar). `req+opt·conf`: ✅ `localized` LOC-CB-001 | cb.r.hemisphere | R | 0,95 | SYN.CEREBELLAR_HEMISPHERE. Bilateral `min`: 0,06 + multifocal; `conf`: dos hipótesis de hemisferio a 0,50 (⚑ esperado: cerebelo difuso/bilateral o tóxico-degenerativo). Solo ataxia de tronco + marcha: LOC-CRS-051 línea media 0,26. **Esperado:** hemisferio cerebeloso ipsilateral (o sus conexiones). **Veredicto:** lado correcto; confianza solo con exploración completa. **Arreglo:** que LOC-CB-001 explique marcha cerebelosa, lateropulsión ipsilateral y disartria atáxica.
 
-**Fuentes.** StatPearls, *Cerebellar Dysfunction* — https://www.ncbi.nlm.nih.gov/books/NBK562317/ (vía buscador: dificultad de coordinación, desequilibrio y trastornos de la marcha). StatPearls, *Dysdiadochokinesia* — https://www.ncbi.nlm.nih.gov/books/NBK559262/ (vía buscador). Walker HK, *The Cerebellum*, Clinical Methods — https://www.ncbi.nlm.nih.gov/books/NBK392/ (vía buscador: «Ataxia: unsteadiness or incoordination of limbs, posture, and gait»).
+**Fuentes.** StatPearls, *Cerebellar Dysfunction* — https://www.ncbi.nlm.nih.gov/books/NBK562317/ (vía buscador: dificultad de coordinación, desequilibrio y trastornos de la marcha). StatPearls, *Dysdiadochokinesia* — https://www.ncbi.nlm.nih.gov/books/NBK559262/ (vía buscador). Walker HK, *The Cerebellum*, Clinical Methods — https://www.ncbi.nlm.nih.gov/books/NBK392/ (vía buscador).
 
 ---
 
@@ -276,7 +276,7 @@
 
 **Motor:** todas las variantes: `undetermined` + `MENINGEAL_SIGNS` — LOC-CRS-053 | undetermined | bilateral | 0,50 (solo rigidez de nuca: 0,08). **Esperado:** no localizador (irritación meníngea difusa); lo correcto es avisar y sugerir pruebas. **Veredicto:** ✅ comportamiento correcto.
 
-**Fuente.** McMaster Textbook of Internal Medicine, *Meningeal Irritation Signs* — https://mcmastertextbook.one/en/chapter/785-b31.i.1.25.-meningeal-irritation-signs (**descargada**: técnica de rigidez de nuca, Brudzinski y Kernig; «Kernig sign is bilateral (as opposed to Lasègue sign in sciatica)»; Brudzinski sensible y poco específico, Kernig específico y poco sensible).
+**Fuente.** McMaster Textbook of Internal Medicine, *Meningeal Irritation Signs* — https://mcmastertextbook.one/en/chapter/785-b31.i.1.25.-meningeal-irritation-signs (**descargada**: técnica de rigidez de nuca, Brudzinski y Kernig; el Kernig es bilateral; Brudzinski sensible y poco específico, Kernig específico y poco sensible).
 
 ---
 
@@ -306,7 +306,7 @@
 - + hemiparesia y piramidal del mismo lado: ✅ `localized` LOC-SUB-005 | wm.l.internal_capsule_posterior_limb | 0,95 | SYN.SENSORIMOTOR_LACUNAR.
 - **Esperado:** hemihipoestesia pura de cara, brazo y pierna, todas las modalidades, sin signos corticales = tálamo lateral contralateral (VPL/VPM). **Veredicto:** dirección correcta, confianza baja (0,34). ⚑ Que `includes_face` ausente se interprete como «respeta la cara» no es seguro; mejor tratarlo como desconocido.
 
-**Fuentes.** StatPearls, *Lacunar Syndromes* — https://www.statpearls.com/kb/viewarticle/44336/ (**descargada**: «Pure Sensory Stroke: … unilateral numbness of the face, arm, and leg without cortical signs or motor deficits. All sensory modalities are impaired»; infarto del tálamo lateral). StatPearls, *Cerebrovascular Disease* — https://www.ncbi.nlm.nih.gov/books/NBK430927/ (vía buscador: ACP profunda → «hemisensory loss»).
+**Fuentes.** StatPearls, *Lacunar Syndromes* — https://www.statpearls.com/kb/viewarticle/44336/ (**descargada**; infarto del tálamo lateral). StatPearls, *Cerebrovascular Disease* — https://www.ncbi.nlm.nih.gov/books/NBK430927/ (vía buscador: ACP profunda → «hemisensory loss»).
 
 ---
 

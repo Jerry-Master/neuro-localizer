@@ -3,18 +3,43 @@
   "claim": "Tetraparesia con afectación bulbar/facial bilateral y mirada horizontal abolida, con mirada vertical y conciencia conservadas → base de la protuberancia bilateral (enclaustramiento).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 14.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "627",
-      "quote": "The usual cause is an infarct in the ventral pons affecting the bilateral corticospinal and corticobulbar tracts … locked-in syndrome often spares vertical eye movements and eye opening.",
-      "url": null
+      "section": "KCC 14.1",
+      "stance": "supports",
+      "says": "El síndrome de cautiverio suele deberse a un infarto pontino ventral que corta ambas vías corticoespinales y corticobulbares y respeta la mirada vertical y la apertura de los ojos."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.8",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "588",
-      "quote": "In the pontine tegmentum near the abducens nucleus, an additional important horizontal gaze center called the paramedian pontine reticular formation (PPRF) provides inputs from the cortex and other pathways to the abducens nucleus, resulting in lateral horizontal gaze.",
-      "url": null
+      "section": "KCC 13.8",
+      "stance": "supports",
+      "says": "El centro de la mirada horizontal (formación reticular pontina paramediana) está junto al núcleo del VI, en el tegmento de la protuberancia."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 15, «LOCKED-IN SYNDROME», párr. 1",
+      "stance": "supports",
+      "says": "Lesiones ventrales pontinas bilaterales causan síndrome de enclaustramiento con tetraplejía."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 15, «LOCKED-IN SYNDROME», párr. 2",
+      "stance": "supports",
+      "says": "Se conserva la conciencia y los movimientos verticales y el parpadeo; puede precederlo una hemiparesia heraldo."
+    },
+    {
+      "src": "haines2015",
+      "page": "205",
+      "section": "Cap. 6, texto tras síndrome pontino lateral (cautiverio)",
+      "stance": "supports",
+      "says": "La oclusión basilar con daño de la base del puente interrumpe las vías motoras hacia cuerpo y nervios craneales respetando la sensibilidad; el paciente percibe pero solo responde moviendo ojos o párpados."
+    },
+    {
+      "src": "schmahmann2004-15128614",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "En la base del puente la motilidad está organizada: cara y articulación rostromedial, mano ventromedial, brazo lateral a la mano y pierna caudolateral; la dismetría ipsilateral aparece con lesiones hemipontinas extensas."
     }
   ],
   "verdict": "supported",

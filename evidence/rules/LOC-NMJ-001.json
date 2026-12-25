@@ -3,11 +3,50 @@
   "claim": "Debilidad fatigable simétrica proximal/cervical/ocular/bulbar con reflejos y sensibilidad normales → unión neuromuscular (miastenia).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "327",
-      "quote": "Clinical features include generalized symmetrical weakness, especially of proximal limb muscles, neck muscles, the diaphragm, and eye muscles … Reflexes and sensory exam are normal. Characteristically, weakness becomes more severe with repeated use of a muscle … About 15% of cases have weakness involving only the extraocular muscles and eyelids, a condition called ocular myasthenia.",
-      "url": null
+      "section": "KCC 8.1",
+      "stance": "supports",
+      "says": "La miastenia da debilidad simétrica proximal, cervical, respiratoria y ocular que empeora con el uso, con reflejos y sensibilidad normales; en torno al 15 % queda limitada a los ojos."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 1, patrones de debilidad",
+      "stance": "supports",
+      "says": "La debilidad proximal generalizada orienta a miopatía o trastorno de la unión neuromuscular."
+    },
+    {
+      "src": "haines2015",
+      "page": "287",
+      "section": "Fig. 8-11, correlaciones clínicas, miastenia grave",
+      "stance": "supports",
+      "says": "En la miastenia la debilidad crece con el uso a lo largo del día; suele empezar en ojos, afecta a cara y orofaringe, y los miembros casi nunca sin compromiso facial u oral."
+    },
+    {
+      "src": "gilhus2015-26376969",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La miastenia cursa con debilidad fatigable e incluye una forma puramente ocular."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 6, Clinical Applications «Myasthenia Gravis», párr. 1",
+      "stance": "supports",
+      "says": "La miastenia gravis produce debilidad que empeora con la actividad sostenida; afecta con frecuencia a párpados y motilidad ocular (ptosis, diplopía) y a músculos faciales, masticatorios, deglutorios y del habla."
+    },
+    {
+      "src": "waxman2011",
+      "page": "30",
+      "section": "Cap. 3, «Miastenia grave»",
+      "stance": "supports",
+      "says": "En la miastenia, anticuerpos contra el receptor postsináptico causan debilidad fatigable de miembros y, en algunos casos, de musculatura ocular y de deglución, que se recupera con el reposo."
+    },
+    {
+      "src": "waxman2011",
+      "page": "288-289",
+      "section": "Cap. 25, caso 1",
+      "stance": "supports",
+      "says": "La fatiga progresiva de músculos oculares y masticatorios sin déficit sensitivo señala la unión neuromuscular; la respuesta decreciente a la estimulación repetida y los anticuerpos lo confirman."
     }
   ],
   "verdict": "supported"

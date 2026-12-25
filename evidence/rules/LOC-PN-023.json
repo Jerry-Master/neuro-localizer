@@ -3,11 +3,17 @@
   "claim": "Hipoestesia/parestesias en territorio del mediano sin debilidad → mediano, probablemente en el túnel carpiano (patrón sensitivo).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
-      "page": "361",
-      "quote": "the abductor pollicis brevis, which abducts the thumb perpendicular to the plane of the palm … Symptoms often include sensory loss in the first, second, and third digits, as well as prominent paresthesias that are most bothersome at night",
-      "url": null
+      "src": "blumenfeld2021",
+      "page": "363",
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "En el túnel carpiano se debilita el abductor corto del pulgar y se altera la sensibilidad de los tres primeros dedos, con parestesias sobre todo nocturnas."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The carpal tunnel syndrome\"",
+      "stance": "partial",
+      "says": "El túnel carpiano es el atrapamiento habitual del mediano y puede presentarse sobre todo con síntomas sensitivos nocturnos en la mano."
     }
   ],
   "verdict": "partial",

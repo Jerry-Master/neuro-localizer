@@ -16,5 +16,5 @@ Fase alfa: **todas las versiones son `0.x.y`**. El paso a 1.0 lo decide Jose.
 2. **Una subida por PR**, no por commit. Si un PR toca reglas y motor, sube las dos constantes una vez cada una.
 3. **Historial por regla.** `algo/src/rule-history.ts`: `since` (versión que la añadió) y `changed` (última versión que la cambió). Edita **solo** las entradas de las reglas que toca tu PR. `test/rule-history.test.ts` exige una entrada por regla.
 4. **Changelog.** Cada PR que sube `RULESET_VERSION` añade una sección en `docs/CHANGELOG-ruleset.md`: reglas añadidas/cambiadas/eliminadas, la evidencia de cada cambio (`evidence/…`) y el antes/después en los casos dorados.
-5. **Evidencia.** Una regla nueva o cambiada lleva su fichero en `evidence/rules/<ID>.yaml` con fuente de nivel 1 (ver `evidence/README.md`).
+5. **Evidencia.** Una regla nueva o cambiada lleva su fichero en `evidence/rules/<ID>.json` con fuente de nivel 1 (ver `evidence/README.md`).
 6. El léxico no tiene versión: sus fuentes van en `evidence/lexicon/` con el mismo formato.

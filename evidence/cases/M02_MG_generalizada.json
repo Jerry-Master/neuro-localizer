@@ -3,11 +3,11 @@
   "claim": "Miastenia generalizada: ptosis + disfagia + debilidad proximal fatigables, ROT normales → Unión neuromuscular postsináptica",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "327",
-      "quote": "Clinical features include generalized symmetrical weakness, especially of proximal limb muscles, neck muscles, the diaphragm, and eye muscles … Reflexes and sensory exam are normal. Characteristically, weakness becomes more severe with repeated use of a muscle … About 15% of cases have weakness involving only the extraocular muscles and eyelids, a condition called ocular myasthenia.",
-      "url": null
+      "section": "KCC 8.1",
+      "stance": "supports",
+      "says": "La miastenia da debilidad simétrica proximal, cervical, respiratoria y ocular que empeora con el uso, con reflejos y sensibilidad normales; en torno al 15 % queda limitada a los ojos."
     }
   ],
   "verdict": "supported",

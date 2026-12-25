@@ -1,0 +1,13 @@
+{
+  "id": "DSC-PALMAR_CUTANEOUS_SPARED",
+  "claim": "Dato que distingue hipótesis: eminencia tenar (rama cutánea palmar, sale antes del túnel) indemne.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The median nerve\", anatomía (rama cutánea palmar)",
+      "stance": "supports",
+      "says": "La rama cutánea palmar, que inerva la piel de la eminencia tenar, se desprende antes del retináculo flexor y no pasa por el túnel carpiano."
+    }
+  ],
+  "verdict": "supported"
+}

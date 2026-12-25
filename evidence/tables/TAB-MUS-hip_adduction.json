@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-hip_adduction",
+  "claim": "hip_adduction: raíces L2, L3, L4 (principal L3), nervio obturator.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "324",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "Los aductores dependen del obturador, L2-L4."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "El obturador (L2-L4) inerva los aductores."
+    }
+  ],
+  "verdict": "supported"
+}

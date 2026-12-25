@@ -3,11 +3,11 @@
   "claim": "IV par derecho (diplopía vertical) → IV par derecho (o núcleo troclear izquierdo)",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.3",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "576",
-      "quote": "in trochlear nerve palsy there is vertical diplopia. If the weakness is severe, the affected eye may show hypertropia … Patients … can improve the diplopia by looking up (chin tuck) and by tilting the head away from the affected eye",
-      "url": null
+      "section": "KCC 13.3",
+      "stance": "supports",
+      "says": "La parálisis del IV da diplopía vertical, con el ojo afectado más alto si es intensa; mejora inclinando la cabeza hacia el lado sano y bajando el mentón."
     }
   ],
   "verdict": "supported",

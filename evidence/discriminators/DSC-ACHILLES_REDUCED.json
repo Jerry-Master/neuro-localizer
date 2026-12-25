@@ -1,0 +1,27 @@
+{
+  "id": "DSC-ACHILLES_REDUCED",
+  "claim": "Dato que distingue hipótesis: aquíleo disminuido (S1 / división tibial).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Sciatic nerve\", síndrome de lesión completa",
+      "stance": "supports",
+      "says": "La lesión ciática completa debilita la flexión de rodilla, todos los músculos bajo la rodilla (incluida la flexión plantar) y altera la sensibilidad correspondiente."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "333",
+      "section": "Tabla 8.6",
+      "stance": "partial",
+      "says": "La radiculopatía S1 reduce el reflejo aquíleo y la flexión plantar."
+    },
+    {
+      "src": "haines2015",
+      "page": "322",
+      "section": "Fig. 8-23, reflejos miotáticos",
+      "stance": "partial",
+      "says": "El reflejo aquíleo explora el segmento S1."
+    }
+  ],
+  "verdict": "supported"
+}

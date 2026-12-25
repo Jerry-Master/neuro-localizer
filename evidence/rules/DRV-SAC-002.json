@@ -1,0 +1,47 @@
+{
+  "id": "DRV-SAC-002",
+  "claim": "Disfunción esfinteriana o reflejos sacros (anal/bulbocavernoso) abolidos.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "333",
+      "section": "KCC 8.4",
+      "stance": "supports",
+      "says": "La afectación de raíces S2-S4 causa retención o rebosamiento urinario, estreñimiento, hipotonía rectal e incontinencia."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Disturbances of sphincter function\"",
+      "stance": "supports",
+      "says": "La pérdida precoz de esfínteres con anestesia en silla es típica de cono y cola de caballo; lesiones altas extensas también afectan esfínteres."
+    },
+    {
+      "src": "haines2015",
+      "page": "440",
+      "section": "Síndrome de la cola de caballo",
+      "stance": "supports",
+      "says": "La compresión de raíces sacras causa retención o incontinencia por rebosamiento y bajo tono del esfínter anal."
+    },
+    {
+      "src": "haines2015",
+      "page": "439",
+      "section": "Fig. 9-12, hernia que afecta raíces descendentes",
+      "stance": "supports",
+      "says": "Con raíces sacras comprimidas se pierden el reflejo bulbocavernoso y el anal."
+    },
+    {
+      "src": "tabrah2022-35180641",
+      "section": "Resumen",
+      "stance": "contradicts",
+      "says": "El tono anal al tacto rectal es poco sensible para compresión de la cauda.",
+      "resolution": "El signo solo usa el tono alterado; el normal no descarta nada."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 21, control de la micción",
+      "stance": "partial",
+      "says": "El esfínter uretral externo depende de motoneuronas S2-S4; la pérdida del control descendente por lesiones más altas deja micción refleja con vaciado incompleto, y lesiones encefálicas pueden dar incontinencia de urgencia."
+    }
+  ],
+  "verdict": "supported"
+}

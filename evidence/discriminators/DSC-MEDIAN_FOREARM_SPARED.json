@@ -1,0 +1,13 @@
+{
+  "id": "DSC-MEDIAN_FOREARM_SPARED",
+  "claim": "Dato que distingue hipótesis: músculos del mediano en antebrazo conservados.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The pronator syndrome\" y lesiones proximales del mediano",
+      "stance": "supports",
+      "says": "La afectación de músculos del antebrazo indica lesión del mediano por encima del carpo."
+    }
+  ],
+  "verdict": "supported"
+}

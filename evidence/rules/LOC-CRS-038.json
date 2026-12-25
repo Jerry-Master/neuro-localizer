@@ -1,0 +1,39 @@
+{
+  "id": "LOC-CRS-038",
+  "claim": "Hallazgo poco específico (anisocoria aislada) → nivel más concreto que permite la exploración: anisocoria aislada: causa fisiológica, farmacológica, pupila tónica (Adie) o traumática; no localiza.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «Pupillary Inequality (Anisocoria)», párr. 3",
+      "stance": "supports",
+      "says": "Con anisocoria y reflejo luminoso normal en ambos ojos hay que pensar en anisocoria fisiológica, Horner o irritación simpática."
+    },
+    {
+      "src": "george2019-31857545",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La anisocoria fisiológica (≥0,4 mm) es frecuente en personas sanas."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "583",
+      "section": "§ anisocoria",
+      "stance": "partial",
+      "says": "La patología de retina o nervio óptico no causa anisocoria, por el reflejo consensual."
+    },
+    {
+      "src": "haines2015",
+      "page": "431",
+      "section": "Cap. 9, hernia del uncus",
+      "stance": "partial",
+      "says": "Una midriasis unilateral puede ser el primer signo de herniación uncal, antes de otros déficits oculomotores."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 9, reflejo fotomotor",
+      "stance": "partial",
+      "says": "La comparación de respuestas directa y consensual permite distinguir fallo aferente (retina/nervio óptico) de eferente (III/Edinger-Westphal)."
+    }
+  ],
+  "verdict": "supported"
+}

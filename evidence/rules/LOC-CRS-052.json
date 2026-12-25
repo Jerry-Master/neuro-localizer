@@ -1,0 +1,39 @@
+{
+  "id": "LOC-CRS-052",
+  "claim": "Hallazgo poco específico (debilidad fatigable) → nivel más concreto que permite la exploración: unión neuromuscular (debilidad fatigable: miastenia o Lambert-Eaton).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "326-327",
+      "section": "KCC 8.1",
+      "stance": "supports",
+      "says": "Debilidad fatigable se debe a miastenia; Lambert-Eaton es otra enfermedad de la unión, habitualmente paraneoplásica."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, miastenia (tras la tabla 8-5), párr. 2",
+      "stance": "supports",
+      "says": "La miastenia debe considerarse ante diplopía o ptosis indolora sin afectación pupilar; la debilidad aumenta con el esfuerzo sostenido y puede imitar parálisis de pares oculomotores."
+    },
+    {
+      "src": "haines2015",
+      "page": "287",
+      "section": "Vía corticoespinal, Correlaciones clínicas (miastenia)",
+      "stance": "supports",
+      "says": "La miastenia se caracteriza por fatigabilidad progresiva durante el día, con inicio frecuente ocular."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 6, Clinical Applications «Myasthenia Gravis»",
+      "stance": "supports",
+      "says": "La debilidad que empeora con la actividad sostenida es característica de la miastenia, que afecta a la transmisión neuromuscular; predomina en párpados, ojos, cara, masticación, deglución y habla."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 5, Clinical Applications «Disorders That Affect the Presynaptic Terminal»",
+      "stance": "supports",
+      "says": "Los síndromes miasteniformes, incluido Lambert-Eaton (paraneoplásico, presináptico), causan debilidad y fatigabilidad muscular."
+    }
+  ],
+  "verdict": "supported"
+}

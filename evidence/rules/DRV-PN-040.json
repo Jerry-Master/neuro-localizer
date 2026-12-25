@@ -1,0 +1,20 @@
+{
+  "id": "DRV-PN-040",
+  "claim": "Caída de muñeca y dedos de un lado (extensores débiles).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "363",
+      "section": "Neuropatía radial",
+      "stance": "supports",
+      "says": "La lesión radial en el surco espiral produce muñeca caída, debilidad de extensores, supinación y pérdida sensitiva radial."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Lesions within the spiral groove of the humerus\"",
+      "stance": "supports",
+      "says": "La lesión radial en el canal espiral produce muñeca y dedos caídos respetando el tríceps; si el braquiorradial está respetado la lesión es más distal."
+    }
+  ],
+  "verdict": "supported"
+}

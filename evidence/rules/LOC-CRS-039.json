@@ -1,0 +1,40 @@
+{
+  "id": "LOC-CRS-039",
+  "claim": "Hallazgo poco específico (ptosis parcial aislada) → nivel más concreto que permite la exploración: ptosis … aislada: III parcial, Horner, unión neuromuscular si es fatigable o músculo elevador.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "585",
+      "section": "KCC 13.6 ptosis",
+      "stance": "supports",
+      "says": "Causas de ptosis: III, Horner, miastenia (fatigable), masa orbitaria y dermatochalasis."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «Etiologies of Apraxia of Eyelid Opening», párr. 6",
+      "stance": "supports",
+      "says": "Una ptosis leve aparece en la lesión oculosimpática (con miosis); también en unión neuromuscular y miopatías."
+    },
+    {
+      "src": "haines2015",
+      "page": "309",
+      "section": "Eferencias de nervios craneales, Correlaciones clínicas",
+      "stance": "supports",
+      "says": "La ptosis puede deberse a miastenia (a menudo inicial) o a lesión del III."
+    },
+    {
+      "src": "haines2015",
+      "page": "367",
+      "section": "Vías pupilares, síndrome de Horner",
+      "stance": "supports",
+      "says": "El Horner da ptosis con miosis y anhidrosis del mismo lado."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 6, Clinical Applications «Myasthenia Gravis»",
+      "stance": "partial",
+      "says": "La miastenia afecta con frecuencia párpados (ptosis) y movimientos oculares (diplopía), con debilidad que aumenta al mantener la actividad."
+    }
+  ],
+  "verdict": "supported"
+}

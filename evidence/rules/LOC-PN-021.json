@@ -3,11 +3,23 @@
   "claim": "Debilidad de flexión de dedos 1–3, pronación y flexión de muñeca además de la mano tenar → mediano proximal (codo/antebrazo).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
-      "page": "361",
-      "quote": "\"Preacher's hand\" or \"orator's hand\" in proximal median nerve lesions … In an attempt to make a fist, the hand may assume a \"preacher's hand\" … pose",
-      "url": null
+      "src": "blumenfeld2021",
+      "page": "363",
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "La lesión proximal del mediano impide flexionar los primeros dedos al cerrar el puño (mano de predicador)."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The pronator syndrome\"",
+      "stance": "supports",
+      "says": "La lesión del mediano en el antebrazo proximal (pronador) da dolor local y puede afectar musculatura flexora y el territorio sensitivo, incluida la mano."
+    },
+    {
+      "src": "rodner2013-23637145",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El interóseo anterior da déficit motor, mientras el síndrome del pronador cursa con dolor volar y sin debilidad clara."
     }
   ],
   "verdict": "supported"

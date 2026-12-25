@@ -3,11 +3,37 @@
   "claim": "Rinne negativo (conducción ósea > aérea) en un oído → hipoacusia de conducción: oído externo o medio ipsilateral, no nervio VIII.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 12.5 (Rinne y Weber)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "528",
-      "quote": "In conductive hearing loss, bone conduction is greater than air conduction because bone conduction bypasses problems in the external or middle ear.",
-      "url": null
+      "section": "KCC 12.5 (Rinne y Weber)",
+      "stance": "supports",
+      "says": "En la hipoacusia de transmisión la conducción ósea supera a la aérea porque evita el oído externo y medio."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "528",
+      "section": "KCC 12.5",
+      "stance": "supports",
+      "says": "La hipoacusia conductiva se debe a oído externo o medio y se distingue de la coclear/nerviosa."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 11, «Rinne Test», párr. 2",
+      "stance": "supports",
+      "says": "Rinne negativo indica hipoacusia de conducción (Weber al lado afecto); en la neurosensorial el Rinne es positivo y Weber va al lado sano."
+    },
+    {
+      "src": "haines2015",
+      "page": "380",
+      "section": "Vías auditivas, Correlaciones clínicas (prueba de Rinne)",
+      "stance": "supports",
+      "says": "Un Rinne invertido (negativo) indica hipoacusia de conducción en ese oído, por problema de oído externo o medio; el Weber se lateraliza al oído afecto en conducción y al sano en neurosensorial."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 10, hipoacusia conductiva frente a neurosensorial, prueba de Weber",
+      "stance": "partial",
+      "says": "La hipoacusia conductiva se debe a oído externo o medio y la neurosensorial a cóclea o nervio; en la conductiva el Weber lateraliza al oído afectado, en la neurosensorial al sano."
     }
   ],
   "verdict": "supported",

@@ -3,25 +3,70 @@
   "claim": "Paraparesia con pérdida termoalgésica y vibración/posición conservadas → médula anterior. Con nivel: su altura. Sin nivel, con tacto conservado y brazos explorados normales: médula anterior torácica, altura no determinable (tope 0,8).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "292",
-      "quote": "Damage to the anterolateral pathways causes loss of pain and temperature sensation below the level of the lesion, and damage to the anterior horn cells produces lower motor neuron weakness at the level of the lesion. With larger lesions, the lateral corticospinal tracts may also be involved",
-      "url": null
+      "section": "KCC 7.4 y Figura 7.10",
+      "stance": "supports",
+      "says": "La lesión medular anterior quita dolor y temperatura por debajo y debilita los músculos de su nivel; si es mayor, añade signos de primera motoneurona."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.2 (shock medular)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "286",
-      "quote": "In acute, severe lesions such as trauma, there is often initially a phase of spinal shock characterized by flaccid paralysis below the lesion, loss of tendon reflexes",
-      "url": null
+      "section": "KCC 7.2 (shock medular)",
+      "stance": "supports",
+      "says": "En la lesión medular aguda grave hay primero una fase de shock, con parálisis flácida y reflejos abolidos por debajo."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3 (paraparesia)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "245",
-      "quote": "LOCATIONS RULED IN: Bilateral leg areas of the primary motor cortex along the medial surface of the frontal lobes; lateral corticospinal tracts below T1 in the spinal cord",
-      "url": null
+      "section": "KCC 6.3 (paraparesia)",
+      "stance": "supports",
+      "says": "La paraparesia de primera motoneurona se localiza en las áreas de la pierna de ambos lóbulos frontales mediales o en la médula por debajo de T1."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Clinical Manifestations of Spinal Cord Ischemia», párr. 1",
+      "stance": "supports",
+      "says": "La isquemia espinal anterior da paraplejía aguda flácida, nivel de dolor y temperatura, posición y vibración conservadas e incontinencia; la posterior, lo inverso."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Arterial Spinal Cord Infarction», párr. 1",
+      "stance": "supports",
+      "says": "El infarto medular es casi siempre de la arteria espinal anterior, de inicio brusco con dolor, sobre todo torácico bajo y cono."
+    },
+    {
+      "src": "haines2015",
+      "page": "436",
+      "section": "Fig. 9-10, síndrome medular anterior",
+      "stance": "supports",
+      "says": "La lesión anterior deja parálisis y analgesia térmica y dolorosa bilaterales por debajo, con fallo de vejiga e intestino, mientras la posición, la vibración y el tacto fino se conservan."
+    },
+    {
+      "src": "haines2015",
+      "page": "174",
+      "section": "Trombosis de la arteria espinal anterior",
+      "stance": "supports",
+      "says": "El infarto espinal anterior empieza flácido y se vuelve espástico, hiperrefléxico y con Babinski entre un día y varias semanas; es más habitual en segmentos torácicos y lumbosacros salvo trauma."
+    },
+    {
+      "src": "zalewski2019-30264146",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El infarto medular espontáneo suele alcanzar el máximo déficit en menos de 12 h; hay pérdida sensitiva en casi todos y a menudo solo termoalgésica."
+    },
+    {
+      "src": "novy2006-16908737",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La isquemia medular adopta patrones anterior, posterior, unilateral, central y transverso; los unilaterales anteriores y posteriores no son raros."
+    },
+    {
+      "src": "waxman2011",
+      "page": "68",
+      "section": "Cap. 6, «Arterias radiculares» (arteria de Adamkiewicz)",
+      "stance": "partial",
+      "says": "La oclusión del gran aporte radicular de la médula inferior, poco frecuente, causa paraplejía con pérdida sensitiva en las piernas e incontinencia."
     }
   ],
   "verdict": "partial",
