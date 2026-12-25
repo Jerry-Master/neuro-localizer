@@ -54,5 +54,6 @@
       "says": "Una polineuropatía se muestra con pérdida distal simétrica en pies, piernas, manos y antebrazos, aquíleos abolidos, atrofia distal y marcha en estepaje."
     }
   ],
-  "verdict": "supported"
+  "verdict": "supported",
+  "notes": "0.23.0: con pérdida solo de vibración y posición y aquíleos sin disminuir, la etiqueta nombra también los cordones posteriores y el tope es 0,5 (criterio propio)."
 }

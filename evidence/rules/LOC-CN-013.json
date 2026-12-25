@@ -35,5 +35,6 @@
       "says": "III, IV, V1 y VI salen por la fisura orbitaria superior; V2, por el agujero redondo; el II, por el conducto óptico."
     }
   ],
-  "verdict": "supported"
+  "verdict": "supported",
+  "notes": "0.23.0: la desaturación al rojo cuenta como afectación del nervio óptico de ese ojo."
 }

@@ -20,8 +20,8 @@ const PALSY = (n: 3 | 4 | 6): Cond => ({ val: `/cranial_nerves/eom/cn${n}_palsy/
 const DC_OTHER: Cond = abn(...["vibration", "proprioception"].flatMap((m) => [`/sensory/regions/${m}/*/{O}`, `/sensory/areas/${m}/*/{O}`]));
 const ORBIT = ["/cranial_nerves/eom/cn3_palsy/{S}", "/cranial_nerves/eom/cn4_palsy/{S}", "/cranial_nerves/eom/cn6_palsy/{S}", "/cranial_nerves/eom/diplopia", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/**", "/cranial_nerves/V/sensation/*/V1/{S}", "/cranial_nerves/V/corneal_reflex/{S}"];
 /** Optic nerve of the SAME side: a relative afferent defect or a monocular field loss of the other eye does not count. */
-const II: Cond = fn("abn", { items: [{ g: "/cranial_nerves/II/acuity/{S}" }, { g: "/cranial_nerves/II/fundus/{S}" }, { g: "/cranial_nerves/II/rapd", v: ["{S}"] }, { g: "/cranial_nerves/II/visual_fields", obj: { eye: "{S}" } }] });
-const II_EXPL = ["/cranial_nerves/II/acuity/{S}", "/cranial_nerves/II/acuity_measured/{S}", "/cranial_nerves/II/rapd#{S}", "/cranial_nerves/II/fundus/{S}", "/cranial_nerves/II/visual_fields#{S}"];
+const II: Cond = fn("abn", { items: [{ g: "/cranial_nerves/II/acuity/{S}" }, { g: "/cranial_nerves/II/fundus/{S}" }, { g: "/cranial_nerves/II/rapd", v: ["{S}"] }, { g: "/cranial_nerves/II/visual_fields", obj: { eye: "{S}" } }, { g: "/signs/cn/red_desaturation/{S}" }] });
+const II_EXPL = ["/cranial_nerves/II/acuity/{S}", "/cranial_nerves/II/acuity_measured/{S}", "/cranial_nerves/II/rapd#{S}", "/cranial_nerves/II/fundus/{S}", "/cranial_nerves/II/visual_fields#{S}", "/signs/cn/red_desaturation/{S}"];
 const V2: Cond = abn("/cranial_nerves/V/sensation/*/V2/{S}");
 const V12: Cond = abn("/cranial_nerves/V/sensation/*/V1/{S}", "/cranial_nerves/V/sensation/*/V2/{S}", "/cranial_nerves/V/corneal_reflex/{S}");
 
@@ -193,7 +193,7 @@ export const CENTRAL_RULES: LocRule[] = [
 
   L("LOC-CN-013", "side", { all: [{ any: [{ atLeast: 2, of: [PALSY(3), PALSY(4), PALSY(6)] }, { all: [{ any: [PALSY(3), PALSY(4), PALSY(6)] }, V12] }, { all: [PALSY(6), sign("SIGN.HORNER")] }] },
       ...NO(weak("S"), weak("O"), abn("/fatigability/**"), sign("SIGN.CROSSED_SENSORY_FACE_BODY"), sign("SIGN.APPENDICULAR_ATAXIA", "any"))] },
-    "Varios nervios del ojo {S_f} afectados a la vez (III, IV o VI, con o sin la rama oftálmica del trigémino o un Horner): seno cavernoso o fisura orbitaria superior {s}, donde van juntos. Si además baja la visión de ese ojo, vértice de la órbita. Requiere estudio urgente.",
+    "Varios nervios del ojo {S} afectados a la vez (III, IV o VI, con o sin la rama oftálmica del trigémino o un Horner): seno cavernoso o fisura orbitaria superior {s}, donde van juntos. Si además baja la visión de ese ojo, vértice de la órbita. Requiere estudio urgente.",
     "Several nerves of the {S} eye affected together (III, IV or VI, with or without the ophthalmic trigeminal branch or a Horner): {s} cavernous sinus or superior orbital fissure, where they run together. If vision in that eye also falls, orbital apex. Needs urgent work-up.",
     { level: "cranial_nerve", lesionSide: "ipsi", prior: 1, cap: 0.9, lesion_pattern: "focal",
       structure: { atlas_id: "cn.6.{s}.nerve", es: "Seno cavernoso o fisura orbitaria superior (lado {s})", en: "{s} cavernous sinus or superior orbital fissure" },

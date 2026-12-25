@@ -95,7 +95,9 @@ export const B03_RULES: LocRule[] = [
       structure: { atlas_id: "", es: "Unión neuromuscular presináptica (de forma difusa)", en: "Presynaptic neuromuscular junction (diffuse)" },
       syndrome: { code: "SYN.LAMBERT_EATON", es: "Patrón de Lambert-Eaton", en: "Lambert-Eaton pattern" }, territory: null,
       explains: ["/motor/**", "/reflexes/deep_tendon/**", "/gait/**", "/fatigability/**", "/cranial_nerves/eyelids/**", "/cranial_nerves/IX_X/**", "/speech/*"],
-      contradicts: [{ when: abn("/sensory/**"), kind: "incompatible" }, { when: UMN_ANY, kind: "incompatible" }],
+      contradicts: [{ when: abn("/sensory/**"), kind: "incompatible" }, { when: UMN_ANY, kind: "incompatible" },
+        // 0.23.0: myotonia comes from the muscle fibre; the junction does not give it, not even with facilitation
+        { when: abn("/signs/movement/myotonia"), kind: "hard" }],
       discriminators: [{ id: "DSC-SENSORY_ALL_NORMAL", weight: 1 }, { id: "DSC-DISTAL_WEAK", weight: -1 }, { id: "DSC-DIPLOPIA_OPHTHALMOPARESIS", weight: -1 }],
       highlight: [], camera: { focus: "", view: "auto" }, layers: [],
       suggest: [{ pointer: "/signs/maneuvers/facilitation", always: true, with: ["LOC-NMJ-002", "LOC-PNP-002"], es: "Reexplorar reflejos y fuerza tras 10 s de contracción máxima: la facilitación (aumento) orienta a Lambert-Eaton frente a Guillain-Barré motor.", en: "Re-examine reflexes and strength after 10 s of maximal contraction: facilitation (increase) points to Lambert-Eaton rather than motor Guillain-Barré." }, { pointer: "/fatigability", es: "Fuerza y reflejos tras 10 s de ejercicio: la facilitación apoya Lambert-Eaton.", en: "Strength and reflexes after 10 s of exercise: facilitation supports Lambert-Eaton." }] },

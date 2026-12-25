@@ -432,7 +432,9 @@ export const SYNDROME_RULES: LocRule[] = [
       highlight: [...BILAT("pns.lumbosacral.{x}.sural"), ...BILAT("pns.lumbosacral.{x}.tibial"), ...BILAT("pns.lumbosacral.{x}.superficial_peroneal")],
       camera: { focus: "", view: "auto" }, layers: ["peripheral_nerves"] },
     // 0.22.0: only root dermatomes recorded: two roots of the same level (or the cauda) cannot be told apart from it
-    [{ when: fn("dermatomesOnly"), set: { cap: 0.5, approximate: true, structure: { atlas_id: "", es: "Nervios periféricos de los dos pies, o las raíces L5–S1 de los dos lados", en: "Peripheral nerves of both feet, or the L5–S1 roots on both sides" } } }]),
+    [{ when: fn("dermatomesOnly"), set: { cap: 0.5, approximate: true, structure: { atlas_id: "", es: "Nervios periféricos de los dos pies, o las raíces L5–S1 de los dos lados", en: "Peripheral nerves of both feet, or the L5–S1 roots on both sides" } } },
+     // 0.23.0: vibration and position alone, with the ankle jerks not reduced: posterior columns or nerves (last: it wins)
+     { when: fn("distalDcOnly"), set: { cap: 0.5, approximate: true, structure: { atlas_id: "", es: "Nervios periféricos de los dos pies, o cordones posteriores de la médula", en: "Peripheral nerves of both feet, or the posterior columns of the cord" } } }]),
 
   // ALG-F-09 (c): reflexes may still be present in the first days of Guillain-Barré; symmetric leg weakness without any central
   // marker or pyramidal sign keeps the polyradiculoneuropathy in the differential (approximate, capped; variant below).
@@ -484,8 +486,8 @@ export const SYNDROME_RULES: LocRule[] = [
       suggest: [{ pointer: "/cranial_nerves/IX_X", es: "Función bulbar y respiratoria: la crisis miasténica es una urgencia.", en: "Bulbar and respiratory function: myasthenic crisis is an emergency." }] }),
 
   L("LOC-MUS-001", "none", { all: [fn("proximalSym"), { not: UMN_ANY }] },
-    "Debilidad proximal y simétrica de cinturas con sensibilidad normal y reflejos conservados o disminuidos en proporción a la debilidad: músculo (patrón miopático).",
-    "Symmetric proximal (limb-girdle) weakness with normal sensation and reflexes preserved or reduced in proportion to the weakness: muscle (myopathic pattern).",
+    "Debilidad proximal y simétrica de cinturas: músculo (patrón miopático). Lo esperable es sensibilidad normal y reflejos conservados o disminuidos en proporción a la debilidad.",
+    "Symmetric proximal (limb-girdle) weakness: muscle (myopathic pattern). Expected: normal sensation and reflexes preserved or reduced in proportion to the weakness.",
     { level: "muscle", lesionSide: "bilateral", prior: 0, lesion_pattern: "diffuse",
       structure: { atlas_id: "", es: "Músculo (de forma difusa, de predominio proximal)", en: "Muscle (diffuse, proximal predominance)" },
       syndrome: { code: "SYN.MYOPATHY", es: "Síndrome miopático", en: "Myopathic syndrome" }, territory: null,

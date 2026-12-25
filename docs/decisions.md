@@ -131,4 +131,9 @@ Orden: por comienzo del intervalo y, si coincide, la menos precisa primero (`202
 - (1) Los topes nuevos son criterio propio: raíz con su reflejo vivo 0,5; dos raíces iguales sin más datos que el dermatoma 0,5; Lambert-Eaton con facilitación 0,9.
 - (2) La ausencia de facilitación no resta: no aparece en todos los pacientes.
 - (3) Hemiparesia con pérdida de posición en el lado contrario: ninguna lesión única del motor la explica; el hallazgo se muestra como no explicado.
-- (4) No reproducido: el pie caído derecho da peroneo común 0,78 en los dos lados, y el Lasègue con Lhermitte mantiene L5 en 0,95 con el Lhermitte sin explicar.
+- (4) No reproducido en esta ronda (el pie caído sí se reprodujo después, ver D-0.23.0): el Lasègue con Lhermitte mantiene L5 en 0,95 con el Lhermitte sin explicar.
+
+## D-0.23.0 — Ruleset 0.23.0: cuarta ronda de pruebas (2026-12-25, ⚑ pendiente de Jose y de validación clínica)
+- (1) Criterio propio: tope 0,6 del pie caído sin inversión explorada, prior 1 de T1 y L3, peso de la miotonía contra Lambert-Eaton y tope 0,5 de la pérdida distal de vibración y posición.
+- (2) El pie caído de D-0.22.0 (4) era un fallo real: se había probado con varios músculos peroneos, no con la dorsiflexión sola y la hipoestesia por zona.
+- (3) Una lesión de la protuberancia derecha deja sin explicar la debilidad de la pierna derecha. Es lo esperable: la vía motora se cruza en el bulbo, así que da debilidad izquierda.

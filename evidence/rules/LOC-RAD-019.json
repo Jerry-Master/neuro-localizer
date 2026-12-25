@@ -1,0 +1,28 @@
+{
+  "id": "LOC-RAD-019",
+  "claim": "Debilidad de los músculos intrínsecos de la mano (cubital y mediano) con hipoestesia en la cara medial del brazo → raíz T1.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting T1\"",
+      "stance": "supports",
+      "says": "La lesión de T1 altera la sensibilidad medial del brazo y debilita interóseos, lumbricales y músculos de la eminencia tenar; el reflejo flexor de los dedos puede bajar."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "364",
+      "section": "Cap. 9, neuropatía cubital",
+      "stance": "supports",
+      "says": "La radiculopatía T1 entra en el diferencial de la neuropatía cubital: afecta al dermatoma T1 (medial y alto en el brazo) o a músculos de la mano inervados por el mediano."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "330",
+      "section": "KCC 8.3",
+      "stance": "supports",
+      "says": "La radiculopatía T1 puede interrumpir, rara vez, la vía simpática y causar un síndrome de Horner."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Raíz poco frecuente: la regla exige su dermatoma, o dos músculos de nervios distintos. La frecuencia (prior 1, frente a 1,5 de las demás) es criterio propio."
+}

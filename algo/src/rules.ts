@@ -388,9 +388,9 @@ export const LOCALIZE: LocRule[] = [
 
   // Radiculopathies: one rule per root, generated from data/roots.ts.
   ...RADIC_ROOTS.map((r): LocRule => ({
-    id: r.locRule, stage: "localize", forEach: "side", root: r.root, validation: "corrected_pending_recheck", review: `${MB} LOC-RAD-051`,
+    id: r.locRule, stage: "localize", forEach: "side", root: r.root, validation: r.narrow ? "pending" : "corrected_pending_recheck", review: r.narrow ? "0.23.0 (pending clinical review)" : `${MB} LOC-RAD-051`,
     when: { all: [{ any: [
-      sign(`SIGN.MYOTOME_${r.root}`), fn("mainRootWeak"),
+      sign(`SIGN.MYOTOME_${r.root}`), r.narrow ? { all: [fn("mainRootWeak"), sign(`SIGN.DERMATOME_${r.root}`)] } : fn("mainRootWeak"),
       // MedBot ronda 3: L5 always a differential when a peroneal or L5-dermatome pattern is present.
       ...(r.root === "L5" ? [sign("SIGN.PERONEAL_MOTOR_PATTERN"), sign("SIGN.DEEP_PERONEAL_PATTERN"),
         { all: [sign("SIGN.DERMATOME_L5"), fn("weakIn", { groups: ["ankle_dorsiflexion"], definite: false })] }] : []),
@@ -466,7 +466,7 @@ NRM_RULE.validation = "approved";
 const PR8 = "medical-review.md PR #8";
 const PR8_APPROVED = ["LOC-BS-033", "LOC-PN-023", "LOC-PN-060", "LOC-PN-070", "LOC-CN-004", "LOC-CTX-007", "LOC-CTX-008", "DRV-CRB-001", "DRV-PN-030", "LOC-SUB-001"];
 const PR8_CORRECTED = ["LOC-CTX-006", "LOC-SUB-006", "LOC-SUB-007", "LOC-BS-032", "LOC-BS-040", "LOC-BS-041", "LOC-NMJ-002", "LOC-MUS-002",
-  "LOC-PN-061", "LOC-PLX-010", "LOC-AUT-001", "LOC-BS-034", ...RADIC_ROOTS.map((r) => r.locRule)];
+  "LOC-PN-061", "LOC-PLX-010", "LOC-AUT-001", "LOC-BS-034", ...RADIC_ROOTS.filter((r) => !r.narrow).map((r) => r.locRule)];
 for (const r of RULES) {
   if (PR8_APPROVED.includes(r.id)) { r.validation = "approved"; r.review = `${PR8} ${r.id}`; }
   else if (PR8_CORRECTED.includes(r.id)) { r.validation = "corrected_pending_recheck"; r.review = `${PR8} ${r.id} (cambio aplicado en 0.9.0)`; }
@@ -478,6 +478,6 @@ const PR9 = "medical-review.md «ruleset 0.9.0»";
 for (const r of RULES) {
   if (["LOC-AUT-002", "LOC-NMJ-003", "LOC-AUT-001", "LOC-BS-040", "LOC-PNP-002", "LOC-NMJ-002"].includes(r.id)) { r.validation = "corrected_pending_recheck"; r.review = `${PR9} ${r.id} (cambio aplicado en 0.9.1)`; }
   else if (r.id === "LOC-CN-011") { r.validation = "approved"; r.review = `${PR9} ${r.id}`; }
-  else if (["LOC-SUB-001", "LOC-PLX-010", "LOC-CTX-009", "LOC-SC-010", "DRV-MOT-006"].includes(r.id) || RADIC_ROOTS.some((x) => x.locRule === r.id && x.plexus === "brachial")) { r.validation = "pending"; r.review = "0.9.2 NeuroQA overconfidence round (isolated arm monoparesis / arm + UMN signs): new or changed after review, pending MedBot"; }
+  else if (["LOC-SUB-001", "LOC-PLX-010", "LOC-CTX-009", "LOC-SC-010", "DRV-MOT-006"].includes(r.id) || RADIC_ROOTS.some((x) => x.locRule === r.id && x.plexus === "brachial" && !x.narrow)) { r.validation = "pending"; r.review = "0.9.2 NeuroQA overconfidence round (isolated arm monoparesis / arm + UMN signs): new or changed after review, pending MedBot"; }
   else if (["LOC-BS-031", "LOC-SC-002", "LOC-CTX-005", "LOC-SC-008", "LOC-SC-009"].includes(r.id)) { r.validation = "pending"; r.review = `0.9.1 NeuroQA round (Brown-Séquard/Wallenberg shortcuts): changed after review, pending MedBot`; }
 }

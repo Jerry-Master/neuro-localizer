@@ -58,6 +58,17 @@
         "/motor/groups/ankle_plantarflexion/R"
       ],
       "rule_id": "DRV-MOT-005"
+    },
+    {
+      "id": "D5",
+      "code": "SIGN.MYOTOME_T1",
+      "body_side": "L",
+      "supporting_findings": [
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/thumb_abduction/L",
+        "/motor/groups/finger_flexion/L"
+      ],
+      "rule_id": "DRV-RAD-005"
     }
   ],
   "hypotheses": [
@@ -141,8 +152,8 @@
       "contradicting": [],
       "reasoning_step_ids": [
         "S1",
-        "S6",
-        "S8"
+        "S7",
+        "S9"
       ],
       "rule_ids": [
         "LOC-MN-001",
@@ -236,8 +247,8 @@
       ],
       "reasoning_step_ids": [
         "S1",
-        "S7",
-        "S8"
+        "S8",
+        "S9"
       ],
       "rule_ids": [
         "LOC-SC-004",
@@ -392,6 +403,30 @@
     },
     {
       "id": "S6",
+      "stage": "derive",
+      "template_id": "drv.rad.005",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "root": "T1",
+        "affected": 2,
+        "controls": 1
+      },
+      "text": "Debilidad en 2 músculos de nervios distintos con raíz principal T1 y músculos de raíces vecinas mejor conservados: compatible con miotomo T1 izquierdo.",
+      "supporting_findings": [
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/thumb_abduction/L",
+        "/motor/groups/finger_flexion/L"
+      ],
+      "rule_ids": [
+        "DRV-RAD-005"
+      ],
+      "derived_sign_ids": [
+        "D5"
+      ]
+    },
+    {
+      "id": "S7",
       "stage": "localize",
       "template_id": "loc.mn.001",
       "params": {
@@ -433,7 +468,7 @@
       "supporting_steps": []
     },
     {
-      "id": "S7",
+      "id": "S8",
       "stage": "localize",
       "template_id": "loc.sc.004",
       "params": {
@@ -462,7 +497,7 @@
       "supporting_steps": []
     },
     {
-      "id": "S8",
+      "id": "S9",
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
@@ -480,8 +515,8 @@
         "RNK-DISC-001"
       ],
       "supporting_steps": [
-        "S6",
-        "S7"
+        "S7",
+        "S8"
       ]
     }
   ],

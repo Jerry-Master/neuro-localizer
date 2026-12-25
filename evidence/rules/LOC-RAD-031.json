@@ -1,0 +1,21 @@
+{
+  "id": "LOC-RAD-031",
+  "claim": "Debilidad de cuádriceps o aductores con hipoestesia en la cara anterior baja del muslo y rotuliano disminuido → raíz L3.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting L3\"",
+      "stance": "supports",
+      "says": "La lesión de L3 altera la sensibilidad anterior baja del muslo y medial de la rodilla, debilita psoas, cuádriceps y aductores, y puede bajar el rotuliano."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "343",
+      "section": "Caso clínico del cap. 8, discusión",
+      "stance": "supports",
+      "says": "Las radiculopatías L2 y L3 son mucho menos frecuentes que la L4 y no suelen dar cambios sensitivos por debajo de la rodilla."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Raíz poco frecuente: la regla exige su dermatoma, o dos músculos de nervios distintos. El prior 1 es criterio propio."
+}
