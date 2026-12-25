@@ -317,7 +317,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
       const unexplained = norm.abnormal.filter((f) => !contraSet.has(f.pointer) && !explains.includes(f.pointer)).map((f) => f.pointer);
       let parts: GyrusPart[] = [];
       if (tpl.gyri && (lesion === "L" || lesion === "R")) {
-        const g = gyriOf(norm.abnormal.filter((f: Fact) => explains.includes(f.pointer)), S ?? opp(lesion), lesion, locale, !!tpl.gyri.medial);
+        const g = gyriOf(norm.abnormal.filter((f: Fact) => explains.includes(f.pointer)), S ?? opp(lesion), lesion, locale, tpl.gyri.medial ?? false);
         parts = g.parts;
         if (parts.length) {
           const base = tpl.gyri, known = new Set(g.atlas.map((a) => a.atlas_id));
@@ -334,9 +334,11 @@ export const localize = (examIn: any, options: Options = {}): any => {
       const otherSide = !!tpl.clearSign && unexplained.length > 0 && norm.abnormal.filter((f) => unexplained.includes(f.pointer)).every((f) => neverBy(never, f));
       if (otherSide) tpl = { ...tpl, cap: Math.min(tpl.cap ?? 1, INCOMPATIBLE_CAP), approximate: true };
       // MedBot ronda 3 (RNK-PARS-001): findings that are only weak evidence (MRC 4+/5−) weigh 0.5.
-      bd.explained = r2(explains.reduce((a, x) => a + wt(x), 0)); bd.unexplained = r2(unexplained.reduce((a, x) => a + wt(x), 0));
+      bd.explained = r2(explains.reduce((a, x) => a + wt(x), 0)); const same = unexplained.filter((p) => matches(tpl.once ?? [], p));
+      bd.unexplained = r2(unexplained.filter((p) => !same.includes(p)).reduce((a, x) => a + wt(x), 0) + (same.length ? Math.max(...same.map(wt)) : 0));
       const w = RANK_RULE.weights;
-      const fit = r2(bd.explained * w.explained - bd.unexplained * w.unexplained - bd.hard * w.hard - bd.incompatible * w.incompatible - bd.soft * w.soft + bd.discriminators);
+      const fit = r2(bd.explained * w.explained - bd.unexplained * w.unexplained - bd.hard * w.hard - bd.incompatible * w.incompatible - bd.soft * w.soft + bd.discriminators
+        + Math.max(0, same.length - 1) * w.explained); // `once`: the other fields of the same sign do not favour a rival that explains it either
       return { rule, order, S, root: rule.root, otherSide, parts, tpl, lesion, span, explains, explainsSpecific, unexplained, contradicting: uniq(contra), signIds: uniq(r.signIds),
         cites: uniq(r.cites), discs, breakdown: bd, fit, prior: tpl.prior, params: { ...r.params }, ctx,
         incClauses, disc: discs.map((d) => ({ weight: d.weight, findings: d.findings })) };

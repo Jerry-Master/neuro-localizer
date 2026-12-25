@@ -52,12 +52,13 @@ const join = (xs: string[], and: string) => (xs.length < 2 ? xs.join("") : `${xs
  *  Weakness of the other part comes from its fibres in the white matter below, which is told apart from the gyri.
  *  0.26.0: a finding of the other surface names no gyrus here (abulia with a middle cerebral lesion, graphesthesia with an anterior one):
  *  the name of a gyrus never contradicts the territory of the rule.
+ *  «both»: an extensive lesion (or two) that takes the two surfaces.
  *  Gyri with a finding among the ones the hypothesis explains. `S` = side of the body of the hypothesis (opposite to the cortex). */
-export function gyriOf(explained: Fact[], S: Side, lesion: Side, locale: "es" | "en", medial: boolean) {
-  const hits = GYRI.filter((g) => g.on === (medial ? "medial" : "lateral")).map((g) => ({ g, ptrs: explained.filter((f) => g.hit(f.pointer, f.value, S)).map((f) => f.pointer) })).filter((x) => x.ptrs.length);
+export function gyriOf(explained: Fact[], S: Side, lesion: Side, locale: "es" | "en", medial: boolean | "both") {
+  const hits = GYRI.filter((g) => medial === "both" || g.on === (medial ? "medial" : "lateral")).map((g) => ({ g, ptrs: explained.filter((f) => g.hit(f.pointer, f.value, S)).map((f) => f.pointer) })).filter((x) => x.ptrs.length);
   const s = lesion.toLowerCase();
   const parts: GyrusPart[] = hits.map(({ g, ptrs }) => ({ atlas_id: `ctx.${s}.${g.atlas[0]}`, label: g.band ? `${g.name[locale]} (${g.band[locale]})` : g.name[locale], findings: ptrs }));
-  const deep = explained.filter((f) => (medial ? ARM(f.pointer, S) || FACE(f.pointer, S) : LEG(f.pointer, S))).map((f) => f.pointer);
+  const deep = medial === "both" ? [] : explained.filter((f) => (medial ? ARM(f.pointer, S) || FACE(f.pointer, S) : LEG(f.pointer, S))).map((f) => f.pointer);
   if (parts.length && deep.length) parts.push({ atlas_id: `wm.${s}.corona_radiata`, findings: deep, label: medial
     ? (locale === "es" ? "sustancia blanca subyacente o cápsula interna (fibras de cara y brazo)" : "underlying white matter or internal capsule (face and arm fibres)")
     : (locale === "es" ? "sustancia blanca subyacente (fibras de la pierna)" : "underlying white matter (leg fibres)") });

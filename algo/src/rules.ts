@@ -174,7 +174,19 @@ export const LOCALIZE: LocRule[] = [
       camera: { focus: "ctx.{s}.lobe_temporal", view: "lateral_{s}" } } },
       // 0.26.0: weakness of the arm (≤ 3/5) or a gaze palsy is not inferior division alone (Blumenfeld 3e Table 10.1).
       { when: { all: [{ val: "/mental_status/language/aphasia_type", in: MCA_FLUENT }, { any: [fn("weakIn", { side: "S", limb: "arm", maxBase: 3 }), fn("abn", { items: [{ g: "/cranial_nerves/eom/horizontal_gaze_palsy" }, { g: "/cranial_nerves/eom/gaze_deviation" }] })] }] },
-        set: { territory: vt("terr.mca.{s}.territory", "ACM {s_f}", "{s} MCA") } }] },
+        set: { territory: vt("terr.mca.{s}.territory", "ACM {s_f}", "{s} MCA") } },
+      // 0.26.0: an anomic aphasia does not single out the inferior division.
+      { when: { val: "/mental_status/language/aphasia_type", in: ["anomic"] }, set: { territory: vt("terr.mca.{s}.territory", "ACM {s_f}", "{s} MCA") } },
+      // 0.26.0: perisylvian aphasia with a weakness that prevails in the leg: neither artery alone gives both. One extensive lesion or two, never a division of the middle cerebral.
+      { when: { all: [{ val: "/mental_status/language/aphasia_type", in: ["broca", "wernicke", "global", "conduction", "transcortical_sensory", "mixed_transcortical"] }, { any: [sign("SIGN.HEMIPARESIS_LEG_GT_ARM"), sign("SIGN.MONOPARESIS_LEG")] }] }, set: {
+      cap: 0.6, approximate: true,
+      gyri: { es: "Corteza {s_f}, lesión extensa o dos lesiones", en: "{s} cortex, extensive lesion or two lesions", medial: "both" },
+      structure: { atlas_id: "ctx.{s}.hemisphere", es: "Corteza perisilviana y frontal medial {s_f}: lesión extensa o dos lesiones", en: "{s} perisylvian and medial frontal cortex: extensive lesion or two lesions" },
+      territory: vt("terr.mca.{s}.territory", "ACM y ACA {s_f}", "{s} MCA and ACA"),
+      explains: ["/mental_status/**", ...HEMI_EXPLAINS, "/reflexes/frontal_release/**", "/sphincters/bladder", "/cranial_nerves/eom/gaze_deviation", "/cranial_nerves/eom/horizontal_gaze_palsy", "/cranial_nerves/II/visual_fields#{S}", ...HEMI_SENSORY, "/sensory/cortical/**"],
+      never: ["/reflexes/frontal_release/grasp/{O}"],
+      highlight: [{ atlas_id: "ctx.{s}.paracentral", role: "candidate" }, { atlas_id: "ctx.{s}.superiorfrontal", role: "candidate" }, { atlas_id: "terr.mca.{s}.territory", role: "territory" }, { atlas_id: "terr.aca.{s}.territory", role: "territory" }, ...CST_PATH(1)],
+      camera: { focus: "ctx.{s}.hemisphere", view: "lateral_{s}" } } }] },
 
   { id: "LOC-CTX-002", stage: "localize", forEach: "side", validation: "pending", review: `${MB} LOC-CTX-001(c)`,
     // ALG-F-22: an acute flaccid hemiplegia can be proportional and have no pyramidal sign yet, exactly as in LOC-CTX-001.
