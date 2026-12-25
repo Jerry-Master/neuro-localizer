@@ -61,7 +61,7 @@ export const PNS_RULES: LocRule[] = [
       explains: [...SACRAL, "/sensory/overall/*", "/reflexes/deep_tendon/achilles/*", "/reflexes/plantar/*", "/reflexes/clonus/**",
         ...["ankle_plantarflexion", "knee_flexion", "hip_extension"].map((g) => `/motor/groups/${g}/*`), "/sensory/regions/*/S1/*", "/gait/*"],
       contradicts: [],
-      discriminators: [{ id: "DSC-LEGS_SYMMETRIC", weight: 1 }, { id: "DSC-EXTENSOR_PLANTAR", weight: 1 }, { id: "DSC-PATELLAR_KEPT_ACHILLES_LOST", weight: 0.5 }, { id: "DSC-SPHINCTER", weight: 0.5 },
+      discriminators: [{ id: "DSC-LEGS_SYMMETRIC", weight: 1 }, { id: "DSC-EXTENSOR_PLANTAR", weight: 1 }, { id: "DSC-PATELLAR_KEPT_ACHILLES_LOST", weight: 0.5 }, 
         { id: "DSC-LEGS_ASYMMETRIC", weight: -1.5 }, { id: "DSC-PATELLAR_REDUCED", weight: -1.5 }, { id: "DSC-POLYRADICULAR", weight: -1 },
         { id: "DSC-SACRAL_SPARING", weight: -2 }], // ALG-F-08: the conus holds the sacral segments themselves
       // registry 0.4.0: Onuf nucleus + sacral parasympathetic (S2–S4) when sphincter function is impaired.

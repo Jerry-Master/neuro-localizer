@@ -20,13 +20,15 @@
       "src": "adams1996-8912489",
       "section": "Resumen",
       "stance": "contradicts",
-      "says": "La compresión cervical puede dar paraparesia con un nivel sensitivo torácico nítido sin síntomas en los brazos."
+      "says": "La compresión cervical puede dar paraparesia con un nivel sensitivo torácico nítido sin síntomas en los brazos.",
+      "resolution": "0.17.0: se añade la médula cervical con brazos aún normales."
     },
     {
       "src": "hellmann2013-22575059",
       "section": "Resumen",
       "stance": "contradicts",
-      "says": "Un nivel sensitivo torácico puede originarse en la médula cervical o en el encéfalo, varios segmentos por encima."
+      "says": "Un nivel sensitivo torácico puede originarse en la médula cervical o en el encéfalo, varios segmentos por encima.",
+      "resolution": "0.17.0: se añade la médula cervical con brazos aún normales."
     },
     {
       "src": "brazis2022",
@@ -55,6 +57,6 @@
       "says": "Los reflejos cutáneos abdominales se integran entre T7 y T12 (superiores T7-T10, inferiores T10-T12)."
     }
   ],
-  "verdict": "partial",
+  "verdict": "corrected",
   "notes": "0.14.0 (ALG-B-07): con brazos normales, la vía corticoespinal está afectada por debajo de T1 o en la cara medial de ambos lóbulos frontales (p. 245); las lesiones medulares son la causa frecuente y grave (p. 246). Sin nivel sensitivo no se fija la altura (T1–T12 abierto) y se pide. Con pérdida termoalgésica y tacto conservado dispara LOC-SC-005, no esta. El tope 0,7 y los pesos de discriminadores son criterio de revisión. 0.14.1 (revisión PR #29; MedBot B-1 (b), I-5): exige signos de primera motoneurona en ambas piernas (un signo esfinteriano solo hacía «médula torácica 0,70» de una cola de caballo flácida); los hallazgos supraespinales (habla, nervios craneales, estado mental, dismetría de brazos) son incompatibles y limitan la regla a 0,3 aproximada: una médula por debajo de T1 no los produce (neuroanatomía básica, sin cita; criterio de revisión)."
 }

@@ -1,0 +1,20 @@
+{
+  "id": "DSC-REPETITION_SPARED",
+  "claim": "Dato que distingue hipótesis: afasia con repetición conservada, a favor de origen subcortical o de territorio frontera.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "901",
+      "section": "KCC 19.6, afasias transcorticales",
+      "stance": "supports",
+      "says": "Las afasias que respetan la repetición son frecuentes en lesiones de los ganglios basales o del tálamo dominantes; una lesión subcortical grande también puede dar afasia global."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «MCA Syndrome», párr. 7",
+      "stance": "partial",
+      "says": "Los infartos estriatocapsulares pueden acompañarse de afasia u otros signos corticales."
+    }
+  ],
+  "verdict": "supported"
+}

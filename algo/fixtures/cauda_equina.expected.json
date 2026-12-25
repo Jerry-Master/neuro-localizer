@@ -608,7 +608,7 @@
         "to": "L5",
         "discriminators": "DSC-SACRAL_LEVEL:-3,DSC-LEG_AREFLEXIA:-1,DSC-POLYRADICULAR:-1,DSC-LEGS_ASYMMETRIC:-0.5"
       },
-      "text": "Nivel sensitivo y paresia o signos de primera motoneurona en miembros inferiores: médula transversa L4–L5 (1–2 segmentos por encima del nivel termoalgésico). En contra: nivel sensitivo en segmentos sacros (orienta al cono medular); arreflexia o hiporreflexia de la pierna (segunda motoneurona; también posible en el shock medular); debilidad de segunda motoneurona en miotomas no contiguos (polirradicular); afectación de piernas asimétrica (radicular).",
+      "text": "Nivel sensitivo y paresia o signos de primera motoneurona en miembros inferiores: médula transversa L4–L5. El nivel sensitivo es un límite inferior: la lesión está en él o más arriba, a veces en la médula cervical aunque el nivel sea torácico; la resonancia debe cubrir toda la médula por encima. En contra: nivel sensitivo en segmentos sacros (orienta al cono medular); arreflexia o hiporreflexia de la pierna (segunda motoneurona; también posible en el shock medular); debilidad de segunda motoneurona en miotomas no contiguos (polirradicular); afectación de piernas asimétrica (radicular).",
       "supporting_findings": [
         "/sensory/regions/pain_temp/S1/R",
         "/sensory/regions/pain_temp/S3/R",

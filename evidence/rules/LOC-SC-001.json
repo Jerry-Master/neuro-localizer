@@ -59,19 +59,22 @@
       "src": "adams1996-8912489",
       "section": "Resumen",
       "stance": "contradicts",
-      "says": "La compresión cervical puede dar paraparesia con un nivel sensitivo torácico nítido sin síntomas en los brazos."
+      "says": "La compresión cervical puede dar paraparesia con un nivel sensitivo torácico nítido sin síntomas en los brazos.",
+      "resolution": "0.17.0: el texto presenta el nivel sensitivo como límite inferior y pide ver toda la médula por encima."
     },
     {
       "src": "hellmann2013-22575059",
       "section": "Resumen",
       "stance": "contradicts",
-      "says": "Un nivel sensitivo torácico puede originarse en la médula cervical o en el encéfalo, varios segmentos por encima."
+      "says": "Un nivel sensitivo torácico puede originarse en la médula cervical o en el encéfalo, varios segmentos por encima.",
+      "resolution": "0.17.0: el texto presenta el nivel sensitivo como límite inferior y pide ver toda la médula por encima."
     },
     {
       "src": "simmons1986-3824062",
       "section": "Resumen",
       "stance": "contradicts",
-      "says": "La mielopatía cervical compresiva indolora puede presentarse con nivel sensitivo torácico."
+      "says": "La mielopatía cervical compresiva indolora puede presentarse con nivel sensitivo torácico.",
+      "resolution": "0.17.0: el texto presenta el nivel sensitivo como límite inferior y pide ver toda la médula por encima."
     },
     {
       "src": "snider2023-36819931",
@@ -86,6 +89,6 @@
       "says": "Los dermatomas se solapan y varían entre personas; como el solapamiento es menor para dolor y temperatura que para tacto y vibración, la prueba dolorosa es la más precisa para fijar el nivel de una lesión medular."
     }
   ],
-  "verdict": "supported",
+  "verdict": "corrected",
   "notes": "La lesión suele estar 1–2 segmentos por encima del nivel termoalgésico (las fibras ascienden 2–3 segmentos al cruzar)."
 }

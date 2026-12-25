@@ -25,8 +25,9 @@
       "src": "krishnan2020-32890049",
       "section": "Resumen",
       "stance": "contradicts",
-      "says": "El síndrome del interóseo anterior corresponde a una forma de amiotrofia neurálgica con constricciones fasciculares al nivel del epicóndilo o más arriba, no a compresión en antebrazo."
+      "says": "El síndrome del interóseo anterior corresponde a una forma de amiotrofia neurálgica con constricciones fasciculares al nivel del epicóndilo o más arriba, no a compresión en antebrazo.",
+      "resolution": "0.17.0: el texto añade la lesión fascicular más alta y la amiotrofia neurálgica."
     }
   ],
-  "verdict": "supported"
+  "verdict": "corrected"
 }

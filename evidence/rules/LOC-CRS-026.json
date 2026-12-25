@@ -13,7 +13,8 @@
       "page": "103",
       "section": "Cap. 3, Fig. 3-8, lesión del núcleo del VI (4)",
       "stance": "contradicts",
-      "says": "La lesión del núcleo del VI no da un déficit aislado de abducción, sino parálisis de la mirada conjugada horizontal hacia ese lado."
+      "says": "La lesión del núcleo del VI no da un déficit aislado de abducción, sino parálisis de la mirada conjugada horizontal hacia ese lado.",
+      "resolution": "0.17.0: el núcleo sale de la lista: queda nervio o fascículo."
     },
     {
       "src": "blumenfeld2021",
@@ -23,5 +24,5 @@
       "says": "La lesión del nervio VI limita la abducción de un ojo; la del núcleo causa parálisis de la mirada horizontal homolateral de ambos ojos."
     }
   ],
-  "verdict": "supported"
+  "verdict": "corrected"
 }

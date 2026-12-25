@@ -13,8 +13,9 @@
       "src": "brazis2022",
       "section": "cap. 4, \"Lesions affecting C8\"",
       "stance": "contradicts",
-      "says": "El reflejo flexor de los dedos corresponde a C8-T1."
+      "says": "El reflejo flexor de los dedos corresponde a C8-T1.",
+      "resolution": "0.17.0: rango ampliado a C7–T1."
     }
   ],
-  "verdict": "supported"
+  "verdict": "corrected"
 }

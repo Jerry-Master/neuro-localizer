@@ -26,7 +26,8 @@
       "src": "brazis2022",
       "section": "Cap. 7, defectos cuadrantánopsicos por lesión occipital, temporal o parietal (series de cuadrantanopsias)",
       "stance": "contradicts",
-      "says": "En una serie de cuadrantanopsias superiores, la gran mayoría eran occipitales y solo una minoría temporales o parietales."
+      "says": "En una serie de cuadrantanopsias superiores, la gran mayoría eran occipitales y solo una minoría temporales o parietales.",
+      "resolution": "0.17.0: la corteza occipital pasa a ser la primera opción también en las cuadrantanopsias."
     },
     {
       "src": "haines2015",

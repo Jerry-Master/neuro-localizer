@@ -18,14 +18,16 @@
       "page": "287",
       "section": "Cap. 25, «Músculos»",
       "stance": "contradicts",
-      "says": "En las enfermedades musculares los reflejos tendinosos suelen estar disminuidos."
+      "says": "En las enfermedades musculares los reflejos tendinosos suelen estar disminuidos.",
+      "resolution": "0.17.0: los reflejos algo disminuidos ya no restan; solo la abolición generalizada."
     },
     {
       "src": "waxman2011",
       "page": "189-190",
       "section": "Cap. 13, «Músculos» y cuadro 13-2",
       "stance": "contradicts",
-      "says": "En la debilidad de origen muscular el tono puede bajar y los reflejos tendinosos reducirse o abolirse."
+      "says": "En la debilidad de origen muscular el tono puede bajar y los reflejos tendinosos reducirse o abolirse.",
+      "resolution": "0.17.0: los reflejos algo disminuidos ya no restan; solo la abolición generalizada."
     },
     {
       "src": "lundberg2017-29079590",
@@ -34,5 +36,5 @@
       "says": "Los criterios EULAR/ACR puntúan variables clínicas y de laboratorio para estimar la probabilidad de miopatía inflamatoria."
     }
   ],
-  "verdict": "supported"
+  "verdict": "corrected"
 }

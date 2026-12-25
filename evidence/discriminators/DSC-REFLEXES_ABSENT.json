@@ -1,0 +1,21 @@
+{
+  "id": "DSC-REFLEXES_ABSENT",
+  "claim": "Dato que distingue hipótesis: reflejos abolidos de forma generalizada (nervio o raíz antes que unión neuromuscular o músculo).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Polyneuropathy\"",
+      "stance": "partial",
+      "says": "La polineuropatía combina trastorno sensitivo e hipo/arreflexia, lo que la separa de unión neuromuscular o músculo."
+    },
+    {
+      "src": "waxman2011",
+      "page": "287",
+      "section": "Cap. 25, «Músculos»",
+      "stance": "partial",
+      "says": "En las enfermedades musculares los reflejos tendinosos suelen estar disminuidos."
+    }
+  ],
+  "verdict": "partial",
+  "notes": "0.17.0: antes también contaba la hiporreflexia leve, que las fuentes admiten en miastenia y miopatía."
+}

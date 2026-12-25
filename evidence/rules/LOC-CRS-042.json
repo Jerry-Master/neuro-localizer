@@ -13,19 +13,22 @@
       "page": "261",
       "section": "Cordón posterior, Correlaciones clínicas",
       "stance": "contradicts",
-      "says": "La astereognosia suele señalar lesión del lóbulo parietal, es decir, focal."
+      "says": "La astereognosia suele señalar lesión del lóbulo parietal, es decir, focal.",
+      "resolution": "0.17.0: los signos corticales, las praxias y la negligencia ya no usan esta regla."
     },
     {
       "src": "van2006-16511641",
       "section": "Resumen",
       "stance": "contradicts",
-      "says": "Los reflejos primitivos son muy frecuentes en adultos sanos, aumentan con la edad y no predicen deterioro cognitivo."
+      "says": "Los reflejos primitivos son muy frecuentes en adultos sanos, aumentan con la edad y no predicen deterioro cognitivo.",
+      "resolution": "0.17.0: los reflejos de liberación frontal aislados pasan a LOC-CRS-072, que no localiza."
     },
     {
       "src": "neuroscience2024",
       "section": "cap. 33, consecuencias del daño prefrontal",
       "stance": "contradicts",
-      "says": "Lesiones prefrontales por ictus, trauma o tumor quirúrgico pueden cambiar conducta, iniciativa y atención con percepción, lenguaje y motor normales: el patrón apunta a prefrontal lateral u orbitofrontal/medial."
+      "says": "Lesiones prefrontales por ictus, trauma o tumor quirúrgico pueden cambiar conducta, iniciativa y atención con percepción, lenguaje y motor normales: el patrón apunta a prefrontal lateral u orbitofrontal/medial.",
+      "resolution": "0.17.0: el texto ya no descarta una lesión focal frontal o temporal."
     },
     {
       "src": "blumenfeld2021",
@@ -35,5 +38,5 @@
       "says": "Los reflejos primitivos en adultos reaparecen con lesiones frontales."
     }
   ],
-  "verdict": "supported"
+  "verdict": "corrected"
 }

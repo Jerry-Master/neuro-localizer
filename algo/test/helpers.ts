@@ -85,6 +85,7 @@ export const EXPECTED_TOP: Record<string, string> = {
   asa_infarct_day0_flaccid: "LOC-SC-005", cauda_equina_symmetric_central_disc: "LOC-CE-001", guillain_barre_early_reflexes_kept: "LOC-PNP-002",
   spastic_paraparesis_no_level: "LOC-SC-011", parasagittal_meningioma: "LOC-CTX-012", asa_infarct_day7_spastic: "LOC-SC-005",
   central_cord_sacral_sparing: "LOC-SC-006", brown_sequard_incomplete_left_sphincters: "LOC-SC-002",
+  mca_superior_sensorimotor_left: "LOC-CTX-001", // 0.17.0 own case (replaces the pending ones)
   // 0.15.0 acute phase (ALG-F-09 d)
   stroke_acute_flaccid_right: "LOC-CTX-001",
 };
