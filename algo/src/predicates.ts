@@ -301,6 +301,35 @@ const sameSideHemi = (ctx: Ctx, a: any): Res => {
   const face = [...z.face, ...zonesOf(ctx.exam, s).face.abn.filter((p) => !z.face.includes(p))];
   return face.length && z.up.length && z.leg.length ? yes([...face, ...z.up, ...z.leg]) : NO;
 };
+/** 0.18.0 (ALG-F-15): shape of a central sensory deficit, from body areas, the face (V) and hemibody patterns. A deficit recorded only by
+ * dermatome or nerve is not a shape. One-sided shapes need the other side free. */
+const sensShape = (ctx: Ctx, a: any): Res => {
+  const isDist = (p: string) => p.startsWith("/sensory/regions/");
+  const of = (s: Side) => {
+    const z = zonesOf(ctx.exam, s), all = Object.values(z).flatMap((x) => x.abn);
+    const at = (re: RegExp) => all.filter((p) => re.test(p));
+    return { z, all, face: z.face.abn, perioral: at(/^\/sensory\/areas\/[^/]+\/perioral\//), hand: at(/^\/sensory\/areas\/[^/]+\/(hand|fingers)\//), arm: at(/^\/sensory\/areas\/[^/]+\/(shoulder|arm|forearm)\//) };
+  };
+  if (a.shape === "both_hands" || a.shape === "perioral") {
+    const L = of("L"), R = of("R");
+    if (a.shape === "perioral") return L.perioral.length && R.perioral.length && ![L, R].some((x) => x.arm.length || x.z.leg.abn.length || x.z.trunk.abn.length) ? yes([...L.perioral, ...R.perioral]) : NO;
+    if (!L.hand.length || !R.hand.length || [L, R].some((x) => x.face.length || x.z.leg.abn.length || x.z.trunk.abn.length)) return NO;
+    // a central sign is needed: position, vibration or object recognition lost in both hands (touch or pinprick alone = nerves first)
+    const obj = ["L", "R"].map((s) => `/sensory/cortical/stereognosis/${s}`).filter((p) => get(ctx.exam, p) === "impaired");
+    const dc = (x: typeof L) => x.hand.some((p) => /\/(vibration|proprioception)\//.test(p));
+    return obj.length === 2 || (dc(L) && dc(R)) ? yes([...L.hand, ...R.hand, ...obj]) : NO;
+  }
+  const s = side(ctx, a.side), x = of(s);
+  if (!x.all.length || of(opp(s)).all.length || x.all.every(isDist)) return NO;
+  const body = !!(x.z.trunk.abn.length || x.z.sacral.abn.length), leg = !!x.z.leg.abn.length, up = [...x.z.arm.abn, ...x.z.hand.abn];
+  const cheiro = x.face.length && x.hand.length && !x.z.arm.abn.length && !leg && !body;
+  const ok: Record<string, unknown> = {
+    cheiro_oral: cheiro && (x.perioral.length || x.z.arm.nor.length),
+    face_arm: x.face.length && up.length && !leg && !(cheiro && (x.perioral.length || x.z.arm.nor.length)),
+    leg: leg && !up.length && !x.face.length && !body,
+    hand: x.z.hand.abn.length && !x.face.length && !x.z.arm.abn.length && !leg && !body };
+  return ok[a.shape] ? yes(x.all) : NO;
+};
 /** DRV-SEN-006: posterior-column level S + pain/temperature level O, pain level ≥1 segment below. */
 const hemicord = (ctx: Ctx, a: any): Res => {
   const s = side(ctx, a?.side);
@@ -561,11 +590,12 @@ const sacralSparing = (ctx: Ctx): Res => {
   return below.length ? yes([...spared, ...below]) : NO;
 };
 /** Sacral autonomic/reflex dysfunction: anal tone, voluntary contraction, bladder, bowel, anal/bulbocavernosus reflexes. */
-const sphincter = (ctx: Ctx): Res => {
+/** `of: "sacral"` leaves the bladder out: retention alone also comes from the pons, the cord, drugs or the prostate (ALG-F-19). */
+const sphincter = (ctx: Ctx, a?: any): Res => {
   const c: string[] = [];
   const chk: [string, string[]][] = [["/sphincters/anal_tone", ["reduced", "absent"]], ["/sphincters/voluntary_anal_contraction", ["reduced", "absent"]],
     ["/sphincters/bladder", ["retention", "overflow_incontinence"]], ["/sphincters/bowel", ["incontinence"]]];
-  for (const [p, bad] of chk) if (bad.includes(String(get(ctx.exam, p)))) c.push(p);
+  for (const [p, bad] of chk) if (!(a?.of === "sacral" && p === "/sphincters/bladder") && bad.includes(String(get(ctx.exam, p)))) c.push(p);
   for (const r of ["anal", "bulbocavernosus"]) for (const s of ["L", "R"]) if (["reduced", "absent"].includes(String(get(ctx.exam, `/reflexes/superficial/${r}/${s}`)))) c.push(`/reflexes/superficial/${r}/${s}`);
   return c.length ? yes(c) : NO;
 };
@@ -844,5 +874,5 @@ export const PREDICATES: Record<string, (ctx: Ctx, args: any) => Res> = {
   ataxia, midlineAtaxia, bodyPain: bodyPainFn, level, dissocStt, dissocDc, crossed, sameSideHemi, hemicord, myotome, dermatome,
   multiNerve, mainRootWeak, rootListedWeak, multiNerveThisRoot, mainRootSpared, rootReflexNormal, peroneal, deepPeroneal, territoryLoss,
   legNormal, weakIn, flaccid, mus, musBetter, dtrIs, sensIs, sensoryDeficit, zones, legSymmetry, saddle, sphincter,
-  polyradicular, centralMarker, sttOnly, sacralSparing, dissocPT, examinedNormal, cordDistribution: (ctx: Ctx): Res => cordDistribution(ctx) ? yes([]) : NO, noSensoryRegions, pyramidalSolid, legWeakProx, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
+  sensShape, polyradicular, centralMarker, sttOnly, sacralSparing, dissocPT, examinedNormal, cordDistribution: (ctx: Ctx): Res => cordDistribution(ctx) ? yes([]) : NO, noSensoryRegions, pyramidalSolid, legWeakProx, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
 };

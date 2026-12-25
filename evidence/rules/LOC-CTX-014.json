@@ -1,0 +1,28 @@
+{
+  "id": "LOC-CTX-014",
+  "claim": "Hipoestesia de una sola pierna con signo sensitivo cortical → lóbulo paracentral opuesto.",
+  "sources": [
+    {
+      "src": "waxman2011",
+      "page": "174",
+      "section": "Cap. 12, cerebral anterior (fig. 12-17)",
+      "stance": "supports",
+      "says": "La pérdida de fuerza y sensibilidad limitada a la pierna opuesta corresponde a la cerebral anterior."
+    },
+    {
+      "src": "haines2015",
+      "page": "236",
+      "section": "Oclusión de ramas distales de la cerebral anterior",
+      "stance": "supports",
+      "says": "La oclusión de ramas distales de la cerebral anterior da déficit motor y sensitivo limitado a pie, pierna y muslo opuestos, por afectar los giros paracentrales."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, párr. 4",
+      "stance": "supports",
+      "says": "Una lesión del giro poscentral parasagital altera la sensibilidad de la pierna opuesta."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "La exigencia de un signo sensitivo cortical es criterio de revisión: evita llamar corteza a una hipoestesia de nervio o raíz."
+}

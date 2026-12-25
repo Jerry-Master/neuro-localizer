@@ -1,0 +1,28 @@
+{
+  "id": "LOC-CTX-016",
+  "claim": "Lectura perdida con escritura conservada → corteza occipital dominante y esplenio del cuerpo calloso.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "903",
+      "section": "KCC 19.7",
+      "stance": "supports",
+      "says": "La alexia sin agrafia se debe a una lesión de la corteza occipital dominante que llega a la parte posterior del cuerpo calloso, a menudo por infarto de la cerebral posterior."
+    },
+    {
+      "src": "waxman2011",
+      "page": "259-260",
+      "section": "Cap. 21, Alexia sin agrafia",
+      "stance": "supports",
+      "says": "Es un síndrome de desconexión por lesión occipital izquierda y del rodete del cuerpo calloso, con lectura abolida y escritura conservada."
+    },
+    {
+      "src": "donkelaar2020",
+      "page": "444",
+      "section": "Cap. 8, lesiones de la vía ventral",
+      "stance": "supports",
+      "says": "La alexia pura es un trastorno del reconocimiento visual de patrones que conserva la escritura."
+    }
+  ],
+  "verdict": "supported"
+}

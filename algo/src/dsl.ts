@@ -23,6 +23,8 @@ export interface HypTemplate {
    *  localized; DISCRIMINATE then looks for the findings its differential references (LEMS without facilitation, ocular MG
    *  without fatigability). */
   approximate?: boolean;
+  /** 0.18.0 (ALG-F-13): the triggering sign localizes on its own; with nothing unexplained the null term is lower (nullKeyClear). */
+  clearSign?: boolean;
   structure: { atlas_id: string } & Text; syndrome: ({ code: string } & Text) | null;
   territory: ({ atlas_id: string } & Text) | null; lesion_pattern: string; prior: number;
   explains: string[]; contradicts: { when: Cond; kind: "hard" | "incompatible" | "soft"; perFinding?: boolean }[];

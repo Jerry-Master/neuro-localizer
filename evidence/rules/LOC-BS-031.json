@@ -40,6 +40,12 @@
       "section": "Resumen",
       "stance": "partial",
       "says": "En 33 síndromes de Wallenberg con RM, Horner, ataxia ipsilateral e hipoalgesia contralateral forman la tríada más fiable; la debilidad facial y los síntomas oculares son frecuentes y no implican extensión fuera del bulbo lateral."
+    },
+    {
+      "src": "cho2015-25627980",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El infarto bulbar lateral puede causar retención urinaria al interrumpir la vía que baja del centro pontino."
     }
   ],
   "verdict": "supported",

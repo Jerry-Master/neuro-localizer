@@ -1,0 +1,20 @@
+{
+  "id": "LOC-BS-037",
+  "claim": "Hemiparesia con signos de primera motoneurona que respeta la cara, con vibración o posición alteradas y dolor conservado → bulbo medial opuesto aunque la lengua sea normal; alternativa, médula cervical alta.",
+  "sources": [
+    {
+      "src": "kim2009-19628797",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En la serie de infartos bulbares mediales la hemiparesia y la alteración sensitiva lemniscal son lo habitual; la parálisis de la lengua falta a menudo."
+    },
+    {
+      "src": "kumral2002-11954873",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El infarto bulbar medial tiene varias formas clínicas y muchas no presentan el síndrome completo."
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Tope 0,6 y aproximado: el patrón no separa bulbo de médula cervical alta."
+}

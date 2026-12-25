@@ -20,6 +20,12 @@
       "src": "ditunno2004",
       "stance": "supports",
       "says": "En el modelo de cuatro fases del shock medular, la hiperreflexia inicial aparece entre la primera y la cuarta semana."
+    },
+    {
+      "src": "ko1999-10432259",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Los reflejos vuelven de forma escalonada: los rotulianos y aquíleos, en una o dos semanas. Un reflejo normal en ese tramo es un paso intermedio."
     }
   ],
   "verdict": "supported",

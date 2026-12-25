@@ -1,0 +1,31 @@
+{
+  "id": "LOC-SC-012",
+  "claim": "Manos torpes y entumecidas en los dos lados con pérdida de posición, vibración o reconocimiento de objetos → cordones posteriores cervicales, a menudo C3–C5.",
+  "sources": [
+    {
+      "src": "chang1992-1481650",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La compresión cervical alta, sobre todo C3–C5, puede dar manos entumecidas y torpes con agnosia táctil por fallo de los cordones posteriores."
+    },
+    {
+      "src": "nakajima1995-7745411",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Una compresión central en C3–C4 puede causar entumecimiento y torpeza de ambas manos por fallo del fascículo cuneiforme."
+    },
+    {
+      "src": "romano1996-8866440",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La mielopatía cervical alta puede presentarse como manos torpes y entumecidas con la fuerza conservada."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Posterolateral Column Syndrome», párr. 4",
+      "stance": "supports",
+      "says": "El síndrome posterolateral suele empezar con parestesias en ambas manos."
+    }
+  ],
+  "verdict": "supported"
+}

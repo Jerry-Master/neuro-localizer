@@ -1,0 +1,228 @@
+{
+  "schema_version": "0.5.0",
+  "registry_version": "0.4.5-draft",
+  "exam_id": "ex-cheiro-oral-thalamus-right",
+  "engine": {
+    "version": "<engine>",
+    "ruleset_version": "<ruleset>"
+  },
+  "status": "low_confidence",
+  "headline": {
+    "view": "approximate",
+    "label": "Tálamo ventral posterior derecho"
+  },
+  "derived_signs": [],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "rank": 1,
+      "level": "subcortical",
+      "side": "R",
+      "structure": {
+        "atlas_id": "sub.r.vpm",
+        "label": "Tálamo ventral posterior derecho (también protuberancia, corona radiada o corteza poscentral)",
+        "short_label": "Tálamo ventral posterior derecho"
+      },
+      "compatibility": "most",
+      "specificity": "specific",
+      "syndrome": {
+        "code": "SYN.CHEIRO_ORAL",
+        "label": "Síndrome queiro-oral"
+      },
+      "vascular_territory": null,
+      "lesion_pattern": "focal",
+      "lesion_type": "unspecified",
+      "score": 4,
+      "prior": 0.3,
+      "score_breakdown": {
+        "explained": 4,
+        "unexplained": 0,
+        "hard": 0,
+        "incompatible": 0,
+        "soft": 0,
+        "discriminators": 0
+      },
+      "discriminators": [],
+      "confidence": 0.6,
+      "explains": [
+        "/sensory/areas/light_touch/perioral/L",
+        "/sensory/areas/light_touch/hand/L",
+        "/sensory/areas/pain_temp/perioral/L",
+        "/sensory/areas/pain_temp/hand/L"
+      ],
+      "unexplained": [],
+      "contradicting": [],
+      "reasoning_step_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "rule_ids": [
+        "LOC-SUB-008",
+        "RNK-PARS-001"
+      ]
+    }
+  ],
+  "reasoning_chain": [
+    {
+      "id": "S1",
+      "stage": "normalize",
+      "template_id": "nrm.side.001",
+      "params": {
+        "n_abnormal": 4,
+        "n_head": 0,
+        "n_L": 4,
+        "n_R": 0,
+        "n_global": 0
+      },
+      "text": "Los hallazgos se agrupan por lado; la cara y el cuerpo se lateralizan por separado. Lo no explorado no se tiene en cuenta.",
+      "supporting_findings": [
+        "/sensory/areas/light_touch/perioral/L",
+        "/sensory/areas/light_touch/hand/L",
+        "/sensory/areas/pain_temp/perioral/L",
+        "/sensory/areas/pain_temp/hand/L"
+      ],
+      "rule_ids": [
+        "NRM-SIDE-001"
+      ]
+    },
+    {
+      "id": "S2",
+      "stage": "localize",
+      "template_id": "loc.sub.008",
+      "params": {
+        "side": "L",
+        "opposite_side": "R",
+        "lesion_side": "R"
+      },
+      "text": "Hipoestesia alrededor de la boca y en la mano del mismo lado (izquierda), sin el resto del brazo ni la pierna: distribución queiro-oral, donde cara y mano van juntas: tálamo ventral posterior derecho lo más frecuente, y también tegmento de la protuberancia, corona radiada o corteza poscentral.",
+      "supporting_findings": [
+        "/sensory/areas/light_touch/perioral/L",
+        "/sensory/areas/pain_temp/perioral/L",
+        "/sensory/areas/light_touch/hand/L",
+        "/sensory/areas/pain_temp/hand/L"
+      ],
+      "rule_ids": [
+        "LOC-SUB-008"
+      ],
+      "supporting_steps": []
+    },
+    {
+      "id": "S3",
+      "stage": "rank",
+      "template_id": "rnk.pars.001",
+      "params": {
+        "ranking": "LOC-SUB-008:4:0.3:0.6"
+      },
+      "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
+      "supporting_findings": [],
+      "rule_ids": [
+        "RNK-PARS-001"
+      ],
+      "supporting_steps": [
+        "S2"
+      ]
+    }
+  ],
+  "highlight": {
+    "schema": "neuroloc.highlight/0.1",
+    "registry_version": "0.4.5-draft",
+    "case_id": "ex-cheiro-oral-thalamus-right",
+    "regions": [
+      {
+        "atlas_id": "sub.r.vpm",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.6,
+        "hypothesis": "h1",
+        "label": "Tálamo ventral posterior derecho (también protuberancia, corona radiada o corteza poscentral)"
+      },
+      {
+        "atlas_id": "sub.r.vpl",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.6,
+        "hypothesis": "h1",
+        "label": "Tálamo ventral posterior derecho (también protuberancia, corona radiada o corteza poscentral)"
+      },
+      {
+        "atlas_id": "bs.pons.r.medial_lemniscus",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.6,
+        "hypothesis": "h1",
+        "label": "Tálamo ventral posterior derecho (también protuberancia, corona radiada o corteza poscentral)"
+      },
+      {
+        "atlas_id": "ctx.r.postcentral.hand",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.6,
+        "hypothesis": "h1",
+        "label": "Tálamo ventral posterior derecho (también protuberancia, corona radiada o corteza poscentral)"
+      }
+    ],
+    "camera_hint": {
+      "focus": "sub.r.vpm",
+      "view": "lateral_r"
+    },
+    "layers_hint": [
+      "cortex",
+      "brainstem"
+    ]
+  },
+  "suggested_exams": [
+    {
+      "pointer": "/sensory/extinction/L",
+      "code": "DISCRIMINATE",
+      "template_id": "EXAM.FINDING",
+      "params": {
+        "section": "sensory",
+        "item": "extinction",
+        "side": "L"
+      },
+      "rule_ids": [
+        "LOC-SUB-008"
+      ],
+      "reason": "Hallazgo que la exploración aún no permite localizar: esta prueba orienta hacia «Tálamo ventral posterior derecho» o lo descarta."
+    }
+  ],
+  "warnings": [],
+  "unknown_mass": 0.4,
+  "summary": {
+    "confident": null,
+    "most_likely": null,
+    "ladder": [
+      {
+        "scope": "system",
+        "code": "cns",
+        "label": "sistema nervioso central",
+        "probability": 0.96
+      },
+      {
+        "scope": "system_side",
+        "code": "cns.R",
+        "label": "sistema nervioso central, lado derecho",
+        "probability": 0.96
+      },
+      {
+        "scope": "level",
+        "code": "subcortical",
+        "label": "región subcortical",
+        "probability": 0.96
+      },
+      {
+        "scope": "side",
+        "code": "subcortical.R",
+        "label": "región subcortical derecha",
+        "probability": 0.96
+      },
+      {
+        "scope": "structure",
+        "code": "structure",
+        "label": "Tálamo ventral posterior derecho (también protuberancia, corona radiada o corteza poscentral)",
+        "probability": 0.6
+      }
+    ]
+  }
+}

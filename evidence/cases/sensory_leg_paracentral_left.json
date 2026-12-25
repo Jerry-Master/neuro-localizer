@@ -1,0 +1,15 @@
+{
+  "id": "sensory_leg_paracentral_left",
+  "claim": "Hipoestesia de la pierna derecha con grafestesia alterada → lóbulo paracentral izquierdo.",
+  "sources": [
+    {
+      "src": "waxman2011",
+      "page": "174",
+      "section": "Cap. 12, cerebral anterior (fig. 12-17)",
+      "stance": "supports",
+      "says": "La pérdida limitada a la pierna opuesta corresponde a la cerebral anterior."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Caso propio, sintético."
+}

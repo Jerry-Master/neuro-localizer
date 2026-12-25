@@ -1,0 +1,26 @@
+{
+  "id": "LOC-SUB-009",
+  "claim": "Paresia facial inferior y lengua desviada al mismo lado sin debilidad de miembros → rodilla de la cápsula interna o corona radiada opuestas.",
+  "sources": [
+    {
+      "src": "haines2015",
+      "page": "392",
+      "section": "Cápsula interna, correlaciones clínicas (Fig. 8-52)",
+      "stance": "supports",
+      "says": "El daño de la rodilla capsular da paresia facial inferior opuesta, lengua que se desvía al lado contrario a la lesión y úvula hacia el lado lesionado."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, anatomía de la cápsula interna, párr. 10",
+      "stance": "supports",
+      "says": "El síndrome de la rodilla capsular da paresia de cara y lengua con escasa afectación de los miembros."
+    },
+    {
+      "src": "sands2016-27061014",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "En el ictus agudo con parálisis facial central aislada predominó la enfermedad de la cerebral media, más que la lesión lacunar."
+    }
+  ],
+  "verdict": "supported"
+}

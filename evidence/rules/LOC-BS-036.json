@@ -1,0 +1,26 @@
+{
+  "id": "LOC-BS-036",
+  "claim": "Hipoestesia alrededor de la boca en los dos lados → tegmento de la protuberancia en la línea media o núcleo sensitivo del trigémino (aproximado).",
+  "sources": [
+    {
+      "src": "kim1997-9303022",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Las parestesias periorales bilaterales son frecuentes en lesiones dorsales paramedianas de la protuberancia."
+    },
+    {
+      "src": "kim1994-8065565",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Una lesión paramediana de la protuberancia puede dar síntomas sensitivos bilaterales."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 9, párr. 3",
+      "stance": "partial",
+      "says": "En el núcleo espinal del trigémino la zona perioral queda en la parte rostral y la cara lateral en la caudal."
+    }
+  ],
+  "verdict": "partial",
+  "notes": "También hay causas metabólicas (hipocalcemia, hiperventilación): por eso el tope es 0,45."
+}

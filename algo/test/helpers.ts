@@ -72,13 +72,14 @@ export const EXPECTED_TOP: Record<string, string> = {
   foot_drop_l5_dermatome: "LOC-RAD-051", l4_radiculopathy: "LOC-RAD-041",
   l5_radiculopathy_left: "LOC-RAD-051", left_mca: "LOC-CTX-001", median_cts_right: "LOC-PN-020", radial_spiral_groove_right: "LOC-PN-040",
   ulnar_elbow_left: "LOC-PN-030", wallenberg_right: "LOC-BS-031",
+  sensory_leg_paracentral_left: "LOC-CTX-014", cortical_hand_left: "LOC-CTX-015", cheiro_oral_thalamus_right: "LOC-SUB-008",
   // 0.4.0 (30 cases by prevalence in Spanish neurology clinics; pending human clinical review)
   aca_left_crural: "LOC-CTX-005", aica_right: "LOC-BS-021", als: "LOC-MN-001", anterior_cord_t10: "LOC-SC-005",
   bell_palsy_right: "LOC-CN-007", broca_isolated: "LOC-CTX-003", c6_radiculopathy_right: "LOC-RAD-016", central_cord: "LOC-SC-006",
   cerebellar_left: "LOC-CB-001", cervical_myelopathy: "LOC-SC-004", cn3_pupil_right: "LOC-CN-003", cn6_palsy_left: "LOC-CN-006",
   diabetic_polyneuropathy: "LOC-PNP-001", guillain_barre: "LOC-PNP-002", ino_right: "LOC-BS-022", lacunar_pure_motor_right: "LOC-SUB-001",
   mca_global_aphasia: "LOC-CTX-001", meralgia_paresthetica_left: "LOC-PN-050", millard_gubler_left: "LOC-BS-023", myasthenia_gravis: "LOC-NMJ-001",
-  parkinsonism_right: "LOC-SUB-004", pca_hemianopia_right: "LOC-CTX-004", right_mca_neglect: "LOC-CTX-002", neglect_isolated_left: "LOC-CTX-006", s1_radiculopathy_left: "LOC-RAD-061",
+  parkinsonism_right: "LOC-SUB-004", pca_hemianopia_right: "LOC-CTX-016", right_mca_neglect: "LOC-CTX-002", neglect_isolated_left: "LOC-CTX-006", s1_radiculopathy_left: "LOC-RAD-061",
   subacute_combined_degeneration: "LOC-SC-007", thalamic_pure_sensory_left: "LOC-SUB-003", transverse_myelitis_t6: "LOC-SC-001", vestibular_neuritis_right: "LOC-CN-008",
   weber_left: "LOC-BS-011", wernicke_left_temporal: "LOC-CTX-003",
   // 0.13.0 cord vs cauda (ALG-B-03, B-07, F-09 c)

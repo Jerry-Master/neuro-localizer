@@ -1,0 +1,20 @@
+{
+  "id": "LOC-SC-013",
+  "claim": "Debilidad distal bilateral (L4–S2) con rotulianos normales y signo de primera motoneurona → epicono.",
+  "sources": [
+    {
+      "src": "kameyama2021-34127563",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El epicono (L4–S2) da debilidad y atrofia segmentaria de una o ambas piernas, a menudo pie caído, a veces sin pérdida sensitiva; el cono (S3–S5) da sobre todo alteración vesical e intestinal."
+    },
+    {
+      "src": "kesserwani2021-33614327",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En el epicono la debilidad de la flexión plantar suele superar a la de la dorsiflexión."
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Solo artículos, leídos en resumen; ningún libro de referencia describe el epicono aparte."
+}

@@ -80,7 +80,8 @@ export const PNS_RULES: LocRule[] = [
       // ALG-B-07: roots carry no upper motor neuron signs. Any pyramidal sign (extensor plantar, spasticity, sustained clonus,
       // brisk asymmetric reflexes, Hoffmann) is a finding the cauda cannot produce, one penalty per finding; a multifocal
       // partner (cord) may explain it (Blumenfeld 3e p. 246: cauda equina = lower motor neuron signs).
-      contradicts: [{ when: fn("pyramidalSolid"), kind: "incompatible" }],
+      contradicts: [{ when: fn("pyramidalSolid"), kind: "incompatible" }, // 0.18.0 (ALG-F-19): brisk leg reflexes are no root sign either
+        ...(["L", "R"] as const).map((side) => ({ when: fn("dtrIs", { side, reflexes: ["patellar", "achilles"], is: "brisk" }), kind: "incompatible" as const }))],
       // 0.7.0 MedBot batch-03 P0 #6 (pending): a thoracic sensory level cannot come from the cauda equina (spinal shock).
       // ALG-B-03: roots carry every modality: pain/temperature loss with touch spared is a cord sign. (Vibration spared is
       // not: saddle loss is pinprick and touch, and ankle vibration is often normal in a cauda lesion.)
@@ -96,6 +97,8 @@ export const PNS_RULES: LocRule[] = [
     // 0.13.0 (ALG-B-03): a central marker the cauda cannot produce (thoracic level, pain/temperature loss with touch spared, pyramidal
     // sign) leaves at most an approximate cauda: without a cord rule that fires, it would otherwise reach 0.95 for lack of a rival.
     [{ when: fn("centralMarker"), set: { cap: 0.5, approximate: true } },
+     // 0.18.0 (ALG-F-19): bladder alone, with no sacral sign and no lower motor neuron sign in the legs, is only a suspicion.
+     { when: { not: { any: [fn("saddle"), fn("sphincter", { of: "sacral" }), fn("polyradicular"), ...(["L", "R"] as const).map((side) => fn("dtrIs", { side, reflexes: ["patellar", "achilles"], is: "reduced" })), fn("abn", { items: [{ g: "/motor/atrophy/**" }, { g: "/motor/fasciculations/**" }] })] } }, set: { cap: 0.5, approximate: true } },
      // D-0.13.1 (N15): pain/temperature loss with touch normal (vibration/position may be unexamined) is not the typical root pattern: at most
      // an approximate cauda 0.6. Saddle loss is excluded (an incomplete cauda with pinprick-only saddle loss stays the cauda).
      { when: fn("dissocPT"), set: { cap: 0.6, approximate: true } }]),

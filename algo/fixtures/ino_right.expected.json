@@ -58,7 +58,7 @@
         "discriminators": 0
       },
       "discriminators": [],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "explains": [
         "/cranial_nerves/eom/diplopia",
         "/cranial_nerves/eom/nystagmus",
@@ -143,7 +143,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-BS-022:3:0.5:0.88"
+        "ranking": "LOC-BS-022:3:0.5:0.95"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
@@ -164,7 +164,7 @@
         "atlas_id": "bs.pons.r.medial_longitudinal_fasciculus",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.88,
+        "confidence": 0.95,
         "hypothesis": "h1",
         "label": "Fascículo longitudinal medial derecho"
       },
@@ -172,7 +172,7 @@
         "atlas_id": "bs.midbrain.r.medial_longitudinal_fasciculus",
         "role": "lesion",
         "lesion_type": "unspecified",
-        "confidence": 0.88,
+        "confidence": 0.95,
         "hypothesis": "h1",
         "label": "Fascículo longitudinal medial derecho"
       },
@@ -199,13 +199,13 @@
   },
   "suggested_exams": [],
   "warnings": [],
-  "unknown_mass": 0.12,
+  "unknown_mass": 0.05,
   "summary": {
     "confident": {
       "scope": "structure",
       "code": "structure",
       "label": "Fascículo longitudinal medial derecho",
-      "probability": 0.88
+      "probability": 0.95
     },
     "most_likely": null,
     "ladder": [
@@ -213,31 +213,31 @@
         "scope": "system",
         "code": "cns",
         "label": "sistema nervioso central",
-        "probability": 0.88
+        "probability": 0.95
       },
       {
         "scope": "system_side",
         "code": "cns.R",
         "label": "sistema nervioso central, lado derecho",
-        "probability": 0.88
+        "probability": 0.95
       },
       {
         "scope": "level",
         "code": "brainstem",
         "label": "tronco del encéfalo",
-        "probability": 0.88
+        "probability": 0.95
       },
       {
         "scope": "side",
         "code": "brainstem.R",
         "label": "tronco del encéfalo derecho",
-        "probability": 0.88
+        "probability": 0.95
       },
       {
         "scope": "structure",
         "code": "structure",
         "label": "Fascículo longitudinal medial derecho",
-        "probability": 0.88
+        "probability": 0.95
       }
     ]
   }

@@ -40,10 +40,11 @@ const cn = (id: string, n: string, items: Item[], es: string, en: string): LocRu
 
 export const COARSE_RULES: LocRule[] = [
   C({ id: "LOC-CRS-001", side: true, items: [...UMN_ITEMS, { g: "/motor/groups/*/{S}" }], fam: ["debilidad o signos de primera motoneurona", "weakness or upper motor neuron signs"],
-    level: "cns_unspecified", lesionSide: "contra", prior: -0.4, hl: CST, explains: [...UMN_ITEMS.map((i) => i.g), "/motor/**/{S}", "/reflexes/**/{S}", "/gait/*"],
+    level: "cns_unspecified", lesionSide: "contra", prior: -0.4, hl: CST, explains: [...UMN_ITEMS.map((i) => i.g), "/motor/**/{S}", "/reflexes/**/{S}", "/gait/*"], contradicts: [{ when: abn([{ g: "/motor/atrophy/*/{S}" }, { g: "/motor/fasciculations/*/{S}" }]), kind: "incompatible" }], // ALG-F-02
     label: ["vía motora central hacia el hemicuerpo {S} (hemisferio o tronco {s}, o médula del lado {S}); la debilidad aislada no distingue central de periférica", "central motor pathway to the {S} body ({s} hemisphere or brainstem, or {S} spinal cord); isolated weakness does not separate central from peripheral"] }),
   C({ id: "LOC-CRS-002", side: true, items: LMN_ITEMS, fam: ["debilidad o signos de segunda motoneurona", "weakness or lower motor neuron signs"],
-    level: "pns_unspecified", lesionSide: "ipsi", prior: -0.4, explains: LMN_ITEMS.map((i) => i.g),
+    level: "pns_unspecified", lesionSide: "ipsi", prior: -0.4, explains: LMN_ITEMS.map((i) => i.g), contradicts: [{ when: abn(UMN_ITEMS.filter((i) => !i.g.includes("superficial"))), kind: "incompatible" }], // ALG-F-02
+   
     label: ["nervio periférico, plexo o raíz {s_lado} (o asta anterior); sin reflejos ni tono no se distingue de una lesión central", "{s} peripheral nerve, plexus or root (or anterior horn); without reflexes or tone it cannot be told from a central lesion"] }),
   C({ id: "LOC-CRS-003", side: false, items: [{ g: "/motor/groups/*/L" }], when: { all: [abn([{ g: "/motor/groups/*/L" }]), abn([{ g: "/motor/groups/*/R" }])] },
     fam: ["debilidad bilateral", "bilateral weakness"], level: "undetermined", lesionSide: "bilateral", prior: -0.6, pattern: "diffuse",
@@ -61,7 +62,7 @@ export const COARSE_RULES: LocRule[] = [
   C({ id: "LOC-CRS-012", side: false, items: [{ g: "/sensory/**" }, { g: "/sphincters/*" }, { g: "/reflexes/superficial/anal/*" }, { g: "/reflexes/superficial/bulbocavernosus/*" }],
     fam: ["alteración sensitiva o esfinteriana sin lado", "sensory or sphincter change without side"], level: "undetermined", lesionSide: "bilateral", prior: -1,
     label: ["médula espinal, cola de caballo o nervios periféricos (nivel no determinable; urgente si afecta a la silla de montar o a los esfínteres)", "spinal cord, cauda equina or peripheral nerves (level not determinable; urgent if it involves the saddle area or sphincters)"] }),
-  C({ id: "LOC-CRS-020", side: true, items: [{ g: "/cranial_nerves/I/**/{S}" }], fam: ["olfatorio", "olfactory"], level: "cranial_nerve", lesionSide: "ipsi", prior: -0.3, atlas: "cn.1.{s}.nerve",
+  C({ id: "LOC-CRS-020", side: true, items: [{ g: "/cranial_nerves/I/**/{S}" }], fam: ["olfatorio", "olfactory"], level: "cranial_nerve", lesionSide: "ipsi", prior: -0.5, atlas: "cn.1.{s}.nerve",
     label: ["bulbo o tracto olfatorio {s_lado} (fosa craneal anterior), causa nasal o enfermedad neurodegenerativa", "{s} olfactory bulb or tract (anterior fossa), nasal cause or neurodegenerative disease"] }),
   C({ id: "LOC-CRS-021", side: true, items: [{ g: "/cranial_nerves/II/acuity/{S}" }, { g: "/cranial_nerves/II/acuity_measured/{S}" }, { g: "/cranial_nerves/II/fundus/{S}" },
     { g: "/cranial_nerves/II/rapd", v: ["{S}"] }, { g: "/cranial_nerves/II/visual_fields", obj: { eye: "{S}" } }], fam: ["visión de un ojo", "monocular vision"],

@@ -1,0 +1,25 @@
+{
+  "id": "LOC-CTX-015",
+  "claim": "Hipoestesia o torpeza limitada a una mano con signo sensitivo cortical → zona de la mano de la corteza sensitivomotora opuesta.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 2, «Pseudoulnar Nerve Palsy», párr. 1",
+      "stance": "supports",
+      "says": "Un déficit de la mano de aspecto cubital puede ser cortical, por infarto del giro precentral o poscentral opuesto."
+    },
+    {
+      "src": "shelley2020-33623273",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Los infartos selectivos de la zona motora de la mano dan debilidad distal aislada que imita lesiones de mediano, radial o cubital."
+    },
+    {
+      "src": "bassetti1993-8413950",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El ictus parietal superior y posterior pierde solo la discriminación en una o dos partes del cuerpo."
+    }
+  ],
+  "verdict": "supported"
+}

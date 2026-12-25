@@ -2,6 +2,20 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.18.0 — 2026-12-24
+Reglas nuevas para patrones que el motor no reconocía (ALG-F-01, F-02, F-13, F-15, F-16, F-17, F-19, F-20, F-21, C-04, C-08 y el epicono de C-05). Motor 0.11.0. Los contratos no cambian.
+- **Sensibilidad central por zonas** (signo `sensShape`): cara y brazo sin pierna (CTX-013), boca y mano (SUB-008), pierna con signo cortical (CTX-014), mano cortical que imita un nervio (CTX-015), las dos manos sin posición ni vibración (SC-012) y alrededor de la boca en los dos lados (BS-036). Un déficit anotado solo por dermatomas o nervios nunca las activa.
+- **Parálisis facial central**: aislada sigue sin fijar la altura (CN-009); el signo acompañante la fija: con lengua, rodilla capsular (SUB-009); con disartria y mano torpe, protuberancia o cápsula (BS-035); con afasia o negligencia, corteza (CTX-001 y 002 ya no exigen debilidad del brazo).
+- **Síndromes sin regla propia**: alexia sin agrafia (CTX-016), agujero yugular (CN-012), seno cavernoso o fisura orbitaria (CN-013, incluye VI con Horner), bulbo medial con lengua normal (BS-037) y epicono (SC-013).
+- **Vejiga**: sola, sin signo sacro ni de segunda motoneurona, ya no afirma cola de caballo (tope 0,5). Los reflejos vivos van en contra de la cola. Con mirada horizontal, oftalmoplejía internuclear o VI, protuberancia (BS-038); con piernas débiles y reflejos vivos, médula por encima del cono (SC-014).
+- **Un solo signo claro**: oftalmoplejía internuclear, III, IV, VI y hemianopsia homónima localizan solos si nada queda sin explicar (`clearSign`, término nulo 1,25). El resto de reglas no cambia.
+- **Horner**: se resalta toda la vía simpática como posible, sin marcar lesión.
+- **Varias exploraciones**: un reflejo que vuelve a ser normal no borra la arreflexia previa; si hay signos de primera motoneurona se considera un paso intermedio y no cuenta.
+- **Reglas gruesas**: la atrofia y las fasciculaciones van en contra de la vía motora central, y los signos piramidales en contra del sistema periférico. Olfato: prior −0,5.
+- **Casos nuevos propios**: `sensory_leg_paracentral_left`, `cortical_hand_left` y `cheiro_oral_thalamus_right`.
+
+Efecto en los casos existentes: `pca_hemianopia_right` pasa a alexia sin agrafia (tenía lectura alterada y escritura conservada). Ninguna otra localización principal cambia.
+
 ## 0.17.0 — 2026-12-24
 Correcciones al contrastar cada regla con sus fuentes (ALG-F-12, ALG-C-01, C-02 y C-06). Cada cambio está en `evidence/`, con la fuente en contra y qué se hizo.
 - **Visión**: una cuadrantanopsia sola apunta primero a la corteza occipital, y después a la radiación (CTX-004). El defecto de campo ya no cuenta como signo cortical en los síndromes profundos; con hemiparesia y hemihipoestesia orienta a la coroidea anterior (SUB-005).

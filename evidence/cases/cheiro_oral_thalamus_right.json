@@ -1,0 +1,20 @@
+{
+  "id": "cheiro_oral_thalamus_right",
+  "claim": "Hipoestesia perioral y de la mano izquierdas, sin debilidad → tálamo ventral posterior derecho (aproximado).",
+  "sources": [
+    {
+      "src": "kim1994-8065565",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Los síndromes sensitivos restringidos (perioral, mano, pie) nacen sobre todo en el tálamo posterolateral y el tegmento de la protuberancia."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «Lacunar Infarctions», párr. 4",
+      "stance": "supports",
+      "says": "La distribución de boca y mano es frecuente en las lacunas sensitivas, sobre todo talámicas."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Caso propio, sintético."
+}

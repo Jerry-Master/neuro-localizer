@@ -1,0 +1,20 @@
+{
+  "id": "cortical_hand_left",
+  "claim": "Mano derecha hipoestésica y algo débil, con estereognosia y grafestesia alteradas y reflejos normales → zona de la mano de la corteza izquierda.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 2, «Pseudoulnar Nerve Palsy», párr. 1",
+      "stance": "supports",
+      "says": "Un déficit de la mano de aspecto cubital puede ser cortical."
+    },
+    {
+      "src": "shelley2020-33623273",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Los infartos de la zona de la mano imitan lesiones de nervio periférico."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Caso propio, sintético."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "LOC-BS-035",
+  "claim": "Disartria, paresia facial inferior y mano torpe del mismo lado, sin pierna ni sensibilidad → base de la protuberancia o rodilla capsular opuestas.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "661",
+      "section": "Cap. 14, síndromes vasculares de la protuberancia",
+      "stance": "supports",
+      "says": "En los infartos paramedianos de la base de la protuberancia existe una variante con disartria y alteración motora mayor en el brazo que en la pierna."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 15, «DYSARTHRIA–CLUMSY HAND SYNDROME», párr. 1",
+      "stance": "supports",
+      "says": "El síndrome de disartria y mano torpe se debe a lesiones de la base de la protuberancia en la unión del tercio superior con los dos inferiores."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -14,8 +14,15 @@
       "section": "KCC 3.1 y Tabla 3.3",
       "stance": "supports",
       "says": "Los signos de segunda motoneurona son debilidad, atrofia, fasciculaciones e hiporreflexia."
+    },
+    {
+      "src": "waxman2011",
+      "page": "191",
+      "section": "Cap. 13, lesiones de neurona motora inferior",
+      "stance": "supports",
+      "says": "La reacción de degeneración del músculo aparece unos 10–14 días después; la atrofia avanza con el tiempo."
     }
   ],
   "verdict": "partial",
-  "notes": "La fuente dice que la atrofia es más tardía que el resto de signos de segunda motoneurona, sin dar semanas. Los umbrales de 21 y 7 días son criterio de revisión (revisión de la PR #33: ≥ 14–21 días para la atrofia). La página impresa de Neuroscience no se ha podido determinar. PENDIENTE de validación clínica."
+  "notes": "Los umbrales de 21 y 7 días son criterio de revisión: la única cifra publicada encontrada es la de la reacción de degeneración (10–14 días)."
 }
