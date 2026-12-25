@@ -6,7 +6,7 @@ import { useT } from '../app/ctx'
 import type { Locale } from '../catalog/types'
 import { findingText, pointerLabel } from '../model/format'
 import { getAt } from '../model/pointer'
-import { hypothesisTitle, renderStep, structureName } from '../result/present'
+import { headlineAlternatives, hypothesisTitle, isTied, renderStep, structureName } from '../result/present'
 import { nodeText, templateText, type Node } from '../result/explain'
 import { LOCALIZE, runTrace, runWhyNot } from '../engine/run'
 import { ux } from '../i18n/ux'
@@ -33,14 +33,17 @@ export function buildGraph(out: any, exam: any, l: Locale) {
   const mf = out.multifocal?.lesions as string[] | undefined
   // The engine abstains: no hypothesis is the result, so none is drawn as the main one nor joined to the result node.
   const abstains = !mf && (out.status === 'undetermined' || /^undetermined/.test(String(out.headline?.view ?? '')))
+  // In a tie no single one is the main result: each tied one shows its gyri.
+  const alts = out?.summary?.most_likely ? [] : headlineAlternatives(out)
+  const tied = (h: any) => alts.length >= 2 && isTied(h, alts)
   for (const h of out.hypotheses ?? []) {
     const main = mf ? mf.includes(h.id) : h.rank === 1 && !abstains
     nodes.push({ id: `h:${h.id}`, col: 'hyps', label: hypothesisTitle(h, l), sub: `${structureName(h, l)} · ${pct(h.confidence)}`, tone: main ? 'hyp-main' : 'hyp' })
     const signSteps = new Set(h.reasoning_step_ids ?? [])
     for (const s of derive) if (signSteps.has(s.id) && nodes.some((n) => n.id === `s:${s.id}`)) edges.push({ from: `s:${s.id}`, to: `h:${h.id}`, kind: 'support' })
-    // Cortical result: finding → gyrus → localization. Only for the main one, so that the alternatives do not fill the graph.
+    // Cortical result: finding → gyrus → localization. Only for the main one (or the tied ones), so that the alternatives do not fill the graph.
     const viaGyrus = new Set<string>()
-    for (const part of main ? h.parts ?? [] : []) {
+    for (const part of main || tied(h) ? h.parts ?? [] : []) {
       const id = `g:${h.id}:${part.atlas_id}`, found = part.findings.filter((p: string) => abn.includes(p)); if (!found.length) continue
       nodes.push({ id, col: 'gyri', label: capital(part.label), tone: 'gyrus' })
       for (const p of found) { viaGyrus.add(p); edges.push({ from: `f:${p}`, to: id, kind: 'explains' }) }
@@ -142,6 +145,7 @@ export function DecisionGraph({ out, exam }: { out: any; exam: any }) {
     measure(); const ro = new ResizeObserver(measure); ro.observe(el); return () => ro.disconnect()
   }, [g, sel, linked])
   const hyp = sel?.startsWith('h:') ? (out.hypotheses ?? []).find((h: any) => `h:${h.id}` === sel) : null
+  const whiteMatter = g.nodes.some((n) => n.col === 'gyri' && n.id.includes(':wm.'))
   const cols = (['findings', 'signs', 'gyri', 'hyps', 'result'] as Col[]).filter((c) => c !== 'gyri' || g.nodes.some((n) => n.col === 'gyri'))
   return (
     <div className="nl-graph">
@@ -151,7 +155,7 @@ export function DecisionGraph({ out, exam }: { out: any; exam: any }) {
         </svg>
         {cols.map((c) => (
           <div key={c} className="nl-graph-col" data-col={c}>
-            <h4 className="nl-graph-col-title">{ux(`graph.col.${c}`, l)}</h4>
+            <h4 className="nl-graph-col-title">{ux(c === 'gyri' && whiteMatter ? 'graph.col.gyriWm' : `graph.col.${c}`, l)}</h4>
             {g.nodes.filter((n) => n.col === c).map((n) => (
               <button key={n.id} type="button" data-gid={n.id} aria-pressed={sel === n.id}
                 className={`nl-gnode nl-gnode-${n.tone ?? 'plain'}${sel && !linked.has(n.id) ? ' is-dim' : ''}${sel === n.id ? ' is-sel' : ''}`}

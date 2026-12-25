@@ -2,7 +2,7 @@
 import type { Locale } from '../catalog/types'
 import { fullName, type Reg } from './caption'
 import { viewerPayload } from './highlight'
-import { headlineAlternatives } from './present'
+import { headlineAlternatives, isTied } from './present'
 
 const e = (es: string, en: string) => ({ es, en })
 /** Structure → name and what it carries. The rest keep the name of the atlas. */
@@ -104,7 +104,7 @@ export const shownPayload = (out: any, exam: any): ReturnType<typeof viewerPaylo
 /** Same highlight the viewer paints (viewerPayload), so the lists and the 3D never disagree. A tie lists every alternative as «probable». */
 export function affectedOf(out: any, h: any, exam: any, reg: Reg | null, l: Locale): Affected {
   const alts = out?.summary?.most_likely ? [] : headlineAlternatives(out)
-  const tied = alts.length >= 2 ? (out?.hypotheses ?? []).filter((x: any) => alts.includes(x?.structure?.short_label) || alts.includes(x?.structure?.label)).map((x: any) => x.id) : []
+  const tied = alts.length >= 2 ? (out?.hypotheses ?? []).filter((x: any) => isTied(x, alts)).map((x: any) => x.id) : []
   const ids = new Set<string>([h?.id, ...tied]), tie = ids.size > 1
   const all = [...(viewerPayload(out)?.regions ?? []), ...(viewerPayload(out)?.spans ?? [])].filter((r) => ids.has(r.hypothesis ?? h?.id))
   const by = (role: string) => all.filter((r) => (r.role ?? 'lesion') === role)

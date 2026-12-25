@@ -40,6 +40,8 @@
 .nl-tl-stop::after { top: 88px; left: calc(50% - 6px); }
 .nl-tl-stop.is-active::after { width: 14px; height: 14px; left: calc(50% - 7px); background: var(--nl-text); }
 .nl-tl-axis { height: 130px; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+/* No flag in the raised row: its empty space is cut off, so that on a low screen the first row of the table is not under the bottom bar. */
+.nl-tl-axis.is-flat { margin-top: -34px; clip-path: inset(34px 0 0 0); }
 .nl-tl-line { position: absolute; left: 0; right: 0; top: 88px; height: 2px; background: var(--nl-text); }
 .nl-tl-tick { position: absolute; top: 84px; padding-top: 14px; transform: translateX(-50%); font-size: .75rem; color: var(--nl-text-muted); white-space: nowrap; pointer-events: none; }
 .nl-tl-tick::before { content: ""; position: absolute; left: 50%; top: 0; height: 9px; width: 1px; background: var(--nl-border-strong); }

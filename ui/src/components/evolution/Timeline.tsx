@@ -93,7 +93,7 @@ function Axis({ series, active, scale, worse, onSelect }: Props) {
   const after = [...pos.keys()].find((i) => i > active && !(inside(pos[i]) && shown[i]))
   const ox = series.onset ? x(series.onset.at) : -1
   return (
-    <div className="nl-tl nl-tl-axis" ref={ref}
+    <div className={`nl-tl nl-tl-axis${crowded ? '' : ' is-flat'}`} ref={ref}
       onPointerDown={(e) => { drag.current = { x: e.clientX, pan, moved: false } }}
       onPointerMove={(e) => { const g = drag.current; if (!g || !e.buttons) return; const dx = e.clientX - g.x; if (Math.abs(dx) > 6) g.moved = true; if (g.moved) setPan(g.pan + dx) }}
       onPointerUp={() => { const g = drag.current; if (g?.moved) window.setTimeout(() => { drag.current = null }, 0); else drag.current = null }}
