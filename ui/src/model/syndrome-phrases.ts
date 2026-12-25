@@ -1,7 +1,7 @@
 import { lookupLeaf, MODALITY_LABELS } from '../catalog/catalog'
 import type { Locale, Value } from '../catalog/types'
 import { SIDE_SHORT, VALUE_LABELS } from '../catalog/values'
-import { optionLabel, valueState } from './format'
+import { fieldName, optionLabel, valueState } from './format'
 import type { Entry, Patch } from './types'
 
 const lowerFirst = (s: string) => (/^\p{Lu}\p{Ll}/u.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s)
@@ -52,7 +52,7 @@ function leafPhrase(ptr: string, v: Value, l: Locale): string {
     return (l === 'es' ? `Fuerza ${v}/5 en ${muscle}` : `Strength ${v}/5 in ${muscle}`) + side
   }
   if (v === 'L' || v === 'R') return `${fl.label[l]} ${SIDE_SHORT[v][l]}`
-  if (v === 'present') return fl.label[l] + side
+  if (v === 'present') return fieldName(fl, l) + side
   if (typeof v === 'string' && NAMED_VALUE.has(v)) return (VALUE_LABELS[v]?.[l] ?? optionLabel(fl, v, l)) + side
   if (Array.isArray(v)) return `${fl.label[l]} ${v.map((x) => optionLabel(fl, x, l)).join(', ')}${side}`.trim()
   const val = optionLabel(fl, v, l)

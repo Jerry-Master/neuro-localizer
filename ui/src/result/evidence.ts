@@ -2,7 +2,7 @@
 // form field. Everything comes from the findings the engine says the hypothesis explains and their value in the exam.
 import type { Locale } from '../catalog/types'
 import { LOWER_DEFAULT, MODALITY_LABELS, MUSCLES, NERVE_LABELS, UPPER_DEFAULT, lookupLeaf } from '../catalog/catalog'
-import { findingText, pointerLabel, valueText } from '../model/format'
+import { fieldName, findingText, pointerLabel, valueText } from '../model/format'
 
 export interface Evidence { text: string; ptrs: string[] }
 type Side = 'L' | 'R'
@@ -154,10 +154,10 @@ export function evidencePhrases(h: any, exam: any, l: Locale): Evidence[] {
     const v = at(exam, leaf), hit = lookupLeaf(leaf), fl = hit?.ref.field
     const name = /^\/cranial_nerves\/eom\/nystagmus/.test(p) ? (es ? 'Nistagmo' : 'Nystagmus')
       : !fl || v === undefined || typeof v === 'object' ? pointerLabel(p, l)
-      : v === 'present' ? fl.label[l]
+      : v === 'present' ? fieldName(fl, l)
       : p.startsWith('/reflexes/superficial/') ? (es ? `Reflejo ${fl.label.es.toLowerCase()} ${valueText(fl, v, l).toLowerCase()}` : `${fl.label.en} reflex ${valueText(fl, v, l).toLowerCase()}`)
       : fl.dir && (v === 'L' || v === 'R') ? `${fl.label[l]}: ${es ? `hacia la ${word(v, 'f', l)}` : `to the ${word(v, 'f', l)}`}`
-      : `${fl.label[l]}: ${valueText(fl, v, l).toLowerCase()}`
+      : `${fieldName(fl, l)}: ${valueText(fl, v, l).toLowerCase()}`
     if (!name) continue
     const g = rest.get(name) ?? { sides: new Set<Side>(), ptrs: [] }
     const s = hit?.side ?? sideOf(p); if (s) g.sides.add(s)

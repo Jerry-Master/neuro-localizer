@@ -22,12 +22,18 @@ export function valueText(fl: Field, v: Value, l: Locale): string {
 }
 
 /** Clinical label of a leaf: "Flexión de codo D". */
+const MUSCLE_SIGN: Record<string, Txt> = { atrophy: { es: 'Atrofia', en: 'Atrophy' }, fasciculations: { es: 'Fasciculaciones', en: 'Fasciculations' } }
+/** Name of a field outside its own block of the form. Atrophy and fasciculations list muscles: without the sign,
+ *  «Extensión de rodilla D: Presente» would read as movement. */
+export function fieldName(fl: Field, l: Locale): string {
+  const sign = MUSCLE_SIGN[/^\/motor\/(atrophy|fasciculations)\//.exec(fl.ptr)?.[1] ?? '']
+  return sign ? `${sign[l]} · ${fl.label[l]}` : fl.label[l]
+}
 export function leafLabel(ptr: string, l: Locale): string {
   const hit = lookupLeaf(ptr)
   if (!hit) return pointerLabel(ptr, l)
-  // atrophy and fasciculations list muscles: without the sign, «Extensión de rodilla D: Presente» would read as movement
-  const sign = /^\/motor\/(atrophy|fasciculations)\//.test(ptr) ? `${hit.ref.group.title?.[l]} · ` : ''
-  return sign + (hit.side ? `${hit.ref.field.label[l]} ${SIDE_SHORT[hit.side][l]}` : hit.ref.field.label[l])
+  const name = fieldName(hit.ref.field, l)
+  return hit.side ? `${name} ${SIDE_SHORT[hit.side][l]}` : name
 }
 export function findingText(ptr: string, v: Value, l: Locale): string {
   const hit = lookupLeaf(ptr)
