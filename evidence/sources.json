@@ -116,6 +116,16 @@
     "doi": "10.1302/0301-620X.105B5.BJJ-2022-0739.R2",
     "pmid": "37121596"
   },
+  "bolanos2004-15285772": {
+    "authors": "Bolaños I, Lozano D, Cantú C",
+    "title": "Internuclear ophthalmoplegia: causes and long-term follow-up in 65 patients",
+    "year": 2004,
+    "publisher": "Acta Neurol Scand 110:161-5",
+    "type": "study",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1111/j.1600-0404.2004.00278.x",
+    "pmid": "15285772"
+  },
   "brandt2000-10773642": {
     "authors": "Brandt T, Steinke W, Thie A, et al.",
     "title": "Posterior cerebral artery territory infarcts: clinical features, infarct topography, causes and outcome. Multicenter results and a review of the literature",
@@ -488,6 +498,16 @@
     "doi": "10.1212/wnl.38.11.1723",
     "pmid": "2847078"
   },
+  "kattah2009-19762709": {
+    "authors": "Kattah JC, Talkad AV, Wang DZ, et al.",
+    "title": "HINTS to diagnose stroke in the acute vestibular syndrome: three-step bedside oculomotor examination more sensitive than early MRI diffusion-weighted imaging",
+    "year": 2009,
+    "publisher": "Stroke 40:3504-10",
+    "type": "study",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1161/STROKEAHA.109.551234",
+    "pmid": "19762709"
+  },
   "keane1996-8859057": {
     "authors": "Keane JR",
     "title": "Cavernous sinus syndrome. Analysis of 151 cases",
@@ -676,6 +696,15 @@
     "doi": "10.1097/PHM.0000000000002707",
     "pmid": "39938056"
   },
+  "liu1992-1532602": {
+    "authors": "Liu GT, Ronthal M",
+    "title": "Reflex blink to visual threat",
+    "year": 1992,
+    "publisher": "J Clin Neuroophthalmol 12:47-56",
+    "type": "study",
+    "note": "Leído solo el resumen.",
+    "pmid": "1532602"
+  },
   "lundberg2017-29079590": {
     "authors": "Lundberg IE, Tjärnlund A, Bottai M, et al.",
     "title": "2017 European League Against Rheumatism/American College of Rheumatology classification criteria for adult and juvenile idiopathic inflammatory myopathies and their major subgroups",
@@ -804,6 +833,16 @@
     "doi": "10.1111/j.1532-5415.2005.53221.x",
     "pmid": "15817019"
   },
+  "nee2026-42843217": {
+    "authors": "Nee RJ, Boyd BS, Sierra-Silvestre E, Coppieters MW",
+    "title": "Diagnostic accuracy of the straight leg raise test for lumbosacral radicular pain: a systematic review with meta-analysis",
+    "year": 2026,
+    "publisher": "Musculoskelet Sci Pract 86:103666",
+    "type": "review",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1016/j.msksp.2026.103666",
+    "pmid": "42843217"
+  },
   "neuroscience2024": {
     "authors": "Augustine GJ, Groh JM, Huettel SA, LaMantia AS, White LE (eds.)",
     "title": "Neuroscience",
@@ -892,6 +931,16 @@
     "note": "Leído solo el resumen.",
     "doi": "10.1038/sc.2009.189",
     "pmid": "20065980"
+  },
+  "rasing2024-38517799": {
+    "authors": "Rasing NB, van de Geest-Buit WA, Chan OYA, et al.",
+    "title": "Treatment Approaches for Altered Facial Expression: A Systematic Review in Facioscapulohumeral Muscular Dystrophy and Other Neurological Diseases",
+    "year": 2024,
+    "publisher": "J Neuromuscul Dis 11:535-565",
+    "type": "review",
+    "note": "Leído solo el resumen.",
+    "doi": "10.3233/JND-230213",
+    "pmid": "38517799"
   },
   "rodner2013-23637145": {
     "authors": "Rodner CM, Tinsley BA, O'Malley MP",
@@ -1455,6 +1504,16 @@
     "doi": "10.1111/ene.14959",
     "pmid": "34327760"
   },
+  "vanballegoij2015-25670870": {
+    "authors": "van Ballegoij WJ, Koehler PJ, ter Meulen BC",
+    "title": "The menace reflex",
+    "year": 2015,
+    "publisher": "Pract Neurol 15:233-5",
+    "type": "review",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1136/practneurol-2014-001018",
+    "pmid": "25670870"
+  },
   "vidale2018-29430622": {
     "authors": "Vidale S, Agostoni E",
     "title": "Prehospital stroke scales and large vessel occlusion: A systematic review",
@@ -1512,6 +1571,16 @@
     "note": "Leído solo el resumen.",
     "doi": "10.1111/cxo.12200",
     "pmid": "25308307"
+  },
+  "yuen1999-10393756": {
+    "authors": "Yuen EC, So YT",
+    "title": "Sciatic neuropathy",
+    "year": 1999,
+    "publisher": "Neurol Clin 17:617-31",
+    "type": "review",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1016/s0733-8619(05)70155-9",
+    "pmid": "10393756"
   },
   "zalewski2019-30264146": {
     "authors": "Zalewski NL, Rabinstein AA, Krecke KN, et al.",

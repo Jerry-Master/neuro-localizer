@@ -12,7 +12,7 @@ describe('review evidence', () => {
   it('exposes verdict, claim and sources', () => {
     expect(citationsFor('LOC-BS-031')?.verdict).toBe('supported')
     expect(citationsFor('LOC-BS-031')?.sources[0].page).toBe('658-659')
-    expect(citationsFor('LOC-BS-041')?.verdict).toBe('partial')
+    expect(citationsFor('LOC-SC-013')?.verdict).toBe('partial')
     expect(citationsFor('LOC-BS-023')?.verdict).toBe('corrected')
     expect(citationsFor('LOC-BS-031')?.sources[0].ref).toMatch(/^Blumenfeld H\. .*2021$/)
     expect(citationsFor('LOC-NOPE')).toBeUndefined()

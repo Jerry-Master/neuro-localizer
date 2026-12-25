@@ -7,7 +7,14 @@
       "section": "Resumen",
       "stance": "supports",
       "says": "Phalen y Tinel son útiles, con rendimiento moderado."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "363",
+      "section": "KCC 9.1, túnel carpiano",
+      "stance": "supports",
+      "says": "Los signos de Tinel y Phalen pueden ayudar, aunque no son muy sensibles ni específicos."
     }
   ],
-  "verdict": "partial"
+  "verdict": "supported"
 }

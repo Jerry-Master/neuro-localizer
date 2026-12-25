@@ -7,7 +7,14 @@
       "section": "cap. 2, final del apartado del nervio interóseo anterior",
       "stance": "partial",
       "says": "Una lesión del tronco del mediano en el codo puede imitar al interóseo anterior; la pista es la alteración sensitiva en territorio mediano."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "371",
+      "section": "Cap. 9, casos clínicos, discusión",
+      "stance": "supports",
+      "says": "La hipoestesia palmar de los tres primeros dedos que respeta la zona tenar indica una lesión del mediano distal a su rama palmar."
     }
   ],
-  "verdict": "partial"
+  "verdict": "supported"
 }

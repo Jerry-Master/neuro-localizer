@@ -26,8 +26,13 @@
       "section": "Resumen",
       "stance": "partial",
       "says": "La variante bilateral con exotropía en posición primaria (WEBINO) combina déficit de aducción y nistagmo del ojo abductor."
+    },
+    {
+      "src": "bolanos2004-15285772",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En 65 pacientes con oftalmoplejía internuclear, un tercio (22) la tenía en los dos lados; las causas más frecuentes fueron vasculares y esclerosis múltiple."
     }
   ],
-  "verdict": "partial",
-  "notes": "La bilateralidad se deduce de la definición; falta una cita explícita de OIN bilateral (p. ej. StatPearls «Internuclear Ophthalmoplegia»)."
+  "verdict": "supported"
 }

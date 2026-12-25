@@ -7,6 +7,13 @@
       "section": "Resumen",
       "stance": "supports",
       "says": "La miotonía es un rasgo central de las distrofias miotónicas."
+    },
+    {
+      "src": "waxman2011",
+      "page": "30",
+      "section": "Cap. 3, Miotonía",
+      "stance": "supports",
+      "says": "La miotonía es una respuesta prolongada del músculo a un solo estímulo."
     }
   ],
   "verdict": "supported"

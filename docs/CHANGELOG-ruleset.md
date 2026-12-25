@@ -2,6 +2,14 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.20.0 — 2026-12-24
+Segunda fuente para reglas que tenían una sola o un respaldo parcial. Tres cambian porque la fuente nueva no las apoyaba:
+- **Memoria visual** (COG-MEM-MTL-VISUAL): ya no afirma el hemisferio no dominante; señala los dos lóbulos temporales mediales.
+- **Lasègue**: un metaanálisis de 2026 le da baja precisión, simple o cruzado. Los pesos bajan a 0,3 y 0,6 y el texto (CRS-093) dice que solo orienta.
+- **Parpadeo a la amenaza** (CRS-089): su ausencia también puede venir de la corteza parietal o frontal, no solo de la vía visual.
+
+El resto son citas nuevas en `evidence/`, sin cambio en las reglas.
+
 ## 0.19.0 — 2026-12-24
 Los campos que solo se anotaban cuentan para localizar (ALG-F-07). Motor 0.12.0. El esquema del examen gana el objeto opcional `signs` y `topognosis` en la sensibilidad cortical; los exámenes anteriores siguen siendo válidos.
 - **Reglas propias**: hemibalismo (SUB-010), corea, atetosis o distonía de un lado (SUB-011), asterixis de un lado (SUB-012), vértigo posicional (CN-014), pupila tónica (CN-015) e hipoestesia facial en capas (BS-039).

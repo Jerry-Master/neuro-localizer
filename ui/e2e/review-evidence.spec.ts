@@ -27,7 +27,7 @@ test('revisión: bloque «Evidencia» con veredicto, fuente y página', async ({
   await ev.scrollIntoViewIfNeeded()
   await shot(page, 'review-evidence-supported')
   if (await page.locator('.rv-mback').isVisible()) await page.locator('.rv-mback').tap()
-  ev = await openRule(page, 'LOC-BS-041')
+  ev = await openRule(page, 'LOC-SC-013')
   await expect(ev.locator('.rv-evv')).toHaveText('Parcial')
   if (await page.locator('.rv-mback').isVisible()) await page.locator('.rv-mback').tap()
   ev = await openRule(page, 'LOC-BS-023')

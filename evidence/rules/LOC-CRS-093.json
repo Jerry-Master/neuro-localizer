@@ -20,6 +20,12 @@
       "section": "Resumen",
       "stance": "supports",
       "says": "La maniobra tensa las raíces L5 y S1."
+    },
+    {
+      "src": "nee2026-42843217",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La elevación de la pierna recta, simple o cruzada, tiene baja precisión para el dolor radicular lumbosacro."
     }
   ],
   "verdict": "supported"

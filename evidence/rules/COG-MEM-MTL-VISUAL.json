@@ -1,13 +1,21 @@
 {
   "id": "COG-MEM-MTL-VISUAL",
-  "claim": "Patrón de memoria → lóbulo temporal medial no dominante (memoria visual).",
+  "claim": "Déficit de memoria visual → lóbulos temporales mediales, sin fijar el lado.",
   "sources": [
     {
       "src": "brazis2022",
       "section": "Cap. 20, «Memory Disturbances», párr. 10",
       "stance": "supports",
       "says": "Las lesiones temporales derechas afectan sobre todo el almacenamiento de material no verbal."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "913",
+      "section": "KCC 19.10",
+      "stance": "contradicts",
+      "says": "Se creía que la lesión del hipocampo derecho daba un déficit de memoria visuoespacial, pero no se ha podido demostrar con claridad; hoy se considera repartida entre los dos lados.",
+      "resolution": "La regla pasa a los dos lóbulos temporales mediales y ya no afirma un lado (0.20.0)."
     }
   ],
-  "verdict": "supported"
+  "verdict": "corrected"
 }

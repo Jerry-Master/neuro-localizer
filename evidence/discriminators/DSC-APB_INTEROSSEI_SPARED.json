@@ -7,6 +7,13 @@
       "section": "cap. 4, \"Lesions affecting C8\"",
       "stance": "supports",
       "says": "C8 afecta a la vez musculatura intrínseca mediana (abductor corto del pulgar) y cubital (interóseos)."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "65",
+      "section": "Tabla 3.4",
+      "stance": "supports",
+      "says": "El abductor corto del pulgar depende del mediano, raíces C8 y T1."
     }
   ],
   "verdict": "supported"

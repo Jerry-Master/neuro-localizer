@@ -26,8 +26,21 @@
       "section": "Resumen",
       "stance": "supports",
       "says": "El sitio más habitual de lesión peronea es la cabeza del peroné, y el pie caído obliga a descartar radiculopatía y causas centrales."
+    },
+    {
+      "src": "waxman2011",
+      "page": "315-316",
+      "section": "Apéndice B, cuadro B-2",
+      "stance": "supports",
+      "says": "Tibial anterior y extensor del primer dedo dependen del peroneo profundo; los peroneos laterales, que evierten el pie, del superficial."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "325",
+      "section": "Tabla 8.1",
+      "stance": "supports",
+      "says": "Peroneo largo y corto, eversores del pie, dependen del peroneo superficial."
     }
   ],
-  "verdict": "partial",
-  "notes": "Blumenfeld describe el peroneo común; la rama profunda (eversión conservada, hipoestesia en el primer espacio) necesita otra fuente."
+  "verdict": "supported"
 }

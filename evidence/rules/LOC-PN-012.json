@@ -26,8 +26,13 @@
       "section": "Resumen",
       "stance": "supports",
       "says": "La neuropatía ciática afecta a menudo de forma preferente a la división peronea y puede imitar una lesión peronea distal."
+    },
+    {
+      "src": "yuen1999-10393756",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La mayoría de las lesiones del ciático afectan más a la división peronea que a la tibial, y a veces cuesta separarlas de una neuropatía peronea."
     }
   ],
-  "verdict": "partial",
-  "notes": "Cita del ciático completo; la división peronea aislada (lesión parcial que imita peroneo común) necesita otra fuente."
+  "verdict": "supported"
 }

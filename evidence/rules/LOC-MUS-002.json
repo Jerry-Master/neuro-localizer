@@ -25,8 +25,14 @@
       "section": "Cap. 3, «Miotonía»",
       "stance": "partial",
       "says": "En las miotonías un solo estímulo provoca una contracción que se prolonga de forma anómala."
+    },
+    {
+      "src": "rasing2024-38517799",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La debilidad facial es un rasgo clave de la distrofia facioescapulohumeral."
     }
   ],
-  "verdict": "partial",
-  "notes": "Falta cita específica de afectación facial (distrofia miotónica tipo 1, FSH). Diferencial: miastenia (fatigable, ocular)."
+  "verdict": "supported",
+  "notes": "Diferencial: miastenia (fatigable, ocular)."
 }
