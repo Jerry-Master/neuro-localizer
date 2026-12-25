@@ -2,6 +2,20 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.26.0 — 2026-12-25
+Revisión externa de 0.24.0 y 0.25.0. Motor 0.16.0. Cada punto se reprodujo antes de cambiarlo.
+- **Un giro nunca contradice el territorio** (`algo/src/gyri.ts`): cada giro es de la cara medial (ACA) o de la lateral (ACM), y una regla solo nombra los de su territorio. El hallazgo que apunta a la otra cara sigue explicado, sin giro.
+- **Afasia en la ACA** (CTX-005): solo explica la afasia transcortical motora. El resto queda para la ACM.
+- **Afasia transcortical motora aislada** (CTX-003): por delante o por encima del área de Broca, o área motora suplementaria; territorio ACA o frontera ACA–ACM.
+- **Broca con defecto campimétrico** (CTX-003): lesión extensa o dos lesiones, con tope 0,6.
+- **Afasia fluente con brazo débil o paresia de la mirada** (CTX-001): territorio de la ACM completa, no solo la división inferior.
+- **Heminegligencia aislada** (CTX-006): vuelve a decir que también puede ser frontal, de ganglios basales o tálamo.
+- **Disociación automático-voluntaria facial**: ya no apunta al giro precentral, porque el dato no dice cuál de los dos movimientos falla.
+- **Síndrome vestibular central** (BS-024): no explica una ataxia de los miembros en los dos lados.
+- **Reflejo 4+**: tope 0,5 en toda lesión periférica, cono y cola de caballo, sea cual sea el reflejo. Un 3+ en el reflejo de la raíz deja el tope en 0,6.
+- **Tipo de afasia no válido**: se trata como «sin clasificar».
+- **3D**: la sensibilidad cortical pinta la banda de la mano. El área motora suplementaria sale como candidata, porque el atlas solo tiene el giro entero.
+
 ## 0.25.0 — 2026-12-25
 La corteza se nombra por giros. Motor 0.15.0. No cambia qué hipótesis salen, ni su orden, ni su confianza.
 - **Hallazgo y giro** (`algo/src/gyri.ts`, fuentes en `evidence/tables/TAB-GYR-*.json`): afasia, cara, brazo, pierna, mirada, prensión, abulia, funciones ejecutivas, sensibilidad cortical y negligencia apuntan cada una a su giro.

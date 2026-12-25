@@ -125,7 +125,7 @@
             "/motor/groups/finger_flexion/R",
             "/motor/groups/finger_abduction/R"
           ],
-          "label": "sustancia blanca subyacente (fibras de cara y brazo)"
+          "label": "sustancia blanca subyacente o cápsula interna (fibras de cara y brazo)"
         }
       ],
       "unexplained": [],
@@ -388,7 +388,7 @@
       },
       {
         "atlas_id": "ctx.l.superiorfrontal",
-        "role": "lesion",
+        "role": "candidate",
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",

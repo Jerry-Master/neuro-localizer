@@ -1,6 +1,6 @@
 {
-  "id": "TAB-GYR-ofc",
-  "claim": "Alteración del juicio o de la inhibición → corteza orbitofrontal.",
+  "id": "TAB-GYR-ofc_lateral",
+  "claim": "Alteración del juicio o de la inhibición → corteza orbitofrontal lateral, en lesiones del territorio de la cerebral media.",
   "sources": [
     {
       "src": "blumenfeld2021",
@@ -17,5 +17,5 @@
     }
   ],
   "verdict": "supported",
-  "notes": "Hay muchas excepciones a la separación entre dorsolateral y orbitofrontal (Blumenfeld 3e, p. 917)."
+  "notes": "Hay muchas excepciones a la separación entre dorsolateral y orbitofrontal (Blumenfeld 3e, p. 917). La fuente no separa la parte lateral de la medial; el reparto sigue el territorio arterial."
 }

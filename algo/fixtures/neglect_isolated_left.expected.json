@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Corteza derecha: lobulillo parietal inferior"
+    "label": "Corteza parietal inferior y temporoparietal derecha"
   },
   "derived_signs": [
     {
@@ -43,8 +43,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "ctx.r.inferiorparietal",
-        "label": "Corteza derecha: lobulillo parietal inferior",
-        "short_label": "Corteza derecha: lobulillo parietal inferior"
+        "label": "Corteza parietal inferior y temporoparietal derecha (no dominante); también frontal, ganglios basales o tálamo",
+        "short_label": "Corteza parietal inferior y temporoparietal derecha"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -72,15 +72,6 @@
       "confidence": 0.66,
       "explains": [
         "/mental_status/neglect"
-      ],
-      "parts": [
-        {
-          "atlas_id": "ctx.r.inferiorparietal",
-          "label": "lobulillo parietal inferior",
-          "findings": [
-            "/mental_status/neglect"
-          ]
-        }
       ],
       "unexplained": [],
       "contradicting": [],
@@ -165,7 +156,7 @@
         "opposite_side": "R",
         "lesion_side": "R"
       },
-      "text": "Heminegligencia izquierda aislada (sin paresia ni afasia): corteza parietal inferior / unión temporoparietal derecho, habitualmente del hemisferio no dominante.",
+      "text": "Heminegligencia izquierda aislada (sin paresia ni afasia): corteza parietal inferior / unión temporoparietal derecha, habitualmente del hemisferio no dominante.",
       "supporting_findings": [
         "/mental_status/neglect"
       ],
@@ -204,7 +195,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.66,
         "hypothesis": "h1",
-        "label": "Corteza derecha: lobulillo parietal inferior"
+        "label": "Corteza parietal inferior y temporoparietal derecha (no dominante); también frontal, ganglios basales o tálamo"
       },
       {
         "atlas_id": "ctx.r.supramarginal",
@@ -212,7 +203,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.66,
         "hypothesis": "h1",
-        "label": "Corteza derecha: lobulillo parietal inferior"
+        "label": "Corteza parietal inferior y temporoparietal derecha (no dominante); también frontal, ganglios basales o tálamo"
       },
       {
         "atlas_id": "terr.mca.r.territory",
@@ -237,7 +228,7 @@
     "most_likely": {
       "scope": "structure",
       "code": "structure",
-      "label": "Corteza derecha: lobulillo parietal inferior",
+      "label": "Corteza parietal inferior y temporoparietal derecha (no dominante); también frontal, ganglios basales o tálamo",
       "probability": 0.66
     },
     "ladder": [
@@ -268,7 +259,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Corteza derecha: lobulillo parietal inferior",
+        "label": "Corteza parietal inferior y temporoparietal derecha (no dominante); también frontal, ganglios basales o tálamo",
         "probability": 0.66
       }
     ]

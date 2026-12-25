@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Corteza izquierda: giro frontal inferior, giro precentral y giro poscentral"
+    "label": "Corteza izquierda: giro frontal inferior, giro precentral y giro poscentral (mano)"
   },
   "derived_signs": [
     {
@@ -54,8 +54,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "ctx.l.lobe_frontal",
-        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral",
-        "short_label": "Corteza izquierda: giro frontal inferior, giro precentral y giro poscentral"
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral (mano)",
+        "short_label": "Corteza izquierda: giro frontal inferior, giro precentral y giro poscentral (mano)"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -127,8 +127,8 @@
           ]
         },
         {
-          "atlas_id": "ctx.l.postcentral",
-          "label": "giro poscentral",
+          "atlas_id": "ctx.l.postcentral.hand",
+          "label": "giro poscentral (mano)",
           "findings": [
             "/sensory/cortical/graphesthesia/R"
           ]
@@ -425,7 +425,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.79,
         "hypothesis": "h1",
-        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral"
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral (mano)"
       },
       {
         "atlas_id": "ctx.l.parstriangularis",
@@ -433,7 +433,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.79,
         "hypothesis": "h1",
-        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral"
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral (mano)"
       },
       {
         "atlas_id": "ctx.l.precentral.face",
@@ -441,7 +441,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.79,
         "hypothesis": "h1",
-        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral"
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral (mano)"
       },
       {
         "atlas_id": "ctx.l.precentral.hand",
@@ -449,15 +449,15 @@
         "lesion_type": "unspecified",
         "confidence": 0.79,
         "hypothesis": "h1",
-        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral"
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral (mano)"
       },
       {
-        "atlas_id": "ctx.l.postcentral",
+        "atlas_id": "ctx.l.postcentral.hand",
         "role": "lesion",
         "lesion_type": "unspecified",
         "confidence": 0.79,
         "hypothesis": "h1",
-        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral"
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral (mano)"
       },
       {
         "atlas_id": "ctx.l.caudalmiddlefrontal",
@@ -465,7 +465,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.79,
         "hypothesis": "h1",
-        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral"
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral (mano)"
       },
       {
         "atlas_id": "terr.mca.l.superior_division",
@@ -579,7 +579,7 @@
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral",
+      "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral (mano)",
       "probability": 0.79
     },
     "most_likely": null,
@@ -611,7 +611,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral",
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral (mano)",
         "probability": 0.79
       }
     ]

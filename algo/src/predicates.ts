@@ -156,11 +156,12 @@ const monoArm = (ctx: Ctx, a: any): Res => {
   return yes(wa.map((g) => P(g, s)));
 };
 
+const APHASIA_TYPES = new Set(["broca", "wernicke", "global", "conduction", "transcortical_motor", "transcortical_sensory", "mixed_transcortical", "anomic", "unclassified"]);
 const aphasia = (ctx: Ctx): Res => {
   const t = get(ctx.exam, "/mental_status/language/aphasia_type");
   if (typeof t !== "string" || t === "none") return NO;
   const c = ["aphasia_type", "fluency", "comprehension", "repetition"].map((k) => `/mental_status/language/${k}`).filter((p) => get(ctx.exam, p) !== undefined);
-  return yes(c, { type: t });
+  return yes(c, { type: APHASIA_TYPES.has(t) ? t : "unclassified" });
 };
 
 /** DRV-CTX-002 (corrected): deviation X (+ gaze palsy to the other side if examined). Attribution in LOC. */

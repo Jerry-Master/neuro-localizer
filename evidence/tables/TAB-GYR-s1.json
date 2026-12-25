@@ -1,6 +1,6 @@
 {
   "id": "TAB-GYR-s1",
-  "claim": "Alteración de grafestesia o estereognosia → giro poscentral contralateral.",
+  "claim": "Alteración de grafestesia o estereognosia → giro poscentral contralateral, zona de la mano.",
   "sources": [
     {
       "src": "blumenfeld2021",
@@ -16,5 +16,6 @@
       "says": "En el giro poscentral se afecta sobre todo el reconocimiento de objetos y la posición."
     }
   ],
-  "verdict": "supported"
+  "verdict": "supported",
+  "notes": "Son pruebas de la mano. Una agnosia táctil persistente también puede deberse al área sensitiva secundaria, en el opérculo parietal (Brazis, cap. 20)."
 }

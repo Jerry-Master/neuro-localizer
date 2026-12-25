@@ -171,7 +171,10 @@ export const LOCALIZE: LocRule[] = [
       highlight: [{ atlas_id: "ctx.{s}.grp_wernicke", role: "lesion" }, { atlas_id: "ctx.{s}.bankssts", role: "lesion" },
         { atlas_id: "ctx.{s}.supramarginal", role: "lesion", when: { val: "/mental_status/language/aphasia_type", in: ["conduction"] } },
         { atlas_id: "terr.mca.{s}.inferior_division", role: "territory" }, ...CST_PATH(1), ...VIS_FEF("meyer")],
-      camera: { focus: "ctx.{s}.lobe_temporal", view: "lateral_{s}" } } }] },
+      camera: { focus: "ctx.{s}.lobe_temporal", view: "lateral_{s}" } } },
+      // 0.26.0: weakness of the arm (≤ 3/5) or a gaze palsy is not inferior division alone (Blumenfeld 3e Table 10.1).
+      { when: { all: [{ val: "/mental_status/language/aphasia_type", in: MCA_FLUENT }, { any: [fn("weakIn", { side: "S", limb: "arm", maxBase: 3 }), fn("abn", { items: [{ g: "/cranial_nerves/eom/horizontal_gaze_palsy" }, { g: "/cranial_nerves/eom/gaze_deviation" }] })] }] },
+        set: { territory: vt("terr.mca.{s}.territory", "ACM {s_f}", "{s} MCA") } }] },
 
   { id: "LOC-CTX-002", stage: "localize", forEach: "side", validation: "pending", review: `${MB} LOC-CTX-001(c)`,
     // ALG-F-22: an acute flaccid hemiplegia can be proportional and have no pyramidal sign yet, exactly as in LOC-CTX-001.
@@ -201,13 +204,12 @@ export const LOCALIZE: LocRule[] = [
   { id: "LOC-CTX-006", stage: "localize", forEach: "side", validation: "pending", review: "Phase 3 NeuroQA F3 (pending MedBot batch-03)",
     when: { all: [sign("SIGN.NEGLECT"), { not: sign("SIGN.APHASIA", "any") },
       { not: { any: [sign("SIGN.HEMIPARESIS_ARM_GT_LEG"), sign("SIGN.HEMIPARESIS_LEG_GT_ARM"), sign("SIGN.HEMIPARESIS_EQUAL"), sign("SIGN.UMN_PATTERN"), sign("SIGN.MONOPARESIS_ARM")] } }] },
-    text: { es: "Heminegligencia {S_f} aislada (sin paresia ni afasia): corteza parietal inferior / unión temporoparietal {s}, habitualmente del hemisferio no dominante.",
+    text: { es: "Heminegligencia {S_f} aislada (sin paresia ni afasia): corteza parietal inferior / unión temporoparietal {s_f}, habitualmente del hemisferio no dominante.",
       en: "Isolated {S} hemispatial neglect (no weakness or aphasia): {s} inferior parietal / temporoparietal junction, usually the non-dominant hemisphere." },
     hyp: { level: "cortex", lesionSide: "contra", prior: 1.5, lesion_pattern: "focal",
       structure: { atlas_id: "ctx.{s}.inferiorparietal", es: "Corteza parietal inferior y temporoparietal {s_f} (no dominante); también frontal, ganglios basales o tálamo", en: "{s} inferior parietal and temporoparietal cortex (non-dominant); also frontal, basal ganglia or thalamus" },
       syndrome: { code: "SYN.HEMISPATIAL_NEGLECT", es: "Heminegligencia", en: "Hemispatial neglect" },
       territory: vt("terr.mca.{s}.territory", "ACM {s_f}", "{s} MCA"),
-      gyri: { es: "Corteza {s_f}", en: "{s} cortex" },
       never: ["/mental_status/neglect#{O}"],
       explains: ["/mental_status/neglect", "/mental_status/visuospatial/**", "/mental_status/praxis/constructional", "/mental_status/praxis/dressing", "/mental_status/cortical_signs/anosognosia",
         "/cranial_nerves/II/visual_extinction", "/sensory/extinction/{S}", "/sensory/cortical/**", "/cranial_nerves/eom/gaze_deviation"],
@@ -280,7 +282,18 @@ export const LOCALIZE: LocRule[] = [
       { when: { val: "/mental_status/language/aphasia_type", in: MCA_NONFLUENT }, set: {
       structure: { atlas_id: "ctx.{s}.lobe_frontal", es: "Corteza frontal perisilviana {s_f} (área de Broca; hemisferio dominante)", en: "{s} perisylvian frontal cortex (Broca's area; dominant hemisphere)" },
       territory: vt("terr.mca.{s}.superior_division", "ACM {s_f}, división superior", "{s} MCA, superior division"),
-      camera: { focus: "ctx.{s}.lobe_frontal", view: "lateral_{s}" } } }] },
+      camera: { focus: "ctx.{s}.lobe_frontal", view: "lateral_{s}" } } },
+      // 0.26.0: a superior-division lesion does not reach the optic radiation (Blumenfeld 3e Table 10.1): with a field defect the lesion is larger, or there are two.
+      { when: { all: [{ val: "/mental_status/language/aphasia_type", in: ["broca"] }, fn("abn", { items: [{ g: "/cranial_nerves/II/visual_fields" }] })] }, set: {
+      gyri: undefined, cap: 0.6, approximate: true,
+      structure: { atlas_id: "ctx.{s}.hemisphere", es: "Región perisilviana {s_f} extensa (área de Broca y, más atrás, radiación óptica), o dos lesiones", en: "Extensive {s} perisylvian region (Broca's area and, further back, optic radiation), or two lesions" },
+      territory: vt("terr.mca.{s}.territory", "ACM {s_f}", "{s} MCA") } },
+      // 0.26.0: transcortical motor aphasia spares Broca's area: the lesion is in front of or above it, or in the supplementary motor area (anterior cerebral artery or border zone).
+      { when: { val: "/mental_status/language/aphasia_type", in: ["transcortical_motor"] }, set: {
+      gyri: undefined, never: ["/cranial_nerves/II/**"],
+      structure: { atlas_id: "ctx.{s}.lobe_frontal", es: "Corteza frontal {s_f}: por delante o por encima del área de Broca, o área motora suplementaria", en: "{s} frontal cortex: in front of or above Broca's area, or supplementary motor area" },
+      territory: vt("terr.aca.{s}.territory", "ACA {s_f} o zona frontera ACA–ACM", "{s} ACA or ACA–MCA border zone"),
+      highlight: [{ atlas_id: "ctx.{s}.caudalmiddlefrontal", role: "lesion" }, { atlas_id: "ctx.{s}.rostralmiddlefrontal", role: "lesion" }, { atlas_id: "ctx.{s}.superiorfrontal", role: "candidate" }, { atlas_id: "terr.aca.{s}.territory", role: "territory" }] } }] },
 
   { id: "LOC-BS-031", stage: "localize", forEach: "side", validation: "corrected_pending_recheck", review: `${MB} LOC-BS-031`,
     // 0.9.0 (NeuroQA Wallenberg): (a) the body pain/temperature PATTERN (the form shortcut sends it without face or level) counts as the
@@ -443,9 +456,9 @@ export const LOCALIZE: LocRule[] = [
       suggest: r.root === "L5" ? [{ pointer: "/motor/groups/hip_extension", es: "Glúteo mayor (S1) y marcha de puntillas: L5 vs S1.", en: "Gluteus maximus (S1) and toe walking: L5 vs S1." },
         { pointer: "/gait/toe_walk", es: "Marcha de puntillas (S1).", en: "Toe walking (S1)." }] : [] },
     // 0.9.2 NeuroQA: an isolated arm monoparesis (nothing else) does not single out ONE root (nor root vs plexus vs cortex) → approximate, cap 0.55.
-    // 0.22.0: a brisk reflex of the same root leaves the root as a mere possibility (cap 0.5, own criterion).
-    variants: r.plexus !== "brachial" ? (r.reflexes.length ? [{ when: fn("dtrIs", { side: "S", reflexes: r.reflexes, is: "brisk" }), set: { cap: 0.5, approximate: true } }] : undefined) : [
-      ...(r.reflexes.length ? [{ when: fn("dtrIs", { side: "S", reflexes: r.reflexes, is: "brisk" }), set: { cap: 0.5, approximate: true } }] : []),
+    // 0.22.0: a brisk reflex of the same root leaves the root as a mere possibility (own criterion: cap 0.6 with a 3+; the engine lowers it to 0.5 with a 4+).
+    variants: r.plexus !== "brachial" ? (r.reflexes.length ? [{ when: fn("dtrIs", { side: "S", reflexes: r.reflexes, is: "brisk" }), set: { cap: 0.6, approximate: true } }] : undefined) : [
+      ...(r.reflexes.length ? [{ when: fn("dtrIs", { side: "S", reflexes: r.reflexes, is: "brisk" }), set: { cap: 0.6, approximate: true } }] : []),
       // 0.9.2 (MedBot 0.9.1 §4a): one weak arm WITHOUT both a territory reflex and a dermatome stays ≤ 0.8 (one of them); with neither it is the isolated case: 0.55, approximate,
       // explicit differential in the label (root / plexus / motor cortex / cervical cord), the candidate root only as a candidate region.
       { when: { all: [sign("SIGN.MONOPARESIS_ARM"), { not: { all: [fn("abn", { items: r.reflexes.map((x) => ({ g: `/reflexes/deep_tendon/${x}/{S}` })) }), fn("abn", { items: [{ g: `/sensory/regions/*/${r.root}/{S}` }] })] } }] }, set: { cap: 0.8 } },

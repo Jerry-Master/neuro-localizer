@@ -41,3 +41,35 @@ test("parts only cite findings the hypothesis explains, and every gyrus is in th
   const reg = JSON.stringify(REGISTRY);
   for (const g of GYRI) for (const a of g.atlas) assert.ok(reg.includes(a), a);
 });
+
+// 0.26.0: external review of 0.24.0 and 0.25.0
+const X = "/mental_status/executive/";
+const MEDIAL = /paracentral|superiorfrontal|cingulate|medialorbito/, LATERAL = /precentral|parsoperc|middlefrontal|lateralorbito|postcentral|parietal|supramarginal|wernicke/;
+test("no gyrus contradicts the territory of its hypothesis", () => {
+  const all = { [`${X}abulia`]: "present", [`${X}inhibition`]: "severe", [`${X}planning`]: "severe" };
+  const cases = [
+    { ...all, ...arm("L"), ...face("L"), "/mental_status/neglect": { side: "L" } },
+    { ...all, ...leg("R"), ...arm("R", "4"), "/reflexes/plantar/R": { response: "extensor" }, "/reflexes/frontal_release/grasp/R": "present", "/sensory/cortical/graphesthesia/R": "impaired", [APH]: "transcortical_motor" },
+    { ...leg("R"), ...arm("R", "4"), "/reflexes/plantar/R": { response: "extensor" }, "/reflexes/frontal_release/grasp/R": "present", [APH]: "broca" },
+  ];
+  let seen = 0;
+  for (const c of cases) for (const h of run(c).hypotheses) for (const id of ids(h)) {
+    const t = h.vascular_territory?.atlas_id ?? h.vascular_territory?.code ?? h.vascular_territory?.label; seen++;
+    if (/aca|ACA/.test(t)) assert.ok(!LATERAL.test(id), `${id} in ${t}`); else assert.ok(!MEDIAL.test(id), `${id} in ${t}`);
+  }
+  assert.ok(seen > 6);
+});
+test("the anterior cerebral artery leaves a Broca aphasia unexplained", () => {
+  const h = run({ ...leg("R"), ...arm("R", "4"), "/reflexes/plantar/R": { response: "extensor" }, "/reflexes/frontal_release/grasp/R": "present", [APH]: "broca" }).hypotheses.find((x: any) => x.rule_ids[0] === "LOC-CTX-005");
+  assert.ok(h.unexplained.includes(APH));
+});
+test("isolated neglect keeps its differential", () => {
+  assert.match(run({ "/mental_status/neglect": { side: "L" } }).hypotheses[0].structure.label, /ganglios basales o tálamo/);
+});
+test("Broca with a field defect is never a sure inferior frontal lesion", () => {
+  const h = run({ [APH]: "broca", "/cranial_nerves/II/visual_fields": { pattern: "homonymous_hemianopia", side: "R" } }).hypotheses[0];
+  assert.ok(h.confidence <= 0.6); assert.equal(h.parts, undefined);
+});
+test("an unknown aphasia type is not repeated in the text", () => {
+  assert.doesNotMatch(JSON.stringify(run({ [APH]: "other" })), /Afasia other/);
+});
