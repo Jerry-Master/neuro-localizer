@@ -1,4 +1,4 @@
-import { BookOpen, ChartNoAxesGantt, ChevronLeft, Ellipsis, ListChecks, Mic, Plus } from 'lucide-react'
+import { BookOpen, ChartNoAxesGantt, ChevronLeft, Ellipsis, ListChecks, Mic, Plus, TriangleAlert } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { FIELDS, lookupLeaf, SECTIONS } from './catalog/catalog'
 import type { Locale } from './catalog/types'
@@ -304,7 +304,7 @@ export function App() {
   )
   const evoMain = (
     <main className="nl-evo-main">
-      {engineError && <p className="nl-notice nl-notice-warn" role="alert">{t('copy.error.engine')}</p>}
+      {engineError && <p className="nl-notice nl-notice-warn" role="alert"><TriangleAlert size={16} aria-hidden="true" />{t('copy.error.engine')}</p>}
       {series.exams.map((d) => ({ d, n: reviewCounts(d.state.entries, d.state.pending.length).unconf + d.state.pending.length })).filter((x) => x.n > 0).map(({ d, n }) => (
         <button key={d.id} type="button" className="nl-review-banner" data-review-date={d.at} onClick={() => { dispatch({ type: 'selectDate', id: d.id }); setPanel('review') }}>
           <ListChecks size={20} aria-hidden="true" />{longDate(d.at, l)}: {trn('actionbar.pending', n, l)}<span className="nl-review-banner-cta">{t('actionbar.review')}</span>
@@ -332,7 +332,7 @@ export function App() {
           <main className="nl-main nl-main-result">
             <section className="nl-col-viewer"><ViewerPanel out={viewerOut} exam={sentExam} payload={payload} lesionType={lesionType} /></section>
             <aside className="nl-col-side nl-col-result" aria-label={t('result.heading')}>
-              <div className="nl-side-scroll">{engineError && <p className="nl-notice nl-notice-warn" role="alert">{t('copy.error.engine')}</p>}{resultBlock}</div>
+              <div className="nl-side-scroll">{engineError && <p className="nl-notice nl-notice-warn" role="alert"><TriangleAlert size={16} aria-hidden="true" />{t('copy.error.engine')}</p>}{resultBlock}</div>
             </aside>
           </main>
         ) : desktop ? (
@@ -348,7 +348,7 @@ export function App() {
               ) : (
                 <>
                   <ViewerPanel out={viewerOut} exam={sentExam} payload={payload} lesionType={lesionType} />
-                  <div className="nl-side-scroll">{engineError && <p className="nl-notice nl-notice-warn" role="alert">{t('copy.error.engine')}</p>}{resultBlock}</div>
+                  <div className="nl-side-scroll">{engineError && <p className="nl-notice nl-notice-warn" role="alert"><TriangleAlert size={16} aria-hidden="true" />{t('copy.error.engine')}</p>}{resultBlock}</div>
                   <div className="nl-side-foot">
                     <span className="nl-muted nl-small">{progressText}</span>
                     {localizeBtn}
@@ -422,7 +422,7 @@ export function App() {
               <button type="button" className="nl-btn nl-btn-primary nl-grow" disabled={blocked || busy} onClick={localize}>{busy ? t('copy.loading.localize') : t('final.go')}</button>
             </>}>
             <FinalCheck problems={problems} confirmDefaults={confirmDefaults} setConfirmDefaults={setConfirmDefaults} dates={at + 1} />
-            {engineError && <p className="nl-notice nl-notice-warn" role="alert">{t('copy.error.engine')}</p>}
+            {engineError && <p className="nl-notice nl-notice-warn" role="alert"><TriangleAlert size={16} aria-hidden="true" />{t('copy.error.engine')}</p>}
           </Sheet>
         )}
         <button id="nl-localize-direct" type="button" hidden onClick={localize} />
