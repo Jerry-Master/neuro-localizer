@@ -90,3 +90,32 @@ test('evolución: dictar dos fechas las revisa una a una, y el inicio dictado se
   await expect(page.locator('.nl-sheet')).toHaveCount(0)
   await expect(page.locator('.nl-evo-onset')).toContainText('Inicio brusco')
 })
+
+// One clause that says two things: both must reach the exam, also after answering the card of the other one.
+const filled = (page: Page, title: string) => page.locator('[data-section-tile]').filter({ hasText: title })
+test('dictado: «afasia de Broca y desviación de la mirada a la izquierda» deja los dos hallazgos', async ({ page }) => {
+  await openApp(page)
+  await inputBtn(page, 'Dictar').tap()
+  await page.locator('.nl-sheet textarea').fill('afasia de Broca y desviación de la mirada a la izquierda')
+  await process(page).tap()
+  const confirm = page.locator('.nl-review-foot .nl-btn-primary')
+  await expect(confirm).toContainText(/2 hallazgos/i)
+  await confirm.tap()
+  await expect(filled(page, 'Estado mental, lenguaje y habla')).toContainText('1/10')
+  await expect(filled(page, 'Pares craneales')).toContainText('1✗')
+})
+
+test('dictado: «hipoestesia en silla de montar y retención de orina» conserva la retención al resolver la tarjeta', async ({ page }) => {
+  await openApp(page)
+  await inputBtn(page, 'Dictar').tap()
+  await page.locator('.nl-sheet textarea').fill('hipoestesia en silla de montar y retención de orina')
+  await process(page).tap()
+  const review = page.locator('.nl-review').first()
+  await review.getByRole('button', { name: 'Bilateral · todas modalidades · Hipo' }).tap()
+  await expect(review).toContainText('Vejiga')
+  const confirm = page.locator('.nl-review-foot .nl-btn-primary')
+  await expect(confirm).toContainText(/1 hallazgo/i)
+  await confirm.tap()
+  await expect(filled(page, 'Esfínteres y función sacra')).toContainText('1/4')
+  await expect(filled(page, 'Sensibilidad')).toContainText('1✗')
+})

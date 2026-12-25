@@ -94,6 +94,13 @@ function provenSpared(id: string, exam: any): boolean {
   }
 }
 
+/** What the viewer may paint: a structure is «spared» only when this exam proves it (the conus next to a cauda equina lesion is not). */
+export const shownPayload = (out: any, exam: any): ReturnType<typeof viewerPayload> => {
+  const p = viewerPayload(out)
+  const ok = (r: any) => r.role !== 'spared' || provenSpared(r.atlas_id, exam)
+  return p && { ...p, regions: (p.regions ?? []).filter(ok), ...(p.spans ? { spans: p.spans.filter(ok) } : {}) }
+}
+
 /** Same highlight the viewer paints (viewerPayload), so the lists and the 3D never disagree. A tie lists every alternative as «probable». */
 export function affectedOf(out: any, h: any, exam: any, reg: Reg | null, l: Locale): Affected {
   const alts = out?.summary?.most_likely ? [] : headlineAlternatives(out)

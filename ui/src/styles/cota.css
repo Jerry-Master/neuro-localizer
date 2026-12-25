@@ -177,6 +177,7 @@ html, body { font-family: var(--nl-font-sans); }
 .nl-forcon svg { flex: none; margin-top: 2px; }
 .nl-doubt-body h4 { justify-self: start; display: table; padding: 3px 8px; background: var(--nl-tag-bg); color: var(--nl-tag-fg); }
 .nl-doubt-body .nl-forcon h4 { background: var(--nl-tag-ok-bg); color: var(--nl-tag-ok-fg); } .nl-doubt-body .nl-forcon h4.nl-lbl-or { background: var(--nl-tag-abn-bg); color: var(--nl-tag-abn-fg); }
+.nl-doubt-body .nl-next-lead { margin-top: 0; padding: 0; }
 .nl-doubt-body .nl-pbar i { background: var(--nl-accent); }
 .nl-forcon { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .nl-forcon p { display: flex; gap: 6px; align-items: flex-start; margin: 2px 0; font-weight: 600; }

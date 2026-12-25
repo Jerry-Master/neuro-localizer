@@ -395,6 +395,16 @@ const strength: Rule = (s, si, o) => {
     return false
   }
   const v = g.v!
+  // «2/5 con inversión normal, eversión débil»: a muscle with its own word does not take the grade; a weak one without grade is left unread.
+  const own = (id: string, word: RegExp) => MUSCLE_LEX.some(([re, m]) => m === id && new RegExp(`(?:${re.source})[^,;/0-9]{0,12}?${word.source}`).test(low))
+  const normal = ms.filter((id) => own(id, /\b(?:normal|conservad[oa]s?)\b/)), vague = ms.filter((id) => !normal.includes(id) && own(id, /\b(?:debil(?:es)?|disminuid[oa]s?)\b/))
+  if (normal.length + vague.length && ms.length) {
+    const graded = ms.filter((id) => !normal.includes(id) && !vague.includes(id))
+    if (normal.length) o.sided((sd) => normal.map((id) => ({ ptr: `/motor/groups/${id}/${sd}`, v: '5' })), si, s.raw, t('Fuerza normal', 'Normal strength'))
+    if (graded.length) o.sided((sd) => graded.map((id) => ({ ptr: `/motor/groups/${id}/${sd}`, v })), si, s.raw, t(`Fuerza ${v}`, `Strength ${v}`))
+    if (vague.length) o.ask(s.raw, t('Debilidad sin grado: indica la fuerza (0–5) en el formulario', 'Weakness without a grade: record the strength (0–5) in the form'), [])
+    return true
+  }
   if (ms.length) {
     o.sided((sd) => ms.map((id) => ({ ptr: `/motor/groups/${id}/${sd}`, v })), si, s.raw, t(`Fuerza ${v}`, `Strength ${v}`))
     return true
@@ -908,6 +918,23 @@ export function unreadTail(raw: string): string | null {
   }
   return null
 }
+/** One rule may win a clause that says two things («afasia de Broca y desviación de la mirada a la izquierda»): each part is read
+ *  again on its own, and what belongs to a chapter of the exam that the clause left untouched is added. */
+function recoverDropped(seg: Seg, o: Out, f0: number, p0: number) {
+  if (deniesClause(seg.low)) return
+  const chapter = (p: string) => p.split('/').slice(1, 3).join('/')
+  const got = new Out(); got.findings = o.findings.slice(f0); got.pending = o.pending.slice(p0)
+  const seen = new Set(touched(got).map(chapter))
+  const parts = seg.raw.split(/,|\s+(?:y|e|con)\s+/i).map((x) => x.trim()).filter((x) => x && x !== seg.raw)
+  for (const raw of parts) {
+    const fold = stripAccents(raw), own = new Out()
+    if (!parseClause({ raw, fold, low: fold.toLowerCase() }, own)) continue
+    const fresh = (p: { ptr: string }) => !seen.has(chapter(p.ptr))
+    const add = own.findings.filter(fresh)
+    o.findings.push(...add)
+    o.pending.push(...own.pending.filter((q) => q.options.length > 0 && q.options.every((x) => x.patch.every(fresh))))
+  }
+}
 const TAIL_FILLER = /^(?:y|e|o|de|del|en|el|la|los|las|a|al|con|derech[oa]s?|izquierd[oa]s?|bilateral(?:es|mente)?|lado|ambos|ambas|normal(?:es)?|presentes?|ausentes?|positiv[oa]s?|negativ[oa]s?)$/
 
 export function parseText(typed: string): ParseOutput {
@@ -937,9 +964,11 @@ export function parseText(typed: string): ParseOutput {
       const fold = stripAccents(raw)
       const seg: Seg = { raw: raw.trim(), fold, low: fold.toLowerCase() }
       if (!seg.raw) continue
+      const f1 = o.findings.length, p1 = o.pending.length
       const hit = parseClause(seg, o) || termRule(seg, o)
       if (!hit && /[a-z]{3,}/i.test(seg.raw)) { unparsed.push(seg.raw); unresolved.push(seg.raw) }
       else {
+        recoverDropped(seg, o, f1, p1)
         const tail = unreadTail(seg.raw)
         // A tail of a denied sentence is shown but not sent to the model: on its own it would lose the «no».
         if (tail) { unparsed.push(tail); if (!deniesClause(seg.low)) unresolved.push(tail) }
