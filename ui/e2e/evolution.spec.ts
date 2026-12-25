@@ -20,7 +20,7 @@ test('evolución: cuadro que progresa, solo cambios / todo, avisos y resultado c
   await expect(page.locator('.nl-evo-counts')).toContainText('3 empeoran')
   await expect(cols(page)).toHaveCount((await isDesktopLayout(page)) ? 3 : 2)
   await expect(page.locator('.nl-evo-row')).toHaveCount(3)
-  await expect(rowOf(page, 'Fuerza del brazo derecho').locator('.is-active')).toContainText('peor · de 4/5')
+  await expect(rowOf(page, 'Fuerza del brazo derecho').locator('.is-active')).toContainText('peor de 4/5')
   await shot(page, 'evo-01-cambios')
   await page.locator('[data-chip="NEW_BABINSKI"]').tap()
   await expect(page.locator('.nl-sheet')).toContainText('primera motoneurona')
