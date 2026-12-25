@@ -259,8 +259,11 @@ const dissocDc = (ctx: Ctx): Res => {
 
 /** Hemibody pattern of vibration / position only, face not included, on side S: posterior column or medial lemniscus. */
 const hemibodyDc = (ctx: Ctx, a: any): Res => {
-  const p = get(ctx.exam, "/sensory/patterns/hemibody") as any, m = p?.modalities as string[] | undefined;
-  return p?.side === side(ctx, a?.side) && !p.includes_face && m?.length && m.every((x) => DC.includes(x as any)) ? yes(["/sensory/patterns/hemibody"]) : NO;
+  const s = side(ctx, a?.side), p = get(ctx.exam, "/sensory/patterns/hemibody") as any, m = p?.modalities as string[] | undefined;
+  if (p?.side === s && !p.includes_face && m?.length && m.every((x) => DC.includes(x as any))) return yes(["/sensory/patterns/hemibody"]);
+  // 0.23.0: the same loss written zone by zone, upper limb and leg
+  const z = zonesOf(ctx.exam, s), hit = [z.arm, z.hand, z.trunk, z.leg].filter((x) => x.abn.length);
+  return (z.arm.abn.length || z.hand.abn.length) && z.leg.abn.length && !z.face.abn.length && hit.every((x) => [...x.mods].every((k) => DC.includes(k as any))) ? yes([...new Set(hit.flatMap((x) => x.abn))]) : NO;
 };
 const facePain = (ctx: Ctx, s: Side): string[] => {
   const v = ctx.exam?.cranial_nerves?.V?.sensation?.pain_temp ?? {};
@@ -849,6 +852,13 @@ const dermatomesOnly = (ctx: Ctx): Res => {
   const r = distalSensoryBilateral(ctx);
   return r.ok && r.cites.every((p) => /^\/sensory\/regions\/[^/]+\/[LS]\d\//.test(p)) ? yes([]) : NO;
 };
+/** The bilateral distal loss is only vibration / position, and no ankle jerk is reduced: the posterior columns look the same as the nerves. */
+const distalDcOnly = (ctx: Ctx): Res => {
+  const r = distalSensoryBilateral(ctx);
+  const sens = ctx.norm.abnormal.map((f) => f.pointer).filter((p) => p.startsWith("/sensory/"));
+  return r.ok && sens.every((p) => /^\/sensory\/(regions|areas|overall)\/(vibration|proprioception)(\/|$)/.test(p))
+    && !(["L", "R"] as const).some((s) => ["0", "1+"].includes(String(get(ctx.exam, `/reflexes/deep_tendon/achilles/${s}`)))) ? yes([]) : NO;
+};
 const LEG_PROX = ["hip_flexion", "hip_extension", "hip_abduction", "knee_extension", "knee_flexion"];
 /** Both legs weak in a PROXIMAL group (hip/knee). `distal`: also in a distal group (ankle/toe): «proximal and distal» (D-0.13.1). */
 const legWeakProx = (ctx: Ctx, a: any): Res => {
@@ -889,5 +899,5 @@ export const PREDICATES: Record<string, (ctx: Ctx, args: any) => Res> = {
   ataxia, midlineAtaxia, bodyPain: bodyPainFn, level, dissocStt, dissocDc, crossed, sameSideHemi, hemicord, myotome, dermatome,
   multiNerve, mainRootWeak, rootListedWeak, multiNerveThisRoot, mainRootSpared, rootReflexNormal, peroneal, deepPeroneal, territoryLoss,
   legNormal, weakIn, flaccid, mus, musBetter, dtrIs, sensIs, sensoryDeficit, zones, legSymmetry, saddle, sphincter,
-  sensShape, hemibodyDc, dermatomesOnly, polyradicular, centralMarker, sttOnly, sacralSparing, dissocPT, examinedNormal, cordDistribution: (ctx: Ctx): Res => cordDistribution(ctx) ? yes([]) : NO, noSensoryRegions, pyramidalSolid, legWeakProx, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
+  sensShape, hemibodyDc, dermatomesOnly, distalDcOnly, polyradicular, centralMarker, sttOnly, sacralSparing, dissocPT, examinedNormal, cordDistribution: (ctx: Ctx): Res => cordDistribution(ctx) ? yes([]) : NO, noSensoryRegions, pyramidalSolid, legWeakProx, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
 };

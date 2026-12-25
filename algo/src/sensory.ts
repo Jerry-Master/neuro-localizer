@@ -20,7 +20,7 @@ const zoneOfRegion = (r: string): Zone | null => {
   return "sacral";
 };
 /** Body areas a root / nerve lesion can cover: a deficit recorded by area is explained by them too. Overlap is real, so lists are generous. */
-export const ROOT_AREAS: Record<string, Area[]> = { C5: ["shoulder", "arm"], C6: ["forearm", "hand", "fingers"], C7: ["hand", "fingers"], C8: ["forearm", "hand", "fingers"], T1: ["arm", "forearm"],
+export const ROOT_AREAS: Record<string, Area[]> = { C5: ["shoulder", "arm"], C6: ["forearm", "hand", "fingers"], C7: ["hand", "fingers"], C8: ["forearm", "hand", "fingers"], T1: ["arm", "forearm"], L3: ["thigh"],
   L4: ["thigh", "leg"], L5: ["leg", "foot"], S1: ["leg", "foot"] };
 export const NERVE_AREAS: Record<string, Area[]> = { "n.median": ["hand", "fingers"], "n.ulnar": ["hand", "fingers"], "n.radial_superficial": ["hand", "forearm"], "n.axillary": ["shoulder"],
   "n.superficial_peroneal": ["leg", "foot"], "n.deep_peroneal": ["foot"], "n.tibial_plantar": ["foot"], "n.sural": ["leg", "foot"], "n.femoral_saphenous": ["thigh", "leg"], "n.lateral_femoral_cutaneous": ["thigh"] };

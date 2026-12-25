@@ -241,7 +241,7 @@
         "discriminators": 0
       },
       "discriminators": [],
-      "confidence": 0.05,
+      "confidence": 0.01,
       "explains": [
         "/sensory/overall/pain_temp",
         "/sensory/overall/light_touch",
@@ -294,7 +294,7 @@
         "discriminators": 0
       },
       "discriminators": [],
-      "confidence": 0.05,
+      "confidence": 0.01,
       "explains": [
         "/sensory/overall/pain_temp",
         "/sensory/overall/light_touch",
@@ -601,7 +601,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-RAD-016:8.5:1.5:0.95,LOC-PLX-010:6.5:0:0.01,LOC-CRS-010:-0.5:-0.3:0.05,LOC-CRS-012:-0.5:-1:0.05"
+        "ranking": "LOC-RAD-016:8.5:1.5:0.95,LOC-PLX-010:6.5:0:0.01,LOC-CRS-010:-0.5:-0.3:0.01,LOC-CRS-012:-0.5:-1:0.01"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],

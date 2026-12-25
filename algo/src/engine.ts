@@ -26,8 +26,8 @@ const TIE_EPS = 0.10;
 /** A single lesion that wins only because the multifocal gate vetoed a better-scoring pair is CONTESTED (PR #27 review I-03): never above this confidence. */
 const CONTESTED_CAP = 0.6;
 export const SCHEMA_VERSION = "0.5.0";
-export const ENGINE_VERSION = "0.13.0";
-export const RULESET_VERSION = "0.22.0";
+export const ENGINE_VERSION = "0.13.1";
+export const RULESET_VERSION = "0.23.0";
 /** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
  *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
 const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string } } }[]): number[] => {
@@ -174,8 +174,16 @@ export const stripDefaults = (exam: any): any => {
 const SECTIONS = ["mental_status", "speech", "cranial_nerves", "motor", "reflexes", "sensory", "coordination", "gait"];
 
 /** Strip form defaults, normalize and derive the clinical signs (shared by localize and traceRules). */
+/** Something that is not an exam (null, a list, a text) or a section without content is «nothing examined», never a finding. */
+const isDoc = (x: unknown): x is Record<string, unknown> => !!x && typeof x === "object" && !Array.isArray(x);
+const dropNull = (x: any): any => {
+  if (!isDoc(x)) return x;
+  if (!Object.values(x).some((v) => v === null || isDoc(v))) return x;
+  return Object.fromEntries(Object.entries(x).filter(([, v]) => v !== null).map(([k, v]) => [k, dropNull(v)]));
+};
+const readable = (x: unknown): any => (isDoc(x) ? dropNull(Object.fromEntries(Object.entries(x).filter(([k, v]) => k === "schema_version" || isDoc(v)))) : {});
 export const deriveSigns = (examIn: any) => {
-  const exam = stripDefaults(examIn);
+  const exam = stripDefaults(readable(examIn));
   const norm = normalize(exam);
   const signs: Sign[] = [];
   const base: Ctx = { exam, norm, signs };
@@ -324,7 +332,9 @@ export const localize = (examIn: any, options: Options = {}): any => {
     const ranked = xs.map((h, i) => ({ h, c: Math.min(cap, h.tpl.cap ?? 1, r2(ws[i] / total)), coarse: !!h.rule.coarse }));
     // what the capped/listed hypotheses do not claim is reported as unknown too (the 0.95 cap = never more than 95 % sure)
     unknown = Math.max(r2(wNull / total), r2(1 - ranked.reduce((a, x) => a + x.c, 0)));
-    return ranked.filter((x, i) => i < 2 || x.c >= minC).slice(0, 4);
+    // the cut at two never keeps one side and drops its equal on the other side
+    const twin = (x: { h: Hyp }) => ranked.slice(0, 2).some((y) => y.h.rule.id === x.h.rule.id && key(y.h) === key(x.h));
+    return ranked.filter((x, i) => i < 2 || x.c >= minC || (x.c > 0 && twin(x))).slice(0, 4);
   };
   const specific = hyps.filter((h) => !h.rule.coarse), coarseH = hyps.filter((h) => h.rule.coarse);
   let kept: { h: Hyp; c: number; coarse: boolean }[];
@@ -373,6 +383,9 @@ export const localize = (examIn: any, options: Options = {}): any => {
     if (mf) mfConf = Math.min(mfConf, TIME_CAP);
     unknown = Math.max(unknown, r2(1 - TIME_CAP - kept.slice(nLesions).filter((k) => !k.coarse).reduce((a, k) => a + k.c, 0)));
   }
+  // 0.23.0: a cap on the leader (or the fixed weight of an appended coarse hypothesis) never leaves a later one with more confidence.
+  for (let i = nLesions; i < kept.length; i++) kept[i].c = Math.min(kept[i].c, kept[i - 1].c);
+  if (!mf) unknown = Math.max(unknown, r2(1 - kept.reduce((a, k) => a + k.c, 0)));
   // UI buckets (01 §6.2): most = rank 1 and near-ties (≥ 0.8 × top); also = ≥ 0.15; less = the rest and appended coarse.
   const c1 = kept[0]?.c ?? 0;
   const bucket = (k: { c: number; coarse: boolean }, i: number) =>
@@ -463,11 +476,13 @@ export const localize = (examIn: any, options: Options = {}): any => {
   if (aphasia && dom.assumed && !signs.some((x) => x.code === "SIGN.UMN_PATTERN" || x.code.startsWith("SIGN.HEMIPARESIS")) && get(exam, "/cranial_nerves/II/visual_fields/hemifield") === undefined)
     warn("ASSUMPTION_LEFT_LANGUAGE_DOMINANCE", {}, aphasia.cites);
   for (const sg of signs) if (sg.code === "SIGN.NEGLECT" && sg.bound && dom.side === opp(sg.bound)) warn("NEGLECT_IN_DOMINANT_HEMISPHERE", {}, sg.cites);
+  const maybeFlaccid: string[] = [];
   for (const S of SIDES) {
     const has = (code: string) => signs.some((x) => x.code === code && x.bound === S);
     const central = PREDICATES.weakIn(base, { side: S, limb: "arm" }).ok && PREDICATES.weakIn(base, { side: S, limb: "leg" }).ok;
-    if (central && !has("SIGN.UMN_PATTERN") && !has("SIGN.LMN_PATTERN")) warn("ACUTE_PHASE_UMN_MAY_BE_FLACCID", {}, PREDICATES.weakIn(base, { side: S }).cites);
+    if (central && !has("SIGN.UMN_PATTERN") && !has("SIGN.LMN_PATTERN")) maybeFlaccid.push(...PREDICATES.weakIn(base, { side: S }).cites);
   }
+  if (maybeFlaccid.length) warn("ACUTE_PHASE_UMN_MAY_BE_FLACCID", {}, maybeFlaccid); // both sides: one notice
   if (top && top.tpl.level === "spinal_cord" && top.tpl.sublevel !== "conus") {
     if (top.span) {
       const reg = options.registry?.regions?.find((r: any) => r.id === `sc.${segToken(top.span!.from)}.m.cord`);

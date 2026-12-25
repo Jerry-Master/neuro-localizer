@@ -51,6 +51,24 @@ const SACRAL = ["/sensory/patterns/saddle", "/sensory/regions/*/S2/*", "/sensory
 export const PNS_RULES: LocRule[] = [
   // ---- median, ulnar, radial: generated from the PN family table (families/pn.ts)
   ...["LOC-PN-020", "LOC-PN-021", "LOC-PN-022", "LOC-PN-030", "LOC-PN-031", "LOC-PN-040", "LOC-PN-041"].map(PN),
+  // 0.23.0: foot drop with the sensory loss written by body area and only one peroneal muscle recorded as weak: the peroneal nerve and the
+  // L5 root give the same picture until inversion and hip abduction are examined (evidence/rules/LOC-PN-014.json). One hypothesis, both names.
+  L("LOC-PN-014", "side", { all: [fn("weakIn", { groups: ["ankle_dorsiflexion", "hallux_extension", "ankle_eversion"] }), { not: fn("weakIn", { groups: ["ankle_dorsiflexion", "hallux_extension", "ankle_eversion"], min: 2 }) },
+      fn("abn", { items: ["foot", "leg"].map((a) => ({ g: `/sensory/areas/*/${a}/{S}` })) }),
+      { not: { any: [sign("SIGN.UMN_PATTERN"), fn("weakIn", { side: "S", limb: "arm", definite: false }), fn("weakIn", { side: "O", limb: "leg", definite: false }),
+        fn("weakIn", { groups: ["ankle_plantarflexion", "hip_flexion", "hip_adduction", "knee_extension"], definite: false }), fn("abn", { items: ["thigh", "leg", "foot"].map((a) => ({ g: `/sensory/areas/*/${a}/{O}` })) })] } }] },
+    "Pie caído {S_lado} con hipoestesia en la pierna o el pie: nervio peroneo común o raíz L5 {s_f}. La inversión del pie y la abducción de la cadera los separan: débiles en la raíz, normales en el nervio.",
+    "{S} foot drop with sensory loss in the leg or foot: {s} common peroneal nerve or L5 root. Foot inversion and hip abduction separate them: weak in the root, normal in the nerve.",
+    { level: "pns_unspecified", lesionSide: "ipsi", prior: 1, cap: 0.6, approximate: true, lesion_pattern: "focal",
+      structure: { atlas_id: "pns.lumbosacral.{s}.common_peroneal", es: "Nervio peroneo común o raíz L5 (lado {s})", en: "{s} common peroneal nerve or L5 root" }, syndrome: null, territory: null,
+      explains: [...["ankle_dorsiflexion", "hallux_extension", "ankle_eversion", "ankle_inversion", "hip_abduction"].map((g) => `/motor/groups/${g}/{S}`), "/sensory/areas/*/leg/{S}", "/sensory/areas/*/foot/{S}", "/gait/pattern", "/gait/heel_walk/{S}",
+        "/signs/maneuvers/lasegue/{S}", "/signs/pain/radicular/{S}"],
+      contradicts: [{ when: fn("dtrIs", { side: "S", reflexes: ["patellar", "achilles"], is: "reduced" }), kind: "soft" }],
+      highlight: [{ atlas_id: "pns.lumbosacral.{s}.common_peroneal", role: "candidate" }, { atlas_id: "pns.lumbosacral.{s}.root_l5", role: "candidate" }],
+      camera: { focus: "pns.lumbosacral.{s}.common_peroneal", view: "lateral_{s}" }, layers: ["peripheral_nerves"],
+      suggest: [{ pointer: "/motor/groups/ankle_inversion", es: "Inversión del pie: débil en la raíz L5, normal en el nervio peroneo.", en: "Foot inversion: weak in the L5 root, normal in the peroneal nerve." },
+        { pointer: "/motor/groups/hip_abduction", es: "Abducción de la cadera: débil en la raíz L5, normal en el nervio peroneo.", en: "Hip abduction: weak in the L5 root, normal in the peroneal nerve." }] }),
+
   // ---- conus vs cauda (lesion is midline; laterality of cauda = more affected side)
   L("LOC-SC-003", "none", { all: [fn("saddle"), { any: [fn("sphincter"), fn("weakIn", { side: "L", limb: "leg", definite: false }), fn("weakIn", { side: "R", limb: "leg", definite: false })] }] },
     "Silla de montar + esfínteres/piernas: cono medular (S2–Co1); simétrico, esfínter precoz, rotulianos conservados; signos de primera motoneurona solo si hay afectación del epicono.",

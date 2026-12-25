@@ -1,0 +1,27 @@
+{
+  "id": "LOC-PN-014",
+  "claim": "Pie caído con hipoestesia en la pierna o el pie, sin explorar la inversión ni la abducción de la cadera → nervio peroneo común o raíz L5, sin poder separarlos.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "347",
+      "section": "Caso clínico del cap. 8, discusión",
+      "stance": "supports",
+      "says": "La parálisis del peroneo da una hipoestesia y un pie caído parecidos a los de la raíz L5; la debilidad de la inversión puede verse en L5 y no en el peroneo."
+    },
+    {
+      "src": "masakado2008-18677088",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El sitio más habitual de lesión peronea es la cabeza del peroné, y el pie caído obliga a descartar radiculopatía y causas centrales."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, rotura del tibial anterior frente a causas neurógenas de pie caído",
+      "stance": "supports",
+      "says": "La debilidad de abducción de cadera, eversión o extensores de dedos orienta a lesión neurógena y ayuda a separar peroneo, plexo lumbosacro y raíz L5."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "El tope 0,6 y presentar las dos posibilidades en una sola hipótesis son criterio propio."
+}

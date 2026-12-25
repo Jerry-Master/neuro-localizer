@@ -630,13 +630,7 @@
         "/motor/groups/knee_extension/L",
         "/motor/groups/knee_flexion/L",
         "/motor/groups/ankle_dorsiflexion/L",
-        "/motor/groups/ankle_plantarflexion/L"
-      ]
-    },
-    {
-      "code": "ACUTE_PHASE_UMN_MAY_BE_FLACCID",
-      "text": "En la fase aguda, una lesión de primera motoneurona puede cursar con flacidez y sin reflejos; la ausencia de signos piramidales no la descarta.",
-      "pointers": [
+        "/motor/groups/ankle_plantarflexion/L",
         "/motor/groups/shoulder_abduction/R",
         "/motor/groups/elbow_flexion/R",
         "/motor/groups/elbow_extension/R",

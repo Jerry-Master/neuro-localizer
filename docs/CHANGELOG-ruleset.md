@@ -2,6 +2,19 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.23.0 — 2026-12-25
+Correcciones de la cuarta ronda de pruebas, cada una reproducida antes de cambiarla. Motor 0.13.1.
+- **Pie caído** (PN-014, nueva): con la hipoestesia registrada por zona y un solo músculo peroneo débil daba «no localizable» en los dos lados. Ahora propone nervio peroneo común o raíz L5, y pide la inversión y la abducción de la cadera.
+- **Raíces T1 y L3** (RAD-019 y RAD-031, nuevas): exigen su dermatoma, o dos músculos de nervios distintos.
+- **Vértice de la órbita** (CN-013): la desaturación al rojo cuenta como nervio óptico.
+- **Lambert-Eaton** (NMJ-002): la miotonía va en contra, aunque haya facilitación.
+- **Polineuropatía** (PNP-001): con pérdida solo de vibración y posición y aquíleos sin disminuir, nombra también los cordones posteriores, con tope 0,5.
+- **Bulbo medial o médula cervical alta** (BS-037): también con la pérdida de posición o vibración anotada por zonas, en brazo o mano y en la pierna.
+- **Orden**: una hipótesis posterior nunca lleva más confianza que la primera.
+- **Lados**: con hallazgos simétricos se muestran los dos lados, no solo el izquierdo.
+- **Entradas no válidas**: `null`, una lista o un texto dan «datos insuficientes», no una localización.
+- **Textos**: Lasègue cruzado con su lado, «ojo derecho», miopatía sin afirmar reflejos no explorados, un solo aviso de fase aguda y sugerencias que nunca comparan una opción consigo misma.
+
 ## 0.22.0 — 2026-12-25
 Correcciones de la tercera ronda de pruebas, cada una reproducida antes de cambiarla. Motor 0.13.0. El examen gana el campo opcional `signs.maneuvers.facilitation`.
 - **Nervio óptico** (CN-013, VIS-001, CRS-021): el defecto pupilar aferente y el defecto de campo cuentan solo en su lado. Uno contralateral ya no convierte el seno cavernoso en vértice de la órbita, y el escotoma del mismo ojo ya no se lee como segunda lesión.

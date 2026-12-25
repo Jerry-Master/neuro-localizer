@@ -52,5 +52,5 @@
     }
   ],
   "verdict": "supported",
-  "notes": "La regla queda «aproximada» salvo que se registre facilitación (campo opcional desde 0.22.0). La facilitación refleja se describe solo en ~40 %; un estudio (Odabasi 2002) la considera poco frecuente."
+  "notes": "La regla queda «aproximada» salvo que se registre facilitación (campo opcional desde 0.22.0). La facilitación refleja se describe solo en ~40 %; un estudio (Odabasi 2002) la considera poco frecuente. 0.23.0: la miotonía va en contra (sale de la fibra muscular, no de la unión); el peso es criterio propio."
 }

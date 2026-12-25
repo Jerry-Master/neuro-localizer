@@ -199,7 +199,10 @@ export function discriminate(i: DiscInput): any[] {
       return shortLabel(render(tpl.structure[locale], L).replace(/\s*\{[A-Za-z_]+\}/g, ""));
     };
     const es = locale === "es";
-    const hlab = (id: string | null) => { const k = comp.find((x) => x.id === id); return k ? hypLabel(k.h) : es ? "ninguna de las dos" : "neither"; };
+    const hlab = (id: string | null) => { const k = comp.find((x) => x.id === id); if (!k) return es ? "ninguna de las dos" : "neither";
+      // two candidates with the same structure label (a weak arm without more data): the syndrome tells them apart
+      const name = hypLabel(k.h);
+      return comp.some((x) => x.id !== id && hypLabel(x.h) === name) ? k.h.tpl.syndrome?.[locale] ?? name : name; };
     const picks: any[] = [];
     if (specMode) {
       const H0 = entropy(comp.map(({ h }) => key(h)), temp);
