@@ -239,12 +239,13 @@ html, body { font-family: var(--nl-font-sans); }
 .nl-fail-extra b { background: var(--nl-orange-tint); color: var(--nl-state-abnormal-fg); }
 .nl-whynot-fail { color: var(--nl-text); }
 .nl-node-key { display: inline-block; width: 14px; height: 10px; }
-.nl-key-abn { background: var(--nl-tag-abn-bg); } .nl-key-sign { background: var(--nl-tag-ok-bg); }
+.nl-key-abn { background: var(--nl-tag-abn-bg); } .nl-key-sign { background: var(--nl-tag-ok-bg); } .nl-key-gyrus { background: var(--nl-blue-tint); }
 .nl-gnode { border: 0; clip-path: var(--nl-cut); }
-.nl-gnode-abn, .nl-gnode-sign { background: var(--nl-surface-2); }
+.nl-gnode-abn, .nl-gnode-sign, .nl-gnode-gyrus { background: var(--nl-surface-2); }
 /* the colour of a column is on its title */
 .nl-graph-col-title { display: table; padding: 3px 8px; background: var(--nl-tag-bg); color: var(--nl-tag-fg); }
-.nl-graph-col[data-col="0"] .nl-graph-col-title { background: var(--nl-tag-abn-bg); color: var(--nl-tag-abn-fg); } .nl-graph-col[data-col="1"] .nl-graph-col-title { background: var(--nl-tag-ok-bg); color: var(--nl-tag-ok-fg); }
+.nl-graph-col[data-col="findings"] .nl-graph-col-title { background: var(--nl-tag-abn-bg); color: var(--nl-tag-abn-fg); } .nl-graph-col[data-col="gyri"] .nl-graph-col-title { background: var(--nl-blue-tint); color: var(--nl-primary); }
+.nl-graph-col[data-col="signs"] .nl-graph-col-title { background: var(--nl-tag-ok-bg); color: var(--nl-tag-ok-fg); }
 .nl-gnode-hyp-main { box-shadow: inset 0 0 0 2px var(--nl-primary); }
 .nl-gnode-res { background: var(--nl-surface-2); box-shadow: inset 0 0 0 2px var(--nl-text); }
 
