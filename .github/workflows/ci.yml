@@ -3,10 +3,10 @@ name: CI (tests + e2e, no deploy)
 # PR gate (required status check "e2e" on main, with "up to date" enforced), so nothing reaches main without the full
 # suite green. Jobs run in parallel to keep wall time low:
 #   changes  → docs-only PRs skip everything below (the gate still reports green)
-#   algo-tests (matrix) → engine tests (algo) in 3 balanced shards: families | battery | rest (atlas-coverage + others);
+#   algo-tests (matrix) → engine tests (algo) in 4 balanced shards: families (two halves of its exams) | battery | rest (atlas-coverage + others);
 #                         .github/scripts/algo-test-shards.sh fails if a test file is in no shard or in more than one
 #   ui-checks → vitest, typecheck (app + e2e); no browsers
-#   e2e-device (matrix) → one runner per Playwright project (iPhone 15 WebKit, Pixel 7) and two for Desktop Chrome
+#   e2e-device (matrix) → one runner per Playwright project (iPhone 15 WebKit, Pixel 7 in two parts) and three for Desktop Chrome
 #                         (--shard; alone it took 05:31, the limit per runner is 5 min), inside the official Playwright
 #                         image (browsers preinstalled)
 #   gate (named "e2e", the required check) → red if any job above failed or was cancelled
@@ -57,7 +57,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [families, battery, rest]
+        shard: [families 1/2, families 2/2, battery, rest]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -124,9 +124,11 @@ jobs:
       matrix:
         include:
           - { project: webkit-iphone15 }
-          - { project: chromium-pixel7 }
-          - { project: desktop-chrome, shard: 1/2, part: -1 }
-          - { project: desktop-chrome, shard: 2/2, part: -2 }
+          - { project: chromium-pixel7, shard: 1/2, part: -1 }
+          - { project: chromium-pixel7, shard: 2/2, part: -2 }
+          - { project: desktop-chrome, shard: 1/3, part: -1 }
+          - { project: desktop-chrome, shard: 2/3, part: -2 }
+          - { project: desktop-chrome, shard: 3/3, part: -3 }
     steps:
       - name: Checkout
         uses: actions/checkout@v4
