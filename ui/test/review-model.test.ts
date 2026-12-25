@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { DERIVE, DISCRIMINATORS, LOCALIZE } from '../../algo/src/index.ts'
+import { CATCH_ALL, DERIVE, DISCRIMINATORS, LOCALIZE } from '../../algo/src/index.ts'
 import { allItems, nextPending, signUsers } from '../src/review/model'
 
 describe('review model', () => {
   const items = allItems()
   it('lists every rule, sign and discriminator of the engine', () => {
-    expect(items.filter((i) => i.kind === 'loc').map((i) => i.id).sort()).toEqual(LOCALIZE.map((r) => r.id).sort())
+    expect(items.filter((i) => i.kind === 'loc').map((i) => i.id).sort()).toEqual(LOCALIZE.map((r) => r.id).filter((id) => id !== CATCH_ALL).sort())   // the catch-all has nothing to review
     expect(items.filter((i) => i.kind === 'sig').map((i) => i.id).sort()).toEqual(DERIVE.map((r) => r.id).sort())
     expect(items.filter((i) => i.kind === 'dis').map((i) => i.id).sort()).toEqual(Object.keys(DISCRIMINATORS).sort())
   })

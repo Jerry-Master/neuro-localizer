@@ -1672,7 +1672,8 @@
             "enum": [
               "graphesthesia",
               "stereognosis",
-              "two_point_discrimination"
+              "two_point_discrimination",
+              "topognosis"
             ]
           },
           "additionalProperties": {
@@ -1971,6 +1972,712 @@
             "incontinence",
             "constipation"
           ]
+        }
+      }
+    },
+    "signs": {
+      "description": "Movements, manoeuvres, pain, autonomic symptoms and other signs (ALG-F-07, ruleset 0.19.0). Optional.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "response": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "comprehension": {
+              "enum": [
+                "full",
+                "simple",
+                "axial",
+                "imitates",
+                "none"
+              ]
+            },
+            "pain": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "enum": [
+                  "localizes",
+                  "withdraws",
+                  "decorticate",
+                  "decerebrate",
+                  "none"
+                ]
+              }
+            },
+            "threat_blink": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "enum": [
+                  "present",
+                  "absent"
+                ]
+              }
+            }
+          }
+        },
+        "speech": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "palilalia": {
+              "$ref": "#/$defs/presence"
+            }
+          }
+        },
+        "cognition": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mmse": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "moca": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "delirium": {
+              "$ref": "#/$defs/presence"
+            },
+            "mood": {
+              "enum": [
+                "normal",
+                "low",
+                "anxious",
+                "elevated",
+                "apathetic"
+              ]
+            }
+          }
+        },
+        "eye": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dix_hallpike": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "enum": [
+                  "negative",
+                  "positive"
+                ]
+              }
+            },
+            "positional_nystagmus": {
+              "enum": [
+                "absent",
+                "fatigable",
+                "persistent"
+              ]
+            },
+            "saccades": {
+              "enum": [
+                "normal",
+                "slow",
+                "hypometric",
+                "hypermetric"
+              ]
+            },
+            "pursuit": {
+              "enum": [
+                "normal",
+                "saccadic"
+              ]
+            },
+            "convergence": {
+              "enum": [
+                "normal",
+                "impaired"
+              ]
+            },
+            "convergence_retraction": {
+              "$ref": "#/$defs/presence"
+            },
+            "limitation": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "lateral_rectus": {
+                  "type": "object",
+                  "propertyNames": {
+                    "enum": [
+                      "L",
+                      "R"
+                    ]
+                  },
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "enum": [
+                      "none",
+                      "partial",
+                      "complete"
+                    ]
+                  }
+                },
+                "medial_rectus": {
+                  "type": "object",
+                  "propertyNames": {
+                    "enum": [
+                      "L",
+                      "R"
+                    ]
+                  },
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "enum": [
+                      "none",
+                      "partial",
+                      "complete"
+                    ]
+                  }
+                },
+                "superior_rectus": {
+                  "type": "object",
+                  "propertyNames": {
+                    "enum": [
+                      "L",
+                      "R"
+                    ]
+                  },
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "enum": [
+                      "none",
+                      "partial",
+                      "complete"
+                    ]
+                  }
+                },
+                "inferior_rectus": {
+                  "type": "object",
+                  "propertyNames": {
+                    "enum": [
+                      "L",
+                      "R"
+                    ]
+                  },
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "enum": [
+                      "none",
+                      "partial",
+                      "complete"
+                    ]
+                  }
+                },
+                "superior_oblique": {
+                  "type": "object",
+                  "propertyNames": {
+                    "enum": [
+                      "L",
+                      "R"
+                    ]
+                  },
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "enum": [
+                      "none",
+                      "partial",
+                      "complete"
+                    ]
+                  }
+                },
+                "inferior_oblique": {
+                  "type": "object",
+                  "propertyNames": {
+                    "enum": [
+                      "L",
+                      "R"
+                    ]
+                  },
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "enum": [
+                      "none",
+                      "partial",
+                      "complete"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "face": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "bell": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "synkinesis": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "house_brackmann": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "enum": [
+                  "I",
+                  "II",
+                  "III",
+                  "IV",
+                  "V",
+                  "VI"
+                ]
+              }
+            },
+            "hypomimia": {
+              "$ref": "#/$defs/presence"
+            }
+          }
+        },
+        "cn": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "tonic_pupil": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "argyll_robertson": {
+              "$ref": "#/$defs/presence"
+            },
+            "red_desaturation": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "parosmia": {
+              "$ref": "#/$defs/presence"
+            },
+            "tongue_strength": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "enum": [
+                  "normal",
+                  "weak"
+                ]
+              }
+            },
+            "onion_skin": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "enum": [
+                  "none",
+                  "perioral",
+                  "peripheral"
+                ]
+              }
+            }
+          }
+        },
+        "movement": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rest_tremor": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "postural_tremor": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "bradykinesia": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "chorea": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "hemiballism": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "athetosis": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "dystonia": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "myoclonus": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "asterixis": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "myotonia": {
+              "$ref": "#/$defs/presence"
+            },
+            "pull_test": {
+              "enum": [
+                "normal",
+                "recovers",
+                "falls"
+              ]
+            }
+          }
+        },
+        "gait": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "trendelenburg": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "freezing": {
+              "$ref": "#/$defs/presence"
+            }
+          }
+        },
+        "maneuvers": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lasegue": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "crossed_lasegue": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "bragard": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "spurling": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "tinel_wrist": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "tinel_elbow": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "phalen": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "froment": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            },
+            "lhermitte": {
+              "$ref": "#/$defs/presence"
+            }
+          }
+        },
+        "pain": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "headache": {
+              "enum": [
+                "absent",
+                "thunderclap",
+                "progressive",
+                "episodic"
+              ]
+            },
+            "neck": {
+              "$ref": "#/$defs/presence"
+            },
+            "back": {
+              "$ref": "#/$defs/presence"
+            },
+            "radicular": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/presence"
+              }
+            }
+          }
+        },
+        "autonomic": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "orthostatic": {
+              "$ref": "#/$defs/presence"
+            },
+            "sweating": {
+              "enum": [
+                "normal",
+                "reduced",
+                "increased"
+              ]
+            },
+            "dryness": {
+              "$ref": "#/$defs/presence"
+            },
+            "sexual": {
+              "$ref": "#/$defs/presence"
+            },
+            "gastroparesis": {
+              "$ref": "#/$defs/presence"
+            }
+          }
         }
       }
     }

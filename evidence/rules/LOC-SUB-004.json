@@ -47,6 +47,13 @@
       "section": "cap. 18, Concept 18.5, párr. 2",
       "stance": "partial",
       "says": "La enfermedad de Parkinson, con bradicinesia, rigidez, temblor de reposo y marcha a pasos cortos, se debe a la pérdida de neuronas dopaminérgicas nigroestriadas de la pars compacta."
+    },
+    {
+      "src": "haines2015",
+      "page": "476",
+      "section": "Cap. 11, respuesta 18",
+      "stance": "supports",
+      "says": "El temblor parkinsoniano de un lado corresponde a la sustancia negra del lado contrario."
     }
   ],
   "verdict": "supported",

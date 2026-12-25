@@ -1,0 +1,14 @@
+{
+  "id": "LOC-CRS-090",
+  "claim": "Parosmia → mucosa o vía olfatoria; en crisis, lóbulo temporal medial.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 6, «Lesions Causing Parosmia and Cacosmia»",
+      "stance": "supports",
+      "says": "La parosmia y la cacosmia son raras y pueden aparecer tras un traumatismo craneal."
+    }
+  ],
+  "verdict": "partial",
+  "notes": "La causa infecciosa y las crisis temporales son conocimiento general; falta una cita directa."
+}

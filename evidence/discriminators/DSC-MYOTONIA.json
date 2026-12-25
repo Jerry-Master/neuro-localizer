@@ -1,0 +1,13 @@
+{
+  "id": "DSC-MYOTONIA",
+  "claim": "La miotonía apoya una distrofia miotónica.",
+  "sources": [
+    {
+      "src": "turner2010-20176601",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La miotonía es un rasgo central de las distrofias miotónicas."
+    }
+  ],
+  "verdict": "supported"
+}

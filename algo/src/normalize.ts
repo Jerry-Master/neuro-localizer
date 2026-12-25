@@ -1,5 +1,6 @@
 // Stage 1: normalize the exam into addressable facts (JSON Pointer -> value),
 // classify abnormal findings, normalize MRC grades and compute sensory levels.
+import { signAbnormal } from "./signs-data.ts";
 import { segIndex, segShift, isSegment } from "./segments.ts";
 
 export type Side = "L" | "R";
@@ -72,6 +73,7 @@ export const acuityDecimal = (v: unknown): number => {
 };
 
 const leafAbnormal = (p: string, v: unknown): boolean => {
+  if (p.startsWith("/signs/")) return signAbnormal(p, v);
   const keys = p.split("/");
   const last = keys[keys.length - 1];
   const field = last === "L" || last === "R" ? keys[keys.length - 2] : last;
@@ -116,7 +118,7 @@ export const normalize = (exam: any): Normalized => {
     if (DESCRIPTOR_KEYS.has(keys[keys.length - 1])) return;
     const last = keys[keys.length - 1];
     const side: Side | null = last === "L" || last === "R" ? last : null;
-    const region = p.startsWith("/cranial_nerves") ? "head" : side ? "body" : "global";
+    const region = /^\/(cranial_nerves|signs\/(eye|face|cn))/.test(p) ? "head" : side ? "body" : "global";
     const fact: Fact = { pointer: p, value: node, side, region };
     facts.set(p, fact);
     const ab = isCompound ? compoundAbnormal(p, node) : leafAbnormal(p, node);

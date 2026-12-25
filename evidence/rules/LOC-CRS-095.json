@@ -1,0 +1,26 @@
+{
+  "id": "LOC-CRS-095",
+  "claim": "Signo de Lhermitte → médula cervical, cordones posteriores.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "286",
+      "section": "KCC 7.1",
+      "stance": "supports",
+      "says": "Las lesiones de la columna cervical pueden dar una sensación eléctrica que baja por la espalda y los miembros al flexionar el cuello."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, mielopatía compresiva",
+      "stance": "supports",
+      "says": "La descarga al flexionar el cuello señala una lesión de la médula cervical."
+    },
+    {
+      "src": "beckmann2015-25841671",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En la esclerosis múltiple se asocia a lesión desmielinizante cervical."
+    }
+  ],
+  "verdict": "supported"
+}

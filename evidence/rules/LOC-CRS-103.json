@@ -1,0 +1,21 @@
+{
+  "id": "LOC-CRS-103",
+  "claim": "Decorticación, descerebración o ausencia de respuesta al dolor → tronco del encéfalo o hemisferios de forma extensa.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "77-78",
+      "section": "Cap. 3, Figura 3.5",
+      "stance": "supports",
+      "says": "La flexión anormal tiende a verse con lesiones por encima del mesencéfalo y la extensión, con lesiones más graves o más bajas."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "230",
+      "section": "Cap. 6, vía rubroespinal",
+      "stance": "supports",
+      "says": "La postura en flexión es típica de lesiones por encima del núcleo rojo."
+    }
+  ],
+  "verdict": "supported"
+}

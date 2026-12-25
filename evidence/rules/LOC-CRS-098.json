@@ -1,0 +1,20 @@
+{
+  "id": "LOC-CRS-098",
+  "claim": "Dolor irradiado → raíz o plexo del mismo lado.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 4, síntomas sensitivos",
+      "stance": "supports",
+      "says": "El dolor radicular es lancinante, se refiere a un dermatoma o miotoma y empeora con la tos o los movimientos de la columna."
+    },
+    {
+      "src": "waxman2011",
+      "page": "287",
+      "section": "Cap. 25, Raíces",
+      "stance": "supports",
+      "says": "El dolor radicular puede aumentar con la tos, el estornudo o el esfuerzo."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "DSC-REST_TREMOR",
+  "claim": "El temblor de reposo apoya el parkinsonismo nigroestriatal.",
+  "sources": [
+    {
+      "src": "haines2015",
+      "page": "476",
+      "section": "Cap. 11, respuesta 18",
+      "stance": "supports",
+      "says": "El temblor parkinsoniano de un lado corresponde a la sustancia negra opuesta; el comienzo es asimétrico en la mayoría."
+    }
+  ],
+  "verdict": "supported"
+}

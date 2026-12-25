@@ -1,0 +1,14 @@
+{
+  "id": "LOC-CRS-089",
+  "claim": "Sin parpadeo a la amenaza desde un lado → vía visual opuesta (poco específico).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "76",
+      "section": "Cap. 3, exploración en el coma",
+      "stance": "supports",
+      "says": "En el paciente que no colabora, el parpadeo a la amenaza desde distintas direcciones permite un mapa aproximado del campo visual."
+    }
+  ],
+  "verdict": "supported"
+}

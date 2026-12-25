@@ -1,0 +1,13 @@
+{
+  "id": "DSC-CROSSED_STRETCH",
+  "claim": "El Lasègue cruzado apoya con más fuerza la raíz.",
+  "sources": [
+    {
+      "src": "van2010-20166095",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La elevación cruzada es específica y poco sensible para la hernia lumbar."
+    }
+  ],
+  "verdict": "partial"
+}

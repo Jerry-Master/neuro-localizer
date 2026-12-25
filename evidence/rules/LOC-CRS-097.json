@@ -1,0 +1,19 @@
+{
+  "id": "LOC-CRS-097",
+  "claim": "Tinel en el codo o Froment positivo → nervio cubital.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 2, nervio cubital",
+      "stance": "supports",
+      "says": "El signo de Froment aparece por debilidad del aductor del pulgar en la lesión del cubital."
+    },
+    {
+      "src": "landau2013-23177030",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La neuropatía cubital en el codo es el sitio más frecuente de lesión del nervio."
+    }
+  ],
+  "verdict": "supported"
+}

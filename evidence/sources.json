@@ -18,6 +18,16 @@
     "doi": "10.1136/bcr.02.2010.2703",
     "pmid": "22778185"
   },
+  "arbique2014-24388946": {
+    "authors": "Arbique D, Cheek D, Welliver M, et al.",
+    "title": "Management of neurogenic orthostatic hypotension",
+    "year": 2014,
+    "publisher": "J Am Med Dir Assoc 15:234-9",
+    "type": "review",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1016/j.jamda.2013.10.014",
+    "pmid": "24388946"
+  },
   "babyar2019-31009350": {
     "authors": "Babyar SR, Smeragliuolo A, Albazron FM, et al.",
     "title": "Lesion Localization of Poststroke Lateropulsion",
@@ -47,6 +57,16 @@
     "note": "Leído solo el resumen.",
     "doi": "10.1177/0194599813505967",
     "pmid": "24189771"
+  },
+  "beckmann2015-25841671": {
+    "authors": "Beckmann Y, Özakbaş S, Bülbül NG, et al.",
+    "title": "Reassessment of Lhermitte's sign in multiple sclerosis",
+    "year": 2015,
+    "publisher": "Acta Neurol Belg 115:605-8",
+    "type": "study",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1007/s13760-015-0466-4",
+    "pmid": "25841671"
   },
   "bertelli2017-28412188": {
     "authors": "Bertelli JA, Ghizoni MF, Soldado F",
@@ -388,6 +408,16 @@
     "doi": "10.1016/j.wneu.2019.08.231",
     "pmid": "31513953"
   },
+  "inoue2026-41280369": {
+    "authors": "Inoue R, McConville C, Offerle L, et al.",
+    "title": "Onion Skin Pattern of Facial Sensory Loss in Central Pontine Hemorrhage",
+    "year": 2026,
+    "publisher": "Neurohospitalist 16:319-320",
+    "type": "case_report",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1177/19418744251399728",
+    "pmid": "41280369"
+  },
   "jensen1987-3449307": {
     "authors": "Jensen OH",
     "title": "The medial hamstring reflex in the level-diagnosis of a lumbar disc herniation",
@@ -528,6 +558,16 @@
     "doi": "10.1161/01.str.28.9.1761",
     "pmid": "9303022"
   },
+  "kim2001-11222802": {
+    "authors": "Kim JS",
+    "title": "Asterixis after unilateral stroke: lesion location of 30 patients",
+    "year": 2001,
+    "publisher": "Neurology 56:533-6",
+    "type": "study",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1212/wnl.56.4.533",
+    "pmid": "11222802"
+  },
   "kim2009-19628797": {
     "authors": "Kim JS, Han YS",
     "title": "Medial medullary infarction: clinical, imaging, and outcome study in 86 consecutive patients",
@@ -587,6 +627,16 @@
     "doi": "10.1016/j.pmr.2012.08.019",
     "pmid": "23177030"
   },
+  "lee1994-7990845": {
+    "authors": "Lee MS, Marsden CD",
+    "title": "Movement disorders following lesions of the thalamus or subthalamic region",
+    "year": 1994,
+    "publisher": "Mov Disord 9:493-507",
+    "type": "review",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1002/mds.870090502",
+    "pmid": "7990845"
+  },
   "lee2022-35654688": {
     "authors": "Lee JH, Lee JK, Park JS, et al.",
     "title": "Characteristics of surgically treated Guyon canal syndrome: A multicenter retrospective study",
@@ -597,6 +647,16 @@
     "doi": "10.1016/j.bjps.2022.04.049",
     "pmid": "35654688"
   },
+  "lemos2022-34669008": {
+    "authors": "Lemos J, Strupp M",
+    "title": "Central positional nystagmus: an update",
+    "year": 2022,
+    "publisher": "J Neurol 269:1851-1860",
+    "type": "review",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1007/s00415-021-10852-8",
+    "pmid": "34669008"
+  },
   "leonhard2019": {
     "authors": "Leonhard SE, Mandarakas MR, Gondim FAA, et al.",
     "title": "Diagnosis and management of Guillain-Barré syndrome in ten steps",
@@ -605,6 +665,16 @@
     "type": "review",
     "doi": "10.1038/s41582-019-0250-9",
     "pmid": "31541214"
+  },
+  "lin2025-39938056": {
+    "authors": "Lin LH, Lin TY, Chang KV, et al.",
+    "title": "Diagnostic Performance of Spurling's Test for the Assessment Subacute and Chronic Cervical Radiculopathy: A Systematic Review and Meta-analysis",
+    "year": 2025,
+    "publisher": "Am J Phys Med Rehabil 104:717-723",
+    "type": "review",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1097/PHM.0000000000002707",
+    "pmid": "39938056"
   },
   "lundberg2017-29079590": {
     "authors": "Lundberg IE, Tjärnlund A, Bottai M, et al.",
@@ -723,6 +793,16 @@
     "note": "Leído solo el resumen.",
     "doi": "10.1136/jnnp.58.5.607",
     "pmid": "7745411"
+  },
+  "nasreddine2005-15817019": {
+    "authors": "Nasreddine ZS, Phillips NA, Bédirian V, et al.",
+    "title": "The Montreal Cognitive Assessment, MoCA: a brief screening tool for mild cognitive impairment",
+    "year": 2005,
+    "publisher": "J Am Geriatr Soc 53:695-9",
+    "type": "study",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1111/j.1532-5415.2005.53221.x",
+    "pmid": "15817019"
   },
   "neuroscience2024": {
     "authors": "Augustine GJ, Groh JM, Huettel SA, LaMantia AS, White LE (eds.)",
@@ -1254,6 +1334,26 @@
     "note": "Leído solo el resumen.",
     "doi": "10.1086/340979",
     "pmid": "12060874"
+  },
+  "thompson2006-16845316": {
+    "authors": "Thompson HS, Kardon RH",
+    "title": "The Argyll Robertson pupil",
+    "year": 2006,
+    "publisher": "J Neuroophthalmol 26:134-8",
+    "type": "review",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1097/01.wno.0000222971.09745.91",
+    "pmid": "16845316"
+  },
+  "thoomes2018-28838857": {
+    "authors": "Thoomes EJ, van Geest S, van der Windt DA, et al.",
+    "title": "Value of physical tests in diagnosing cervical radiculopathy: a systematic review",
+    "year": 2018,
+    "publisher": "Spine J 18:179-189",
+    "type": "review",
+    "note": "Leído solo el resumen.",
+    "doi": "10.1016/j.spinee.2017.08.241",
+    "pmid": "28838857"
   },
   "titulaer2008-18644631": {
     "authors": "Titulaer MJ, Wirtz PW, Kuks JB, et al.",

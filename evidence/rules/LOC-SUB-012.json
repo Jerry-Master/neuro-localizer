@@ -1,0 +1,19 @@
+{
+  "id": "LOC-SUB-012",
+  "claim": "Asterixis de un solo lado → tálamo opuesto, lóbulo frontal o cerebelo del mismo lado (aproximado).",
+  "sources": [
+    {
+      "src": "kim2001-11222802",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La asterixis unilateral por ictus se localiza sobre todo en el tálamo ventrolateral opuesto y también en el lóbulo frontal; la cerebelosa es del mismo lado."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 18, «Other Motor Manifestations», párr. 7",
+      "stance": "supports",
+      "says": "La asterixis unilateral puede ser talámica, sobre todo del núcleo ventrolateral."
+    }
+  ],
+  "verdict": "supported"
+}

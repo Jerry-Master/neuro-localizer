@@ -1,0 +1,20 @@
+{
+  "id": "LOC-CRS-096",
+  "claim": "Tinel en la muñeca o Phalen positivo → nervio mediano en el túnel carpiano.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "363",
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "Los signos de Tinel y Phalen ayudan en el túnel carpiano, aunque no son muy sensibles ni específicos."
+    },
+    {
+      "src": "nez2022-35722757",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Phalen y Tinel son útiles, pero otras maniobras rinden mejor."
+    }
+  ],
+  "verdict": "supported"
+}

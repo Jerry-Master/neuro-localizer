@@ -1,6 +1,7 @@
 // NeuroLoc engine: normalize → derive signs → localize → discriminators → rank → output.
 // Deterministic: rule order, side order (L, R) and stable sorting fix every tie.
 import { normalize, opp, SIDES, get, mrc, type Side, type Fact } from "./normalize.ts";
+import { signNotices, signWeight } from "./signs-data.ts";
 import { PREDICATES, dominantHemisphere, type Ctx, type Sign, type Params } from "./predicates.ts";
 import { DERIVE, LOCALIZE, RANK_RULE, NRM_RULE, type Cond, type LocRule, type HypTemplate } from "./rules.ts";
 import { DISCRIMINATORS } from "./discriminators.ts";
@@ -16,6 +17,7 @@ import { APHASIA_NAME, NERVE_NAME, SIDE_F, SIDE_LADO, SIDE_WORD, TOWARD, T, W, r
 
 /** Weight of one abnormal finding as evidence: weak evidence counts half. MedBot ronda 3 (RNK-PARS-001): MRC 4+/5−; 0.3.0: "mild" cognitive severity. */
 export const evidenceWeight = (exam: any, ptr: string): number => {
+  if (ptr.startsWith("/signs/")) return signWeight(ptr);
   if (ptr.startsWith("/motor/groups/") || ptr.startsWith("/cranial_nerves/XI/")) { const m = mrc(get(exam, ptr)); return m && !m.definite ? 0.5 : 1; }
   return ptr.startsWith("/mental_status/") && get(exam, ptr) === "mild" ? 0.5 : 1;
 };
@@ -24,8 +26,8 @@ const TIE_EPS = 0.10;
 /** A single lesion that wins only because the multifocal gate vetoed a better-scoring pair is CONTESTED (PR #27 review I-03): never above this confidence. */
 const CONTESTED_CAP = 0.6;
 export const SCHEMA_VERSION = "0.5.0";
-export const ENGINE_VERSION = "0.11.0";
-export const RULESET_VERSION = "0.18.0";
+export const ENGINE_VERSION = "0.12.0";
+export const RULESET_VERSION = "0.19.0";
 /** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
  *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
 const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string } } }[]): number[] => {
@@ -498,6 +500,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
     warn("SINGLE_LESION_CONTESTED", { a: lab(top), b: contested.members.map((i) => lab(hyps[i])).join(" + ") }, contested.unique.flat());
   }
   if (top && !specific.length) warn("COARSE_LOCALIZATION_ONLY", {}, top.explains);
+  for (const n of signNotices(exam, norm.abnormal.map((f) => f.pointer))) warn(n.code, {}, n.pointers);
   if (!norm.abnormal.length) warn("NO_ABNORMAL_FINDINGS");
   // 0.9.0: an «approximate» leading rule (MedBot PR #8: LEMS without facilitation, ocular MG without fatigability) is shown
   // as approximate (low_confidence), not localized; it still abstains below 0.3.

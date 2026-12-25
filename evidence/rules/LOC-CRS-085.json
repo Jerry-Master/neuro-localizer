@@ -1,0 +1,19 @@
+{
+  "id": "LOC-CRS-085",
+  "claim": "Limitación de un músculo ocular sin patrón de nervio → nervio, unión neuromuscular, músculo u órbita.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, localización del III par",
+      "stance": "partial",
+      "says": "Una paresia de recto superior u oblicuo inferior aislada exige pensar también en unión neuromuscular, músculo y órbita."
+    },
+    {
+      "src": "gilhus2015-26376969",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La miastenia ocular se presenta con debilidad de los músculos de los ojos y de los párpados."
+    }
+  ],
+  "verdict": "supported"
+}

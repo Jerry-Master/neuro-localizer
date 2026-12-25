@@ -1,0 +1,13 @@
+{
+  "id": "DSC-SPURLING",
+  "claim": "Spurling apoya la raíz cervical.",
+  "sources": [
+    {
+      "src": "lin2025-39938056",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Muy específico y poco sensible para la radiculopatía cervical."
+    }
+  ],
+  "verdict": "supported"
+}

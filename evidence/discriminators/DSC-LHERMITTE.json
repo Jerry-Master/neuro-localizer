@@ -1,0 +1,20 @@
+{
+  "id": "DSC-LHERMITTE",
+  "claim": "Lhermitte apoya los cordones posteriores cervicales.",
+  "sources": [
+    {
+      "src": "beckmann2015-25841671",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Se asocia a lesión desmielinizante cervical."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "286",
+      "section": "KCC 7.1",
+      "stance": "supports",
+      "says": "Acompaña a las lesiones de la columna cervical."
+    }
+  ],
+  "verdict": "supported"
+}

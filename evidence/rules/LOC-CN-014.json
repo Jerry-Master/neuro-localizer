@@ -1,0 +1,19 @@
+{
+  "id": "LOC-CN-014",
+  "claim": "Dix-Hallpike positivo en un lado sin signos centrales → conducto semicircular posterior de ese oído.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 11, «Benign Paroxysmal Positioning Vertigo»",
+      "stance": "supports",
+      "says": "El patrón periférico tiene latencia de segundos y un nistagmo torsional que se agota y habitúa; si es positivo en los dos lados, persistente o cambia de dirección al momento, es central."
+    },
+    {
+      "src": "lemos2022-34669008",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El nistagmo posicional central suele acompañarse de otros signos cerebelosos u oculomotores y no mejora con las maniobras."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "LOC-CRS-084",
+  "claim": "Nistagmo posicional sin lado o persistente, sacadas o persecución alteradas → cerebelo de la línea media o tronco.",
+  "sources": [
+    {
+      "src": "lemos2022-34669008",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El nistagmo posicional central apunta al nódulo, la úvula o la amígdala cerebelosa."
+    },
+    {
+      "src": "haines2015",
+      "page": "384",
+      "section": "Vías vestibulares, correlaciones clínicas",
+      "stance": "supports",
+      "says": "Las lesiones floculonodulares y del fastigio dan nistagmo y ataxia de tronco."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "591",
+      "section": "Cap. 13, control supranuclear",
+      "stance": "supports",
+      "says": "La persecución depende de la corteza posterior, los núcleos vestibulares, el cerebelo y la formación reticular pontina."
+    }
+  ],
+  "verdict": "supported"
+}

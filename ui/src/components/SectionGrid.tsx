@@ -15,7 +15,7 @@ export function SectionGrid({ onOpen }: { onOpen: (id: string) => void }) {
     const st = sectionStats(sec, state.entries, openMore)
     const sum = sectionSummary(sec, state.entries, l)
     const alts = sum.phrases
-    // Nothing there counts to localize: offering «rest normal» would only fill fields for nothing.
+    // Optional manoeuvres: nobody does them all, so «rest normal» is not offered.
     const noteOnly = sec.groups.every((g) => isNoteGroup(g.id))
     const fresh = noteOnly ? [] : shortcutPatches(sec.id, openMore, sec.id === 'motor').filter((p) => !state.entries[p.ptr])
     const a = Math.min(alts.length, st.total)
@@ -42,7 +42,7 @@ export function SectionGrid({ onOpen }: { onOpen: (id: string) => void }) {
               {fresh.length > 0 && sum.byDefault > 0 && <span className="nl-tile-default nl-only-phone"><CircleDashed size={16} aria-hidden="true" />{ux('tile.default', l)}</span>}
               {fresh.length > 0
                 ? <button type="button" className="nl-btn" onClick={(e) => { e.stopPropagation(); dispatch({ type: 'shortcut', patches: fresh }) }}><Check size={16} aria-hidden="true" />{l === 'es' ? 'Resto normal' : 'Rest normal'}</button>
-                : noteOnly ? <span className="nl-small nl-muted">{ux('tile.noteOnly', l)}</span>
+                : noteOnly ? null
                 : sum.byDefault > 0 ? <span className="nl-tile-default"><CircleDashed size={16} aria-hidden="true" />{ux('tile.default', l)}</span>
                 : st.done > 0 ? <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Check size={18} aria-hidden="true" />{l === 'es' ? 'Completo' : 'Complete'}</span> : null}
             </div>

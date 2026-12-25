@@ -1,0 +1,27 @@
+{
+  "id": "LOC-CN-015",
+  "claim": "Pupila tónica → ganglio ciliar o nervios ciliares cortos del mismo lado.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «Clinical Features of a Tonic Pupil», párr. 1",
+      "stance": "supports",
+      "says": "La pupila tónica responde mal a la luz y de forma lenta a la visión cercana por lesión del ganglio ciliar o de los nervios ciliares cortos."
+    },
+    {
+      "src": "waxman2011",
+      "page": "206",
+      "section": "Cap. 15, síndrome de Holmes-Adie",
+      "stance": "supports",
+      "says": "La pupila tónica reacciona muy despacio; con reflejos tendinosos abolidos forma el síndrome de Holmes-Adie."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "584",
+      "section": "KCC 13.5",
+      "stance": "supports",
+      "says": "La pupila de Adie se debe a una degeneración posganglionar del ganglio ciliar o de sus fibras."
+    }
+  ],
+  "verdict": "supported"
+}

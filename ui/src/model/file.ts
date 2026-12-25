@@ -30,6 +30,12 @@ const validValue = (ptr: string, v: unknown): v is Value => {
   return typeof v === 'string' && !!fl.options?.includes(v)
 }
 
+/** Files saved before 0.19.0 kept these fields under /notes. */
+const renamed = (p: string, e: Partial<FileEntry>): [string, Partial<FileEntry>] => {
+  if (p.startsWith('/notes/sensory/topognosis/')) return [p.replace('/notes/sensory/', '/sensory/cortical/'), e && { ...e, v: e.v === 'normal' ? 'intact' : e.v }]
+  return [p.replace(/^\/notes\//, '/signs/'), e]
+}
+
 export interface Opened { series: SeriesState; /** fields of the file this version does not know: said, not hidden */ skipped: number }
 /** Reads a saved file. Throws when it is not one; every value is checked against the form, because a file can come from anywhere. */
 export function fromFile(text: string): Opened {
@@ -39,7 +45,8 @@ export function fromFile(text: string): Opened {
   const exams = j.exams.map((x: any) => {
     if (!isMoment(x?.at) || typeof x.entries !== 'object' || !x.entries) throw new Error('bad exam')
     const entries: Record<string, Entry> = {}
-    for (const [p, e] of Object.entries<Partial<FileEntry>>(x.entries)) {
+    for (const [saved, was] of Object.entries<Partial<FileEntry>>(x.entries)) {
+      const [p, e] = renamed(saved, was)
       if (!e || !validValue(p, e.v) || !SOURCES.includes(e.src as Source)) { skipped++; continue }
       entries[p] = { v: e.v, src: e.src as Source, ok: e.ok !== false }
     }

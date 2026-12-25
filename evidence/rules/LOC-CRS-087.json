@@ -1,0 +1,19 @@
+{
+  "id": "LOC-CRS-087",
+  "claim": "Signo de Bell, sincinesias o House-Brackmann alterado → nervio facial del mismo lado.",
+  "sources": [
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 17, patrones de debilidad facial",
+      "stance": "supports",
+      "says": "La lesión del núcleo o del nervio facial afecta a todos los músculos de la expresión de ese lado."
+    },
+    {
+      "src": "baugh2013-24189771",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La parálisis de Bell es una paresia facial periférica de un lado; hay que revisarla si no se recupera del todo en tres meses."
+    }
+  ],
+  "verdict": "supported"
+}

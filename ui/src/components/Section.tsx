@@ -1,7 +1,6 @@
 import { Check, ChevronDown, CircleDashed, CircleHelp, OctagonAlert, Plus, Sparkles, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { isSided, leafPtr, leavesOf, MODALITIES, MODALITY_LABELS, PATTERN_GROUPS, SECTIONS, SYNDROMES } from '../catalog/catalog'
-import { isNoteGroup } from '../catalog/notes'
 import type { Field, Group, Section } from '../catalog/types'
 import { useApp, useT } from '../app/ctx'
 import { shortcutPatches } from '../model/store'
@@ -84,7 +83,6 @@ function GroupView({ g, showMoreFields }: { g: Group; showMoreFields: boolean })
   return (
     <div className="nl-group" id={`grp-${g.id}`} data-group={g.id}>
       {g.title && <h4 className="nl-group-title">{g.title[l]}</h4>}
-      {isNoteGroup(g.id) && <p className="nl-small nl-muted nl-note-hint">{ux('notes.hint', l)}</p>}
       {g.presets && <PresetBar presets={g.presets} />}
       <div className="nl-group-grid">{fields.map((fl) => <FieldRow key={fl.ptr} fl={fl} />)}</div>
       {g.id === 'sens.overall' && <SensoryPatterns />}

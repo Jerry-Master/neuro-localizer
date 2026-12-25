@@ -1,0 +1,13 @@
+{
+  "id": "DSC-CARPAL_PROVOCATION",
+  "claim": "Tinel en la muñeca y Phalen apoyan el túnel carpiano.",
+  "sources": [
+    {
+      "src": "nez2022-35722757",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Phalen y Tinel son útiles, con rendimiento moderado."
+    }
+  ],
+  "verdict": "partial"
+}

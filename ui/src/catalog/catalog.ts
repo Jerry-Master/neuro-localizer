@@ -751,6 +751,7 @@ const sensory: Section = {
     {
       id: 'sens.more.cortical', title: t('Sensibilidad cortical', 'Cortical sensation'), more: true, fields: [
         f('/sensory/cortical/graphesthesia/{S}', t('Grafestesia', 'Graphesthesia'), 'seg', INTACT, { normal: 'intact' }),
+        f('/sensory/cortical/topognosis/{S}', t('Topognosia', 'Topognosis'), 'seg', INTACT, { normal: 'intact' }),
         f('/sensory/cortical/stereognosis/{S}', t('Estereognosia', 'Stereognosis'), 'seg', INTACT, { normal: 'intact' }),
         f('/sensory/cortical/two_point_discrimination/{S}', t('Discriminación de dos puntos', 'Two-point discrimination'), 'seg', INTACT, { normal: 'intact' }),
         presence('/sensory/extinction/{S}', t('Extinción sensitiva', 'Sensory extinction')),
@@ -854,7 +855,7 @@ const maneuvers: Section = { id: 'maneuvers', title: t('Maniobras, dolor y auton
 const withNotes = (s: Section, extra: Group[]): Section => ({ ...s, groups: [...s.groups, ...extra] })
 
 export const SECTIONS: Section[] = [withNotes(mental, NOTE_GROUPS.mental), withNotes(cognition, NOTE_GROUPS.cognition), withNotes(cranial, NOTE_GROUPS.cranial), withNotes(motor, NOTE_GROUPS.motor), reflexes,
-  withNotes(sensory, NOTE_GROUPS.sensory), coordination, withNotes(gait, NOTE_GROUPS.gait), fatigability, meningeal, sphincters, maneuvers]
+  sensory, coordination, withNotes(gait, NOTE_GROUPS.gait), fatigability, meningeal, sphincters, maneuvers]
 
 /** Objects whose keys become required once the object exists (schema `required`). */
 export const COMPOUNDS: Compound[] = [

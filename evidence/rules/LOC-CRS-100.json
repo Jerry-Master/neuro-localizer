@@ -1,0 +1,26 @@
+{
+  "id": "LOC-CRS-100",
+  "claim": "Síntomas autonómicos → sistema autónomo, periférico o central.",
+  "sources": [
+    {
+      "src": "arbique2014-24388946",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La hipotensión ortostática es una caída de al menos 20 mmHg de sistólica o 10 de diastólica en los tres primeros minutos de pie."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Autonomic Disturbances», párr. 1",
+      "stance": "supports",
+      "says": "Bajo una lesión medular hay falta de sudor y alteración vasomotora y térmica."
+    },
+    {
+      "src": "haines2015",
+      "page": "36",
+      "section": "Fig. 2-4",
+      "stance": "supports",
+      "says": "En la cola de caballo la disfunción sexual puede sumarse a la alteración de la vejiga."
+    }
+  ],
+  "verdict": "supported"
+}

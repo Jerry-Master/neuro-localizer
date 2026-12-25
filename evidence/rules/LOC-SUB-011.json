@@ -1,0 +1,33 @@
+{
+  "id": "LOC-SUB-011",
+  "claim": "Corea, atetosis o distonía de un solo lado → ganglios basales o tálamo opuestos (aproximado).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 19, «Lesions of the Basal Ganglia», párr. 3",
+      "stance": "supports",
+      "says": "El hemibalismo se debe a lesión subtalámica opuesta; la coreoatetosis, al caudado; la distonía o el temblor de un lado, al pálido; el parkinsonismo, a la sustancia negra."
+    },
+    {
+      "src": "waxman2011",
+      "page": "288",
+      "section": "Cap. 25, ganglios basales",
+      "stance": "supports",
+      "says": "Si la afectación de los ganglios basales es de un lado, el trastorno del movimiento aparece en las extremidades opuestas."
+    },
+    {
+      "src": "haines2015",
+      "page": "353",
+      "section": "Conexiones estriatales, correlaciones clínicas",
+      "stance": "supports",
+      "says": "La pérdida neuronal en caudado y putamen produce corea y otros movimientos anormales."
+    },
+    {
+      "src": "lee1994-7990845",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La distonía tras una lesión talámica suele ser tardía."
+    }
+  ],
+  "verdict": "supported"
+}

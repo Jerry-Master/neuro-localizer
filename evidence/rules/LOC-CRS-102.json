@@ -1,0 +1,20 @@
+{
+  "id": "LOC-CRS-102",
+  "claim": "Apatía → corteza frontal medial y ganglios basales (también depresión).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "645",
+      "section": "KCC 14.2, Figura 14.16",
+      "stance": "supports",
+      "says": "La disfunción frontal y dopaminérgica produce apatía intensa y fallo para iniciar respuestas."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 33, daño prefrontal",
+      "stance": "supports",
+      "says": "El daño prefrontal lateral da falta de planificación, apatía y poca iniciativa."
+    }
+  ],
+  "verdict": "supported"
+}

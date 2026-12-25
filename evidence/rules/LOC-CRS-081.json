@@ -1,0 +1,21 @@
+{
+  "id": "LOC-CRS-081",
+  "claim": "Mioclonías o asterixis → sin sitio fijo; en los dos lados, encefalopatía metabólica primero.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "762",
+      "section": "KCC 16.1",
+      "stance": "supports",
+      "says": "La asterixis es un movimiento breve y rápido que se ve a menudo en las encefalopatías tóxicas o metabólicas."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "762",
+      "section": "KCC 16.1",
+      "stance": "partial",
+      "says": "Las mioclonías pueden nacer en corteza, tronco o médula y aparecen también en encefalopatías difusas."
+    }
+  ],
+  "verdict": "supported"
+}

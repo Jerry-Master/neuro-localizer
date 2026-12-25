@@ -1,0 +1,26 @@
+{
+  "id": "LOC-CRS-082",
+  "claim": "Temblor de reposo o postural, bradicinesia, hipomimia, congelación, inestabilidad o palilalia sueltos → vías de los ganglios basales (poco específico).",
+  "sources": [
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 18, concepto 18.4",
+      "stance": "supports",
+      "says": "Temblor de reposo con bradicinesia, rigidez, hipomimia y pasos cortos apunta a degeneración dopaminérgica de la sustancia negra."
+    },
+    {
+      "src": "haines2015",
+      "page": "354",
+      "section": "Conexiones estriatales, Parkinson",
+      "stance": "supports",
+      "says": "El parkinsonismo reúne temblor en reposo, rigidez y bradicinesia por pérdida de neuronas nigrales."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, «Magnetic gait» y «Freezing of gait»",
+      "stance": "partial",
+      "says": "La congelación y el fallo de inicio aparecen también en trastornos frontales de la marcha."
+    }
+  ],
+  "verdict": "supported"
+}

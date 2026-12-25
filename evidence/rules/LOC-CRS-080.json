@@ -1,0 +1,19 @@
+{
+  "id": "LOC-CRS-080",
+  "claim": "Corea, atetosis, distonía o balismo → ganglios basales; en los dos lados, causa general.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 19, «Lesions of the Basal Ganglia», párr. 3",
+      "stance": "supports",
+      "says": "El hemibalismo se debe a lesión subtalámica opuesta; la coreoatetosis, al caudado; la distonía o el temblor de un lado, al pálido; el parkinsonismo, a la sustancia negra."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 18, enfermedad de Huntington",
+      "stance": "supports",
+      "says": "Los movimientos coreicos o balísticos se asocian a la atrofia selectiva de caudado y putamen en la enfermedad de Huntington."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "LOC-CRS-088",
+  "claim": "Desaturación del rojo → nervio óptico del mismo lado.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "59",
+      "section": "Cap. 3, visión del color",
+      "stance": "supports",
+      "says": "Comparar un objeto rojo con cada ojo detecta asimetrías leves de la función del nervio óptico, como en la neuritis óptica."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "477",
+      "section": "KCC 11.4",
+      "stance": "supports",
+      "says": "Es una forma bastante sensible de detectar la afectación de la visión central en la neuritis óptica."
+    }
+  ],
+  "verdict": "supported"
+}

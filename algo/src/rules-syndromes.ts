@@ -30,6 +30,7 @@ const KEPT_LEG_DTR: Cond = { any: (["L", "R"] as const).map((s) => fn("dtrIs", {
 /** Both arms examined and not weak (height-open thoracic cord rules). */
 const ARMS_NORMAL: Cond = { all: (["L", "R"] as const).flatMap((s) => [fn("mus", { side: s, groups: ARM, is: "normal" }), { not: fn("weakIn", { side: s, limb: "arm", definite: false }) }]) };
 
+const SGN = (...g: string[]): Cond => fn("abn", { items: g.map((x) => ({ g: "/signs/" + x })) });
 export const SYNDROME_RULES: LocRule[] = [
   // ------------------------------------------------------------ hemispheres / deep nuclei
   L("LOC-SUB-003", "side", { all: [sign("SIGN.HEMISENSORY_FACE_BODY_SAME_SIDE"), { not: fn("weakIn", { side: "S" }) }, { not: sign("SIGN.APHASIA", "any") }] },
@@ -62,7 +63,9 @@ export const SYNDROME_RULES: LocRule[] = [
         { atlas_id: "terr.mca.{s}.lenticulostriate", role: "territory" }],
       camera: { focus: "sub.{s}.thalamus", view: "superior" }, layers: ["subcortical"] }),
 
-  L("LOC-SUB-004", "side", { all: [fn("rigidity"), { not: sign("SIGN.UMN_PATTERN") }] },
+  // 0.19.0: rest tremor, or slowness with another parkinsonian sign, also fire it (slowness alone is often weakness).
+  L("LOC-SUB-004", "side", { all: [{ any: [fn("rigidity"), SGN("movement/rest_tremor/{S}"), { all: [SGN("movement/bradykinesia/{S}"),
+      { any: [SGN("face/hypomimia", "movement/pull_test", "gait/freezing", "movement/rest_tremor/*"), fn("rigidity", { side: "L" }), fn("rigidity", { side: "R" }), { val: "/gait/pattern", in: ["parkinsonian"] }] }] }] }, { not: sign("SIGN.UMN_PATTERN") }] },
     "Rigidez {S_lado} (± marcha parkinsoniana, hipomimia o habla hipocinética) sin signos piramidales: sistema nigroestriado {s} (sustancia negra–estriado); en la enfermedad de Parkinson es bilateral y asimétrico, peor en el lado contralateral al más afectado.",
     "{S} rigidity (± parkinsonian gait or hypokinetic speech) without pyramidal signs: {s} nigrostriatal system; bilateral and asymmetric in Parkinson's disease.",
     { level: "subcortical", lesionSide: "contra", prior: 1, lesion_pattern: "diffuse",
@@ -73,7 +76,9 @@ export const SYNDROME_RULES: LocRule[] = [
       highlight: [{ atlas_id: "bs.midbrain.{s}.substantia_nigra", role: "lesion" }, { atlas_id: "sub.{s}.putamen", role: "lesion" }, { atlas_id: "sub.{s}.caudate", role: "pathway", order: 1 },
         { atlas_id: "sub.{s}.globus_pallidus", role: "pathway", order: 2 }, { atlas_id: "sub.{s}.subthalamic_nucleus", role: "pathway", order: 3 }],
       camera: { focus: "sub.{s}.putamen", view: "superior" }, layers: ["subcortical", "brainstem"],
-      suggest: [{ pointer: "/cranial_nerves/eom/vertical_gaze_palsy", es: "Mirada vertical: su paresia orienta a parkinsonismo atípico (PSP).", en: "Vertical gaze: palsy points to atypical parkinsonism (PSP)." }] }),
+      suggest: [{ pointer: "/cranial_nerves/eom/vertical_gaze_palsy", es: "Mirada vertical: su paresia orienta a parkinsonismo atípico (PSP).", en: "Vertical gaze: palsy points to atypical parkinsonism (PSP)." }] },
+    // Rest tremor on its own: likely, not certain (essential, dystonic and drug-induced tremor can look alike).
+    [{ when: { not: { any: [fn("rigidity"), SGN("movement/bradykinesia/{S}", "face/hypomimia", "movement/pull_test", "gait/freezing"), { val: "/gait/pattern", in: ["parkinsonian"] }] } }, set: { cap: 0.6 } }]),
 
   L("LOC-CTX-004", "side", { all: [{ val: "/cranial_nerves/II/visual_fields/pattern", in: HEMIANOPIA }, { val: "/cranial_nerves/II/visual_fields/hemifield", in: ["{S}"] },
     { not: fn("weakIn", { side: "S" }) }, { not: fn("weakIn", { side: "O" }) }] },
