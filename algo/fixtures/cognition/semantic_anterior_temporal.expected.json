@@ -65,7 +65,7 @@
       "side": "bilateral",
       "structure": {
         "label": "afectación cerebral, a menudo difusa o de ambos hemisferios (no localiza por sí sola; no descarta una lesión focal frontal o temporal)",
-        "short_label": "Afectación cerebral, a menudo difusa o de ambos hemisferios (no localiza por sí sola"
+        "short_label": "Afectación cerebral, a menudo difusa o de ambos hemisferios"
       },
       "compatibility": "less",
       "specificity": "coarse",

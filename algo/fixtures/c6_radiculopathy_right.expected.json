@@ -275,7 +275,7 @@
       "side": "bilateral",
       "structure": {
         "label": "médula espinal, cola de caballo o nervios periféricos (nivel no determinable; urgente si afecta a la silla de montar o a los esfínteres)",
-        "short_label": "Médula espinal, cola de caballo o nervios periféricos (nivel no determinable"
+        "short_label": "Médula espinal, cola de caballo o nervios periféricos"
       },
       "compatibility": "less",
       "specificity": "coarse",

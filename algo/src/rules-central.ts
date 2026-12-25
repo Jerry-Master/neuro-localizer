@@ -19,7 +19,9 @@ const PALSY = (n: 3 | 4 | 6): Cond => ({ val: `/cranial_nerves/eom/cn${n}_palsy/
 /** Vibration or position impaired on the side opposite the weakness: a crossed picture, not the medial medulla. */
 const DC_OTHER: Cond = abn(...["vibration", "proprioception"].flatMap((m) => [`/sensory/regions/${m}/*/{O}`, `/sensory/areas/${m}/*/{O}`]));
 const ORBIT = ["/cranial_nerves/eom/cn3_palsy/{S}", "/cranial_nerves/eom/cn4_palsy/{S}", "/cranial_nerves/eom/cn6_palsy/{S}", "/cranial_nerves/eom/diplopia", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/**", "/cranial_nerves/V/sensation/*/V1/{S}", "/cranial_nerves/V/corneal_reflex/{S}"];
-const II: Cond = abn("/cranial_nerves/II/acuity/{S}", "/cranial_nerves/II/rapd", "/cranial_nerves/II/fundus/{S}");
+/** Optic nerve of the SAME side: a relative afferent defect or a monocular field loss of the other eye does not count. */
+const II: Cond = fn("abn", { items: [{ g: "/cranial_nerves/II/acuity/{S}" }, { g: "/cranial_nerves/II/fundus/{S}" }, { g: "/cranial_nerves/II/rapd", v: ["{S}"] }, { g: "/cranial_nerves/II/visual_fields", obj: { eye: "{S}" } }] });
+const II_EXPL = ["/cranial_nerves/II/acuity/{S}", "/cranial_nerves/II/acuity_measured/{S}", "/cranial_nerves/II/rapd#{S}", "/cranial_nerves/II/fundus/{S}", "/cranial_nerves/II/visual_fields#{S}"];
 const V2: Cond = abn("/cranial_nerves/V/sensation/*/V2/{S}");
 const V12: Cond = abn("/cranial_nerves/V/sensation/*/V1/{S}", "/cranial_nerves/V/sensation/*/V2/{S}", "/cranial_nerves/V/corneal_reflex/{S}");
 
@@ -112,8 +114,8 @@ export const CENTRAL_RULES: LocRule[] = [
       highlight: [{ atlas_id: "bs.pons.{s}.corticospinal_tract", role: "lesion" }, { atlas_id: "bs.pons.{s}.corticobulbar_tract", role: "lesion" }, { atlas_id: "bs.pons.{s}.pontine_nuclei", role: "lesion" }, { atlas_id: "wm.{s}.internal_capsule_genu", role: "candidate" }],
       camera: { focus: "bs.pons.m.gross", view: "anterior" }, layers: ["brainstem"] }),
 
-  L("LOC-BS-037", "side", { all: [sign("SIGN.UMN_PATTERN"), weak("S", "arm"), weak("S", "leg"), { val: "/cranial_nerves/VII/lower_face/{S}", in: ["normal"] }, sign("SIGN.DISSOCIATED_POSTERIOR_COLUMN", "any"),
-      ...NO(DC_OTHER, weak("O"), APHASIA, NEGLECT, { val: "/cranial_nerves/XII/deviation", in: ["L", "R"] }, fn("level"))] },
+  L("LOC-BS-037", "side", { all: [sign("SIGN.UMN_PATTERN"), weak("S", "arm"), weak("S", "leg"), { not: { val: "/cranial_nerves/VII/lower_face/{S}", in: ["weak"] } }, { any: [sign("SIGN.DISSOCIATED_POSTERIOR_COLUMN", "any"), fn("hemibodyDc", { side: "S" })] },
+      ...NO(DC_OTHER, fn("hemibodyDc", { side: "O" }), weak("O"), APHASIA, NEGLECT, { val: "/cranial_nerves/XII/deviation", in: ["L", "R"] }, fn("level"))] },
     "Hemiparesia {S_f} que respeta la cara, con vibración o posición alteradas y dolor y temperatura conservados: bulbo medial {s} (pirámide y lemnisco medial), aunque la lengua sea normal. La médula cervical alta {S_f} es la alternativa.",
     "{S} hemiparesis sparing the face with impaired vibration or position and preserved pain and temperature: {s} medial medulla (pyramid and medial lemniscus), even with a normal tongue. The {S} upper cervical cord is the alternative.",
     { level: "brainstem", sublevel: "medulla", lesionSide: "contra", prior: 0.3, cap: 0.6, approximate: true, lesion_pattern: "focal",
@@ -202,7 +204,7 @@ export const CENTRAL_RULES: LocRule[] = [
     // V2 leaves by the foramen rotundum: with the cheek numb it is the cavernous sinus, not the fissure. With II it is the orbital apex.
     [{ when: V2, set: { structure: { atlas_id: "cn.6.{s}.nerve", es: "Seno cavernoso (lado {s})", en: "{s} cavernous sinus" }, explains: [...ORBIT, "/cranial_nerves/V/sensation/*/V2/{S}"] } },
      { when: II, set: { structure: { atlas_id: "cn.6.{s}.nerve", es: "Vértice de la órbita (lado {s})", en: "{s} orbital apex" }, syndrome: { code: "SYN.ORBITAL_APEX", es: "Síndrome del vértice orbitario", en: "Orbital apex syndrome" },
-       explains: [...ORBIT, "/cranial_nerves/II/acuity/{S}", "/cranial_nerves/II/rapd", "/cranial_nerves/II/fundus/{S}"], highlight: [2, 3, 4, 6].map((n) => ({ atlas_id: `cn.${n}.{s}.nerve`, role: "lesion" as const })) } },
+       explains: [...ORBIT, ...II_EXPL], highlight: [2, 3, 4, 6].map((n) => ({ atlas_id: `cn.${n}.{s}.nerve`, role: "lesion" as const })) } },
      { when: { all: [II, V2] }, set: { structure: { atlas_id: "cn.6.{s}.nerve", es: "Seno cavernoso con extensión al vértice de la órbita (lado {s})", en: "{s} cavernous sinus extending to the orbital apex" },
-       explains: [...ORBIT, "/cranial_nerves/V/sensation/*/V2/{S}", "/cranial_nerves/II/acuity/{S}", "/cranial_nerves/II/rapd", "/cranial_nerves/II/fundus/{S}"] } }]),
+       explains: [...ORBIT, "/cranial_nerves/V/sensation/*/V2/{S}", ...II_EXPL] } }]),
 ];

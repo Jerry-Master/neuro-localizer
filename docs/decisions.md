@@ -126,3 +126,9 @@ Orden: por comienzo del intervalo y, si coincide, la menos precisa primero (`202
 - (8) Citas del síndrome del pronador (cuatro archivos): la revisión proponía «Pronator teres syndrome» como título; el libro solo dice «pronator syndrome» y no es un título de sección. Se cita como «síndrome del pronador».
 
 **Decisión de Jose (2026-12-24):** el motor sigue sin inferir etiología, tampoco a partir de la evolución de los signos. Localizar es suficiente.
+
+## D-0.22.0 — Ruleset 0.22.0: tercera ronda de pruebas (2026-12-25, ⚑ pendiente de Jose y de validación clínica)
+- (1) Los topes nuevos son criterio propio: raíz con su reflejo vivo 0,5; dos raíces iguales sin más datos que el dermatoma 0,5; Lambert-Eaton con facilitación 0,9.
+- (2) La ausencia de facilitación no resta: no aparece en todos los pacientes.
+- (3) Hemiparesia con pérdida de posición en el lado contrario: ninguna lesión única del motor la explica; el hallazgo se muestra como no explicado.
+- (4) No reproducido: el pie caído derecho da peroneo común 0,78 en los dos lados, y el Lasègue con Lhermitte mantiene L5 en 0,95 con el Lhermitte sin explicar.

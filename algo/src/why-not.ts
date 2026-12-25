@@ -39,7 +39,14 @@ export const LEVEL_CLAUSES: readonly LevelClause[] = [
 ];
 /** Engine level → key of this table. */
 export const levelKey = (level: string): LevelKey | null => (level === "cortex" || level === "hemisphere" ? "cortex" : level === "subcortical" ? "subcortical" : level === "brainstem" ? "brainstem" : level === "spinal_cord" ? "spinal_cord"
-  : ["root", "plexus", "peripheral_nerve", "polyneuropathy", "pns_unspecified"].includes(level) ? "root_plexus_nerve" : ["nmj", "neuromuscular_junction"].includes(level) ? "neuromuscular_junction" : level === "muscle" ? level : null);
+  : ["root", "plexus", "peripheral_nerve", "polyneuropathy", "pns_unspecified"].includes(level) ? "root_plexus_nerve" : ["nmj", "neuromuscular_junction"].includes(level) ? "neuromuscular_junction" : level === "muscle" ? level
+  : level === "root_plexus_nerve" ? level : null);
+
+/** Rules whose answer spans more than one level: none of those may appear as «ruled out». */
+const ALSO: Record<string, LevelKey[]> = { "LOC-MN-001": ["cortex", "brainstem", "spinal_cord", "root_plexus_nerve"], "LOC-CTX-006": ["subcortical"] };
+/** Levels the result already offers: the first hypothesis always counts, even a coarse one; the rest only when they are not coarse. */
+export const shownLevels = (hyps: readonly any[]): string[] =>
+  hyps.filter((h, i) => i === 0 || h.specificity !== "coarse").flatMap((h) => [h.level, ...(h.rule_ids ?? []).flatMap((r: string) => ALSO[r] ?? [])]);
 
 export interface WhyNot { level: LevelKey; strength: "excludes" | "unlikely"; reasons: { id: string; strength: "excludes" | "unlikely"; text: string; findings: string[] }[] }
 /** Levels outside `shown` (engine levels of the listed hypotheses) with at least one reason against, strongest first, table order on ties. */

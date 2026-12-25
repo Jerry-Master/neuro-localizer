@@ -136,7 +136,7 @@
       "structure": {
         "atlas_id": "sub.l.putamen",
         "label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna; hemisferio dominante)",
-        "short_label": "Región estriatocapsular izquierda (putamen, caudado, cápsula interna"
+        "short_label": "Región estriatocapsular izquierda"
       },
       "compatibility": "also",
       "specificity": "specific",

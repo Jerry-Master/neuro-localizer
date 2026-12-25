@@ -257,6 +257,11 @@ const dissocDc = (ctx: Ctx): Res => {
   return yes([...dc.map((m) => `/sensory/overall/${m}`), "/sensory/overall/pain_temp"]);
 };
 
+/** Hemibody pattern of vibration / position only, face not included, on side S: posterior column or medial lemniscus. */
+const hemibodyDc = (ctx: Ctx, a: any): Res => {
+  const p = get(ctx.exam, "/sensory/patterns/hemibody") as any, m = p?.modalities as string[] | undefined;
+  return p?.side === side(ctx, a?.side) && !p.includes_face && m?.length && m.every((x) => DC.includes(x as any)) ? yes(["/sensory/patterns/hemibody"]) : NO;
+};
 const facePain = (ctx: Ctx, s: Side): string[] => {
   const v = ctx.exam?.cranial_nerves?.V?.sensation?.pain_temp ?? {};
   const areas = ctx.exam?.sensory?.areas?.pain_temp ?? {}; // ALG-F-14: the face recorded as a body area counts the same
@@ -715,12 +720,14 @@ const sacralLevel = (ctx: Ctx): Res => {
   const hits = Object.values(ctx.norm.levels).flatMap((bySide) => Object.values(bySide)).filter((l: any) => l && segIndex(l.segment) >= segIndex("S1")) as { pointers: string[] }[];
   return hits.length ? yes(hits.flatMap((h) => h.pointers ?? [])) : NO;
 };
-/** Side S is the more affected leg (summed MRC deficit; tie → L). */
+/** Side S is the more affected leg: summed MRC deficit, then lost reflexes; a full tie → L. */
 const moreAffected = (ctx: Ctx, a: any): Res => {
   const s = side(ctx, a?.side), o = opp(s);
   const deficit = (x: Side) => examined(ctx, LEG, x).reduce((acc, g) => acc + (5 - mrcAt(ctx, g, x)!.base), 0);
   const ds = deficit(s), dO = deficit(o);
-  return ds > dO || (ds === dO && s === "L") ? yes(weakList(ctx, LEG, s).map((g) => P(g, s))) : NO;
+  const lost = (x: Side) => ["patellar", "achilles"].filter((k) => { const n = dtrRank(get(ctx.exam, `/reflexes/deep_tendon/${k}/${x}`)); return n >= 0 && n < 2; }).length;
+  const ls = lost(s), lO = lost(o);
+  return ds > dO || (ds === dO && (ls > lO || (ls === lO && s === "L"))) ? yes(weakList(ctx, LEG, s).map((g) => P(g, s))) : NO;
 };
 
 // ---------------------------------------------------------------- coarse fallback (rules-coarse.ts)
@@ -828,11 +835,19 @@ const distalSensoryBilateral = (ctx: Ctx): Res => {
   const pats = ["stocking", "stocking_glove"].filter((k) => get(ctx.exam, `/sensory/patterns/${k}`)).map((k) => `/sensory/patterns/${k}`);
   if (pats.length) return yes(pats);
   const L = sensIs(ctx, { regions: DISTAL_LEG_SENS, is: "abnormal", side: "L" }), R = sensIs(ctx, { regions: DISTAL_LEG_SENS, is: "abnormal", side: "R" });
-  if (L.ok && R.ok) return yes([...L.cites, ...R.cites]);
+  // 0.22.0: L5 on one side and S1 on the other are two roots, not a stocking: with dermatomes alone, the same one must be affected on both sides.
+  const where = (c: string[]) => new Set(c.map((p) => p.split("/")[4])), l = where(L.cites), r = where(R.cites);
+  const nerve = (x: Set<string>) => [...x].some((k) => k.startsWith("n."));
+  if (L.ok && R.ok && (nerve(l) || nerve(r) || [...l].some((k) => r.has(k)))) return yes([...L.cites, ...R.cites]);
   // ALG-F-14: both feet by body area, thighs not affected.
   const at = (s: Side, as: string[]) => Object.entries<any>(ctx.exam?.sensory?.areas ?? {}).flatMap(([m, xs]) => as.filter((a) => xs[a]?.[s] && xs[a][s] !== "normal").map((a) => `/sensory/areas/${m}/${a}/${s}`));
   const fl = at("L", ["foot"]), fr = at("R", ["foot"]);
   return fl.length && fr.length && !at("L", ["thigh"]).length && !at("R", ["thigh"]).length ? yes([...fl, ...fr]) : NO;
+};
+/** The bilateral distal loss is recorded only as root dermatomes: two equal roots or the cauda look the same as a neuropathy. */
+const dermatomesOnly = (ctx: Ctx): Res => {
+  const r = distalSensoryBilateral(ctx);
+  return r.ok && r.cites.every((p) => /^\/sensory\/regions\/[^/]+\/[LS]\d\//.test(p)) ? yes([]) : NO;
 };
 const LEG_PROX = ["hip_flexion", "hip_extension", "hip_abduction", "knee_extension", "knee_flexion"];
 /** Both legs weak in a PROXIMAL group (hip/knee). `distal`: also in a distal group (ankle/toe): «proximal and distal» (D-0.13.1). */
@@ -874,5 +889,5 @@ export const PREDICATES: Record<string, (ctx: Ctx, args: any) => Res> = {
   ataxia, midlineAtaxia, bodyPain: bodyPainFn, level, dissocStt, dissocDc, crossed, sameSideHemi, hemicord, myotome, dermatome,
   multiNerve, mainRootWeak, rootListedWeak, multiNerveThisRoot, mainRootSpared, rootReflexNormal, peroneal, deepPeroneal, territoryLoss,
   legNormal, weakIn, flaccid, mus, musBetter, dtrIs, sensIs, sensoryDeficit, zones, legSymmetry, saddle, sphincter,
-  sensShape, polyradicular, centralMarker, sttOnly, sacralSparing, dissocPT, examinedNormal, cordDistribution: (ctx: Ctx): Res => cordDistribution(ctx) ? yes([]) : NO, noSensoryRegions, pyramidalSolid, legWeakProx, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
+  sensShape, hemibodyDc, dermatomesOnly, polyradicular, centralMarker, sttOnly, sacralSparing, dissocPT, examinedNormal, cordDistribution: (ctx: Ctx): Res => cordDistribution(ctx) ? yes([]) : NO, noSensoryRegions, pyramidalSolid, legWeakProx, dominantIs, callosalApraxia, anyVal, sacralLevel, moreAffected, abn, patternSpan,
 };

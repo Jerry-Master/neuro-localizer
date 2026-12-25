@@ -61,6 +61,8 @@ export const NOTE_GROUPS: Record<'mental' | 'cognition' | 'cranial' | 'motor' | 
     yes('maneuvers/lasegue/{S}', t('Lasègue', 'Straight leg raise (Lasègue)')), yes('maneuvers/crossed_lasegue/{S}', t('Lasègue cruzado (pierna que se eleva)', 'Crossed straight leg raise (raised leg)')), yes('maneuvers/bragard/{S}', t('Bragard', 'Bragard')), yes('maneuvers/spurling/{S}', t('Spurling', 'Spurling')), yes('maneuvers/lhermitte', t('Lhermitte', 'Lhermitte')),
   ] }, { id: 'notes.nerve', title: title('Nervio', 'Nerve'), fields: [
     yes('maneuvers/tinel_wrist/{S}', t('Tinel en la muñeca', 'Tinel at the wrist')), yes('maneuvers/tinel_elbow/{S}', t('Tinel en el codo', 'Tinel at the elbow')), yes('maneuvers/phalen/{S}', t('Phalen', 'Phalen')), yes('maneuvers/froment/{S}', t('Froment', 'Froment')),
+  ] }, { id: 'notes.effort', title: title('Tras el esfuerzo', 'After exertion'), fields: [
+    yes('maneuvers/facilitation', t('Facilitación: más fuerza o reflejos tras 10 s de contracción máxima', 'Facilitation: more strength or reflexes after 10 s of maximal contraction'), ['Lambert-Eaton', 'potenciación postejercicio']),
   ] }, { id: 'notes.pain', title: title('Dolor', 'Pain'), fields: [
     seg('pain/headache', t('Cefalea', 'Headache'), { absent: NO, thunderclap: t('Brusca, en trueno', 'Sudden, thunderclap'), progressive: t('Progresiva', 'Progressive'), episodic: t('Episódica', 'Episodic') }, 'absent'),
     yes('pain/neck', t('Dolor cervical', 'Neck pain')), yes('pain/back', t('Dolor lumbar', 'Back pain')), yes('pain/radicular/{S}', t('Dolor irradiado', 'Radiating pain'), ['ciática', 'cervicobraquialgia']),

@@ -121,11 +121,13 @@ const ROOT_DISC: Record<string, { refs: { id: string; weight: number }[]; covers
 
 const BS031_SENS: Cond = { any: [sign("SIGN.CROSSED_SENSORY_FACE_BODY"), fn("anyVal", { pointers: V_PT("{S}"), in: ["hypo", "anesthesia"] }), { fn: "level", args: { modalities: ["pain_temp"], side: "O" } }, fn("bodyPain", { side: "O" })] };
 const BS031_COMP: Cond[] = [sign("SIGN.BULBAR_LMN_IX_X"), sign("SIGN.APPENDICULAR_ATAXIA"), { val: "/cranial_nerves/eom/nystagmus/present", in: ["present"] }, { val: "/gait/lateropulsion", in: ["{S}"] }];
-const BS031_EXPLAINS = ["/sphincters/bladder", "/cranial_nerves/VII/lower_face/{S}", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/**", "/cranial_nerves/eom/nystagmus", "/cranial_nerves/eom/skew_deviation", "/cranial_nerves/eom/diplopia", "/cranial_nerves/V/**/{S}", "/cranial_nerves/IX_X/**", "/speech/*", "/sensory/overall/pain_temp", "/sensory/patterns/hemibody", "/sensory/patterns/crossed", "/sensory/regions/pain_temp/**/{O}", "/sensory/level/pain_temp/{O}", "/coordination/**/{S}", "/coordination/truncal_ataxia", "/gait/**"];
+const BS031_EXPLAINS = ["/sphincters/bladder", "/cranial_nerves/VII/lower_face/{S}", "/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/**", "/cranial_nerves/eom/nystagmus", "/cranial_nerves/eom/skew_deviation", "/cranial_nerves/eom/diplopia", "/cranial_nerves/V/**/{S}", "/cranial_nerves/IX_X/**", "/speech/*", "/sensory/overall/pain_temp", "/sensory/patterns/hemibody", "/sensory/patterns/crossed", "/sensory/regions/pain_temp/**/{O}", "/sensory/areas/pain_temp/*/{O}", "/sensory/level/pain_temp/{O}", "/coordination/**/{S}", "/coordination/truncal_ataxia", "/gait/**"];
 const BS031_2OF: Cond = { atLeast: 2, of: [sign("SIGN.HORNER"), ...BS031_COMP] };
 /** 0.12.1 (PR #27 review B1): a cortical rule never «explains» a non-homonymous field defect. Chiasm (bitemporal, binasal), optic nerve / retina
  *  (monocular, central scotoma, altitudinal) and global constriction are pre-chiasmatic or chiasmatic; only homonymous defects and quadrantanopias are retro-chiasmatic.
  *  Cited as an incompatible finding, so a cortical hypothesis neither explains it nor is penalized as if it did. */
+/** A homonymous defect on the same side as the dominant hemisphere comes from the other hemisphere: a dominant-hemisphere lesion does not explain it. */
+export const VF_DOMINANT_SIDE: { when: Cond; kind: "incompatible" }[] = (["L", "R"] as const).map((side) => ({ when: { all: [{ val: "/cranial_nerves/II/visual_fields/hemifield", in: [side] }, fn("dominantIs", { side })] }, kind: "incompatible" }));
 export const VF_NOT_RETROCHIASMATIC: { when: Cond; kind: "incompatible" } = { when: fn("abn", { items: [{ g: "/cranial_nerves/II/visual_fields", obj: { pattern: [
   "bitemporal_hemianopia", "binasal_hemianopia", "monocular_loss", "central_scotoma", "altitudinal_superior", "altitudinal_inferior", "constricted"] } }] }), kind: "incompatible" };
 /** 0.18.0: a central facial palsy counts as the motor half of a perisylvian syndrome, even with normal limbs. */
@@ -139,7 +141,7 @@ export const LOCALIZE: LocRule[] = [
       structure: { atlas_id: "ctx.{s}.lobe_frontal", es: "Corteza frontal perisilviana {s_f} (opérculo/Broca, precentral, campo ocular frontal)", en: "{s} frontal perisylvian cortex (operculum/Broca, precentral, frontal eye field)" },
       syndrome: { code: "SYN.DOMINANT_FRONTAL_PERISYLVIAN", es: "Síndrome frontal perisilviano dominante", en: "Dominant frontal perisylvian syndrome" },
       territory: vt("terr.mca.{s}.superior_division", "ACM {s_f}, división superior", "{s} MCA, superior division"),
-      explains: ["/mental_status/language/*", ...HEMI_EXPLAINS, "/cranial_nerves/eom/gaze_deviation", "/cranial_nerves/eom/horizontal_gaze_palsy", "/cranial_nerves/II/visual_fields", ...HEMI_SENSORY, "/sensory/cortical/**"],
+      explains: ["/mental_status/language/*", ...HEMI_EXPLAINS, "/cranial_nerves/eom/gaze_deviation", "/cranial_nerves/eom/horizontal_gaze_palsy", "/cranial_nerves/II/visual_fields#{S}", ...HEMI_SENSORY, "/sensory/cortical/**"],
       contradicts: [{ when: fn("gazeRel", { rel: "toward" }), kind: "hard" }, VF_NOT_RETROCHIASMATIC],
       discriminators: [{ id: "DSC-HEMIPARESIS_EQUAL_NO_CORTICAL", weight: -0.5 }],
       highlight: [
@@ -176,7 +178,7 @@ export const LOCALIZE: LocRule[] = [
       structure: { atlas_id: "ctx.{s}.lobe_parietal", es: "Corteza frontoparietal {s_f} (no dominante)", en: "{s} frontoparietal cortex (non-dominant)" },
       syndrome: { code: "SYN.NONDOMINANT_HEMISPHERE", es: "Síndrome hemisférico no dominante", en: "Non-dominant hemisphere syndrome" },
       territory: vt("terr.mca.{s}.territory", "ACM {s_f}", "{s} MCA"),
-      explains: ["/mental_status/**", ...HEMI_EXPLAINS, "/cranial_nerves/eom/gaze_deviation", "/cranial_nerves/eom/horizontal_gaze_palsy", "/cranial_nerves/II/visual_fields", "/cranial_nerves/II/visual_extinction", ...HEMI_SENSORY, "/sensory/cortical/**"],
+      explains: ["/mental_status/**", ...HEMI_EXPLAINS, "/cranial_nerves/eom/gaze_deviation", "/cranial_nerves/eom/horizontal_gaze_palsy", "/cranial_nerves/II/visual_fields#{S}", "/cranial_nerves/II/visual_extinction", ...HEMI_SENSORY, "/sensory/cortical/**"],
       contradicts: [{ when: fn("gazeRel", { rel: "toward" }), kind: "hard" }, VF_NOT_RETROCHIASMATIC],
       highlight: [{ atlas_id: "ctx.{s}.inferiorparietal", role: "lesion" }, { atlas_id: "ctx.{s}.supramarginal", role: "lesion" }, { atlas_id: "ctx.{s}.precentral", role: "lesion" }, { atlas_id: "terr.mca.{s}.territory", role: "territory" }, ...CST_PATH(1), ...VIS_FEF("parietal")],
       camera: { focus: "ctx.{s}.lobe_parietal", view: "lateral_{s}" }, layers: ["cortex", "vessels"] },
@@ -218,7 +220,7 @@ export const LOCALIZE: LocRule[] = [
       contradicts: [{ when: fn("abn", { items: [{ g: "/cranial_nerves/XII/atrophy/*" }, { g: "/cranial_nerves/XII/fasciculations" }] }), kind: "incompatible" }, // 0.7.0 batch-03 P0 #3: peripheral XII is not capsular
         { when: sign("SIGN.APHASIA", "any"), kind: "incompatible" }, { when: fn("gazeRel", { rel: "away" }), kind: "incompatible" }, { when: fn("gazeRel", { rel: "toward" }), kind: "incompatible" }, { when: sign("SIGN.NEGLECT"), kind: "incompatible" },
         // 0.4.0: a sensory deficit on the weak side rules out a PURE motor syndrome (hard; sensorimotor = LOC-SUB-005).
-        { when: fn("sensoryDeficit", { side: "S" }), kind: "hard" },
+        { when: fn("sensoryDeficit", { side: "S" }), kind: "hard" }, { when: fn("sensoryDeficit", { side: "O" }), kind: "hard" }, // 0.22.0: nor on the other side (crossed picture)
         { when: { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_hemianopia", "homonymous_superior_quadrantanopia", "homonymous_inferior_quadrantanopia"] }, kind: "incompatible" },
         { when: sign("SIGN.HORNER", "any"), kind: "incompatible" }, { when: sign("SIGN.BULBAR_LMN_IX_X", "any"), kind: "incompatible" }, { when: sign("SIGN.APPENDICULAR_ATAXIA", "any"), kind: "incompatible" },
         { when: fn("anyVal", { pointers: ["/cranial_nerves/VII/forehead/L", "/cranial_nerves/VII/forehead/R"], in: ["weak"] }), kind: "incompatible" },
@@ -255,10 +257,10 @@ export const LOCALIZE: LocRule[] = [
       syndrome: { code: "SYN.ISOLATED_APHASIA", es: "Afasia aislada", en: "Isolated aphasia" },
       territory: vt("terr.mca.{s}.territory", "ACM {s_f}", "{s} MCA"),
       // 0.4.0: a dominant temporal lesion (Meyer loop) also explains a contralateral superior quadrantanopia / hemianopia.
-      explains: ["/mental_status/**", "/speech/*", "/cranial_nerves/II/visual_fields"], contradicts: [VF_NOT_RETROCHIASMATIC],
+      explains: ["/mental_status/**", "/speech/*", "/cranial_nerves/II/visual_fields"], contradicts: [VF_NOT_RETROCHIASMATIC, ...VF_DOMINANT_SIDE],
       highlight: [{ atlas_id: "ctx.{s}.grp_broca", role: "lesion", when: { not: { val: "/mental_status/language/aphasia_type", in: MCA_FLUENT } } },
         { atlas_id: "ctx.{s}.grp_wernicke", role: "lesion", when: { not: { val: "/mental_status/language/aphasia_type", in: MCA_NONFLUENT } } },
-        { atlas_id: "terr.mca.{s}.territory", role: "territory" }, { atlas_id: "wm.{s}.optic_radiation_meyer", role: "lesion", when: { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_superior_quadrantanopia", "homonymous_hemianopia"] } }],
+        { atlas_id: "terr.mca.{s}.territory", role: "territory" }, { atlas_id: "wm.{s}.optic_radiation_meyer", role: "lesion", when: { all: [{ val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_superior_quadrantanopia", "homonymous_hemianopia"] }, ...VF_DOMINANT_SIDE.map((x) => ({ not: x.when }))] } }],
       camera: { focus: "ctx.{s}.hemisphere", view: "lateral_{s}" }, layers: ["cortex", "vessels"] },
     variants: [{ when: { val: "/mental_status/language/aphasia_type", in: MCA_FLUENT }, set: {
       structure: { atlas_id: "ctx.{s}.lobe_temporal", es: "Corteza temporal perisilviana {s_f} (área de Wernicke; hemisferio dominante)", en: "{s} perisylvian temporal cortex (Wernicke's area; dominant hemisphere)" },
@@ -310,7 +312,7 @@ export const LOCALIZE: LocRule[] = [
       structure: { atlas_id: "bs.pons.{s}.middle_cerebellar_peduncle", es: "Protuberancia lateral inferior (lado {s})", en: "{s} lateral inferior pons" },
       syndrome: { code: "SYN.LATERAL_INFERIOR_PONTINE", es: "Síndrome pontino lateral inferior (AICA)", en: "Lateral inferior pontine syndrome (AICA)" },
       territory: vt("terr.aica.{s}.main", "AICA (lado {s})", "{s} AICA"),
-      explains: ["/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/**", "/cranial_nerves/eom/**", "/cranial_nerves/V/**/{S}", "/cranial_nerves/VII/**/{S}", "/cranial_nerves/VIII/**", "/speech/*", "/sensory/overall/pain_temp", "/sensory/regions/pain_temp/**/{O}", "/sensory/level/pain_temp/{O}", "/sensory/patterns/hemibody", "/sensory/patterns/crossed", "/coordination/**/{S}", "/coordination/truncal_ataxia", "/gait/**"],
+      explains: ["/cranial_nerves/eyelids/ptosis/{S}", "/cranial_nerves/pupils/**", "/cranial_nerves/eom/**", "/cranial_nerves/V/**/{S}", "/cranial_nerves/VII/**/{S}", "/cranial_nerves/VIII/**", "/speech/*", "/sensory/overall/pain_temp", "/sensory/regions/pain_temp/**/{O}", "/sensory/areas/pain_temp/*/{O}", "/sensory/level/pain_temp/{O}", "/sensory/patterns/hemibody", "/sensory/patterns/crossed", "/coordination/**/{S}", "/coordination/truncal_ataxia", "/gait/**"],
       contradicts: [{ when: { val: "/cranial_nerves/VII/forehead/{S}", in: ["normal"] }, kind: "soft" }, { when: { val: "/cranial_nerves/VIII/hearing/{S}", in: ["normal"] }, kind: "soft" }],
       highlight: [{ atlas_id: "bs.pons.{s}.middle_cerebellar_peduncle", role: "lesion" }, { atlas_id: "bs.pons.{s}.facial_motor_nucleus", role: "lesion" }, { atlas_id: "terr.aica.{s}.main", role: "territory" }, { atlas_id: "cn.7.{s}.nerve", role: "lesion", when: { val: "/cranial_nerves/VII/forehead/{S}", in: ["weak"] } }, { atlas_id: "cn.8.{s}.cochlear", role: "lesion", when: { not: { val: "/cranial_nerves/VIII/hearing/{S}", in: ["normal"] } } }, { atlas_id: "bs.pons.{s}.vestibular_nuclei", role: "lesion" }],
       camera: { focus: "bs.pons.m.gross", view: "lateral_{s}" }, layers: ["brainstem", "vessels"] },
@@ -409,6 +411,8 @@ export const LOCALIZE: LocRule[] = [
       // for them) and a single-nerve trigger without a ≥2-nerve myotome gets an extra soft.
       contradicts: [...(ROOT_DISC[r.root]?.coversSpared ? [] : [{ when: fn("mainRootSpared"), kind: "soft" as const, perFinding: true }]),
         { when: { not: sign(`SIGN.MYOTOME_${r.root}`) }, kind: "soft" as const },
+        // 0.22.0: a root lesion lowers its reflex, it never makes it brisk
+        ...(r.reflexes.length ? [{ when: fn("dtrIs", { side: "S", reflexes: r.reflexes, is: "brisk" }), kind: "incompatible" as const }] : []),
         // A root lesion never gives language, neglect, facial or visual field signs; a partner lesion may explain them (one penalty per finding).
         // «/**»: they rule the root out but are not worth suggesting as the next test (clueGlobs skips them).
         { when: fn("abn", { items: ["/mental_status/language/**", "/mental_status/neglect/**", "/cranial_nerves/VII/lower_face/**", "/cranial_nerves/II/visual_fields/**"].map((g) => ({ g })) }), kind: "incompatible" as const },
@@ -419,7 +423,9 @@ export const LOCALIZE: LocRule[] = [
       suggest: r.root === "L5" ? [{ pointer: "/motor/groups/hip_extension", es: "Glúteo mayor (S1) y marcha de puntillas: L5 vs S1.", en: "Gluteus maximus (S1) and toe walking: L5 vs S1." },
         { pointer: "/gait/toe_walk", es: "Marcha de puntillas (S1).", en: "Toe walking (S1)." }] : [] },
     // 0.9.2 NeuroQA: an isolated arm monoparesis (nothing else) does not single out ONE root (nor root vs plexus vs cortex) → approximate, cap 0.55.
-    variants: r.plexus !== "brachial" ? undefined : [
+    // 0.22.0: a brisk reflex of the same root leaves the root as a mere possibility (cap 0.5, own criterion).
+    variants: r.plexus !== "brachial" ? (r.reflexes.length ? [{ when: fn("dtrIs", { side: "S", reflexes: r.reflexes, is: "brisk" }), set: { cap: 0.5, approximate: true } }] : undefined) : [
+      ...(r.reflexes.length ? [{ when: fn("dtrIs", { side: "S", reflexes: r.reflexes, is: "brisk" }), set: { cap: 0.5, approximate: true } }] : []),
       // 0.9.2 (MedBot 0.9.1 §4a): one weak arm WITHOUT both a territory reflex and a dermatome stays ≤ 0.8 (one of them); with neither it is the isolated case: 0.55, approximate,
       // explicit differential in the label (root / plexus / motor cortex / cervical cord), the candidate root only as a candidate region.
       { when: { all: [sign("SIGN.MONOPARESIS_ARM"), { not: { all: [fn("abn", { items: r.reflexes.map((x) => ({ g: `/reflexes/deep_tendon/${x}/{S}` })) }), fn("abn", { items: [{ g: `/sensory/regions/*/${r.root}/{S}` }] })] } }] }, set: { cap: 0.8 } },

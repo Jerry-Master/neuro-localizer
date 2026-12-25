@@ -69,7 +69,7 @@ export const PNS_RULES: LocRule[] = [
         { atlas_id: `sc.${lv}.${x}.onuf`, role: "lesion" as const, when: fn("sphincter") }, { atlas_id: `sc.${lv}.${x}.sacral_parasympathetic`, role: "lesion" as const, when: fn("sphincter") }]))],
       camera: { focus: "sc.conus", view: "posterior" } }),
   L("LOC-CE-001", "side", { all: [{ any: [fn("saddle"), fn("sphincter")] },
-      { any: [fn("polyradicular"), fn("weakIn", { limb: "leg", definite: false }), fn("dtrIs", { reflexes: ["patellar", "achilles"], is: "reduced" })] }, fn("moreAffected")] },
+      { any: [fn("polyradicular"), ...(["L", "R"] as const).flatMap((side) => [fn("weakIn", { side, limb: "leg", definite: false }), fn("dtrIs", { side, reflexes: ["patellar", "achilles"], is: "reduced" })])] }, fn("moreAffected")] },
     "Debilidad de las piernas de tipo segunda motoneurona (a menudo asimétrica, predominio {S}) con silla de montar/esfínteres: cola de caballo (raíces L2–S5 bajo el cono).",
     "Lower motor neuron leg weakness (often asymmetric, {S} predominant) with saddle/sphincter involvement: cauda equina (L2–S5 roots below the conus).",
     { level: "root", sublevel: "cauda_equina", span: { from: "L2", to: "S5" }, lesionSide: "midline", prior: 0.5, lesion_pattern: "polyradicular", layers: ["peripheral_nerves", "spinal_cord"],

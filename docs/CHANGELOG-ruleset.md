@@ -2,6 +2,21 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.22.0 — 2026-12-25
+Correcciones de la tercera ronda de pruebas, cada una reproducida antes de cambiarla. Motor 0.13.0. El examen gana el campo opcional `signs.maneuvers.facilitation`.
+- **Nervio óptico** (CN-013, VIS-001, CRS-021): el defecto pupilar aferente y el defecto de campo cuentan solo en su lado. Uno contralateral ya no convierte el seno cavernoso en vértice de la órbita, y el escotoma del mismo ojo ya no se lee como segunda lesión.
+- **Bulbo medial o médula cervical alta** (BS-037): también con la pérdida de posición y vibración registrada como hemicuerpo, si está en el lado débil. En el lado contrario va en contra de la vía corticoespinal (SUB-001).
+- **Cola de caballo** (CE-001): el resultado es el mismo con el aquíleo abolido a la derecha o a la izquierda.
+- **Afasia** (CTX-001 a 003, SUB-005): solo explican la hemianopsia del lado contrario, y el 3D no pinta la radiación óptica si no corresponde.
+- **Wallenberg** (BS-031): explica también la hipoalgesia registrada por zonas del cuerpo.
+- **Polineuropatía** (PNP-001): L5 de un lado y S1 del otro son dos raíces. Con la misma raíz en los dos lados y nada más, tope 0,5 y la etiqueta nombra las dos posibilidades.
+- **Raíces**: un reflejo vivo de la misma raíz va en contra, con tope 0,5.
+- **Miopatía** (MUS-001): la miotonía apoya en vez de restar.
+- **Lambert-Eaton** (NMJ-002): la facilitación tras el esfuerzo lo apoya y levanta el tope 0,5.
+- **Sugerencias**: si el resultado de la prueba no cambia la primera opción, se dice así; entre los dos lados de una prueba, primero el alterado.
+- **«Por qué no otro nivel»**: nunca descarta un nivel que ofrece la primera hipótesis.
+- **Textos**: concordancia de género, etiquetas cortas sin paréntesis a medias y temblor de reposo sin afirmar rigidez.
+
 ## 0.21.0 — 2026-12-24
 Correcciones de una revisión externa, cada una reproducida antes de cambiarla. Motor 0.12.1.
 - **Epicono** (SC-013): con aquíleos vivos ya no se propone, porque sus segmentos están dentro de la lesión. Sin signos de primera motoneurona y con aquíleos disminuidos aparece con tope 0,4 junto a raíces y neuropatía motora. La extensión del primer dedo no contaba por un nombre de músculo equivocado.

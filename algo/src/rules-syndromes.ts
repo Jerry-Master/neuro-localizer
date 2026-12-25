@@ -56,7 +56,7 @@ export const SYNDROME_RULES: LocRule[] = [
       structure: { atlas_id: "wm.{s}.internal_capsule_posterior_limb", es: "Región talamocapsular {s_f} (tálamo y brazo posterior de la cápsula interna)", en: "{s} thalamocapsular region (thalamus and internal capsule posterior limb)" },
       syndrome: { code: "SYN.SENSORIMOTOR_LACUNAR", es: "Síndrome sensitivomotor", en: "Sensorimotor syndrome" },
       territory: vt("terr.mca.{s}.lenticulostriate", "Perforantes lenticuloestriadas / talamogeniculadas (lado {s})", "{s} lenticulostriate / thalamogeniculate perforators"),
-      explains: [...hemi("S"), ...HEMI_SENSORY, "/cranial_nerves/II/visual_fields"],
+      explains: [...hemi("S"), ...HEMI_SENSORY, "/cranial_nerves/II/visual_fields#{S}"],
       contradicts: [],
       discriminators: [{ id: "DSC-CORTICAL_SIGNS", weight: -1 }, { id: "DSC-CORTICAL_SENSORY", weight: -1 }],
       highlight: [{ atlas_id: "wm.{s}.internal_capsule_posterior_limb", role: "lesion" }, { atlas_id: "sub.{s}.vpl", role: "lesion" }, { atlas_id: "sub.{s}.thalamus", role: "lesion" },
@@ -66,8 +66,8 @@ export const SYNDROME_RULES: LocRule[] = [
   // 0.19.0: rest tremor, or slowness with another parkinsonian sign, also fire it (slowness alone is often weakness).
   L("LOC-SUB-004", "side", { all: [{ any: [fn("rigidity"), SGN("movement/rest_tremor/{S}"), { all: [SGN("movement/bradykinesia/{S}"),
       { any: [SGN("face/hypomimia", "movement/pull_test", "gait/freezing", "movement/rest_tremor/*"), fn("rigidity", { side: "L" }), fn("rigidity", { side: "R" }), { val: "/gait/pattern", in: ["parkinsonian"] }] }] }] }, { not: sign("SIGN.UMN_PATTERN") }] },
-    "Rigidez {S_lado} (± marcha parkinsoniana, hipomimia o habla hipocinética) sin signos piramidales: sistema nigroestriado {s} (sustancia negra–estriado); en la enfermedad de Parkinson es bilateral y asimétrico, peor en el lado contralateral al más afectado.",
-    "{S} rigidity (± parkinsonian gait or hypokinetic speech) without pyramidal signs: {s} nigrostriatal system; bilateral and asymmetric in Parkinson's disease.",
+    "Rigidez, temblor de reposo o bradicinesia {S_lado} (± marcha parkinsoniana, hipomimia o habla hipocinética) sin signos piramidales: sistema nigroestriado {s} (sustancia negra–estriado); en la enfermedad de Parkinson es bilateral y asimétrico, peor en el lado contralateral al más afectado.",
+    "{S} rigidity, rest tremor or bradykinesia (± parkinsonian gait or hypokinetic speech) without pyramidal signs: {s} nigrostriatal system; bilateral and asymmetric in Parkinson's disease.",
     { level: "subcortical", lesionSide: "contra", prior: 1, lesion_pattern: "diffuse",
       structure: { atlas_id: "bs.midbrain.{s}.substantia_nigra", es: "Vía nigroestriada {s_f} (sustancia negra y estriado)", en: "{s} nigrostriatal pathway (substantia nigra and striatum)" },
       syndrome: { code: "SYN.PARKINSONISM", es: "Síndrome parkinsoniano (rígido-acinético)", en: "Parkinsonian (akinetic-rigid) syndrome" }, territory: null,
@@ -117,7 +117,7 @@ export const SYNDROME_RULES: LocRule[] = [
     { level: "cranial_nerve", lesionSide: "ipsi", prior: 0.5, lesion_pattern: "focal",
       structure: { atlas_id: "cn.2.{s}.nerve", es: "Nervio óptico {s}", en: "{s} optic nerve" },
       syndrome: { code: "SYN.OPTIC_NERVE", es: "Afectación del nervio óptico", en: "Optic nerve involvement" }, territory: null,
-      explains: ["/cranial_nerves/II/acuity/{S}", "/cranial_nerves/II/acuity_measured/{S}", "/cranial_nerves/II/rapd", "/cranial_nerves/II/visual_fields", "/cranial_nerves/II/fundus/{S}"],
+      explains: ["/cranial_nerves/II/acuity/{S}", "/cranial_nerves/II/acuity_measured/{S}", "/cranial_nerves/II/rapd#{S}", "/cranial_nerves/II/visual_fields#{S}", "/cranial_nerves/II/fundus/{S}"],
       contradicts: [],
       discriminators: [{ id: "DSC-VF_MONOCULAR", weight: 2 }, { id: "DSC-RAPD_SAME", weight: 3 }],
       highlight: [{ atlas_id: "cn.2.{s}.nerve", role: "lesion" }], camera: { focus: "cn.2.{s}.nerve", view: "inferior" }, layers: ["cranial_nerves"] }),
@@ -420,8 +420,8 @@ export const SYNDROME_RULES: LocRule[] = [
 
   // ------------------------------------------------------------ peripheral, NMJ, muscle
   L("LOC-PNP-001", "none", { all: [fn("distalSensoryBilateral"), { not: fn("proximalSym") }] },
-    "Hipoestesia distal y simétrica en calcetín (± guante) con aquíleos disminuidos: afectación difusa de los nervios periféricos, sensitivo-motora y dependiente de longitud (patrón polineuropático).",
-    "Distal symmetric stocking (± glove) sensory loss with reduced ankle jerks: length-dependent sensorimotor polyneuropathy (diabetes is the commonest cause).",
+    "Alteración sensitiva distal en los dos pies (± manos): afectación difusa de los nervios periféricos, sensitivo-motora y dependiente de longitud (patrón polineuropático). Los aquíleos suelen estar disminuidos.",
+    "Distal sensory loss in both feet (± hands): length-dependent sensorimotor polyneuropathy. Ankle jerks are usually reduced.",
     { level: "peripheral_nerve", lesionSide: "bilateral", prior: 1.5, lesion_pattern: "length_dependent",
       structure: { atlas_id: "", es: "Nervios periféricos, de forma difusa y dependiente de longitud (los más largos primero)", en: "Peripheral nerves, diffusely and length-dependent (longest first)" },
       syndrome: { code: "SYN.LENGTH_DEPENDENT_PNP", es: "Afectación de nervios periféricos dependiente de longitud (patrón polineuropático)", en: "Length-dependent polyneuropathy" }, territory: null,
@@ -430,7 +430,9 @@ export const SYNDROME_RULES: LocRule[] = [
       contradicts: [{ when: sign("SIGN.UMN_PATTERN", "any"), kind: "incompatible" }, { when: fn("bilatUmn", { limbs: "legs" }), kind: "incompatible" }, { when: fn("level", { modalities: ["pain_temp", "light_touch"] }), kind: "soft" }],
       discriminators: [{ id: "DSC-SENSORY_LEVEL", weight: -1.5 }],
       highlight: [...BILAT("pns.lumbosacral.{x}.sural"), ...BILAT("pns.lumbosacral.{x}.tibial"), ...BILAT("pns.lumbosacral.{x}.superficial_peroneal")],
-      camera: { focus: "", view: "auto" }, layers: ["peripheral_nerves"] }),
+      camera: { focus: "", view: "auto" }, layers: ["peripheral_nerves"] },
+    // 0.22.0: only root dermatomes recorded: two roots of the same level (or the cauda) cannot be told apart from it
+    [{ when: fn("dermatomesOnly"), set: { cap: 0.5, approximate: true, structure: { atlas_id: "", es: "Nervios periféricos de los dos pies, o las raíces L5–S1 de los dos lados", en: "Peripheral nerves of both feet, or the L5–S1 roots on both sides" } } }]),
 
   // ALG-F-09 (c): reflexes may still be present in the first days of Guillain-Barré; symmetric leg weakness without any central
   // marker or pyramidal sign keeps the polyradiculoneuropathy in the differential (approximate, capped; variant below).

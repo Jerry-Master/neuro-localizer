@@ -133,6 +133,7 @@ const LIST: Discriminator[] = [
   d("DSC-CARPAL_PROVOCATION", SG("tinel_wrist/{S}", "phalen/{S}"), "Tinel en la muñeca o Phalen positivo", "positive Tinel at the wrist or Phalen"),
   d("DSC-TINEL_ELBOW", SG("tinel_elbow/{S}"), "Tinel en el codo positivo", "positive Tinel at the elbow"),
   d("DSC-LHERMITTE", SG("lhermitte"), "signo de Lhermitte", "Lhermitte sign"),
+  d("DSC-FACILITATION", SG("facilitation"), "la fuerza o los reflejos aumentan tras 10 s de contracción máxima", "strength or reflexes increase after 10 s of maximal contraction"),
   d("DSC-MYOTONIA", fn("abn", { items: [{ g: "/signs/movement/myotonia" }] }), "miotonía", "myotonia"),
   d("DSC-REST_TREMOR", fn("abn", { items: [{ g: "/signs/movement/rest_tremor/{S}" }] }), "temblor de reposo", "rest tremor"),
   // ---- visual pathway (Blumenfeld 3e KCC 11.2, Figure 11.15; evidence/rules/LOC-VIS-*.json, LOC-CTX-004.json)
