@@ -1,0 +1,21 @@
+{
+  "id": "TAB-GYR-ifg",
+  "claim": "Afasia de Broca o global → giro frontal inferior dominante, porciones opercular y triangular (áreas 44 y 45).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "895",
+      "section": "cap. 19, áreas del lenguaje",
+      "stance": "supports",
+      "says": "El área de Broca ocupa las porciones opercular y triangular del giro frontal inferior dominante, áreas 44 y 45."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 20, Tabla 20-6, «Frontal Lobe»",
+      "stance": "supports",
+      "says": "La afasia motora se asigna al tercer giro frontal del hemisferio dominante."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Una lesión solo del área de Broca da una afasia leve y pasajera; la que persiste abarca más opérculo, hasta el giro supramarginal (Brazis, cap. 20, Broca Aphasia). El nombre dice dónde apunta el hallazgo, no el tamaño de la lesión."
+}

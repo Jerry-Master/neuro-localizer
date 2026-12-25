@@ -1,0 +1,21 @@
+{
+  "id": "TAB-GYR-dlpfc",
+  "claim": "Alteración de planificación, abstracción, flexibilidad o fluidez fonémica → giro frontal medio, prefrontal dorsolateral.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "31",
+      "section": "Tabla 2.4",
+      "stance": "supports",
+      "says": "La corteza prefrontal dorsolateral, en el giro frontal medio, participa en pensamiento, cognición y planificación."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 20, Tabla 20-6, «Frontal Lobe»",
+      "stance": "supports",
+      "says": "La región prefrontal se asocia a una conducta dirigida a objetivos deficiente."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Las funciones ejecutivas dependen también de circuitos con caudado y tálamo: no localizan solas."
+}

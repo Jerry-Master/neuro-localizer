@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Corteza frontoparietal derecha"
+    "label": "Corteza derecha: giro precentral, giro frontal medio posterior y lobulillo parietal inferior"
   },
   "derived_signs": [
     {
@@ -67,8 +67,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "ctx.r.lobe_parietal",
-        "label": "Corteza frontoparietal derecha (no dominante)",
-        "short_label": "Corteza frontoparietal derecha"
+        "label": "Corteza derecha: giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y lobulillo parietal inferior",
+        "short_label": "Corteza derecha: giro precentral, giro frontal medio posterior y lobulillo parietal inferior"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -118,6 +118,52 @@
         "/reflexes/plantar/L",
         "/sensory/extinction/L",
         "/gait/pattern"
+      ],
+      "parts": [
+        {
+          "atlas_id": "ctx.r.precentral.face",
+          "label": "giro precentral (cara)",
+          "findings": [
+            "/cranial_nerves/VII/lower_face/L"
+          ]
+        },
+        {
+          "atlas_id": "ctx.r.precentral.hand",
+          "label": "giro precentral (mano y brazo)",
+          "findings": [
+            "/motor/groups/shoulder_abduction/L",
+            "/motor/groups/elbow_flexion/L",
+            "/motor/groups/elbow_extension/L",
+            "/motor/groups/wrist_extension/L",
+            "/motor/groups/finger_flexion/L",
+            "/motor/groups/finger_abduction/L"
+          ]
+        },
+        {
+          "atlas_id": "ctx.r.caudalmiddlefrontal",
+          "label": "giro frontal medio posterior (campo ocular frontal)",
+          "findings": [
+            "/cranial_nerves/eom/gaze_deviation"
+          ]
+        },
+        {
+          "atlas_id": "ctx.r.inferiorparietal",
+          "label": "lobulillo parietal inferior",
+          "findings": [
+            "/mental_status/neglect"
+          ]
+        },
+        {
+          "atlas_id": "wm.r.corona_radiata",
+          "findings": [
+            "/motor/groups/hip_flexion/L",
+            "/motor/groups/knee_extension/L",
+            "/motor/groups/knee_flexion/L",
+            "/motor/groups/ankle_dorsiflexion/L",
+            "/motor/groups/ankle_plantarflexion/L"
+          ],
+          "label": "sustancia blanca subyacente (fibras de la pierna)"
+        }
       ],
       "unexplained": [],
       "contradicting": [],
@@ -437,12 +483,36 @@
     "case_id": "ex-right-mca-neglect",
     "regions": [
       {
+        "atlas_id": "ctx.r.precentral.face",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Corteza derecha: giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y lobulillo parietal inferior"
+      },
+      {
+        "atlas_id": "ctx.r.precentral.hand",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Corteza derecha: giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y lobulillo parietal inferior"
+      },
+      {
+        "atlas_id": "ctx.r.caudalmiddlefrontal",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Corteza derecha: giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y lobulillo parietal inferior"
+      },
+      {
         "atlas_id": "ctx.r.inferiorparietal",
         "role": "lesion",
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontoparietal derecha (no dominante)"
+        "label": "Corteza derecha: giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y lobulillo parietal inferior"
       },
       {
         "atlas_id": "ctx.r.supramarginal",
@@ -450,15 +520,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontoparietal derecha (no dominante)"
-      },
-      {
-        "atlas_id": "ctx.r.precentral",
-        "role": "lesion",
-        "lesion_type": "unspecified",
-        "confidence": 0.95,
-        "hypothesis": "h1",
-        "label": "Corteza frontoparietal derecha (no dominante)"
+        "label": "Corteza derecha: giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y lobulillo parietal inferior"
       },
       {
         "atlas_id": "terr.mca.r.territory",
@@ -503,11 +565,11 @@
       },
       {
         "atlas_id": "ctx.r.grp_fef",
-        "role": "lesion",
+        "role": "candidate",
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontoparietal derecha (no dominante)"
+        "label": "Corteza derecha: giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y lobulillo parietal inferior"
       },
       {
         "atlas_id": "wm.r.optic_radiation_parietal",
@@ -515,7 +577,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontoparietal derecha (no dominante)"
+        "label": "Corteza derecha: giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y lobulillo parietal inferior"
       },
       {
         "atlas_id": "wm.r.internal_capsule_posterior_limb",
@@ -563,7 +625,7 @@
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Corteza frontoparietal derecha (no dominante)",
+      "label": "Corteza derecha: giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y lobulillo parietal inferior",
       "probability": 0.99
     },
     "most_likely": null,
@@ -595,7 +657,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Corteza frontoparietal derecha (no dominante)",
+        "label": "Corteza derecha: giro precentral (cara, mano y brazo), giro frontal medio posterior (campo ocular frontal) y lobulillo parietal inferior",
         "probability": 0.99
       }
     ]

@@ -1,0 +1,20 @@
+{
+  "id": "TAB-GYR-s1",
+  "claim": "Alteración de grafestesia o estereognosia → giro poscentral contralateral.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "222",
+      "section": "cap. 6, corteza somatosensitiva primaria",
+      "stance": "supports",
+      "says": "La corteza somatosensitiva primaria está en el giro poscentral y su lesión da déficit sensitivo contralateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 20, Tabla 20-6, «Parietal Lobe»",
+      "stance": "supports",
+      "says": "En el giro poscentral se afecta sobre todo el reconocimiento de objetos y la posición."
+    }
+  ],
+  "verdict": "supported"
+}

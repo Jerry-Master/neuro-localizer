@@ -1,0 +1,20 @@
+{
+  "id": "TAB-GYR-fef",
+  "claim": "Paresia de la mirada hacia el lado débil o desviación ocular hacia la lesión → campo ocular frontal, en la parte posterior del giro frontal medio.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "591-592",
+      "section": "KCC 13.10",
+      "stance": "supports",
+      "says": "El campo ocular frontal dirige las sacadas hacia el lado contrario; su lesión desvía los ojos hacia la lesión."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 8, «Higher Level Control of the Saccades»",
+      "stance": "supports",
+      "says": "El campo ocular frontal está en el extremo posterior del giro frontal medio y el surco y giro precentrales vecinos."
+    }
+  ],
+  "verdict": "supported"
+}

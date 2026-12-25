@@ -1,0 +1,20 @@
+{
+  "id": "TAB-GYR-sfg_medial",
+  "claim": "Reflejo de prensión contralateral o afasia transcortical motora → cara medial del giro frontal superior (área motora suplementaria).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 20, Tabla 20-6, «Frontal Lobe»",
+      "stance": "supports",
+      "says": "La cara medial del primer giro frontal se asocia a prensión y, en el hemisferio dominante, a afasia transcortical motora."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 20, «Transcortical Motor Aphasia»",
+      "stance": "supports",
+      "says": "La lesión suele estar delante o por encima del área de Broca, o en el área motora suplementaria."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "La afasia transcortical motora también aparece con lesiones por delante o por encima del área de Broca y con infartos frontera."
+}

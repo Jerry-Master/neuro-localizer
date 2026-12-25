@@ -1,0 +1,20 @@
+{
+  "id": "TAB-GYR-m1_face",
+  "claim": "Debilidad facial inferior → parte baja del giro precentral contralateral.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "895",
+      "section": "cap. 19, articulación del habla",
+      "stance": "supports",
+      "says": "El área motora de la cara está en la parte inferior del giro precentral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 20, «Pyramidal» weakness, párr. 2",
+      "stance": "supports",
+      "says": "La debilidad de la cara se debe a lesiones de la corteza rolándica situada justo por encima de la zona de boca y lengua."
+    }
+  ],
+  "verdict": "supported"
+}

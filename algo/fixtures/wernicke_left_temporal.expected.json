@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Corteza temporal perisilviana izquierda"
+    "label": "Corteza izquierda: giro temporal superior posterior"
   },
   "derived_signs": [
     {
@@ -45,8 +45,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "ctx.l.lobe_temporal",
-        "label": "Corteza temporal perisilviana izquierda (área de Wernicke; hemisferio dominante)",
-        "short_label": "Corteza temporal perisilviana izquierda"
+        "label": "Corteza izquierda: giro temporal superior posterior (área de Wernicke)",
+        "short_label": "Corteza izquierda: giro temporal superior posterior"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -78,6 +78,15 @@
         "/mental_status/language/aphasia_type",
         "/mental_status/language/repetition",
         "/cranial_nerves/II/visual_fields"
+      ],
+      "parts": [
+        {
+          "atlas_id": "ctx.l.grp_wernicke",
+          "label": "giro temporal superior posterior (área de Wernicke)",
+          "findings": [
+            "/mental_status/language/aphasia_type"
+          ]
+        }
       ],
       "unexplained": [],
       "contradicting": [],
@@ -295,7 +304,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza temporal perisilviana izquierda (área de Wernicke; hemisferio dominante)"
+        "label": "Corteza izquierda: giro temporal superior posterior (área de Wernicke)"
       },
       {
         "atlas_id": "terr.mca.l.territory",
@@ -308,7 +317,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza temporal perisilviana izquierda (área de Wernicke; hemisferio dominante)"
+        "label": "Corteza izquierda: giro temporal superior posterior (área de Wernicke)"
       },
       {
         "atlas_id": "ctx.l.pericalcarine.inferior_bank",
@@ -343,7 +352,7 @@
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Corteza temporal perisilviana izquierda (área de Wernicke; hemisferio dominante)",
+      "label": "Corteza izquierda: giro temporal superior posterior (área de Wernicke)",
       "probability": 0.98
     },
     "most_likely": null,
@@ -375,7 +384,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Corteza temporal perisilviana izquierda (área de Wernicke; hemisferio dominante)",
+        "label": "Corteza izquierda: giro temporal superior posterior (área de Wernicke)",
         "probability": 0.98
       }
     ]

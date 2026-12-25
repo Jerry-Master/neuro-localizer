@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Corteza frontal medial izquierda"
+    "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna) y giro frontal superior, cara medial"
   },
   "derived_signs": [
     {
@@ -45,8 +45,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "ctx.l.paracentral",
-        "label": "Corteza frontal medial izquierda (lóbulo paracentral)",
-        "short_label": "Corteza frontal medial izquierda"
+        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna) y giro frontal superior, cara medial (área motora suplementaria)",
+        "short_label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna) y giro frontal superior, cara medial"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -97,6 +97,36 @@
         "/reflexes/frontal_release/grasp/R",
         "/gait/pattern",
         "/sphincters/bladder"
+      ],
+      "parts": [
+        {
+          "atlas_id": "ctx.l.paracentral.m1_leg",
+          "label": "lóbulo paracentral (pierna)",
+          "findings": [
+            "/motor/groups/hip_flexion/R",
+            "/motor/groups/knee_extension/R",
+            "/motor/groups/knee_flexion/R",
+            "/motor/groups/ankle_dorsiflexion/R",
+            "/motor/groups/ankle_plantarflexion/R"
+          ]
+        },
+        {
+          "atlas_id": "ctx.l.superiorfrontal",
+          "label": "giro frontal superior, cara medial (área motora suplementaria)",
+          "findings": [
+            "/reflexes/frontal_release/grasp/R"
+          ]
+        },
+        {
+          "atlas_id": "wm.l.corona_radiata",
+          "findings": [
+            "/motor/groups/shoulder_abduction/R",
+            "/motor/groups/wrist_extension/R",
+            "/motor/groups/finger_flexion/R",
+            "/motor/groups/finger_abduction/R"
+          ],
+          "label": "sustancia blanca subyacente (fibras de cara y brazo)"
+        }
       ],
       "unexplained": [],
       "contradicting": [],
@@ -349,12 +379,12 @@
     "case_id": "ex-aca-left-crural",
     "regions": [
       {
-        "atlas_id": "ctx.l.paracentral",
+        "atlas_id": "ctx.l.paracentral.m1_leg",
         "role": "lesion",
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontal medial izquierda (lóbulo paracentral)"
+        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna) y giro frontal superior, cara medial (área motora suplementaria)"
       },
       {
         "atlas_id": "ctx.l.superiorfrontal",
@@ -362,7 +392,15 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontal medial izquierda (lóbulo paracentral)"
+        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna) y giro frontal superior, cara medial (área motora suplementaria)"
+      },
+      {
+        "atlas_id": "ctx.l.paracentral",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna) y giro frontal superior, cara medial (área motora suplementaria)"
       },
       {
         "atlas_id": "terr.aca.l.main",
@@ -427,7 +465,7 @@
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Corteza frontal medial izquierda (lóbulo paracentral)",
+      "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna) y giro frontal superior, cara medial (área motora suplementaria)",
       "probability": 0.98
     },
     "most_likely": null,
@@ -459,7 +497,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Corteza frontal medial izquierda (lóbulo paracentral)",
+        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna) y giro frontal superior, cara medial (área motora suplementaria)",
         "probability": 0.98
       }
     ]

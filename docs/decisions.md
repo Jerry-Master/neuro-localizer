@@ -133,6 +133,13 @@ Orden: por comienzo del intervalo y, si coincide, la menos precisa primero (`202
 - (3) Hemiparesia con pérdida de posición en el lado contrario: ninguna lesión única del motor la explica; el hallazgo se muestra como no explicado.
 - (4) No reproducido en esta ronda (el pie caído sí se reprodujo después, ver D-0.23.0): el Lasègue con Lhermitte mantiene L5 en 0,95 con el Lhermitte sin explicar.
 
+## D-0.25.0 — Ruleset 0.25.0: corteza por giros (2026-12-25, ⚑ pendiente de Jose y de validación clínica)
+- (1) El nombre dice a qué giro apunta cada hallazgo, no la extensión de la lesión. Por eso solo aparecen giros con un hallazgo registrado.
+- (2) No separan giros y no nombran ninguno: reflejos, tono, Babinski, defecto campimétrico, afasia anómica y afasia sin clasificar.
+- (3) Una pierna débil en una lesión de la convexidad se atribuye a las fibras de la sustancia blanca, no al lóbulo paracentral, que está en la cara medial. En una lesión medial pasa lo mismo con cara y brazo.
+- (4) La afasia transcortical motora se asigna a la cara medial del giro frontal superior. También puede deberse a una lesión por delante o por encima del área de Broca, que queda como candidata.
+- (5) La afasia de Broca persistente suele abarcar más que el área de Broca. Se nombra el giro frontal inferior por ser donde apunta el signo.
+
 ## D-0.24.0 — Ruleset 0.24.0: quinta ronda de pruebas (2026-12-25, ⚑ pendiente de Jose y de validación clínica)
 - (1) Criterio propio: tope 0,6 con un hallazgo incompatible, tope 0,5 con un reflejo 4+ en una lesión periférica, y 3+ solo «sin explicar».
 - (2) El reflejo de prensión se atribuye al hemisferio contrario a la mano. El palmomentoniano no se lateraliza: sigue explicado en los dos lados.

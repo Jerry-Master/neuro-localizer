@@ -1,0 +1,20 @@
+{
+  "id": "TAB-GYR-acc",
+  "claim": "Abulia → cíngulo anterior y corteza frontal medial.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 20, Tabla 20-6, «Frontal Lobe»",
+      "stance": "supports",
+      "says": "La acinesia y el mutismo acinético se asignan a la cara medial, con el giro cingulado."
+    },
+    {
+      "src": "donkelaar2020",
+      "section": "cap. 2, caso 2.7, infarto de la cerebral anterior",
+      "stance": "supports",
+      "says": "El infarto de la cara medial izquierda da mutismo acinético pasajero (abulia)."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Las lesiones de la convexidad dorsolateral también dan un cuadro apático (Blumenfeld 3e, p. 917)."
+}

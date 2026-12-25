@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Corteza frontal perisilviana izquierda"
+    "label": "Corteza izquierda: giro frontal inferior"
   },
   "derived_signs": [
     {
@@ -45,8 +45,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "ctx.l.lobe_frontal",
-        "label": "Corteza frontal perisilviana izquierda (área de Broca; hemisferio dominante)",
-        "short_label": "Corteza frontal perisilviana izquierda"
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca)",
+        "short_label": "Corteza izquierda: giro frontal inferior"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -78,6 +78,15 @@
         "/mental_status/language/aphasia_type",
         "/mental_status/language/repetition",
         "/speech/apraxia_of_speech"
+      ],
+      "parts": [
+        {
+          "atlas_id": "ctx.l.parsopercularis",
+          "label": "giro frontal inferior (porciones opercular y triangular, área de Broca)",
+          "findings": [
+            "/mental_status/language/aphasia_type"
+          ]
+        }
       ],
       "unexplained": [],
       "contradicting": [],
@@ -204,12 +213,20 @@
     "case_id": "ex-broca-isolated",
     "regions": [
       {
-        "atlas_id": "ctx.l.grp_broca",
+        "atlas_id": "ctx.l.parsopercularis",
         "role": "lesion",
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontal perisilviana izquierda (área de Broca; hemisferio dominante)"
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca)"
+      },
+      {
+        "atlas_id": "ctx.l.parstriangularis",
+        "role": "lesion",
+        "lesion_type": "unspecified",
+        "confidence": 0.95,
+        "hypothesis": "h1",
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca)"
       },
       {
         "atlas_id": "terr.mca.l.territory",
@@ -233,7 +250,7 @@
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Corteza frontal perisilviana izquierda (área de Broca; hemisferio dominante)",
+      "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca)",
       "probability": 0.98
     },
     "most_likely": null,
@@ -265,7 +282,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Corteza frontal perisilviana izquierda (área de Broca; hemisferio dominante)",
+        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca)",
         "probability": 0.98
       }
     ]

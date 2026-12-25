@@ -375,6 +375,30 @@
               "coarse"
             ],
             "description": "0.2.2: coarse = fallback rule (rules-coarse.ts), low capped confidence."
+          },
+          "parts": {
+            "type": "array",
+            "description": "Cortical hypotheses: which gyrus each finding points to (0.25.0).",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "atlas_id",
+                "label",
+                "findings"
+              ],
+              "properties": {
+                "atlas_id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "findings": {
+                  "$ref": "#/$defs/pointers"
+                }
+              }
+            }
           }
         },
         "allOf": [

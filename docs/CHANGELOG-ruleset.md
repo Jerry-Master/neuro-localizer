@@ -2,6 +2,13 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.25.0 — 2026-12-25
+La corteza se nombra por giros. Motor 0.15.0. No cambia qué hipótesis salen, ni su orden, ni su confianza.
+- **Hallazgo y giro** (`algo/src/gyri.ts`, fuentes en `evidence/tables/TAB-GYR-*.json`): afasia, cara, brazo, pierna, mirada, prensión, abulia, funciones ejecutivas, sensibilidad cortical y negligencia apuntan cada una a su giro.
+- **Nombre de la estructura** (CTX-001, 002, 003, 005, 006 y 010): se compone con los giros que tienen un hallazgo. «Corteza frontal perisilviana izquierda» pasa a ser, por ejemplo, «Corteza izquierda: giro frontal inferior (…) y giro precentral (cara, mano y brazo)». Si ningún hallazgo separa giros, sigue el nombre general.
+- **Salida**: cada hipótesis cortical lleva `parts`, con el giro y los hallazgos que apuntan a él.
+- **3D**: los giros con hallazgo son la lesión; el resto de la corteza de la regla queda como candidata.
+
 ## 0.24.0 — 2026-12-25
 Quinta ronda de pruebas: una lesión ya no da por explicado lo que está en el otro lado. Motor 0.14.0. Cada fallo se reprodujo antes de cambiarlo.
 - **Lado de lo explicado** (campo nuevo `never`): cerebelo (CB-001), AICA (BS-021), Wallenberg (BS-031), mesencéfalo (BS-011), III par (CN-003), VIII par (CN-008), pares bajos (CN-012), seno cavernoso (CN-013), corteza no dominante y parietal (CTX-002, CTX-006), frontal medial (CTX-005, CTX-014) y hemimédula (SC-002) dejan sin explicar los hallazgos del lado contrario.
