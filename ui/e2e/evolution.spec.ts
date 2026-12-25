@@ -186,3 +186,17 @@ test('evolución: la escala activa no cambia el eje, «Inicio» no tapa los año
     await sheetClose(page).tap()
   }
 })
+
+test('evolución en una ventana baja: la primera fila de la tabla se lee por encima de la barra inferior', async ({ page }) => {
+  await loadSeries(page, 'cord_shock_to_spastic')
+  await page.setViewportSize({ width: 500, height: 652 })
+  await expect(page.locator('.nl-tl-axis')).toHaveClass(/is-flat/)
+  await page.evaluate(() => window.scrollTo(0, 0))
+  const name = await page.locator('.nl-evo-row > *').first().evaluate((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getClientRects()[0].bottom })
+  const bar = (await page.locator('.nl-evo-bar').boundingBox())!.y
+  expect(name).toBeLessThanOrEqual(bar - 8)
+const months = page.getByRole('radio', { name: 'Meses' })      // the scale buttons are not covered by the timeline
+  await months.tap()
+  await expect(months).toHaveAttribute('aria-checked', 'true')
+  await shot(page, 'evo-07-ventana-baja')
+})

@@ -3,7 +3,7 @@
 import { Check, ChevronDown, GitBranch, Minus, X } from 'lucide-react'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useApp, useT, type FocusSide } from '../app/ctx'
-import { discriminators, headlineAlternatives, hypothesisTitle, reasoningSplit, renderStep, scaleOf, structureName, suggestions, territoryName } from '../result/present'
+import { discriminators, doubtItems, headlineAlternatives, hypothesisTitle, reasoningSplit, renderStep, scaleOf, structureName, suggestions, territoryName } from '../result/present'
 import { pointerLabel } from '../model/format'
 import { runEngine } from '../engine/run'
 import { DecisionGraph } from './DecisionGraph'
@@ -102,9 +102,9 @@ export function Doubts({ out, others, exam, onExamine, title }: { out: any; othe
     <section className="nl-doubts" aria-label={l === 'es' ? 'En duda' : 'In doubt'}>
       <h3 className="nl-lbl">{title ?? (l === 'es' ? 'En duda' : 'In doubt')}</h3>
       <div className="nl-doubt-btns" role="group">
-        {others.slice(0, 4).map((x) => (
+        {doubtItems(out, others, l).slice(0, 4).map(({ h: x, title: name }) => (
           <button key={x.id} type="button" className={`nl-doubt${open === x.id ? ' is-on' : ''}`} aria-expanded={open === x.id} onClick={() => setOpen(open === x.id ? '' : x.id)}>
-            <span>{hypothesisTitle(x, l)}</span><b>{pctText(x)}</b>
+            <span>{name}</span><b>{pctText(x)}</b>
           </button>
         ))}
         {unknown >= 5 && (

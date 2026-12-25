@@ -121,7 +121,7 @@ export const UX = {
   'graph.title': e('Cómo se ha llegado', 'How the result was reached'),
   'graph.help': e('Hallazgos alterados → signos que el motor deriva de ellos → localizaciones que los explican → resultado. Toca un elemento para ver sus conexiones.', 'Abnormal findings → signs the engine derives → localizations that explain them → result. Tap an item to see its links.'),
   'graph.col.findings': e('Hallazgos', 'Findings'), 'graph.col.signs': e('Signos derivados', 'Derived signs'),
-  'graph.col.gyri': e('Giros', 'Gyri'), 'graph.col.hyps': e('Localizaciones', 'Localizations'), 'graph.col.result': e('Resultado', 'Result'),
+  'graph.col.gyri': e('Giros', 'Gyri'), 'graph.col.gyriWm': e('Giros y sustancia blanca', 'Gyri and white matter'), 'graph.col.hyps': e('Localizaciones', 'Localizations'), 'graph.col.result': e('Resultado', 'Result'),
   'graph.res.main': e('Localización principal', 'Main localization'), 'graph.res.low': e('Localización aproximada', 'Approximate localization'),
   'dict.examples': e('Probar con una frase de ejemplo', 'Try a sample phrase'),
   'headline.approx': e('Localización aproximada: ', 'Approximate localization: '),

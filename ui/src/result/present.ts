@@ -145,7 +145,21 @@ const LEVEL_TITLE: Record<string, { es: string; en: string; g: 'm' | 'f' }> = {
   muscle: { es: 'Afectación muscular', en: 'Muscle involvement', g: 'f' },
   nmj: { es: 'Afectación de la unión neuromuscular', en: 'Neuromuscular junction involvement', g: 'f' },
 }
-/** Certainty ladder steps to show. Hides a step that rounds to the same percentage as the next (unless it is the confident
+/** Titles of the alternatives in «En duda». Two with the same title («Afectación subcortical izquierda» twice), or one titled like the main
+ *  result, say their structure instead. A generic one is left out when a specific one of the same level and side is there. */
+export function doubtItems(out: any, others: any[], l: Locale): { h: any; title: string }[] {
+  const all: any[] = out?.hypotheses ?? others
+  const repeats = (x: any) => x.specificity === 'coarse' && all.some((y) => y !== x && y.specificity !== 'coarse' && y.level === x.level && (y.side === x.side || x.side === 'bilateral' || x.side === 'midline'))
+  const kept = others.filter((x) => !repeats(x))
+  const titles = new Map<string, number>()
+  for (const x of new Set([...all, ...others])) if (!repeats(x)) { const t = hypothesisTitle(x, l); titles.set(t, (titles.get(t) ?? 0) + 1) }
+  return kept.map((h) => {
+    const t = hypothesisTitle(h, l), short = h.structure?.short_label ? sanitize(h.structure.short_label, l) : ''
+    return { h, title: (titles.get(t) ?? 0) > 1 && short ? short : t }
+  })
+}
+
+/** Certainty ladder steps to show. Hides a step that is within 2 points of the next, more specific one (unless it is the confident
  *  one), and the system-side step («SNC, lado izquierdo 0 %») when the lesion is bilateral or midline (UI-B-06). */
 export function ladderSteps(out: any): any[] {
   const s = out?.summary
@@ -155,7 +169,7 @@ export function ladderSteps(out: any): any[] {
   const notLateral = (top && top.side !== 'L' && top.side !== 'R') || /\.(bilateral|midline)$/.test(sideStep?.code ?? '')
   return steps
     .filter((st) => !(notLateral && st.scope === 'system_side'))
-    .filter((st, i, xs) => !(xs[i + 1] && Math.round(xs[i + 1].probability * 100) === Math.round(st.probability * 100) && !(s.confident && st.label === s.confident.label)))
+    .filter((st, i, xs) => !(xs[i + 1] && Math.abs(Math.round(xs[i + 1].probability * 100) - Math.round(st.probability * 100)) <= 2 && !(s.confident && st.label === s.confident.label)))
 }
 
 /** Lesion patterns that tell apart hypotheses of the same level and side (UI-B-05: anterior and transverse cord were both
@@ -299,6 +313,9 @@ export function headlineAlternatives(out: any): string[] {
   const a = out?.headline?.alternatives
   return Array.isArray(a) ? a.filter((x: unknown): x is string => typeof x === 'string' && !!x.trim()) : []
 }
+
+/** Hypotheses tied in the headline. A cortical one is there by its region, without the gyri (engine 0.25.0). */
+export const isTied = (h: any, alts: string[]): boolean => alts.includes(h?.structure?.label) || alts.includes(h?.structure?.short_label) || (!!h?.parts && alts.includes(String(h?.structure?.short_label).split(': ')[0]))
 
 export function headlineTitle(out: any, view: Headline, ux: (k: 'headline.approx' | 'headline.multi', p?: Record<string, number>) => string): string | undefined {
   const alts = headlineAlternatives(out)
