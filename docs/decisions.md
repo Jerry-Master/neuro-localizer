@@ -112,3 +112,17 @@ Orden: por comienzo del intervalo y, si coincide, la menos precisa primero (`202
 - (1) La memoria visual pasa a los dos lóbulos temporales mediales: Blumenfeld 3e (p. 913) dice que el lado derecho no está demostrado; Brazis lo sigue atribuyendo al derecho. Se elige no afirmar un lado.
 - (2) Los pesos del Lasègue (0,3) y del cruzado (0,6) son criterio propio: el metaanálisis da baja precisión, no un peso.
 - (3) Lo que sigue «parcial» se queda así a propósito: las fuentes discrepan, solo hay artículos o la regla describe un hallazgo inespecífico. Buscar más no lo resuelve; lo decide un neurólogo (ALG-C-07).
+
+## D-0.21.0 — Ruleset 0.21.0: revisión externa, qué se aplica y qué no (2026-12-24, ⚑ pendiente de Jose y de validación clínica)
+**Aplicado:** ver el changelog 0.21.0. Los topes nuevos (epicono sin primera motoneurona 0,4; miopatía con reflejos vivos 0,4) son criterio propio.
+**No aplicado, y por qué**
+- (1) `LOC-CN-004`, Haines p. 309: la frase sobre el IV par sí está en esa página del PDF en español.
+- (2) `LVL-SC-001` no incluye V ni XI: el núcleo espinal del trigémino y el del accesorio llegan a la médula cervical alta. Sí se añaden VIII, IX y X.
+- (3) `sensShape("cheiro_oral")` puede activarse con la cara y la mano si el brazo se ha explorado y es normal: es el mismo patrón registrado por ramas del V.
+- (4) `sensShape("face_arm")` admite el tronco: la representación del tronco es contigua a la del brazo.
+- (5) `nullKeyClear` baja el término nulo para todo el examen, no solo para la regla clara: el cociente entre candidatas no cambia. El valor es criterio propio y no puede tener ficha de evidencia.
+- (6) La evolución compara el signo de primera motoneurona por lado, no por miembro ni por plazo: en un ictus el Babinski y el reflejo del brazo del mismo lado van juntos.
+- (7) `LOC-AUT-001` no resalta T2: el registro del atlas admite ese nivel, pero el visor no tiene su malla (3D-F-09).
+- (8) Citas del síndrome del pronador (cuatro archivos): la revisión proponía «Pronator teres syndrome» como título; el libro solo dice «pronator syndrome» y no es un título de sección. Se cita como «síndrome del pronador».
+
+**Decisión de Jose (2026-12-24):** el motor sigue sin inferir etiología, tampoco a partir de la evolución de los signos. Localizar es suficiente.

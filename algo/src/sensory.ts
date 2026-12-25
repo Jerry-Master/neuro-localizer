@@ -40,6 +40,9 @@ export const zonesOf = (exam: any, s: Side): Record<Zone, ZoneState> => {
   for (const [mod, xs] of Object.entries<any>(S.areas ?? {})) for (const a of Object.keys(xs)) put(AREA_ZONE[a as Area] ?? null, mod, xs[a]?.[s], `/sensory/areas/${mod}/${a}/${s}`);
   for (const [mod, xs] of Object.entries<any>(S.regions ?? {})) for (const r of Object.keys(xs)) put(zoneOfRegion(r), mod, xs[r]?.[s], `/sensory/regions/${mod}/${r}/${s}`);
   for (const [mod, xs] of Object.entries<any>(exam?.cranial_nerves?.V?.sensation ?? {})) for (const d of Object.keys(xs)) put("face", mod, xs[d]?.[s], `/cranial_nerves/V/sensation/${mod}/${d}/${s}`);
+  // «crossed»: `side` is the body side; the face is affected on the other one.
+  const cr = S.patterns?.crossed;
+  if (cr && cr.side !== s && (cr.side === "L" || cr.side === "R")) { out.face.abn.push("/sensory/patterns/crossed"); for (const m of cr.modalities ?? ALL_MODS) out.face.mods.add(m); }
   for (const k of ["hemibody", "crossed"]) {
     const p = S.patterns?.[k];
     if (!p || p.side !== s) continue;

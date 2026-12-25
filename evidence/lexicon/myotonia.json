@@ -4,10 +4,17 @@
   "sources": [
     {
       "src": "statpearls-NBK560582",
-      "stance": "supports",
+      "stance": "partial",
       "says": "La miotonía se puede provocar percutiendo la eminencia tenar, la mandíbula o el antebrazo."
+    },
+    {
+      "src": "waxman2011",
+      "page": "30",
+      "section": "Cap. 3, Miotonía",
+      "stance": "supports",
+      "says": "En la miotonía el músculo da una respuesta prolongada a un solo estímulo."
     }
   ],
   "verdict": "partial",
-  "notes": "Cita parafraseada por el buscador; verificar texto literal."
+  "notes": "Que la miotonía es muscular está respaldado; la percusión como forma de provocarla solo la cita el capítulo de StatPearls."
 }

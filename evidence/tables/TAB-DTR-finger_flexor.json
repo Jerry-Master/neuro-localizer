@@ -1,6 +1,6 @@
 {
   "id": "TAB-DTR-finger_flexor",
-  "claim": "Reflejo finger_flexor: {\"roots\":[\"C7\",\"C8\"]}",
+  "claim": "Reflejo finger_flexor: {\"roots\":[\"C7\",\"C8\",\"T1\"]}",
   "sources": [
     {
       "src": "haines2015",

@@ -1,6 +1,6 @@
 {
   "id": "LOC-CN-013",
-  "claim": "Dos o más de III, IV y VI del mismo lado, o uno de ellos con V1–V2, o VI con Horner → seno cavernoso o fisura orbitaria superior.",
+  "claim": "Dos o más de III, IV y VI del mismo lado, o uno de ellos con V1, o VI con Horner → seno cavernoso o fisura orbitaria superior. Con V2, seno cavernoso; con el II, vértice de la órbita.",
   "sources": [
     {
       "src": "blumenfeld2021",
@@ -26,6 +26,13 @@
       "section": "Resumen",
       "stance": "supports",
       "says": "Caso de fístula carótido-cavernosa cuya primera manifestación fue un VI con Horner del mismo lado."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "502",
+      "section": "Tabla 12.2",
+      "stance": "supports",
+      "says": "III, IV, V1 y VI salen por la fisura orbitaria superior; V2, por el agujero redondo; el II, por el conducto óptico."
     }
   ],
   "verdict": "supported"

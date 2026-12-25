@@ -2,6 +2,22 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.21.0 — 2026-12-24
+Correcciones de una revisión externa, cada una reproducida antes de cambiarla. Motor 0.12.1.
+- **Epicono** (SC-013): con aquíleos vivos ya no se propone, porque sus segmentos están dentro de la lesión. Sin signos de primera motoneurona y con aquíleos disminuidos aparece con tope 0,4 junto a raíces y neuropatía motora. La extensión del primer dedo no contaba por un nombre de músculo equivocado.
+- **Seno cavernoso** (CN-013): con la mejilla hipoestésica (V2) es seno cavernoso, no fisura orbitaria; con pérdida visual, vértice de la órbita.
+- **Vejiga y protuberancia** (BS-038): un VI aislado ya no basta.
+- **Bulbo medial** (BS-037): la pérdida de posición o vibración tiene que estar en el lado débil.
+- **Miopatía** (MUS-001): los reflejos vivos son incompatibles; antes salía con 0,95.
+- **Agujero yugular** (CN-012): si se suma el XII, síndrome de Collet-Sicard.
+- **Cuadrantanopsia** (CTX-004): el 3D se centra en la corteza occipital, como el texto.
+- **Alexia sin agrafia** (CTX-016): una hemianopsia del lado del hemisferio dominante va en contra.
+- **Sensibilidad por zonas**: el patrón cruzado cuenta la cara del otro lado, y las formas «cara y brazo» y «alrededor de la boca» excluyen la zona sacra.
+- **Varias exploraciones**: un signo de primera motoneurona solo afecta a la lectura de los reflejos de su mismo lado.
+- **«Por qué no otro nivel»**: VIII, IX y X también descartan la médula; se matizan botulismo, Lambert-Eaton y la lesión pequeña de la protuberancia.
+- **Wallenberg** (BS-031): el texto en inglés decía «sin debilidad» también en la variante de Opalski.
+- **Evidencia**: citas, páginas, conceptos y autores corregidos, una fuente duplicada fusionada y las tablas de músculos iguales al código, ahora con test.
+
 ## 0.20.0 — 2026-12-24
 Segunda fuente para reglas que tenían una sola o un respaldo parcial. Tres cambian porque la fuente nueva no las apoyaba:
 - **Memoria visual** (COG-MEM-MTL-VISUAL): ya no afirma el hemisferio no dominante; señala los dos lóbulos temporales mediales.

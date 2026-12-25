@@ -24,5 +24,10 @@ Cada regla del motor (`evidence/rules/<ID>.json`), cada caso dorado (`evidence/c
   - `corrected`: la fuente contradecía la regla y la regla se corrigió en el mismo PR (explicado en `notes`).
   - `partial`: la fuente respalda el núcleo, pero algún detalle de la regla (peso, tope, signo de apoyo) no tiene cita.
   - `needs-source`: aún sin fuente de nivel 1.
-- Fuentes locales (PDF de Jose en `~/Desktop/Libros`, no se copian al repo): Blumenfeld 3e (2021) y ten Donkelaar, *Clinical Neuroanatomy* (2020). Las páginas son las impresas en el libro.
+- Fuentes locales (PDF de Jose en `~/Desktop/Libros`, no se copian al repo): Blumenfeld 3e (2021) y ten Donkelaar, *Clinical Neuroanatomy* (2020). El campo `page` es siempre la página impresa, no la hoja del PDF. Para encontrarla:
+  - Blumenfeld 3e: hoja del PDF = impresa + 24.
+  - Waxman: hoja = impresa + 17 (el visor suele mostrar ya la impresa).
+  - Haines: coinciden.
+  - ten Donkelaar: la diferencia varía a lo largo del libro (11-15 hojas); el visor suele mostrar ya la impresa.
+  - Brazis 8.ª y *Neuroscience* 7.ª: ediciones digitales repartidas en hojas propias, sin página impresa. Se cita capítulo y apartado o concepto, sin `page`; se busca por el título o por una palabra del texto.
 - Las citas son cortas (≤ 2 frases).

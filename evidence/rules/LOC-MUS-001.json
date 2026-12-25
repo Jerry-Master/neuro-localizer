@@ -1,6 +1,6 @@
 {
   "id": "LOC-MUS-001",
-  "claim": "Debilidad simétrica proximal con sensibilidad y reflejos normales → músculo (miopatía).",
+  "claim": "Debilidad simétrica proximal con sensibilidad normal y reflejos normales o disminuidos en proporción → músculo (miopatía). Los reflejos vivos van en contra.",
   "sources": [
     {
       "src": "statpearls-NBK562290",
@@ -34,6 +34,13 @@
       "section": "Resumen",
       "stance": "partial",
       "says": "Los criterios EULAR/ACR puntúan variables clínicas y de laboratorio para estimar la probabilidad de miopatía inflamatoria."
+    },
+    {
+      "src": "waxman2011",
+      "page": "190",
+      "section": "Cap. 13, cuadro 13-2",
+      "stance": "supports",
+      "says": "En las lesiones del músculo los reflejos de estiramiento son hipoactivos; los hiperactivos corresponden a la neurona motora superior."
     }
   ],
   "verdict": "corrected"
