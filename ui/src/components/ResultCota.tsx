@@ -121,8 +121,7 @@ export function Doubts({ out, others, exam, onExamine, title }: { out: any; othe
             {pro.length > 0 && <div><h4 className="nl-lbl">{l === 'es' ? 'A favor' : 'For'}</h4>{pro.map((x) => <p key={x}><Check size={16} aria-hidden="true" />{x}</p>)}</div>}
             {con.length > 0 && <div><h4 className="nl-lbl nl-lbl-or">{l === 'es' ? 'En contra' : 'Against'}</h4>{con.map((x) => <p key={x}><X size={16} aria-hidden="true" />{x}</p>)}</div>}
           </div>
-          <h4 className="nl-lbl">{l === 'es' ? 'Explorar para decidir' : 'Examine to decide'}</h4>
-          <NextExams exam={exam} out={out} onExamine={onExamine} bare />
+          <NextExams exam={exam} out={out} onExamine={onExamine} bare lead={l === 'es' ? 'Explorar para decidir' : 'Examine to decide'} />
         </div>
       )}
     </section>

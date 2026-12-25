@@ -86,7 +86,14 @@ test('resultado: nada tapa los botones de «En duda» ni lo que abren', async ({
     expect((await reachability(btns.nth(i))).topmost).toBe(true)
   }
   await btns.first().tap()
-  const last = page.locator('.nl-doubt-body > *').last()
+  const body = page.locator('.nl-doubt-body')
+  await expect(body).toBeVisible()
+  // The next exams are worked out in the background: the block is replaced by its list, or goes away with its heading.
+  await expect(body.locator('[role="status"]')).toHaveCount(0, { timeout: 20_000 })
+  const lead = body.locator('.nl-next-lead')
+  if (await lead.count()) await expect(lead.locator('.nl-next-item').first()).toBeVisible()
+  await expect(body.getByRole('heading', { name: 'Explorar para decidir' })).toHaveCount(await lead.count())
+  const last = body.locator(':scope > *').last()
   await last.scrollIntoViewIfNeeded()
   expect((await reachability(last)).coveredBy).toBeNull()
 })
