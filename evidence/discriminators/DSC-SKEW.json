@@ -1,0 +1,20 @@
+{
+  "id": "DSC-SKEW",
+  "claim": "Dato que distingue hipótesis: desviación oblicua (skew): signo central en el HINTS.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "530",
+      "section": "HINTS",
+      "stance": "supports",
+      "says": "La desviación skew es más frecuente en lesión central que periférica."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 8, \"Skew deviation\"",
+      "stance": "supports",
+      "says": "La desviación oblicua puede aparecer con lesiones periféricas o centrales del sistema otolítico (tronco, cerebelo)."
+    }
+  ],
+  "verdict": "supported"
+}

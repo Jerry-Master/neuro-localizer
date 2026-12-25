@@ -3,18 +3,52 @@
   "claim": "Debilidad proximal con hipo/arreflexia y síntomas autonómicos (boca seca), con facilitación tras contracción → unión neuromuscular presináptica (Lambert-Eaton).",
   "sources": [
     {
-      "ref": "StatPearls: Lambert-Eaton Myasthenic Syndrome",
-      "type": "review",
-      "quote": "proximal weakness, autonomic dysfunction, and impaired reflexes … post-exercise facilitation, where reflexes and strength get stronger after repeated contractions",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK507891/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK507891",
+      "stance": "supports",
+      "says": "El Lambert-Eaton da debilidad proximal, disautonomía y reflejos reducidos que mejoran tras contracciones repetidas."
     },
     {
-      "ref": "StatPearls: Electrodiagnostic Evaluation of Neuromuscular Junction Disorder",
-      "type": "review",
-      "quote": "post-exercise facilitation is observable after a brief 10-second maximum isometric contraction",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562302/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK562302",
+      "stance": "supports",
+      "says": "En el Lambert-Eaton la facilitación se ve tras una contracción máxima de unos 10 segundos."
+    },
+    {
+      "src": "titulaer2008-18644631",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En Lambert-Eaton la debilidad proximal de piernas y la boca seca son síntomas precoces; disfunción eréctil y progresión rápida sugieren origen paraneoplásico."
+    },
+    {
+      "src": "waxman2011",
+      "page": "30",
+      "section": "Cap. 3, «Síndrome de Lambert-Eaton»",
+      "stance": "supports",
+      "says": "El Lambert-Eaton es presináptico: anticuerpos contra canales de calcio reducen la liberación de acetilcolina y debilitan; suele ser paraneoplásico, sobre todo de pulmón y mama."
+    },
+    {
+      "src": "waxman2011",
+      "page": "283",
+      "section": "Cap. 23, «Estimulación repetitiva»",
+      "stance": "supports",
+      "says": "La estimulación repetida aumenta la amplitud de la respuesta en el Lambert-Eaton, al revés que en la miastenia."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 8, síndrome de Lambert-Eaton",
+      "stance": "partial",
+      "says": "El Lambert-Eaton puede causar ptosis pero rara vez oftalmoparesia."
+    },
+    {
+      "src": "titulaer2011-22094130",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El síndrome de Lambert-Eaton es presináptico (canales de calcio) y la mitad se asocia a tumor, sobre todo microcítico."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 5, Clinical Applications «Myasthenic syndromes»",
+      "stance": "partial",
+      "says": "El síndrome de Lambert-Eaton es un trastorno presináptico de la unión neuromuscular que reduce la liberación de cuantos de acetilcolina y aparece en algunos pacientes con cáncer, dando debilidad y fatigabilidad."
     }
   ],
   "verdict": "supported",

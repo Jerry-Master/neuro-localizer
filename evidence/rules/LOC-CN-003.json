@@ -3,11 +3,30 @@
   "claim": "Ptosis, ojo «abajo y afuera» con aducción, elevación y depresión limitadas ± midriasis arreactiva → nervio oculomotor (III) ipsilateral.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.2",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "574",
-      "quote": "oculomotor nerve function causes paralysis of all extraocular muscles except for the lateral rectus and superior oblique … the eye may come to lie in a \"down and out\" position … complete ptosis … The pupil is dilated and unresponsive to light",
-      "url": null
+      "section": "KCC 13.2",
+      "stance": "supports",
+      "says": "La parálisis completa del III deja el ojo hacia abajo y afuera, con ptosis completa y pupila dilatada que no responde a la luz; solo actúan el recto lateral y el oblicuo superior."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, localización del III par (tras la tabla 8-9), párr. 20",
+      "stance": "supports",
+      "says": "La parálisis aislada del III periférico suele ser isquémica (respeta pupila) o compresiva, a menudo aneurisma de comunicante posterior (midriasis arreactiva)."
+    },
+    {
+      "src": "haines2015",
+      "page": "309",
+      "section": "Cap. 8, eferencias III/IV/VI, correlaciones clínicas",
+      "stance": "supports",
+      "says": "La lesión del III, por ejemplo por aneurisma de la carótida cavernosa, da ptosis, ojo en abducción y depresión y diplopía; la pupila puede estar respetada o midriática."
+    },
+    {
+      "src": "trobe1986-3332417",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En la parálisis aislada del III, la pupila respetada en mayores con riesgo vascular sugiere infarto del nervio; en jóvenes la pupila no debe decidir, y la debilidad de un solo músculo suele ser muscular, de unión neuromuscular o central."
     }
   ],
   "verdict": "supported"

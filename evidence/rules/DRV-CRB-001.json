@@ -1,0 +1,45 @@
+{
+  "id": "DRV-CRB-001",
+  "claim": "Ataxia apendicular de un lado (≥2 pruebas) con fuerza ≥4 y propiocepción/vibración no alteradas (excluye ataxia sensitiva): cerebelo/pedúnculo ipsilateral.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "69",
+      "section": "§ coordinación",
+      "stance": "supports",
+      "says": "La ataxia apendicular se debe habitualmente a lesión del hemisferio cerebeloso o sus vías."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 16, \"Hemispheric syndrome\"",
+      "stance": "supports",
+      "says": "El síndrome hemisférico cerebeloso da incoordinación apendicular ipsilateral, sobre todo en tareas finas y habla."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 11, causas vasculares de vértigo (síndrome de Wallenberg)",
+      "stance": "supports",
+      "says": "El síndrome bulbar lateral une ataxia de miembros, pérdida termoalgésica facial y Horner ipsilaterales con pérdida termoalgésica contralateral del cuerpo."
+    },
+    {
+      "src": "haines2015",
+      "page": "342",
+      "section": "Fig. 8-36, lesiones cerebelosas laterales e intermedias",
+      "stance": "supports",
+      "says": "El daño de un hemisferio cerebeloso o sus núcleos produce ataxia del mismo lado porque las vías implicadas se cruzan dos veces."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 19, Concept 19.6, párr. inicial",
+      "stance": "supports",
+      "says": "Los errores de movimiento voluntario por daño cerebeloso aparecen en los miembros de ese lado, con una topografía que puede limitarlos a unos grupos musculares."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 19, Concept 19.6, síndrome cerebeloso motor y Figure 19.16",
+      "stance": "supports",
+      "says": "La lesión del espinocerebelo (lóbulo anterior y parte del posterior) da dismetría, disdiadococinesia y temblor de intención; lesiones de las aferencias o eferencias cerebelosas pueden causar signos parecidos."
+    }
+  ],
+  "verdict": "supported"
+}

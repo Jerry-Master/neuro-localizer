@@ -1,0 +1,20 @@
+{
+  "id": "DRV-PN-030",
+  "claim": "Interóseos/ADM débiles y/o hipoestesia cubital de un lado con mediano indemne: patrón cubital.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "364",
+      "section": "Neuropatía cubital",
+      "stance": "supports",
+      "says": "La neuropatía cubital en el codo debilita flexión de muñeca, abducción-aducción de dedos y 4.º-5.º, con déficit sensitivo cubital."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Lesions at the wrist and in the hand\"",
+      "stance": "supports",
+      "says": "La lesión cubital debilita la musculatura intrínseca cubital con pérdida sensitiva variable según el nivel."
+    }
+  ],
+  "verdict": "supported"
+}

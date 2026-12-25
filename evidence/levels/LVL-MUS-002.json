@@ -1,0 +1,20 @@
+{
+  "id": "LVL-MUS-002",
+  "claim": "Contra el nivel «muscle»: hay signos de primera motoneurona.",
+  "sources": [
+    {
+      "src": "waxman2011",
+      "page": "190",
+      "section": "Cap. 13, cuadro 13-2",
+      "stance": "supports",
+      "says": "Músculo y placa: debilidad con reflejos disminuidos. Segunda motoneurona: atrofia, fasciculaciones, hipotonía, arreflexia. Primera: espasticidad, hiperreflexia, Babinski. Cerebelo y ganglios basales no restan fuerza."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "Table 17.1",
+      "stance": "supports",
+      "says": "Motoneurona inferior: atrofia marcada, hiporreflexia, fasciculaciones/fibrilaciones y distribución segmentaria o de nervio. Motoneurona superior: poca atrofia, hiperreflexia tras el choque, Babinski y clonus, distribución extensa."
+    }
+  ],
+  "verdict": "supported"
+}

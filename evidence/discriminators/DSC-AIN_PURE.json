@@ -1,0 +1,20 @@
+{
+  "id": "DSC-AIN_PURE",
+  "claim": "Dato que distingue hipótesis: sensibilidad del mediano normal y flexor radial del carpo conservado (interóseo anterior puro).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "363",
+      "section": "Neuropatía mediana",
+      "stance": "supports",
+      "says": "El interóseo anterior es puramente motor."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The anterior interosseous nerve syndrome (Kiloh–Nevin)\"",
+      "stance": "supports",
+      "says": "El síndrome del interóseo anterior es un déficit motor aislado (flexor largo del pulgar, flexor profundo de II-III, pronador cuadrado) con sensibilidad normal y signo de la pinza anómalo."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "LOC-CRS-041",
+  "claim": "Hallazgo poco específico (negligencia) → nivel más concreto que permite la exploración: corteza parietal del lado de la lesión.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «Syndromes of Thalamic Infarction», párr. 2",
+      "stance": "supports",
+      "says": "El infarto talámico anterior derecho puede causar heminegligencia."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «DISTURBANCES OF “BODY SCHEMA” AND SPATIAL RELATIONSHIPS», párr. 1",
+      "stance": "supports",
+      "says": "El hemisferio derecho tiene mayor papel atencional, por lo que la heminegligencia es mucho más frecuente con lesiones derechas, a menudo parietales grandes con anosognosia."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "908",
+      "section": "KCC 19.9",
+      "stance": "partial",
+      "says": "La negligencia contralateral es más frecuente y duradera con lesiones derechas parietales o frontales, y también ocurre con cíngulo, tálamo, ganglios basales o formación reticular."
+    },
+    {
+      "src": "karnath2011-21156661",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El mapeo lesión-síntoma vincula la negligencia aguda y crónica con giros temporales superior y medio, ganglios basales y vías fronto-occipitales, no solo con parietal."
+    },
+    {
+      "src": "waxman2011",
+      "page": "260",
+      "section": "Cap. 21, negligencia unilateral",
+      "stance": "partial",
+      "says": "Aunque lo habitual es un origen parietal, la desatención unilateral también surge de lesiones frontales, de sustancia blanca o de núcleos profundos."
+    }
+  ],
+  "verdict": "supported"
+}

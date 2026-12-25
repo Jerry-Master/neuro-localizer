@@ -1,0 +1,27 @@
+{
+  "id": "LOC-CRS-003",
+  "claim": "Hallazgo poco específico (debilidad bilateral) → nivel más concreto que permite la exploración: afectación bilateral: médula, nervios periféricos, unión neuromuscular o músculo.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "246-247",
+      "section": "§ debilidad bilateral",
+      "stance": "supports",
+      "says": "La debilidad bilateral puede ser cortical, medular, de nervio periférico, unión neuromuscular o músculo."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, «Motor Signs and Symptoms and Their Localization», párr. 11",
+      "stance": "supports",
+      "says": "Ante tetraparesia, el nivel central más bajo posible es la médula cervical alta y también cabe afectación periférica difusa; los reflejos ayudan a situarlo."
+    },
+    {
+      "src": "haines2015",
+      "page": "36",
+      "section": "Fig. 2-4, cola de caballo",
+      "stance": "partial",
+      "says": "La compresión de la cola de caballo causa debilidad bilateral con hipo o arreflexia en piernas."
+    }
+  ],
+  "verdict": "supported"
+}

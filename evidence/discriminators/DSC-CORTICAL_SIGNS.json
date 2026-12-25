@@ -1,0 +1,35 @@
+{
+  "id": "DSC-CORTICAL_SIGNS",
+  "claim": "Dato que distingue hipótesis: signos corticales (desviación de la mirada, campo visual, negligencia).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "404",
+      "section": "§ lacunar vs cortical",
+      "stance": "supports",
+      "says": "Afasia, negligencia, defecto campimétrico homónimo y pérdida sensitiva cortical ayudan a separar corteza de subcorteza, aunque no de forma absoluta."
+    },
+    {
+      "src": "haines2015",
+      "page": "294",
+      "section": "Fibras corticonucleares, lesiones",
+      "stance": "supports",
+      "says": "La parálisis transitoria de la mirada con desviación hacia la lesión aparece en daño estrictamente cortical."
+    },
+    {
+      "src": "haines2015",
+      "page": "393",
+      "section": "Síndrome de la arteria coroidea anterior",
+      "stance": "contradicts",
+      "says": "El infarto coroideo anterior, que es capsular profundo, asocia hemiplejía y hemianopsia homónima opuestas, con posible hemianestesia.",
+      "resolution": "0.17.0: el defecto de campo deja de contar como signo cortical."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 20, campo ocular frontal",
+      "stance": "partial",
+      "says": "La lesión del campo ocular frontal desvía la mirada hacia el lado lesionado, lo que apunta a afectación cortical."
+    }
+  ],
+  "verdict": "corrected"
+}

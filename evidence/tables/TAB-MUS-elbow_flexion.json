@@ -1,0 +1,27 @@
+{
+  "id": "TAB-MUS-elbow_flexion",
+  "claim": "elbow_flexion: raíces C5, C6 (principal C5), nervio musculocutaneous.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "Bíceps y braquial: nervio musculocutáneo, C5-C6."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "El musculocutáneo inerva bíceps y braquial."
+    },
+    {
+      "src": "haines2015",
+      "page": "322",
+      "section": "Fig. 8-23, reflejo miotático, párr. 2 (niveles de reflejos)",
+      "stance": "partial",
+      "says": "Los segmentos del arco bicipital son C5-C6."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -3,18 +3,18 @@
   "claim": "Hemianopsia homónima derecha con respeto macular (ACP izquierda) → Corteza occipital izquierda (calcarina), ACP",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "399",
-      "quote": "Left PCA: Right homonymous hemianopia. Extension to the splenium of the corpus callosum can …",
-      "url": null
+      "section": "Tabla 10.1",
+      "stance": "supports",
+      "says": "El infarto de la ACP izquierda da hemianopsia homónima derecha y puede extenderse al esplenio del cuerpo calloso."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 11.2 y Figura 11.15",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "473-474",
-      "quote": "Retrochiasmal lesions … generally cause homonymous visual field defects … Lesions of the temporal lobe therefore cause a contralateral superior quadrantanopia, or \"pie in the sky\" … lesions involving the parietal lobe can interrupt the upper portions of the optic radiations",
-      "url": null
+      "section": "KCC 11.2 y Figura 11.15",
+      "stance": "supports",
+      "says": "Las lesiones retroquiasmáticas dan defectos homónimos: las temporales tienden a la cuadrantanopsia superior y las parietales a la inferior, siempre en el lado opuesto."
     }
   ],
   "verdict": "supported",

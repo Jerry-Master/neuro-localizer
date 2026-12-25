@@ -1,0 +1,27 @@
+{
+  "id": "DRV-MOT-004",
+  "claim": "Monoparesia crural de un lado con brazos y pierna contralateral normales (descriptivo; el tipo de motoneurona lo indican los demás signos).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 1, monoparesia",
+      "stance": "supports",
+      "says": "Una monoparesia puede ser de neurona superior (p. ej., ACA) o, muy a menudo, inferior por raíz, plexo o nervio."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "246",
+      "section": "Debilidad de piernas / monoparesia",
+      "stance": "partial",
+      "says": "La debilidad de piernas puede deberse a lesiones frontales mediales bilaterales, médula o raíces; no solo a nervio."
+    },
+    {
+      "src": "haines2015",
+      "page": "426",
+      "section": "Cap. 9, hernia subfalcial, párr. de arteria cerebral anterior",
+      "stance": "partial",
+      "says": "La compresión de la arteria cerebral anterior contra la hoz puede causar debilidad y pérdida sensitiva limitadas a una pierna, del mismo o del otro lado respecto a la masa, o bilaterales."
+    }
+  ],
+  "verdict": "supported"
+}

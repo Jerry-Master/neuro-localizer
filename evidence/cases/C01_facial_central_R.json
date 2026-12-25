@@ -3,18 +3,18 @@
   "claim": "Parálisis facial central derecha aislada (frente y cierre ocular normales) → Vía corticobulbar izquierda (supranuclear): corteza motora cara izq., corona radiata, cápsula interna o tronco por encima del núcleo del VII",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14G,H",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "244",
-      "quote": "LOCATIONS RULED IN: Common—peripheral facial nerve (CN VII). Uncommon—lesions in the face area of the primary motor cortex or in the genu of the internal capsule … Facial nerve or nucleus lesions (lower motor neuron): The forehead and orbicularis oculi are not spared",
-      "url": null
+      "section": "KCC 6.3, Figura 6.14G,H",
+      "stance": "supports",
+      "says": "En la debilidad facial aislada lo más frecuente es el nervio VII; la corteza de la cara o la rodilla de la cápsula son menos comunes. La lesión del nervio o del núcleo no respeta la frente ni el cierre del ojo."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), caso 10.x",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "430",
-      "quote": "the facial weakness is of the upper motor neuron type, since the forehead is spared",
-      "url": null
+      "section": "caso 10.x",
+      "stance": "supports",
+      "says": "Una debilidad facial que respeta la frente es de primera motoneurona."
     }
   ],
   "verdict": "supported",

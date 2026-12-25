@@ -1,0 +1,20 @@
+{
+  "id": "DRV-MOT-003",
+  "claim": "Hemiparesia de un lado de predominio crural: la pierna está más afectada que el brazo.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 1, \"General principles\", localización de la debilidad",
+      "stance": "supports",
+      "says": "Si la pierna está más afectada que brazo y cara, la lesión suele estar en la región paracentral contralateral."
+    },
+    {
+      "src": "haines2015",
+      "page": "236",
+      "section": "Síndromes vasculares del prosencéfalo, oclusión de ramas distales de ACA/ACM",
+      "stance": "supports",
+      "says": "El infarto de ramas distales cerebrales anteriores afecta fuerza y sensibilidad del miembro inferior del lado opuesto, por lesión del lobulillo paracentral."
+    }
+  ],
+  "verdict": "supported"
+}

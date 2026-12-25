@@ -3,18 +3,65 @@
   "claim": "Hemianopsia homónima contralateral → vía retroquiasmática; con respeto macular → corteza occipital; cuadrantanopsia superior → asa de Meyer (temporal); inferior → radiación parietal.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "399",
-      "quote": "Left PCA: Right homonymous hemianopia. Extension to the splenium of the corpus callosum can …",
-      "url": null
+      "section": "Tabla 10.1",
+      "stance": "supports",
+      "says": "El infarto de la ACP izquierda da hemianopsia homónima derecha y puede extenderse al esplenio del cuerpo calloso."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 11.2 y Figura 11.15",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "473-474",
-      "quote": "Retrochiasmal lesions … generally cause homonymous visual field defects … Lesions of the temporal lobe therefore cause a contralateral superior quadrantanopia, or \"pie in the sky\" … lesions involving the parietal lobe can interrupt the upper portions of the optic radiations",
-      "url": null
+      "section": "KCC 11.2 y Figura 11.15",
+      "stance": "supports",
+      "says": "Las lesiones retroquiasmáticas dan defectos homónimos: las temporales tienden a la cuadrantanopsia superior y las parietales a la inferior, siempre en el lado opuesto."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «PCA Syndrome», párr. 2",
+      "stance": "supports",
+      "says": "La oclusión de ramas de la cerebral posterior causa hemianopsia homónima por lesión estriada, de radiaciones o geniculado, con posible respeto macular; las cuadrantanopsias también pueden ser occipitales."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 7, defectos cuadrantánopsicos por lesión occipital, temporal o parietal (series de cuadrantanopsias)",
+      "stance": "contradicts",
+      "says": "En una serie de cuadrantanopsias superiores, la gran mayoría eran occipitales y solo una minoría temporales o parietales.",
+      "resolution": "0.17.0: la corteza occipital pasa a ser la primera opción también en las cuadrantanopsias."
+    },
+    {
+      "src": "haines2015",
+      "page": "41",
+      "section": "Cap. 2, Fig. 2-7, párr. final",
+      "stance": "supports",
+      "says": "Toda lesión de la vía visual situada por detrás del quiasma produce pérdida homónima del hemicampo opuesto, completa o por cuadrantes; el cuadrante inferior se representa por encima de la cisura calcarina y el superior por debajo."
+    },
+    {
+      "src": "haines2015",
+      "page": "366",
+      "section": "Cap. 8, vías ópticas/pupilares, Correlaciones clínicas (Fig. 8-45/8-47)",
+      "stance": "supports",
+      "says": "Cuadrantanopsia homónima superior apunta al asa de Meyer temporal o al giro lingual; la inferior a la radiación parietal o la cuña; la corteza calcarina (cerebral posterior) da hemianopsia contralateral, que puede respetar la mácula."
+    },
+    {
+      "src": "waxman2011",
+      "page": "209",
+      "section": "Cap. 15, Vías visuales, correlaciones clínicas",
+      "stance": "supports",
+      "says": "Toda lesión posterior al quiasma produce pérdida homónima del hemicampo opuesto; si daña el asa de Meyer en el lóbulo temporal, afecta sobre todo al cuadrante superior contralateral."
+    },
+    {
+      "src": "waxman2011",
+      "page": "142",
+      "section": "Cap. 10, Corteza visual primaria, correlaciones clínicas",
+      "stance": "supports",
+      "says": "La destrucción del área 17 ocasiona un defecto homónimo del campo opuesto que puede dejar respetada la visión macular."
+    },
+    {
+      "src": "brandt2000-10773642",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El infarto de la cerebral posterior suele asociar a la hemianopsia alteraciones sensitivas, motoras leves o neuropsicológicas, sobre todo si afecta tálamo lateral."
     }
   ],
   "verdict": "corrected",

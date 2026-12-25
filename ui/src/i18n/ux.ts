@@ -138,8 +138,11 @@ export const UX = {
   'graph.formula': e('Orden: más hallazgos explicados, menos sin explicar y menos en contra; la frecuencia solo desempata. El porcentaje es peso relativo entre las opciones, no una probabilidad diagnóstica.', 'Order: more findings explained, fewer unexplained and fewer against; frequency only breaks ties. The percentage is relative weight, not a diagnostic probability.'),
   'graph.legend.support': e('apoya', 'supports'), 'graph.legend.explains': e('explica el hallazgo', 'explains the finding'), 'graph.legend.against': e('en contra', 'against'),
   'graph.whynot': e('¿Por qué no otra localización?', 'Why not another localization?'),
-  'graph.whynot.help': e('Reglas de localización que casi se cumplen y la condición que ha fallado.', 'Localization rules that almost applied and the condition that failed.'),
-  'graph.whynot.none': e('Ninguna otra regla específica estaba cerca de cumplirse.', 'No other specific rule was close to applying.'),
+  'graph.whynot.help': e('Reglas concretas que casi se cumplen y la condición que ha fallado', 'Specific rules that almost applied and the condition that failed'),
+  'graph.whynot.excludes': e('lo descarta', 'ruled out by'), 'graph.whynot.unlikely': e('lo hace poco probable', 'made unlikely by'),
+  'level.cortex': e('Corteza', 'Cortex'), 'level.subcortical': e('Subcorteza', 'Subcortical'), 'level.brainstem': e('Tronco del encéfalo', 'Brainstem'), 'level.spinal_cord': e('Médula', 'Spinal cord'),
+  'level.root_plexus_nerve': e('Raíz, plexo o nervio', 'Root, plexus or nerve'), 'level.neuromuscular_junction': e('Unión neuromuscular', 'Neuromuscular junction'), 'level.muscle': e('Músculo', 'Muscle'),
+  'graph.whynot.noLevels': e('Ningún hallazgo anotado descarta por sí solo otro nivel.', 'No recorded finding rules out another level by itself.'),
   'graph.symptomSide': e('síntomas del lado', 'symptoms on the'),
   // ---- v3: certainty ladder, multifocal, next best exam
   'undetermined.title': e('No puedo localizar con seguridad', 'I cannot localize this with confidence'),

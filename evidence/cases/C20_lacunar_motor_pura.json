@@ -3,11 +3,11 @@
   "claim": "Hemiparesia motora pura derecha proporcionada (cara-brazo-pierna), sin signos corticales → Brazo posterior de la cápsula interna izquierda (o base de la protuberancia)",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.8 y p. 661",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "660-661",
-      "quote": "Infarction of the corticospinal and corticobulbar tracts causes a lacunar syndrome of contralateral face, arm, and leg weakness, together with dysarthria, also known as dysarthria hemiparesis or pure motor hemiparesis … also commonly seen with lacunar infarcts of the posterior limb of the internal capsule",
-      "url": null
+      "section": "Tabla 14.8 y p. 661",
+      "stance": "supports",
+      "says": "Un infarto lacunar pontino o del brazo posterior de la cápsula da debilidad opuesta de cara, brazo y pierna con disartria (hemiparesia motora pura)."
     }
   ],
   "verdict": "supported",

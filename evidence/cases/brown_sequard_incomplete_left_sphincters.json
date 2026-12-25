@@ -1,15 +1,15 @@
 {
   "id": "brown_sequard_incomplete_left_sphincters",
-  "claim": "Mujer de 71 años, 10 meses de evolución: paraparesia de predominio izquierdo con espasticidad izquierda, ataxia talón-rodilla izquierda, algesia disminuida a la derecha desde T10, tacto, vibración y posición disminuidos en la pierna izquierda, urgencia con incontinencia y estreñimiento → una sola lesión medular torácica hacia T8–T10, de predominio izquierdo.",
+  "claim": "Paraparesia de predominio izquierdo con espasticidad y plantar extensor izquierdos, algesia disminuida a la derecha desde T7, vibración y posición disminuidas en el pie izquierdo y retención urinaria → una sola lesión medular torácica por encima de T7, de predominio izquierdo.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 (hemimédula: Brown-Séquard)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "291",
-      "quote": "Interruption of the anterolateral systems, however, causes contralateral loss of pain and temperature sensation. This often begins slightly below the lesion because the anterolateral fibers ascend two to three segments as they cross in the ventral (anterior) commissure",
-      "url": null
+      "section": "KCC 7.4 (hemimédula: Brown-Séquard)",
+      "stance": "supports",
+      "says": "En la hemisección, la pérdida termoalgésica opuesta empieza algo por debajo de la lesión, porque las fibras suben dos o tres segmentos al cruzar."
     }
   ],
   "verdict": "partial",
-  "notes": "ALG-F-16 (pasado de pendientes). Antes del motor 0.7.0: «cola de caballo + hemimédula izquierda T8–T9» con un resumen contradictorio. En 0.14.0: LOC-SC-001 (médula transversa a nivel T10 o por encima) 0,95, porque la afectación bilateral y esfinteriana hacía que la lesión transversa explicara más que la hemimédula. Ahora (tras incorporar 0.12.1, revisión del PR #27): LOC-SC-002 «Hemimédula izquierda T8–T9» 0,79, una sola lesión, con la transversa SC-001 0,21 como segunda."
+  "notes": "Caso propio, sintético (rehecho en 0.17.0). LOC-SC-002 «Hemimédula izquierda T5–T6» 0,79, con la transversa SC-001 0,21 como segunda."
 }

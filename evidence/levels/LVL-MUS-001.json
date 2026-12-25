@@ -1,0 +1,19 @@
+{
+  "id": "LVL-MUS-001",
+  "claim": "Contra el nivel «muscle»: hay alteración de la sensibilidad.",
+  "sources": [
+    {
+      "src": "statpearls-NBK562290",
+      "stance": "supports",
+      "says": "Las miopatías dan déficit motor sin síntomas sensitivos y con conducción sensitiva normal."
+    },
+    {
+      "src": "waxman2011",
+      "page": "190",
+      "section": "Cap. 13, cuadro 13-2",
+      "stance": "supports",
+      "says": "Músculo y placa: debilidad con reflejos disminuidos. Segunda motoneurona: atrofia, fasciculaciones, hipotonía, arreflexia. Primera: espasticidad, hiperreflexia, Babinski. Cerebelo y ganglios basales no restan fuerza."
+    }
+  ],
+  "verdict": "supported"
+}

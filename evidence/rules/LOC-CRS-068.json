@@ -1,0 +1,27 @@
+{
+  "id": "LOC-CRS-068",
+  "claim": "Hallazgo poco específico (desviación lingual sin atrofia) → nivel más concreto que permite la exploración: nervio hipogloso (XII) … sin atrofia: menos probable.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 14, «Peripheral Lesions of Cranial Nerve XII», párr. 5",
+      "stance": "supports",
+      "says": "La lesión del XII en cuello o distal produce paresia de hemilengua de tipo motoneurona inferior ipsilateral."
+    },
+    {
+      "src": "stino2016-27214783",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La parálisis del XII periférico es sobre todo posquirúrgica, idiopática o neoplásica; antecedente de cáncer predice causa tumoral."
+    },
+    {
+      "src": "haines2015",
+      "page": "294",
+      "section": "Cap. 8, correlaciones clínicas corticonucleares",
+      "stance": "contradicts",
+      "says": "En lesiones capsulares la lengua protruida se va hacia el hemicuerpo débil, es decir, al lado contrario de la lesión.",
+      "resolution": "0.17.0: baja de prior y la vía corticolingual del lado opuesto (LOC-CRS-067) va primero."
+    }
+  ],
+  "verdict": "corrected"
+}

@@ -3,11 +3,11 @@
   "claim": "Claude derecho: III derecho + ataxia izquierda sin paresia → Tegmento mesencefálico dorsomedial derecho (fascículo del III + pedúnculo cerebeloso superior/núcleo rojo)",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.9",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "662",
-      "quote": "Midbrain tegmentum, Claude's syndrome … Oculomotor nerve fascicles: Ipsilateral third-nerve palsy; Red nucleus, superior cerebellar peduncle fibers: Contralateral ataxia",
-      "url": null
+      "section": "Tabla 14.9",
+      "stance": "supports",
+      "says": "En el tegmento mesencefálico (Claude) coinciden el III del mismo lado y ataxia opuesta por afectación del núcleo rojo y el pedúnculo cerebeloso superior."
     }
   ],
   "verdict": "supported",

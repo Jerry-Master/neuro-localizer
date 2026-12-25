@@ -3,11 +3,11 @@
   "claim": "Túnel carpiano sensitivo con meñique (cubital) explorado normal → Mediano derecho en el carpo",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
-      "page": "361",
-      "quote": "the abductor pollicis brevis, which abducts the thumb perpendicular to the plane of the palm … Symptoms often include sensory loss in the first, second, and third digits, as well as prominent paresthesias that are most bothersome at night",
-      "url": null
+      "src": "blumenfeld2021",
+      "page": "363",
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "En el túnel carpiano se debilita el abductor corto del pulgar y se altera la sensibilidad de los tres primeros dedos, con parestesias sobre todo nocturnas."
     }
   ],
   "verdict": "supported",

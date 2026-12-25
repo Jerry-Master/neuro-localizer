@@ -24,8 +24,8 @@ const TIE_EPS = 0.10;
 /** A single lesion that wins only because the multifocal gate vetoed a better-scoring pair is CONTESTED (PR #27 review I-03): never above this confidence. */
 const CONTESTED_CAP = 0.6;
 export const SCHEMA_VERSION = "0.5.0";
-export const ENGINE_VERSION = "0.9.0";
-export const RULESET_VERSION = "0.15.0";
+export const ENGINE_VERSION = "0.10.0";
+export const RULESET_VERSION = "0.17.0";
 /** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
  *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
 const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string } } }[]): number[] => {
@@ -100,7 +100,10 @@ const globMatch = (pat: string[], seg: string[]): boolean => {
 /** A whole-system glob (`/motor/**`, `/sensory/**`, `/**`): it says «this lesion can coexist with any such finding», not «it produces it». The multifocal gate
  *  (PR #27, ALG-B-09) only counts what a rule explains through a narrower glob as covered by the best single lesion. */
 const BROAD_GLOB = /^(\/(motor|reflexes|sensory|coordination|gait))?\/\*\*$/;
-const matches = (globs: string[], p: string) => globs.some((g) => globMatch(g.split("/").slice(1), p.split("/").slice(1)));
+const matches = (globs: string[], p: string) => globs.some((g) => globMatch(g.split("#")[0].split("/").slice(1), p.split("/").slice(1)));
+/** ALG-B-08: «/pointer#R» explains a compound finding (e.g. the hemibody pattern) only when its own `side` is that one. */
+const sideAgrees = (g: string, value: unknown) => { const s = g.split("#")[1]; return !s || (value as any)?.side === s; };
+const explainedBy = (globs: string[], f: Fact) => globs.some((g) => sideAgrees(g, f.value) && matches([g], f.pointer));
 
 /** Cord span from sensory levels (first-abnormal segments). STT level → lesion 1–2 segments
  * rostral; posterior-column level → lesion at or rostral; intersection when both (±1). */
@@ -268,7 +271,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
       }
       bd.discriminators = r2(bd.discriminators);
       const contraSet = new Set(contra);
-      const explains = norm.abnormal.filter((f: Fact) => !contraSet.has(f.pointer) && matches(globs, f.pointer)).map((f) => f.pointer);
+      const explains = norm.abnormal.filter((f: Fact) => !contraSet.has(f.pointer) && explainedBy(globs, f)).map((f) => f.pointer);
       const specGlobs = globs.filter((g) => !BROAD_GLOB.test(g));
       const explainsSpecific = explains.filter((p) => matches(specGlobs, p));
       const unexplained = norm.abnormal.filter((f) => !contraSet.has(f.pointer) && !explains.includes(f.pointer)).map((f) => f.pointer);
@@ -329,7 +332,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
   if (specific.length >= 2 && kept.length) {
     const cands: MfHyp[] = specific.map((h) => ({ idx: hyps.indexOf(h), key: key(h), prior: h.prior, explains: h.explains, hard: h.breakdown.hard,
       soft: h.breakdown.soft, incClauses: h.incClauses, discs: h.disc, site: `${h.rule.id}:${h.S ?? "-"}` }));
-    mf = findMultifocal(cands, abnormalPtrs, key(kept[0].h), wt, RANK_RULE.weights, kept[0].h.explainsSpecific);
+    mf = findMultifocal(cands, abnormalPtrs, key(kept[0].h), wt, RANK_RULE.weights, kept[0].h.explainsSpecific, kept[0].h.explains);
     if (!mf && !kept[0].coarse) {
       contested = findVetoed(cands, abnormalPtrs, key(kept[0].h), wt, RANK_RULE.weights, kept[0].h.explainsSpecific);
       if (contested) { kept[0].c = Math.min(kept[0].c, CONTESTED_CAP); unknown = Math.max(unknown, r2(1 - kept.reduce((a, k) => a + k.c, 0))); }

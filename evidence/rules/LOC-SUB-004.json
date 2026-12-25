@@ -3,11 +3,50 @@
   "claim": "Bradicinesia + rigidez (± temblor de reposo) asimétricas → vía nigroestriada contralateral.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 16.2",
-      "type": "textbook",
-      "page": "733",
-      "quote": "Parkinson's disease is a common idiopathic neurodegenerative condition caused primarily by loss of dopaminergic neurons in the substantia nigra pars compacta. It is characterized by asymmetrical resting tremor, bradykinesia, rigidity, and postural instability",
-      "url": null
+      "src": "blumenfeld2021",
+      "page": "765",
+      "section": "KCC 16.2",
+      "stance": "supports",
+      "says": "La enfermedad de Parkinson, por pérdida de neuronas de la sustancia negra, da temblor de reposo asimétrico, bradicinesia, rigidez e inestabilidad postural."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "758",
+      "section": "KCC 16.1, introducción (lado de los trastornos del movimiento unilaterales)",
+      "stance": "supports",
+      "says": "Un trastorno del movimiento unilateral por lesión focal de los ganglios basales aparece en el lado opuesto a la lesión."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 19, «Lesions of the Basal Ganglia», párr. 3",
+      "stance": "supports",
+      "says": "La lesión unilateral del globo pálido puede causar hemiparkinsonismo contralateral y la de sustancia negra, parkinsonismo."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 19, «Parkinsonism», párr. 3",
+      "stance": "supports",
+      "says": "La rigidez parkinsoniana opone resistencia uniforme a agonistas y antagonistas en todo el recorrido, de predominio axial y proximal."
+    },
+    {
+      "src": "haines2015",
+      "page": "354",
+      "section": "Fig. 8-40, correlaciones clínicas, Parkinson",
+      "stance": "supports",
+      "says": "La degeneración nigroestriada da temblor de reposo, rigidez en rueda dentada o plomiza y lentitud, con voz débil y letra pequeña."
+    },
+    {
+      "src": "haines2015",
+      "page": "475-476",
+      "section": "Cap. 11, explicación de la pregunta 18",
+      "stance": "supports",
+      "says": "Los signos parkinsonianos de un lado corresponden a la sustancia negra contraria; suelen empezar asimétricos y luego bilateralizarse."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 18, Concept 18.5, párr. 2",
+      "stance": "partial",
+      "says": "La enfermedad de Parkinson, con bradicinesia, rigidez, temblor de reposo y marcha a pasos cortos, se debe a la pérdida de neuronas dopaminérgicas nigroestriadas de la pars compacta."
     }
   ],
   "verdict": "supported",

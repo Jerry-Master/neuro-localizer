@@ -1,0 +1,27 @@
+{
+  "id": "LOC-CRS-072",
+  "claim": "Un reflejo de liberación frontal aislado no localiza: es frecuente en personas sanas, sobre todo mayores.",
+  "sources": [
+    {
+      "src": "van2006-16511641",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Los reflejos primitivos son muy frecuentes en adultos sanos, aumentan con la edad y no predicen deterioro cognitivo."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «Sucking, Snout, Rooting Reflexes», párr. 1",
+      "stance": "partial",
+      "says": "Los reflejos de succión reflejan enfermedad frontal premotora difusa; el de hocico, afectación corticobulbar."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "44",
+      "section": "§ corteza de asociación frontal",
+      "stance": "partial",
+      "says": "Los reflejos primitivos en adultos reaparecen con lesiones frontales."
+    }
+  ],
+  "verdict": "partial",
+  "notes": "Los libros los asocian a enfermedad frontal, pero en personas sanas son tan frecuentes que uno solo no sirve para localizar. Regla nueva en 0.17.0 (ALG-F-12)."
+}

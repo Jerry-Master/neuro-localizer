@@ -5,6 +5,8 @@
 // (test/families.test.ts against test/data/family-baseline.json). Rows unchanged = same clinical content, same validation.
 import { fn, sign, type Cond, type HL, type LocRule } from "../dsl.ts";
 
+import { areaGlobs, NERVE_AREAS } from "../sensory.ts";
+
 type Hyp = LocRule["hyp"];
 export interface NerveRow {
   id: string; plexus: "brachial" | "lumbosacral"; site: string; prior: number; when: Cond; text: [string, string];
@@ -21,7 +23,7 @@ export const nerveRule = (r: NerveRow): LocRule => {
     hyp: { level: "peripheral_nerve", lesionSide: "ipsi", prior: r.prior, lesion_pattern: "focal",
       structure: { atlas_id: A, es: r.label[0], en: r.label[1] },
       syndrome: r.syndrome ? { code: r.syndrome[0], es: r.syndrome[1], en: r.syndrome[2] } : null, territory: null,
-      explains: [...(r.motor ?? []).map((m) => `/motor/groups/${m}/{S}`), ...(r.sens ?? []).map((t) => `/sensory/regions/*/${t}/{S}`),
+      explains: [...(r.motor ?? []).map((m) => `/motor/groups/${m}/{S}`), ...(r.sens ?? []).map((t) => `/sensory/regions/*/${t}/{S}`), ...new Set((r.sens ?? []).flatMap((t) => areaGlobs(NERVE_AREAS[t]))),
         ...(r.pos ?? []).map((t) => `/sensory/positive/${t}/{S}`), ...(r.dtr ?? []).map((x) => `/reflexes/deep_tendon/${x}/{S}`), ...(r.extra ?? [])],
       contradicts: r.contradicts ?? [],
       ...(r.disc ? { discriminators: r.disc.map(([id, weight]) => ({ id, weight })) } : {}),
@@ -94,8 +96,8 @@ export const PN_TABLE: NerveRow[] = [
     disc: [["DSC-PROXIMAL_MEDIAN_WEAK", 1], ["DSC-PALMAR_CUTANEOUS_LOSS", 1], ["DSC-MEDIAN_FOREARM_SPARED", -1.5], ["DSC-PALMAR_CUTANEOUS_SPARED", -0.5], ["DSC-ULNAR_INTRINSIC_WEAK", -3]],
     view: "anterior" },
   { id: "LOC-PN-022", plexus: "brachial", site: "anterior_interosseous", prior: -0.5, when: sign("SIGN.AIN_PATTERN"), review: ARM,
-    text: ["Variante interósea anterior {S_lado}: rama motora pura del nervio mediano {s} (FPL, FDP II–III, pronador cuadrado), sin déficit sensitivo.",
-      "{S} anterior interosseous variant: purely motor branch of the {s} median nerve (FPL, FDP II–III, pronator quadratus), no sensory loss."],
+    text: ["Variante interósea anterior {S_lado}: rama motora pura del nervio mediano {s} (FPL, FDP II–III, pronador cuadrado), sin déficit sensitivo. Los mismos fascículos pueden lesionarse más arriba, en el codo o el brazo; con dolor intenso previo, pensar en amiotrofia neurálgica.",
+      "{S} anterior interosseous variant: purely motor branch of the {s} median nerve (FPL, FDP II–III, pronator quadratus), no sensory loss. The same fascicles can be injured higher, at the elbow or arm; after severe pain, consider neuralgic amyotrophy."],
     label: ["N. interóseo anterior {s}", "{s} anterior interosseous nerve"], syndrome: ["SYN.AIN_SYNDROME", "Síndrome del interóseo anterior", "Anterior interosseous syndrome"],
     motor: ["thumb_flexion", "finger_flexion_median"],
     disc: [["DSC-MEDIAN_SENSORY_LOSS", -3], ["DSC-APB_WEAK", -2], ["DSC-PROXIMAL_MEDIAN_WEAK", -2], ["DSC-AIN_PURE", 1]], view: "anterior" },
@@ -165,7 +167,7 @@ export const PN_TABLE: NerveRow[] = [
   { id: "LOC-PN-061", plexus: "brachial", site: "long_thoracic", prior: 1.5, review: B03,
     when: { all: [notUmn, { any: [{ val: "/motor/scapular_winging/{S}", in: ["present"] }, fn("mus", { group: "scapular_protraction", is: "weak" })] },
       { not: fn("mus", { groups: ["shoulder_abduction", "shoulder_external_rotation", "elbow_flexion", "elbow_extension", "wrist_extension"], is: "weak" }) }] },
-    text: ["Escápula alada {S_f} (serrato anterior) sin otra debilidad del brazo: nervio torácico largo {s}.", "{S} scapular winging (serratus anterior) without other arm weakness: {s} long thoracic nerve."],
+    text: ["Escápula alada {S_f} (serrato anterior) sin otra debilidad del brazo: nervio torácico largo {s}. Si la escápula se desplaza hacia fuera, explorar el trapecio (nervio accesorio); con dolor intenso previo, pensar en amiotrofia neurálgica.", "{S} scapular winging (serratus anterior) without other arm weakness: {s} long thoracic nerve. If the scapula shifts laterally, test the trapezius (accessory nerve); after severe pain, consider neuralgic amyotrophy."],
     label: ["N. torácico largo {s}", "{s} long thoracic nerve"], syndrome: ["SYN.LONG_THORACIC_NEUROPATHY", "Afectación del nervio torácico largo", "Long thoracic mononeuropathy"],
     motor: ["scapular_protraction"], extra: ["/motor/scapular_winging/{S}"],
     // MedBot PR #8 #15: winging also comes from the trapezius (XI) → weak trapezius incompatible; suggest testing it.

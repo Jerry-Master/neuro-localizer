@@ -1,0 +1,27 @@
+{
+  "id": "DSC-BILAT_UMN_LEGS",
+  "claim": "Dato que distingue hipótesis: signos de primera motoneurona en ambas piernas.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Posterolateral column disease\"",
+      "stance": "supports",
+      "says": "La afectación corticoespinal bilateral produce espasticidad, hiperreflexia y Babinski."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "246",
+      "section": "Debilidad bilateral de piernas",
+      "stance": "partial",
+      "says": "Las lesiones frontales mediales bilaterales (meningioma parasagital, infartos ACA) también dan paraparesia central."
+    },
+    {
+      "src": "haines2015",
+      "page": "261",
+      "section": "Degeneración combinada subaguda",
+      "stance": "partial",
+      "says": "La afectación medular bilateral de vías largas cursa con paraparesia espástica, hiperreflexia y Babinski."
+    }
+  ],
+  "verdict": "supported"
+}

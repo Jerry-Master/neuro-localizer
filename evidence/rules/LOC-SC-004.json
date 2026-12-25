@@ -3,11 +3,73 @@
   "claim": "Signos de primera motoneurona en ambas piernas + afectación de manos (debilidad, Hoffmann, hipoestesia o reflejos invertidos) → médula cervical (mielopatía).",
   "sources": [
     {
-      "ref": "StatPearls: Cervical Myelopathy",
-      "type": "review",
-      "quote": "A positive Hoffmann sign points to an upper motor neuron lesion and corticospinal dysfunction, usually from cervical cord compression; hand numbness and paresthesias are the most frequent symptoms",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482312/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK482312",
+      "stance": "supports",
+      "says": "El signo de Hoffmann indica lesión corticoespinal, casi siempre por compresión cervical; el adormecimiento de las manos es el síntoma más frecuente."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Lesions of the Eighth Cervical and First Thoracic Segments», párr. 1",
+      "stance": "supports",
+      "says": "C8-T1: debilidad de la mano y paraparesia espástica; en C8 cae el reflejo tricipital y flexor de dedos, en T1 se conserva el tricipital; puede haber Horner."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Foramen Magnum Syndrome and Lesions of the Upper Cervical Cord», párr. 1",
+      "stance": "supports",
+      "says": "Las lesiones del agujero magno/cervical alto dan dolor suboccipital, rigidez de nuca y signo de Lhermitte."
+    },
+    {
+      "src": "jiang2024-37903098",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En mielopatía cervical degenerativa los signos más sensibles son Trömner e hiperreflexia y los más específicos Babinski, Trömner, clonus y supinador invertido."
+    },
+    {
+      "src": "chang1992-1481650",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La compresión espondilótica cervical alta (sobre todo C3-C5) puede dar manos entumecidas y torpes con agnosia táctil por disfunción de cordones posteriores por debajo de la compresión."
+    },
+    {
+      "src": "waxman2011",
+      "page": "289",
+      "section": "Cap. 25, caso 2",
+      "stance": "supports",
+      "says": "Una masa extramedular a la altura C6-7 combinó signos de neurona motora inferior en el brazo, signos de la superior en las piernas y un nivel sensitivo cervical bajo en ambos lados."
+    },
+    {
+      "src": "waxman2011",
+      "page": "64",
+      "section": "Cap. 5, caso 2 (presentación clínica)",
+      "stance": "supports",
+      "says": "Piernas espásticas, hiperrefléxicas y con plantares extensores, junto con reflejos del brazo disminuidos, leve debilidad de la mano-muñeca, nivel sensitivo C7-C8 y trastorno miccional, configuran una lesión cervical baja."
+    },
+    {
+      "src": "adams1996-8912489",
+      "section": "Resumen",
+      "stance": "contradicts",
+      "says": "La compresión cervical puede dar paraparesia con un nivel sensitivo torácico nítido sin síntomas en los brazos.",
+      "resolution": "La regla ya sitúa la lesión en la médula cervical; con brazos normales lo recoge LOC-SC-011."
+    },
+    {
+      "src": "haines2015",
+      "page": "287",
+      "section": "Fig. 8-11, correlaciones clínicas, párr. 2",
+      "stance": "partial",
+      "says": "El daño bilateral de la vía corticoespinal cervical alta produce debilidad de las cuatro extremidades."
+    },
+    {
+      "src": "houten2019-31513953",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "Una minoría de mielopatías cervicales operadas no tiene síntomas en miembros superiores y muestra solo alteración de marcha, debilidad y sensibilidad en tronco o piernas."
+    },
+    {
+      "src": "harrop2010-20150835",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La mielopatía clínica solo apareció con compresión medular en imagen; la pérdida sensitiva aumentaba su probabilidad."
     }
   ],
   "verdict": "supported",

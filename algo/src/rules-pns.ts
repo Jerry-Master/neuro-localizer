@@ -45,7 +45,7 @@ const MEDIAN_HAND = ["/motor/groups/thumb_abduction/{S}", "/sensory/regions/*/n.
 const MEDIAN_FOREARM = ["thumb_flexion", "finger_flexion_median", "forearm_pronation", "wrist_flexion"].map((g) => `/motor/groups/${g}/{S}`);
 const ULNAR_HAND = ["/motor/groups/finger_abduction/{S}", "/sensory/regions/*/n.ulnar/{S}", "/sensory/positive/n.ulnar/{S}", "/sensory/overall/*"];
 const RADIAL_EXT = ["wrist_extension", "finger_extension", "thumb_extension", "forearm_supination"].map((g) => `/motor/groups/${g}/{S}`);
-const LEG_MOTOR_EXPL = MUSCLES.filter((m) => m.limb === "leg").map((m) => `/motor/groups/${m.id}/*`);
+const LEG_MOTOR_EXPL = MUSCLES.filter((m) => m.limb === "leg").flatMap((m) => ["groups", "atrophy", "fasciculations"].map((k) => `/motor/${k}/${m.id}/*`));
 const SACRAL = ["/sensory/patterns/saddle", "/sensory/regions/*/S2/*", "/sensory/regions/*/S3/*", "/sensory/regions/*/S4/*", "/sensory/regions/*/S5/*", "/sphincters/*", "/reflexes/superficial/**"];
 
 export const PNS_RULES: LocRule[] = [
@@ -61,7 +61,7 @@ export const PNS_RULES: LocRule[] = [
       explains: [...SACRAL, "/sensory/overall/*", "/reflexes/deep_tendon/achilles/*", "/reflexes/plantar/*", "/reflexes/clonus/**",
         ...["ankle_plantarflexion", "knee_flexion", "hip_extension"].map((g) => `/motor/groups/${g}/*`), "/sensory/regions/*/S1/*", "/gait/*"],
       contradicts: [],
-      discriminators: [{ id: "DSC-LEGS_SYMMETRIC", weight: 1 }, { id: "DSC-EXTENSOR_PLANTAR", weight: 1 }, { id: "DSC-PATELLAR_KEPT_ACHILLES_LOST", weight: 0.5 }, { id: "DSC-SPHINCTER", weight: 0.5 },
+      discriminators: [{ id: "DSC-LEGS_SYMMETRIC", weight: 1 }, { id: "DSC-EXTENSOR_PLANTAR", weight: 1 }, { id: "DSC-PATELLAR_KEPT_ACHILLES_LOST", weight: 0.5 }, 
         { id: "DSC-LEGS_ASYMMETRIC", weight: -1.5 }, { id: "DSC-PATELLAR_REDUCED", weight: -1.5 }, { id: "DSC-POLYRADICULAR", weight: -1 },
         { id: "DSC-SACRAL_SPARING", weight: -2 }], // ALG-F-08: the conus holds the sacral segments themselves
       // registry 0.4.0: Onuf nucleus + sacral parasympathetic (S2–S4) when sphincter function is impaired.

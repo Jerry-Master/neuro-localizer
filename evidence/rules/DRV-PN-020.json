@@ -1,0 +1,20 @@
+{
+  "id": "DRV-PN-020",
+  "claim": "Abductor corto del pulgar débil y/o hipoestesia de dedos I–III de un lado con cubital indemne: patrón mediano distal.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323",
+      "section": "Tabla 8.1 (marca del túnel carpiano)",
+      "stance": "supports",
+      "says": "La neuropatía del túnel carpiano afecta a los músculos tenares del mediano, como el abductor corto del pulgar."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The carpal tunnel syndrome\", párr. 1 y signos",
+      "stance": "supports",
+      "says": "El mediano se comprime sobre todo a su paso bajo el ligamento transverso del carpo, con síntomas sensitivos en su territorio distal y debilidad/atrofia tenar."
+    }
+  ],
+  "verdict": "supported"
+}

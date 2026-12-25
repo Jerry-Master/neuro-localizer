@@ -1,0 +1,21 @@
+{
+  "id": "LVL-NMJ-001",
+  "claim": "Contra el nivel «neuromuscular_junction»: hay alteración de la sensibilidad.",
+  "sources": [
+    {
+      "src": "waxman2011",
+      "page": "289",
+      "section": "Cap. 25, caso 1",
+      "stance": "supports",
+      "says": "La fatiga de músculos oculares y masticadores sin déficit sensitivo apoya miastenia."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "327",
+      "section": "KCC 8.1",
+      "stance": "supports",
+      "says": "La miastenia da debilidad simétrica proximal, cervical, respiratoria y ocular que empeora con el uso, con reflejos y sensibilidad normales; en torno al 15 % queda limitada a los ojos."
+    }
+  ],
+  "verdict": "supported"
+}

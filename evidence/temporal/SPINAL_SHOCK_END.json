@@ -3,25 +3,23 @@
   "claim": "Tras una fase flácida por lesión medular, la aparición de espasticidad, reflejos vivos y Babinski es el fin esperable del shock medular, no una lesión nueva.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.2 (shock medular)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "286",
-      "quote": "In acute, severe lesions such as trauma, there is often initially a phase of spinal shock characterized by flaccid paralysis below the lesion, loss of tendon reflexes",
-      "url": null
+      "section": "KCC 7.2 (shock medular)",
+      "stance": "supports",
+      "says": "En la lesión medular aguda grave hay primero una fase de shock, con parálisis flácida y reflejos abolidos por debajo."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.2 (shock medular)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "286",
-      "quote": "Over the course of weeks to months, spasticity and upper motor neuron signs usually develop.",
-      "url": null
+      "section": "KCC 7.2 (shock medular)",
+      "stance": "supports",
+      "says": "Tras el shock medular, la espasticidad y los signos de primera motoneurona aparecen en semanas o meses."
     },
     {
-      "ref": "Ditunno JF et al., Spinal shock revisited: a four-phase model. Spinal Cord 2004;42:383–395",
-      "type": "review",
-      "quote": "Phase 3, (1–4 weeks) … initial hyper-reflexia",
-      "url": "https://doi.org/10.1038/sj.sc.3101603",
-      "accessed": "2026-12-23"
+      "src": "ditunno2004",
+      "stance": "supports",
+      "says": "En el modelo de cuatro fases del shock medular, la hiperreflexia inicial aparece entre la primera y la cuarta semana."
     }
   ],
   "verdict": "supported",

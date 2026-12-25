@@ -1,0 +1,26 @@
+{
+  "id": "DRV-CTX-003",
+  "claim": "Heminegligencia/extinción del hemiespacio de un lado: hemisferio contralateral (habitualmente el no dominante; se comprueba la dominancia).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "908",
+      "section": "KCC 19.9",
+      "stance": "supports",
+      "says": "La negligencia contralateral es más intensa y duradera en lesiones del hemisferio derecho."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 22, división superior de la arteria cerebral media",
+      "stance": "supports",
+      "says": "La lesión derecha de la división superior produce inatención contralateral y anosognosia."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 29, apartado Hemispatial neglect syndrome",
+      "stance": "supports",
+      "says": "La lesión parietal inferior derecha y regiones vecinas produce desatención del espacio y del cuerpo del lado izquierdo, contralateral a la lesión."
+    }
+  ],
+  "verdict": "supported"
+}

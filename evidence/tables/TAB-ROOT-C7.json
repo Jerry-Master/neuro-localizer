@@ -1,0 +1,20 @@
+{
+  "id": "TAB-ROOT-C7",
+  "claim": "Raíz C7: músculos, reflejo y dermatoma de la tabla de raíces (algo/src/data/roots.ts).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "332",
+      "section": "Tabla 8.5, fila C7",
+      "stance": "supports",
+      "says": "La radiculopatía C7 reduce el reflejo tricipital."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting C7\"",
+      "stance": "supports",
+      "says": "La radiculopatía C7 puede deprimir el reflejo tricipital."
+    }
+  ],
+  "verdict": "supported"
+}

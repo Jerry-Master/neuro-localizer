@@ -1,0 +1,40 @@
+{
+  "id": "DRV-SEN-005",
+  "claim": "Hipoestesia termoalgésica de la cara de un lado y del hemicuerpo del lado opuesto: patrón cruzado (núcleo/tracto espinal del V de un lado + espinotalámico ya cruzado).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "288",
+      "section": "Fig. 7.9B",
+      "stance": "supports",
+      "says": "El patrón cruzado cara-cuerpo del dolor y temperatura localiza en bulbo o protuberancia laterales del lado de la cara."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 11, causas vasculares de vértigo (síndrome de Wallenberg)",
+      "stance": "supports",
+      "says": "El síndrome bulbar lateral une ataxia de miembros, pérdida termoalgésica facial y Horner ipsilaterales con pérdida termoalgésica contralateral del cuerpo."
+    },
+    {
+      "src": "haines2015",
+      "page": "268",
+      "section": "Sistema anterolateral, lesiones vasculares laterales",
+      "stance": "supports",
+      "says": "Las lesiones laterales de bulbo o puente dan termoanalgesia de la hemicara homolateral y del cuerpo opuesto."
+    },
+    {
+      "src": "haines2015",
+      "page": "277",
+      "section": "Trigémino, hemianestesia alternante",
+      "stance": "supports",
+      "says": "La pérdida cruzada cara-cuerpo de dolor y temperatura es típica del infarto de la arteria cerebelosa posteroinferior."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 13, Concept 13.3, vía del dolor facial (Figure 13.6B)",
+      "stance": "partial",
+      "says": "Las fibras termoalgésicas de la cara descienden por el tracto espinal del trigémino hasta el bulbo, donde hace sinapsis y cruza la segunda neurona; una lesión bulbar lateral antes del cruce afectaría la cara ipsilateral."
+    }
+  ],
+  "verdict": "supported"
+}

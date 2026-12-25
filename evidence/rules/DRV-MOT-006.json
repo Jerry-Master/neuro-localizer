@@ -1,0 +1,20 @@
+{
+  "id": "DRV-MOT-006",
+  "claim": "Monoparesia braquial de un lado: debilidad de un brazo sin debilidad en el otro brazo ni en las piernas (descriptivo; los miembros no explorados no cuentan).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "243",
+      "section": "Fig. 6.14E monoparesia braquial",
+      "stance": "supports",
+      "says": "La debilidad aislada de un brazo puede ser cortical (con signos asociados) o periférica."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 1, monoparesia",
+      "stance": "supports",
+      "says": "Una monoparesia puede ser de neurona superior (p. ej., ACA) o, muy a menudo, inferior por raíz, plexo o nervio."
+    }
+  ],
+  "verdict": "supported"
+}

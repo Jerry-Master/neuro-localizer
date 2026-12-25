@@ -1,0 +1,58 @@
+{
+  "id": "LOC-CRS-001",
+  "claim": "Hallazgo poco específico (debilidad o signos de primera motoneurona) → nivel más concreto que permite la exploración: vía motora central hacia el hemicuerpo de un lado (hemisferio o tronco del lado de la lesión, o médula del lado de un lado); la debilidad aislada no distingue central de periférica.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "244",
+      "section": "Patrones de debilidad, lesiones medulares",
+      "stance": "supports",
+      "says": "Signos de motoneurona superior pueden proceder de corteza, tronco o médula; nivel sensitivo, Brown-Séquard o esfínteres apuntan a médula."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, «Motor Signs and Symptoms and Their Localization», párr. 3",
+      "stance": "supports",
+      "says": "La vía motora descendente puede lesionarse en corteza, cápsula interna, tronco o médula, por lo que los signos de motoneurona superior solos no fijan el nivel."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, «Motor Signs and Symptoms and Their Localization», párr. 6",
+      "stance": "supports",
+      "says": "Los signos piramidales aparecen contralaterales si la lesión está por encima de la decusación e ipsilaterales si está por debajo."
+    },
+    {
+      "src": "haines2015",
+      "page": "293",
+      "section": "Fig. 8-12/8-13, Correlaciones clínicas (continúa en p. 294)",
+      "stance": "supports",
+      "says": "Lesiones de corteza motora o cápsula interna dan hemiplejía del lado opuesto."
+    },
+    {
+      "src": "haines2015",
+      "page": "287",
+      "section": "Vía corticoespinal, Correlaciones clínicas",
+      "stance": "supports",
+      "says": "Lesión corticoespinal cervical: parálisis homolateral y, con el tiempo, hiperreflexia, espasticidad, abolición de reflejos abdominales y Babinski."
+    },
+    {
+      "src": "schonewille1999-10512908",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En 43 síndromes lacunares estudiados con difusión, el déficit motor puro correspondió a brazo posterior de la cápsula interna, protuberancia, corona radiada o bulbo medial."
+    },
+    {
+      "src": "jiang2024-37903098",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En mielopatía cervical degenerativa, hiperreflexia y Trömner son los más sensibles y Babinski, clonus y supinador invertido los más específicos."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 17, Concept 17.5",
+      "stance": "partial",
+      "says": "El daño de las vías motoras descendentes en cualquier punto, desde la corteza hasta la médula, produce el síndrome de motoneurona superior."
+    }
+  ],
+  "verdict": "supported"
+}

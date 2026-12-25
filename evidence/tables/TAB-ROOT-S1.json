@@ -1,0 +1,27 @@
+{
+  "id": "TAB-ROOT-S1",
+  "claim": "Raíz S1: músculos, reflejo y dermatoma de la tabla de raíces (algo/src/data/roots.ts).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "333",
+      "section": "Tabla 8.6, fila S1",
+      "stance": "supports",
+      "says": "La radiculopatía S1 reduce el reflejo aquíleo."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting S1\"",
+      "stance": "supports",
+      "says": "La radiculopatía S1 deprime el reflejo aquíleo (S1-S2)."
+    },
+    {
+      "src": "haines2015",
+      "page": "440",
+      "section": "Cap. 9, síndrome de cola de caballo",
+      "stance": "supports",
+      "says": "La abolición del reflejo aquíleo corresponde a S1."
+    }
+  ],
+  "verdict": "supported"
+}

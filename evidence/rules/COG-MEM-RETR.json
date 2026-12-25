@@ -1,0 +1,13 @@
+{
+  "id": "COG-MEM-RETR",
+  "claim": "Patrón de memoria → circuito frontal-subcortical (déficit de recuperación que mejora con claves): prefrontal, caudado y tálamo.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «Memory Disturbances», párr. 5",
+      "stance": "partial",
+      "says": "La corteza prefrontal (orbitofrontal, medial y lateral) interviene en la recuperación de recuerdos remotos y en asignar relevancia al almacenar."
+    }
+  ],
+  "verdict": "partial"
+}

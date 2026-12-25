@@ -1,0 +1,13 @@
+{
+  "id": "TAB-DTR-adductor",
+  "claim": "Reflejo adductor: {\"roots\":[\"L2\",\"L3\",\"L4\"]}",
+  "sources": [
+    {
+      "src": "ertekin2006-16941659",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El reflejo aductor se obtiene de forma constante en sanos y se propone para estudiar lesiones de raíces y plexo lumbares; también responde a golpes a distancia, por lo que localiza peor."
+    }
+  ],
+  "verdict": "partial"
+}

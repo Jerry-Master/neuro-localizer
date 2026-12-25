@@ -3,11 +3,9 @@
   "claim": "Miotonía de percusión = músculo (distrofia miotónica, canalopatías).",
   "sources": [
     {
-      "ref": "StatPearls: Muscular Dystrophy",
-      "type": "review",
-      "quote": "myotonia ... can be seen by percussing the thenar eminence, jaw, and forearm muscles",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK560582/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK560582",
+      "stance": "supports",
+      "says": "La miotonía se puede provocar percutiendo la eminencia tenar, la mandíbula o el antebrazo."
     }
   ],
   "verdict": "partial",

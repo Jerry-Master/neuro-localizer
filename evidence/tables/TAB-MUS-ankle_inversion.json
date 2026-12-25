@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-ankle_inversion",
+  "claim": "ankle_inversion: raíces L4, L5 (principal L5), nervio tibial.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "324",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "El tibial posterior (nervio tibial, L4-L5) invierte el pie."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The tibial nerve\", músculos (tibial posterior)",
+      "stance": "supports",
+      "says": "El tibial posterior (L4-L5, nervio tibial) invierte el pie y se explora en flexión plantar completa para anular al tibial anterior."
+    }
+  ],
+  "verdict": "supported"
+}

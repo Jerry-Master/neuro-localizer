@@ -1,0 +1,14 @@
+{
+  "id": "DSC-POLYRADICULAR",
+  "claim": "Dato que distingue hipótesis: debilidad de segunda motoneurona en miotomas no contiguos (polirradicular).",
+  "sources": [
+    {
+      "src": "haines2015",
+      "page": "440",
+      "section": "Síndrome de la cola de caballo",
+      "stance": "supports",
+      "says": "La debilidad de piernas en la cola de caballo refleja daño de varias raíces motoras."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "DSC-HIT_ABNORMAL",
+  "claim": "Dato que distingue hipótesis: impulso cefálico patológico hacia ese lado (signo periférico en el HINTS).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "530",
+      "section": "HINTS",
+      "stance": "supports",
+      "says": "Las lesiones vestibulares periféricas retrasan la refijación en el impulso cefálico."
+    }
+  ],
+  "verdict": "supported"
+}

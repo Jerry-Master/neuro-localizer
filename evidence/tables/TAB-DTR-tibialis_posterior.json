@@ -1,0 +1,13 @@
+{
+  "id": "TAB-DTR-tibialis_posterior",
+  "claim": "Reflejo tibialis_posterior: {\"roots\":[\"L4\",\"L5\"],\"lowReliability\":true}",
+  "sources": [
+    {
+      "src": "bronisch1953-13072764",
+      "section": "Título",
+      "stance": "partial",
+      "says": "Propone el reflejo del tibial posterior para reconocer la lesión de la quinta raíz lumbar."
+    }
+  ],
+  "verdict": "partial"
+}

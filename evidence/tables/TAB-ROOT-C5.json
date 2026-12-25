@@ -1,0 +1,20 @@
+{
+  "id": "TAB-ROOT-C5",
+  "claim": "Raíz C5: músculos, reflejo y dermatoma de la tabla de raíces (algo/src/data/roots.ts).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "332",
+      "section": "Tabla 8.5, fila C5",
+      "stance": "supports",
+      "says": "La radiculopatía C5 reduce el reflejo bicipital (y pectoral)."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting C5\"",
+      "stance": "supports",
+      "says": "Los reflejos bicipital y estilorradial dependen de C5-C6 y pueden disminuir en la radiculopatía C5."
+    }
+  ],
+  "verdict": "supported"
+}

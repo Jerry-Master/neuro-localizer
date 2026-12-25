@@ -1,0 +1,20 @@
+{
+  "id": "DSC-NYST_CENTRAL",
+  "claim": "Dato que distingue hipótesis: nistagmo de características centrales (vertical, evocado por la mirada o que cambia de dirección).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "530",
+      "section": "HINTS",
+      "stance": "supports",
+      "says": "El nistagmo que cambia de dirección con la mirada excéntrica indica lesión central."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 8, nistagmo",
+      "stance": "partial",
+      "says": "El nistagmo espontáneo predominantemente vertical es de origen central; el horizontal en posición primaria suele ser vestibular periférico."
+    }
+  ],
+  "verdict": "supported"
+}

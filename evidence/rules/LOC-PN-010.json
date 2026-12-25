@@ -3,11 +3,35 @@
   "claim": "Pie caído con debilidad de dorsiflexión y eversión, inversión conservada, hipoestesia dorsolateral del pie → nervio peroneo común (cabeza del peroné).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "365",
-      "quote": "In fibular nerve palsy, there is foot drop, with weakness of foot dorsiflexion and eversion, and sensory loss over the dorsolateral foot and shin … L5 radiculopathy includes weakness of foot dorsiflexion, eversion, and inversion, while in fibular nerve palsy, foot inversion is spared",
-      "url": null
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "El peroneo común da pie caído con eversión débil e hipoestesia del dorso del pie; la raíz L5 debilita además la inversión, que el peroneo respeta."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Lesions of the common peroneal nerve\", lesiones en la cabeza del peroné",
+      "stance": "supports",
+      "says": "La mayoría de las parálisis peroneas ocurren en la cabeza del peroné, donde el nervio es muy superficial."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, rotura del tibial anterior frente a causas neurógenas de pie caído",
+      "stance": "supports",
+      "says": "La debilidad de abducción de cadera, eversión o extensores de dedos orienta a lesión neurógena y ayuda a separar peroneo, plexo lumbosacro y raíz L5."
+    },
+    {
+      "src": "katirji1988-2847078",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La neuropatía peronea común suele tener síntomas sensitivos, poco dolor y con frecuencia no se sospecha clínicamente."
+    },
+    {
+      "src": "masakado2008-18677088",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El sitio más habitual de lesión peronea es la cabeza del peroné, y el pie caído obliga a descartar radiculopatía y causas centrales."
     }
   ],
   "verdict": "supported",

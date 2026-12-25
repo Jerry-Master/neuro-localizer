@@ -1,0 +1,27 @@
+{
+  "id": "TAB-MUS-knee_flexion",
+  "claim": "knee_flexion: raíces L5, S1, S2 (principal S1), nervio sciatic.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "324",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "Isquiotibiales: ciático, L5-S2."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "partial",
+      "says": "Los isquiotibiales (L4-S2) dependen del ciático."
+    },
+    {
+      "src": "haines2015",
+      "page": "439",
+      "section": "Cap. 9, Fig. 9-12, hernia L4-L5 medial",
+      "stance": "partial",
+      "says": "Si una hernia alcanza las raíces descendentes L5 y sacras, se debilita la flexión de rodilla."
+    }
+  ],
+  "verdict": "supported"
+}

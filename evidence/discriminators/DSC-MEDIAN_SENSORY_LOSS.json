@@ -1,0 +1,13 @@
+{
+  "id": "DSC-MEDIAN_SENSORY_LOSS",
+  "claim": "Dato que distingue hipótesis: hipoestesia en territorio del mediano (dedos I–III).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, final del apartado del nervio interóseo anterior",
+      "stance": "partial",
+      "says": "Una lesión del tronco del mediano en el codo puede imitar al interóseo anterior; la pista es la alteración sensitiva en territorio mediano."
+    }
+  ],
+  "verdict": "partial"
+}

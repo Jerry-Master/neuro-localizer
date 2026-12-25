@@ -3,11 +3,50 @@
   "claim": "Ptosis/diplopía fatigables sin afectación de miembros → unión neuromuscular (miastenia ocular).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "327",
-      "quote": "Clinical features include generalized symmetrical weakness, especially of proximal limb muscles, neck muscles, the diaphragm, and eye muscles … Reflexes and sensory exam are normal. Characteristically, weakness becomes more severe with repeated use of a muscle … About 15% of cases have weakness involving only the extraocular muscles and eyelids, a condition called ocular myasthenia.",
-      "url": null
+      "section": "KCC 8.1",
+      "stance": "supports",
+      "says": "La miastenia da debilidad simétrica proximal, cervical, respiratoria y ocular que empeora con el uso, con reflejos y sensibilidad normales; en torno al 15 % queda limitada a los ojos."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 8, miastenia ocular",
+      "stance": "supports",
+      "says": "Ptosis o diplopía indoloras con pupilas respetadas obligan a considerar miastenia; el déficit crece con el esfuerzo sostenido."
+    },
+    {
+      "src": "haines2015",
+      "page": "309",
+      "section": "Fig. 8-18, correlaciones clínicas",
+      "stance": "supports",
+      "says": "Ptosis y diplopía son la forma de comienzo en alrededor de la mitad de los miasténicos y acaban presentes en la gran mayoría; el blanco es el receptor postsináptico de acetilcolina."
+    },
+    {
+      "src": "gilhus2015-26376969",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La miastenia cursa con debilidad fatigable e incluye una forma puramente ocular."
+    },
+    {
+      "src": "waxman2011",
+      "page": "30",
+      "section": "Cap. 3, caso 1 (presentación)",
+      "stance": "supports",
+      "says": "Diplopía y caída de párpados que mejoran con el reposo, con fatiga mandibular y sensibilidad normal, orientan a un trastorno de la unión neuromuscular."
+    },
+    {
+      "src": "waxman2011",
+      "page": "107",
+      "section": "Cap. 8, «Síntomas y signos» de los nervios III, IV y VI",
+      "stance": "supports",
+      "says": "La caída del párpado por debilidad de su elevador puede deberse al III par y, a veces, a miastenia."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 6, Clinical Applications «Myasthenia Gravis», párr. 1",
+      "stance": "partial",
+      "says": "La miastenia afecta comúnmente a los músculos de párpados y ojos, con ptosis y visión doble que se acentúan con el uso."
     }
   ],
   "verdict": "supported"

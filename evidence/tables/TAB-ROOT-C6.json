@@ -1,0 +1,27 @@
+{
+  "id": "TAB-ROOT-C6",
+  "claim": "Raíz C6: músculos, reflejo y dermatoma de la tabla de raíces (algo/src/data/roots.ts).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "332",
+      "section": "Tabla 8.5, fila C6",
+      "stance": "supports",
+      "says": "La radiculopatía C6 reduce los reflejos bicipital y estilorradial."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting C6\"",
+      "stance": "supports",
+      "says": "En la radiculopatía C6 pueden disminuir los reflejos bicipital y estilorradial."
+    },
+    {
+      "src": "haines2015",
+      "page": "438",
+      "section": "Cap. 9, Fig. 9-11, hernia discal C5-C6",
+      "stance": "partial",
+      "says": "La raíz C6 aporta sensibilidad a pulgar y borde lateral del brazo y motilidad a extensores de muñeca."
+    }
+  ],
+  "verdict": "supported"
+}

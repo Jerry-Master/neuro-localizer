@@ -3,11 +3,49 @@
   "claim": "Signos de primera y segunda motoneurona combinados (fasciculaciones, atrofia, hiperreflexia) sin déficit sensitivo → motoneuronas superior e inferior (ELA).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.7",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "252",
-      "quote": "ALS is characterized by gradual degeneration of both upper motor neurons and lower motor neurons … Initial symptoms are usually weakness or clumsiness, which often begins focally and then spreads to adjacent muscle groups. Painful muscle cramping and fasciculations are also common.",
-      "url": null
+      "section": "KCC 6.7",
+      "stance": "supports",
+      "says": "La ELA degenera las dos motoneuronas; suele empezar con debilidad o torpeza focal que se extiende, con calambres y fasciculaciones."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Combined anterior horn cell and corticospinal tract disease\"",
+      "stance": "supports",
+      "says": "La esclerosis lateral amiotrófica degenera motoneuronas superiores e inferiores."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 1, \"General principles\", localización de la debilidad",
+      "stance": "supports",
+      "says": "La hemiplejía proporcionada (cara, brazo, pierna) motora pura es típica de cápsula interna; también base del puente, pedúnculo y pirámide bulbar."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 16, Clinical Applications «Amyotrophic Lateral Sclerosis», párr. 1",
+      "stance": "supports",
+      "says": "La ELA degenera a la vez motoneuronas inferiores (asta anterior y tronco) y superiores (corteza motora), con debilidad progresiva y atrofia, y con las funciones cognitivas en gran parte preservadas."
+    },
+    {
+      "src": "waxman2011",
+      "page": "289-290",
+      "section": "Cap. 25, caso 3",
+      "stance": "supports",
+      "says": "Debilidad, atrofia y fasciculaciones en los cuatro miembros con disartria y disfagia y sin déficit sensitivo corresponden a enfermedad de motoneurona, con degeneración en médula, tronco y corteza motora."
+    },
+    {
+      "src": "haines2015",
+      "page": "288",
+      "section": "Fig. 8-11, correlaciones clínicas, final",
+      "stance": "partial",
+      "says": "La esclerosis lateral amiotrófica incluye debilidad de ambos lados por daño corticoespinal."
+    },
+    {
+      "src": "vucic2021-34378224",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "Los criterios Gold Coast simplifican el diagnóstico de ELA en una sola categoría y son más sensibles que los anteriores."
     }
   ],
   "verdict": "supported"

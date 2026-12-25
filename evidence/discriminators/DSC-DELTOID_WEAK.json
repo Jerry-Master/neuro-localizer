@@ -1,0 +1,20 @@
+{
+  "id": "DSC-DELTOID_WEAK",
+  "claim": "Dato que distingue hipótesis: deltoides débil (axilar: cordón posterior/C5).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323",
+      "section": "Tabla 8.1",
+      "stance": "supports",
+      "says": "El deltoides depende del axilar (C5-C6)."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Axillary nerve\", lesiones",
+      "stance": "supports",
+      "says": "La lesión de cordón posterior afecta a deltoides y musculatura radial a la vez."
+    }
+  ],
+  "verdict": "supported"
+}

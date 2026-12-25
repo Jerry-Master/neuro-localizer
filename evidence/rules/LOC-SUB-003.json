@@ -3,11 +3,68 @@
   "claim": "Pérdida de todas las modalidades sensitivas en cara y cuerpo contralaterales sin déficit motor → tálamo VPL/VPM contralateral (ictus sensitivo puro).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.3",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "404",
-      "quote": "Pure sensory stroke (thalamic lacune): Sensory loss to all primary modalities in the contralateral face and body; Ventral posterior lateral and medial nuclei of the thalamus (VPL + VPM)",
-      "url": null
+      "section": "Tabla 10.3",
+      "stance": "supports",
+      "says": "El lacunar talámico (núcleos VPL y VPM) da pérdida de todas las modalidades en la cara y el cuerpo opuestos."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "404",
+      "section": "Tabla 10.3, ictus sensitivo puro",
+      "stance": "supports",
+      "says": "La pérdida de todas las modalidades primarias en cara y cuerpo de un lado corresponde a una lacuna en los núcleos VPL y VPM del tálamo contralateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, apartado sin título detectado, ver pdf_page, párr. 2",
+      "stance": "supports",
+      "says": "La lesión del núcleo VPL talámico produce pérdida de todas las modalidades en la cara y el cuerpo contralaterales."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «Syndromes of Thalamic Infarction», párr. 1",
+      "stance": "supports",
+      "says": "El infarto talamogeniculado (VPL) produce pérdida contralateral de todas las modalidades, a veces respetando la cara, con posible dolor talámico posterior."
+    },
+    {
+      "src": "haines2015",
+      "page": "236",
+      "section": "Infarto de los núcleos posteriores del tálamo",
+      "stance": "supports",
+      "says": "El infarto talámico posterior anula la sensibilidad de la mitad corporal contraria, de forma completa o disociada; después puede surgir dolor intenso."
+    },
+    {
+      "src": "haines2015",
+      "page": "396",
+      "section": "Síndrome talámico (Déjerine-Roussy)",
+      "stance": "supports",
+      "says": "La hemorragia en VPL/VPM priva de sensibilidad al hemicuerpo opuesto, a veces solo de unas modalidades, con hiperpatía al recuperarse."
+    },
+    {
+      "src": "schonewille1999-10512908",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En la serie de ictus lacunares con difusión, el síndrome sensitivo puro se asoció a lesión talámica."
+    },
+    {
+      "src": "paciaroni1998-9635471",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Los síntomas sensitivos talámicos se relacionan sobre todo con daño del núcleo ventrocaudal; lesiones muy pequeñas producen déficits restringidos."
+    },
+    {
+      "src": "kim1997-9303022",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El ictus de tronco puede dar un síndrome sensitivo puro, sobre todo en tegmento pontino dorsal paramediano; frente al talámico orientan mareo o ataxia de la marcha, predominio lemniscal, patrón crural o queiro-oral y afectación perioral bilateral."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 12, Concept 12.3, apartado «Central pathways conveying proprioceptive information»",
+      "stance": "partial",
+      "says": "La información mecanosensorial y propioceptiva del cuerpo cruza a nivel bulbar y termina en el núcleo ventral posterolateral del tálamo, de modo que cada tálamo recibe el hemicuerpo contralateral."
     }
   ],
   "verdict": "supported"

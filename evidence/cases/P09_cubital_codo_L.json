@@ -3,11 +3,11 @@
   "claim": "Neuropatía cubital izquierda en el codo → Cubital izquierdo en el codo (túnel cubital/surco)",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
-      "page": "362",
-      "quote": "A common cause of ulnar neuropathy is entrapment at the elbow in the cubital tunnel … Findings include weakness of wrist flexion and adduction, finger adduction and abduction, and flexion of the fourth and fifth digits, together with sensory loss and paresthesias in an ulnar distribution",
-      "url": null
+      "src": "blumenfeld2021",
+      "page": "364",
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "La neuropatía cubital en el codo debilita la flexión cubital de la muñeca, los interóseos y la flexión del 4.º y 5.º dedos, con hipoestesia cubital."
     }
   ],
   "verdict": "supported",

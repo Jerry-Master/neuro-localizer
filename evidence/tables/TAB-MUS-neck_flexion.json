@@ -1,0 +1,13 @@
+{
+  "id": "TAB-MUS-neck_flexion",
+  "claim": "neck_flexion: raíces C1, C2, C3, C4 (principal C3), nervio cervical_rami.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting C1\" y siguientes",
+      "stance": "supports",
+      "says": "Las raíces cervicales altas inervan músculos que flexionan y sostienen la cabeza, incluido el largo de la cabeza."
+    }
+  ],
+  "verdict": "supported"
+}

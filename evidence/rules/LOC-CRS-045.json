@@ -1,0 +1,27 @@
+{
+  "id": "LOC-CRS-045",
+  "claim": "Hallazgo poco específico (abulia o apatía) → nivel más concreto que permite la exploración: corteza frontal medial o cíngulo anterior.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "646",
+      "section": "§ estados de apatía profunda",
+      "stance": "supports",
+      "says": "Apatía extrema, abulia y mutismo acinético reflejan disfunción de circuitos frontales, diencefálicos y dopaminérgicos."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «Syndromes of Thalamic Infarction», párr. 2",
+      "stance": "supports",
+      "says": "El infarto talámico anterior puede causar abulia y apatía."
+    },
+    {
+      "src": "waxman2011",
+      "page": "257",
+      "section": "Cap. 21, Funciones del lóbulo frontal",
+      "stance": "partial",
+      "says": "La lesión frontal medial puede dar acinesia con apatía; la de la convexidad dorsolateral produce también indiferencia y abulia, sobre todo si es bilateral."
+    }
+  ],
+  "verdict": "supported"
+}

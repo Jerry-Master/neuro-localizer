@@ -1,0 +1,27 @@
+{
+  "id": "DRV-MOT-002",
+  "claim": "Hemiparesia de un lado de predominio braquial: el brazo está más afectado que la pierna; cara inferior afectada: ….",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "242",
+      "section": "Fig. 6.14D, debilidad braquiofacial",
+      "stance": "supports",
+      "says": "La debilidad de cara y brazo sin pierna apunta a corteza motora lateral contralateral y es poco probable por debajo de la cápsula."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 1, \"General principles\", localización de la debilidad",
+      "stance": "supports",
+      "says": "Una hemiparesia de predominio faciobraquial apunta a lesión corticosubcortical lateral contralateral."
+    },
+    {
+      "src": "haines2015",
+      "page": "236",
+      "section": "Oclusión de ramas distales de la arteria cerebral media",
+      "stance": "supports",
+      "says": "Un infarto distal de la cerebral media debilita cara, tronco y brazo opuestos respetando la pierna."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -3,11 +3,11 @@
   "claim": "Pérdida visual monocular derecha + DPAR derecho (nervio óptico) → Nervio óptico derecho",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 11.2 y Figura 11.15",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "473",
-      "quote": "Lesions of the optic nerve cause monocular visual loss or monocular scotomas, which may be partial or incomplete … Common causes include glaucoma, optic neuritis, elevated intracranial pressure, anterior ischemic optic neuropathy",
-      "url": null
+      "section": "KCC 11.2 y Figura 11.15",
+      "stance": "supports",
+      "says": "La lesión del nervio óptico da pérdida visual o escotoma de un solo ojo; entre sus causas están la neuritis, la isquemia y el glaucoma."
     }
   ],
   "verdict": "supported",

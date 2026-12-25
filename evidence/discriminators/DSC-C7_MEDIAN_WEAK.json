@@ -1,0 +1,14 @@
+{
+  "id": "DSC-C7_MEDIAN_WEAK",
+  "claim": "Dato que distingue hipótesis: flexión de muñeca/pronación débiles (C7 vía mediano, no radial).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323",
+      "section": "Tabla 8.1",
+      "stance": "supports",
+      "says": "El pronador redondo y el flexor radial del carpo (C6-C7) son del mediano, no del radial."
+    }
+  ],
+  "verdict": "supported"
+}

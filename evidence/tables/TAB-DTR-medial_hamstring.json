@@ -1,0 +1,19 @@
+{
+  "id": "TAB-DTR-medial_hamstring",
+  "claim": "Reflejo medial_hamstring: {\"roots\":[\"L5\",\"S1\"],\"lowReliability\":true}",
+  "sources": [
+    {
+      "src": "esene2012-23087820",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En cien pacientes operados de hernia lumbar, el reflejo isquiotibial medial ayudó a identificar la radiculopatía L5, con un rendimiento intermedio entre el rotuliano y el aquíleo."
+    },
+    {
+      "src": "jensen1987-3449307",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Un reflejo isquiotibial medial alterado apunta a la hernia del disco L4-L5 con un valor predictivo positivo del 85-89 %, pero uno normal no la descarta."
+    }
+  ],
+  "verdict": "partial"
+}

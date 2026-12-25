@@ -1,0 +1,27 @@
+{
+  "id": "LOC-CRS-063",
+  "claim": "Hallazgo poco específico (Weber alterado) → nivel más concreto que permite la exploración: oído o nervio VIII (el lado depende del Rinne).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "528",
+      "section": "KCC 12.5 pruebas de diapasón",
+      "stance": "supports",
+      "says": "En Weber el sonido se desvía al oído sano en hipoacusia neurosensorial y al afectado en la conductiva."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 11, «Rinne Test», párr. 2",
+      "stance": "supports",
+      "says": "Weber lateraliza al oído sano en hipoacusia neurosensorial y al afecto en la conductiva."
+    },
+    {
+      "src": "haines2015",
+      "page": "380",
+      "section": "Cap. 8, vías auditivas, pruebas de Weber y Rinne",
+      "stance": "supports",
+      "says": "En Weber el sonido se desvía al oído enfermo si la pérdida es conductiva y al sano si es neurosensorial; Rinne negativo indica componente conductivo."
+    }
+  ],
+  "verdict": "supported"
+}

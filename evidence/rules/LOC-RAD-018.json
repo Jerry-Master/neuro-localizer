@@ -3,11 +3,24 @@
   "claim": "Debilidad de músculos intrínsecos de la mano y flexores de los dedos con hipoestesia en dedos 4–5 y borde cubital del antebrazo → raíz C8.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 8.1 y KCC 9.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "328-329, 362",
-      "quote": "Differential diagnosis includes ulnar neuropathy or C8–T1 radiculopathies.",
-      "url": null
+      "section": "Tabla 8.1 y KCC 9.1",
+      "stance": "supports",
+      "says": "La neuropatía cubital y las radiculopatías C8-T1 se confunden entre sí y hay que distinguirlas."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting C8\"",
+      "stance": "supports",
+      "says": "La radiculopatía C8 debilita flexores de dedos y musculatura intrínseca de la mano (mediana y cubital), con sensibilidad medial y posible Horner."
+    },
+    {
+      "src": "haines2015",
+      "page": "322",
+      "section": "Cap. 8, Fig. 8-23, reflejo miotático, párr. 2",
+      "stance": "partial",
+      "says": "El reflejo flexor de los dedos depende de C7-C8."
     }
   ],
   "verdict": "partial",

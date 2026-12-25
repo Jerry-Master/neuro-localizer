@@ -3,11 +3,11 @@
   "claim": "Lhermitte = lesión cervical (cordones posteriores).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.3",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "286",
-      "quote": "Lesions of the cervical spine may be accompanied by Lhermitte’s sign, an electricity-like sensation running down the back and into the extremi- ties upon neck flexion.",
-      "url": null
+      "section": "KCC 7.3",
+      "stance": "supports",
+      "says": "El signo de Lhermitte es una sensación eléctrica que baja por la espalda al flexionar el cuello, y aparece en lesiones cervicales."
     }
   ],
   "verdict": "supported"

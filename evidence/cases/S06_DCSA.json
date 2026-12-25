@@ -3,18 +3,18 @@
   "claim": "Degeneración combinada subaguda (B12): vibración/posición abolidas en piernas, Romberg +, Babinski bilateral, aquíleos abolidos → Cordones posteriores y laterales (± neuropatía periférica)",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "292",
-      "quote": "Lesions of the posterior columns cause loss of vibration and position sense below the level of the lesion. With larger lesions, there may also be encroachment on the lateral corticospinal tracts, causing upper motor neuron–type weakness … vitamin B12 deficiency and tabes dorsalis preferentially affect the posterior cord.",
-      "url": null
+      "section": "KCC 7.4 y Figura 7.10",
+      "stance": "supports",
+      "says": "La lesión de los cordones posteriores quita vibración y posición por debajo; si crece, añade debilidad de primera motoneurona. El déficit de B12 y la tabes los afectan de preferencia."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 19 (causas metabólicas)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "939",
-      "quote": "Vitamin B12 deficiency causes megaloblastic anemia, along with subacute combined degeneration of the spinal cord (posterior columns more than corticospinal tracts).",
-      "url": null
+      "section": "cap. 19 (causas metabólicas)",
+      "stance": "supports",
+      "says": "El déficit de B12 daña los cordones posteriores más que la vía corticoespinal."
     }
   ],
   "verdict": "supported",

@@ -3,11 +3,11 @@
   "claim": "Bulbar medial (Dejerine) derecho: lengua desviada a la D con atrofia + hemiparesia izq. sin cara + pérdida vibratoria/posicional izq. → Bulbo medial derecho (XII, pirámide, lemnisco medial)",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.7",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "658-659",
-      "quote": "Medial medulla … Pyramidal tract: Contralateral arm or leg weakness; Medial lemniscus: Contralateral decreased position and vibration sense; Hypoglossal nucleus and exiting CN XII fascicles: Ipsilateral tongue weakness",
-      "url": null
+      "section": "Tabla 14.7",
+      "stance": "supports",
+      "says": "El bulbo medial da debilidad de brazo o pierna y pérdida de vibración y posición en el lado opuesto, con debilidad de la lengua en el lado de la lesión."
     }
   ],
   "verdict": "supported",

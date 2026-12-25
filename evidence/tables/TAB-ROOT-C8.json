@@ -1,0 +1,13 @@
+{
+  "id": "TAB-ROOT-C8",
+  "claim": "Raíz C8: músculos, reflejo y dermatoma de la tabla de raíces (algo/src/data/roots.ts).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting C8\"",
+      "stance": "supports",
+      "says": "En la radiculopatía C8 puede disminuir el reflejo flexor de los dedos."
+    }
+  ],
+  "verdict": "supported"
+}

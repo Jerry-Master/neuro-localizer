@@ -1,0 +1,33 @@
+{
+  "id": "DRV-SEN-006",
+  "claim": "Cordones posteriores de un lado y vía espinotalámica … (nivel …, ≥1 segmento más caudal): disociación de hemimédula.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "291",
+      "section": "Hemisección (Brown-Séquard)",
+      "stance": "supports",
+      "says": "Hemisección: pérdida vibratoria y posicional homolateral y termoalgésica contralateral iniciada algo por debajo (2-3 segmentos)."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Brown-Séquard syndrome\"",
+      "stance": "supports",
+      "says": "Hemisección: propiocepción y fuerza piramidal ipsilaterales bajo la lesión, dolor y temperatura contralaterales desde uno o dos segmentos por debajo."
+    },
+    {
+      "src": "haines2015",
+      "page": "175",
+      "section": "Hemisección medular (Brown-Séquard)",
+      "stance": "supports",
+      "says": "La hemisección quita propiocepción y tacto fino del mismo lado y dolor-temperatura del opuesto, este desde uno o dos segmentos más abajo."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 13, Concept 13.3 y Figure 13.4",
+      "stance": "supports",
+      "says": "Una hemilesión medular causa pérdida de vibración y posición ipsilateral y de dolor y temperatura contralateral por debajo de la lesión."
+    }
+  ],
+  "verdict": "supported"
+}

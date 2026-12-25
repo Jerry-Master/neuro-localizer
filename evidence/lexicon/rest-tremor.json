@@ -3,11 +3,11 @@
   "claim": "Temblor de reposo = parkinsonismo (vía nigroestriada).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 16.4",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "763",
-      "quote": "Resting tremor a Parkinson’s disease, Holmes tremor, palatal tremor",
-      "url": null
+      "section": "Tabla 16.4",
+      "stance": "supports",
+      "says": "El temblor de reposo aparece en el Parkinson y también en el temblor de Holmes y el palatino."
     }
   ],
   "verdict": "supported"

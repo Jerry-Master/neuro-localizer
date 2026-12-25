@@ -1,0 +1,13 @@
+{
+  "id": "LVL-NMJ-003",
+  "claim": "Contra el nivel «neuromuscular_junction»: las pupilas están alteradas, y la miastenia las respeta.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 8, síndrome de Lambert-Eaton",
+      "stance": "supports",
+      "says": "El Lambert-Eaton puede causar ptosis pero rara vez oftalmoparesia."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-finger_flexion_ulnar",
+  "claim": "finger_flexion_ulnar: raíces C8 (principal C8), nervio ulnar.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "324",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "partial",
+      "says": "El flexor profundo de 4.º-5.º dedos depende del cubital, C7-C8."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "partial",
+      "says": "El flexor profundo cubital (C7-C8) es del nervio cubital."
+    }
+  ],
+  "verdict": "partial"
+}

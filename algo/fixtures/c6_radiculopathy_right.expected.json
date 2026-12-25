@@ -274,8 +274,8 @@
       "level": "undetermined",
       "side": "bilateral",
       "structure": {
-        "label": "médula espinal, cola de caballo o nervios periféricos (nivel no determinable)",
-        "short_label": "Médula espinal, cola de caballo o nervios periféricos"
+        "label": "médula espinal, cola de caballo o nervios periféricos (nivel no determinable; urgente si afecta a la silla de montar o a los esfínteres)",
+        "short_label": "Médula espinal, cola de caballo o nervios periféricos (nivel no determinable"
       },
       "compatibility": "less",
       "specificity": "coarse",
@@ -583,7 +583,7 @@
       "params": {
         "lesion_side": "bilateral"
       },
-      "text": "Hallazgo poco específico (alteración sensitiva o esfinteriana sin lado) → nivel más concreto que permite la exploración: médula espinal, cola de caballo o nervios periféricos (nivel no determinable).",
+      "text": "Hallazgo poco específico (alteración sensitiva o esfinteriana sin lado) → nivel más concreto que permite la exploración: médula espinal, cola de caballo o nervios periféricos (nivel no determinable; urgente si afecta a la silla de montar o a los esfínteres).",
       "supporting_findings": [
         "/sensory/overall/pain_temp",
         "/sensory/overall/light_touch",

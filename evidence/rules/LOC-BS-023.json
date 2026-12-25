@@ -3,18 +3,37 @@
   "claim": "VI y/o VII periférico ipsilateral + hemiparesia contralateral → protuberancia ventrocaudal (Millard-Gubler); con paresia de la mirada horizontal ipsilateral → Foville.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.8",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "660-661",
-      "quote": "Slightly more laterally placed infarcts that involve the pontine basis and facial nerve fascicles without the abducens nucleus can cause ipsilateral facial weakness and contralateral hemiparesis (Millard–Gubler syndrome).",
-      "url": null
+      "section": "Tabla 14.8",
+      "stance": "supports",
+      "says": "Un infarto de la base de la protuberancia que alcanza el fascículo del VII sin el núcleo del VI da parálisis facial del mismo lado y hemiparesia opuesta (Millard-Gubler)."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.8",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "661",
-      "quote": "When the basis pontis is involved together with the facial colliculus, there is ipsilateral facial weakness, an ipsilateral horizontal gaze palsy … and contralateral hemiparesis (Foville's syndrome).",
-      "url": null
+      "section": "Tabla 14.8",
+      "stance": "supports",
+      "says": "Si la lesión de la base pontina incluye el colículo facial, a la parálisis facial y la hemiparesia opuesta se suma una parálisis de la mirada hacia ese mismo lado (Foville)."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «Vertebrobasilar Artery Syndromes of the Brainstem and Cerebellum», párr. 16",
+      "stance": "supports",
+      "says": "El síndrome pontino medial inferior (rama paramediana basilar) da parálisis de mirada y del VI ipsilaterales, nistagmo y ataxia, con afectación contralateral del hemicuerpo."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 15, «M ILLARD–GUBLER SYNDROME», párr. 1",
+      "stance": "supports",
+      "says": "Millard-Gubler (puente ventrocaudal): VI y VII fasciculares ipsilaterales con hemiplejía contralateral sin cara."
+    },
+    {
+      "src": "haines2015",
+      "page": "102-103",
+      "section": "Cap. 3, Fig. 3-8, lesión pontina basilar caudal (2)",
+      "stance": "supports",
+      "says": "Una lesión en la base caudal del puente alcanza las fibras del VI y la vía corticoespinal: recto lateral paralizado en el lado lesionado y hemiplejía opuesta."
     }
   ],
   "verdict": "corrected",

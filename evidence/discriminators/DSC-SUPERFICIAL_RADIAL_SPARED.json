@@ -1,0 +1,20 @@
+{
+  "id": "DSC-SUPERFICIAL_RADIAL_SPARED",
+  "claim": "Dato que distingue hipótesis: dorso radial de la mano indemne (n. interóseo posterior es motor).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "363",
+      "section": "Interóseo posterior",
+      "stance": "supports",
+      "says": "El interóseo posterior no tiene déficit sensitivo."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, anatomía del nervio interóseo posterior",
+      "stance": "supports",
+      "says": "El interóseo posterior es exclusivamente motor (supinador, extensores de dedos y pulgar, cubital posterior)."
+    }
+  ],
+  "verdict": "supported"
+}

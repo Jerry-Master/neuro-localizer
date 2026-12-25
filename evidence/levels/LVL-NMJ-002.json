@@ -1,0 +1,21 @@
+{
+  "id": "LVL-NMJ-002",
+  "claim": "Contra el nivel «neuromuscular_junction»: hay signos de primera motoneurona.",
+  "sources": [
+    {
+      "src": "waxman2011",
+      "page": "190",
+      "section": "Cap. 13, cuadro 13-2",
+      "stance": "supports",
+      "says": "Músculo y placa: debilidad con reflejos disminuidos. Segunda motoneurona: atrofia, fasciculaciones, hipotonía, arreflexia. Primera: espasticidad, hiperreflexia, Babinski. Cerebelo y ganglios basales no restan fuerza."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "327",
+      "section": "KCC 8.1",
+      "stance": "supports",
+      "says": "La miastenia da debilidad simétrica proximal, cervical, respiratoria y ocular que empeora con el uso, con reflejos y sensibilidad normales; en torno al 15 % queda limitada a los ojos."
+    }
+  ],
+  "verdict": "supported"
+}

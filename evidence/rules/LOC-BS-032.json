@@ -3,11 +3,49 @@
   "claim": "Lengua desviada hacia el lado de la lesión (XII) + hemiparesia contralateral que respeta la cara ± pérdida propioceptiva contralateral → bulbo medial (Dejerine).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.7",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "658-659",
-      "quote": "Medial medulla … Pyramidal tract: Contralateral arm or leg weakness; Medial lemniscus: Contralateral decreased position and vibration sense; Hypoglossal nucleus and exiting CN XII fascicles: Ipsilateral tongue weakness",
-      "url": null
+      "section": "Tabla 14.7",
+      "stance": "supports",
+      "says": "El bulbo medial da debilidad de brazo o pierna y pérdida de vibración y posición en el lado opuesto, con debilidad de la lengua en el lado de la lesión."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, «The Localization of Lesions Affecting the Somatosensory Pathways», párr. 36",
+      "stance": "supports",
+      "says": "El bulbo medial produce pérdida vibratoria y posicional contralateral, a menudo con paresia del XII ipsilateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «Vertebrobasilar Artery Syndromes of the Brainstem and Cerebellum», párr. 24",
+      "stance": "supports",
+      "says": "El infarto bulbar medial (Déjerine) asocia parálisis del XII ipsilateral con déficit motor y de sensibilidad profunda contralaterales."
+    },
+    {
+      "src": "haines2015",
+      "page": "188",
+      "section": "Cap. 6, síndrome bulbar medial, tabla",
+      "stance": "supports",
+      "says": "El infarto bulbar medial (arteria espinal anterior) causa hemiplejía y pérdida propioceptiva contralaterales, con la lengua desviada, atrófica y fasciculante en el lado lesionado."
+    },
+    {
+      "src": "haines2015",
+      "page": "100-101",
+      "section": "Cap. 3, Fig. 3-7 (XII), texto",
+      "stance": "supports",
+      "says": "La desviación lingual por lesión bulbar medial apunta al lado dañado, mientras los déficits motores y del lemnisco medial quedan en el hemicuerpo opuesto."
+    },
+    {
+      "src": "kim2009-19628797",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El infarto bulbar medial es sobre todo rostral; el déficit motor refleja afectación ventral, el sensitivo media y el vértigo dorsal."
+    },
+    {
+      "src": "kumral2002-11954873",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La tríada clásica bulbar medial (hemiparesia contralateral, pérdida lemniscal y parálisis lingual ipsilateral) puede faltar en parte: hay formas motoras puras."
     }
   ],
   "verdict": "supported",

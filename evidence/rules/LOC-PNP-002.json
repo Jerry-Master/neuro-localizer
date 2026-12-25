@@ -3,67 +3,91 @@
   "claim": "Debilidad ascendente difusa con arreflexia → raíces y nervios periféricos difusos (Guillain-Barré).",
   "sources": [
     {
-      "ref": "StatPearls: Guillain-Barre Syndrome",
-      "type": "review",
-      "quote": "an ascending pattern of weakness is more common, with the lower extremities affected earlier than the upper extremities … deep tendon reflexes are typically absent (areflexia) or reduced",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532254/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK532254",
+      "stance": "supports",
+      "says": "En el Guillain-Barré la debilidad suele ascender desde las piernas, con reflejos abolidos o reducidos."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "327",
-      "quote": "Presentation is with ascending progressive weakness, areflexia, and tingling paresthesias of the hands and feet … Clinical variants of AIDP have been identified with diplopia and ataxia (Miller Fisher variant), vertigo, or sensory more than motor involvement.",
-      "url": null
+      "section": "KCC 8.1",
+      "stance": "supports",
+      "says": "El Guillain-Barré da debilidad ascendente progresiva, arreflexia y parestesias en manos y pies, con variantes que afectan a ojos, equilibrio o sensibilidad."
     },
     {
-      "ref": "Leonhard SE et al., Diagnosis and management of Guillain–Barré syndrome in ten steps. Nat Rev Neurol 2019;15:671–683 (PMC6821638), paso 1 (rasgos clínicos típicos)",
-      "type": "review",
-      "quote": "Reflexes are decreased or absent in most patients at presentation and in almost all patients at nadir",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/",
-      "accessed": "2026-12-12"
-    },
-    {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 (síndrome medular anterior)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "292",
-      "quote": "Damage to the anterolateral pathways causes loss of pain and temperature sensation below the level of the lesion",
-      "url": null
+      "section": "KCC 7.4 (síndrome medular anterior)",
+      "stance": "supports",
+      "says": "El daño de las vías anterolaterales de la médula quita dolor y temperatura por debajo de la lesión."
     },
     {
-      "ref": "Leonhard SE et al., Diagnosis and management of Guillain–Barré syndrome in ten steps. Nat Rev Neurol 2019;15:671–683 (PMC6821638), Box 1 (criterios diagnósticos), rasgos necesarios",
-      "type": "review",
-      "quote": "Absent or decreased tendon reflexes in affected limbs (at some point in clinical course)",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/",
-      "accessed": "2026-12-12"
-    },
-    {
-      "ref": "Leonhard SE et al., Diagnosis and management of Guillain–Barré syndrome in ten steps. Nat Rev Neurol 2019;15:671–683 (PMC6821638), paso 1 (presentación atípica)",
-      "type": "review",
-      "quote": "In a minority of patients with atypical GBS, particularly those with only motor signs (pure motor variant) and an AMAN subtype on electrophysiological examination, normal or even exaggerated reflexes might be observed throughout the disease course",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/",
-      "accessed": "2026-12-12"
-    },
-    {
-      "ref": "Leonhard SE et al., Diagnosis and management of Guillain–Barré syndrome in ten steps. Nat Rev Neurol 2019;15:671–683 (PMC6821638), Box 1, rasgos que hacen dudar del diagnóstico",
-      "type": "review",
-      "quote": "Bladder or bowel dysfunction at onset or persistent during disease course",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/",
-      "accessed": "2026-12-12"
-    },
-    {
-      "ref": "Leonhard SE et al., Diagnosis and management of Guillain–Barré syndrome in ten steps. Nat Rev Neurol 2019;15:671–683 (PMC6821638), Box 1, rasgos que hacen dudar del diagnóstico",
-      "type": "review",
-      "quote": "Sharp sensory level indicating spinal cord injury",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/",
-      "accessed": "2026-12-12"
-    },
-    {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.4 (síndrome de la cola de caballo)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "332",
-      "quote": "Sensory loss in an S2 to S5 distribution (see Figure 8.4) is sometimes called saddle anesthesia.",
-      "url": null
+      "section": "KCC 8.4 (síndrome de la cola de caballo)",
+      "stance": "supports",
+      "says": "La pérdida sensitiva S2-S5 se conoce como anestesia en silla de montar."
+    },
+    {
+      "src": "leonhard2019",
+      "section": "paso 1 (rasgos clínicos típicos)",
+      "stance": "supports",
+      "says": "En el Guillain-Barré los reflejos están reducidos o ausentes en la mayoría al inicio y en casi todos en el momento peor."
+    },
+    {
+      "src": "leonhard2019",
+      "section": "Box 1 (criterios diagnósticos), rasgos necesarios",
+      "stance": "supports",
+      "says": "El diagnóstico de Guillain-Barré requiere reflejos reducidos o ausentes en los miembros afectados en algún momento."
+    },
+    {
+      "src": "leonhard2019",
+      "section": "paso 1 (presentación atípica)",
+      "stance": "supports",
+      "says": "Una minoría de casos atípicos, sobre todo motores puros, conserva reflejos normales o incluso vivos durante toda la enfermedad."
+    },
+    {
+      "src": "leonhard2019",
+      "section": "Box 1, rasgos que hacen dudar del diagnóstico",
+      "stance": "supports",
+      "says": "La disfunción de esfínteres al inicio o persistente hace dudar del Guillain-Barré."
+    },
+    {
+      "src": "leonhard2019",
+      "section": "Box 1, rasgos que hacen dudar del diagnóstico",
+      "stance": "supports",
+      "says": "Un nivel sensitivo nítido hace dudar del Guillain-Barré y orienta a la médula."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Polyneuropathy\"",
+      "stance": "supports",
+      "says": "El Guillain-Barré es un ejemplo de polineuropatía predominantemente motora."
+    },
+    {
+      "src": "mateen2011-22001121",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En Guillain-Barré la debilidad suele ser ascendente y simétrica con hipo o arreflexia, afectando a veces músculos respiratorios, bulbares y craneales."
+    },
+    {
+      "src": "doets2018-30247567",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El fenotipo del Guillain-Barré varía por región; las formas axonales tienen menos déficit sensitivo."
+    },
+    {
+      "src": "van2021-34327760",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La guía EAN/PNS distingue CIDP típica de variantes multifocal, focal, distal, motora y sensitiva."
+    },
+    {
+      "src": "waxman2011",
+      "page": "59",
+      "section": "Cap. 5, «Correlaciones clínicas» de reflejos",
+      "stance": "partial",
+      "says": "La abolición generalizada de reflejos tendinosos sugiere una polineuropatía como el Guillain-Barré; la pérdida de un solo reflejo apunta a una raíz o nervio concreto."
     }
   ],
   "verdict": "corrected",

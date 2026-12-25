@@ -3,18 +3,48 @@
   "claim": "Hemiparesia con ataxia del mismo lado → cápsula interna posterior, corona radiata o base de la protuberancia contralateral (ataxia-hemiparesia).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.8 y p. 661",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "660-661",
-      "quote": "Involvement of the pontine nuclei and pontocerebellar fibers can cause ataxia, which is usually contralateral (on the same side as the hemiparesis), resulting in the syndrome called ataxic hemiparesis",
-      "url": null
+      "section": "Tabla 14.8 y p. 661",
+      "stance": "supports",
+      "says": "La afectación de los núcleos pontinos y sus fibras cerebelosas da ataxia en el mismo lado que la hemiparesia (hemiparesia atáxica)."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.3",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "404",
-      "quote": "Ataxic hemiparesis: Same as pure motor hemiparesis, but with ataxia on same side as weakness; [locations] Same as pure motor hemiparesis (posterior limb of internal capsule, ventral pons, corona radiata)",
-      "url": null
+      "section": "Tabla 10.3",
+      "stance": "supports",
+      "says": "La hemiparesia atáxica suma ataxia en el lado débil y puede venir de la cápsula, la protuberancia ventral o la corona radiada."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «Lacunar Infarctions», párr. 6",
+      "stance": "supports",
+      "says": "La hemiparesia atáxica y sus variantes forman uno de los síndromes lacunares clásicos, con localizaciones posibles en varios puntos de la vía."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «Lacunar Infarctions», párr. 5",
+      "stance": "supports",
+      "says": "La hemiparesia atáxica (paresia leve-moderada de predominio crural con ataxia ipsilateral desproporcionada) suele deberse a lesión del brazo posterior de cápsula, base pontina o corona radiada."
+    },
+    {
+      "src": "schonewille1999-10512908",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La hemiparesia atáxica puede deberse a lesión en cápsula interna posterior, corona radiada, protuberancia o también ínsula."
+    },
+    {
+      "src": "moulin1995-7738547",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "En hemiparesia atáxica vascular la clínica apenas difiere según la sede; las parestesias orientan a tálamo, nistagmo o disartria a protuberancia o cerebelo, y la paresia crural con ataxia del mismo lado a corteza frontal paramediana."
+    },
+    {
+      "src": "schmahmann2004-15128614",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "En la base del puente la motilidad está organizada: cara y articulación rostromedial, mano ventromedial, brazo lateral a la mano y pierna caudolateral; la dismetría ipsilateral aparece con lesiones hemipontinas extensas."
     }
   ],
   "verdict": "supported",

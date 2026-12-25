@@ -3,11 +3,30 @@
   "claim": "Debilidad de iliopsoas/cuádriceps, rotuliano disminuido, hipoestesia en rodilla y cara medial de la pierna → raíz L4.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 8.6",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "333",
-      "quote": "L4: Iliopsoas, quadriceps; Patellar tendon (knee jerk); Knee, medial lower leg … L5: Foot dorsiflexion, big toe extension, foot eversion, inversion; None; Dorsum of foot, big toe … S1: Foot plantar flexion; Achilles tendon (ankle jerk); Lateral foot, small toe, sole",
-      "url": null
+      "section": "Tabla 8.6",
+      "stance": "supports",
+      "says": "L4: psoas y cuádriceps, rotuliano y rodilla; L5: dorsiflexión, primer dedo, eversión e inversión, sin reflejo, dorso del pie; S1: flexión plantar, aquíleo, borde lateral y planta."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting L4\"",
+      "stance": "supports",
+      "says": "La radiculopatía L4 debilita cuádriceps y tibial anterior, con sensibilidad en rodilla y pierna medial y posible hiporreflexia rotuliana."
+    },
+    {
+      "src": "tawa2017-28231784",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La maniobra de estiramiento femoral apunta a raíces lumbares altas con buena sensibilidad y especificidad, con muy poca muestra."
+    },
+    {
+      "src": "haines2015",
+      "page": "322",
+      "section": "Cap. 8, Fig. 8-23, reflejo miotático, párr. 2",
+      "stance": "partial",
+      "says": "El reflejo rotuliano abarca los segmentos L2 a L4."
     }
   ],
   "verdict": "supported",

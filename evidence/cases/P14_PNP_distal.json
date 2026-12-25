@@ -3,11 +3,11 @@
   "claim": "Polineuropatía distal simétrica (diabética): calcetín + aquíleos abolidos → Nervios periféricos, longitud-dependiente",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.1",
-      "type": "textbook",
-      "page": "327",
-      "quote": "distal symmetrical polyneuropathy, which results in a characteristic glove and stocking pattern of sensory loss",
-      "url": null
+      "src": "blumenfeld2021",
+      "page": "326",
+      "section": "KCC 8.1",
+      "stance": "supports",
+      "says": "La polineuropatía distal simétrica da pérdida sensitiva en guante y calcetín."
     }
   ],
   "verdict": "supported",

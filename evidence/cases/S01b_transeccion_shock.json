@@ -3,11 +3,11 @@
   "claim": "Sección medular T6 en fase de shock (flácida, arrefléxica) → Médula a nivel T6 o por encima (shock medular: arreflexia transitoria)",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.4 y Figura 7.10",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "290-291",
-      "quote": "All sensory and motor pathways are either partially or completely interrupted. There is often a sensory level, meaning diminished sensation in all pathways … dermatomes below the level of the lesion",
-      "url": null
+      "section": "KCC 7.4 y Figura 7.10",
+      "stance": "supports",
+      "says": "La lesión medular transversa interrumpe todas las vías y suele dejar un nivel por debajo del cual falla toda la sensibilidad."
     }
   ],
   "verdict": "supported",

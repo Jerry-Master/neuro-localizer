@@ -3,25 +3,70 @@
   "claim": "Debilidad de predominio crural contralateral (± signos frontales, prensión) → corteza frontal medial / lóbulo paracentral (territorio de la ACA).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14F (monoparesia crural)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "243",
-      "quote": "LOCATIONS RULED IN: Leg area of the primary motor cortex along the medial surface of the frontal lobe, lateral corticospinal tract below T1 in the spinal cord, or peripheral nerves supplying the leg. SIDE OF LESION: Motor cortex: contralateral to weakness. Spinal cord or peripheral nerves: ipsilateral to weakness.",
-      "url": null
+      "section": "KCC 6.3, Figura 6.14F (monoparesia crural)",
+      "stance": "supports",
+      "says": "La debilidad aislada de una pierna puede venir de la corteza frontal medial opuesta, de la médula por debajo de T1 o de los nervios de ese lado."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "399",
-      "quote": "Left ACA: Right leg weakness of the upper motor neuron type and right leg cortical-type sensory loss … Larger infarcts may cause right hemiplegia.",
-      "url": null
+      "section": "Tabla 10.1",
+      "stance": "supports",
+      "says": "El infarto de la ACA izquierda da debilidad y pérdida sensitiva cortical de la pierna derecha; si es grande, hemiplejia."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3 (paraparesia, causas)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "246",
-      "quote": "Bilateral medial frontal lesions: Parasagittal meningioma (see KCC 5.8), bilateral anterior cerebral artery infarcts (see Figure 10.5), cerebral palsy (bilateral periventricular leukomalacia).",
-      "url": null
+      "section": "KCC 6.3 (paraparesia, causas)",
+      "stance": "supports",
+      "says": "La paraparesia puede deberse a lesiones frontales mediales bilaterales: meningioma parasagital, infartos de ambas ACA o parálisis cerebral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «ACA Syndrome», párr. 2",
+      "stance": "supports",
+      "says": "El infarto de ramas hemisféricas de la cerebral anterior suele dar debilidad contralateral de predominio crural, abulia, paratonía y prensión; si es bilateral, liberación frontal, mutismo acinético y paraparesia."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «Border Zone Ischemia», párr. 2",
+      "stance": "supports",
+      "says": "El infarto frontera anterior (cerebral media–anterior) causa hemiparesia de predominio crural sin cara, con afasia transcortical motora si es izquierdo."
+    },
+    {
+      "src": "haines2015",
+      "page": "236",
+      "section": "Cap. 6, oclusión de ramas distales de ACA o ACM",
+      "stance": "supports",
+      "says": "El infarto distal de la cerebral anterior causa pérdida motora y sensitiva del pie, pierna y muslo contralaterales por daño de la corteza paracentral."
+    },
+    {
+      "src": "moulin1995-7738547",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Una paresia de la pierna con ataxia homolateral a ella se observó solo en lesiones frontales paramedianas del territorio de la cerebral anterior."
+    },
+    {
+      "src": "nagaratnam1998-17895117",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El infarto del lobulillo paracentral por la cerebral anterior produce debilidad contralateral mayor en la pierna que en el brazo; el de área motora suplementaria puede añadir un cuadro pseudoparkinsoniano."
+    },
+    {
+      "src": "waxman2011",
+      "page": "174",
+      "section": "Cap. 12, oclusión de la cerebral anterior",
+      "stance": "supports",
+      "says": "El infarto unilateral de la cerebral anterior da paresia e hipoestesia de la pierna del lado opuesto."
+    },
+    {
+      "src": "waxman2011",
+      "page": "164",
+      "section": "Cap. 12, Irrigación cortical",
+      "stance": "supports",
+      "says": "A diferencia del ictus de la cerebral media, el de la anterior afecta con más fuerza a la extremidad inferior contraria."
     }
   ],
   "verdict": "supported",

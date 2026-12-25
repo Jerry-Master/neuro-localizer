@@ -3,11 +3,11 @@
   "claim": "Plexopatía braquial de tronco superior derecha (Erb: C5–C6) → Tronco superior del plexo braquial derecho (serrato y romboides respetados → distal a las raíces)",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 9.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "362",
-      "quote": "Damage to the upper trunk of the brachial plexus causes loss of function in C5- and C6-innervated muscles, resulting in prominent weakness of the deltoid, biceps, infraspinatus, and wrist extensors … Finger and hand movements are relatively spared.",
-      "url": null
+      "section": "KCC 9.1",
+      "stance": "supports",
+      "says": "La lesión del tronco superior del plexo braquial debilita los músculos C5-C6 (deltoides, bíceps, infraespinoso, extensores de la muñeca) y respeta bastante la mano."
     }
   ],
   "verdict": "supported",

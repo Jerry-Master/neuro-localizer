@@ -166,7 +166,10 @@ export function Matrix({ hyps, exam }: { hyps: any[]; exam: any }) {
       for (const ptr of (h.contradicting ?? []) as string[]) put(pointerLabel(ptr, l), c, -1)
     })
     // Findings that tell hypotheses apart first, then the shared ones.
-    return [...m.entries()].sort((x, y) => new Set(y[1]).size - new Set(x[1]).size).slice(0, 10)
+    const ranked = [...m.entries()].sort((x, y) => new Set(y[1]).size - new Set(x[1]).size)
+    // ALG-B-12: an abnormal finding that NO listed hypothesis explains is always shown (a row of dashes), never lost to the 10-row cut.
+    const orphan = [...new Set(((cols[0]?.unexplained ?? []) as string[]).filter((p) => cols.every((h) => !(h.explains ?? []).includes(p))).map((p) => pointerLabel(p, l)))].filter((x) => x && !m.has(x))
+    return [...ranked.slice(0, Math.max(4, 10 - orphan.length)), ...orphan.slice(0, 6).map((x) => [x, cols.map(() => 0)] as [string, number[]])]
   }, [cols, l])
   if (!rows.length) return <p className="nl-small">{l === 'es' ? 'Sin hallazgos discriminantes.' : 'No discriminating findings.'}</p>
   const cell = (v: number) => v > 0 ? <Check size={20} strokeWidth={2.6} aria-label="✓" /> : v < 0 ? <X size={20} strokeWidth={2.6} aria-label="✗" /> : <Minus size={18} aria-label="–" />

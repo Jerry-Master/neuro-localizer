@@ -1,0 +1,33 @@
+{
+  "id": "DRV-SEN-008",
+  "claim": "Hemihipoestesia de un lado de cara y cuerpo: por encima del cruce trigeminotalámico (protuberancia alta → corteza).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 18, sensibilidad talámica frente a parietal",
+      "stance": "supports",
+      "says": "Estereognosia, grafestesia y discriminación de dos puntos se afectan más en lesiones parietales, aunque hay solapamiento con las talámicas."
+    },
+    {
+      "src": "haines2015",
+      "page": "392",
+      "section": "Cápsula interna, brazo posterior",
+      "stance": "supports",
+      "says": "Una lesión capsular puede dar hipoestesia del hemicuerpo opuesto a la lesión incluyendo o no la cabeza."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "288",
+      "section": "Fig. 7.9A",
+      "stance": "partial",
+      "says": "El déficit de cara y cuerpo del mismo lado aparece en lesiones de tálamo o corteza somatosensorial contralateral."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 12, Concept 12.5, somatosensibilidad de la cara",
+      "stance": "partial",
+      "says": "Las segundas neuronas trigeminales cruzan en el tronco y llegan al VPM, que proyecta a la corteza del mismo lado que el tálamo; por encima del cruce, cara y cuerpo de un lado se representan juntos en el hemisferio opuesto."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -13,8 +13,6 @@ Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d
 
 ## Feature
 - [ ] UI-F-24 · Fuerza y reflejos por formulario, demasiado largos en móvil — la sección de fuerza mide 2500 px y cada músculo muestra un solo lado: marcar 3/5 en tibial anterior izquierdo cuesta 5 toques (con el buscador, 4 para todo el pie). Probar una rejilla D / I por músculo. Visto en UI-F-10.
-- [ ] UI-F-13 · «¿Por qué no otra localización?» con razones clínicas — hoy lista reglas casi disparadas por número de condiciones que fallan: mesencéfalo (falta III), bulbo medial (falta XII), cerebelo (falta ataxia), sin relación con el caso. Mostrar por nivel lo que lo descarta (ALG-F-11), p. ej. «Corteza: no, la termoalgésica está alterada con la mecanosensibilidad normal y hay nivel sensitivo». Depende de ALG-F-11 (ALG-F-10 hecha en el ruleset 0.14.0: LOC-CTX-012).
-- [ ] UI-F-18 · Zonas corporales en Sensibilidad — chips o silueta (cara, brazo, mano, tronco, pierna, pie) sin abrir «Más»; se une con UI-F-09. El dictado debe pasar «hipoestesia en cara y brazo derechos» a zonas: hoy exige un dermatomo o manda al formulario (`ui/src/parse/parser.ts`, sensibilidad por dermatomas). Depende de ALG-F-14.
 
 ## Refactor
 - [ ] UI-R-03 · Limpieza — código sin uso (`terr`/`sug`/`ScaleTag` en `Result.tsx`, `EVENT` en `when.ts:20`, `openMore` en `MiniMap`, regla anulada en `viewer.css:55`), `<p class="nl-result-loc">` vacío y `.nl-let` sin `aria-hidden` (`ResultCota.tsx`), `.rv-blockh` enfocable en escritorio (`ReviewApp.tsx`) (revisión de #34–#40, ronda 2).

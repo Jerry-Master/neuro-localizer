@@ -1,0 +1,32 @@
+{
+  "id": "LOC-CRS-010",
+  "claim": "Hallazgo poco específico (alteración sensitiva) → nivel más concreto que permite la exploración: nervio periférico o raíz … (o vía sensitiva central).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, «The Localization of Lesions Affecting the Somatosensory Pathways», párr. 1",
+      "stance": "supports",
+      "says": "El déficit sensitivo puede originarse en nervio, polineuropatía, ganglio, raíz, médula, tronco, tálamo o corteza, cada uno con su distribución."
+    },
+    {
+      "src": "haines2015",
+      "page": "261",
+      "section": "Cordón posterior, Correlaciones clínicas (continúa en p. 262)",
+      "stance": "partial",
+      "says": "La pérdida táctil y propioceptiva puede venir de nervio periférico (mismo lado) o de vía central, contralateral por encima de la decusación y homolateral en la médula."
+    },
+    {
+      "src": "kim1996-8623123",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "Ictus pequeños de tálamo o putamen pueden causar pérdida sensitiva restringida a zonas proximales (brazo proximal, hombro, tronco, muslo)."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 12, Clinical Applications «Dermatomes»",
+      "stance": "partial",
+      "says": "La lesión de una raíz dorsal afecta un dermatoma, pero el solapamiento hace que una sola raíz no produzca anestesia completa; el dolor delimita mejor que el tacto."
+    }
+  ],
+  "verdict": "supported"
+}

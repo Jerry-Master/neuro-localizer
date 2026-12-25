@@ -155,7 +155,7 @@
 .rv-evclaim { font-size: 15px; line-height: 1.35; }
 .rv-evsrc { background: var(--nl-surface); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .rv-evref { display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; } .rv-evref a { color: var(--nl-primary); }
-.rv-evsrc blockquote { margin: 0; font-size: 13px; line-height: 1.35; color: var(--nl-text-muted); font-style: italic; overflow-wrap: anywhere; }
+.rv-evsrc .rv-evsays { margin: 0; font-size: 13px; line-height: 1.4; color: var(--nl-text); overflow-wrap: anywhere; }
 .rv-evnotes { font-size: 13px; line-height: 1.35; display: flex; flex-direction: column; gap: 4px; }
 
 /* ---- phones, as board «VR3 · Móvil»: one-row header, compact map + list, detail with the verdict fixed below (UI-F-12) ---- */

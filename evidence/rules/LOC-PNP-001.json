@@ -3,11 +3,55 @@
   "claim": "Hipoestesia distal simétrica en guante y calcetín con aquíleos disminuidos → polineuropatía dependiente de longitud.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 8.1",
-      "type": "textbook",
-      "page": "327",
-      "quote": "distal symmetrical polyneuropathy, which results in a characteristic glove and stocking pattern of sensory loss",
-      "url": null
+      "src": "blumenfeld2021",
+      "page": "326",
+      "section": "KCC 8.1",
+      "stance": "supports",
+      "says": "La polineuropatía distal simétrica da pérdida sensitiva en guante y calcetín."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 1, tabla 1-2 (vías somatosensitivas), polineuropatía",
+      "stance": "supports",
+      "says": "La polineuropatía suele dar pérdida sensitiva distal simétrica que progresa según la longitud axonal."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Polyneuropathy\"",
+      "stance": "supports",
+      "says": "La polineuropatía afecta a muchos nervios a la vez, simétrica y distal, con piernas antes que brazos e hipo/arreflexia."
+    },
+    {
+      "src": "kanji2010-20407062",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En diabéticos, la vibración con diapasón de 128 Hz y el monofilamento son los signos más útiles; su normalidad hace menos probable la neuropatía de fibra gruesa."
+    },
+    {
+      "src": "dyck2011-21695763",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "El consenso de Toronto gradúa la polineuropatía diabética distal simétrica en posible, probable y confirmada según síntomas, signos y conducción nerviosa."
+    },
+    {
+      "src": "england2005-15668414",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La probabilidad de polineuropatía distal simétrica es mayor cuando concuerdan varios síntomas, varios signos y la electrofisiología; los síntomas solos valen poco."
+    },
+    {
+      "src": "waxman2011",
+      "page": "287",
+      "section": "Cap. 25, «Nervios periféricos»",
+      "stance": "supports",
+      "says": "En la mayoría de las neuropatías fallan antes las fibras más largas: hipoestesia en guante y calcetín, pérdida de reflejos distales como el aquíleo y debilidad distal."
+    },
+    {
+      "src": "waxman2011",
+      "page": "200",
+      "section": "Cap. 14, caso 20 (presentación)",
+      "stance": "supports",
+      "says": "Una polineuropatía se muestra con pérdida distal simétrica en pies, piernas, manos y antebrazos, aquíleos abolidos, atrofia distal y marcha en estepaje."
     }
   ],
   "verdict": "supported"

@@ -3,11 +3,38 @@
   "claim": "Afasia aislada → corteza perisilviana del hemisferio dominante.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 10.1",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "398",
-      "quote": "Left MCA inferior division: Fluent, or Wernicke's, aphasia and a right visual field deficit … Motor findings are usually absent",
-      "url": null
+      "section": "Tabla 10.1",
+      "stance": "supports",
+      "says": "El infarto de la división inferior de la ACM izquierda da afasia fluente y defecto del campo visual derecho, casi siempre sin debilidad."
+    },
+    {
+      "src": "haines2015",
+      "page": "39",
+      "section": "Cap. 2, Fig. 2-6 (continúa en p. 40)",
+      "stance": "supports",
+      "says": "Las lesiones de las áreas 44-45 del giro frontal inferior causan afasia motora no fluente, con conciencia del déficit conservada."
+    },
+    {
+      "src": "haines2015",
+      "page": "40",
+      "section": "Cap. 2, lóbulo parietal inferior, afasia sensitiva",
+      "stance": "supports",
+      "says": "Las lesiones de la región parietal inferior (giros supramarginal y angular), a veces con área 22, originan afasia fluente de tipo Wernicke con anosognosia del lenguaje."
+    },
+    {
+      "src": "waxman2011",
+      "page": "258",
+      "section": "Cap. 21, Afasia de Wernicke",
+      "stance": "supports",
+      "says": "La afasia fluente por lesión temporal superior posterior no suele acompañarse de hemiplejía, porque esa corteza queda lejos del área motora."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «M OTOR (F RONTOPARIETAL) APHASIAS», párr. 6",
+      "stance": "partial",
+      "says": "La afasia global sin hemiparesia suele deberse a dos lesiones separadas (frontal y temporoparietal) del hemisferio dominante, o a una temporoparietal única."
     }
   ],
   "verdict": "partial",

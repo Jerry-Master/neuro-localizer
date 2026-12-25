@@ -3,18 +3,56 @@
   "claim": "Debilidad del tercio inferior facial con frente respetada → corteza motora facial o rodilla de la cápsula interna contralateral (parálisis facial central).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.3, Figura 6.14G,H",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "244",
-      "quote": "LOCATIONS RULED IN: Common—peripheral facial nerve (CN VII). Uncommon—lesions in the face area of the primary motor cortex or in the genu of the internal capsule … Facial nerve or nucleus lesions (lower motor neuron): The forehead and orbicularis oculi are not spared",
-      "url": null
+      "section": "KCC 6.3, Figura 6.14G,H",
+      "stance": "supports",
+      "says": "En la debilidad facial aislada lo más frecuente es el nervio VII; la corteza de la cara o la rodilla de la cápsula son menos comunes. La lesión del nervio o del núcleo no respeta la frente ni el cierre del ojo."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), caso 10.x",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "430",
-      "quote": "the facial weakness is of the upper motor neuron type, since the forehead is spared",
-      "url": null
+      "section": "caso 10.x",
+      "stance": "supports",
+      "says": "Una debilidad facial que respeta la frente es de primera motoneurona."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, «Motor Signs and Symptoms and Their Localization», párr. 9",
+      "stance": "supports",
+      "says": "La paresia facial de tipo central con hemiparesia del mismo lado sitúa la lesión por encima de la protuberancia alta (corteza motora, corona radiada o cápsula), aunque pedúnculo y protuberancia alta también pueden causarla."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 10, lesiones supranucleares (parálisis facial central), párr. 1",
+      "stance": "supports",
+      "says": "La paresia facial supranuclear es contralateral a la lesión y respeta relativamente frontal y orbicular del ojo."
+    },
+    {
+      "src": "haines2015",
+      "page": "475",
+      "section": "Cap. 11, respuesta 17",
+      "stance": "supports",
+      "says": "La parálisis facial central afecta solo la mitad inferior de la cara, del lado opuesto a una lesión de la rodilla capsular."
+    },
+    {
+      "src": "wolf2019-30446207",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La parálisis facial central aislada por ictus es rara y puede corresponder a lesiones en distintos puntos del haz corticonuclear."
+    },
+    {
+      "src": "waxman2011",
+      "page": "111",
+      "section": "Cap. 8, par VII, correlaciones clínicas",
+      "stance": "supports",
+      "says": "Una lesión por encima del núcleo facial debilita la parte inferior de la cara contraria y deja indemnes frente y orbicular de los párpados, que reciben control de ambos hemisferios."
+    },
+    {
+      "src": "sands2016-27061014",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "En ictus agudo con facial central aislado (con o sin disartria) predominó la enfermedad de la cerebral media M1/M2 con lesión no lacunar, más que la lesión lacunar."
     }
   ],
   "verdict": "supported",

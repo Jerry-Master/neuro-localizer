@@ -3,11 +3,30 @@
   "claim": "Debilidad de deltoides/infraespinoso/bíceps, reflejo bicipital disminuido e hipoestesia en hombro → raíz C5.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 8.5",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "332",
-      "quote": "C5: Deltoid, infraspinatus, biceps; Biceps, pectoralis reflex; Shoulder, upper lateral arm … C6: Wrist extensors, biceps; Biceps, brachioradialis; First and second fingers, lateral forearm … C7: Triceps; Triceps; Third finger",
-      "url": null
+      "section": "Tabla 8.5",
+      "stance": "supports",
+      "says": "C5: deltoides, infraespinoso y bíceps, con hombro; C6: extensores de la muñeca y bíceps, con bicipital y estilorradial y primeros dedos; C7: tríceps y su reflejo, con el dedo medio."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 4, \"Lesions affecting C5\"",
+      "stance": "supports",
+      "says": "La radiculopatía C5 debilita romboides, supra/infraespinoso, deltoides y bíceps, con sensibilidad del brazo lateral."
+    },
+    {
+      "src": "haines2015",
+      "page": "322",
+      "section": "Cap. 8, Fig. 8-23, reflejo miotático, párr. 2",
+      "stance": "partial",
+      "says": "El reflejo del bíceps y el estilorradial dependen de C5-C6."
+    },
+    {
+      "src": "ross2016-27054454",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "La radiculopatía C4 duele en cuello, trapecio y zona interescapular, sin irradiación distal al hombro."
     }
   ],
   "verdict": "supported"

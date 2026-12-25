@@ -1,0 +1,33 @@
+{
+  "id": "DSC-VF_MONOCULAR",
+  "claim": "Dato que distingue hipótesis: defecto monocular del campo (nervio óptico o retina).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "473",
+      "section": "§ nervio óptico",
+      "stance": "supports",
+      "says": "El defecto monocular es de retina o nervio óptico."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 7, \"Localization of visual field defects\"",
+      "stance": "supports",
+      "says": "Un defecto monocular suele localizar en retina o nervio óptico; si es binocular, en quiasma o por detrás."
+    },
+    {
+      "src": "haines2015",
+      "page": "366",
+      "section": "Vías ópticas, nervio óptico",
+      "stance": "supports",
+      "says": "La sección de un nervio óptico deja ciego solo ese ojo."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 9, Clinical Applications, defectos de campo",
+      "stance": "supports",
+      "says": "Las lesiones de retina o nervio óptico limitan la pérdida visual al ojo afectado, mientras que las retroquiasmáticas afectan a ambos ojos en el hemicampo contrario."
+    }
+  ],
+  "verdict": "supported"
+}

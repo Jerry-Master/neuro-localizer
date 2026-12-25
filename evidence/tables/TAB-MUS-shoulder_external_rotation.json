@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-shoulder_external_rotation",
+  "claim": "shoulder_external_rotation: raíces C5, C6 (principal C5), nervio suprascapular.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "El infraespinoso rota externamente el húmero; supraescapular, C5-C6."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "El supraescapular (C5-C6) inerva supraespinoso e infraespinoso."
+    }
+  ],
+  "verdict": "supported"
+}

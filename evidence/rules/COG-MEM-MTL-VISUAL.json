@@ -1,0 +1,13 @@
+{
+  "id": "COG-MEM-MTL-VISUAL",
+  "claim": "Patrón de memoria → lóbulo temporal medial no dominante (memoria visual).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «Memory Disturbances», párr. 10",
+      "stance": "supports",
+      "says": "Las lesiones temporales derechas afectan sobre todo el almacenamiento de material no verbal."
+    }
+  ],
+  "verdict": "supported"
+}

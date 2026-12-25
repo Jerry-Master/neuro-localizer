@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-forearm_supination",
+  "claim": "forearm_supination: raíces C5, C6 (principal C6), nervio radial.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "partial",
+      "says": "El supinador depende del interóseo posterior con raíces C6-C7."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "partial",
+      "says": "El supinador (C6-C7) depende del interóseo posterior."
+    }
+  ],
+  "verdict": "partial"
+}

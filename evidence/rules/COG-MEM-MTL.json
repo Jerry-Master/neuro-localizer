@@ -1,0 +1,54 @@
+{
+  "id": "COG-MEM-MTL",
+  "claim": "Patrón de memoria → lóbulo temporal medial bilateral y circuito de Papez (hipocampo, parahipocampo, entorrinal, tálamo).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "845",
+      "section": "KCC 18.1",
+      "stance": "supports",
+      "says": "La memoria declarativa nueva depende de estructuras temporales mediales y diencefálicas mediales; la lesión bilateral la abole."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «PCA Syndrome», párr. 5",
+      "stance": "supports",
+      "says": "El infarto mesiotemporal izquierdo o bilateral puede causar amnesia."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «Memory Disturbances», párr. 11",
+      "stance": "supports",
+      "says": "Lesiones, habitualmente bilaterales, de cualquier estación del circuito de Papez (hipocampo, fórnix, mamilares, tálamo, cíngulo) causan amnesia."
+    },
+    {
+      "src": "haines2015",
+      "page": "399",
+      "section": "Cap. 8, conexiones del hipocampo (Fig. 8-54), Correlaciones clínicas",
+      "stance": "supports",
+      "says": "El daño de ambos hipocampos impide fijar recuerdos nuevos mientras los antiguos se conservan."
+    },
+    {
+      "src": "haines2015",
+      "page": "484",
+      "section": "Cap. 11, respuesta 56",
+      "stance": "supports",
+      "says": "El traumatismo bitemporal con lesión hipocámpica deja sobre todo incapacidad de consolidar experiencias recientes, con recuerdos antiguos intactos."
+    },
+    {
+      "src": "waxman2011",
+      "page": "238",
+      "section": "Cap. 19, Memoria",
+      "stance": "supports",
+      "says": "El daño hipocampal bilateral impide consolidar recuerdos nuevos; también ocurre al seccionar ambos fórnices, y participan tálamo dorsomedial y cuerpos mamilares."
+    },
+    {
+      "src": "waxman2011",
+      "page": "262",
+      "section": "Cap. 21, Correlaciones clínicas de memoria",
+      "stance": "supports",
+      "says": "Las lesiones límbicas bilaterales, como la encefalitis herpética o infartos posteriores dobles, causan amnesia anterógrada con posible respeto de recuerdos antiguos."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -3,18 +3,37 @@
   "claim": "Paladar débil de un lado (con o sin reflejo nauseoso disminuido) → nervios IX–X ipsilaterales o su núcleo. El reflejo nauseoso disminuido aislado va a LOC-CRS-071.",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 12, CN IX–X",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "539",
-      "quote": "The gag reflex is mediated by sensory and motor fibers from both CN IX and X, although CN IX may be more important for the afferent limb, while CN X provides primarily the efferent limb.",
-      "url": null
+      "section": "cap. 12, CN IX–X",
+      "stance": "supports",
+      "says": "El reflejo nauseoso depende del IX y del X: el IX pesa más en la entrada y el X en la respuesta motora."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), cap. 3, paladar y reflejo nauseoso (CN IX, X)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "62",
-      "quote": "Palate elevation and the gag reflex are impaired in lesions involving CN IX, CN X, the neuromuscular junction, or the pharyngeal muscles.",
-      "url": null
+      "section": "cap. 3, paladar y reflejo nauseoso (CN IX, X)",
+      "stance": "supports",
+      "says": "La elevación del paladar y el reflejo nauseoso fallan en lesiones del IX, del X, de la unión neuromuscular o de los músculos faríngeos."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 12, «Nuclear and Intramedullary Lesions», párr. 1",
+      "stance": "supports",
+      "says": "Las lesiones nucleares del IX se acompañan de otros pares y estructuras del tronco (p. ej. Wallenberg)."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 12, «Nuclear Lesions and Lesions within the Brainstem», párr. 1",
+      "stance": "supports",
+      "says": "Las lesiones del núcleo ambiguo dan parálisis palatina, faríngea y laríngea ipsilateral."
+    },
+    {
+      "src": "haines2015",
+      "page": "316",
+      "section": "Cap. 8, correlaciones clínicas IX-X",
+      "stance": "supports",
+      "says": "IX y X suelen afectarse juntos, con disartria, disfagia y pérdida del reflejo faríngeo."
     }
   ],
   "verdict": "supported",

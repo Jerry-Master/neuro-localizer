@@ -1,0 +1,40 @@
+{
+  "id": "DSC-SPHINCTER",
+  "claim": "Dato que distingue hipótesis: disfunción esfinteriana/reflejos sacros abolidos.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "333",
+      "section": "KCC 8.4",
+      "stance": "supports",
+      "says": "Cola de caballo y cono medular comparten alteraciones esfinterianas y pueden ser difíciles de separar."
+    },
+    {
+      "src": "tabrah2022-35180641",
+      "section": "Resumen",
+      "stance": "contradicts",
+      "says": "El tono anal al tacto rectal es poco sensible para compresión de la cauda.",
+      "resolution": "Un tono anal normal no resta puntos a la cola de caballo: solo cuenta el alterado."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, conus vs cauda",
+      "stance": "partial",
+      "says": "Se enseña que el cono da esfínteres precoces, dolor tardío y sensibilidad simétrica, y la cauda lo contrario, pero la distinción es poco fiable."
+    },
+    {
+      "src": "haines2015",
+      "page": "440",
+      "section": "Síndrome de la cola de caballo",
+      "stance": "partial",
+      "says": "La disfunción vesical e intestinal es un dato temprano y casi constante en el síndrome de cola de caballo."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 21, control de la micción",
+      "stance": "partial",
+      "says": "El control voluntario de la micción necesita las neuronas sacras S2-S4 y la orden descendente desde el tronco; se altera tanto con lesión sacra como de las vías por encima."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -3,12 +3,38 @@
   "claim": "Debilidad simétrica proximal con sensibilidad y reflejos normales → músculo (miopatía).",
   "sources": [
     {
-      "ref": "StatPearls: Myopathy",
-      "type": "review",
-      "quote": "myopathies typically involve motor impairment without sensory symptoms … sensory nerve conduction studies fall within the normal range",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562290/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK562290",
+      "stance": "supports",
+      "says": "Las miopatías dan déficit motor sin síntomas sensitivos y con conducción sensitiva normal."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 1, patrones de debilidad",
+      "stance": "supports",
+      "says": "La debilidad proximal generalizada orienta a miopatía o trastorno de la unión neuromuscular."
+    },
+    {
+      "src": "waxman2011",
+      "page": "287",
+      "section": "Cap. 25, «Músculos»",
+      "stance": "contradicts",
+      "says": "En las enfermedades musculares los reflejos tendinosos suelen estar disminuidos.",
+      "resolution": "0.17.0: los reflejos algo disminuidos ya no restan; solo la abolición generalizada."
+    },
+    {
+      "src": "waxman2011",
+      "page": "189-190",
+      "section": "Cap. 13, «Músculos» y cuadro 13-2",
+      "stance": "contradicts",
+      "says": "En la debilidad de origen muscular el tono puede bajar y los reflejos tendinosos reducirse o abolirse.",
+      "resolution": "0.17.0: los reflejos algo disminuidos ya no restan; solo la abolición generalizada."
+    },
+    {
+      "src": "lundberg2017-29079590",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "Los criterios EULAR/ACR puntúan variables clínicas y de laboratorio para estimar la probabilidad de miopatía inflamatoria."
     }
   ],
-  "verdict": "supported"
+  "verdict": "corrected"
 }

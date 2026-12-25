@@ -1,0 +1,46 @@
+{
+  "id": "LOC-CRS-011",
+  "claim": "Hallazgo poco específico (sensibilidad cortical o hemicorporal) → nivel más concreto que permite la exploración: hemisferio del lado de la lesión (corteza parietal o tálamo); si respeta la cara, también tronco o médula.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "288",
+      "section": "§KCC 7.3, déficit sensitivo cortical",
+      "stance": "supports",
+      "says": "Con lesión somatosensorial cortical las modalidades primarias pueden conservarse y aparecer extinción, astereognosia o agrafestesia contralaterales."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 1, apartado sin título detectado, ver pdf_page, párr. 4",
+      "stance": "supports",
+      "says": "Las lesiones circunscritas del giro poscentral dan pérdida sensitiva localizada en parte del hemicuerpo contralateral; el tálamo (VPL) afecta todas las modalidades en cara y cuerpo contralaterales."
+    },
+    {
+      "src": "paciaroni1998-9635471",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Los síntomas sensitivos talámicos se relacionan sobre todo con daño del núcleo ventrocaudal; lesiones muy pequeñas producen déficits restringidos."
+    },
+    {
+      "src": "bassetti1993-8413950",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "La pérdida aislada de estereognosia, grafestesia y posición en una o dos partes del cuerpo corresponde a ictus parietal superoposterior."
+    },
+    {
+      "src": "haines2015",
+      "page": "396",
+      "section": "Cap. 8, tálamo, síndrome de Déjerine-Roussy",
+      "stance": "partial",
+      "says": "La lesión talámica de los núcleos sensitivos ventrales produce pérdida de sensibilidad del hemicuerpo opuesto, total o disociada, a veces con dolor posterior."
+    },
+    {
+      "src": "waxman2011",
+      "page": "142",
+      "section": "Cap. 10, Corteza sensorial primaria, correlaciones",
+      "stance": "partial",
+      "says": "El daño del giro poscentral altera en el lado opuesto la localización y graduación de los estímulos, pero rara vez deja anestesia completa."
+    }
+  ],
+  "verdict": "supported"
+}

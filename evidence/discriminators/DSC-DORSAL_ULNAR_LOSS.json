@@ -1,0 +1,13 @@
+{
+  "id": "DSC-DORSAL_ULNAR_LOSS",
+  "claim": "Dato que distingue hipótesis: hipoestesia dorsal cubital de la mano (rama cutánea dorsal, sale antes de Guyon).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The ulnar nerve\", anatomía (ramas palmar y dorsal cutáneas)",
+      "stance": "supports",
+      "says": "La rama cutánea dorsal del cubital sale en el antebrazo distal, antes de la muñeca, por lo que su territorio se conserva en lesiones de Guyon."
+    }
+  ],
+  "verdict": "supported"
+}

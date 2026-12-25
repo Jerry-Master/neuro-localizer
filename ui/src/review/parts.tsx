@@ -1,7 +1,7 @@
 import { Check, X } from 'lucide-react'
 import type { Stats, Verdict } from './model'
 import { MAP_CHIPS, MAP_PINS, reviewed } from './model'
-import { EVIDENCE_ES, shortQuote } from './evidence'
+import { EVIDENCE_ES, STANCE_ES } from './evidence'
 import type { RuleCitations } from '../../../algo/src/evidence.ts'
 
 /** «Evidencia»: verdict of the clinical check, claim, cited sources (evidence/rules/<id>.json) and notes. */
@@ -15,7 +15,9 @@ export function Evidence({ c }: { c?: RuleCitations }) {
         {c.sources.map((s, i) => (
           <div key={i} className="rv-evsrc">
             <div className="rv-evref">{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.ref}</a> : <span>{s.ref}</span>}{s.page && <span className="rv-mono rv-mu">p. {s.page}</span>}</div>
-            {s.quote && <blockquote>«{shortQuote(s.quote)}»</blockquote>}
+            {s.section && <p className="rv-mu rv-small">{s.section}</p>}
+            <p className="rv-evsays"><b>{STANCE_ES[s.stance]}.</b> {s.says}</p>
+            {s.resolution && <p className="rv-evsays"><b>Qué se hizo.</b> {s.resolution}</p>}
           </div>
         ))}
         {!c.sources.length && <p className="rv-mu rv-small">Ninguna fuente citada.</p>}

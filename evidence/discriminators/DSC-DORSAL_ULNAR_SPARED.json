@@ -1,0 +1,20 @@
+{
+  "id": "DSC-DORSAL_ULNAR_SPARED",
+  "claim": "Dato que distingue hipótesis: dorso cubital de la mano indemne.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The ulnar nerve\", anatomía (ramas palmar y dorsal cutáneas)",
+      "stance": "supports",
+      "says": "La rama cutánea dorsal del cubital sale en el antebrazo distal, antes de la muñeca, por lo que su territorio se conserva en lesiones de Guyon."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "364",
+      "section": "Canal de Guyon",
+      "stance": "partial",
+      "says": "La compresión en Guyon produce debilidad de interóseos sin déficit sensitivo, porque las ramas cutáneas nacen antes."
+    }
+  ],
+  "verdict": "supported"
+}

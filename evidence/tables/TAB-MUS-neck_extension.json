@@ -1,0 +1,19 @@
+{
+  "id": "TAB-MUS-neck_extension",
+  "claim": "neck_extension: raíces C1, C2, C3, C4, C5, C6, C7, C8, T1 (principal C4), nervio cervical_rami.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 4, lesiones de C1",
+      "stance": "supports",
+      "says": "Los músculos profundos de la nuca reciben ramas cervicales desde C1; una lesión de una sola raíz alta da poca debilidad."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 14, nervio accesorio",
+      "stance": "supports",
+      "says": "La debilidad de ambos trapecios también deja caer la cabeza hacia delante."
+    }
+  ],
+  "verdict": "supported"
+}

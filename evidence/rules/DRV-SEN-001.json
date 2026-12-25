@@ -1,0 +1,33 @@
+{
+  "id": "DRV-SEN-001",
+  "claim": "Nivel sensitivo en … (primer segmento alterado, con los inferiores también alterados).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "72",
+      "section": "§ sensibilidad",
+      "stance": "supports",
+      "says": "Un nivel sensitivo segmentario bajo el cual cambia la sensibilidad indica posible lesión medular urgente."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Brown-Séquard syndrome\"",
+      "stance": "supports",
+      "says": "Espinotalámico y cordones posteriores se afectan por separado; el nivel sensitivo termoalgésico queda por debajo de la lesión."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 13, Concept 13.3, disociación en lesión medular",
+      "stance": "supports",
+      "says": "Una lesión medular deja déficit en los territorios de los segmentos situados por debajo, y junto a los signos dermatómicos locales permite fijar el nivel."
+    },
+    {
+      "src": "haines2015",
+      "page": "176",
+      "section": "Lesiones de la médula espinal, lesión completa",
+      "stance": "partial",
+      "says": "La sección medular completa suprime de forma bilateral motricidad y sensibilidad caudales al nivel dañado."
+    }
+  ],
+  "verdict": "supported"
+}

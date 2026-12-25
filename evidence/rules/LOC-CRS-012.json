@@ -1,0 +1,33 @@
+{
+  "id": "LOC-CRS-012",
+  "claim": "Hallazgo poco específico (alteración sensitiva o esfinteriana sin lado) → nivel más concreto que permite la exploración: médula espinal, cola de caballo o nervios periféricos (nivel no determinable).",
+  "sources": [
+    {
+      "src": "haines2015",
+      "page": "440",
+      "section": "Cap. 9, síndrome de cola de caballo",
+      "stance": "supports",
+      "says": "Retención o rebosamiento, hipotonía anal y anestesia perineal son precoces en la compresión de la cola de caballo."
+    },
+    {
+      "src": "haines2015",
+      "page": "435",
+      "section": "Cap. 9, síndrome medular central y anterior",
+      "stance": "supports",
+      "says": "Las lesiones medulares cervicales pueden causar disfunción esfinteriana por las fibras autonómicas descendentes."
+    },
+    {
+      "src": "nakajima1995-7745411",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "Una compresión medular central en C3-C4 puede causar entumecimiento y torpeza de ambas manos con opresión torácica, por fallo del fascículo cuneiforme."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 5, «Conus Medullaris Lesions», párr. 1",
+      "stance": "partial",
+      "says": "La disfunción esfinteriana con anestesia simétrica puede originarse en el cono medular."
+    }
+  ],
+  "verdict": "supported"
+}

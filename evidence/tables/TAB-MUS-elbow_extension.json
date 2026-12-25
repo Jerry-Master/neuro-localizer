@@ -1,0 +1,27 @@
+{
+  "id": "TAB-MUS-elbow_extension",
+  "claim": "elbow_extension: raíces C6, C7, C8 (principal C7), nervio radial.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "El tríceps depende del radial, C6-C8."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "El tríceps (C6-C8) depende del radial."
+    },
+    {
+      "src": "haines2015",
+      "page": "322",
+      "section": "Fig. 8-23, reflejo miotático, párr. 2 (niveles de reflejos)",
+      "stance": "partial",
+      "says": "El tríceps se explora en C7-C8."
+    }
+  ],
+  "verdict": "supported"
+}

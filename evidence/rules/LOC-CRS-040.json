@@ -1,0 +1,40 @@
+{
+  "id": "LOC-CRS-040",
+  "claim": "Hallazgo poco específico (lenguaje o praxias) → nivel más concreto que permite la exploración: hemisferio dominante para el lenguaje del lado de la lesión.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "893",
+      "section": "§ hemisferio dominante, lenguaje",
+      "stance": "supports",
+      "says": "Los trastornos del lenguaje localizan en el hemisferio dominante, habitualmente el izquierdo."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «M OTOR (F RONTOPARIETAL) APHASIAS», párr. 7",
+      "stance": "supports",
+      "says": "En la mayoría de los diestros domina el hemisferio izquierdo para el lenguaje; en zurdos la dominancia es menos clara."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «MCA Syndrome», párr. 3",
+      "stance": "supports",
+      "says": "Las afasias por infarto de cerebral media se producen en el hemisferio izquierdo."
+    },
+    {
+      "src": "haines2015",
+      "page": "39",
+      "section": "Cap. 2, Fig. 2-6",
+      "stance": "supports",
+      "says": "Las alteraciones del lenguaje de tipo no fluente se localizan en el giro frontal inferior."
+    },
+    {
+      "src": "waxman2011",
+      "page": "262",
+      "section": "Cap. 21, Dominancia cerebral",
+      "stance": "supports",
+      "says": "El lenguaje depende del hemisferio izquierdo en la mayor parte de la población, incluida buena parte de los zurdos."
+    }
+  ],
+  "verdict": "supported"
+}

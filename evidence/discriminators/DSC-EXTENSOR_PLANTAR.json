@@ -1,0 +1,33 @@
+{
+  "id": "DSC-EXTENSOR_PLANTAR",
+  "claim": "Dato que distingue hipótesis: plantar extensor (signo de primera motoneurona: médula/cono, no cola).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "67",
+      "section": "§ reflejo plantar",
+      "stance": "supports",
+      "says": "El signo de Babinski indica lesión de motoneurona superior en la vía corticoespinal."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Posterolateral column disease\"",
+      "stance": "supports",
+      "says": "La afectación corticoespinal bilateral produce espasticidad, hiperreflexia y Babinski."
+    },
+    {
+      "src": "haines2015",
+      "page": "287",
+      "section": "Lesiones corticoespinales cervicales",
+      "stance": "supports",
+      "says": "La respuesta plantar extensora figura entre los signos de motoneurona superior tras lesión de la vía en la médula."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 17, Concept 17.5, signo de Babinski",
+      "stance": "supports",
+      "says": "La respuesta plantar extensora en el adulto indica daño de las vías motoras descendentes; en lactantes es normal por inmadurez corticoespinal."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "LOC-CRS-026",
+  "claim": "Hallazgo poco específico (abducens (VI)) → nivel más concreto que permite la exploración: nervio abducens (VI) … o su núcleo en el tronco.",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 8, «Testing for Diplopia», párr. 2",
+      "stance": "supports",
+      "says": "En la paresia del VI la diplopía empeora de lejos y al mirar hacia el lado afecto."
+    },
+    {
+      "src": "haines2015",
+      "page": "103",
+      "section": "Cap. 3, Fig. 3-8, lesión del núcleo del VI (4)",
+      "stance": "contradicts",
+      "says": "La lesión del núcleo del VI no da un déficit aislado de abducción, sino parálisis de la mirada conjugada horizontal hacia ese lado.",
+      "resolution": "0.17.0: el núcleo sale de la lista: queda nervio o fascículo."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "588",
+      "section": "KCC 13.7",
+      "stance": "partial",
+      "says": "La lesión del nervio VI limita la abducción de un ojo; la del núcleo causa parálisis de la mirada horizontal homolateral de ambos ojos."
+    }
+  ],
+  "verdict": "corrected"
+}

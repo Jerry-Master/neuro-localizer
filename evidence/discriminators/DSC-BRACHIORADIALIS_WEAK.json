@@ -1,0 +1,20 @@
+{
+  "id": "DSC-BRACHIORADIALIS_WEAK",
+  "claim": "Dato que distingue hipótesis: braquiorradial débil (radial proximal al n. interóseo posterior).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323",
+      "section": "Tabla 8.1",
+      "stance": "supports",
+      "says": "El braquiorradial depende del radial antes de la rama interósea posterior."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"Lesions within the spiral groove\" (lesiones distales al canal)",
+      "stance": "supports",
+      "says": "Las lesiones distales al origen de las ramas del braquiorradial y del extensor radial largo dejan esos músculos y el reflejo radial indemnes."
+    }
+  ],
+  "verdict": "supported"
+}

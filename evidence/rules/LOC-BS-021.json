@@ -3,11 +3,36 @@
   "claim": "Ataxia ipsilateral, vértigo, hipoalgesia facial ipsilateral y corporal contralateral, Horner, con hipoacusia o paresia facial ipsilateral → protuberancia lateral inferior (AICA).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.8",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "660-661",
-      "quote": "Lateral caudal pons, AICA syndrome … Middle cerebellar peduncle: Ipsilateral ataxia … Inner ear: Ipsilateral hearing loss … the presence of ipsilateral hearing loss suggests AICA involvement rather than lateral medullary syndrome",
-      "url": null
+      "section": "Tabla 14.8",
+      "stance": "supports",
+      "says": "En el territorio de la AICA (protuberancia caudal lateral) hay ataxia y sordera del mismo lado; la sordera orienta a la AICA y no al bulbo lateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 22, «Vertebrobasilar Artery Syndromes of the Brainstem and Cerebellum», párr. 15",
+      "stance": "supports",
+      "says": "El infarto de la AICA da parálisis facial, hipoestesia facial, paresia de mirada, sordera o acúfenos y ataxia ipsilaterales, con pérdida de dolor y temperatura en hemicuerpo contralateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 15, «Lateral Pontomedullary Syndrome», párr. 1",
+      "stance": "supports",
+      "says": "El síndrome pontobulbar lateral suma al cuadro de Wallenberg hallazgos pontinos como parálisis facial ipsilateral."
+    },
+    {
+      "src": "haines2015",
+      "page": "203-204",
+      "section": "Cap. 6, síndrome pontino lateral, tabla déficit/estructura",
+      "stance": "partial",
+      "says": "La lesión lateral del puente, sobre todo caudal, combina parálisis facial y sordera o vértigo del mismo lado con ataxia, Horner, analgesia facial ipsilesional y del cuerpo contralateral."
+    },
+    {
+      "src": "son2007-17334322",
+      "section": "Resumen",
+      "stance": "partial",
+      "says": "El infarto de AICA puede presentarse solo con hipoacusia súbita y vértigo, sin otros signos neurológicos."
     }
   ],
   "verdict": "supported",

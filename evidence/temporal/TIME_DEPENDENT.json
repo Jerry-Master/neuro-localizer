@@ -3,32 +3,28 @@
   "claim": "Lesión central en cabeza con un miembro flácido o arrefléxico en el lado que esa lesión afecta, o paraparesia flácida bilateral con la cola de caballo en cabeza: la localización depende de la fase; reevaluar en 1–2 semanas. Confianza ≤ 0,8 si la lectura descansa en la flacidez; sin tope si hay un signo independiente (encefálico, o anestesia en silla de montar en la cola).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 6.1 (signos de primera y segunda motoneurona)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "239",
-      "quote": "Note that with acute upper motor neuron lesions, flaccid paralysis with decreased tone and decreased reflexes may initially occur and gradually, over hours or even months, develop into spastic paresis.",
-      "url": null
+      "section": "KCC 6.1 (signos de primera y segunda motoneurona)",
+      "stance": "supports",
+      "says": "Una lesión aguda de primera motoneurona puede ser flácida e hiporrefléxica al principio y volverse espástica en horas o meses."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 7.2 (shock medular)",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "286",
-      "quote": "In acute, severe lesions such as trauma, there is often initially a phase of spinal shock characterized by flaccid paralysis below the lesion, loss of tendon reflexes",
-      "url": null
+      "section": "KCC 7.2 (shock medular)",
+      "stance": "supports",
+      "says": "En la lesión medular aguda grave hay primero una fase de shock, con parálisis flácida y reflejos abolidos por debajo."
     },
     {
-      "ref": "Ditunno JF et al., Spinal shock revisited: a four-phase model. Spinal Cord 2004;42:383–395",
-      "type": "review",
-      "quote": "Phase 3, (1–4 weeks) … initial hyper-reflexia",
-      "url": "https://doi.org/10.1038/sj.sc.3101603",
-      "accessed": "2026-12-23"
+      "src": "ditunno2004",
+      "stance": "supports",
+      "says": "En el modelo de cuatro fases del shock medular, la hiperreflexia inicial aparece entre la primera y la cuarta semana."
     },
     {
-      "ref": "Onset, time course and prediction of spasticity after stroke or traumatic brain injury (revisión de alcance, 2019), resumen",
-      "type": "review",
-      "quote": "Spasticity can be seen in the first week after brain injury",
-      "url": "https://www.em-consulte.com/article/1337272/onset-time-course-and-prediction-of-spasticity-aft",
-      "accessed": "2026-12-23"
+      "src": "spasticity2019",
+      "stance": "supports",
+      "says": "La espasticidad puede aparecer ya en la primera semana tras la lesión cerebral."
     }
   ],
   "verdict": "partial",

@@ -1,0 +1,20 @@
+{
+  "id": "TAB-MUS-wrist_flexion",
+  "claim": "wrist_flexion: raíces C6, C7 (principal C7), nervio median.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "323",
+      "section": "Tabla 8.1, fila del músculo",
+      "stance": "supports",
+      "says": "El flexor radial del carpo depende del mediano, C6-C7."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, apartado del nervio correspondiente (lista de músculos con raíces)",
+      "stance": "supports",
+      "says": "Pronador redondo y flexor radial del carpo (C6-C7) son medianos."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -3,11 +3,30 @@
   "claim": "Paresia de la mirada vertical (sobre todo hacia arriba) + disociación luz-cerca pupilar ± retracción palpebral → mesencéfalo dorsal / pretecho (Parinaud).",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), KCC 13.9",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "590",
-      "quote": "Parinaud's syndrome is a constellation of eye abnormalities usually seen with lesions compressing the dorsal midbrain and pretectal area … Impairment of vertical gaze, especially upgaze … pupils that do not react to light but sometimes may react to near–far accommodation",
-      "url": null
+      "section": "KCC 13.9",
+      "stance": "supports",
+      "says": "La compresión del mesencéfalo dorsal y el pretecho (Parinaud) limita la mirada vertical, sobre todo hacia arriba, con pupilas que responden mejor a la cercanía que a la luz."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 15, «Dorsal Mesencephalic Syndromes», párr. 1",
+      "stance": "supports",
+      "says": "El síndrome mesencefálico dorsal (Parinaud) da sobre todo alteraciones neurooftalmológicas, típico de hidrocefalia o tumor pineal."
+    },
+    {
+      "src": "haines2015",
+      "page": "432",
+      "section": "Cap. 9, hernia cerebelosa ascendente",
+      "stance": "supports",
+      "says": "La compresión del mesencéfalo caudal desde la fosa posterior altera la supraversión voluntaria con la mirada horizontal conservada."
+    },
+    {
+      "src": "shields2017-27778456",
+      "section": "Resumen",
+      "stance": "supports",
+      "says": "En el síndrome de Parinaud la parálisis de mirada arriba es constante, el nistagmo convergencia-retracción muy frecuente y la disociación luz-cerca menos; las causas principales son hemorragia, infarto y tumor mesencefálico o pineal."
     }
   ],
   "verdict": "supported"

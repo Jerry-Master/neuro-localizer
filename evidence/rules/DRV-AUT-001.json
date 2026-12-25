@@ -1,0 +1,39 @@
+{
+  "id": "DRV-AUT-001",
+  "claim": "Ptosis parcial y miosis de un lado: síndrome de Horner de un lado (no localiza por sí solo; vía simpática ipsilateral).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "585",
+      "section": "KCC 13.5-13.6",
+      "stance": "supports",
+      "says": "El síndrome de Horner cursa con ptosis leve y miosis."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, lesiones simpáticas cervicotorácicas",
+      "stance": "supports",
+      "says": "La lesión simpática preganglionar cervicotorácica causa Horner ipsilateral."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 11, causas vasculares de vértigo (síndrome de Wallenberg)",
+      "stance": "supports",
+      "says": "El síndrome bulbar lateral une ataxia de miembros, pérdida termoalgésica facial y Horner ipsilaterales con pérdida termoalgésica contralateral del cuerpo."
+    },
+    {
+      "src": "haines2015",
+      "page": "367",
+      "section": "Vías pupilares, interrupción de fibras hipotalamoespinales",
+      "stance": "supports",
+      "says": "La interrupción de la vía simpática descendente en tronco (p. ej. bulbo lateral) da ptosis, miosis y anhidrosis del mismo lado."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 21, Clinical Applications, síndrome de Horner",
+      "stance": "supports",
+      "says": "La interrupción de la vía simpática descendente desde hipotálamo y formación reticular hasta T1-T3, o de sus neuronas y cadena cervical, causa miosis, ptosis y enoftalmos del mismo lado."
+    }
+  ],
+  "verdict": "supported"
+}

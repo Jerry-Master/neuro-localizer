@@ -1,0 +1,13 @@
+{
+  "id": "LOC-CRS-028",
+  "claim": "Hallazgo poco específico (pares craneales u oculomotricidad sin lado) → nivel más concreto que permite la exploración: tronco del encéfalo, cerebelo, sistema vestibular o pares craneales bajos (lado no determinable).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 9, «Nuclear Lesions», párr. 1",
+      "stance": "partial",
+      "says": "Los signos de pares craneales de origen troncal se localizan por los signos acompañantes."
+    }
+  ],
+  "verdict": "partial"
+}

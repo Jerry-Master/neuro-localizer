@@ -3,18 +3,33 @@
   "claim": "Debilidad del trapecio (hombro caído, elevación débil) ± esternocleidomastoideo → nervio accesorio (XI).",
   "sources": [
     {
-      "ref": "StatPearls: Anatomy, Back, Trapezius",
-      "type": "review",
-      "quote": "Shoulder drop comes from partial trapezius paralysis, while SCM paralysis makes it hard to turn the head against force",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK518994/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK518994",
+      "stance": "supports",
+      "says": "La parálisis del trapecio hace caer el hombro; la del esternocleidomastoideo dificulta girar la cabeza contra resistencia."
     },
     {
-      "ref": "StatPearls: Anatomy, Head and Neck, Posterior Neck Triangle",
-      "type": "review",
-      "quote": "Injury inside the posterior triangle of the neck affects only the trapezius, as the SCM is supplied higher up",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537289/",
-      "accessed": "2026-12-07"
+      "src": "statpearls-NBK537289",
+      "stance": "supports",
+      "says": "Una lesión en el triángulo posterior del cuello afecta solo al trapecio, porque la rama del esternocleidomastoideo sale más arriba."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 13, «Localization of Lesions Affecting Cranial Nerve XI», párr. 1",
+      "stance": "supports",
+      "says": "La lesión del nervio accesorio produce paresia y atrofia de esternocleidomastoideo y trapecio."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 13, «Localization of Lesions Affecting Cranial Nerve XI», párr. 2",
+      "stance": "supports",
+      "says": "Con la paresia del trapecio el hombro cae y la escápula se desplaza hacia abajo y afuera con ala leve."
+    },
+    {
+      "src": "haines2015",
+      "page": "310",
+      "section": "Cap. 8, correlaciones clínicas XI",
+      "stance": "partial",
+      "says": "El XI puede dañarse centralmente o en el agujero yugular, con debilidad ipsilateral de esternocleidomastoideo y trapecio superior."
     }
   ],
   "verdict": "supported"

@@ -1,0 +1,13 @@
+{
+  "id": "DSC-PROXIMAL_MEDIAN_WEAK",
+  "claim": "Dato que distingue hipótesis: flexor radial del carpo o pronador redondo débiles (mediano por encima del antebrazo).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, \"The pronator syndrome\"",
+      "stance": "supports",
+      "says": "La lesión del mediano en el antebrazo proximal (pronador) da dolor local y puede afectar musculatura flexora y el territorio sensitivo, incluida la mano."
+    }
+  ],
+  "verdict": "supported"
+}

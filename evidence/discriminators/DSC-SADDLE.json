@@ -1,0 +1,20 @@
+{
+  "id": "DSC-SADDLE",
+  "claim": "Dato que distingue hipótesis: hipoestesia en silla de montar (raíces sacras o cono).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "332",
+      "section": "KCC 8.4",
+      "stance": "supports",
+      "says": "La anestesia en silla indica raíces sacras o cono."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Cauda equina lesions\"",
+      "stance": "supports",
+      "says": "La cola de caballo (raíces bajo L3) da dolor radicular precoz asimétrico, parálisis arrefléxica e hipoestesia en silla asimétrica."
+    }
+  ],
+  "verdict": "supported"
+}

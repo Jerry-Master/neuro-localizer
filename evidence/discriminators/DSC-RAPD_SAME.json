@@ -1,0 +1,33 @@
+{
+  "id": "DSC-RAPD_SAME",
+  "claim": "Dato que distingue hipótesis: defecto pupilar aferente relativo del mismo ojo (nervio óptico).",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "480",
+      "section": "§ pérdida monocular",
+      "stance": "supports",
+      "says": "El defecto pupilar aferente apoya lesión de ojo, retina o nervio óptico del mismo lado."
+    },
+    {
+      "src": "haines2015",
+      "page": "330",
+      "section": "Fig. 8-32, ejemplo dos",
+      "stance": "supports",
+      "says": "Con el nervio óptico dañado, iluminar ese ojo no contrae ninguna pupila, mientras que iluminar el sano contrae ambas."
+    },
+    {
+      "src": "brazis2022",
+      "section": "cap. 7, cintilla óptica y defecto pupilar aferente",
+      "stance": "partial",
+      "says": "Una lesión de cintilla óptica puede dar defecto pupilar aferente relativo en el ojo contralateral (el del campo temporal perdido)."
+    },
+    {
+      "src": "neuroscience2024",
+      "section": "cap. 9, Concept 9.6, reflejo fotomotor",
+      "stance": "partial",
+      "says": "Si iluminar un ojo no contrae ninguna pupila y el otro ojo sí provoca respuesta en ambas, el fallo está en la aferencia de ese ojo (retina o nervio óptico)."
+    }
+  ],
+  "verdict": "supported"
+}

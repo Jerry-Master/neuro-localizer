@@ -1,0 +1,20 @@
+{
+  "id": "DSC-SUPERFICIAL_PERONEAL_LOSS",
+  "claim": "Dato que distingue hipótesis: hipoestesia del dorso del pie (peroneo superficial).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 2, anatomía de ramas peroneas",
+      "stance": "supports",
+      "says": "El profundo solo recoge sensibilidad del primer espacio interdigital; el dorso del pie depende del superficial."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "365",
+      "section": "Neuropatía del peroneo común",
+      "stance": "partial",
+      "says": "La neuropatía peronea común altera el dorso y lado del pie y la espinilla."
+    }
+  ],
+  "verdict": "supported"
+}

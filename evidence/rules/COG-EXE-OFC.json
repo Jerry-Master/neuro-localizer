@@ -1,0 +1,27 @@
+{
+  "id": "COG-EXE-OFC",
+  "claim": "Patrón de funciones ejecutivas → circuito orbitofrontal (juicio, inhibición).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «Disturbances of Goal-Oriented Behavior (Executive Function Loss)», párr. 3",
+      "stance": "supports",
+      "says": "El síndrome orbitofrontal/ventromedial cursa con desinhibición y sus lesiones suelen ser bilaterales."
+    },
+    {
+      "src": "waxman2011",
+      "page": "257",
+      "section": "Cap. 21, Funciones del lóbulo frontal",
+      "stance": "supports",
+      "says": "El daño orbitofrontal desinhibe: irritabilidad, distraibilidad, juicio alterado y pérdida de normas sociales."
+    },
+    {
+      "src": "blumenfeld2021",
+      "page": "917",
+      "section": "KCC 19.11",
+      "stance": "partial",
+      "says": "La división dorsolateral frente a orbitofrontal tiene utilidad limitada porque muchas lesiones afectan ambas."
+    }
+  ],
+  "verdict": "supported"
+}

@@ -3,18 +3,18 @@
   "claim": "Millard-Gubler derecho: VI + VII periférico derechos + hemiparesia izquierda → Protuberancia ventrocaudal derecha",
   "sources": [
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.8",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "660-661",
-      "quote": "Slightly more laterally placed infarcts that involve the pontine basis and facial nerve fascicles without the abducens nucleus can cause ipsilateral facial weakness and contralateral hemiparesis (Millard–Gubler syndrome).",
-      "url": null
+      "section": "Tabla 14.8",
+      "stance": "supports",
+      "says": "Un infarto de la base de la protuberancia que alcanza el fascículo del VII sin el núcleo del VI da parálisis facial del mismo lado y hemiparesia opuesta (Millard-Gubler)."
     },
     {
-      "ref": "Blumenfeld, Neuroanatomy through Clinical Cases 3e (2021), Tabla 14.8",
-      "type": "textbook",
+      "src": "blumenfeld2021",
       "page": "661",
-      "quote": "When the basis pontis is involved together with the facial colliculus, there is ipsilateral facial weakness, an ipsilateral horizontal gaze palsy … and contralateral hemiparesis (Foville's syndrome).",
-      "url": null
+      "section": "Tabla 14.8",
+      "stance": "supports",
+      "says": "Si la lesión de la base pontina incluye el colículo facial, a la parálisis facial y la hemiparesia opuesta se suma una parálisis de la mirada hacia ese mismo lado (Foville)."
     }
   ],
   "verdict": "supported",

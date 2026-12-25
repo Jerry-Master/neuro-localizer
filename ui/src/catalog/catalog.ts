@@ -691,6 +691,12 @@ const reflexes: Section = {
 
 const nerveLabel = (r: string): Txt => NERVE_LABELS[r] ?? t('Territorio nervioso', 'Nerve territory')
 const regionLabel = (r: string): Txt => (r.startsWith('n.') ? nerveLabel(r) : t(`Dermatoma ${r}`, `Dermatome ${r}`))
+/** Body areas (ALG-F-14): where it is numb, without choosing a root or a nerve. */
+export const AREA_LABELS: Record<string, Txt> = {
+  face: t('Cara', 'Face'), perioral: t('Alrededor de la boca', 'Around the mouth'), shoulder: t('Hombro', 'Shoulder'), arm: t('Brazo', 'Upper arm'), forearm: t('Antebrazo', 'Forearm'),
+  hand: t('Mano', 'Hand'), fingers: t('Dedos de la mano', 'Fingers'), chest: t('Tórax', 'Chest'), abdomen: t('Abdomen', 'Abdomen'), thigh: t('Muslo', 'Thigh'), leg: t('Pierna', 'Lower leg'),
+  foot: t('Pie', 'Foot'), perineum: t('Periné', 'Perineum'),
+}
 const PATTERNS: [string, Txt][] = [
   ['hemibody', t('Hemicorporal', 'Hemibody')], ['stocking', t('En calcetín', 'Stocking')], ['stocking_glove', t('En guante y calcetín', 'Glove and stocking')],
   ['saddle', t('En silla de montar', 'Saddle')], ['suspended', t('Suspendido', 'Suspended')], ['crossed', t('Cruzado (cara y cuerpo)', 'Crossed (face and body)')],
@@ -705,6 +711,10 @@ const sensory: Section = {
     {
       id: 'sens.overall', title: t('Resumen por modalidad', 'Summary by modality'),
       fields: MODALITIES.map((m) => f(`/sensory/overall/${m}`, MODALITY_LABELS[m], 'seg', ['normal', 'abnormal'], { normal: 'normal' })),
+    },
+    {
+      id: 'sens.areas', title: t('Zonas del cuerpo', 'Body areas'), kind: 'regions',
+      fields: MODALITIES.flatMap((m) => Object.entries(AREA_LABELS).map(([a, lab]) => sensF(`/sensory/areas/${m}/${a}/{S}`, t(`${MODALITY_LABELS[m].es} · ${lab.es}`, `${MODALITY_LABELS[m].en} · ${lab.en}`)))),
     },
     {
       id: 'sens.dermatomes', title: t('Dermatomas', 'Dermatomes'), kind: 'regions',

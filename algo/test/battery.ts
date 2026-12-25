@@ -8,6 +8,7 @@ const D = S.$defs;
 const res = (n: any): any => { while (n?.$ref) n = D[n.$ref.split("/").pop()]; return n; };
 const keysOf = (pn: any): string[] => {
   const n = res(pn);
+  if (n?.enum?.includes("perioral")) return ["face", "hand", "foot", "perineum"]; // body areas: one per zone keeps the pair battery small
   if (n?.enum) return n.enum;
   if (n?.anyOf) return n.anyOf.flatMap(keysOf);
   if (n?.pattern?.includes("C[2-8]")) return ["C2", "C5", "C6", "C7", "C8", "T1", "T6", "T10", "L1", "L3", "L4", "L5", "S1", "S3", "S5"];
@@ -70,6 +71,10 @@ export const oneSigns = (): Sign[] => {
   }
   return out;
 };
+/** Local speed-up: NEUROLOC_SHARD="i/n" (1-based) keeps every n-th exam, so n processes cover the whole battery. Unset (npm test, CI) = everything. */
+const [SHARD, SHARDS] = ((globalThis as any).process?.env?.NEUROLOC_SHARD ?? "1/1").split("/").map(Number);
+export const sharded = <T>(xs: T[]): T[] => (SHARDS > 1 ? xs.filter((_, i) => i % SHARDS === SHARD - 1) : xs);
+export const shardCount = SHARDS;
 /** Deterministic PRNG (mulberry32). */
 export const rng = (seed: number) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 /** 2-sign combos: all cross-family pairs of a representative subset (first abnormal value per leaf, one per family-leaf)

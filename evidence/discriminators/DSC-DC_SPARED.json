@@ -1,0 +1,20 @@
+{
+  "id": "DSC-DC_SPARED",
+  "claim": "Dato que distingue hipótesis: vibración y posición conservadas (cordones posteriores respetados).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 5, \"Posterolateral column disease\"",
+      "stance": "supports",
+      "says": "La disfunción de cordones posteriores da pérdida de vibración y posición y ataxia sensitiva con Romberg positivo, respetando dolor y temperatura."
+    },
+    {
+      "src": "haines2015",
+      "page": "436",
+      "section": "Fig. 9-10, síndrome medular anterior",
+      "stance": "supports",
+      "says": "El síndrome medular anterior respeta vibración, posición y tacto fino mientras afecta fuerza, dolor y temperatura bajo el nivel."
+    }
+  ],
+  "verdict": "supported"
+}

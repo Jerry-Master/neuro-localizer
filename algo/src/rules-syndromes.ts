@@ -2,7 +2,7 @@
 // brainstem syndromes, isolated cranial nerves, cerebellum, vestibular neuritis, cord syndromes, motor neuron disease,
 // polyneuropathy, Guillain-Barré, myasthenia, myopathy, meralgia). ALL `pending` human clinical review.
 // Priors are log-odds frequency weights (⚑ order of magnitude, outpatient prevalence in Spain); discriminator weights ⚑.
-import { fn, sign, type Cond, type HL, type LocRule } from "./dsl.ts";
+import { HEMI_SENSORY, fn, sign, type Cond, type HL, type LocRule } from "./dsl.ts";
 import { ARM } from "./data/muscles.ts";
 import { CN } from "./families/cn.ts";
 import { PN } from "./families/pn.ts";
@@ -39,7 +39,7 @@ export const SYNDROME_RULES: LocRule[] = [
       structure: { atlas_id: "sub.{s}.vpl", es: "Tálamo {s}, núcleo ventral posterior (VPL/VPM)", en: "{s} thalamus, ventral posterior nucleus (VPL/VPM)" },
       syndrome: { code: "SYN.PURE_SENSORY_THALAMIC", es: "Síndrome sensitivo puro (talámico)", en: "Pure sensory (thalamic) syndrome" },
       territory: vt("terr.pca.{s}.thalamoperforating", "ACP {s_f}, ramas talámicas (pequeño vaso)", "{s} PCA thalamic branches (small vessel)"),
-      explains: ["/sensory/**", "/cranial_nerves/V/sensation/**/{S}"],
+      explains: HEMI_SENSORY,
       contradicts: [{ when: sign("SIGN.UMN_PATTERN", "any"), kind: "incompatible" }, { when: sign("SIGN.HORNER", "any"), kind: "incompatible" }],
       discriminators: [{ id: "DSC-CORTICAL_SENSORY", weight: -1 }],
       highlight: [{ atlas_id: "sub.{s}.vpl", role: "lesion" }, { atlas_id: "sub.{s}.vpm", role: "lesion" }, { atlas_id: "sub.{s}.thalamus", role: "lesion" },
@@ -49,14 +49,14 @@ export const SYNDROME_RULES: LocRule[] = [
       suggest: [{ pointer: "/sensory/cortical", es: "Estereognosia/grafestesia: si están alteradas, considerar corteza parietal.", en: "Stereognosis/graphesthesia: if impaired, consider parietal cortex." }] }),
 
   L("LOC-SUB-005", "side", { all: [sign("SIGN.HEMISENSORY_FACE_BODY_SAME_SIDE"), weakAny("S"), { not: sign("SIGN.APHASIA", "any") }, { not: sign("SIGN.NEGLECT", "any") }] },
-    "Hemiparesia y hemihipoestesia {S_f} de cara, brazo y pierna sin afasia ni negligencia: región talamocapsular {s} (tálamo ventral posterior + brazo posterior de la cápsula interna; síndrome sensitivomotor).",
-    "{S} hemiparesis and face-arm-leg sensory loss without aphasia or neglect: {s} thalamocapsular region (ventral posterior thalamus + internal capsule posterior limb; sensorimotor syndrome).",
+    "Hemiparesia y hemihipoestesia {S_f} de cara, brazo y pierna sin afasia ni negligencia: región talamocapsular {s} (tálamo ventral posterior + brazo posterior de la cápsula interna; síndrome sensitivomotor). Con hemianopsia homónima: territorio de la coroidea anterior.",
+    "{S} hemiparesis and face-arm-leg sensory loss without aphasia or neglect: {s} thalamocapsular region (ventral posterior thalamus + internal capsule posterior limb; sensorimotor syndrome). With homonymous hemianopia: anterior choroidal territory.",
     { level: "subcortical", lesionSide: "contra", prior: 0, lesion_pattern: "focal",
       structure: { atlas_id: "wm.{s}.internal_capsule_posterior_limb", es: "Región talamocapsular {s_f} (tálamo y brazo posterior de la cápsula interna)", en: "{s} thalamocapsular region (thalamus and internal capsule posterior limb)" },
       syndrome: { code: "SYN.SENSORIMOTOR_LACUNAR", es: "Síndrome sensitivomotor", en: "Sensorimotor syndrome" },
       territory: vt("terr.mca.{s}.lenticulostriate", "Perforantes lenticuloestriadas / talamogeniculadas (lado {s})", "{s} lenticulostriate / thalamogeniculate perforators"),
-      explains: [...hemi("S"), "/sensory/**", "/cranial_nerves/V/sensation/**/{S}"],
-      contradicts: [{ when: { val: "/cranial_nerves/II/visual_fields/pattern", in: HEMIANOPIA }, kind: "soft" }],
+      explains: [...hemi("S"), ...HEMI_SENSORY, "/cranial_nerves/II/visual_fields"],
+      contradicts: [],
       discriminators: [{ id: "DSC-CORTICAL_SIGNS", weight: -1 }, { id: "DSC-CORTICAL_SENSORY", weight: -1 }],
       highlight: [{ atlas_id: "wm.{s}.internal_capsule_posterior_limb", role: "lesion" }, { atlas_id: "sub.{s}.vpl", role: "lesion" }, { atlas_id: "sub.{s}.thalamus", role: "lesion" },
         { atlas_id: "terr.mca.{s}.lenticulostriate", role: "territory" }],
@@ -77,8 +77,8 @@ export const SYNDROME_RULES: LocRule[] = [
 
   L("LOC-CTX-004", "side", { all: [{ val: "/cranial_nerves/II/visual_fields/pattern", in: HEMIANOPIA }, { val: "/cranial_nerves/II/visual_fields/hemifield", in: ["{S}"] },
     { not: fn("weakIn", { side: "S" }) }, { not: fn("weakIn", { side: "O" }) }] },
-    "Hemianopsia homónima {S_f} sin déficit motor: corteza occipital (calcarina) {s_f}; las cuadrantanopsias orientan a radiación óptica temporal (superior) o parietal (inferior).",
-    "{S} homonymous hemianopia without motor deficit: {s} occipital (calcarine) cortex; quadrantanopias point to temporal (superior) or parietal (inferior) optic radiation.",
+    "Hemianopsia homónima {S_f} sin déficit motor: vía visual {s_f} por detrás del quiasma, lo más frecuente la corteza occipital (calcarina). Una cuadrantanopsia sola también es occipital en la mayoría de los casos; los signos temporales o parietales acompañantes orientan a la radiación óptica.",
+    "{S} homonymous hemianopia without motor deficit: {s} visual pathway behind the chiasm, most often the occipital (calcarine) cortex. An isolated quadrantanopia is also occipital in most cases; accompanying temporal or parietal signs point to the optic radiation.",
     { level: "cortex", lesionSide: "contra", prior: 0.5, lesion_pattern: "focal",
       structure: { atlas_id: "ctx.{s}.pericalcarine", es: "Corteza occipital {s_f} (calcarina)", en: "{s} occipital (calcarine) cortex" },
       syndrome: { code: "SYN.OCCIPITAL_HEMIANOPIA", es: "Hemianopsia homónima occipital", en: "Occipital homonymous hemianopia" },
@@ -93,13 +93,13 @@ export const SYNDROME_RULES: LocRule[] = [
       camera: { focus: "ctx.{s}.lobe_occipital", view: "medial_{s}" }, layers: ["cortex", "vessels"] },
     [{ when: { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_superior_quadrantanopia"] }, set: {
       level: "visual_pathway", sublevel: "retrochiasmal",
-      structure: { atlas_id: "wm.{s}.optic_radiation_meyer", es: "Asa de Meyer {s} (radiación óptica temporal) o banco inferior de la calcarina", en: "{s} Meyer's loop (temporal optic radiation) or lower calcarine bank" },
+      structure: { atlas_id: "wm.{s}.optic_radiation_meyer", es: "Corteza occipital {s_f} (banco inferior de la calcarina) o asa de Meyer (radiación óptica temporal)", en: "{s} occipital cortex (lower calcarine bank) or Meyer's loop (temporal optic radiation)" },
       syndrome: { code: "SYN.SUPERIOR_QUADRANTANOPIA", es: "Cuadrantanopsia homónima superior", en: "Superior homonymous quadrantanopia" },
       highlight: [{ atlas_id: "wm.{s}.optic_radiation_meyer", role: "lesion" }, { atlas_id: "ctx.{s}.pericalcarine.inferior_bank", role: "lesion" }],
       camera: { focus: "wm.{s}.optic_radiation_meyer", view: "lateral_{s}" } } },
     { when: { val: "/cranial_nerves/II/visual_fields/pattern", in: ["homonymous_inferior_quadrantanopia"] }, set: {
       level: "visual_pathway", sublevel: "retrochiasmal",
-      structure: { atlas_id: "wm.{s}.optic_radiation_parietal", es: "Radiación óptica parietal {s} o banco superior de la calcarina", en: "{s} parietal optic radiation or upper calcarine bank" },
+      structure: { atlas_id: "wm.{s}.optic_radiation_parietal", es: "Corteza occipital {s_f} (banco superior de la calcarina) o radiación óptica parietal", en: "{s} occipital cortex (upper calcarine bank) or parietal optic radiation" },
       syndrome: { code: "SYN.INFERIOR_QUADRANTANOPIA", es: "Cuadrantanopsia homónima inferior", en: "Inferior homonymous quadrantanopia" },
       highlight: [{ atlas_id: "wm.{s}.optic_radiation_parietal", role: "lesion" }, { atlas_id: "ctx.{s}.pericalcarine.superior_bank", role: "lesion" }],
       camera: { focus: "wm.{s}.optic_radiation_parietal", view: "lateral_{s}" } } }]),
@@ -128,8 +128,8 @@ export const SYNDROME_RULES: LocRule[] = [
       highlight: [{ atlas_id: "cn.2.m.chiasm", role: "lesion" }], camera: { focus: "cn.2.m.chiasm", view: "inferior" }, layers: ["cranial_nerves"] }),
 
   L("LOC-CTX-005", "side", { all: [{ any: [sign("SIGN.HEMIPARESIS_LEG_GT_ARM"), { all: [sign("SIGN.MONOPARESIS_LEG"), sign("SIGN.UMN_PATTERN")] }] }] },
-    "Paresia {S_f} de predominio crural con signos de primera motoneurona: corteza frontal medial (paracentral) {s_f}, territorio de la arteria cerebral anterior; apoyan la liberación frontal, la abulia y la incontinencia urinaria.",
-    "{S} leg-predominant weakness with UMN signs: {s} medial frontal (paracentral) cortex, anterior cerebral artery territory; frontal release, abulia and urinary incontinence support it.",
+    "Paresia {S_f} de predominio crural con signos de primera motoneurona: corteza frontal medial (paracentral) {s_f}, territorio de la arteria cerebral anterior; apoyan la liberación frontal, la abulia y la incontinencia urinaria. Sin esos signos, el predominio crural es más a menudo subcortical o de tronco que cortical.",
+    "{S} leg-predominant weakness with UMN signs: {s} medial frontal (paracentral) cortex, anterior cerebral artery territory; frontal release, abulia and urinary incontinence support it. Without them, leg predominance is more often subcortical or brainstem than cortical.",
     { level: "cortex", lesionSide: "contra", prior: 0, lesion_pattern: "focal",
       structure: { atlas_id: "ctx.{s}.paracentral", es: "Corteza frontal medial {s_f} (lóbulo paracentral)", en: "{s} medial frontal cortex (paracentral lobule)" },
       syndrome: { code: "SYN.ACA", es: "Síndrome de la arteria cerebral anterior", en: "Anterior cerebral artery syndrome" },
@@ -283,7 +283,9 @@ export const SYNDROME_RULES: LocRule[] = [
       structure: { atlas_id: "sc.{from}.m.cord", es: "Médula cervical {range} (mielopatía)", en: "Cervical cord {range} (myelopathy)" },
       syndrome: { code: "SYN.CERVICAL_MYELOPATHY", es: "Mielopatía cervical", en: "Cervical myelopathy" }, territory: null,
       explains: ["/motor/**", "/reflexes/**", "/sensory/**", "/coordination/**", "/gait/**", "/sphincters/*"],
-      contradicts: [{ when: abn("/cranial_nerves/**", "/mental_status/**", "/speech/*"), kind: "incompatible" }],
+      // ALG-B-13: brisk knees with both ankle jerks lost and a stocking sensory loss: the cord does not produce the distal part (associated polyneuropathy).
+      contradicts: [{ when: abn("/cranial_nerves/**", "/mental_status/**", "/speech/*"), kind: "incompatible" },
+        { when: { all: [fn("distalSensoryBilateral"), fn("abn", { items: [{ g: "/reflexes/deep_tendon/achilles/L", v: ["0", "1+"] }] }), fn("abn", { items: [{ g: "/reflexes/deep_tendon/achilles/R", v: ["0", "1+"] }] })] }, kind: "incompatible" }],
       discriminators: [{ id: "DSC-SENSORY_ANY", weight: 1 }, { id: "DSC-BULBAR_LMN", weight: -3 }, { id: "DSC-ARMS_GT_LEGS", weight: -1 }, { id: "DSC-SUSPENDED", weight: -1 }],
       highlight: [{ atlas_id: "sc.{from}.m.cord", role: "lesion" }, ...BILAT("sc.{from}.{x}.lateral_corticospinal"), ...BILAT("sc.{from}.{x}.fasciculus_cuneatus"), ...BILAT("sc.{from}.{x}.ventral_horn")],
       spans: [{ tract: "lateral_corticospinal", side: "l", role: "pathway", whole: true }, { tract: "lateral_corticospinal", side: "r", role: "pathway", whole: true }],
@@ -357,7 +359,7 @@ export const SYNDROME_RULES: LocRule[] = [
     "Paraparesia con signos de primera motoneurona en ambas piernas, brazos normales, sin nivel sensitivo y sin hallazgos supraespinales: médula torácica (vías corticoespinales laterales por debajo de T1), altura no determinable; el nivel sensitivo la fija.",
     "Paraparesis with bilateral leg upper motor neuron signs, normal arms, no sensory level and no supraspinal findings: thoracic cord (lateral corticospinal tracts below T1), height undetermined; a sensory level fixes it.",
     { frame: "system_side", level: "spinal_cord", lesionSide: "bilateral", span: "transverse", prior: 0, cap: 0.7, lesion_pattern: "transverse",
-      structure: { atlas_id: "sc.t6.m.cord", es: "Médula torácica (altura no determinable: falta nivel sensitivo)", en: "Thoracic cord (height undetermined: no sensory level)" },
+      structure: { atlas_id: "sc.t6.m.cord", es: "Médula torácica, o cervical con brazos aún normales (altura no determinable: falta nivel sensitivo)", en: "Thoracic cord, or cervical with still normal arms (height undetermined: no sensory level)" },
       syndrome: null, territory: null,
       explains: ["/motor/groups/*/*", "/motor/tone/lower_limb/*", "/reflexes/deep_tendon/patellar/*", "/reflexes/deep_tendon/achilles/*", "/reflexes/plantar/*", "/reflexes/clonus/**", "/reflexes/pyramidal_signs/**",
         "/sensory/**", "/sphincters/*", "/reflexes/superficial/**", "/gait/**", "/coordination/heel_shin/*"],
@@ -463,26 +465,26 @@ export const SYNDROME_RULES: LocRule[] = [
      { when: { not: fn("areflexia") }, set: { prior: -1.5, cap: 0.5, approximate: true } }]),
 
   L("LOC-NMJ-001", "none", abn("/fatigability/**"),
-    "Debilidad fatigable (ptosis, diplopía, bulbar o de miembros) con pupilas, sensibilidad y reflejos normales: unión neuromuscular (patrón de miastenia gravis).",
-    "Fatigable weakness (ptosis, diplopia, bulbar or limb) with normal pupils, sensation and reflexes: neuromuscular junction (myasthenia gravis pattern).",
+    "Debilidad fatigable (ptosis, diplopía, bulbar o de miembros) con pupilas y sensibilidad normales y reflejos conservados (a veces algo disminuidos): unión neuromuscular (patrón de miastenia gravis).",
+    "Fatigable weakness (ptosis, diplopia, bulbar or limb) with normal pupils and sensation and preserved (sometimes slightly reduced) reflexes: neuromuscular junction (myasthenia gravis pattern).",
     { level: "nmj", lesionSide: "bilateral", prior: 1, lesion_pattern: "diffuse",
       structure: { atlas_id: "", es: "Unión neuromuscular (de forma difusa)", en: "Neuromuscular junction (diffuse)" },
       syndrome: { code: "SYN.MYASTHENIC", es: "Síndrome miasténico", en: "Myasthenic syndrome" }, territory: null,
       explains: ["/fatigability/**", "/cranial_nerves/eyelids/**", "/cranial_nerves/eom/**", "/cranial_nerves/IX_X/**", "/cranial_nerves/VII/**", "/cranial_nerves/XI/**", "/speech/*", "/motor/groups/**"],
       contradicts: [{ when: abn("/cranial_nerves/pupils/**"), kind: "incompatible" }, { when: abn("/sensory/**"), kind: "incompatible" }, { when: UMN_ANY, kind: "incompatible" }],
-      discriminators: [{ id: "DSC-AREFLEXIA", weight: -2 }],
+      discriminators: [{ id: "DSC-REFLEXES_ABSENT", weight: -2 }],
       highlight: [], camera: { focus: "", view: "auto" }, layers: [],
       suggest: [{ pointer: "/cranial_nerves/IX_X", es: "Función bulbar y respiratoria: la crisis miasténica es una urgencia.", en: "Bulbar and respiratory function: myasthenic crisis is an emergency." }] }),
 
   L("LOC-MUS-001", "none", { all: [fn("proximalSym"), { not: UMN_ANY }] },
-    "Debilidad proximal y simétrica de cinturas con reflejos y sensibilidad conservados: músculo (patrón miopático).",
-    "Symmetric proximal (limb-girdle) weakness with preserved reflexes and sensation: muscle (myopathic pattern).",
+    "Debilidad proximal y simétrica de cinturas con sensibilidad normal y reflejos conservados o disminuidos en proporción a la debilidad: músculo (patrón miopático).",
+    "Symmetric proximal (limb-girdle) weakness with normal sensation and reflexes preserved or reduced in proportion to the weakness: muscle (myopathic pattern).",
     { level: "muscle", lesionSide: "bilateral", prior: 0, lesion_pattern: "diffuse",
       structure: { atlas_id: "", es: "Músculo (de forma difusa, de predominio proximal)", en: "Muscle (diffuse, proximal predominance)" },
       syndrome: { code: "SYN.MYOPATHY", es: "Síndrome miopático", en: "Myopathic syndrome" }, territory: null,
-      explains: ["/motor/groups/**", "/motor/atrophy/**", "/motor/scapular_winging/*", "/gait/**", "/motor/tone/**", "/cranial_nerves/XI/**"],
+      explains: ["/motor/groups/**", "/motor/atrophy/**", "/motor/scapular_winging/*", "/reflexes/deep_tendon/**", "/gait/**", "/motor/tone/**", "/cranial_nerves/XI/**"],
       contradicts: [{ when: abn("/sensory/**"), kind: "incompatible" }],
-      discriminators: [{ id: "DSC-FATIGABLE", weight: -2 }, { id: "DSC-AREFLEXIA", weight: -2 }],
+      discriminators: [{ id: "DSC-FATIGABLE", weight: -2 }, { id: "DSC-REFLEXES_ABSENT", weight: -2 }],
       highlight: [], camera: { focus: "", view: "auto" }, layers: [] }),
 
   PN("LOC-PN-050"),

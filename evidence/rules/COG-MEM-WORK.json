@@ -1,0 +1,27 @@
+{
+  "id": "COG-MEM-WORK",
+  "claim": "Patrón de memoria → memoria de trabajo: corteza prefrontal dorsolateral.",
+  "sources": [
+    {
+      "src": "blumenfeld2021",
+      "page": "844",
+      "section": "§ memoria de trabajo",
+      "stance": "supports",
+      "says": "La memoria de trabajo requiere corteza prefrontal dorsolateral y no depende del temporal medial."
+    },
+    {
+      "src": "brazis2022",
+      "section": "Cap. 20, «Memory Disturbances», párr. 5",
+      "stance": "supports",
+      "says": "La corteza frontal sustenta la memoria de trabajo, con almacenamiento lateralizado según material (verbal izquierdo, espacial derecho)."
+    },
+    {
+      "src": "waxman2011",
+      "page": "262",
+      "section": "Cap. 21, Memoria y aprendizaje",
+      "stance": "partial",
+      "says": "El recuerdo inmediato, como repetir una serie corta, se atribuye a la corteza auditiva de asociación."
+    }
+  ],
+  "verdict": "supported"
+}
