@@ -136,37 +136,53 @@
     {
       "id": "h2",
       "rank": 2,
-      "level": "spinal_cord",
-      "span": {
-        "from": "t5",
-        "to": "t6"
-      },
-      "side": "L",
+      "level": "cortex",
+      "sublevel": "medial_frontal",
+      "side": "bilateral",
       "structure": {
-        "atlas_id": "sc.t5.l.hemicord",
-        "label": "Hemimédula izquierda T5–T6",
-        "short_label": "Hemimédula izquierda T5–T6"
+        "atlas_id": "ctx.l.paracentral",
+        "label": "Corteza frontal medial bilateral (ambos lóbulos paracentrales)",
+        "short_label": "Corteza frontal medial bilateral"
       },
       "compatibility": "less",
       "specificity": "specific",
       "syndrome": {
-        "code": "SYN.BROWN_SEQUARD",
-        "label": "Síndrome de Brown-Séquard (hemisección medular)"
+        "code": "SYN.PARASAGITTAL",
+        "label": "Síndrome parasagital (paraparesia cortical)"
       },
-      "vascular_territory": null,
-      "lesion_pattern": "hemisection",
+      "vascular_territory": {
+        "atlas_id": "terr.aca.l.main",
+        "label": "ACA de ambos lados — territorio vascular compatible con el patrón (no implica etiología)"
+      },
+      "lesion_pattern": "focal",
       "lesion_type": "unspecified",
-      "score": 19.5,
-      "prior": 0,
+      "score": 19,
+      "prior": -1,
       "score_breakdown": {
         "explained": 25,
-        "unexplained": 5,
+        "unexplained": 0,
         "hard": 0,
-        "incompatible": 0,
-        "soft": 1,
-        "discriminators": 0
+        "incompatible": 5,
+        "soft": 0,
+        "discriminators": -1
       },
-      "discriminators": [],
+      "discriminators": [
+        {
+          "id": "DSC-SENSORY_ANY",
+          "weight": -1,
+          "label": "alteración sensitiva objetiva",
+          "findings": [
+            "/sensory/level/light_touch/L",
+            "/sensory/level/light_touch/R",
+            "/sensory/level/pain_temp/L",
+            "/sensory/level/pain_temp/R",
+            "/sensory/overall/light_touch",
+            "/sensory/overall/pain_temp",
+            "/sensory/overall/proprioception",
+            "/sensory/overall/vibration"
+          ]
+        }
+      ],
       "confidence": 0,
       "explains": [
         "/motor/groups/hip_flexion/R",
@@ -179,39 +195,39 @@
         "/motor/groups/ankle_dorsiflexion/L",
         "/motor/groups/ankle_plantarflexion/R",
         "/motor/groups/ankle_plantarflexion/L",
+        "/motor/tone/lower_limb/R",
         "/motor/tone/lower_limb/L",
+        "/reflexes/deep_tendon/patellar/R",
         "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/R",
         "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
         "/reflexes/plantar/L",
+        "/reflexes/clonus/ankle/R",
         "/reflexes/clonus/ankle/L",
         "/sensory/overall/pain_temp",
         "/sensory/overall/light_touch",
         "/sensory/overall/vibration",
         "/sensory/overall/proprioception",
-        "/sensory/level/pain_temp/R",
+        "/sphincters/bladder"
+      ],
+      "unexplained": [],
+      "contradicting": [
         "/sensory/level/pain_temp/L",
-        "/sensory/level/light_touch/R",
         "/sensory/level/light_touch/L",
-        "/sphincters/bladder",
+        "/sensory/level/pain_temp/R",
+        "/sensory/level/light_touch/R",
         "/sphincters/anal_tone"
       ],
-      "unexplained": [
-        "/motor/tone/lower_limb/R",
-        "/reflexes/deep_tendon/patellar/R",
-        "/reflexes/deep_tendon/achilles/R",
-        "/reflexes/plantar/R",
-        "/reflexes/clonus/ankle/R"
-      ],
-      "contradicting": [],
       "reasoning_step_ids": [
         "S1",
-        "S2",
         "S7",
         "S8"
       ],
       "rule_ids": [
-        "LOC-SC-002",
-        "RNK-PARS-001"
+        "LOC-CTX-012",
+        "RNK-PARS-001",
+        "RNK-DISC-001"
       ]
     }
   ],
@@ -380,42 +396,77 @@
     {
       "id": "S7",
       "stage": "localize",
-      "template_id": "loc.sc.002",
+      "template_id": "loc.ctx.012",
       "params": {
-        "side": "L",
-        "opposite_side": "R",
-        "n_strong": 3,
-        "n_support": 0,
-        "level": "T7",
-        "lesion_side": "L",
-        "from": "T5",
-        "to": "T6"
+        "lesion_side": "bilateral",
+        "discriminators": "DSC-SENSORY_ANY:-1"
       },
-      "text": "Signos de primera motoneurona y cordones posteriores del lado izquierdo con vía espinotalámica del lado derecho: hemisección medular izquierda; segmento T5–T6 = intersección de niveles (±1).",
+      "text": "Paraparesia con signos de primera motoneurona en ambas piernas y brazos normales: además de la médula torácica, la corteza motora de las piernas en ambos lóbulos paracentrales (cara medial de los lóbulos frontales, territorio de ambas arterias cerebrales anteriores; p. ej. un meningioma parasagital). Apoyan la liberación frontal, la abulia y la incontinencia; un nivel sensitivo o una pérdida termoalgésica disociada la descartan. En contra: alteración sensitiva objetiva.",
       "supporting_findings": [
+        "/motor/groups/hip_flexion/L",
+        "/motor/groups/knee_extension/L",
+        "/motor/groups/knee_flexion/L",
+        "/motor/groups/ankle_dorsiflexion/L",
+        "/motor/groups/ankle_plantarflexion/L",
+        "/motor/groups/hip_flexion/R",
+        "/motor/groups/knee_extension/R",
+        "/motor/groups/knee_flexion/R",
+        "/motor/groups/ankle_dorsiflexion/R",
+        "/motor/groups/ankle_plantarflexion/R",
+        "/motor/groups/shoulder_abduction/L",
+        "/motor/groups/elbow_flexion/L",
+        "/motor/groups/elbow_extension/L",
+        "/motor/groups/wrist_extension/L",
+        "/motor/groups/finger_flexion/L",
+        "/motor/groups/finger_abduction/L",
+        "/motor/groups/shoulder_abduction/R",
+        "/motor/groups/elbow_flexion/R",
+        "/motor/groups/elbow_extension/R",
+        "/motor/groups/wrist_extension/R",
+        "/motor/groups/finger_flexion/R",
+        "/motor/groups/finger_abduction/R",
         "/reflexes/plantar/L",
-        "/motor/tone/lower_limb/L",
         "/reflexes/clonus/ankle/L",
-        "/sensory/level/pain_temp/R"
+        "/motor/tone/lower_limb/L",
+        "/reflexes/deep_tendon/patellar/L",
+        "/reflexes/deep_tendon/achilles/L",
+        "/reflexes/plantar/R",
+        "/reflexes/clonus/ankle/R",
+        "/motor/tone/lower_limb/R",
+        "/reflexes/deep_tendon/patellar/R",
+        "/reflexes/deep_tendon/achilles/R",
+        "/sensory/level/light_touch/L",
+        "/sensory/level/light_touch/R",
+        "/sensory/level/pain_temp/L",
+        "/sensory/level/pain_temp/R",
+        "/sensory/overall/light_touch",
+        "/sensory/overall/pain_temp",
+        "/sensory/overall/proprioception",
+        "/sensory/overall/vibration"
       ],
       "rule_ids": [
-        "LOC-SC-002"
+        "LOC-CTX-012"
       ],
-      "supporting_steps": [
-        "S2"
-      ]
+      "supporting_steps": []
     },
     {
       "id": "S8",
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-SC-001:30:0:0.95,LOC-SC-002:19.5:0:0"
+        "ranking": "LOC-SC-001:30:0:0.95,LOC-CTX-012:19:-1:0"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
-      "supporting_findings": [],
+      "supporting_findings": [
+        "/sensory/level/pain_temp/L",
+        "/sensory/level/light_touch/L",
+        "/sensory/level/pain_temp/R",
+        "/sensory/level/light_touch/R",
+        "/sphincters/anal_tone"
+      ],
       "rule_ids": [
-        "RNK-PARS-001"
+        "RNK-PARS-001",
+        "RNK-DISC-001"
       ],
       "supporting_steps": [
         "S6",
@@ -435,15 +486,31 @@
         "confidence": 0.95,
         "hypothesis": "h1",
         "label": "Médula a nivel T7 o por encima, transversa (con frecuencia T5–T7)"
-      }
-    ],
-    "spans": [
+      },
       {
-        "atlas_id": "sc.l.hemicord",
-        "from": "t5",
-        "to": "t6",
+        "atlas_id": "ctx.l.paracentral",
         "role": "candidate",
         "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Corteza frontal medial bilateral (ambos lóbulos paracentrales)"
+      },
+      {
+        "atlas_id": "ctx.r.paracentral",
+        "role": "candidate",
+        "lesion_type": "unspecified",
+        "confidence": 0,
+        "hypothesis": "h2",
+        "label": "Corteza frontal medial bilateral (ambos lóbulos paracentrales)"
+      },
+      {
+        "atlas_id": "terr.aca.l.main",
+        "role": "territory",
+        "hypothesis": "h2"
+      },
+      {
+        "atlas_id": "terr.aca.r.main",
+        "role": "territory",
         "hypothesis": "h2"
       }
     ],

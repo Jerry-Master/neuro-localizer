@@ -26,8 +26,8 @@ const TIE_EPS = 0.10;
 /** A single lesion that wins only because the multifocal gate vetoed a better-scoring pair is CONTESTED (PR #27 review I-03): never above this confidence. */
 const CONTESTED_CAP = 0.6;
 export const SCHEMA_VERSION = "0.5.0";
-export const ENGINE_VERSION = "0.13.1";
-export const RULESET_VERSION = "0.23.0";
+export const ENGINE_VERSION = "0.14.0";
+export const RULESET_VERSION = "0.24.0";
 /** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
  *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
 const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string } } }[]): number[] => {
@@ -111,6 +111,18 @@ const sideAgrees = (g: string, value: unknown) => {
   const v = value as any, k = v?.side ?? v?.eye ?? v?.hemifield;
   return k === undefined || k === s || k === "both" || k === "bilateral";
 };
+/** `never` globs: «#R» needs that side and no other («bilateral» is not excluded: half of it is this lesion's). */
+const neverBy = (globs: string[], f: Fact) => globs.some((g) => {
+  const s = g.split("#")[1], v = f.value as any;
+  const only = g.split("=")[1]; // «…=a|b»: only when the value (or its `pattern`) is one of these
+  if (only) return matches([g.split("=")[0]], f.pointer) && only.split("|").includes(typeof v === "string" ? v : v?.pattern);
+  return matches([g], f.pointer) && (!s || (typeof v === "string" ? v : v?.side ?? v?.eye ?? v?.hemifield) === s);
+});
+/** 0.24.0: lesions beyond the anterior horn (and the conus) lower a tendon reflex, they never leave it at 4+. A 3+ is only left unexplained: it can be normal. */
+const LMN_LEVELS = new Set(["root", "plexus", "peripheral_nerve", "nmj", "muscle"]);
+const briskFor = (tpl: { level: string; sublevel?: string }, f: Fact) => (LMN_LEVELS.has(tpl.level) || tpl.sublevel === "conus")
+  && f.pointer.startsWith("/reflexes/deep_tendon/") && (f.value === "3+" || f.value === "4+");
+const INCOMPATIBLE_CAP = 0.6;
 const explainedBy = (globs: string[], f: Fact) => globs.some((g) => sideAgrees(g, f.value) && matches([g], f.pointer));
 
 /** Cord span from sensory levels (first-abnormal segments). STT level → lesion 1–2 segments
@@ -144,6 +156,7 @@ interface DiscHit { id: string; weight: number; label: string; findings: string[
 interface Hyp {
   rule: LocRule; order: number; S?: Side; root?: string; tpl: HypTemplate; lesion: SideCode; span?: { from: string; to: string; sens?: string };
   explains: string[]; /** subset of explains matched by a non-broad glob (PR #27 gate) */ explainsSpecific: string[]; unexplained: string[]; contradicting: string[]; signIds: string[]; cites: string[]; discs: DiscHit[];
+  /** only findings of the other side are left unexplained */ otherSide: boolean;
   breakdown: { explained: number; unexplained: number; hard: number; incompatible: number; soft: number; discriminators: number };
   fit: number; prior: number; params: Params; ctx: Ctx;
   /** abnormal findings cited by each "incompatible" clause (multifocal: a partner lesion may explain them) */
@@ -286,16 +299,27 @@ export const localize = (examIn: any, options: Options = {}): any => {
         if (d.weight < 0) contra.push(...findings.filter((p) => !matches(globs, p)));
       }
       bd.discriminators = r2(bd.discriminators);
+      const never = (tpl.never ?? []).map((g) => subSide(g, S));
+      const clonic = norm.abnormal.filter((f: Fact) => f.value === "4+" && briskFor(tpl, f) && !contra.includes(f.pointer) && explainedBy(globs, f)).map((f) => f.pointer);
+      if (clonic.length) {
+        contra.push(...clonic); bd.incompatible += clonic.length; incClauses.push(clonic);
+        tpl = { ...tpl, cap: Math.min(tpl.cap ?? 1, 0.5), approximate: true };
+      }
+      // One lesion with an examined finding it cannot produce is never a sure answer (a second lesion may explain it: `mf` has its own confidence).
+      if (incClauses.some((c) => c.length)) tpl = { ...tpl, cap: Math.min(tpl.cap ?? 1, INCOMPATIBLE_CAP), approximate: true };
       const contraSet = new Set(contra);
-      const explains = norm.abnormal.filter((f: Fact) => !contraSet.has(f.pointer) && explainedBy(globs, f)).map((f) => f.pointer);
+      const explains = norm.abnormal.filter((f: Fact) => !contraSet.has(f.pointer) && explainedBy(globs, f) && !neverBy(never, f) && !briskFor(tpl, f)).map((f) => f.pointer);
       const specGlobs = globs.filter((g) => !BROAD_GLOB.test(g));
       const explainsSpecific = norm.abnormal.filter((f: Fact) => explains.includes(f.pointer) && explainedBy(specGlobs, f)).map((f) => f.pointer);
       const unexplained = norm.abnormal.filter((f) => !contraSet.has(f.pointer) && !explains.includes(f.pointer)).map((f) => f.pointer);
+      // a sign that localizes on its own stays valid with something of the other side left over, but is not sure any more
+      const otherSide = !!tpl.clearSign && unexplained.length > 0 && norm.abnormal.filter((f) => unexplained.includes(f.pointer)).every((f) => neverBy(never, f));
+      if (otherSide) tpl = { ...tpl, cap: Math.min(tpl.cap ?? 1, INCOMPATIBLE_CAP), approximate: true };
       // MedBot ronda 3 (RNK-PARS-001): findings that are only weak evidence (MRC 4+/5−) weigh 0.5.
       bd.explained = r2(explains.reduce((a, x) => a + wt(x), 0)); bd.unexplained = r2(unexplained.reduce((a, x) => a + wt(x), 0));
       const w = RANK_RULE.weights;
       const fit = r2(bd.explained * w.explained - bd.unexplained * w.unexplained - bd.hard * w.hard - bd.incompatible * w.incompatible - bd.soft * w.soft + bd.discriminators);
-      return { rule, order, S, root: rule.root, tpl, lesion, span, explains, explainsSpecific, unexplained, contradicting: uniq(contra), signIds: uniq(r.signIds),
+      return { rule, order, S, root: rule.root, otherSide, tpl, lesion, span, explains, explainsSpecific, unexplained, contradicting: uniq(contra), signIds: uniq(r.signIds),
         cites: uniq(r.cites), discs, breakdown: bd, fit, prior: tpl.prior, params: { ...r.params }, ctx,
         incClauses, disc: discs.map((d) => ({ weight: d.weight, findings: d.findings })) };
     };
@@ -321,7 +345,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
   // ALG-F-13: a sign that localizes on its own (INO, one ocular nerve, homonymous hemianopia; `clearSign`) and leaves nothing unexplained needs no
   // second concordant finding: the null term weighs less for that exam only.
   const best = sortH(hyps.filter((h) => !h.rule.coarse))[0];
-  const NULL_KEY = best?.tpl.clearSign && !best.unexplained.length ? RANK_RULE.nullKeyClear : RANK_RULE.nullKey;
+  const NULL_KEY = best?.tpl.clearSign && (!best.unexplained.length || best.otherSide) ? RANK_RULE.nullKeyClear : RANK_RULE.nullKey;
   let unknown = 1;
   const rankSet = (xs: Hyp[], cap: number, minC: number) => {
     sortH(xs);
@@ -425,7 +449,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
     const stored: Params = { ...sideParams(h.S), ...h.params, lesion_side: h.lesion, ...(h.root ? { root: h.root } : {}),
       ...(h.span ? { from: h.span.from, to: h.span.to } : {}), ...(h.discs.length ? { discriminators: h.discs.map((d) => `${d.id}:${d.weight}`).join(",") } : {}) };
     const deps = h.signIds.map((d) => signStep.get(d)!).filter(Boolean);
-    return step("localize", h.rule.id.toLowerCase().replaceAll("-", "."), render(h.rule.text[locale], { ...renderParams(stored), ...label }) + discText(h),
+    return step("localize", h.rule.id.toLowerCase().replaceAll("-", "."), render((h.tpl.text ?? h.rule.text)[locale], { ...renderParams(stored), ...label }) + discText(h),
       uniq([...h.cites, ...h.discs.flatMap((d) => d.findings)]), [h.rule.id], { supporting_steps: deps }, stored);
   });
   const ranking = kept.map(({ h, c }) => `${h.rule.id}:${h.fit}:${h.prior}:${c}`).join(",");

@@ -230,7 +230,7 @@
       "params": {
         "lesion_side": "bilateral"
       },
-      "text": "Debilidad fatigable (ptosis, diplopía, bulbar o de miembros) con pupilas y sensibilidad normales y reflejos conservados (a veces algo disminuidos): unión neuromuscular (patrón de miastenia gravis).",
+      "text": "Debilidad fatigable (ptosis, diplopía, bulbar o de miembros): unión neuromuscular (patrón de miastenia gravis). Lo esperable es que las pupilas y la sensibilidad sean normales y los reflejos estén conservados o algo disminuidos.",
       "supporting_findings": [
         "/fatigability/ptosis/L",
         "/fatigability/diplopia",

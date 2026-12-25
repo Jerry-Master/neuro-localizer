@@ -133,6 +133,12 @@ Orden: por comienzo del intervalo y, si coincide, la menos precisa primero (`202
 - (3) Hemiparesia con pérdida de posición en el lado contrario: ninguna lesión única del motor la explica; el hallazgo se muestra como no explicado.
 - (4) No reproducido en esta ronda (el pie caído sí se reprodujo después, ver D-0.23.0): el Lasègue con Lhermitte mantiene L5 en 0,95 con el Lhermitte sin explicar.
 
+## D-0.24.0 — Ruleset 0.24.0: quinta ronda de pruebas (2026-12-25, ⚑ pendiente de Jose y de validación clínica)
+- (1) Criterio propio: tope 0,6 con un hallazgo incompatible, tope 0,5 con un reflejo 4+ en una lesión periférica, y 3+ solo «sin explicar».
+- (2) El reflejo de prensión se atribuye al hemisferio contrario a la mano. El palmomentoniano no se lateraliza: sigue explicado en los dos lados.
+- (3) Una hemimédula deja sin explicar la termoalgesia del mismo lado anotada por nivel o por zonas. Por dermatomas sí la explica: es la banda del segmento lesionado.
+- (4) Negligencia, hemiparesia izquierda y afasia con lenguaje en el hemisferio izquierdo: se nombra la corteza derecha y la afasia queda sin explicar. Puede ser una afasia cruzada o una segunda lesión.
+
 ## D-0.23.0 — Ruleset 0.23.0: cuarta ronda de pruebas (2026-12-25, ⚑ pendiente de Jose y de validación clínica)
 - (1) Criterio propio: tope 0,6 del pie caído sin inversión explorada, prior 1 de T1 y L3, peso de la miotonía contra Lambert-Eaton y tope 0,5 de la pérdida distal de vibración y posición.
 - (2) El pie caído de D-0.22.0 (4) era un fallo real: se había probado con varios músculos peroneos, no con la dorsiflexión sola y la hipoestesia por zona.

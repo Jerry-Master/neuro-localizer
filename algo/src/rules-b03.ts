@@ -29,7 +29,8 @@ export const B03_RULES: LocRule[] = [
   // hypo/areflexia = central motor pathway (acute phase), never multiple roots. Height open (frame).
   // MedBot PR #8 #2: (a) ≥2 weak groups per limb or a clearly weak (≤3) group; (b) soft vs same-side ataxia; (c) {s_f}.
   L("LOC-SUB-006", "side", { all: [LIMB_WEAK("arm"), LIMB_WEAK("leg"), { not: fn("weakIn", { side: "O", definite: false }) },
-      { not: sign("SIGN.UMN_PATTERN") }, { not: LMN_LOCAL("S") }, { not: abn("/sensory/regions/**") }] },
+      { not: sign("SIGN.UMN_PATTERN") }, { not: LMN_LOCAL("S") }, { not: abn("/sensory/regions/**") },
+      { not: sign("SIGN.NEGLECT") }, { not: sign("SIGN.APHASIA", "any") }] },
     "Debilidad de brazo y pierna {S} sin signos de primera motoneurona explorados (o con hipo/arreflexia, posible en fase aguda): vía corticoespinal {s_f}; una sola raíz o nervio no afecta brazo y pierna a la vez. La altura queda abierta: si la cara está respetada, también puede ser la médula cervical alta {S_f}.",
     "{S} arm and leg weakness without upper motor neuron signs examined (or with hypo/areflexia, possible in the acute phase): {s} corticospinal pathway; no single root or nerve affects arm and leg together. Height open: if the face is spared, the {S} upper cervical cord is also possible.",
     { frame: "system_side", level: "subcortical", lesionSide: "contra", prior: 0, lesion_pattern: "focal",

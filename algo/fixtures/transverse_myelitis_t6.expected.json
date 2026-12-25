@@ -147,11 +147,11 @@
       "vascular_territory": null,
       "lesion_pattern": "hemisection",
       "lesion_type": "unspecified",
-      "score": 19.5,
+      "score": 17.5,
       "prior": 0,
       "score_breakdown": {
-        "explained": 23,
-        "unexplained": 3,
+        "explained": 22,
+        "unexplained": 4,
         "hard": 0,
         "incompatible": 0,
         "soft": 1,
@@ -178,7 +178,6 @@
         "/sensory/overall/vibration",
         "/sensory/overall/proprioception",
         "/sensory/level/pain_temp/R",
-        "/sensory/level/pain_temp/L",
         "/sensory/level/light_touch/R",
         "/sensory/level/light_touch/L",
         "/gait/pattern",
@@ -187,7 +186,8 @@
       "unexplained": [
         "/reflexes/deep_tendon/patellar/R",
         "/reflexes/deep_tendon/achilles/R",
-        "/reflexes/plantar/R"
+        "/reflexes/plantar/R",
+        "/sensory/level/pain_temp/L"
       ],
       "contradicting": [],
       "reasoning_step_ids": [
@@ -384,7 +384,7 @@
       "stage": "rank",
       "template_id": "rnk.pars.001",
       "params": {
-        "ranking": "LOC-SC-001:26:0:0.95,LOC-SC-002:19.5:0:0"
+        "ranking": "LOC-SC-001:26:0:0.95,LOC-SC-002:17.5:0:0"
       },
       "text": "Las posibilidades se ordenan según los hallazgos que explican y los que contradicen, con un ajuste por la frecuencia de cada localización; lo no explorado no cuenta. El peso relativo no es una probabilidad ni un diagnóstico.",
       "supporting_findings": [],
