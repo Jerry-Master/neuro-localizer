@@ -2618,6 +2618,9 @@
             },
             "lhermitte": {
               "$ref": "#/$defs/presence"
+            },
+            "facilitation": {
+              "$ref": "#/$defs/presence"
             }
           }
         },

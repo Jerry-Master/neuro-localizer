@@ -402,14 +402,12 @@
       "rule_ids": [
         "LOC-CTX-005"
       ],
-      "reason": "Ayuda a distinguir «Corteza frontal medial izquierda» de «Hemimédula derecha torácica T1–T12»: si es normal → Corteza frontal medial izquierda; si está alterado → Corteza frontal medial izquierda.",
+      "reason": "No cambia la primera opción, pero aclara cuánto pesa «Hemimédula derecha torácica T1–T12» frente a «Corteza frontal medial izquierda».",
       "discriminates": [
         "h1",
         "h2"
       ],
-      "expected_gain": 0.5,
-      "if_normal": "h1",
-      "if_abnormal": "h1"
+      "expected_gain": 0.5
     },
     {
       "pointer": "/sensory/regions/pain_temp/C5/L",
@@ -423,14 +421,12 @@
       "rule_ids": [
         "LOC-CTX-005"
       ],
-      "reason": "Ayuda a distinguir «Corteza frontal medial izquierda» de «Hemimédula derecha torácica T1–T12»: si es normal → Corteza frontal medial izquierda; si está alterado → Corteza frontal medial izquierda.",
+      "reason": "No cambia la primera opción, pero aclara cuánto pesa «Hemimédula derecha torácica T1–T12» frente a «Corteza frontal medial izquierda».",
       "discriminates": [
         "h1",
         "h2"
       ],
-      "expected_gain": 0.5,
-      "if_normal": "h1",
-      "if_abnormal": "h1"
+      "expected_gain": 0.5
     },
     {
       "pointer": "/sensory/regions/pain_temp/C6/L",
@@ -444,14 +440,12 @@
       "rule_ids": [
         "LOC-CTX-005"
       ],
-      "reason": "Ayuda a distinguir «Corteza frontal medial izquierda» de «Hemimédula derecha torácica T1–T12»: si es normal → Corteza frontal medial izquierda; si está alterado → Corteza frontal medial izquierda.",
+      "reason": "No cambia la primera opción, pero aclara cuánto pesa «Hemimédula derecha torácica T1–T12» frente a «Corteza frontal medial izquierda».",
       "discriminates": [
         "h1",
         "h2"
       ],
-      "expected_gain": 0.5,
-      "if_normal": "h1",
-      "if_abnormal": "h1"
+      "expected_gain": 0.5
     }
   ],
   "warnings": [],

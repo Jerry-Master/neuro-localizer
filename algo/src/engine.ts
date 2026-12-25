@@ -26,8 +26,8 @@ const TIE_EPS = 0.10;
 /** A single lesion that wins only because the multifocal gate vetoed a better-scoring pair is CONTESTED (PR #27 review I-03): never above this confidence. */
 const CONTESTED_CAP = 0.6;
 export const SCHEMA_VERSION = "0.5.0";
-export const ENGINE_VERSION = "0.12.1";
-export const RULESET_VERSION = "0.21.0";
+export const ENGINE_VERSION = "0.13.0";
+export const RULESET_VERSION = "0.22.0";
 /** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
  *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
 const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string } } }[]): number[] => {
@@ -104,7 +104,13 @@ const globMatch = (pat: string[], seg: string[]): boolean => {
 const BROAD_GLOB = /^(\/(motor|reflexes|sensory|coordination|gait))?\/\*\*$/;
 const matches = (globs: string[], p: string) => globs.some((g) => globMatch(g.split("#")[0].split("/").slice(1), p.split("/").slice(1)));
 /** ALG-B-08: «/pointer#R» explains a compound finding (e.g. the hemibody pattern) only when its own `side` is that one. */
-const sideAgrees = (g: string, value: unknown) => { const s = g.split("#")[1]; return !s || (value as any)?.side === s; };
+const sideAgrees = (g: string, value: unknown) => {
+  const s = g.split("#")[1]; if (!s) return true;
+  // the value itself is a side (rapd), or carries it: a pattern (`side`), a visual field (`eye`, or `hemifield` when homonymous)
+  if (typeof value === "string") return value === s || value === "both" || value === "bilateral";
+  const v = value as any, k = v?.side ?? v?.eye ?? v?.hemifield;
+  return k === undefined || k === s || k === "both" || k === "bilateral";
+};
 const explainedBy = (globs: string[], f: Fact) => globs.some((g) => sideAgrees(g, f.value) && matches([g], f.pointer));
 
 /** Cord span from sensory levels (first-abnormal segments). STT level → lesion 1–2 segments

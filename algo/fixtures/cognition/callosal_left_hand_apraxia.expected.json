@@ -65,8 +65,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "ctx.l.hemisphere",
-        "label": "hemisferio dominante para el lenguaje izquierda",
-        "short_label": "Hemisferio dominante para el lenguaje izquierda"
+        "label": "hemisferio dominante para el lenguaje izquierdo",
+        "short_label": "Hemisferio dominante para el lenguaje izquierdo"
       },
       "compatibility": "less",
       "specificity": "coarse",
@@ -148,7 +148,7 @@
       "params": {
         "lesion_side": "L"
       },
-      "text": "Hallazgo poco específico (lenguaje o praxias) → nivel más concreto que permite la exploración: hemisferio dominante para el lenguaje izquierda.",
+      "text": "Hallazgo poco específico (lenguaje o praxias) → nivel más concreto que permite la exploración: hemisferio dominante para el lenguaje izquierdo.",
       "supporting_findings": [
         "/mental_status/praxis/overall"
       ],
@@ -194,7 +194,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.03,
         "hypothesis": "h2",
-        "label": "hemisferio dominante para el lenguaje izquierda"
+        "label": "hemisferio dominante para el lenguaje izquierdo"
       }
     ],
     "camera_hint": {

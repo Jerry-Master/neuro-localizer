@@ -88,6 +88,8 @@ export function predicateText(fn: string, a: Record<string, any>, l: Locale): st
       return es ? `reflejo ${listOf(r.map((x: string) => pointerLabel(`/reflexes/deep_tendon/${x}/L`, l).replace(/\s+(I|izquierdo)$/, '')), l)} ${is}${a.side ? ` (${sideTxt(a.side, l, 'S')})` : ''}` : `${listOf(r, l)} reflex ${is}` }
     case 'saddle': return es ? 'hipoestesia en silla de montar' : 'saddle sensory loss'
     case 'sphincter': return es ? 'disfunción de esfínteres o reflejos sacros abolidos' : 'sphincter dysfunction or absent sacral reflexes'
+    case 'hemibodyDc': return es ? `pérdida de vibración o posición en el hemicuerpo ${a.side === 'O' ? 'contrario' : 'del mismo lado'}, sin la cara` : `vibration or position loss of the ${a.side === 'O' ? 'opposite' : 'same'} half of the body, sparing the face`
+    case 'dermatomesOnly': return es ? 'solo hay dermatomas de raíz alterados en los dos pies' : 'only root dermatomes are abnormal in both feet'
     case 'polyradicular': return es ? 'debilidad de segunda motoneurona en miotomas no contiguos' : 'LMN weakness in non-contiguous myotomes'
     case 'moreAffected': return es ? 'este lado está más afectado que el otro' : 'this side is more affected'
     case 'mainRootWeak': return es ? 'debilidad en un músculo cuya raíz principal es esta' : 'weakness in a muscle whose main root is this one'

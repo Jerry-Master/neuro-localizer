@@ -1,0 +1,18 @@
+{
+  "id": "DSC-FACILITATION",
+  "claim": "El aumento de la fuerza o los reflejos tras una contracción breve apoya un trastorno presináptico (Lambert-Eaton).",
+  "sources": [
+    {
+      "src": "statpearls-NBK562302",
+      "stance": "supports",
+      "says": "En el Lambert-Eaton la facilitación se ve tras una contracción máxima de unos 10 segundos."
+    },
+    {
+      "src": "statpearls-NBK507891",
+      "stance": "supports",
+      "says": "Los reflejos reducidos del Lambert-Eaton mejoran tras contracciones repetidas."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "Su ausencia no lo descarta: no aparece en todos los pacientes."
+}

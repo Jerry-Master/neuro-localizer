@@ -1,6 +1,6 @@
 // Thin wrapper over the NeuroAlgo engine (pure TS, algo/src/index.ts). The atlas registry is loaded lazily:
 // it only enables vertebral-level notes and the registry version.
-import { localize, localizeSeries, type Series, nextExams, traceRules, traceCond, deriveSigns, whyNotLevels, LOCALIZE } from '../../../algo/src/index.ts'
+import { localize, localizeSeries, type Series, nextExams, traceRules, traceCond, deriveSigns, whyNotLevels, shownLevels, LOCALIZE } from '../../../algo/src/index.ts'
 
 let registry: any
 export async function loadRegistry() {
@@ -26,7 +26,7 @@ export async function runNextExams(exam: unknown): Promise<any[]> {
 }
 /** «Why not level X?»: clinical exclusions per anatomical level absent from the result (ALG-F-11). */
 export function runWhyNot(exam: unknown, out: any, l: 'es' | 'en') {
-  return whyNotLevels(exam as any, (out?.hypotheses ?? []).filter((h: any) => h.specificity !== 'coarse').map((h: any) => h.level), l)
+  return whyNotLevels(exam as any, shownLevels(out?.hypotheses ?? []), l)
 }
 export function runTrace(exam: unknown): any[] { return traceRules(exam as any) }
 /** Evaluates one bare condition (derived-sign rule or discriminator) against an exam, once per body side. */

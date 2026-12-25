@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Corteza temporal perisilviana izquierda (área de Wernicke"
+    "label": "Corteza temporal perisilviana izquierda"
   },
   "derived_signs": [
     {
@@ -46,7 +46,7 @@
       "structure": {
         "atlas_id": "ctx.l.lobe_temporal",
         "label": "Corteza temporal perisilviana izquierda (área de Wernicke; hemisferio dominante)",
-        "short_label": "Corteza temporal perisilviana izquierda (área de Wernicke"
+        "short_label": "Corteza temporal perisilviana izquierda"
       },
       "compatibility": "most",
       "specificity": "specific",

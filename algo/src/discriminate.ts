@@ -85,9 +85,9 @@ export function examTemplate(p: string): { template_id: string; params: Record<s
 /** Short structure label (0.4.1 structure.short_label): the label up to the first «;», without long parenthetical asides
  *  (short ones such as «(III)» stay), capitalized. Deterministic. */
 export function shortLabel(label: string): string {
-  let s = label.split(/;\s/)[0];
-  let prev = "";
+  let s = label, prev = "";
   while (prev !== s) { prev = s; s = s.replace(/\s*\(([^()]{9,})\)/g, ""); }
+  s = s.split(/;\s/)[0]; // after the asides: a «;» inside a parenthesis is not a cut
   s = s.replace(/\s{2,}/g, " ").replace(/\s+([,.:])/g, "$1").trim().replace(/[,:]$/, "");
   return s ? s[0].toLocaleUpperCase() + s.slice(1) : label;
 }
@@ -148,6 +148,10 @@ export function discriminate(i: DiscInput): any[] {
   const { kept, nSpecific, status, multifocal, approxTop, abnormal, exam, already, locale, sw, key, temp, subSide, matches, hypLabel, rescore, scoreOnly } = i;
   const out: any[] = [];
   const ids = kept.map((k, i) => ({ ...k, id: `h${i + 1}` }));
+  // equal candidates: the side where the exam already is abnormal goes first, not «L» by alphabet
+  const sideHits = (S?: string) => (S ? abnormal.filter((p) => p.endsWith("/" + S)).length : 0);
+  const bare = (p: string) => p.replace(/\/(L|R)$/, "");
+  const sameTest = (a: string, b: string) => (bare(a) !== bare(b) ? (bare(a) < bare(b) ? -1 : 1) : sideHits(/\/(L|R)$/.exec(b)?.[1]) - sideHits(/\/(L|R)$/.exec(a)?.[1]));
   const comp = ids.filter((k) => !k.coarse && k.h.rule.id !== CATCH_ALL).slice(0, DISC_COMPETE);
   const boundOf = (h: { rule: LocRule; S?: Side }) => (h.rule.forEach !== "side" ? undefined : h.S);
   const specMode = !multifocal && comp.length >= 2 && (comp[0].c < 2 * comp[1].c || status === "undetermined");
@@ -160,7 +164,7 @@ export function discriminate(i: DiscInput): any[] {
     else if (nSpecific) diff = comp.map((k) => ({ rule: k.h.rule, tpl: k.h.tpl, S: boundOf(k.h), id: k.id }));
     else {
       const ab = abnormal;
-      const near: { rule: LocRule; tpl: HypTemplate; S?: Side; n: number; order: number; hit: string[] }[] = [];
+      const nearMiss: { rule: LocRule; tpl: HypTemplate; S?: Side; n: number; order: number; hit: string[] }[] = [];
       LOCALIZE.forEach((rule, order) => {
         if (rule.coarse) return;
         for (const S of (rule.forEach === "side" ? [...SIDES] : [undefined]) as (Side | undefined)[]) {
@@ -170,14 +174,14 @@ export function discriminate(i: DiscInput): any[] {
           const free = raw.filter((g) => !/\{[SO]\}/.test(g));
           const other = (p: string) => S !== undefined && /\/(L|R)$/.test(p) && !p.endsWith("/" + S);
           const hit = ab.filter((p) => matches(sided, p) || (!other(p) && matches(free, p)));
-          if (hit.length) near.push({ rule, tpl: rule.hyp, S, n: hit.length, order, hit });
+          if (hit.length) nearMiss.push({ rule, tpl: rule.hyp, S, n: hit.length, order, hit });
         }
       });
-      near.sort((x, y) => y.n - x.n || y.tpl.prior - x.tpl.prior || x.order - y.order || (x.S ?? "").localeCompare(y.S ?? ""));
+      nearMiss.sort((x, y) => y.n - x.n || y.tpl.prior - x.tpl.prior || x.order - y.order || sideHits(y.S) - sideHits(x.S) || (x.S ?? "").localeCompare(y.S ?? ""));
       // ALG-B-02: matching by pointer alone let a VALUE that rules the rule out count (mydriasis → Horner, which needs miosis):
       // a near-miss is kept only if each finding it matched is compatible with it (lazy, cached across calls).
       diff = [];
-      for (const d of near.slice(0, DISC_REACH)) {
+      for (const d of nearMiss.slice(0, DISC_REACH)) {
         if (diff.length >= DISC_COMPETE) break;
         if (d.hit.every((p) => compatible(d, p, get(exam, p), scoreOnly))) diff.push(d);
       }
@@ -187,15 +191,15 @@ export function discriminate(i: DiscInput): any[] {
         const cands = LEAVES.filter((x) => !isArea(x.p) && get(exam, x.p) === undefined && !already.has(x.p))
       .map((x) => { const r = refs(x.p); const by = new Map<string, number>(); for (const y of r) by.set(y.d.rule.id, Math.max(by.get(y.d.rule.id) ?? 0, y.w));
         return { x, r, s: [...by.values()].reduce((a, w) => a + w, 0) }; })
-      .filter((c) => c.s > 0).sort((a, b) => b.s - a.s || (a.x.p < b.x.p ? -1 : 1)).slice(0, DISC_CANDIDATES);
+      .filter((c) => c.s > 0).sort((a, b) => b.s - a.s || sameTest(a.x.p, b.x.p) || (a.x.p < b.x.p ? -1 : 1)).slice(0, DISC_CANDIDATES);
     const lab = (rule: LocRule, tpl: HypTemplate, S?: Side) => {
       const lesion: SideCode = tpl.lesionSide === "ipsi" ? S! : tpl.lesionSide === "contra" ? opp(S!) : tpl.lesionSide === "bilateral" ? "bilateral" : tpl.lesionSide === "midline" ? "midline" : S ? opp(S) : "midline";
       const L: Params = { s: sw[lesion], s_f: SIDE_F[locale][lesion], s_lado: SIDE_LADO[locale][lesion], ...(rule.root ? { root: rule.root } : {}), ...(S ? { S: sw[S], S_f: SIDE_F[locale][S], S_lado: SIDE_LADO[locale][S], O: sw[opp(S)], O_f: SIDE_F[locale][opp(S)] } : {}) };
       // near-miss templates may need span/root params that only exist once the rule fires: drop unresolved placeholders
       return shortLabel(render(tpl.structure[locale], L).replace(/\s*\{[A-Za-z_]+\}/g, ""));
     };
-    const hlab = (id: string | null) => { const k = comp.find((x) => x.id === id); return k ? hypLabel(k.h) : "—"; };
     const es = locale === "es";
+    const hlab = (id: string | null) => { const k = comp.find((x) => x.id === id); return k ? hypLabel(k.h) : es ? "ninguna de las dos" : "neither"; };
     const picks: any[] = [];
     if (specMode) {
       const H0 = entropy(comp.map(({ h }) => key(h)), temp);
@@ -210,7 +214,7 @@ export function discriminate(i: DiscInput): any[] {
         const gain = r2(H0 - 0.5 * on.H - 0.5 * oa.H);
         if (gain >= DISC_MIN_GAIN) picks.push({ ...c, gain, on, oa });
       }
-      picks.sort((a, b) => b.gain - a.gain || (a.x.p < b.x.p ? -1 : 1));
+      picks.sort((a, b) => b.gain - a.gain || sameTest(a.x.p, b.x.p) || (a.x.p < b.x.p ? -1 : 1));
     } else picks.push(...cands);
     // diversity (as next.ts): one per finding family (other side adds little); first pass at most one per kind of test
     const fam = (p: string) => p.replace(/\/(L|R)$/, "");
@@ -225,10 +229,11 @@ export function discriminate(i: DiscInput): any[] {
       const rule_ids = uniq(pk.r.map((y: any) => y.d.rule.id as string));
       const base = { pointer: pk.x.p, code: "DISCRIMINATE", ...examTemplate(pk.x.p), rule_ids };
       if (specMode) out.push({ ...base,
-        reason: es ? `Ayuda a distinguir «${hlab(comp[0].id)}» de «${hlab(comp[1].id)}»: si es normal → ${hlab(pk.on.top)}; si está alterado → ${hlab(pk.oa.top)}.`
+        reason: pk.on.top === pk.oa.top ? (es ? `No cambia la primera opción, pero aclara cuánto pesa «${hlab(comp[1].id)}» frente a «${hlab(comp[0].id)}».` : `Does not change the first option, but tells how much «${hlab(comp[1].id)}» weighs against «${hlab(comp[0].id)}».`)
+          : es ? `Ayuda a distinguir «${hlab(comp[0].id)}» de «${hlab(comp[1].id)}»: si es normal → ${hlab(pk.on.top)}; si está alterado → ${hlab(pk.oa.top)}.`
           : `Helps tell «${hlab(comp[0].id)}» from «${hlab(comp[1].id)}»: if normal → ${hlab(pk.on.top)}; if abnormal → ${hlab(pk.oa.top)}.`,
         discriminates: comp.map((k) => k.id), expected_gain: pk.gain,
-        ...(pk.on.top ? { if_normal: pk.on.top } : {}), ...(pk.oa.top ? { if_abnormal: pk.oa.top } : {}) });
+        ...(pk.on.top && pk.on.top !== pk.oa.top ? { if_normal: pk.on.top } : {}), ...(pk.oa.top && pk.on.top !== pk.oa.top ? { if_abnormal: pk.oa.top } : {}) });
       else {
         const names = uniq(pk.r.map((y: any) => lab(y.d.rule, y.d.tpl, y.d.S) as string)).slice(0, 2).map((x) => `«${x}»`).join(es ? " o " : " or ");
         out.push({ ...base, reason: es ? `Hallazgo que la exploración aún no permite localizar: esta prueba orienta hacia ${names} o lo descarta.` : `The exam cannot localize yet: this test points towards ${names} or argues against it.` });

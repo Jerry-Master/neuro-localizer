@@ -95,6 +95,8 @@ const GLOSSARY: Record<string, string> = {
   legSymmetry: "is=symmetric: both legs weak, no group differing ≥2 grades, summed MRC deficit within 1 grade (or 25%). is=asymmetric: only one leg weak, or ≥2 groups differing ≥2 grades, or deficit gap ≥ max(3, 50%).",
   saddle: "Saddle (S3–S5) sensory loss (pattern or sacral dermatomes, either side).",
   sphincter: "Reduced/absent anal tone or voluntary contraction, bladder retention/overflow, bowel incontinence, or reduced/absent anal or bulbocavernosus reflex.",
+  hemibodyDc: "hemibody pattern limited to vibration/position, face not included, on the given side.",
+  dermatomesOnly: "the bilateral distal sensory loss is recorded only as root dermatomes.",
   polyradicular: "LMN leg weakness (definite) on muscles whose main roots span ≥3 segments (first-to-last index ≥2), no UMN pattern.",
   dominantIs: "The hemisphere on side `side` is the language-dominant one (explicit dominant_hemisphere, else handedness; default LEFT dominant).",
   callosalApraxia: "Ideomotor apraxia confined to the non-dominant hand and no ideational apraxia.",

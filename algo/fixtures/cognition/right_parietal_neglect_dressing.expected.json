@@ -86,8 +86,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "ctx.r.inferiorparietal",
-        "label": "corteza parietal del hemisferio no dominante derecha",
-        "short_label": "Corteza parietal del hemisferio no dominante derecha"
+        "label": "corteza parietal del hemisferio no dominante derecho",
+        "short_label": "Corteza parietal del hemisferio no dominante derecho"
       },
       "compatibility": "less",
       "specificity": "coarse",
@@ -134,7 +134,7 @@
       "side": "bilateral",
       "structure": {
         "label": "afectación cerebral, a menudo difusa o de ambos hemisferios (no localiza por sí sola; no descarta una lesión focal frontal o temporal)",
-        "short_label": "Afectación cerebral, a menudo difusa o de ambos hemisferios (no localiza por sí sola"
+        "short_label": "Afectación cerebral, a menudo difusa o de ambos hemisferios"
       },
       "compatibility": "less",
       "specificity": "coarse",
@@ -246,7 +246,7 @@
       "params": {
         "lesion_side": "R"
       },
-      "text": "Hallazgo poco específico (signos visuoespaciales o apraxia del vestir) → nivel más concreto que permite la exploración: corteza parietal del hemisferio no dominante derecha.",
+      "text": "Hallazgo poco específico (signos visuoespaciales o apraxia del vestir) → nivel más concreto que permite la exploración: corteza parietal del hemisferio no dominante derecho.",
       "supporting_findings": [
         "/mental_status/praxis/dressing",
         "/mental_status/visuospatial/overall",
@@ -326,7 +326,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.05,
         "hypothesis": "h2",
-        "label": "corteza parietal del hemisferio no dominante derecha"
+        "label": "corteza parietal del hemisferio no dominante derecho"
       }
     ],
     "camera_hint": {

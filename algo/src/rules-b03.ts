@@ -90,7 +90,7 @@ export const B03_RULES: LocRule[] = [
     "Debilidad proximal y simétrica con hipo/arreflexia y sensibilidad normal: unión neuromuscular presináptica (patrón de Lambert-Eaton); la facilitación tras el ejercicio y la disautonomía lo apoyan.",
     "Symmetric proximal weakness with hypo/areflexia and normal sensation: presynaptic neuromuscular junction (Lambert-Eaton pattern); post-exercise facilitation and dysautonomia support it.",
     // MedBot PR #8 #8: rare → prior −1; «approximate», max 0.5, without a discriminating finding (post-exercise facilitation
-    // has no exam field in input 0.3.0 → always capped for now); motor GBS stays in the differential (PNP-002 fires too).
+    // is the optional field /signs/maneuvers/facilitation since 0.22.0: present → no cap); motor GBS stays in the differential (PNP-002 fires too).
     { level: "nmj", lesionSide: "bilateral", prior: -1, cap: 0.5, approximate: true, lesion_pattern: "diffuse",
       structure: { atlas_id: "", es: "Unión neuromuscular presináptica (de forma difusa)", en: "Presynaptic neuromuscular junction (diffuse)" },
       syndrome: { code: "SYN.LAMBERT_EATON", es: "Patrón de Lambert-Eaton", en: "Lambert-Eaton pattern" }, territory: null,
@@ -98,7 +98,8 @@ export const B03_RULES: LocRule[] = [
       contradicts: [{ when: abn("/sensory/**"), kind: "incompatible" }, { when: UMN_ANY, kind: "incompatible" }],
       discriminators: [{ id: "DSC-SENSORY_ALL_NORMAL", weight: 1 }, { id: "DSC-DISTAL_WEAK", weight: -1 }, { id: "DSC-DIPLOPIA_OPHTHALMOPARESIS", weight: -1 }],
       highlight: [], camera: { focus: "", view: "auto" }, layers: [],
-      suggest: [{ pointer: "/reflexes/deep_tendon", always: true, with: ["LOC-NMJ-002", "LOC-PNP-002"], es: "Reexplorar reflejos y fuerza tras 10 s de contracción máxima: la facilitación (aumento) orienta a Lambert-Eaton frente a Guillain-Barré motor.", en: "Re-examine reflexes and strength after 10 s of maximal contraction: facilitation (increase) points to Lambert-Eaton rather than motor Guillain-Barré." }, { pointer: "/fatigability", es: "Fuerza y reflejos tras 10 s de ejercicio: la facilitación apoya Lambert-Eaton.", en: "Strength and reflexes after 10 s of exercise: facilitation supports Lambert-Eaton." }] }),
+      suggest: [{ pointer: "/signs/maneuvers/facilitation", always: true, with: ["LOC-NMJ-002", "LOC-PNP-002"], es: "Reexplorar reflejos y fuerza tras 10 s de contracción máxima: la facilitación (aumento) orienta a Lambert-Eaton frente a Guillain-Barré motor.", en: "Re-examine reflexes and strength after 10 s of maximal contraction: facilitation (increase) points to Lambert-Eaton rather than motor Guillain-Barré." }, { pointer: "/fatigability", es: "Fuerza y reflejos tras 10 s de ejercicio: la facilitación apoya Lambert-Eaton.", en: "Strength and reflexes after 10 s of exercise: facilitation supports Lambert-Eaton." }] },
+    [{ when: fn("abn", { items: [{ g: "/signs/maneuvers/facilitation" }] }), set: { cap: 0.9, approximate: false } }]),
 
   // P0 #8 (M05): bilateral facial weakness ± ptosis + limb weakness with normal sensation and no UMN = myopathy
   // (facial + distal: myotonic dystrophy pattern).
