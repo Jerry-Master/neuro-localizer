@@ -56,7 +56,7 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
     const items = pendingItems(state.entries)
     return (
       <article className="nl-result" data-result="zero">
-        <p className="nl-notice nl-notice-info">{ux(contextPhrases(state.entries, l).length ? 'result.zeroContext' : 'result.zero', l)}</p>
+        <p className="nl-notice nl-notice-info"><Info size={16} aria-hidden="true" />{ux(contextPhrases(state.entries, l).length ? 'result.zeroContext' : 'result.zero', l)}</p>
         <Context out={out} />
         <section className="nl-examine">
           <h3>{ux('result.pending.title', l)}</h3>
@@ -79,7 +79,7 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
   const examine = p.examine.filter((id) => !hasDefaults(id, state.entries))
   if (p.status === 'none') return (
     <article className="nl-result">
-      <p className="nl-notice nl-notice-info">{t('result.none')}</p>
+      <p className="nl-notice nl-notice-info"><Info size={16} aria-hidden="true" />{t('result.none')}</p>
       {examine.length > 0 && (
         <section className="nl-examine">
           <h3>{ux('result.examine.title', l)}</h3>
@@ -119,7 +119,7 @@ export function ResultCard({ out, nature, setNature, exam, onExamine }: { out: a
   return (
     <article className="nl-result nl-cota-result" aria-labelledby="res-title">
       {p.lowStatus && <p className="nl-notice nl-notice-warn" role="status"><TriangleAlert size={16} aria-hidden="true" />{ux('result.lowConfidence', l)}</p>}
-      {p.low && <p className="nl-notice nl-notice-info">{t('result.lowConfidence')}</p>}
+      {p.low && <p className="nl-notice nl-notice-info"><Info size={16} aria-hidden="true" />{t('result.lowConfidence')}</p>}
       {multi ? (
         <>
           <div className="nl-result-head"><h2 id="res-title" className="nl-result-title">{title ?? ux('graph.res.multi', l, { n: p.lesions?.length ?? 0 })}</h2></div>

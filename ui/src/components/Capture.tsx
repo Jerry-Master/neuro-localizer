@@ -1,4 +1,4 @@
-import { Mic, Square } from 'lucide-react'
+import { Info, Mic, Square, TriangleAlert } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useApp, useT } from '../app/ctx'
 import { ux } from '../i18n/ux'
@@ -22,6 +22,12 @@ export function useImport() {
 
 /** The onset cannot be after an exam: it loses the hour when an exam of that day has none, and is not offered when it is later still. */
 const fits = (at: Moment, exams: Moment[]): Moment | null => [at, withPrecision(at, 'day')].find((x) => x.length <= at.length && !exams.some((d) => isBefore(d, x))) ?? null
+
+/** «A los cinco días»: why it cannot be a date, with what was said as the label. */
+function BadDate({ text, said }: { text: string; said: string }) {
+  const [before, after] = text.split('«\u0001»')
+  return <>{before}<b>«{said}»</b>{after}</>
+}
 
 export function VoiceCapture({ onDone, stt = defaultStt, initialText = '', dated }: { onDone: () => void; stt?: SttProvider; initialText?: string; /** dictating over the course: time expressions choose the date */ dated?: { series: SeriesState; dispatch: (a: SeriesAction) => void } }) {
   const { l, toast } = useApp()
@@ -75,9 +81,9 @@ export function VoiceCapture({ onDone, stt = defaultStt, initialText = '', dated
     <>
     <div className="nl-capture">
       <p className="nl-muted">{t('voice.help')}</p>
-      {error === 'unsupported' && <p className="nl-notice nl-notice-info" role="status">{t('voice.unsupported')}</p>}
-      {error === 'denied' && <p className="nl-notice nl-notice-warn" role="alert">{t('voice.denied')}</p>}
-      {error === 'failed' && <p className="nl-notice nl-notice-warn" role="alert">{t('voice.denied')}</p>}
+      {error === 'unsupported' && <p className="nl-notice nl-notice-info" role="status"><Info size={16} aria-hidden="true" />{t('voice.unsupported')}</p>}
+      {error === 'denied' && <p className="nl-notice nl-notice-warn" role="alert"><TriangleAlert size={16} aria-hidden="true" />{t('voice.denied')}</p>}
+      {error === 'failed' && <p className="nl-notice nl-notice-warn" role="alert"><TriangleAlert size={16} aria-hidden="true" />{t('voice.denied')}</p>}
       {error !== 'unsupported' && (
         <button type="button" className={`nl-mic${listening ? ' is-on' : ''}`} onClick={listening ? stop : start} aria-pressed={listening}>
           {listening ? <Square size={28} aria-hidden="true" /> : <Mic size={30} aria-hidden="true" />}
@@ -95,7 +101,7 @@ export function VoiceCapture({ onDone, stt = defaultStt, initialText = '', dated
           <p className="nl-field-label">{evo('when.title', l)}</p>
           <ul className="nl-when">{onset?.at && <li data-when-onset><p><b>{evo('when.onset', l)}</b>: {longDate(onset.at, l)}</p><button type="button" className="nl-evo-act" onClick={() => setNoOnset(true)}>{evo('when.not', l)}</button></li>}{rows.map((r, i) => (
             <li key={i} className={r.bad ? 'is-bad' : ''}>
-              <p>{r.bad ? evo(`when.${r.bad}`, l, { x: r.when!.raw }) : <><b>{longDate(r.at!, l)}</b>{!r.known && ` (${evo('when.new', l)})`}: {r.text}</>}</p>
+              <p>{r.bad ? <BadDate text={evo(`when.${r.bad}`, l, { x: '\u0001' })} said={r.when!.raw} /> : <><b>{longDate(r.at!, l)}</b>{!r.known && ` (${evo('when.new', l)})`}: {r.text}</>}</p>
               {r.when && <button type="button" className="nl-evo-act" onClick={() => setSkip(new Set([...skip, r.when!.n]))}>{evo('when.not', l)}</button>}
             </li>))}</ul>
         </div>
