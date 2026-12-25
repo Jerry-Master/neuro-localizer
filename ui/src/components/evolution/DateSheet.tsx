@@ -1,4 +1,4 @@
-import { CalendarDays } from 'lucide-react'
+import { CalendarDays, Info, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { useT } from '../../app/ctx'
 import { evo } from '../../i18n/evo'
@@ -118,8 +118,8 @@ export function DateSheet({ mode, series, scale, desktop, onClose, onAdd, onMove
         <b>{evo(mode.kind === 'new' ? 'exact' : 'exact.only', l)}</b>
         <ExactDate draft={draft} onChange={setDraft} year={last.slice(0, 4)} chip={mode.kind === 'onset' ? undefined : sinceOnset} />
         {mode.kind !== 'onset' && rel && <p className="nl-muted">{rel}</p>}
-        {problem && <p className="nl-notice nl-notice-warn" role="alert">{evo(`err.${problem}`, l)}</p>}
-        {!problem && future && <p className="nl-notice nl-notice-info">{evo('note.future', l)}</p>}
+        {problem && <p className="nl-notice nl-notice-warn" role="alert"><TriangleAlert size={16} aria-hidden="true" />{evo(`err.${problem}`, l)}</p>}
+        {!problem && future && <p className="nl-notice nl-notice-info"><Info size={16} aria-hidden="true" />{evo('note.future', l)}</p>}
         {!problem && mixed && <p className="nl-muted">{evo('note.mixed', l)}</p>}
         {mode.kind === 'new' && at && !problem && <p className="nl-muted">{evo('copies', l, { d: longDate(copySource(series, at).at, l) })}</p>}
       </div>

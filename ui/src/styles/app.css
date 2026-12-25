@@ -68,8 +68,8 @@ p { margin: 0; }
 .nl-input-btn { display: flex; flex-direction: column; align-items: center; gap: var(--nl-space-1); min-height: 72px; justify-content: center; padding: var(--nl-space-2);
   border: 1px solid var(--nl-border); background: var(--nl-surface); border-radius: var(--nl-radius-md); font-weight: var(--nl-weight-medium); font-size: var(--nl-text-sm); color: var(--nl-text); }
 .nl-review-banner { display: flex; align-items: center; gap: var(--nl-space-2); width: 100%; margin-bottom: var(--nl-space-3); padding: var(--nl-space-3) var(--nl-space-4); text-align: left;
-  background: var(--nl-state-unconfirmed-bg); color: var(--nl-state-unconfirmed-fg); border: 1px dashed var(--nl-state-unconfirmed-border); border-radius: var(--nl-radius-md); font-weight: var(--nl-weight-medium); }
-.nl-review-banner-cta { margin-left: auto; font-weight: var(--nl-weight-semibold); text-decoration: underline; }
+  background: var(--nl-surface); color: var(--nl-text); border: 0; border-radius: var(--nl-radius-md); font-weight: var(--nl-weight-medium); }
+.nl-review-banner-cta { margin-left: auto; color: var(--nl-primary); font-weight: var(--nl-weight-semibold); text-decoration: underline; }
 
 /* ---------- sections ---------- */
 .nl-section { background: var(--nl-surface); border: 1px solid var(--nl-border); border-radius: var(--nl-radius-lg); margin-bottom: var(--nl-space-3); overflow: visible; }
@@ -166,10 +166,15 @@ p { margin: 0; }
 .nl-regions-add { display: flex; gap: var(--nl-space-2); align-items: center; flex-wrap: wrap; }
 
 /* ---------- notices / toast ---------- */
-.nl-notice { display: flex; gap: var(--nl-space-2); align-items: flex-start; padding: var(--nl-space-3); border-radius: var(--nl-radius-md); font-size: var(--nl-text-sm); margin: var(--nl-space-2) 0; flex-wrap: wrap; }
+.nl-notice { display: flex; gap: var(--nl-space-2); align-items: flex-start; padding: var(--nl-space-3); border-radius: var(--nl-radius-md); font-size: var(--nl-text-sm); margin: var(--nl-space-2) 0; background: var(--nl-surface); color: var(--nl-text); }
+.nl-notice:has(> ul) { flex-wrap: wrap; }
 .nl-notice ul { margin: var(--nl-space-1) 0 0; padding-left: var(--nl-space-5); width: 100%; }
-.nl-notice-info { background: var(--nl-info-bg); color: var(--nl-info-fg); }
-.nl-notice-warn { background: var(--nl-warning-bg); color: var(--nl-warning-fg); }
+/* the colour of a notice is on its icon, or on its title when it has one, never on the whole box */
+.nl-notice > svg, .nl-review-banner > svg { flex: none; box-sizing: content-box; padding: 4px; background: var(--nl-tag-ok-bg); color: var(--nl-tag-ok-fg); }
+.nl-notice > svg { margin-top: -2px; }
+.nl-notice-warn > svg { background: var(--nl-tag-abn-bg); color: var(--nl-tag-abn-fg); }
+.nl-notice-unconfirmed > svg, .nl-review-banner > svg { background: var(--nl-tag-unc-bg); color: var(--nl-tag-unc-fg); }
+.nl-notice-warn > strong { padding: 3px 8px; background: var(--nl-tag-abn-bg); color: var(--nl-tag-abn-fg); }
 .nl-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--nl-actionbar-h) + var(--nl-space-5) + var(--nl-safe-bottom)); z-index: var(--nl-z-toast);
   background: var(--nl-text); color: var(--nl-surface); padding: var(--nl-space-3) var(--nl-space-4); border-radius: var(--nl-radius-md); box-shadow: var(--nl-shadow-3); font-size: var(--nl-text-sm); }
 
@@ -206,7 +211,8 @@ p { margin: 0; }
 .nl-rrow-proposal { margin: 0; font-weight: var(--nl-weight-semibold, 600); }
 .nl-rrow-actions { display: flex; gap: var(--nl-space-2); }
 .nl-rrow-discarded { flex-direction: row; justify-content: space-between; align-items: center; border: 1px solid var(--nl-border); color: var(--nl-text-muted); }
-.nl-quote { margin: var(--nl-space-1) 0 0; padding: var(--nl-space-2) var(--nl-space-3); border-left: 3px solid var(--nl-state-unconfirmed-border); background: var(--nl-surface); font-size: var(--nl-text-sm); white-space: pre-wrap; }
+.nl-quote { margin: 2px 0 0; font-size: var(--nl-text-sm); white-space: pre-wrap; }
+.nl-quote::before { content: '«'; } .nl-quote::after { content: '»'; }
 .nl-unparsed ul { margin: 0; padding-left: var(--nl-space-5); color: var(--nl-text-muted); font-size: var(--nl-text-sm); }
 
 /* ---------- capture ---------- */
