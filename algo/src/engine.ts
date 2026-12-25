@@ -669,6 +669,9 @@ export const localize = (examIn: any, options: Options = {}): any => {
   // 0.4.3/0.9.2: a TIE (see tieIdx above) must not pick one: label = «A o B» and headline.alternatives = the tied short labels.
   const tied: string[] = [];
   if ((view === "localized" || view === "approximate") && tieIdx.length > 1) for (const i of tieIdx) { const lb = hypotheses[i]?.structure?.short_label as string | undefined; if (lb && !tied.includes(lb)) tied.push(lb); }
+  // 0.25.0: «A, B y C o D» is ambiguous, so a tie names the region of a cortical lesion without its gyri (unless two regions are the same)
+  const tieRegions = tieIdx.map((i) => { const h: any = hypotheses[i]; return h?.parts ? h.structure.short_label.split(": ")[0] : h?.structure?.short_label; });
+  if (tied.length > 1 && tied.length === tieIdx.length && new Set(tieRegions).size === tied.length) tied.splice(0, tied.length, ...tieRegions);
   const lcFirst = (t: string) => (/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
   const tieLabel = tied.length > 1 ? tied.map((t, i) => (i ? lcFirst(t) : t)).reduce((a, b, i, arr) => (i === 0 ? b : `${a}${i === arr.length - 1 ? (locale === "es" ? " o " : " or ") : ", "}${b}`), "") : null;
   const headline: any = { view, label: view === "localized" || view === "approximate" ? tieLabel ?? hypotheses[0]?.structure.short_label ?? null
