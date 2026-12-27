@@ -5,7 +5,10 @@ import { expect, horizontalOverflow, isDesktopLayout, markElbowFlexion, openApp,
 const invite = (page: Page) => page.locator('[data-tut="invite"]')
 const tour = (page: Page) => page.locator('[data-tutorial]')
 const next = (page: Page) => page.locator('.nl-tut-next')
-const at = async (page: Page, id: string) => expect(page.locator(`[data-tutorial="${id}"][data-ready]`)).toBeVisible({ timeout: 30_000 })
+/** The step is on screen and its bubble has stopped moving (a tap just after a move is dropped on purpose). */
+const at = async (page: Page, id: string) => expect(page.locator(`[data-tutorial="${id}"][data-ready]:not([data-moving])`)).toBeVisible({ timeout: 30_000 })
+/** Also played its demo once, so nothing moves after this. */
+const played = async (page: Page, id: string) => expect(page.locator(`[data-tutorial="${id}"][data-done]:not([data-moving])`)).toBeVisible({ timeout: 60_000 })
 const STEPS = ['sections', 'mark', 'scales', 'short', 'dictate', 'confirm', 'localize', 'result', 'matrix', 'graph', 'rotate', 'layers', 'explode', 'find', 'pathway', 'isolate', 'date', 'changes']
 const startAt = (page: Page, id: string) => page.addInitScript((step) => localStorage.setItem('nl-tutorial', JSON.stringify({ hidden: false, step })), STEPS.indexOf(id))
 
@@ -61,9 +64,10 @@ test('tutorial: todos los pasos, y al salir la exploración sigue como estaba', 
   await markElbowFlexion(page, 4)
     await page.getByRole('button', { name: 'Tutorial', exact: true }).tap()
   for (const id of STEPS) {
-    await at(page, id)
+    await played(page, id)
     await expect(page.locator('.nl-tut-bubble.is-in')).toBeInViewport({ ratio: 0.99 })
-    await next(page).tap()
+    // A tap that lands just as the bubble moves is dropped on purpose; the doctor would tap again.
+    await expect(async () => { await next(page).tap(); await expect(page.locator(`[data-tutorial="${id}"]`)).toHaveCount(0, { timeout: 1500 }) }).toPass({ timeout: 15_000 })
   }
   await expect(tour(page)).toHaveCount(0)
   await expect(page.locator('[data-tut="note"]')).toContainText('Tu exploración sigue como la dejaste')
@@ -80,7 +84,7 @@ test('tutorial: el capítulo se elige en el propio globo', async ({ page }) => {
   await page.getByRole('button', { name: 'Tutorial', exact: true }).tap()
   await at(page, 'sections')
   await page.locator('.nl-tut-chapters').getByRole('button', { name: 'Evolución' }).tap()
-  await at(page, 'date')
+  await played(page, 'date')
   await page.getByRole('button', { name: 'Salir del tutorial' }).tap()
   await expect(page.getByRole('button', { name: 'Seguir', exact: true })).toBeVisible()
 })

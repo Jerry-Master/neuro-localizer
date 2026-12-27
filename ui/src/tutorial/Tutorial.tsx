@@ -5,12 +5,12 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import type { Locale } from '../catalog/types'
 import { tut, type TutKey } from '../i18n/tutorial'
 import { Aborted, Driver, find, type Target } from './driver'
-import { place, type Box, type Placed } from './place'
+import { cost, place, type Box, type Placed } from './place'
 import type { Scene } from './practice'
 import { CHAPTERS, firstOf, loaded, TUTORIAL } from './steps'
 import '../styles/tutorial.css'
 
-const PAD = 6, REPEAT_MS = 2600, PHONE = 720
+const PAD = 6, REPEAT_MS = 2600, PHONE = 720, GUARD_MS = 500
 const media = (q: string) => typeof matchMedia !== 'undefined' && matchMedia(q).matches
 const boxOf = (t: Target | null): Box | null => {
   const el = t && find(t); if (!el) return null
@@ -30,12 +30,16 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
   const [run, setRun] = useState(0)
   const [ready, setReady] = useState(false)
   const [trying, setTrying] = useState(false)
+  const [done, setDone] = useState(false)       // the demo has played once
+  const [moving, setMoving] = useState(false)   // the bubble has just moved: taps on it wait a moment
   const [pos, setPos] = useState<Placed | null>(null)
   const [waiting, setWaiting] = useState(false)   // 3D steps: the model is still loading
   const step = TUTORIAL[i]
   const target = useRef<Target | null>(null), dock = useRef<'top' | 'bottom' | undefined>(undefined)
   const finger = useRef<HTMLDivElement>(null), ring = useRef<HTMLDivElement>(null), bubble = useRef<HTMLElement>(null), next = useRef<HTMLButtonElement>(null)
   const last = i === TUTORIAL.length - 1
+  // Once placed, the bubble stays put while it covers nothing it must not; a tap that lands just after a move is dropped (U24).
+  const movedAt = useRef(0)
 
   const go = useCallback((n: number) => {
     if (n < 0) return
@@ -47,7 +51,7 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
   useEffect(() => {
     const ctl = new AbortController(), s = TUTORIAL[i], instant = media('(prefers-reduced-motion: reduce)')
     const phone = window.innerWidth < PHONE
-    target.current = null; dock.current = s.at ?? (phone ? s.phoneAt : undefined); setReady(false); setTrying(false)
+    target.current = null; dock.current = s.at ?? (phone ? s.phoneAt : undefined); setReady(false); setTrying(false); setDone(false)
     ;(async () => {
       await setScene(s.scene)
       if (ctl.signal.aborted || !finger.current) return
@@ -58,6 +62,7 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
       }
       target.current = s.spot; setReady(true)
       await s.demo(d, l)
+      setDone(true)
       if (!s.tryIt) return
       setTrying(true)
       // Gestures of the viewer repeat until the doctor touches something. Steps that travel (search, pathway) play once.
@@ -72,7 +77,9 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
 
   // The highlight follows its control every frame (sheets slide in, sections grow, the page scrolls) and the bubble goes with it.
   useLayoutEffect(() => {
-    let raf = 0, seen = '', placed = '', still = 0
+    let raf = 0, seen = '', still = 0, cur: Placed | null = null, frame = '', shown = false
+    const bottomOf = (q: string) => { const r = find(q)?.getBoundingClientRect(); return r && r.height ? r.bottom : 0 }
+    const topOf = (q: string) => { const r = find(q)?.getBoundingClientRect(); return r && r.height ? r.top : Infinity }
     const tick = () => {
       const b = boxOf(target.current), r = ring.current, el = bubble.current
       const key = b ? [b.x, b.y, b.w, b.h].map(Math.round).join() : ''
@@ -80,12 +87,25 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
       still = key === seen ? still + 1 : 0; seen = key
       if (el && still >= 3) {
         const size = { w: el.offsetWidth, h: el.offsetHeight }, view = { w: window.innerWidth, h: window.innerHeight }
-        const k = [key, size.w, size.h, view.w, view.h, dock.current ?? ''].join('|')
         const avoid = (step.avoid ?? []).map((q) => boxOf(q)).filter((x): x is Box => !!x)
-        const k2 = k + avoid.map((a) => [a.x, a.y, a.w, a.h].map(Math.round).join()).join(';')
-        if (k2 !== placed) { placed = k2; setPos(place(size, b, view, dock.current, step.order, 66, avoid)) }
+        // In 3D, «Cerrar» and the structure's name stay visible above; on a phone, the legend and the prototype notice below.
+        const viewer = step.chapter === 'viewer'
+        const top = viewer ? Math.max(66, bottomOf('.nl-vclose') + 8, bottomOf('.nl-vpill') + 8) : 66
+        const low = viewer && view.w < PHONE ? Math.min(topOf('.nl-legend'), topOf('.nl-vproto')) : Infinity
+        const bottom = Number.isFinite(low) ? Math.max(12, view.h - low + 8) : 12
+        const f = [size.w, size.h, view.w, view.h, dock.current ?? '', Math.round(top), Math.round(bottom)].join('|')
+        if (!cur || f !== frame || cost(cur, size, b, view, avoid) > 0) {
+          const p = place(size, b, view, dock.current, step.order, top, avoid, bottom)
+          const better = !cur || f !== frame || cost(p, size, b, view, avoid) < cost(cur, size, b, view, avoid)
+          if (better && (!cur || Math.abs(p.x - cur.x) + Math.abs(p.y - cur.y) > 2 || p.tip !== cur.tip)) {
+            if (cur) { movedAt.current = performance.now(); setMoving(true); window.setTimeout(() => setMoving(performance.now() - movedAt.current < GUARD_MS), GUARD_MS + 20) }
+            cur = p; setPos(p)
+          }
+          frame = f
+        }
       }
-      if (step.chapter === 'viewer') { const w = !find(loaded); setWaiting((x) => (x === w ? x : w)) }
+      // «Cargando…» only until the model is first on screen: a layer loading later must not resize the bubble under the finger.
+      if (step.chapter === 'viewer') { shown ||= !!find(loaded); const w = !shown; setWaiting((x) => (x === w ? x : w)) }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
@@ -114,11 +134,11 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
 
   const chapter = CHAPTERS.indexOf(step.chapter)
   return (
-    <div className="nl-tut" data-tutorial={step.id} data-ready={ready || undefined}>
+    <div className="nl-tut" data-tutorial={step.id} data-ready={ready || undefined} data-done={done || undefined} data-moving={moving || undefined}>
       <div className={`nl-tut-block${trying ? ' is-open' : ''}`} aria-hidden="true" />
       <div ref={ring} className={`nl-tut-ring${step.dim === 'soft' ? ' is-dim is-soft' : step.dim ? ' is-dim' : ''}`} aria-hidden="true" />
       <div ref={finger} className="nl-tut-finger" aria-hidden="true"><i /></div>
-      <section ref={bubble} className={`nl-tut-bubble${pos && ready ? ' is-in' : ''}`} role="dialog" aria-modal="true" aria-label={tut('step', l, { i: i + 1, n: TUTORIAL.length })} data-side={pos?.side}
+      <section ref={bubble} onClickCapture={(e) => { if (performance.now() - movedAt.current < GUARD_MS) { e.preventDefault(); e.stopPropagation() } }} className={`nl-tut-bubble${pos && ready ? ' is-in' : ''}`} role="dialog" aria-modal="true" aria-label={tut('step', l, { i: i + 1, n: TUTORIAL.length })} data-side={pos?.side}
         style={pos ? { transform: `translate(${Math.round(pos.x)}px, ${Math.round(pos.y)}px)`, ['--tip' as string]: `${Math.round(pos.tip)}px` } : undefined}>
         <div className="nl-tut-chapters">
           {CHAPTERS.map((c, k) => {

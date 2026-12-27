@@ -818,6 +818,7 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
     resetView: () => navRef.current?.reset(),
     focusLesion: () => navRef.current?.focusLesion(),
     orbit: az => navRef.current?.orbit(az),
+    zoom: f => navRef.current?.zoom(f),
     focusRegion: id => { if (registry) navRef.current?.focusIds((Array.isArray(id) ? id : [id]).flatMap(x => registry.renderables(x, renderable))) },
     getLayerOpacity: (layer) => effRef.current[layer] ?? 1,
     selectIds: (ids, focus = true, label, opts) => {

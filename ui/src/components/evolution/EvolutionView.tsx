@@ -15,7 +15,8 @@ export const Bold = ({ text }: { text: string }) => <>{text.split('|').map((x, i
 
 /** The doctor's own choice between «Solo cambios» and «Todo», kept like the theme (nl-theme). */
 const MODE = 'nl-evo-mode'
-const savedOnly = () => { try { return localStorage.getItem(MODE) !== 'all' } catch { return true } }
+/** The tutorial shows «Todo» (a new date copies the last one, so «Solo cambios» would start empty) without saving it. */
+const savedOnly = () => { if (document.documentElement.classList.contains('nl-tut-on')) return false; try { return localStorage.getItem(MODE) !== 'all' } catch { return true } }
 
 /** Directions with a symbol in their label (triangle down, triangle up, square). */
 const TAGGED: string[] = ['worse', 'better', 'expected']

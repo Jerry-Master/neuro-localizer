@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { abnormalCount } from '../src/model/defaults'
 import { activeExam } from '../src/model/series'
 import { tut } from '../src/i18n/tutorial'
-import { place } from '../src/tutorial/place'
+import { cost, place } from '../src/tutorial/place'
 import { ELBOW, practiceSeries, type Scene } from '../src/tutorial/practice'
 import { CHAPTERS, firstOf, TUTORIAL } from '../src/tutorial/steps'
 
@@ -55,5 +55,14 @@ describe('tutorial: sitio del globo', () => {
   it('si lo destacado ocupa toda la pantalla, flota sin pico', () => {
     expect(place(size, { x: 0, y: 0, w: 390, h: 664 }, phone).side).toBe('free')
     expect(place(size, null, phone, 'bottom')).toMatchObject({ side: 'free', y: 542 })
+  })
+  it('en 3D deja a la vista «Cerrar» arriba y la leyenda abajo', () => {
+    expect(place(size, null, phone, 'top', undefined, 70).y).toBe(70)
+    expect(place(size, null, phone, 'bottom', undefined, 66, [], 120).y).toBe(phone.h - 120 - size.h)
+  })
+  it('no se mueve mientras no tape nada (U24)', () => {
+    const spot = { x: 10, y: 300, w: 200, h: 60 }, p = place(size, spot, phone)
+    expect(cost(p, size, { ...spot, y: 310 }, phone)).toBe(0)
+    expect(cost(p, size, { ...spot, y: p.y }, phone)).toBeGreaterThan(0)
   })
 })

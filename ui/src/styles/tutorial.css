@@ -40,3 +40,11 @@
 @media (prefers-reduced-motion: reduce) { .nl-tut-bubble.is-in, .nl-tut-ring, .nl-tut-finger, .nl-tut-finger i { transition: none; } }
 /* Phones: the structure card leaves room for the pathway or the piece the step is about. */
 @media (max-width: 719px) { :root.nl-tut-on .nl-vinsp, :root.nl-tut-on .nl-vinsp.is-full { max-height: 34%; overflow-y: auto; } }
+
+/* Short phones (360 × 640): a wider, lower bubble leaves the graph, the ladder and the viewer in view. */
+@media (max-height: 700px) and (max-width: 719px) {
+  .nl-tut-bubble { width: calc(100vw - 24px); }
+  .nl-tut-top p { font-size: 1rem; margin-bottom: 2px; }
+  .nl-tut-where { margin-top: 4px; }
+  .nl-tut-bubble .nl-tut-icon { height: 40px; }
+}

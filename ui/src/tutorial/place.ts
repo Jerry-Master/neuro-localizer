@@ -8,9 +8,10 @@ const overlap = (a: Box, b: Box) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) -
 
 /** `at`: a fixed edge for scenes where the target moves or the model needs the middle of the screen. */
 /** `avoid`: what else must stay visible (a legend, the ladder of percentages); it weighs less than the highlight itself. */
-export function place(size: { w: number; h: number }, spot: Box | null, view: { w: number; h: number }, at?: 'top' | 'bottom', order: Side[] = ['below', 'above', 'right', 'left'], topInset = EDGE, avoid: Box[] = []): Placed {
-  const maxX = view.w - size.w - EDGE, maxY = view.h - size.h - EDGE
-  if (at || !spot) return { x: clamp((view.w - size.w) / 2, EDGE, maxX), y: at === 'top' ? topInset : maxY, side: 'free', tip: 0 }
+/** `topInset` / `bottomInset`: bars that must stay visible (the viewer's «Cerrar», its legend and notice). */
+export function place(size: { w: number; h: number }, spot: Box | null, view: { w: number; h: number }, at?: 'top' | 'bottom', order: Side[] = ['below', 'above', 'right', 'left'], topInset = EDGE, avoid: Box[] = [], bottomInset = EDGE): Placed {
+  const maxX = view.w - size.w - EDGE, maxY = view.h - size.h - bottomInset
+  if (at || !spot) return { x: clamp((view.w - size.w) / 2, EDGE, maxX), y: at === 'top' ? topInset : Math.max(topInset, maxY), side: 'free', tip: 0 }
   const cx = spot.x + spot.w / 2, cy = spot.y + spot.h / 2
   const all = order.map((side): Placed & { bad: number } => {
     const raw = side === 'below' ? { x: cx - size.w / 2, y: spot.y + spot.h + GAP } : side === 'above' ? { x: cx - size.w / 2, y: spot.y - size.h - GAP }
@@ -23,4 +24,11 @@ export function place(size: { w: number; h: number }, spot: Box | null, view: { 
   const best = all.reduce((a, b) => (b.bad < a.bad ? b : a))
   const { bad, ...p } = best
   return overlap({ x: p.x, y: p.y, ...size }, spot) > 0 ? { ...p, side: 'free' } : p
+}
+
+/** How much a bubble already on screen covers what it must not: 0 means it can stay where it is. */
+export function cost(p: Placed, size: { w: number; h: number }, spot: Box | null, view: { w: number; h: number }, avoid: Box[] = []): number {
+  const me = { x: p.x, y: p.y, ...size }
+  if (p.x < 0 || p.y < 0 || p.x + size.w > view.w || p.y + size.h > view.h) return Infinity
+  return (spot && p.side !== 'free' ? overlap(me, spot) * 4 : 0) + avoid.reduce((n, b) => n + overlap(me, b), 0)
 }

@@ -37,19 +37,22 @@ const PANEL = '.nl-vpanel', CLOSE_PANEL = '.nl-vpanel-head .nl-vpanel-x'
 const INSPECTOR = '.nl-vinsp', ISOLATE = '.nl-vinsp-actions button[aria-pressed]'
 export const loaded: Target = () => (document.querySelector('.n3d[data-loading]') ? null : document.querySelector('.nl-viewer-canvas canvas'))
 /** Atlas on screen and the whole lesion in view (the frame that comes with «Ampliar» is too close on a phone). */
-const enter = async (d: Driver) => { await d.until(loaded, 40_000); await d.wait(300); find(rail(1))?.click(); await d.wait(900) }
+const enter = async (d: Driver) => { await d.until(loaded, 40_000); find(rail(1))?.click(); await d.wait(600) }
 const EXPLODE = `${PANEL} input[aria-valuetext]`
 /** The structure of steps 14–16: implicated in the practice result and drawn as a whole pathway. Found once and kept. */
 const TRACT = { es: 'tracto corticoespinal iz', en: 'left corticospinal tract' }
 const PATHWAY = '.nl-vinsp [data-pathway]'
-const pickTract = async (d: Driver, l: Locale, again = false) => {
-  if (!again && find(PATHWAY)) return
+const pickTract = async (d: Driver, l: Locale, again = false, need: Target = PATHWAY) => {
+  if (!again && find(need)) return
   if (find(INSPECTOR)) find(`${INSPECTOR} .nl-vpanel-x`)?.click()
-  await d.tap(rail(4)); d.spot(`${PANEL} .nl-vfind`); await d.type(`${PANEL} input[type="search"]`, TRACT[l]); await d.wait(450)
+  await d.tap(rail(4)); d.spot(`${PANEL} .nl-vfind`); await d.type(`${PANEL} input[type="search"]`, TRACT[l]); await d.wait(300)
   await d.tap(`${PANEL} .nl-vfind-list button`, 200); d.spot(null); d.dock('top')
-  await d.until(INSPECTOR, 16_000); await d.wait(700)
+  await d.until(INSPECTOR, 16_000); await d.wait(400)
 }
 const turn = (a: number) => viewerBridge.orbit?.(a)
+const PHONE = 720, phone = () => window.innerWidth < PHONE
+/** Just below the bubble, for what has to be read next to it on a phone. */
+const underBubble = () => (document.querySelector('.nl-tut-bubble')?.getBoundingClientRect().bottom ?? 200) + 16
 
 export const TUTORIAL: Step[] = [
   { id: 'sections', chapter: 'write', scene: 'home', text: () => 'sections', spot: '[data-section-tile="motor"]', dim: true, avoid: ['.nl-search'],
@@ -71,58 +74,60 @@ export const TUTORIAL: Step[] = [
       await d.wait(800); await d.tap(LOCALIZE, 500); const go = '.nl-sheet-foot .nl-btn-primary'; d.spot(go); await d.wait(1100); await d.tap(go)
       await d.until('.nl-result', 8000); d.lift('.nl-result-loc'); d.spot('.nl-result-loc'); d.hide()
     } },
-  { id: 'result', chapter: 'localize', scene: 'result', text: () => 'result', spot: '.nl-result-lead', avoid: ['.nl-ladder', '.nl-result-loc'], dim: 'soft', phoneAt: 'bottom',
-    demo: async (d) => { d.lift('.nl-result-lead') } },
+  { id: 'result', chapter: 'localize', scene: 'result', text: () => 'result', spot: () => find(phone() ? '.nl-ladder' : '.nl-result-lead'), avoid: ['.nl-ladder', '.nl-result-loc'], dim: 'soft', phoneAt: 'top',
+    // On a phone the bubble goes on top and the ladder of percentages right under it.
+    demo: async (d) => { if (!phone()) { d.lift('.nl-result-lead'); return } await d.wait(250); d.lift('.nl-ladder', underBubble()) } },
   { id: 'matrix', chapter: 'localize', scene: 'result', text: () => 'matrix', spot: '.nl-result-actions .nl-btn-primary-blue', dim: 'soft', order: ['above', 'below', 'left', 'right'], avoid: ['.nl-matrix', '.nl-doubts'], phoneAt: 'bottom',
     demo: async (d) => { await d.wait(700); await d.tap('.nl-result-actions .nl-btn-primary-blue'); d.lift('.nl-matrix'); d.spot('.nl-matrix'); await d.wait(700); await d.tap(() => [...document.querySelectorAll('.nl-mx-cell')].find((c) => !c.classList.contains('ok')) ?? document.querySelector('.nl-mx-cell')); d.hide() } },
-  { id: 'graph', chapter: 'localize', scene: 'result', text: () => 'graph', spot: '.nl-result-actions .nl-btn-secondary', at: 'bottom', dim: 'soft',
+  { id: 'graph', chapter: 'localize', scene: 'result', text: () => 'graph', spot: '.nl-result-actions .nl-btn-secondary', order: ['below', 'above', 'right', 'left'], avoid: ['.nl-graph-scroll'], dim: 'soft',
     demo: async (d) => {
       await d.wait(600); await d.tap('.nl-result-actions .nl-btn-secondary'); d.spot('.nl-graph-scroll'); await d.wait(600)
       const g = find('.nl-graph-scroll'); if (g) g.scrollLeft = 0
-      await d.tap('.nl-graph-col[data-col="findings"] .nl-gnode:nth-of-type(3)', 900); d.hide()
+      await d.tap('.nl-graph-col[data-col="findings"] .nl-gnode:nth-of-type(3)', 600); d.hide()
       // Along to the result and back to the finding that was tapped, so the screen ends with the whole line in view.
-      if (g) { const end = g.scrollWidth - g.clientWidth; await d.scroll(() => g.scrollLeft, (v) => { g.scrollLeft = v }, end, 2600); await d.wait(700); await d.scroll(() => g.scrollLeft, (v) => { g.scrollLeft = v }, 0, 1600) }
+      if (g) { const end = g.scrollWidth - g.clientWidth; await d.scroll(() => g.scrollLeft, (v) => { g.scrollLeft = v }, end, 1700); await d.wait(400); await d.scroll(() => g.scrollLeft, (v) => { g.scrollLeft = v }, 0, 1000); g.scrollTo({ left: 0, behavior: 'instant' }) }
     } },
 
   // 3D: the viewer stays open across these steps (same case, same layers); each step only does its own gesture.
   { id: 'rotate', chapter: 'viewer', scene: 'viewer', text: (coarse) => (coarse ? 'rotate.touch' : 'rotate.mouse'), spot: null, at: 'bottom', tryIt: true,
-    demo: async (d) => { await enter(d); await d.orbit('.nl-viewer-canvas canvas', 150, turn); await d.wait(300); await d.orbit('.nl-viewer-canvas canvas', -150, turn); d.hide() } },
+    demo: async (d) => { await enter(d); await d.orbit('.nl-viewer-canvas canvas', 150, turn); await d.wait(300); await d.orbit('.nl-viewer-canvas canvas', -150, turn); d.hide()
+      d.spot(rail(5)); await d.wait(800); d.spot('.nl-vclose'); await d.wait(800); d.spot(null) } },
   { id: 'layers', chapter: 'viewer', scene: 'viewer', text: () => 'layers', spot: rail(2), at: 'bottom', tryIt: true,
     demo: async (d) => {
       const cortex = `${PANEL} .nl-vswitch:nth-of-type(1) input`
       if (!find(PANEL)) await d.until(loaded, 40_000)
       if (!find(PANEL)) await d.tap(rail(2))
-      d.spot(PANEL); await d.wait(300); await d.tap(cortex, 200); await d.tap(CLOSE_PANEL); d.spot('.nl-legend'); d.hide(); await d.wait(1900)
+      d.spot(PANEL); await d.wait(300); await d.tap(cortex, 200); await d.tap(CLOSE_PANEL); d.spot('.nl-legend'); d.hide(); await d.wait(1200)
       await d.tap(rail(2)); d.spot(PANEL); await d.tap(cortex); d.hide()
     } },
   { id: 'explode', chapter: 'viewer', scene: 'viewer', text: () => 'explode', spot: rail(3), at: 'bottom', tryIt: true,
     demo: async (d) => {
       if (!find(PANEL)) await d.until(loaded, 40_000)
       if (!find(EXPLODE)) { if (find(PANEL)) find(CLOSE_PANEL)?.click(); await d.tap(rail(3)) }
-      d.spot(() => find(EXPLODE)?.closest('label')); await d.slide(EXPLODE, 0.8, 1900); await d.wait(900); await d.slide(EXPLODE, 0, 1500); d.hide()
+      d.spot(() => find(EXPLODE)?.closest('label')); await d.slide(EXPLODE, 0.8, 1300); await d.wait(600); await d.slide(EXPLODE, 0, 1000); d.hide()
     } },
   { id: 'find', chapter: 'viewer', scene: 'viewer', text: () => 'find', spot: rail(4), at: 'bottom', tryIt: true,
-    demo: async (d, l) => { await d.until(loaded, 40_000); if (find(PANEL)) find(CLOSE_PANEL)?.click(); await pickTract(d, l, true); d.hide() } },
+    demo: async (d, l) => { await d.until(loaded, 40_000); if (find(PANEL)) find(CLOSE_PANEL)?.click(); await pickTract(d, l, true); viewerBridge.zoom?.(-0.45); d.hide() } },
   { id: 'pathway', chapter: 'viewer', scene: 'viewer', text: () => 'pathway', spot: PATHWAY, at: 'top', tryIt: true,
     demo: async (d, l) => {
       await d.until(loaded, 40_000); await pickTract(d, l)
       const next = '.nl-vtour .nl-icon-btn:last-child'
-      d.spot(PATHWAY); await d.wait(300); await d.tap(PATHWAY, 500)
-      await d.until(next, 8000); d.reveal('.nl-vtour', 'end'); d.spot('.nl-vtour'); await d.wait(2400)
-      await d.tap(next, 2200)
+      d.spot(PATHWAY); await d.tap(PATHWAY, 300)
+      await d.until(next, 8000); d.reveal('.nl-vtour', 'end'); d.spot('.nl-vtour'); await d.wait(700); if (phone()) viewerBridge.zoom?.(-0.5); await d.wait(900)
+      await d.tap(next, 700); if (phone()) viewerBridge.zoom?.(-0.5); await d.wait(800)
       d.hide()
     } },
   { id: 'isolate', chapter: 'viewer', scene: 'viewer', text: () => 'isolate', spot: ISOLATE, at: 'top', tryIt: true,
     demo: async (d, l) => {
-      await d.until(loaded, 40_000); await pickTract(d, l)
-      d.spot(ISOLATE); if (find(ISOLATE)?.getAttribute('aria-pressed') === 'true') { await d.tap(ISOLATE, 900) }
-      await d.tap(ISOLATE, 1800); d.hide()
+      await d.until(loaded, 40_000); await pickTract(d, l, false, ISOLATE)
+      find(ISOLATE)?.scrollIntoView({ block: 'nearest' }); d.spot(ISOLATE); if (find(ISOLATE)?.getAttribute('aria-pressed') === 'true') { await d.tap(ISOLATE, 600) }
+      await d.tap(ISOLATE, 1200); d.hide()
     } },
 
-  { id: 'date', chapter: 'course', scene: 'course', text: () => 'date', spot: '[data-evo="date"]', dim: true, avoid: ['.nl-evo-table'],
+  { id: 'date', chapter: 'course', scene: 'course', text: () => 'date', spot: '[data-evo="date"]', dim: true, avoid: ['.nl-evo-table', '.nl-evo-legend'],
     demo: async (d) => {
       const step = `[data-step="${WEEK_STEP}"]`; await d.wait(800); await d.tap('[data-evo="date"]'); d.spot('.nl-evo-steps'); await d.tap(step, 500)
-      d.spot('[data-evo="save"]'); await d.tap('[data-evo="save"]'); d.lift('.nl-evo-legend'); d.spot('.nl-evo-th'); d.hide()
+      d.spot('[data-evo="save"]'); await d.tap('[data-evo="save"]'); d.lift('.nl-evo-legend'); d.spot('.nl-evo-th'); if (phone()) d.dock('bottom'); d.hide()
     } },
   { id: 'changes', chapter: 'course', scene: 'changes', text: () => 'changes', spot: '.nl-evo-table', dim: 'soft', order: ['above', 'below', 'right', 'left'], avoid: ['.nl-evo-legend', '.nl-evo-seg'], phoneAt: 'bottom',
     demo: async (d) => { d.lift('.nl-evo-legend') } },

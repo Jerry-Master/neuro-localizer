@@ -74,7 +74,9 @@ export class Driver {
   }
   async type(t: Target, text: string) {
     const el = await this.until(t) as HTMLInputElement | null; if (!el) return
-    for (let i = this.o.instant ? text.length : 1; i <= text.length; i++) { this.check(); setValue(el, text.slice(0, i)); await this.wait(95) }
+    // A few characters at a time: every keystroke searches the whole atlas, which is slow on a modest phone (U6).
+    const step = Math.max(1, Math.ceil(text.length / 6))
+    for (let i = this.o.instant ? text.length : step; ; i = Math.min(text.length, i + step)) { this.check(); setValue(el, text.slice(0, i)); if (i >= text.length) break; await this.wait(110) }
   }
   /** Drags a range input from where it is to `to`; the finger stays on the thumb. */
   async slide(t: Target, to: number, ms = 1500) {

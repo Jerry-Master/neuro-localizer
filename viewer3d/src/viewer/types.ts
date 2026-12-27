@@ -66,6 +66,8 @@ export interface Neuro3DViewerHandle {
   getRenderable: () => string[]
   /** Turns the camera around the model by `azimuth` radians, at once (guided demos move it frame by frame). */
   orbit: (azimuth: number) => void
+  /** dolly by a fraction of the distance: positive closer, negative farther */
+  zoom: (fraction: number) => void
 }
 /** v3 slice plane: axis and position 0–1 across the model. */
 export interface ClipState { axis: 'sagittal' | 'coronal' | 'axial'; pos: number }

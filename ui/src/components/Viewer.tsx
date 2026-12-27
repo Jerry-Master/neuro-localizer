@@ -76,7 +76,7 @@ function tapProps(fn: () => void) {
 export function ViewerPanel({ payload, lesionType, compact, out, exam }: { payload: HighlightPayload | null; lesionType?: LesionType; compact?: boolean; out?: any; exam?: any }) {
   const { t, l } = useT()
   const ref = useRef<Neuro3DViewerHandle>(null)
-  useEffect(() => { viewerBridge.orbit = (a) => ref.current?.orbit(a); return () => { viewerBridge.orbit = undefined } }, [])
+  useEffect(() => { viewerBridge.orbit = (a) => ref.current?.orbit(a); viewerBridge.zoom = (f) => ref.current?.zoom(f); return () => { viewerBridge.orbit = undefined; viewerBridge.zoom = undefined } }, [])
   const panelRef = useRef<HTMLDivElement>(null)
   const panelBtnRef = useRef<HTMLButtonElement>(null)
   const expandBtnRef = useRef<HTMLButtonElement>(null)
