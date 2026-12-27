@@ -303,7 +303,7 @@ export const LOCALIZE: LocRule[] = [
       // 0.26.0: transcortical motor aphasia spares Broca's area: the lesion is in front of or above it, or in the supplementary motor area (anterior cerebral artery or border zone).
       { when: { val: "/mental_status/language/aphasia_type", in: ["transcortical_motor"] }, set: {
       gyri: undefined, never: ["/cranial_nerves/II/**"],
-      structure: { atlas_id: "ctx.{s}.lobe_frontal", es: "Corteza frontal {s_f}: por delante o por encima del área de Broca, o área motora suplementaria", en: "{s} frontal cortex: in front of or above Broca's area, or supplementary motor area" },
+      structure: { atlas_id: "ctx.{s}.lobe_frontal", es: "Corteza frontal {s_f}: por delante o por encima del área de Broca, o área motora suplementaria (cara medial)", en: "{s} frontal cortex: in front of or above Broca's area, or supplementary motor area (medial surface)" },
       territory: vt("terr.aca.{s}.territory", "ACA {s_f} o zona frontera ACA–ACM", "{s} ACA or ACA–MCA border zone"),
       // M-65-R4-01: «in front of or above Broca, or the supplementary motor area» names no single gyrus: every zone is possible.
       highlight: [{ atlas_id: "ctx.{s}.caudalmiddlefrontal", role: "candidate" }, { atlas_id: "ctx.{s}.rostralmiddlefrontal", role: "candidate" }, { atlas_id: "ctx.{s}.superiorfrontal", role: "candidate" }, { atlas_id: "terr.aca.{s}.territory", role: "territory" }] } }] },

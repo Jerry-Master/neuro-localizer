@@ -333,10 +333,19 @@ export const localize = (examIn: any, options: Options = {}): any => {
           // possible, never the only lesion under a name that points elsewhere (gaze deviation with a transcortical sensory aphasia).
           const support = (id: string) => /\.(grp_fef|caudalmiddlefrontal|rostralmiddlefrontal)$/.test(id);
           const own = tpl.highlight.map((h) => ((sup.has(at(h.atlas_id)) || support(at(h.atlas_id)) || (noM1 && m1(at(h.atlas_id))) || (g.sparing && lang(at(h.atlas_id)))) && h.role === "lesion" ? { ...h, role: "candidate" as const } : h));
-          if (g.sparing && !(tpl.gyri.medial ?? false)) tpl = { ...tpl, structure: { ...tpl.structure, ...(parts.some((p) => p.atlas_id.startsWith("wm.")) ? { es: `${g.sparing.es}, o sustancia blanca subyacente`, en: `${g.sparing.en}, or underlying white matter` } : { es: g.sparing.es, en: g.sparing.en }) } };
+          // R5-7: one short name; the white matter stays in `parts` and in 3D as possible.
+          if (g.sparing && !(tpl.gyri.medial ?? false)) tpl = { ...tpl, structure: { ...tpl.structure, es: g.sparing.es, en: g.sparing.en } };
           const extra = g.atlas.filter((a) => !tpl.highlight.some((h) => at(h.atlas_id) === a.atlas_id));
           const wm = parts.filter((p) => p.atlas_id.startsWith("wm.") && !tpl.highlight.some((h) => at(h.atlas_id) === p.atlas_id)).map((p) => ({ atlas_id: p.atlas_id, role: "candidate" as const }));
-          tpl = { ...tpl, highlight: [...own, ...extra, ...wm, ...sparingZones(own)] };
+          // M-65-R5-01: the typical zones of the aphasia come first; Broca and Wernicke, which it spares, last.
+          const spared = (h: { atlas_id: string }) => !!g.sparing && lang(at(h.atlas_id));
+          tpl = { ...tpl, highlight: [...sparingZones(own), ...own.filter((h) => !spared(h)), ...extra, ...wm, ...own.filter(spared)] };
+          // R5-3: nothing left as the lesion in the cortex (lateral rule) → the findings may come from more than one lesion or a border zone.
+          if (!(tpl.gyri?.medial ?? false) && !tpl.highlight.some((h: any) => h.role === "lesion" && h.atlas_id.startsWith("ctx.") && !h.when)) {
+            const t = tpl.text ?? rule.text;
+            tpl = { ...tpl, cap: Math.min(tpl.cap ?? 1, 0.6), approximate: true,
+              text: { es: `${t.es} Ninguna zona cortical es segura: los hallazgos pueden deberse a más de una lesión o a una zona frontera.`, en: `${t.en} No cortical zone is certain: the findings may come from more than one lesion or a border zone.` } };
+          }
         } else if (parts.length) {
           const base = tpl.gyri, known = new Set(g.atlas.map((a) => a.atlas_id));
           const has = (x: string) => g.atlas.some((a) => a.atlas_id.includes(x));
@@ -345,12 +354,17 @@ export const localize = (examIn: any, options: Options = {}): any => {
           const area = (id: string) => subSide(id, S).replace("{s}", lesion.toLowerCase());
           // 3D: the gyri with a finding are the lesion; the rest of the rule's cortex stays as a candidate
           // 0.27.0: an aphasia without its own gyrus keeps the rule's language cortex as the lesion.
-          const lang = (id: string) => /grp_broca|grp_wernicke|parsopercularis|parstriangularis|superiortemporal|insula/.test(id);
+          // R5-10: an unclassified aphasia keeps Broca and Wernicke as the lesion; the insula, less typical, is only possible.
+          const lang = (id: string) => /grp_broca|grp_wernicke|parsopercularis|parstriangularis|superiortemporal/.test(id);
           const rest = tpl.highlight.filter((h) => !known.has(area(h.atlas_id))).map((h) => (h.role === "lesion" && h.atlas_id.startsWith("ctx.") && !(g.aphasiaUnplaced && lang(h.atlas_id)) ? { ...h, role: "candidate" as const } : h));
           // M-65-01 / I-65-01: the rule's base is used only when it says more than a region (alternatives, extensive lesion).
           const pure = { es: /^Corteza( [a-zé ]+)? \{s_f\}$/.test(base.es), en: /^\{s\}( [a-z ]+)? cortex$/.test(base.en) };
-          const es = pure.es && g.titled.es ? g.titled.es : `${base.es}: ${g.name.es}`, en = pure.en && g.titled.en ? g.titled.en : `${base.en}: ${g.name.en}`;
+          // I-65-R2-02: the aphasia that spares Broca and Wernicke is said in the name too.
+          const also = g.sparing && !(base.medial ?? false) ? g.sparing.also : null;
+          const es0 = pure.es && g.titled.es ? g.titled.es : `${base.es}: ${g.name.es}`, en0 = pure.en && g.titled.en ? g.titled.en : `${base.en}: ${g.name.en}`;
+          const es = also ? `${es0}, y ${also.es}` : es0, en = also ? `${en0}, and ${also.en}` : en0;
           rest.push(...sparingZones([...g.atlas, ...rest]));
+
           tpl = { ...tpl, structure: { ...tpl.structure, es, en, region: { es: pure.es && g.region.es ? g.region.es : base.es, en: pure.en && g.region.en ? g.region.en : base.en } } as any, highlight: [...g.atlas, ...rest] };
         }
       }

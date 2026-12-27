@@ -58,11 +58,11 @@ const REGION: Record<string, T2> = {
   FPT: { es: "perisilviana frontotemporoparietal", en: "frontotemporoparietal perisylvian" },
 };
 /** I-65-R3-01: aphasias that spare Broca and Wernicke, with the possible zones to draw as candidates (Blumenfeld 3e cap. 19 p. 901; Brazis 8e cap. 20). */
-export const SPARING: Record<string, { atlas: string[]; es: string; en: string }> = {
-  transcortical_motor: { atlas: ["rostralmiddlefrontal", "caudalmiddlefrontal", "superiorfrontal"], es: "Corteza frontal {s_f}: por delante o por encima del área de Broca, o área motora suplementaria", en: "{s} frontal cortex: anterior or superior to Broca's area, or supplementary motor area" },
-  transcortical_sensory: { atlas: ["inferiorparietal", "middletemporal"], es: "Corteza temporoparietal {s_f}: alrededor del área de Wernicke", en: "{s} temporoparietal cortex: around Wernicke's area" },
-  mixed_transcortical: { atlas: ["rostralmiddlefrontal", "inferiorparietal", "middletemporal"], es: "Corteza perisilviana {s_f}: zonas frontera alrededor de Broca y Wernicke", en: "{s} perisylvian cortex: border zones around Broca's and Wernicke's areas" },
-  anomic: { atlas: [], es: "Corteza perisilviana {s_f} (la afasia anómica no precisa la localización)", en: "{s} perisylvian cortex (anomic aphasia does not pinpoint the site)" },
+export const SPARING: Record<string, { also: T2; atlas: string[]; es: string; en: string }> = {
+  transcortical_motor: { also: { es: "posible zona frontal por delante o por encima del área de Broca", en: "possible frontal zone in front of or above Broca's area" }, atlas: ["rostralmiddlefrontal", "caudalmiddlefrontal", "superiorfrontal"], es: "Corteza frontal {s_f}: por delante o por encima del área de Broca, o área motora suplementaria (cara medial)", en: "{s} frontal cortex: anterior or superior to Broca's area, or supplementary motor area (medial surface)" },
+  transcortical_sensory: { also: { es: "posible zona temporoparietal alrededor del área de Wernicke", en: "possible temporoparietal zone around Wernicke's area" }, atlas: ["inferiorparietal", "middletemporal"], es: "Corteza temporoparietal {s_f}: alrededor del área de Wernicke", en: "{s} temporoparietal cortex: around Wernicke's area" },
+  mixed_transcortical: { also: { es: "posibles zonas frontera perisilvianas", en: "possible perisylvian border zones" }, atlas: ["rostralmiddlefrontal", "inferiorparietal", "middletemporal"], es: "Corteza perisilviana {s_f}: zonas frontera alrededor de Broca y Wernicke", en: "{s} perisylvian cortex: border zones around Broca's and Wernicke's areas" },
+  anomic: { also: { es: "anomia sin localización precisa", en: "anomia without a precise site" }, atlas: [], es: "Corteza perisilviana {s_f} (la afasia anómica no precisa la localización)", en: "{s} perisylvian cortex (anomic aphasia does not pinpoint the site)" },
 };
 /** Only an aphasia that names no type leaves the language cortex as the lesion: anomic and transcortical ones spare Broca and Wernicke. */
 const UNPLACED = ["unclassified"];
@@ -112,6 +112,12 @@ export function gyriOf(explained: Fact[], S: Side, lesion: Side, locale: "es" | 
     if (count === 1 && !aphasiaUnplaced) { // «giro frontal inferior izquierdo (…)», «left inferior frontal gyrus (…)»
       const i = n.indexOf(" ("); const head = i < 0 ? n : n.slice(0, i), tail = i < 0 ? "" : n.slice(i);
       const t = l === "es" ? `${head} ${/ y /.test(head) ? side.es.m + "s" : side.es.m}${tail}` : `${side.en} ${head}${tail}`; return t[0].toUpperCase() + t.slice(1);
+    }
+    // M-65-01 / R5-6: two or three structures → the gyri themselves with their side, no regional prefix and no bands (they stay in `parts`).
+    const plain = [...new Set(named.map((x) => x.g.name[l].replace(/ \(.*\)$/, "")))];
+    if (!aphasiaUnplaced && !lat && plain.length >= 2 && plain.length <= 3) {
+      const t = l === "es" ? `${join(plain, "y")} ${side.es.m}s` : `${side.en} ${join(plain, "and")}`;
+      return t[0].toUpperCase() + t.slice(1);
     }
     if (!REGION[key] || lat) return null;
     return l === "es" ? `Corteza ${REGION[key].es} ${side.es.f}: ${n}` : `${side.en[0].toUpperCase()}${side.en.slice(1)} ${REGION[key].en} cortex: ${n}`;

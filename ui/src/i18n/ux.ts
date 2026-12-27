@@ -155,6 +155,7 @@ export const UX = {
   'ladder.confident': e('Seguro (≥ 70 %)', 'Certain (≥ 70 %)'), 'ladder.likely': e('Más probable', 'Most likely'),
   'ladder.help': e('Peso relativo acumulado de las localizaciones compatibles, de lo general a lo concreto.', 'Accumulated relative weight of the compatible localizations, from general to specific.'),
   'ladder.none': e('Los hallazgos no permiten aún decidir ni el sistema afectado: mira la siguiente exploración sugerida.', 'The findings do not yet decide even the system involved: see the suggested next examination.'),
+  'ladder.note': e('Cada nivel suma todas las hipótesis compatibles con él; por eso su porcentaje puede ser mayor que el de la localización propuesta.', 'Each level adds up every hypothesis compatible with it, so its percentage can be higher than that of the proposed localization.'),
   'ladder.noStep': e('Sin escalón seguro', 'No safe step'),
   'mf.title': e('Varias lesiones explican mejor los hallazgos', 'Several lesions explain the findings better'),
   'mf.help': e('Ninguna localización única explica todo; estas {n} juntas sí, con menos hallazgos en contra. Pendiente de validación clínica.', 'No single localization explains everything; these {n} together do, with fewer findings against. Pending clinical validation.'),

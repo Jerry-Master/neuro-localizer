@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Corteza frontoparietal derecha: giro precentral y lobulillo parietal inferior"
+    "label": "Giro precentral y lobulillo parietal inferior derechos"
   },
   "derived_signs": [
     {
@@ -67,8 +67,8 @@
       "side": "R",
       "structure": {
         "atlas_id": "ctx.r.lobe_parietal",
-        "label": "Corteza frontoparietal derecha: giro precentral (cara, mano y brazo) y lobulillo parietal inferior",
-        "short_label": "Corteza frontoparietal derecha: giro precentral y lobulillo parietal inferior",
+        "label": "Giro precentral y lobulillo parietal inferior derechos",
+        "short_label": "Giro precentral y lobulillo parietal inferior derechos",
         "region": "Corteza frontoparietal derecha"
       },
       "compatibility": "most",
@@ -494,7 +494,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontoparietal derecha: giro precentral (cara, mano y brazo) y lobulillo parietal inferior"
+        "label": "Giro precentral y lobulillo parietal inferior derechos"
       },
       {
         "atlas_id": "ctx.r.precentral.hand",
@@ -502,7 +502,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontoparietal derecha: giro precentral (cara, mano y brazo) y lobulillo parietal inferior"
+        "label": "Giro precentral y lobulillo parietal inferior derechos"
       },
       {
         "atlas_id": "ctx.r.caudalmiddlefrontal",
@@ -510,7 +510,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontoparietal derecha: giro precentral (cara, mano y brazo) y lobulillo parietal inferior"
+        "label": "Giro precentral y lobulillo parietal inferior derechos"
       },
       {
         "atlas_id": "ctx.r.inferiorparietal",
@@ -518,7 +518,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontoparietal derecha: giro precentral (cara, mano y brazo) y lobulillo parietal inferior"
+        "label": "Giro precentral y lobulillo parietal inferior derechos"
       },
       {
         "atlas_id": "ctx.r.supramarginal",
@@ -526,7 +526,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontoparietal derecha: giro precentral (cara, mano y brazo) y lobulillo parietal inferior"
+        "label": "Giro precentral y lobulillo parietal inferior derechos"
       },
       {
         "atlas_id": "terr.mca.r.territory",
@@ -575,7 +575,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontoparietal derecha: giro precentral (cara, mano y brazo) y lobulillo parietal inferior"
+        "label": "Giro precentral y lobulillo parietal inferior derechos"
       },
       {
         "atlas_id": "wm.r.optic_radiation_parietal",
@@ -583,7 +583,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontoparietal derecha: giro precentral (cara, mano y brazo) y lobulillo parietal inferior"
+        "label": "Giro precentral y lobulillo parietal inferior derechos"
       },
       {
         "atlas_id": "wm.r.internal_capsule_posterior_limb",
@@ -631,7 +631,7 @@
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Corteza frontoparietal derecha: giro precentral (cara, mano y brazo) y lobulillo parietal inferior",
+      "label": "Giro precentral y lobulillo parietal inferior derechos",
       "probability": 0.99
     },
     "most_likely": null,
@@ -663,7 +663,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Corteza frontoparietal derecha: giro precentral (cara, mano y brazo) y lobulillo parietal inferior",
+        "label": "Giro precentral y lobulillo parietal inferior derechos",
         "probability": 0.99
       }
     ]

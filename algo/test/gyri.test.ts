@@ -18,11 +18,11 @@ const ids = (h: any) => (h.parts ?? []).map((p: any) => p.atlas_id);
 test("Broca with face, arm and leg: inferior frontal and precentral gyri; the leg goes to the white matter", () => {
   const h = run({ [APH]: "broca", ...face("R"), ...arm("R"), ...leg("R", "4"), "/reflexes/plantar/R": { response: "extensor" } }).hypotheses[0];
   assert.deepEqual(ids(h), ["ctx.l.parsopercularis", "ctx.l.precentral.face", "ctx.l.precentral.hand", "wm.l.corona_radiata"]);
-  assert.match(h.structure.label, /giro frontal inferior .* y giro precentral \(cara, mano y brazo\)$/);
+  assert.equal(h.structure.label, "Giro frontal inferior y giro precentral izquierdos"); // R5-6: the bands stay in parts
 });
 test("only what was found is named: Broca and face, without an arm", () => {
   const h = run({ [APH]: "broca", ...face("R") }).hypotheses[0];
-  assert.match(h.structure.label, /giro precentral \(cara\)$/);
+  assert.equal(h.structure.label, "Giro frontal inferior y giro precentral izquierdos"); assert.ok(h.parts.some((p: any) => /\(cara\)$/.test(p.label)));
 });
 test("medial frontal: the leg is the paracentral lobule, the arm is not the lateral precentral gyrus", () => {
   const h = run({ ...leg("R"), ...arm("R", "4"), "/reflexes/plantar/R": { response: "extensor" }, "/reflexes/frontal_release/grasp/R": "present", "/mental_status/executive/abulia": "present" }).hypotheses[0];
@@ -120,9 +120,10 @@ test("grasp reflex with leg weakness: the paracentral lobule is named, the suppl
 const L3D = (r: any) => (JSON.stringify(r.highlight).match(/"atlas_id":"[^"]+","role":"lesion"/g) ?? []).map((x: string) => x.split('"')[3]);
 const hemi = { ...face("R"), ...arm("R"), "/reflexes/plantar/R": { response: "extensor" } };
 test("I-65-01: the regional name covers every lobe of the named gyri", () => {
-  assert.match(run({ [APH]: "global", ...hemi }).hypotheses[0].structure.label, /^Corteza perisilviana frontotemporal izquierda:/);
-  assert.match(run({ [APH]: "conduction", ...hemi }).hypotheses[0].structure.label, /^Corteza frontoparietal izquierda:/);
-  assert.match(run({ [APH]: "broca", ...hemi }).hypotheses[0].structure.label, /^Corteza frontal izquierda:/);
+  // R5-6: the name is the gyri themselves; the region (for ties) still covers every lobe.
+  assert.equal(run({ [APH]: "global", ...hemi }).hypotheses[0].structure.region, "Corteza perisilviana frontotemporal izquierda");
+  assert.equal(run({ [APH]: "conduction", ...hemi }).hypotheses[0].structure.region, "Corteza frontoparietal izquierda");
+  assert.equal(run({ [APH]: "broca", ...hemi }).hypotheses[0].structure.region, "Corteza frontal izquierda");
 });
 test("M-65-01: one gyrus is named alone, with its side and no regional prefix", () => {
   assert.equal(run({ [APH]: "broca" }).hypotheses[0].structure.label, "Giro frontal inferior izquierdo (porciones opercular y triangular, área de Broca)");
@@ -187,4 +188,15 @@ test("I-65-R3-01: transcortical motor with leg weakness and gaze palsy names the
   assert.match(h.structure.label, /por delante o por encima del área de Broca/);
   const cand = (JSON.stringify(r.highlight).match(/"atlas_id":"[^"]+","role":"candidate"/g) ?? []).map((x: string) => x.split('"')[3]);
   for (const z of ["ctx.l.rostralmiddlefrontal", "ctx.l.parsopercularis"]) assert.ok(cand.includes(z), z);
+});
+
+// Ronda 5: detalles para pulir
+test("R5: transcortical sensory with gaze palsy and leg weakness: the zones around Wernicke come first; nothing cortical is sure, so it is approximate", () => {
+  const r = run({ [APH]: "transcortical_sensory", "/cranial_nerves/eom/horizontal_gaze_palsy": "R", ...leg("R"), "/reflexes/plantar/R": { response: "extensor" } });
+  const ctx = r.highlight.regions.filter((x: any) => x.atlas_id.startsWith("ctx.l."));
+  assert.ok(ctx.findIndex((x: any) => /inferiorparietal|middletemporal/.test(x.atlas_id)) < ctx.findIndex((x: any) => /grp_wernicke/.test(x.atlas_id)));
+  assert.ok(r.hypotheses[0].confidence <= 0.6); assert.equal(r.headline.view, "approximate");
+});
+test("I-65-R2-02: transcortical motor aphasia with face and arm weakness is said in the name", () => {
+  assert.match(run({ [APH]: "transcortical_motor", ...hemi }).hypotheses[0].structure.label, /posible zona frontal por delante o por encima del área de Broca/);
 });

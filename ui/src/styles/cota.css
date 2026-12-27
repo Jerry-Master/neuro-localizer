@@ -263,6 +263,8 @@ html, body { font-family: var(--nl-font-sans); }
 .nl-vswitch input:checked { background: var(--nl-primary); }
 .nl-legend { top: auto; bottom: 12px; left: 12px; border: 0; background: var(--nl-surface); }
 .nl-viewer.has-hint .nl-legend { top: auto; }
+/* R5-12: on a phone the legend goes to the top corner, smaller, so it does not cover the brainstem. */
+@media (max-width: 599px) { .nl-viewer:not(.is-full) .nl-legend { top: var(--nl-space-2); bottom: auto; padding: 4px 6px; font-size: .7rem; } .nl-viewer.has-hint:not(.is-full) .nl-legend { top: 52px; } }
 .nl-viewer .nl-viewer-hint { left: auto; right: 12px; bottom: 12px; top: auto; transform: none; border: 0; background: var(--nl-surface); border-radius: 0; max-width: 360px; }
 .nl-vinsp { position: absolute; z-index: 1100; right: 12px; top: 84px; width: 300px; margin: 0; border: 0; background: var(--nl-text); color: var(--nl-bg); clip-path: var(--nl-cut); box-shadow: none; }
 .nl-vinsp .nl-btn { color: var(--nl-bg); background: transparent; justify-content: flex-start; }
