@@ -93,6 +93,9 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
   const [explode, setExplode] = useState(0)
   const [clip, setClip] = useState<ClipState | null>(null)
   const [pick, setPick] = useState<RegionPick | null>(null)
+  // #71 review: turning or zooming the model folds the selection card to its title, so it stops hiding the brain; a tap on it unfolds it
+  const [pickMin, setPickMin] = useState(false)
+  useEffect(() => setPickMin(false), [pick])
   const [path, setPath] = useState<PathSel | null>(null)
   const [query, setQuery] = useState('')
   const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches
@@ -253,7 +256,7 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
           {approxNote && <><span className="nl-viewer-approx" data-approx>{approxNote}</span><span className="nl-viewer-approxtag" title={approxNote}>{t('viewer.approx')}</span></>}
         </div>
       )}
-      <div className="nl-viewer-canvas" ref={canvasRef}>
+      <div className="nl-viewer-canvas" ref={canvasRef} onPointerDown={() => { if (pick) setPickMin(true) }} onWheel={() => { if (pick) setPickMin(true) }}>
         <Suspense fallback={<div className="nl-viewer-loading" role="status">…</div>}>
           <Neuro3DViewer ref={ref} payload={effective} layers={cur} isolate={isolate} autoGhost gizmo lang={l} onViewChange={setView} onResolved={onResolved}
             explode={explode} clip={clip} onRegionSelected={(p) => { if (!p || p.id !== lastPick.current) { setIsolate(false); setPath(null) } lastPick.current = p?.id ?? null; setPick(p); if (p) setPanel(false) }} />
@@ -334,7 +337,7 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
           </div>
         )}
       </div>
-      {pick && <Inspector pick={pick} reg={reg} full={full} resolved={resolved} out={out} exam={exam} viewer={ref} isolated={isolate} onIsolate={() => setIsolate((x) => !x)}
+      {pick && <Inspector min={pickMin} onExpand={() => setPickMin(false)} pick={pick} reg={reg} full={full} resolved={resolved} out={out} exam={exam} viewer={ref} isolated={isolate} onIsolate={() => setIsolate((x) => !x)}
         path={path} onPath={showPath} onStep={stepPath}
         onClose={() => { setIsolate(false); setPick(null); setPath(null); ref.current?.selectIds([], false) }} />}
       {noModel && <p className="nl-notice nl-notice-info nl-viewer-note" role="status"><Info size={16} aria-hidden="true" />{t('viewer.noModel', { name: low(noModel) })}</p>}
@@ -381,7 +384,7 @@ function StructureSearch({ reg, query, setQuery, onPick }: { reg: Reg | null; qu
 }
 
 /** v3 inspector: what was tapped, its role in THIS result, the patient's findings it explains, and what a lesion there causes. */
-function Inspector({ pick, reg, full, resolved, out, exam, viewer, isolated, onIsolate, onClose, path: sel, onPath, onStep }: { pick: RegionPick; reg: Reg | null; full: boolean; resolved: ResolvedEntry[]; out?: any; exam?: any;
+function Inspector({ min, onExpand, pick, reg, full, resolved, out, exam, viewer, isolated, onIsolate, onClose, path: sel, onPath, onStep }: { min?: boolean; onExpand?: () => void; pick: RegionPick; reg: Reg | null; full: boolean; resolved: ResolvedEntry[]; out?: any; exam?: any;
   viewer: React.RefObject<Neuro3DViewerHandle | null>; isolated: boolean; onIsolate: () => void; onClose: () => void
   path: PathSel | null; onPath: (ids: string[], label: string, line?: boolean) => void; onStep: (d: number) => void }) {
   const { t, l } = useT()
@@ -396,9 +399,9 @@ function Inspector({ pick, reg, full, resolved, out, exam, viewer, isolated, onI
   const path = sel ? null : pathwayOf(pick.id, new Set([...ALL_IDS, ...(viewer.current?.getRenderable() ?? [])]))
   const [card, setCard] = useState(false)
   return (
-    <aside className={`nl-vinsp${full ? ' is-full' : ''}`} aria-label={pick.label ?? ''}>
+    <aside className={`nl-vinsp${full ? ' is-full' : ''}${min ? ' is-min' : ''}`} aria-label={pick.label ?? ''}>
       <header className="nl-vinsp-head">
-        <div>
+        <div {...(min && onExpand ? { role: 'button', tabIndex: 0, 'aria-expanded': false, onClick: onExpand, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') onExpand() } } : {})}>
           <h3>{pick.label}</h3>
           <p className="nl-small nl-muted">{SYSTEM_ES[pick.layer ?? ''] ?? ''}{fidelityOf(pick.id, reg as FidelityRegistry | null) === 'schematic'
             ? <span className="nl-vinsp-schem" data-fidelity="schematic"> · {ux('v3.insp.schematic', l)}</span>

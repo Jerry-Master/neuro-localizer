@@ -420,16 +420,26 @@ function Rig(props: {
       const sx = lesionSide ? (lesionSide === 'r' ? 1 : -1) : c.x >= 0 ? 1 : -1
       const dir = (spinal ? new THREE.Vector3(0.8 * sx, 0.15, 0.6) : new THREE.Vector3(sx, 0.1, 0)).normalize()
       if (isLesion) { setHiddenHemi(null); onView(null) }
-      const r = Math.max(s.radius * 1.4, spinal ? 26 : 42)
+      const r = Math.max(s.radius * 1.4, spinal ? 26 : 60)   // #71 review: 60 keeps the cerebellum and the whole brainstem in view (Horner)
       const p = c.clone().addScaledVector(dir, fitDist(r))
       controls.current?.setLookAt(p.x, p.y, p.z, c.x, c.y, c.z, animate)
       return
     }
     // distancia mínima: contexto anatómico alrededor (nervios periféricos: se ve el miembro, no solo el segmento)
     const pnsOnly = ids.every(id => id.startsWith('pns.'))
-    // M-R4-06: a small cortical lesion (Broca's two parts) keeps the hemisphere around it in view
-    const cortical = isLesion && ids.every(id => id.startsWith('ctx.')), headR = cortical ? headSphere().radius : 0
-    const r = pnsOnly ? Math.max(s.radius * 1.6, isLesion ? 110 : 80) : Math.max(s.radius * 1.25, isLesion ? 30 : 18, headR * 0.6)
+    // M-R4-06, #71 review: a cortical lesion is framed with its whole hemisphere (Broca no longer cuts the back of the brain):
+    // aim halfway between the lesion and the hemisphere's centre, with a radius that holds the hemisphere's sphere
+    let r = pnsOnly ? Math.max(s.radius * 1.8, isLesion ? 120 : 80) : Math.max(s.radius * 1.25, isLesion ? 30 : 18)
+    let t = c   // camera target
+    if (isLesion && ids.every(id => id.startsWith('ctx.'))) {
+      const side = s.center.x < 0 ? 'l' : 'r', hb = new THREE.Box3()
+      for (const m of meshes) if (m.layer === 'cortex' && m.hemi === side) { m.mesh.updateWorldMatrix(true, false); if (!m.mesh.geometry.boundingBox) m.mesh.geometry.computeBoundingBox(); hb.union(m.mesh.geometry.boundingBox!.clone().applyMatrix4(m.mesh.matrixWorld)) }
+      if (!hb.isEmpty()) {
+        const hs = hb.getBoundingSphere(new THREE.Sphere())
+        t = c.clone().lerp(hs.center, 0.5)
+        r = Math.max(r, (t.distanceTo(hs.center) + hs.radius) * 1.02)
+      }
+    }
     let dir: THREE.Vector3; let hide: 'l' | 'r' | null = null
     if (n) {
       const side = c.x < 0 ? 'l' : 'r'
@@ -445,9 +455,9 @@ function Rig(props: {
       const head = headSphere()
       if (head.radius > 0 && c.distanceTo(head.center) < head.radius) d = Math.max(d, head.radius * 1.15 + c.distanceTo(head.center) * 0.5)
     }
-    const p = c.clone().addScaledVector(dir, d)
-    controls.current?.setLookAt(p.x, p.y, p.z, c.x, c.y, c.z, animate)
-  }, [boundsOfIds, home, fitDist, headSphere, setHiddenHemi, onView, lesionSide])
+    const p = t.clone().addScaledVector(dir, d)
+    controls.current?.setLookAt(p.x, p.y, p.z, t.x, t.y, t.z, animate)
+  }, [boundsOfIds, home, fitDist, headSphere, setHiddenHemi, onView, lesionSide, meshes])
 
   const focusLesion = useCallback((animate: boolean) => {
     const ids = lesionIds.filter(id => meshes.some(m => m.stats.has(id)))
