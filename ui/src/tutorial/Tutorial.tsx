@@ -124,7 +124,12 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
   const chapter = CHAPTERS.indexOf(step.chapter)
   // Placed for this step and ready: only then can it be seen, focused or pressed, with the keyboard too (N-UI-2).
   const shown = !!pos && pos.step === i && ready
-  useEffect(() => { if (shown) next.current?.focus({ preventScroll: true }) }, [shown])
+  // Hidden, the bubble lets go of the focus at once (the browser may keep it on an inert button); shown, «Siguiente» takes it.
+  useLayoutEffect(() => {
+    if (shown) { next.current?.focus({ preventScroll: true }); return }
+    const el = document.activeElement as HTMLElement | null
+    if (el && bubble.current?.contains(el)) el.blur()
+  }, [shown])
   useEffect(() => {
     if (shown) { setSlow(false); return }
     const t = window.setTimeout(() => setSlow(true), 700)
