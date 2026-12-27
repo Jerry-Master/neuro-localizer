@@ -33,7 +33,9 @@ export function AffectedLists({ out, h, exam }: { out: any; h: any; exam: any })
   const [reg, setReg] = useState<Reg | null>(null)
   useEffect(() => { let on = true; loadRegistry().then((r) => { if (on) setReg(r as unknown as Reg) }).catch(() => {}); return () => { on = false } }, [])
   const a = useMemo(() => affectedOf(out, h, exam, reg, l), [out, h, exam, reg, l])
-  if (!reg || (a.affected.length < 2 && !a.spared.length)) return null
+  // QA3-65-R5-01: one line is shown too, unless it only repeats the headline.
+  const head = String(hypothesisTitle(h, l) ?? '').toLowerCase()
+  if (!reg || (!a.affected.length && !a.spared.length) || (a.affected.length === 1 && !a.spared.length && a.affected[0].split(' — ')[0].toLowerCase() === head)) return null
   const col = (title: string, xs: string[], k: string) => xs.length > 0 && (
     <div data-affected={k}><h3 className="nl-lbl">{title}</h3><ul>{xs.map((x) => { const [n, f] = x.split(' — '); return <li key={x}>{n}{f && <small> · {f}</small>}</li> })}</ul></div>)
   return <section className="nl-affected">{col(ux(a.probable ? 'result.affectedMaybe' : 'result.affected', l), a.affected, 'lesion')}{col(ux('result.spared', l), a.spared, 'spared')}</section>

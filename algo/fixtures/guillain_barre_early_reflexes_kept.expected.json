@@ -171,8 +171,9 @@
       "side": "R",
       "structure": {
         "atlas_id": "ctx.r.paracentral",
-        "label": "Corteza frontal medial derecha: lóbulo paracentral (pierna)",
-        "short_label": "Corteza frontal medial derecha: lóbulo paracentral (pierna)"
+        "label": "Lóbulo paracentral derecho (pierna)",
+        "short_label": "Lóbulo paracentral derecho (pierna)",
+        "region": "Corteza frontal medial derecha"
       },
       "compatibility": "less",
       "specificity": "specific",
@@ -224,7 +225,8 @@
             "/motor/groups/knee_flexion/L",
             "/motor/groups/ankle_dorsiflexion/L",
             "/motor/groups/ankle_plantarflexion/L"
-          ]
+          ],
+          "role": "lesion"
         },
         {
           "atlas_id": "wm.r.corona_radiata",
@@ -236,6 +238,7 @@
             "/motor/groups/finger_flexion/L",
             "/motor/groups/finger_abduction/L"
           ],
+          "role": "lesion",
           "label": "sustancia blanca subyacente o cápsula interna (fibras de cara y brazo)"
         }
       ],
@@ -570,7 +573,7 @@
         "lesion_type": "unspecified",
         "confidence": 0,
         "hypothesis": "h2",
-        "label": "Corteza frontal medial derecha: lóbulo paracentral (pierna)"
+        "label": "Lóbulo paracentral derecho (pierna)"
       },
       {
         "atlas_id": "ctx.r.paracentral",
@@ -578,7 +581,7 @@
         "lesion_type": "unspecified",
         "confidence": 0,
         "hypothesis": "h2",
-        "label": "Corteza frontal medial derecha: lóbulo paracentral (pierna)"
+        "label": "Lóbulo paracentral derecho (pierna)"
       },
       {
         "atlas_id": "ctx.r.superiorfrontal",
@@ -586,7 +589,7 @@
         "lesion_type": "unspecified",
         "confidence": 0,
         "hypothesis": "h2",
-        "label": "Corteza frontal medial derecha: lóbulo paracentral (pierna)"
+        "label": "Lóbulo paracentral derecho (pierna)"
       },
       {
         "atlas_id": "terr.aca.r.main",
@@ -631,7 +634,7 @@
       "rule_ids": [
         "LOC-CTX-005"
       ],
-      "reason": "Hallazgo que la exploración aún no permite localizar: esta prueba orienta hacia «Corteza frontal medial derecha: lóbulo paracentral (pierna)» o lo descarta."
+      "reason": "Hallazgo que la exploración aún no permite localizar: esta prueba orienta hacia «Lóbulo paracentral derecho (pierna)» o lo descarta."
     },
     {
       "pointer": "/sensory/regions/pain_temp/C5/R",
@@ -645,7 +648,7 @@
       "rule_ids": [
         "LOC-CTX-005"
       ],
-      "reason": "Hallazgo que la exploración aún no permite localizar: esta prueba orienta hacia «Corteza frontal medial derecha: lóbulo paracentral (pierna)» o lo descarta."
+      "reason": "Hallazgo que la exploración aún no permite localizar: esta prueba orienta hacia «Lóbulo paracentral derecho (pierna)» o lo descarta."
     }
   ],
   "warnings": [
