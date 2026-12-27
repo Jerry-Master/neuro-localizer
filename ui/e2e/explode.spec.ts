@@ -67,3 +67,27 @@ test('separar estructuras: al volver a montar el visor, el modelo está unido y 
   await separate(page, '0')
   await expectAssembled(page, whole, 'the model is not whole after separating and joining it again')
 })
+
+test('aislar lesión: al volver a montar el visor, la lesión no queda aislada con el interruptor apagado (3D-B-05)', async ({ page }) => {
+  test.setTimeout(180_000)
+  await lightViewer(page)
+  await openApp(page)
+  await loadExample(page, 'wallenberg_right')
+  await localize(page)
+  const whole = await settled(page)
+
+  await tab(page, 'Estructuras').tap()
+  const sw = page.locator('.nl-vpanel label.nl-vswitch').filter({ hasText: 'Aislar lesión' })
+  await sw.tap()
+  await expect(sw.locator('input')).toBeChecked()
+  await closePanel(page)
+  await expect.poll(async () => changed(page, whole, await picture(page)), { message: 'isolating does not change the view', timeout: 30_000 }).toBeGreaterThan(0.1)
+
+  await editExam(page)
+  await expect(page.locator('.nl-form')).toBeVisible()
+  await localize(page)
+  await tab(page, 'Estructuras').tap()
+  await expect(page.locator('.nl-vpanel label.nl-vswitch').filter({ hasText: 'Aislar lesión' }).locator('input')).not.toBeChecked()
+  await closePanel(page)
+  await expectAssembled(page, whole, 'the lesion is still isolated with the switch off')
+})
