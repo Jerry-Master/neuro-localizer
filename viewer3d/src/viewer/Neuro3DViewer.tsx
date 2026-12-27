@@ -5,7 +5,7 @@ import { AdaptiveDpr, CameraControls, CameraControlsImpl, GizmoHelper, Line, Per
 import * as THREE from 'three'
 import { LAYERS, layerDefaults, LOADING_TEXT, loadingState, type LayerDef } from './layers'
 import { Registry, type RegistryJson } from './registry'
-import { lesionColor, ROLE_MIX, SYS_COLORS, territoryTint } from './styles'
+import { lesionColor, ROLE_MIX, SYS_COLORS, TERRITORY_COLOR, TERRITORY_MIX, territoryTint } from './styles'
 import { assemble, basePosition, dropIsolate, computeStats, cssVar, filteredIndex, fullIndex, makeRegionMaterial, type RegionMesh, type RegionSet } from './scene'
 import type { ClipState, ContextMode, HighlightPayload, LayerUiState, LesionType, Neuro3DViewerHandle, ResolvedEntry, Role, ViewName } from './types'
 import { explodeGroup, FIXED_GROUPS, functionalUnit, pathStationLabel, pathStations } from './anatomy'
@@ -86,6 +86,9 @@ function Layer({ def, lod, onLoaded }: { def: LayerDef; lod: 'high' | 'low'; onL
       }
       const n = mesh.geometry.getAttribute('position').count
       if (!mesh.geometry.getAttribute('color')) mesh.geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3))
+      // 3D-B-07: the cached scene keeps the colours of the previous viewer (another case, another date): start from rest
+      { const col = mesh.geometry.getAttribute('color') as THREE.BufferAttribute, b = new THREE.Color(SYS_COLORS[def.key] ?? SYS_COLORS.cortex)
+        for (let i = 0; i < col.count; i++) col.setXYZ(i, b.r, b.g, b.b); col.needsUpdate = true }
       if (!mesh.userData.nlMat) mesh.userData.nlMat = makeRegionMaterial(def.base ? THREE.FrontSide : THREE.DoubleSide)
       mesh.material = mesh.userData.nlMat
       const r0 = sets[0].regions[0] ?? ''
@@ -133,18 +136,20 @@ function LoadStatus({ text, kind }: { text: string | null; kind: 'main' | 'extra
 }
 
 /* ------------------------------------------------------------------ color y apariencia */
-interface Highlight { styleOf: Map<string, THREE.Color>; strength: Map<string, number>; any: boolean }
+interface Highlight { styleOf: Map<string, THREE.Color>; strength: Map<string, number>; terrOnly: Set<string>; any: boolean }
 function buildHighlight(resolution: ResolvedEntry[]): Highlight {
-  const styleOf = new Map<string, THREE.Color>(), strength = new Map<string, number>()
+  const styleOf = new Map<string, THREE.Color>(), strength = new Map<string, number>(), terrOnly = new Set<string>()
+  const terrCol = new THREE.Color(cssVar('--nl-sys-territory', TERRITORY_COLOR))
   for (const r of resolution) {
+    const terr = (r.entry.role as string) === 'territory'   // 3D-B-06: its own faint colour, never the lesion's
     const role = (r.entry.role ?? 'lesion') as Role
-    const col = new THREE.Color(lesionColor(r.entry.lesion_type as LesionType | undefined))
+    const col = terr ? terrCol : new THREE.Color(lesionColor(r.entry.lesion_type as LesionType | undefined))
     for (const id of r.renderIds) {
-      const mix = ROLE_MIX[role] ?? 1
-      if (mix >= (strength.get(id) ?? 0)) { strength.set(id, mix); styleOf.set(id, col) }
+      const mix = terr ? TERRITORY_MIX : ROLE_MIX[role] ?? 1
+      if (mix >= (strength.get(id) ?? 0)) { strength.set(id, mix); styleOf.set(id, col); if (terr) terrOnly.add(id); else terrOnly.delete(id) }
     }
   }
-  return { styleOf, strength, any: strength.size > 0 }
+  return { styleOf, strength, terrOnly, any: strength.size > 0 }
 }
 
 interface AppearanceInfo { implicated: Set<string>; hlCortex: number; hlOther: number; hlVasc: number }
@@ -170,21 +175,22 @@ function Appearance(props: {
       const tint = tintSet ? tintSet.regions.map(id => base.clone().lerp(territoryTint(id), m.layer === 'territories' ? 1 : 0.55)) : null
       const setCol = sets.map(st => st.regions.map(id => hl.styleOf.get(id) ?? null))
       const setStr = sets.map(st => st.regions.map(id => hl.strength.get(id) ?? 0))
+      const setTerr = sets.map(st => st.regions.map(id => hl.terrOnly.has(id)))
       const setSel = sets.map(st => st.regions.map(id => selectedIds.has(id)))
       const col = m.mesh.geometry.getAttribute('color') as THREE.BufferAttribute
       const c = new THREE.Color(); let any = 0
       for (let i = 0; i < col.count; i++) {
         c.copy(tint ? (tint[tintSet!.attr.getX(i)] ?? base) : base)
-        let best = 0, sel = false, hc: THREE.Color | null = null
+        let best = 0, sel = false, hc: THREE.Color | null = null, terr = false
         for (let s = 0; s < sets.length; s++) {
           const k = sets[s].attr.getX(i); const st = setStr[s][k]
-          if (st > best) { best = st; hc = setCol[s][k] }
+          if (st > best) { best = st; hc = setCol[s][k]; terr = setTerr[s][k] }
           if (setSel[s][k]) sel = true
         }
         if (hc) { c.lerp(hc, best); if (sel) c.lerp(white, 0.32) }   // la lesión conserva su color; seleccionada, más clara
         else if (sel) c.lerp(selCol, 0.7)               // selección (unidad funcional entera) en color de selección
         col.setXYZ(i, c.r, c.g, c.b)
-        if (best > 0) any++
+        if (best > 0 && !terr) any++   // a territory alone does not make its layer «implicated» (the cortex still goes translucent)
       }
       col.needsUpdate = true
       if (any) { implicated.add(m.layer); if (m.layer === 'cortex') hlCortex += any; else hlOther += any; if (m.layer === 'vessels') hlVasc += any }
