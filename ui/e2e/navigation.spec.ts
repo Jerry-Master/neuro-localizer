@@ -32,6 +32,17 @@ test('dictado sin grupo muscular: «Completar» abre la hoja con lo ya dicho y l
   await expect(page.locator('.nl-sheet [data-lost]')).toContainText('1 dato dictado sin completar')
 })
 
+test('«Editar la exploración» en un resultado al que se llegó desde Evolución abre el formulario, no Evolución (UI-B-20)', async ({ page }) => {
+  await openApp(page)
+  await loadExample(page, 'left_mca')
+  await page.locator('[data-evo="open"]').first().tap()
+  await expect(page.locator('[data-evo="to-form"]')).toBeVisible()
+  await localize(page)
+  await page.locator('.nl-header .nl-btn-tertiary').tap()
+  await expect(page.locator('[data-section-tile]').first()).toBeVisible()
+  await expect(page.locator('[data-evo="to-form"]')).toHaveCount(0)
+})
+
 test('evolución: siempre hay vuelta a la exploración', async ({ page }) => {
   await openApp(page)
   await page.locator('[data-evo="open"]').first().tap()
