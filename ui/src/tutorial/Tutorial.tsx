@@ -1,6 +1,6 @@
 // Guided tutorial over the real app: a highlight, a finger that does the gesture and a small bubble next to it.
 // The five segments of the bubble are the chapters: they show progress and, on tap, jump there.
-import { ArrowLeft, RotateCcw, X } from 'lucide-react'
+import { ArrowLeft, ChevronDown, RotateCcw, X } from 'lucide-react'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Locale } from '../catalog/types'
 import { tut, type TutKey } from '../i18n/tutorial'
@@ -10,7 +10,9 @@ import type { Scene } from './practice'
 import { CHAPTERS, firstOf, loaded, TUTORIAL } from './steps'
 import '../styles/tutorial.css'
 
-const PAD = 6, REPEAT_MS = 2600, PHONE = 720, GUARD_MS = 500
+const PAD = 6, REPEAT_MS = 2600, PHONE = 720, GUARD_MS = 500, SIDE = 12
+/** A phone on its side: the bubble becomes a column on the right and the app narrows beside it (see tutorial.css). */
+export const landscape = () => window.innerHeight < 480 && window.innerWidth > window.innerHeight
 const media = (q: string) => typeof matchMedia !== 'undefined' && matchMedia(q).matches
 const boxOf = (t: Target | null): Box | null => {
   const el = t && find(t); if (!el) return null
@@ -34,6 +36,8 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
   const [moving, setMoving] = useState(false)   // the bubble has just moved: taps on it wait a moment
   const [pos, setPos] = useState<(Placed & { step: number }) | null>(null)
   const [waiting, setWaiting] = useState(false)   // 3D steps: the model is still loading
+  const [slow, setSlow] = useState(false)         // the step takes a while to appear: say so
+  const [menu, setMenu] = useState(false)         // the chapter list under «Evolución · 17/18» (U22)
   const step = TUTORIAL[i]
   const target = useRef<Target | null>(null), dock = useRef<'top' | 'bottom' | undefined>(undefined)
   const finger = useRef<HTMLDivElement>(null), ring = useRef<HTMLDivElement>(null), bubble = useRef<HTMLElement>(null), next = useRef<HTMLButtonElement>(null)
@@ -44,14 +48,14 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
   const go = useCallback((n: number) => {
     if (n < 0) return
     if (n >= TUTORIAL.length) { onExit(true); return }
-    setI(n); setRun((r) => r + 1); onStep(n)
+    setI(n); setRun((r) => r + 1); setMenu(false); onStep(n)
   }, [onExit, onStep])
 
   // One run of the step: scene, then the demo. Changing step, repeating or leaving aborts it at its next wait.
   useEffect(() => {
     const ctl = new AbortController(), s = TUTORIAL[i], instant = media('(prefers-reduced-motion: reduce)')
     const phone = window.innerWidth < PHONE
-    target.current = null; dock.current = s.at ?? (phone ? s.phoneAt : undefined); setReady(false); setTrying(false); setDone(false)
+    target.current = null; dock.current = phone ? (s.phoneAt ?? s.at) : s.at; setReady(false); setTrying(false); setDone(false)
     ;(async () => {
       await setScene(s.scene)
       if (ctl.signal.aborted || !finger.current) return
@@ -97,7 +101,10 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
         const bottom = Number.isFinite(low) ? Math.max(12, view.h - low + 8) : 12
         const f = [size.w, size.h, view.w, view.h, dock.current ?? '', Math.round(top), Math.round(bottom)].join('|')
         if (!cur || f !== frame || cost(cur, size, b, view, avoid) > 0) {
-          const p = place(size, b, view, dock.current, step.order, top, avoid, bottom)
+          const side = !viewer && landscape()
+          const p: Placed = side
+            ? { x: view.w - size.w - SIDE, y: Math.min(Math.max(SIDE, b ? b.y + b.h / 2 - size.h / 2 : SIDE), view.h - size.h - SIDE), side: 'free', tip: 0 }
+            : place(size, b, view, dock.current, step.order, top, avoid, bottom)
           const better = !cur || f !== frame || cost(p, size, b, view, avoid) < cost(cur, size, b, view, avoid)
           if (better && (!cur || Math.abs(p.x - cur.x) + Math.abs(p.y - cur.y) > 2 || p.tip !== cur.tip)) {
             if (cur) { movedAt.current = performance.now(); setMoving(true); window.setTimeout(() => setMoving(performance.now() - movedAt.current < GUARD_MS), GUARD_MS + 20) }
@@ -114,40 +121,72 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
     return () => cancelAnimationFrame(raf)
   }, [step, i])
 
-  useEffect(() => { if (ready) next.current?.focus({ preventScroll: true }) }, [ready, i])
+  const chapter = CHAPTERS.indexOf(step.chapter)
+  // Placed for this step and ready: only then can it be seen, focused or pressed, with the keyboard too (N-UI-2).
+  const shown = !!pos && pos.step === i && ready
+  useEffect(() => { if (shown) next.current?.focus({ preventScroll: true }) }, [shown])
   useEffect(() => {
-    // The viewer moves the focus to «Cerrar» when it opens; while the demo plays, the focus stays on the bubble.
-    const keep = (e: FocusEvent) => { if (!trying && bubble.current && !bubble.current.contains(e.target as Node)) next.current?.focus({ preventScroll: true }) }
+    if (shown) { setSlow(false); return }
+    const t = window.setTimeout(() => setSlow(true), 700)
+    return () => window.clearTimeout(t)
+  }, [shown, i, run])
+  // What the doctor may reach with Tab: the bubble, and while trying, the part of the app the step is about (N5/U30).
+  const zone = useCallback((): HTMLElement[] => {
+    const own = [...(bubble.current?.querySelectorAll<HTMLElement>('button:not(:disabled)') ?? [])]
+    if (!trying) return own
+    const area = step.chapter === 'viewer' ? find('.nl-viewer') : step.spot ? find(step.spot) : null
+    const more = area ? [...area.querySelectorAll<HTMLElement>('button:not(:disabled), input, select, textarea, [href], [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null || el.getClientRects().length > 0) : []
+    return [...own, ...more]
+  }, [trying, step])
+  useEffect(() => {
+    // Focus moves only by the doctor's hand: the demo or the viewer moving it brings it back to «Siguiente» (U21).
+    let touched = 0
+    const user = (e: Event) => { if (e.isTrusted) touched = performance.now() }
+    const keep = (e: FocusEvent) => {
+      const el = e.target as HTMLElement, b = bubble.current
+      if (!b || !shown || b.contains(el)) return
+      if (trying && performance.now() - touched < 600 && zone().includes(el)) return
+      next.current?.focus({ preventScroll: true })
+    }
+    window.addEventListener('pointerdown', user, true); window.addEventListener('keydown', user, true)
     document.addEventListener('focusin', keep)
-    return () => document.removeEventListener('focusin', keep)
-  }, [trying])
+    return () => { window.removeEventListener('pointerdown', user, true); window.removeEventListener('keydown', user, true); document.removeEventListener('focusin', keep) }
+  }, [trying, shown, zone])
   useEffect(() => {
     // Captured before the sheets and the viewer, which also listen to Escape.
     const key = (e: KeyboardEvent) => {
-      const move = e.key === 'Escape' ? () => onExit(false) : e.key === 'ArrowRight' ? () => go(i + 1) : e.key === 'ArrowLeft' ? () => go(i - 1) : null
+      if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); onExit(false); return }
+      const move = e.key === 'ArrowRight' ? () => go(i + 1) : e.key === 'ArrowLeft' ? () => go(i - 1) : null
+      // Arrows and Tab wait for the bubble: a key must not act on a step that cannot be seen yet.
+      if (move || e.key === 'Tab') { if (!shown) { e.preventDefault(); e.stopImmediatePropagation(); return } }
       if (move) { e.preventDefault(); e.stopImmediatePropagation(); move(); return }
-      if (e.key !== 'Tab' || trying || !bubble.current) return
-      const all = [...bubble.current.querySelectorAll<HTMLElement>('button:not(:disabled)')], at = all.indexOf(document.activeElement as HTMLElement)
+      if (e.key !== 'Tab') return
+      const all = zone(), at = all.indexOf(document.activeElement as HTMLElement)
+      if (!all.length) return
       e.preventDefault(); all[(at + (e.shiftKey ? -1 : 1) + all.length) % all.length]?.focus()
     }
     window.addEventListener('keydown', key, true)
     return () => window.removeEventListener('keydown', key, true)
-  }, [go, i, onExit, trying])
+  }, [go, i, onExit, shown, zone])
 
   // A «tight» step on a short phone hides the bottom bar it does not use, so the whole table fits (U9).
   useEffect(() => {
     const root = document.documentElement
     if (step.tight) root.dataset.tutTight = ''
-    return () => { delete root.dataset.tutTight }
+    root.dataset.tutStep = step.id
+    return () => { delete root.dataset.tutTight; delete root.dataset.tutStep }
   }, [step])
-  const chapter = CHAPTERS.indexOf(step.chapter)
-  const shown = !!pos && pos.step === i && ready
+  // During a demo the app below takes no taps, except the viewer's «Cerrar», which ends the tutorial at the first press.
+  const through = (e: React.MouseEvent) => {
+    if (document.elementsFromPoint(e.clientX, e.clientY).some((el) => el.closest('.nl-vclose'))) onExit(false)
+  }
   return (
     <div className="nl-tut" data-tutorial={step.id} data-ready={ready || undefined} data-done={done || undefined} data-moving={moving || undefined}>
-      <div className={`nl-tut-block${trying ? ' is-open' : ''}`} aria-hidden="true" />
+      <div className={`nl-tut-block${trying ? ' is-open' : ''}`} aria-hidden="true" onClick={through} />
       <div ref={ring} className={`nl-tut-ring${step.dim === 'soft' ? ' is-dim is-soft' : step.dim ? ' is-dim' : ''}`} aria-hidden="true" />
       <div ref={finger} className="nl-tut-finger" aria-hidden="true"><i /></div>
-      <section ref={bubble} onClickCapture={(e) => { if (performance.now() - movedAt.current < GUARD_MS && !next.current?.contains(e.target as Node)) { e.preventDefault(); e.stopPropagation() } }} className={`nl-tut-bubble${shown ? ' is-in' : ''}`} role="dialog" aria-modal="true" aria-label={tut('step', l, { i: i + 1, n: TUTORIAL.length })} data-side={pos?.side}
+      {slow && !shown && <p className="nl-tut-wait" role="status">{tut(step.chapter === 'viewer' && waiting ? 'loading' : 'preparing', l)}</p>}
+      <section ref={bubble} onClickCapture={(e) => { if (performance.now() - movedAt.current < GUARD_MS && !(e.target as HTMLElement).closest('.nl-tut-next, .nl-tut-where, .nl-tut-menu')) { e.preventDefault(); e.stopPropagation() } }} className={`nl-tut-bubble${shown ? ' is-in' : ''}`} inert={!shown} role="dialog" aria-modal="true" aria-label={tut('step', l, { i: i + 1, n: TUTORIAL.length })} data-side={pos?.side}
         style={pos ? { transform: `translate(${Math.round(pos.x)}px, ${Math.round(pos.y)}px)`, ['--tip' as string]: `${Math.round(pos.tip)}px` } : undefined}>
         <div className="nl-tut-chapters">
           {CHAPTERS.map((c, k) => {
@@ -158,7 +197,18 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
         </div>
         <div className="nl-tut-top">
           <div className="nl-tut-text">
-            <span className="nl-tut-where">{tut('where', l, { ch: tut(`ch.${step.chapter}` as TutKey, l), i: i + 1, n: TUTORIAL.length })}</span>
+            <button type="button" className="nl-tut-where" aria-haspopup="menu" aria-expanded={menu} aria-label={`${tut('chapters', l)}: ${tut('where', l, { ch: tut(`ch.${step.chapter}` as TutKey, l), i: i + 1, n: TUTORIAL.length })}`} onClick={() => setMenu((m) => !m)}>
+              {tut('where', l, { ch: tut(`ch.${step.chapter}` as TutKey, l), i: i + 1, n: TUTORIAL.length })}<ChevronDown size={14} aria-hidden="true" />
+            </button>
+            {menu && (
+              <ul className="nl-tut-menu" role="menu" aria-label={tut('chapters', l)}>
+                {CHAPTERS.map((c, k) => (
+                  <li key={c} role="none"><button type="button" role="menuitem" aria-current={k === chapter ? 'step' : undefined} onClick={() => go(firstOf(c))}>
+                    <span>{tut(`ch.${c}` as TutKey, l)}</span><small>{firstOf(c) + 1}/{TUTORIAL.length}</small>
+                  </button></li>
+                ))}
+              </ul>
+            )}
             <p aria-live="polite">{tut(step.text(media('(pointer: coarse)')), l)}</p>
             {waiting && <span className="nl-tut-note" role="status">{tut('loading', l)}</span>}
             {trying && !waiting && <span className="nl-tut-note nl-tut-try">{tut('try', l)}</span>}

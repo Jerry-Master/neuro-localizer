@@ -54,3 +54,34 @@
 @media (max-height: 699px) and (max-width: 719px) {
   :root.nl-tut-on[data-tut-tight] .nl-actionbar { visibility: hidden; }
 }
+
+/* A step that takes a while to appear says so, quietly, where the bubble will be. */
+.nl-tut-wait { position: fixed; left: 50%; bottom: calc(24px + var(--nl-safe-bottom, 0px)); transform: translateX(-50%); margin: 0; padding: 8px 14px;
+  background: var(--nl-surface, #fff); color: var(--nl-text-muted); font-size: var(--nl-text-sm); box-shadow: 0 6px 18px rgb(0 0 0 / 0.18); pointer-events: none; }
+
+/* Step 15 on a phone: once the pathway tour is on, the card folds to its name and the stations, so the way down to the cord stays in view (U5). */
+@media (max-width: 719px) {
+  :root[data-tut-step="pathway"] .nl-vinsp:has(.nl-vtour) > :not(.nl-vinsp-head, .nl-vtour) { display: none; }
+}
+
+/* A phone on its side (640 × 360): the bubble is a column on the right and the app, sheets and bar narrow to its left,
+   so it never covers the grades, the graph or the legend (R4-D2). The 3D viewer keeps the whole screen. */
+@media (max-height: 479px) and (orientation: landscape) {
+  .nl-tut-bubble { width: 300px; }
+  :root.nl-tut-on .nl-main-mobile, :root.nl-tut-on .nl-evo-main { padding-right: 324px; }
+  :root.nl-tut-on .nl-sheet-wrap, :root.nl-tut-on .nl-actionbar { right: 324px; }
+  :root.nl-tut-on .nl-sheet-wrap { justify-content: flex-start; }
+  :root.nl-tut-on .nl-sheet { min-width: 0; max-width: 100%; }
+}
+
+/* «Evolución · 17/18» opens the list of chapters: a plain Cota selector, square, with its arrow (U22). */
+.nl-tut-where { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -6px 0 -6px -2px; padding: 0 2px; border: 0; background: none; cursor: pointer; }
+.nl-tut-where svg { transition: transform 120ms linear; }
+.nl-tut-where[aria-expanded="true"] svg { transform: rotate(180deg); }
+.nl-tut-where:hover, .nl-tut-where:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.nl-tut-menu { list-style: none; margin: 2px 0 6px; padding: 0; border-top: 1px solid var(--nl-border, #d8dde3); }
+.nl-tut-menu button { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px;
+  border: 0; border-bottom: 1px solid var(--nl-border, #d8dde3); background: none; color: var(--nl-text); font: inherit; text-align: left; cursor: pointer; }
+.nl-tut-menu button small { color: var(--nl-text-muted); font-variant-numeric: tabular-nums; }
+.nl-tut-menu button[aria-current="step"] { font-weight: 700; color: var(--nl-accent, inherit); }
+.nl-tut-menu button:hover { background: var(--nl-surface-2, rgba(14, 22, 32, .05)); }

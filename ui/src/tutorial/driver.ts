@@ -21,6 +21,8 @@ export class Driver {
   private at = { x: 0, y: 0 }
   private shown = false
   constructor(private o: DriverOptions) {}
+  /** reduced motion: every gesture jumps to its end */
+  get instant() { return !!this.o.instant }
 
   private check() { if (this.o.signal.aborted) throw new Aborted() }
   private sleep(ms: number) {

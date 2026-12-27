@@ -52,13 +52,15 @@ const pickTract = async (d: Driver, l: Locale, again = false, need: Target = PAT
   await d.until(INSPECTOR, 16_000); await d.wait(400)
 }
 const turn = (a: number) => viewerBridge.orbit?.(a)
-const PHONE = 720, phone = () => window.innerWidth < PHONE, short = () => window.innerHeight < 700
+// A phone on its side keeps the bubble in a column on the right, so it is laid out like a computer there.
+const PHONE = 720, land = () => window.innerHeight < 480 && window.innerWidth > window.innerHeight
+const phone = () => window.innerWidth < PHONE && !land(), short = () => window.innerHeight < 700
 /** Just below the bubble, for what has to be read next to it on a phone. */
 /** Evolución on a phone: on a short one the bubble on top and the whole table under it; otherwise the bubble below. */
 const evoView = async (d: Driver) => {
   if (!phone()) { d.lift('.nl-evo-legend', 60); return }
   if (!short()) { d.dock('bottom'); d.lift('.nl-evo-legend', 60); return }
-  d.dock('top'); await d.wait(250); d.lift('.nl-evo-table', underBubble() - 8)
+  d.dock('top'); await d.wait(250); d.lift('.nl-evo-legend', underBubble() - 8)
 }
 const underBubble = () => (document.querySelector('.nl-tut-bubble')?.getBoundingClientRect().bottom ?? 200) + 16
 
@@ -99,7 +101,11 @@ export const TUTORIAL: Step[] = [
 
   // 3D: the viewer stays open across these steps (same case, same layers); each step only does its own gesture.
   { id: 'rotate', chapter: 'viewer', scene: 'viewer', text: (coarse) => (coarse ? 'rotate.touch' : 'rotate.mouse'), spot: null, at: 'bottom', tryIt: true,
-    demo: async (d) => { await enter(d); await d.orbit('.nl-viewer-canvas canvas', 150, turn); await d.wait(300); await d.orbit('.nl-viewer-canvas canvas', -150, turn); d.hide()
+    demo: async (d) => {
+      await enter(d); if (find(PANEL)) find(CLOSE_PANEL)?.click(); viewerBridge.resetLayers?.()   // back from step 12: the whole model again
+      // With reduced motion, one turn and stay there, on a phone and on a computer alike.
+      if (d.instant) { await d.orbit('.nl-viewer-canvas canvas', 150, turn); return }
+      await d.orbit('.nl-viewer-canvas canvas', 150, turn); await d.wait(300); await d.orbit('.nl-viewer-canvas canvas', -150, turn); d.hide()
       d.spot(rail(5)); await d.wait(800); d.spot('.nl-vclose'); await d.wait(800); d.spot(null) } },
   { id: 'layers', chapter: 'viewer', scene: 'viewer', text: () => 'layers', spot: rail(2), at: 'bottom', tryIt: true,
     demo: async (d) => {
@@ -115,15 +121,15 @@ export const TUTORIAL: Step[] = [
       if (!find(EXPLODE)) { if (find(PANEL)) find(CLOSE_PANEL)?.click(); await d.tap(rail(3)) }
       d.spot(() => find(EXPLODE)?.closest('label')); await d.slide(EXPLODE, 0.8, 1300); await d.wait(600); await d.slide(EXPLODE, 0, 1000); d.hide()
     } },
-  { id: 'find', chapter: 'viewer', scene: 'viewer', text: () => 'find', spot: rail(4), at: 'bottom', tryIt: true,
-    demo: async (d, l) => { await d.until(loaded, 40_000); if (find(PANEL)) find(CLOSE_PANEL)?.click(); await pickTract(d, l, true); viewerBridge.zoom?.(-0.45); d.hide() } },
+  { id: 'find', chapter: 'viewer', scene: 'viewer', text: () => 'find', spot: rail(4), at: 'bottom', phoneAt: 'top', tryIt: true,
+    demo: async (d, l) => { await d.until(loaded, 40_000); if (find(PANEL)) find(CLOSE_PANEL)?.click(); await pickTract(d, l, true); viewerBridge.zoom?.(-0.9); d.hide() } },
   { id: 'pathway', chapter: 'viewer', scene: 'viewer', text: () => 'pathway', spot: PATHWAY, at: 'top', tryIt: true,
     demo: async (d, l) => {
       await d.until(loaded, 40_000); await pickTract(d, l)
       const next = '.nl-vtour .nl-icon-btn:last-child'
       d.spot(PATHWAY); await d.tap(PATHWAY, 300)
-      await d.until(next, 8000); d.reveal('.nl-vtour', 'end'); d.spot('.nl-vtour'); await d.wait(700); if (phone()) viewerBridge.zoom?.(-0.5); await d.wait(900)
-      await d.tap(next, 700); if (phone()) viewerBridge.zoom?.(-0.5); await d.wait(800)
+      await d.until(next, 8000); d.reveal('.nl-vtour', 'end'); d.spot('.nl-vtour'); await d.wait(700); if (phone()) viewerBridge.zoom?.(-0.35); await d.wait(900)
+      await d.tap(next, 700); if (phone()) viewerBridge.zoom?.(-0.35); await d.wait(800)
       d.hide()
     } },
   { id: 'isolate', chapter: 'viewer', scene: 'viewer', text: () => 'isolate', spot: ISOLATE, at: 'top', tryIt: true,

@@ -157,3 +157,46 @@ test('tutorial: Evolución vuelve a «Solo cambios» al salir, si era lo elegido
   await expect(page.locator('[data-evo="only"]')).toHaveAttribute('aria-checked', 'true')
   expect(await page.evaluate(() => localStorage.getItem('nl-evo-mode'))).toBe('only')
 })
+
+test('tutorial: con el teclado, el globo no responde hasta verse y Tab no sale del globo ni del visor (N-UI-2, N5)', async ({ page }) => {
+  await openApp(page)
+  await page.getByRole('button', { name: 'Tutorial', exact: true }).tap()
+  await at(page, 'sections')
+  await page.keyboard.press('ArrowRight')
+  // Until step 2 is placed the bubble is inert and holds no focus, so Enter cannot press a «Siguiente» nobody has seen.
+  expect(await page.evaluate(() => { const b = document.querySelector('.nl-tut-bubble')!; return !b.hasAttribute('inert') || !b.contains(document.activeElement) })).toBe(true)
+  await at(page, 'mark')
+  await expect(page.locator('.nl-tut-bubble')).not.toHaveAttribute('inert', '')
+  await expect(next(page)).toBeFocused()
+  // 3D, «Ahora pruébalo tú»: Tab goes round the bubble and the viewer, never to the page behind.
+  await page.locator('.nl-tut-where').click()
+  await page.getByRole('menuitem', { name: /3D/ }).click()
+  await played(page, 'rotate')
+  await expect(page.locator('.nl-tut-try')).toBeVisible()
+  for (let k = 0; k < 14; k++) {
+    await page.keyboard.press('Tab')
+    expect(await page.evaluate(() => !!document.activeElement?.closest('.nl-tut-bubble, .nl-viewer'))).toBe(true)
+  }
+})
+
+test('tutorial: el selector «capítulo · n/18» lleva a otro capítulo', async ({ page }) => {
+  await openApp(page)
+  await page.getByRole('button', { name: 'Tutorial', exact: true }).tap()
+  await at(page, 'sections')
+  await page.locator('.nl-tut-where').tap()
+  await expect(page.getByRole('menu')).toBeVisible()
+  await page.getByRole('menuitem', { name: /Evolución/ }).tap()
+  await at(page, 'date')
+  await expect(page.getByRole('menu')).toHaveCount(0)
+})
+
+test('tutorial: tras salir con Escape, se reabre al primer toque', async ({ page }) => {
+  await openApp(page)
+  await page.getByRole('button', { name: 'Tutorial', exact: true }).tap()
+  await at(page, 'sections')
+  await page.keyboard.press('Escape')
+  await expect(tour(page)).toHaveCount(0)
+  await page.getByRole('button', { name: 'Más opciones' }).tap()
+  await page.locator('[data-tut="menu"]').tap()
+  await at(page, 'sections')
+})

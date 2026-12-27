@@ -206,9 +206,20 @@ export function App() {
   const [tutNote, setTutNote] = useState<'dismissed' | 'done' | null>(null)
   const [sceneNo, setSceneNo] = useState(0)   // new key for the result card: every step finds its folds closed
   const aside = useRef<(() => void) | null>(null)
-  const practiceResult = useRef<{ exam: any; out: any } | null>(null)
+  // The practice case's result, worked out once per language as soon as the tutorial starts, so step 8 does not wait for it.
+  const practiceResult = useRef<{ l: Locale; run: Promise<{ exam: any; out: any }> } | null>(null)
+  const practice = useCallback(() => {
+    if (practiceResult.current?.l !== l) {
+      const exam = serialize(activeExam(practiceSeries('ready', l)).state, { locale: l, allowOpen: true })
+      const run = runEngine(exam).then((out) => ({ exam, out }))
+      run.catch(() => { practiceResult.current = null })
+      practiceResult.current = { l, run }
+    }
+    return practiceResult.current.run
+  }, [l])
   useEffect(() => { if (!tutNote) return; const id = window.setTimeout(() => setTutNote(null), 7000); return () => window.clearTimeout(id) }, [tutNote])
   const startTutorial = () => {
+    void practice().catch(() => {})
     const y = window.scrollY
     aside.current = () => {
       dispatch({ type: 'openFile', series }); setEvoView(evoView); setOpen(open); setOpenMore(openMore); setResult(result); setSentExam(sentExam); setNature(nature)
@@ -246,9 +257,8 @@ export function App() {
     setEvoView(scene === 'course' || scene === 'changes')
     if (scene !== 'viewer') showHeldVisor(false)
     if (withResult) {
-      if (!practiceResult.current) { const exam = serialize(activeExam(practiceSeries('ready', l)).state, { locale: l, allowOpen: true }); practiceResult.current = { exam, out: await runEngine(exam) } }
+      const { exam, out } = await practice()
       if (mine !== sceneRun.current) return
-      const { exam, out } = practiceResult.current
       setSentExam(exam); setResult({ ...out }); setMobileResult(true); setResView(true); setSceneNo((n) => n + 1)
     } else { setMobileResult(false); setResView(false); setResult(null) }
     window.scrollTo(0, 0)
@@ -258,7 +268,7 @@ export function App() {
     if (scene === 'viewer') { showHeldVisor(true); await onScreen('.nl-viewer.is-full') }
     if (scene === 'review') await onScreen('.nl-review-foot')
     if (mine === sceneRun.current) lastScene.current = scene
-  }, [l])
+  }, [l, practice])
   const endTutorial = useCallback((finished: boolean, byBack = false) => {
     if (!aside.current) return
     sceneRun.current += 1

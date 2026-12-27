@@ -76,7 +76,10 @@ function tapProps(fn: () => void) {
 export function ViewerPanel({ payload, lesionType, compact, out, exam }: { payload: HighlightPayload | null; lesionType?: LesionType; compact?: boolean; out?: any; exam?: any }) {
   const { t, l } = useT()
   const ref = useRef<Neuro3DViewerHandle>(null)
-  useEffect(() => { viewerBridge.orbit = (a) => ref.current?.orbit(a); viewerBridge.zoom = (f) => ref.current?.zoom(f); return () => { viewerBridge.orbit = undefined; viewerBridge.zoom = undefined } }, [])
+  useEffect(() => {
+    viewerBridge.orbit = (a) => ref.current?.orbit(a); viewerBridge.zoom = (f) => ref.current?.zoom(f); viewerBridge.resetLayers = () => setLayers(null)
+    return () => { viewerBridge.orbit = undefined; viewerBridge.zoom = undefined; viewerBridge.resetLayers = undefined }
+  }, [])
   const panelRef = useRef<HTMLDivElement>(null)
   const panelBtnRef = useRef<HTMLButtonElement>(null)
   const expandBtnRef = useRef<HTMLButtonElement>(null)
@@ -117,9 +120,10 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
     root.classList.add('nl-viewer-lock'); document.body.classList.add('nl-viewer-lock')
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && !panel) closeVisor() }
     document.addEventListener('keydown', key)
-    closeBtnRef.current?.focus({ preventScroll: true })
     return () => { root.classList.remove('nl-viewer-lock'); document.body.classList.remove('nl-viewer-lock'); document.removeEventListener('keydown', key) }
   }, [full, panel])
+  // «Cerrar» takes the focus when the viewer goes full screen, not each time a panel opens or closes (U21).
+  useEffect(() => { if (full) closeBtnRef.current?.focus({ preventScroll: true }) }, [full])
   const wasFull = useRef(false)
   useEffect(() => {
     if (wasFull.current === full) return
