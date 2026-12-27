@@ -7,7 +7,8 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(v, Math.
 const overlap = (a: Box, b: Box) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y))
 
 /** `at`: a fixed edge for scenes where the target moves or the model needs the middle of the screen. */
-export function place(size: { w: number; h: number }, spot: Box | null, view: { w: number; h: number }, at?: 'top' | 'bottom', order: Side[] = ['below', 'above', 'right', 'left'], topInset = EDGE): Placed {
+/** `avoid`: what else must stay visible (a legend, the ladder of percentages); it weighs less than the highlight itself. */
+export function place(size: { w: number; h: number }, spot: Box | null, view: { w: number; h: number }, at?: 'top' | 'bottom', order: Side[] = ['below', 'above', 'right', 'left'], topInset = EDGE, avoid: Box[] = []): Placed {
   const maxX = view.w - size.w - EDGE, maxY = view.h - size.h - EDGE
   if (at || !spot) return { x: clamp((view.w - size.w) / 2, EDGE, maxX), y: at === 'top' ? topInset : maxY, side: 'free', tip: 0 }
   const cx = spot.x + spot.w / 2, cy = spot.y + spot.h / 2
@@ -16,9 +17,10 @@ export function place(size: { w: number; h: number }, spot: Box | null, view: { 
       : side === 'right' ? { x: spot.x + spot.w + GAP, y: cy - size.h / 2 } : { x: spot.x - size.w - GAP, y: cy - size.h / 2 }
     const x = clamp(raw.x, EDGE, maxX), y = clamp(raw.y, EDGE, maxY)
     const vertical = side === 'below' || side === 'above'
-    return { x, y, side, tip: vertical ? clamp(cx - x, 20, size.w - 20) : clamp(cy - y, 20, size.h - 20), bad: overlap({ x, y, ...size }, spot) }
+    const me = { x, y, ...size }
+    return { x, y, side, tip: vertical ? clamp(cx - x, 20, size.w - 20) : clamp(cy - y, 20, size.h - 20), bad: overlap(me, spot) * 4 + avoid.reduce((n, b) => n + overlap(me, b), 0) }
   })
   const best = all.reduce((a, b) => (b.bad < a.bad ? b : a))
   const { bad, ...p } = best
-  return bad > 0 ? { ...p, side: 'free' } : p
+  return overlap({ x: p.x, y: p.y, ...size }, spot) > 0 ? { ...p, side: 'free' } : p
 }

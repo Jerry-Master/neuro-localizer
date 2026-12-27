@@ -13,11 +13,11 @@ describe('tutorial: pasos', () => {
     expect(TUTORIAL.map((s) => CHAPTERS.indexOf(s.chapter))).toEqual([...TUTORIAL.map((s) => CHAPTERS.indexOf(s.chapter))].sort((a, b) => a - b))
     expect(new Set(TUTORIAL.map((s) => s.id)).size).toBe(TUTORIAL.length)
   })
-  it('una frase corta por paso, en los dos idiomas', () => {
+  it('una o dos frases cortas por paso, en los dos idiomas', () => {
     for (const s of TUTORIAL) for (const coarse of [true, false]) for (const l of ['es', 'en'] as const) {
       const text = tut(s.text(coarse), l)
       expect(text.length, `${s.id} ${l}`).toBeGreaterThan(10)
-      expect(text.split(' ').length, `${s.id} ${l}`).toBeLessThanOrEqual(17)
+      expect(text.split(' ').length, `${s.id} ${l}`).toBeLessThanOrEqual(24)
     }
   })
 })
@@ -27,7 +27,7 @@ describe('tutorial: caso de práctica', () => {
   it.each(['es', 'en'] as const)('el dictado de ejemplo se entiende entero (%s)', (l) => {
     const st = at('review', l)
     expect(st.pending).toEqual([]); expect(st.unparsed).toEqual([])
-    expect(Object.values(st.entries).filter((e) => !e.ok)).toHaveLength(l === 'es' ? 4 : 7)   // in English «Broca» also marks fluency, comprehension and repetition
+    expect(Object.values(st.entries).filter((e) => !e.ok)).toHaveLength(l === 'es' ? 5 : 8)   // hemianopia fills pattern and side; in English «Broca» also marks fluency, comprehension and repetition (UI-B-23)
     expect(at('ready', l).entries[ELBOW]).toMatchObject({ v: '2', ok: true })
     expect(abnormalCount(at('ready').entries)).toBe(4)
   })

@@ -40,6 +40,8 @@ export class Driver {
   spot(t: Target | null) { this.check(); this.o.onSpot(t) }
   dock(at: 'top' | 'bottom') { this.check(); this.o.onDock(at) }
   reveal(t: Target, block: ScrollLogicalPosition = 'center') { find(t)?.scrollIntoView({ block, inline: 'nearest' }) }
+  /** Puts what is being explained near the top of the page, leaving the rest of the screen for the bubble. */
+  lift(t: Target, top = 72) { const el = find(t); if (el) window.scrollTo(0, Math.max(0, window.scrollY + el.getBoundingClientRect().top - top)) }
 
   private put(x: number, y: number, ms: number) {
     const f = this.o.finger
@@ -84,14 +86,16 @@ export class Driver {
     await this.frames(ms, (k) => { const v = from + (to - from) * k; setValue(el, String(v)); const q = point(v); this.put(q.x, q.y, 0) })
     this.press(false)
   }
-  /** Drags on the 3D canvas with pointer events, so the camera turns as it does under a finger. */
-  async drag(t: Target, dx: number, dy = 0, ms = 1300) {
-    const el = await this.until(t); if (!el || this.o.instant) return
-    const c = this.centre(el), x0 = c.x - dx / 2, y0 = c.y - dy / 2
-    await this.move(x0, y0); this.press(true)
-    const fire = (type: string, x: number, y: number, on: EventTarget, buttons: number) => on.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 77, pointerType: 'mouse', isPrimary: true, button: type === 'pointermove' ? -1 : 0, buttons, clientX: x, clientY: y }))
-    fire('pointerdown', x0, y0, el, 1)
-    try { await this.frames(ms, (k) => { const x = x0 + dx * k, y = y0 + dy * k; this.put(x, y, 0); fire('pointermove', x, y, document, 1) }) } finally { fire('pointerup', this.at.x, this.at.y, document, 0); this.press(false) }
+  /** Turns the 3D model: the finger drags across the canvas while the camera turns with it (the viewer is driven directly,
+   *  so it never drops frames or lowers its resolution as it does under synthetic pointer events). */
+  async orbit(t: Target, dx: number, turn: (azimuth: number) => void, ms = 1300) {
+    const el = await this.until(t); if (!el) return
+    const total = -(dx / 300) * Math.PI / 2
+    if (this.o.instant) { turn(total); return }
+    const c = this.centre(el), x0 = c.x - dx / 2
+    await this.move(x0, c.y); this.press(true); await this.wait(120)
+    let done = 0
+    try { await this.frames(ms, (k) => { this.put(x0 + dx * k, c.y, 0); turn(total * k - done); done = total * k }) } finally { this.press(false) }
   }
   /** Scrolls the page (or a scroller) smoothly to a position. */
   async scroll(get: () => number, set: (v: number) => void, to: number, ms = 1100) {

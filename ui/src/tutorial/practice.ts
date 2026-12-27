@@ -8,9 +8,10 @@ import type { ExamState } from '../model/types'
 import { parseText } from '../parse/parser'
 import type { SttProvider } from '../providers/stt'
 
+// Hemianopia instead of gaze deviation: with the gaze the matrix gave one finding for and against the same place (UI-B-22).
 export const PRACTICE: Record<Locale, string[]> = {
-  es: ['Fuerza 2 de 5 en flexión de codo derecho.', 'Afasia de Broca.', 'Babinski derecho.', 'Mirada desviada a la izquierda.'],
-  en: ['Strength 2 out of 5 right elbow flexion.', 'Broca.', 'Right Babinski.', 'Gaze deviation to the left.'],
+  es: ['Fuerza 2 de 5 en flexión de codo derecho.', 'Afasia de Broca.', 'Babinski derecho.', 'Hemianopsia homónima derecha.'],
+  en: ['Strength 2 out of 5 right elbow flexion.', 'Broca.', 'Right Babinski.', 'Right homonymous hemianopia.'],
 }
 export const ELBOW = '/motor/groups/elbow_flexion/R'
 

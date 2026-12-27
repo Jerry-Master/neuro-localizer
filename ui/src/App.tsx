@@ -39,7 +39,7 @@ import { ConfirmDialog } from './components/ConfirmDialog'
 import { ViewerPanel } from './components/Viewer'
 import { TutorialButton } from './components/TutorialButton'
 import { tut } from './i18n/tutorial'
-import { closeVisor, openVisor } from './router/hash'
+import { holdVisor, releaseVisor, showHeldVisor } from './router/hash'
 import { readMemory, writeMemory, type TutorialMemory } from './tutorial/memory'
 import { practiceSeries, scriptedStt, type Scene } from './tutorial/practice'
 
@@ -216,18 +216,34 @@ export function App() {
       requestAnimationFrame(() => window.scrollTo(0, y))
     }
     document.documentElement.classList.add('nl-tut-on')
+    // Back, «Cerrar» in the viewer or Escape there end the tutorial and give the examination back; nothing leaves the app.
+    holdVisor(() => endRef.current(false))
+    history.pushState({ ...history.state, nlTutorial: true }, '')
+    lastScene.current = null
     setMenu(false); setTutNote(null); setTouring(true)
   }
+  const endRef = useRef<(finished: boolean, byBack?: boolean) => void>(() => {})
+  const lastScene = useRef<Scene | null>(null)
+  useEffect(() => {
+    if (!touring) return
+    const back = () => endRef.current(false, true)
+    window.addEventListener('popstate', back)
+    return () => window.removeEventListener('popstate', back)
+  }, [touring])
   const sceneRun = useRef(0)
   const setScene = useCallback(async (scene: Scene) => {
     const mine = ++sceneRun.current   // a step left half way must not finish setting its scene over the next one
+    // Steps 11–16 share one open viewer: the model, its layers and the structure found stay between them.
+    const keep = scene === 'viewer' && lastScene.current === 'viewer'
+    lastScene.current = scene
+    if (keep) { showHeldVisor(true); await painted(); return }
     const withResult = scene === 'result' || scene === 'viewer'
     setPanel(scene === 'review' ? 'review' : null); setDateSheet(null); setConfirmAsk(null); setAlertMsg(null); setToastMsg(null); setAnswering(null); setProblems([])
     setNature(''); setConfirmDefaults(false); setOpenMore(new Set()); setFocus(null); setScalePick(null)
     dispatch({ type: 'openFile', series: practiceSeries(scene, l) })
     setOpen(scene === 'motor' || scene === 'scale' ? 'motor' : scene === 'cognition' ? 'cognition' : '')
     setEvoView(scene === 'course' || scene === 'changes')
-    if (scene !== 'viewer') closeVisor()
+    if (scene !== 'viewer') showHeldVisor(false)
     if (withResult) {
       if (!practiceResult.current) { const exam = serialize(activeExam(practiceSeries('ready', l)).state, { locale: l, allowOpen: true }); practiceResult.current = { exam, out: await runEngine(exam) } }
       if (mine !== sceneRun.current) return
@@ -238,17 +254,21 @@ export function App() {
     await painted(); await painted()
     if (withResult) await onScreen('.nl-result')
     if (mine !== sceneRun.current) return
-    if (scene === 'viewer') { openVisor(); await onScreen('.nl-viewer.is-full') }
+    if (scene === 'viewer') { showHeldVisor(true); await onScreen('.nl-viewer.is-full') }
     if (scene === 'review') await onScreen('.nl-review-foot')
   }, [l])
-  const endTutorial = useCallback((finished: boolean) => {
+  const endTutorial = useCallback((finished: boolean, byBack = false) => {
+    if (!aside.current) return
     sceneRun.current += 1
-    closeVisor(); setPanel(null); setDateSheet(null); setConfirmAsk(null)
+    releaseVisor(); setPanel(null); setDateSheet(null); setConfirmAsk(null)
+    // Drop the tutorial's own history entry, unless Back already did.
+    if (!byBack && history.state?.nlTutorial) history.back()
     aside.current?.(); aside.current = null
     document.documentElement.classList.remove('nl-tut-on')
     setTouring(false)
     if (finished) { remember({ hidden: true, step: 0 }); setTutNote('done') }
   }, [remember])
+  endRef.current = endTutorial
   const onTutorialStep = useCallback((step: number) => setMemory((m) => { const n = { ...m, step }; writeMemory(n); return n }), [])
 
   const showEvo = () => { setMobileResult(false); setResView(false); setEvoView(true); window.scrollTo(0, 0) }

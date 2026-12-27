@@ -15,7 +15,8 @@ import { loadRegistry } from '../engine/run'
 import type { Key } from '../i18n/strings'
 import { captionMore, captionTitle, fullName, lesionCaption, type Reg } from '../result/caption'
 import { invalidate } from '@react-three/fiber'
-import { closeVisor, openVisor, useHashRoute } from '../router/hash'
+import { closeVisor, dropVisor, openVisor, useHashRoute } from '../router/hash'
+import { viewerBridge } from '../tutorial/bridge'
 import '../styles/viewer.css'
 
 const Neuro3DViewer = lazy(() => import('../../../viewer3d/src/viewer/Neuro3DViewer').then((m) => ({ default: m.Neuro3DViewer })))
@@ -75,6 +76,7 @@ function tapProps(fn: () => void) {
 export function ViewerPanel({ payload, lesionType, compact, out, exam }: { payload: HighlightPayload | null; lesionType?: LesionType; compact?: boolean; out?: any; exam?: any }) {
   const { t, l } = useT()
   const ref = useRef<Neuro3DViewerHandle>(null)
+  useEffect(() => { viewerBridge.orbit = (a) => ref.current?.orbit(a); return () => { viewerBridge.orbit = undefined } }, [])
   const panelRef = useRef<HTMLDivElement>(null)
   const panelBtnRef = useRef<HTMLButtonElement>(null)
   const expandBtnRef = useRef<HTMLButtonElement>(null)
@@ -135,7 +137,7 @@ export function ViewerPanel({ payload, lesionType, compact, out, exam }: { paylo
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
-  useEffect(() => () => closeVisor(), [])   // the panel goes away (e.g. new exam): don't leave #/visor behind
+  useEffect(() => () => dropVisor(), [])   // the panel goes away (e.g. new exam): don't leave #/visor behind
 
   useEffect(() => { loadRegistry().then((r) => setReg(r as Reg)) }, [])
   useEffect(() => { setHint(true); const id = window.setTimeout(() => setHint(false), HINT_MS); return () => window.clearTimeout(id) }, [payload])

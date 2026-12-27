@@ -344,7 +344,7 @@ function Clipper({ meshes, clip, planeRef }: { meshes: RegionMesh[]; clip: ClipS
 }
 
 /* ------------------------------------------------------------------ cámara */
-export interface NavApi { setView: (v: ViewName) => void; reset: () => void; focusLesion: () => void; focusIds: (ids: string[]) => void; zoom: (f: number) => void }
+export interface NavApi { setView: (v: ViewName) => void; reset: () => void; focusLesion: () => void; focusIds: (ids: string[]) => void; zoom: (f: number) => void; orbit: (az: number) => void }
 const DIR_HOME = new THREE.Vector3(-0.85, 0.3, -0.45).normalize()
 // camera-controls (Y arriba): posición = objetivo + r·(sinφ·sinθ, cosφ, sinφ·cosθ). En el atlas +x = der., +y = sup., +z = posterior.
 const VIEW_ANGLES: Record<Exclude<ViewName, 'sagittal' | 'neuraxis'>, [number, number]> = {
@@ -476,6 +476,7 @@ function Rig(props: {
     setView, reset: () => focusLesion(anim()), focusLesion: () => focusLesion(anim()),
     focusIds: ids => frameIds(ids, anim(), false),
     zoom: f => { const c = controls.current; if (c) c.dolly(c.distance * f, anim()) },
+    orbit: az => { void controls.current?.rotate(az, 0, false) },
   }), [setView, focusLesion, frameIds])
 
   // límites de zoom según el tamaño del modelo (no atravesar ni perder el modelo)
@@ -816,6 +817,7 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
     setView: v => navRef.current?.setView(v),
     resetView: () => navRef.current?.reset(),
     focusLesion: () => navRef.current?.focusLesion(),
+    orbit: az => navRef.current?.orbit(az),
     focusRegion: id => { if (registry) navRef.current?.focusIds((Array.isArray(id) ? id : [id]).flatMap(x => registry.renderables(x, renderable))) },
     getLayerOpacity: (layer) => effRef.current[layer] ?? 1,
     selectIds: (ids, focus = true, label, opts) => {

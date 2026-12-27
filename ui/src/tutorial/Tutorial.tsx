@@ -7,10 +7,10 @@ import { tut, type TutKey } from '../i18n/tutorial'
 import { Aborted, Driver, find, type Target } from './driver'
 import { place, type Box, type Placed } from './place'
 import type { Scene } from './practice'
-import { CHAPTERS, firstOf, TUTORIAL } from './steps'
+import { CHAPTERS, firstOf, loaded, TUTORIAL } from './steps'
 import '../styles/tutorial.css'
 
-const PAD = 6, REPEAT_MS = 2600
+const PAD = 6, REPEAT_MS = 2600, PHONE = 720
 const media = (q: string) => typeof matchMedia !== 'undefined' && matchMedia(q).matches
 const boxOf = (t: Target | null): Box | null => {
   const el = t && find(t); if (!el) return null
@@ -31,6 +31,7 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
   const [ready, setReady] = useState(false)
   const [trying, setTrying] = useState(false)
   const [pos, setPos] = useState<Placed | null>(null)
+  const [waiting, setWaiting] = useState(false)   // 3D steps: the model is still loading
   const step = TUTORIAL[i]
   const target = useRef<Target | null>(null), dock = useRef<'top' | 'bottom' | undefined>(undefined)
   const finger = useRef<HTMLDivElement>(null), ring = useRef<HTMLDivElement>(null), bubble = useRef<HTMLElement>(null), next = useRef<HTMLButtonElement>(null)
@@ -45,11 +46,12 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
   // One run of the step: scene, then the demo. Changing step, repeating or leaving aborts it at its next wait.
   useEffect(() => {
     const ctl = new AbortController(), s = TUTORIAL[i], instant = media('(prefers-reduced-motion: reduce)')
-    target.current = null; dock.current = s.at; setReady(false); setTrying(false)
+    const phone = window.innerWidth < PHONE
+    target.current = null; dock.current = s.at ?? (phone ? s.phoneAt : undefined); setReady(false); setTrying(false)
     ;(async () => {
       await setScene(s.scene)
       if (ctl.signal.aborted || !finger.current) return
-      const d = new Driver({ finger: finger.current, signal: ctl.signal, instant, onSpot: (t) => { target.current = t }, onDock: (at) => { dock.current = at } })
+      const d = new Driver({ finger: finger.current, signal: ctl.signal, instant, onSpot: (t) => { target.current = t }, onDock: (at) => { if (!s.at || at === s.at) dock.current = at } })
       if (s.spot && !s.at) {
         const el = await d.until(s.spot), r = el?.getBoundingClientRect()
         if (r && (r.top < 60 || r.bottom > window.innerHeight - 150)) d.reveal(s.spot)
@@ -79,8 +81,11 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
       if (el && still >= 3) {
         const size = { w: el.offsetWidth, h: el.offsetHeight }, view = { w: window.innerWidth, h: window.innerHeight }
         const k = [key, size.w, size.h, view.w, view.h, dock.current ?? ''].join('|')
-        if (k !== placed) { placed = k; setPos(place(size, b, view, dock.current, step.order, 66)) }
+        const avoid = (step.avoid ?? []).map((q) => boxOf(q)).filter((x): x is Box => !!x)
+        const k2 = k + avoid.map((a) => [a.x, a.y, a.w, a.h].map(Math.round).join()).join(';')
+        if (k2 !== placed) { placed = k2; setPos(place(size, b, view, dock.current, step.order, 66, avoid)) }
       }
+      if (step.chapter === 'viewer') { const w = !find(loaded); setWaiting((x) => (x === w ? x : w)) }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
@@ -88,6 +93,12 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
   }, [step])
 
   useEffect(() => { if (ready) next.current?.focus({ preventScroll: true }) }, [ready, i])
+  useEffect(() => {
+    // The viewer moves the focus to «Cerrar» when it opens; while the demo plays, the focus stays on the bubble.
+    const keep = (e: FocusEvent) => { if (!trying && bubble.current && !bubble.current.contains(e.target as Node)) next.current?.focus({ preventScroll: true }) }
+    document.addEventListener('focusin', keep)
+    return () => document.removeEventListener('focusin', keep)
+  }, [trying])
   useEffect(() => {
     // Captured before the sheets and the viewer, which also listen to Escape.
     const key = (e: KeyboardEvent) => {
@@ -105,9 +116,9 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
   return (
     <div className="nl-tut" data-tutorial={step.id} data-ready={ready || undefined}>
       <div className={`nl-tut-block${trying ? ' is-open' : ''}`} aria-hidden="true" />
-      <div ref={ring} className={`nl-tut-ring${step.dim ? ' is-dim' : ''}`} aria-hidden="true" />
+      <div ref={ring} className={`nl-tut-ring${step.dim === 'soft' ? ' is-dim is-soft' : step.dim ? ' is-dim' : ''}`} aria-hidden="true" />
       <div ref={finger} className="nl-tut-finger" aria-hidden="true"><i /></div>
-      <section ref={bubble} className={`nl-tut-bubble${pos && ready ? ' is-in' : ''}`} role="dialog" aria-label={tut('step', l, { i: i + 1, n: TUTORIAL.length })} data-side={pos?.side}
+      <section ref={bubble} className={`nl-tut-bubble${pos && ready ? ' is-in' : ''}`} role="dialog" aria-modal="true" aria-label={tut('step', l, { i: i + 1, n: TUTORIAL.length })} data-side={pos?.side}
         style={pos ? { transform: `translate(${Math.round(pos.x)}px, ${Math.round(pos.y)}px)`, ['--tip' as string]: `${Math.round(pos.tip)}px` } : undefined}>
         <div className="nl-tut-chapters">
           {CHAPTERS.map((c, k) => {
@@ -117,7 +128,12 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
           })}
         </div>
         <div className="nl-tut-top">
-          <p aria-live="polite">{tut(step.text(media('(pointer: coarse)')), l)}</p>
+          <div className="nl-tut-text">
+            <span className="nl-tut-where">{tut('where', l, { ch: tut(`ch.${step.chapter}` as TutKey, l), i: i + 1, n: TUTORIAL.length })}</span>
+            <p aria-live="polite">{tut(step.text(media('(pointer: coarse)')), l)}</p>
+            {waiting && <span className="nl-tut-note" role="status">{tut('loading', l)}</span>}
+            {trying && !waiting && <span className="nl-tut-note nl-tut-try">{tut('try', l)}</span>}
+          </div>
           <button type="button" className="nl-tut-icon" onClick={() => onExit(false)} aria-label={tut('exit', l)} title={tut('exit', l)}><X size={18} aria-hidden="true" /></button>
         </div>
         <div className="nl-tut-bar">
