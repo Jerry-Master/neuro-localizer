@@ -271,6 +271,10 @@ html, body { font-family: var(--nl-font-sans); }
 .nl-vinsp-actions { flex-direction: column; gap: 0; }
 .nl-vinsp-head h3 { font-family: var(--nl-font-display); letter-spacing: .02em; }
 .nl-vinsp .nl-vpanel-x { color: var(--nl-bg); }
+/* #71 review: folded to its title while the model is turned; a tap on the title unfolds it */
+.nl-vinsp.is-min > :not(.nl-vinsp-head) { display: none; }
+.nl-vinsp.is-min .nl-vinsp-head > div { cursor: pointer; }
+.nl-vinsp.is-min .nl-vinsp-head p { display: none; }
 .nl-vcase button { display: flex; align-items: center; gap: 10px; border: 0; }
 
 /* ---- ajustes visor ---- */
