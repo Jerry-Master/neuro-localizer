@@ -157,6 +157,7 @@
   --nl-role-pathway-mix: 0.7;
   --nl-role-candidate-mix: 0.4;
   --nl-role-spared-mix: 0.25;
+  --nl-role-territory-mix: 0.45;
 }
 
 /* ---------- Tema oscuro ---------- */
