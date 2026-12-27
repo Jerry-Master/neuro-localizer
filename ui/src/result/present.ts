@@ -315,7 +315,7 @@ export function headlineAlternatives(out: any): string[] {
 }
 
 /** Hypotheses tied in the headline. A cortical one is there by its region, without the gyri (engine 0.25.0). */
-export const isTied = (h: any, alts: string[]): boolean => alts.includes(h?.structure?.label) || alts.includes(h?.structure?.short_label) || (!!h?.parts && alts.includes(String(h?.structure?.short_label).split(': ')[0]))
+export const isTied = (h: any, alts: string[]): boolean => alts.includes(h?.structure?.label) || alts.includes(h?.structure?.short_label) || (!!h?.structure?.region && alts.includes(h.structure.region)) || (!!h?.parts && alts.includes(String(h?.structure?.short_label).split(': ')[0]))
 
 export function headlineTitle(out: any, view: Headline, ux: (k: 'headline.approx' | 'headline.multi', p?: Record<string, number>) => string): string | undefined {
   const alts = headlineAlternatives(out)

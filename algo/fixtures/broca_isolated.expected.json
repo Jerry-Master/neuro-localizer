@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Corteza izquierda: giro frontal inferior"
+    "label": "Giro frontal inferior izquierdo"
   },
   "derived_signs": [
     {
@@ -45,8 +45,9 @@
       "side": "L",
       "structure": {
         "atlas_id": "ctx.l.lobe_frontal",
-        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca)",
-        "short_label": "Corteza izquierda: giro frontal inferior"
+        "label": "Giro frontal inferior izquierdo (porciones opercular y triangular, área de Broca)",
+        "short_label": "Giro frontal inferior izquierdo",
+        "region": "Corteza frontal izquierda"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -85,7 +86,8 @@
           "label": "giro frontal inferior (porciones opercular y triangular, área de Broca)",
           "findings": [
             "/mental_status/language/aphasia_type"
-          ]
+          ],
+          "role": "lesion"
         }
       ],
       "unexplained": [],
@@ -218,7 +220,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca)"
+        "label": "Giro frontal inferior izquierdo (porciones opercular y triangular, área de Broca)"
       },
       {
         "atlas_id": "ctx.l.parstriangularis",
@@ -226,7 +228,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca)"
+        "label": "Giro frontal inferior izquierdo (porciones opercular y triangular, área de Broca)"
       },
       {
         "atlas_id": "terr.mca.l.territory",
@@ -250,7 +252,7 @@
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca)",
+      "label": "Giro frontal inferior izquierdo (porciones opercular y triangular, área de Broca)",
       "probability": 0.98
     },
     "most_likely": null,
@@ -282,7 +284,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Corteza izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca)",
+        "label": "Giro frontal inferior izquierdo (porciones opercular y triangular, área de Broca)",
         "probability": 0.98
       }
     ]

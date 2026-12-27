@@ -51,8 +51,9 @@
       "side": "L",
       "structure": {
         "atlas_id": "ctx.l.paracentral",
-        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna)",
-        "short_label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna)"
+        "label": "Lóbulo paracentral izquierdo (pierna)",
+        "short_label": "Lóbulo paracentral izquierdo (pierna)",
+        "region": "Corteza frontal medial izquierda"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -98,7 +99,8 @@
             "/motor/groups/ankle_dorsiflexion/R",
             "/motor/groups/ankle_plantarflexion/R",
             "/motor/groups/hallux_extension/R"
-          ]
+          ],
+          "role": "lesion"
         }
       ],
       "unexplained": [],
@@ -340,7 +342,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.5,
         "hypothesis": "h1",
-        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna)"
+        "label": "Lóbulo paracentral izquierdo (pierna)"
       },
       {
         "atlas_id": "ctx.l.paracentral",
@@ -348,7 +350,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.5,
         "hypothesis": "h1",
-        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna)"
+        "label": "Lóbulo paracentral izquierdo (pierna)"
       },
       {
         "atlas_id": "ctx.l.superiorfrontal",
@@ -356,7 +358,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.5,
         "hypothesis": "h1",
-        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna)"
+        "label": "Lóbulo paracentral izquierdo (pierna)"
       },
       {
         "atlas_id": "terr.aca.l.main",
@@ -424,7 +426,7 @@
       "rule_ids": [
         "LOC-CTX-005"
       ],
-      "reason": "No cambia la primera opción, pero aclara cuánto pesa «Hemimédula derecha torácica T1–T12» frente a «Corteza frontal medial izquierda: lóbulo paracentral (pierna)».",
+      "reason": "No cambia la primera opción, pero aclara cuánto pesa «Hemimédula derecha torácica T1–T12» frente a «Lóbulo paracentral izquierdo (pierna)».",
       "discriminates": [
         "h1",
         "h2"
@@ -443,7 +445,7 @@
       "rule_ids": [
         "LOC-CTX-005"
       ],
-      "reason": "No cambia la primera opción, pero aclara cuánto pesa «Hemimédula derecha torácica T1–T12» frente a «Corteza frontal medial izquierda: lóbulo paracentral (pierna)».",
+      "reason": "No cambia la primera opción, pero aclara cuánto pesa «Hemimédula derecha torácica T1–T12» frente a «Lóbulo paracentral izquierdo (pierna)».",
       "discriminates": [
         "h1",
         "h2"
@@ -462,7 +464,7 @@
       "rule_ids": [
         "LOC-CTX-005"
       ],
-      "reason": "No cambia la primera opción, pero aclara cuánto pesa «Hemimédula derecha torácica T1–T12» frente a «Corteza frontal medial izquierda: lóbulo paracentral (pierna)».",
+      "reason": "No cambia la primera opción, pero aclara cuánto pesa «Hemimédula derecha torácica T1–T12» frente a «Lóbulo paracentral izquierdo (pierna)».",
       "discriminates": [
         "h1",
         "h2"
@@ -503,7 +505,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna)",
+        "label": "Lóbulo paracentral izquierdo (pierna)",
         "probability": 0.5
       }
     ]

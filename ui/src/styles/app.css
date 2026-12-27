@@ -272,7 +272,8 @@ p { margin: 0; }
 .nl-legend li { display: flex; align-items: center; gap: var(--nl-space-1); }
 .nl-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
 .nl-role-lesion { background: var(--nl-lesion-default); }
-.nl-role-candidate { background: color-mix(in srgb, var(--nl-lesion-default) 45%, var(--nl-surface)); }
+/* R5-11: the same mix the viewer paints on the cortex (ROLE_MIX.candidate over --nl-sys-cortex), so legend and 3D match. */
+.nl-role-candidate { background: color-mix(in srgb, var(--nl-lesion-default) 40%, var(--nl-sys-cortex)); }
 .nl-role-pathway { background: var(--nl-sys-white); }
 .nl-role-spared { background: var(--nl-state-normal-border); }
 .nl-role-territory { background: var(--nl-sys-territory); }
