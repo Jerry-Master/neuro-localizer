@@ -88,4 +88,10 @@ describe('evidence says only what was recorded', () => {
       { sensory: { level: { pain_temp: { R: 'T8' } }, overall: { pain_temp: 'abnormal', vibration: 'abnormal' }, regions: { light_touch: { C6: { R: 'hypo' } } } } })
     expect(xs).toEqual(['Nivel sensitivo T8 (termoalgésica)', 'Sensibilidad táctil alterada C6 (lado derecho)', 'Sensibilidad vibratoria alterada'])
   })
+  it('a gaze palsy says «hacia la derecha», not the form abbreviation «hacia d» (M-R4-05)', () => {
+    const exam = { cranial_nerves: { eom: { horizontal_gaze_palsy: 'R' } } }
+    expect(say(['/cranial_nerves/eom/horizontal_gaze_palsy'], exam).join()).toMatch(/hacia la derecha/)
+    expect(say(['/cranial_nerves/eom/horizontal_gaze_palsy'], exam).join()).not.toMatch(/hacia d\b/i)
+    expect(say(['/cranial_nerves/eom/horizontal_gaze_palsy'], exam, 'en').join()).toMatch(/to the right/)
+  })
 })
