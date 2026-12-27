@@ -427,7 +427,9 @@ function Rig(props: {
     }
     // distancia mínima: contexto anatómico alrededor (nervios periféricos: se ve el miembro, no solo el segmento)
     const pnsOnly = ids.every(id => id.startsWith('pns.'))
-    const r = pnsOnly ? Math.max(s.radius * 1.6, isLesion ? 110 : 80) : Math.max(s.radius * 1.25, isLesion ? 30 : 18)
+    // M-R4-06: a small cortical lesion (Broca's two parts) keeps the hemisphere around it in view
+    const cortical = isLesion && ids.every(id => id.startsWith('ctx.')), headR = cortical ? headSphere().radius : 0
+    const r = pnsOnly ? Math.max(s.radius * 1.6, isLesion ? 110 : 80) : Math.max(s.radius * 1.25, isLesion ? 30 : 18, headR * 0.6)
     let dir: THREE.Vector3; let hide: 'l' | 'r' | null = null
     if (n) {
       const side = c.x < 0 ? 'l' : 'r'
@@ -449,12 +451,14 @@ function Rig(props: {
 
   const focusLesion = useCallback((animate: boolean) => {
     const ids = lesionIds.filter(id => meshes.some(m => m.stats.has(id)))
-    if (!ids.length) return home(animate)
-    frameIds(ids, animate, true)
-    if (ids.every(id => /^(bs|cn|sc)\./.test(id))) return          // lesión profunda: el encuadre ya fija la vista
     const hv = hintView === 'lateral_l' ? 'left' : hintView === 'lateral_r' ? 'right' : hintView
     const v = hv as ViewName | undefined
-    if (v && v in VIEW_ANGLES) { const [az, pol] = VIEW_ANGLES[v as keyof typeof VIEW_ANGLES]; controls.current?.rotateTo(az, pol, animate); onView(v) }
+    const turn = () => { if (v && v in VIEW_ANGLES) { const [az, pol] = VIEW_ANGLES[v as keyof typeof VIEW_ANGLES]; controls.current?.rotateTo(az, pol, animate); onView(v) } }
+    // M-R4-03: with only possible zones (no lesion) the view still looks from the side the engine asks for, not always from the left
+    if (!ids.length) { home(animate); turn(); return }
+    frameIds(ids, animate, true)
+    if (ids.every(id => /^(bs|cn|sc)\./.test(id))) return          // lesión profunda: el encuadre ya fija la vista
+    turn()
   }, [lesionIds, meshes, frameIds, home, hintView, onView])
 
   const setView = useCallback((v: ViewName) => {
@@ -574,9 +578,13 @@ function Picker(props: { gizmo: boolean; meshes: RegionMesh[]; clipRef: RefObjec
       onHover(hit(e.clientX, e.clientY), e.clientX, e.clientY)
     }
     const onLeave = () => onHover(null, 0, 0)
+    // M-R4-04: the hover label follows the mouse only; turning or zooming the model leaves it over another structure
+    const onHide = () => onHover(null, 0, 0)
+    el.addEventListener('pointerdown', onHide); el.addEventListener('wheel', onHide, { passive: true })
     el.addEventListener('pointerdown', onDown); el.addEventListener('pointerup', onUp); el.addEventListener('pointercancel', onCancel)
     el.addEventListener('pointermove', onMove); el.addEventListener('pointerleave', onLeave)
     return () => {
+      el.removeEventListener('pointerdown', onHide); el.removeEventListener('wheel', onHide)
       el.removeEventListener('pointerdown', onDown); el.removeEventListener('pointerup', onUp); el.removeEventListener('pointercancel', onCancel)
       el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerleave', onLeave)
     }
@@ -806,6 +814,8 @@ export const Neuro3DViewer = forwardRef<Neuro3DViewerHandle, Neuro3DViewerProps>
     const r = el.parentElement!.getBoundingClientRect()
     el.style.visibility = 'visible'; el.style.transform = `translate(${x - r.left + 14}px, ${y - r.top + 14}px)`
   }, [registry, debug, selected, pinVisible])
+  // M-R4-04: another case or date: the hover label of the previous one goes away
+  useEffect(() => { if (hoverRef.current) hoverRef.current.style.visibility = 'hidden' }, [payload])
   // en táctil la etiqueta fija dura 3 s (diseño §8.1); con ratón se queda hasta otro clic
   useEffect(() => { if (!selected?.touch || !pinVisible) return; const t = setTimeout(() => setPinVisible(false), 3000); return () => clearTimeout(t) }, [selected, pinVisible])
   // eslint-disable-next-line react-hooks/exhaustive-deps
