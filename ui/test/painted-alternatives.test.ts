@@ -15,7 +15,8 @@ describe('the 3D paints the main localization, not the other alternatives', () =
   it('spinal and peripheral cases do not paint the cortex of a 0 % cortical alternative', () => {
     for (const id of ['asa_infarct_day7_spastic', 'spastic_paraparesis_no_level', 'guillain_barre', 'guillain_barre_early_reflexes_kept']) {
       const out = run(id)
-      expect(out.hypotheses.slice(1).some((h: any) => h.level === 'cortical'), id).toBe(true)   // the alternative is still there, in words
+      // the engine still sends a cortical alternative (it stays in «En duda»); the viewer just does not paint it
+      expect(out.highlight.regions.some((r: any) => r.hypothesis !== 'h1' && /^(ctx|terr\.aca)\./.test(r.atlas_id)), id).toBe(true)
       expect(cortical(out), id).toEqual([])
     }
   })
