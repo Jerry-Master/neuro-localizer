@@ -162,6 +162,7 @@ test('tutorial: con el teclado, el globo no responde hasta verse y Tab no sale d
   await openApp(page)
   await page.getByRole('button', { name: 'Tutorial', exact: true }).tap()
   await at(page, 'sections')
+  await expect(page.locator('.nl-tut-bubble.is-in')).toBeVisible()   // keys act only on a bubble in view
   await page.keyboard.press('ArrowRight')
   // Until step 2 is placed the bubble is inert and holds no focus, so Enter cannot press a «Siguiente» nobody has seen.
   expect(await page.evaluate(() => { const b = document.querySelector('.nl-tut-bubble')!; return !b.hasAttribute('inert') || !b.contains(document.activeElement) })).toBe(true)
