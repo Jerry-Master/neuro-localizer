@@ -73,6 +73,18 @@ export function assemble(mesh: THREE.Mesh) {
   if (nlBaseObjPos) mesh.position.copy(nlBaseObjPos)
 }
 
+/** Quita la malla de «Aislar lesión» colgada de `mesh`. Comparte atributos con la malla base: se sueltan sin liberarlos. La
+ *  escena vive en la caché de useGLTF, así que una malla que se quede colgada aparece en el visor siguiente. */
+export function dropIsolate(mesh: THREE.Mesh) {
+  for (const c of [...mesh.children]) {
+    if (!c.userData?.nlIsolate) continue
+    mesh.remove(c)
+    const g = (c as THREE.Mesh).geometry
+    for (const k of Object.keys(g.attributes)) g.deleteAttribute(k)
+    g.dispose()
+  }
+}
+
 /** Índice con solo los triángulos cuyos 3 vértices pertenecen a `keep` (para «Aislar»). */
 export function filteredIndex(m: RegionMesh, keep: (vertex: number) => boolean): THREE.BufferAttribute | null {
   const g = m.mesh.geometry; const idx = g.getIndex(); const n = idx ? idx.count : g.getAttribute('position').count
