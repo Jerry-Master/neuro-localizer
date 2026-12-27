@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna)"
+    "label": "Lóbulo paracentral izquierdo (pierna)"
   },
   "derived_signs": [
     {
@@ -45,8 +45,8 @@
       "side": "L",
       "structure": {
         "atlas_id": "ctx.l.paracentral",
-        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna)",
-        "short_label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna)"
+        "label": "Lóbulo paracentral izquierdo (pierna)",
+        "short_label": "Lóbulo paracentral izquierdo (pierna)"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -387,7 +387,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna)"
+        "label": "Lóbulo paracentral izquierdo (pierna)"
       },
       {
         "atlas_id": "ctx.l.superiorfrontal",
@@ -395,7 +395,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna)"
+        "label": "Lóbulo paracentral izquierdo (pierna)"
       },
       {
         "atlas_id": "ctx.l.paracentral",
@@ -403,7 +403,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna)"
+        "label": "Lóbulo paracentral izquierdo (pierna)"
       },
       {
         "atlas_id": "terr.aca.l.main",
@@ -468,7 +468,7 @@
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna)",
+      "label": "Lóbulo paracentral izquierdo (pierna)",
       "probability": 0.98
     },
     "most_likely": null,
@@ -500,7 +500,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna)",
+        "label": "Lóbulo paracentral izquierdo (pierna)",
         "probability": 0.98
       }
     ]

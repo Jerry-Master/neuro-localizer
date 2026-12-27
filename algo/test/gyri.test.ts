@@ -111,6 +111,35 @@ test("supporting signs do not name a gyrus nor draw a lesion", () => {
 });
 test("grasp reflex with leg weakness: the paracentral lobule is named, the supplementary motor area is only possible", () => {
   const h = run({ ...leg("R"), ...arm("R", "4"), "/reflexes/plantar/R": { response: "extensor" }, "/reflexes/frontal_release/grasp/R": "present" }).hypotheses.find((x: any) => x.parts);
-  assert.match(h.structure.label, /paracentral \(pierna\)$/); assert.doesNotMatch(h.structure.label, /frontal superior/);
+  assert.match(h.structure.label, /paracentral izquierdo \(pierna\)$/); assert.doesNotMatch(h.structure.label, /frontal superior/);
   assert.equal((h.parts ?? []).find((p: any) => p.atlas_id === "ctx.l.superiorfrontal")?.role, "candidate");
+});
+
+// Revisión de la PR #65 (MedBot I-65-01..03, M-65-01; NeuroQA-3 QA3-65-01..04)
+const L3D = (r: any) => (JSON.stringify(r.highlight).match(/"atlas_id":"[^"]+","role":"lesion"/g) ?? []).map((x: string) => x.split('"')[3]);
+const hemi = { ...face("R"), ...arm("R"), "/reflexes/plantar/R": { response: "extensor" } };
+test("I-65-01: the regional name covers every lobe of the named gyri", () => {
+  assert.match(run({ [APH]: "global", ...hemi }).hypotheses[0].structure.label, /^Corteza perisilviana frontotemporal izquierda:/);
+  assert.match(run({ [APH]: "conduction", ...hemi }).hypotheses[0].structure.label, /^Corteza frontoparietal izquierda:/);
+  assert.match(run({ [APH]: "broca", ...hemi }).hypotheses[0].structure.label, /^Corteza frontal izquierda:/);
+});
+test("M-65-01: one gyrus is named alone, with its side and no regional prefix", () => {
+  assert.equal(run({ [APH]: "broca" }).hypotheses[0].structure.label, "Giro frontal inferior izquierdo (porciones opercular y triangular, área de Broca)");
+});
+test("I-65-02 / I-65-03: transcortical and anomic aphasias never draw Broca or Wernicke as the lesion", () => {
+  for (const t of ["transcortical_motor", "transcortical_sensory", "mixed_transcortical", "anomic"]) {
+    const r = run({ [APH]: t, ...hemi }), les = L3D(r);
+    assert.ok(!les.some((x) => /grp_broca|grp_wernicke|parsopercularis|parstriangularis|insula/.test(x)), `${t}: ${les}`);
+  }
+});
+test("I-65-03: an unclassified aphasia names the language cortex it draws", () => {
+  const h = run({ [APH]: "unclassified", "/mental_status/language/fluency": "nonfluent", ...hemi }).hypotheses[0];
+  assert.match(h.structure.label, /corteza perisilviana del lenguaje/);
+  assert.ok(ids(h).includes("ctx.l.grp_broca"));
+});
+test("QA3-65-04: only supporting signs: the gyrus is a candidate in 3D too, and the leg's white matter stays in parts", () => {
+  const r = run({ "/cranial_nerves/eom/horizontal_gaze_palsy": "R", ...leg("R"), "/motor/groups/ankle_dorsiflexion/R": "1", "/reflexes/plantar/R": { response: "extensor" } });
+  const h = r.hypotheses.find((x: any) => x.parts);
+  assert.ok(h && ids(h).includes("wm.l.corona_radiata"));
+  assert.ok(!L3D(r).includes("ctx.l.caudalmiddlefrontal"));
 });

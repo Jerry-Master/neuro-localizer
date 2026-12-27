@@ -321,8 +321,11 @@ export const localize = (examIn: any, options: Options = {}): any => {
         parts = g.parts;
         // 0.27.0: only specific findings name and draw a lesion; with none of them the rule keeps its own name and lesion.
         if (!g.named) {
-          const extra = g.atlas.filter((a) => !tpl.highlight.some((h) => subSide(h.atlas_id, S).replace("{s}", lesion.toLowerCase()) === a.atlas_id));
-          if (extra.length) tpl = { ...tpl, highlight: [...tpl.highlight, ...extra] };
+          // QA3-65-04: a gyrus with only supporting signs is a candidate in 3D too, even when the rule draws it as its own lesion.
+          const sup = new Set(g.atlas.map((a) => a.atlas_id)), at = (id: string) => subSide(id, S).replace("{s}", lesion.toLowerCase());
+          const own = tpl.highlight.map((h) => (sup.has(at(h.atlas_id)) && h.role === "lesion" ? { ...h, role: "candidate" as const } : h));
+          const extra = g.atlas.filter((a) => !tpl.highlight.some((h) => at(h.atlas_id) === a.atlas_id));
+          tpl = { ...tpl, highlight: [...own, ...extra] };
         } else if (parts.length) {
           const base = tpl.gyri, known = new Set(g.atlas.map((a) => a.atlas_id));
           const has = (x: string) => g.atlas.some((a) => a.atlas_id.includes(x));
@@ -333,7 +336,10 @@ export const localize = (examIn: any, options: Options = {}): any => {
           // 0.27.0: an aphasia without its own gyrus keeps the rule's language cortex as the lesion.
           const lang = (id: string) => /grp_broca|grp_wernicke|parsopercularis|parstriangularis|superiortemporal|insula/.test(id);
           const rest = tpl.highlight.filter((h) => !known.has(area(h.atlas_id))).map((h) => (h.role === "lesion" && h.atlas_id.startsWith("ctx.") && !(g.aphasiaUnplaced && lang(h.atlas_id)) ? { ...h, role: "candidate" as const } : h));
-          tpl = { ...tpl, structure: { ...tpl.structure, es: `${base.es}: ${g.name.es}`, en: `${base.en}: ${g.name.en}` }, highlight: [...g.atlas, ...rest] };
+          // M-65-01 / I-65-01: the rule's base is used only when it says more than a region (alternatives, extensive lesion).
+          const pure = { es: /^Corteza( [a-zé ]+)? \{s_f\}$/.test(base.es), en: /^\{s\}( [a-z ]+)? cortex$/.test(base.en) };
+          const es = pure.es && g.titled.es ? g.titled.es : `${base.es}: ${g.name.es}`, en = pure.en && g.titled.en ? g.titled.en : `${base.en}: ${g.name.en}`;
+          tpl = { ...tpl, structure: { ...tpl.structure, es, en, region: { es: base.es, en: base.en } } as any, highlight: [...g.atlas, ...rest] };
         }
       }
       // a sign that localizes on its own stays valid with something of the other side left over, but is not sure any more
@@ -484,11 +490,13 @@ export const localize = (examIn: any, options: Options = {}): any => {
 
   // ---- hypotheses + highlight
   const regions: any[] = [], spans: any[] = [];
+  const regionOf = new Map<number, string>(); // the rule's own region of a hypothesis named by its gyri (for ties)
   const hypotheses = kept.map(({ h, c, coarse }, i) => {
     const id = `h${i + 1}`;
     const { atlas, label } = tplParams(h);
     const A = (t: string) => render(t, atlas), L = (t: string) => render(t, label);
     const structureLabel = L(h.tpl.structure[locale]);
+    const region = (h.tpl.structure as any).region?.[locale]; if (region) regionOf.set(i, shortLabel(L(region)));
     for (const hl of h.tpl.highlight) {
       if (!hl.atlas_id || (hl.when && !evalCond(hl.when, h.ctx).ok)) continue;
       const role = i === 0 ? hl.role : i < nLesions && hl.role === "lesion" ? "lesion" : hl.role === "lesion" || hl.role === "candidate" ? "candidate" : hl.role === "territory" ? "territory" : null;
@@ -679,7 +687,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
   const tied: string[] = [];
   if ((view === "localized" || view === "approximate") && tieIdx.length > 1) for (const i of tieIdx) { const lb = hypotheses[i]?.structure?.short_label as string | undefined; if (lb && !tied.includes(lb)) tied.push(lb); }
   // 0.25.0: «A, B y C o D» is ambiguous, so a tie names the region of a cortical lesion without its gyri (unless two regions are the same)
-  const tieRegions = tieIdx.map((i) => { const h: any = hypotheses[i]; return h?.parts ? h.structure.short_label.split(": ")[0] : h?.structure?.short_label; });
+  const tieRegions = tieIdx.map((i) => { const h: any = hypotheses[i]; return regionOf.get(i) ?? (h?.parts ? h.structure.short_label.split(": ")[0] : h?.structure?.short_label); });
   if (tied.length > 1 && tied.length === tieIdx.length && new Set(tieRegions).size === tied.length) tied.splice(0, tied.length, ...tieRegions);
   const lcFirst = (t: string) => (/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
   const tieLabel = tied.length > 1 ? tied.map((t, i) => (i ? lcFirst(t) : t)).reduce((a, b, i, arr) => (i === 0 ? b : `${a}${i === arr.length - 1 ? (locale === "es" ? " o " : " or ") : ", "}${b}`), "") : null;
