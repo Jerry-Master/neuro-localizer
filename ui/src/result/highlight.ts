@@ -3,7 +3,7 @@
 // must be expanded to concrete IDs (`sc.t8.r.hemicord`). A span with role `lesion` is the main
 // localization — never a candidate. We do not change the engine payload; this is a UI view of it.
 import type { HighlightPayload, RegionEntry, Role, SpanEntry } from '../../../viewer3d/src/viewer/types'
-import { headlineAlternatives, present } from './present'
+import { headlineAlternatives, isTied, present } from './present'
 
 const LEVELS = [
   ...Array.from({ length: 8 }, (_, i) => `c${i + 1}`),
@@ -82,6 +82,19 @@ function dropCamera(p: HighlightPayload): HighlightPayload {
   return rest
 }
 
+/** Hypotheses the 3D paints: the main one, the lesions of a multifocal result and the alternatives tied in the headline.
+ *  The engine also sends the other alternatives (even at 0 % or contradicted, as candidate or territory): painting them put a
+ *  whole ACA territory, in lesion colour, on spinal and peripheral cases. They stay in «En duda», in words only. */
+export function paintedHypotheses(out: any): Set<string> {
+  const hs: any[] = Array.isArray(out?.hypotheses) ? out.hypotheses : []
+  const ids = new Set<string>()
+  if (hs[0]?.id) ids.add(hs[0].id)
+  for (const id of out?.multifocal?.lesions ?? []) if (typeof id === 'string') ids.add(id)
+  const alts = out?.summary?.most_likely ? [] : headlineAlternatives(out)
+  if (alts.length >= 2) for (const h of hs) if (h?.id && isTied(h, alts)) ids.add(h.id)
+  return ids
+}
+
 /** Highlight the viewer should paint. A tie: every alternative or none, never a single camera focus. Missing atlas_id is dropped (Viewer assumes a string). */
 export function viewerPayload(out: any | null | undefined): HighlightPayload | null {
   if (!out) return null
@@ -89,8 +102,10 @@ export function viewerPayload(out: any | null | undefined): HighlightPayload | n
   if (/^undetermined/.test(view)) return null
   const mapped = mapHighlight(out.highlight, out.hypotheses)
   if (!mapped) return null
-  const regions = (mapped.regions ?? []).filter((r) => typeof r.atlas_id === 'string' && r.atlas_id)
-  let payload: HighlightPayload = { ...mapped, regions }
+  const keep = paintedHypotheses(out)
+  const painted = (r: { hypothesis?: string }) => !r.hypothesis || keep.has(r.hypothesis)
+  const regions = (mapped.regions ?? []).filter((r) => typeof r.atlas_id === 'string' && r.atlas_id && painted(r))
+  let payload: HighlightPayload = { ...mapped, regions, ...(mapped.spans ? { spans: mapped.spans.filter(painted) } : {}) }
   const focus = payload.camera_hint?.focus
   if (typeof focus !== 'string' || !focus) payload = dropCamera(payload)
   const alts = headlineAlternatives(out)
