@@ -51,6 +51,28 @@ export function computeStats(m: RegionMesh) {
   }
 }
 
+/** Índice completo de la malla unida. «Separar estructuras» lo cambia por uno sin los triángulos entre grupos; se guarda la
+ *  primera vez que se pide, así que hay que llamarla antes de separar. */
+export const fullIndex = (mesh: THREE.Mesh) => (mesh.userData.nlFullIdx ??= mesh.geometry.getIndex()) as THREE.BufferAttribute | null
+
+/** Lee la posición unida (sin separar) de un vértice, esté o no separada la malla. */
+export function basePosition(mesh: THREE.Mesh, i: number, out: THREE.Vector3) {
+  const base = mesh.userData.nlBasePos as Float32Array | undefined
+  return base ? out.fromArray(base, 3 * i) : out.fromBufferAttribute(mesh.geometry.getAttribute('position') as THREE.BufferAttribute, i)
+}
+
+/** Deshace «Separar estructuras». La escena vive en la caché de useGLTF y sobrevive al visor: un visor nuevo, con el control a
+ *  cero, la recibiría separada. Si nunca se separó no toca nada. */
+export function assemble(mesh: THREE.Mesh) {
+  const g = mesh.geometry, { nlFullIdx, nlBasePos, nlBaseObjPos } = mesh.userData
+  if (nlFullIdx && g.getIndex() !== nlFullIdx) g.setIndex(nlFullIdx)
+  if (nlBasePos) {
+    const pos = g.getAttribute('position') as THREE.BufferAttribute
+    ;(pos.array as Float32Array).set(nlBasePos); pos.needsUpdate = true; g.computeBoundingSphere(); g.computeBoundingBox()
+  }
+  if (nlBaseObjPos) mesh.position.copy(nlBaseObjPos)
+}
+
 /** Índice con solo los triángulos cuyos 3 vértices pertenecen a `keep` (para «Aislar»). */
 export function filteredIndex(m: RegionMesh, keep: (vertex: number) => boolean): THREE.BufferAttribute | null {
   const g = m.mesh.geometry; const idx = g.getIndex(); const n = idx ? idx.count : g.getAttribute('position').count
