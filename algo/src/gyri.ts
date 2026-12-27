@@ -57,6 +57,13 @@ const REGION: Record<string, T2> = {
   FP: { es: "frontoparietal", en: "frontoparietal" }, FT: { es: "perisilviana frontotemporal", en: "frontotemporal perisylvian" }, PT: { es: "temporoparietal", en: "temporoparietal" },
   FPT: { es: "perisilviana frontotemporoparietal", en: "frontotemporoparietal perisylvian" },
 };
+/** I-65-R3-01: aphasias that spare Broca and Wernicke, with the possible zones to draw as candidates (Blumenfeld 3e cap. 19 p. 901; Brazis 8e cap. 20). */
+export const SPARING: Record<string, { atlas: string[]; es: string; en: string }> = {
+  transcortical_motor: { atlas: ["rostralmiddlefrontal", "caudalmiddlefrontal", "superiorfrontal"], es: "Corteza frontal {s_f}: por delante o por encima del área de Broca, o área motora suplementaria", en: "{s} frontal cortex: anterior or superior to Broca's area, or supplementary motor area" },
+  transcortical_sensory: { atlas: ["inferiorparietal", "middletemporal"], es: "Corteza temporoparietal {s_f}: alrededor del área de Wernicke", en: "{s} temporoparietal cortex: around Wernicke's area" },
+  mixed_transcortical: { atlas: ["rostralmiddlefrontal", "inferiorparietal", "middletemporal"], es: "Corteza perisilviana {s_f}: zonas frontera alrededor de Broca y Wernicke", en: "{s} perisylvian cortex: border zones around Broca's and Wernicke's areas" },
+  anomic: { atlas: [], es: "Corteza perisilviana {s_f} (la afasia anómica no precisa la localización)", en: "{s} perisylvian cortex (anomic aphasia does not pinpoint the site)" },
+};
 /** Only an aphasia that names no type leaves the language cortex as the lesion: anomic and transcortical ones spare Broca and Wernicke. */
 const UNPLACED = ["unclassified"];
 const join = (xs: string[], and: string) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${and} ${xs[xs.length - 1]}`);
@@ -117,5 +124,5 @@ export function gyriOf(explained: Fact[], S: Side, lesion: Side, locale: "es" | 
   // I-65-R2-01: with no weakness of face or arm, a lateral rule has nothing that points to the precentral gyrus.
   const faceArm = explained.some((f) => FACE(f.pointer, S) || ARM(f.pointer, S));
   if (!named.length) for (const p of parts) if (p.atlas_id.startsWith("wm.")) p.role = "candidate";
-  return { parts, named: named.length, aphasiaUnplaced, faceArm, region: { es: regionName("es"), en: regionName("en") }, titled: { es: titled("es"), en: titled("en") }, atlas: best.filter((a, i) => best.findIndex((b) => b.atlas_id === a.atlas_id) === i), name: { es: name("es"), en: name("en") } };
+  return { parts, named: named.length, aphasiaUnplaced, faceArm, sparing: aph && medial !== true ? SPARING[String(aph.value)] : undefined, region: { es: regionName("es"), en: regionName("en") }, titled: { es: titled("es"), en: titled("en") }, atlas: best.filter((a, i) => best.findIndex((b) => b.atlas_id === a.atlas_id) === i), name: { es: name("es"), en: name("en") } };
 }

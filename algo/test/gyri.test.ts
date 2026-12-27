@@ -166,3 +166,25 @@ test("M-65-R2-01: two structures in one name agree in plural", () => {
   const g = gyriOf([{ pointer: APH, value: "conduction" } as any], "R", "L", "es", false);
   assert.match(g.titled.es ?? "", /arcuato izquierdos$/);
 });
+
+// Ronda 3: afasias que respetan Broca y Wernicke, en las dos ramas y en los dos lados
+test("I-65-R3-01: transcortical and anomic aphasias never leave Broca or Wernicke as the lesion, with or without face/arm weakness", () => {
+  const LANGRE = /grp_broca|grp_wernicke|parsopercularis|parstriangularis|superiortemporal|bankssts|insula/;
+  for (const t of ["transcortical_motor", "transcortical_sensory", "mixed_transcortical", "anomic"])
+    for (const [s, dom] of [["R", "L"], ["L", "R"]] as const)
+      for (const extra of [{}, { [`/cranial_nerves/VII/lower_face/${s}`]: "weak", [`/motor/groups/shoulder_abduction/${s}`]: "3" }]) {
+        const o: any = { [APH]: t, "/cranial_nerves/eom/horizontal_gaze_palsy": s, [`/motor/groups/hip_flexion/${s}`]: "2", [`/motor/groups/ankle_dorsiflexion/${s}`]: "1", [`/reflexes/plantar/${s}`]: { response: "extensor" }, ...extra };
+        const ex = exam("gyri", Object.entries(o).map(([ptr, value]) => ({ ptr, value })) as any) as any;
+        if (dom === "R") ex.mental_status.language.dominant_hemisphere = "R";
+        const r = localize(ex, { registry: REGISTRY }) as any, les = L3D(r);
+        assert.ok(r.hypotheses.some((h: any) => h.side === dom && h.level === "cortex"), `${t} ${s}: no cortical hypothesis on the dominant side`);
+        assert.ok(!les.some((x) => LANGRE.test(x)), `${t} ${s} ${JSON.stringify(extra)}: ${les}`);
+      }
+});
+test("I-65-R3-01: transcortical motor with leg weakness and gaze palsy names the zones in front of or above Broca, as possible", () => {
+  const r = run({ [APH]: "transcortical_motor", "/cranial_nerves/eom/horizontal_gaze_palsy": "R", ...leg("R"), "/reflexes/plantar/R": { response: "extensor" } });
+  const h = r.hypotheses.find((x: any) => x.parts);
+  assert.match(h.structure.label, /por delante o por encima del área de Broca/);
+  const cand = (JSON.stringify(r.highlight).match(/"atlas_id":"[^"]+","role":"candidate"/g) ?? []).map((x: string) => x.split('"')[3]);
+  for (const z of ["ctx.l.rostralmiddlefrontal", "ctx.l.parsopercularis"]) assert.ok(cand.includes(z), z);
+});

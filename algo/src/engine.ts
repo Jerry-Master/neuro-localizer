@@ -319,16 +319,21 @@ export const localize = (examIn: any, options: Options = {}): any => {
       if (tpl.gyri && (lesion === "L" || lesion === "R")) {
         const g = gyriOf(norm.abnormal.filter((f: Fact) => explains.includes(f.pointer)), S ?? opp(lesion), lesion, locale, tpl.gyri.medial ?? false);
         parts = g.parts;
+        const sparingZones = (have: { atlas_id: string }[]) => (g.sparing?.atlas ?? []).map((a) => `ctx.${lesion.toLowerCase()}.${a}`)
+          .filter((id) => !have.some((h) => subSide(h.atlas_id, S).replace("{s}", lesion.toLowerCase()) === id)).map((atlas_id) => ({ atlas_id, role: "candidate" as const }));
         // 0.27.0: only specific findings name and draw a lesion; with none of them the rule keeps its own name and lesion.
         if (!g.named) {
           // QA3-65-04: a gyrus with only supporting signs is a candidate in 3D too, even when the rule draws it as its own lesion.
           const sup = new Set(g.atlas.map((a) => a.atlas_id)), at = (id: string) => subSide(id, S).replace("{s}", lesion.toLowerCase());
           // I-65-R2-01: and with no weakness of face or arm (lateral rule), the precentral gyrus is only possible too; the white matter is shown as possible.
           const noM1 = !g.faceArm && !(tpl.gyri.medial ?? false), m1 = (id: string) => /^ctx\.[lr]\.precentral/.test(id);
-          const own = tpl.highlight.map((h) => ((sup.has(at(h.atlas_id)) || (noM1 && m1(at(h.atlas_id)))) && h.role === "lesion" ? { ...h, role: "candidate" as const } : h));
+          // I-65-R3-01: an aphasia that spares Broca and Wernicke draws them as possible, never as the lesion.
+          const lang = (id: string) => /grp_broca|grp_wernicke|parsopercularis|parstriangularis|superiortemporal|bankssts|insula/.test(id);
+          const own = tpl.highlight.map((h) => ((sup.has(at(h.atlas_id)) || (noM1 && m1(at(h.atlas_id))) || (g.sparing && lang(at(h.atlas_id)))) && h.role === "lesion" ? { ...h, role: "candidate" as const } : h));
+          if (g.sparing && !(tpl.gyri.medial ?? false)) tpl = { ...tpl, structure: { ...tpl.structure, ...(parts.some((p) => p.atlas_id.startsWith("wm.")) ? { es: `${g.sparing.es}, o sustancia blanca subyacente`, en: `${g.sparing.en}, or underlying white matter` } : { es: g.sparing.es, en: g.sparing.en }) } };
           const extra = g.atlas.filter((a) => !tpl.highlight.some((h) => at(h.atlas_id) === a.atlas_id));
           const wm = parts.filter((p) => p.atlas_id.startsWith("wm.") && !tpl.highlight.some((h) => at(h.atlas_id) === p.atlas_id)).map((p) => ({ atlas_id: p.atlas_id, role: "candidate" as const }));
-          tpl = { ...tpl, highlight: [...own, ...extra, ...wm] };
+          tpl = { ...tpl, highlight: [...own, ...extra, ...wm, ...sparingZones(own)] };
         } else if (parts.length) {
           const base = tpl.gyri, known = new Set(g.atlas.map((a) => a.atlas_id));
           const has = (x: string) => g.atlas.some((a) => a.atlas_id.includes(x));
@@ -342,6 +347,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
           // M-65-01 / I-65-01: the rule's base is used only when it says more than a region (alternatives, extensive lesion).
           const pure = { es: /^Corteza( [a-zé ]+)? \{s_f\}$/.test(base.es), en: /^\{s\}( [a-z ]+)? cortex$/.test(base.en) };
           const es = pure.es && g.titled.es ? g.titled.es : `${base.es}: ${g.name.es}`, en = pure.en && g.titled.en ? g.titled.en : `${base.en}: ${g.name.en}`;
+          rest.push(...sparingZones([...g.atlas, ...rest]));
           tpl = { ...tpl, structure: { ...tpl.structure, es, en, region: { es: pure.es && g.region.es ? g.region.es : base.es, en: pure.en && g.region.en ? g.region.en : base.en } } as any, highlight: [...g.atlas, ...rest] };
         }
       }
