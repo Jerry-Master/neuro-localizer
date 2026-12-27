@@ -6,7 +6,7 @@ import * as THREE from 'three'
 import { LAYERS, layerDefaults, LOADING_TEXT, loadingState, type LayerDef } from './layers'
 import { Registry, type RegistryJson } from './registry'
 import { lesionColor, ROLE_MIX, SYS_COLORS, territoryTint } from './styles'
-import { assemble, basePosition, computeStats, cssVar, filteredIndex, fullIndex, makeRegionMaterial, type RegionMesh, type RegionSet } from './scene'
+import { assemble, basePosition, dropIsolate, computeStats, cssVar, filteredIndex, fullIndex, makeRegionMaterial, type RegionMesh, type RegionSet } from './scene'
 import type { ClipState, ContextMode, HighlightPayload, LayerUiState, LesionType, Neuro3DViewerHandle, ResolvedEntry, Role, ViewName } from './types'
 import { explodeGroup, FIXED_GROUPS, functionalUnit, pathStationLabel, pathStations } from './anatomy'
 import { assetUrl } from './assetUrl'
@@ -69,6 +69,7 @@ function Layer({ def, lod, onLoaded }: { def: LayerDef; lod: 'high' | 'low'; onL
       const mesh = o as THREE.Mesh
       if (!mesh.isMesh || mesh.userData?.nlOverlay) return
       assemble(mesh)   // la escena en caché puede venir separada por un visor anterior
+      dropIsolate(mesh)   // … o con la lesión aislada
       const ud = mesh.userData ?? {}
       const sets: RegionSet[] = []
       const main = mesh.geometry.getAttribute('_region') as THREE.BufferAttribute
@@ -195,7 +196,7 @@ function Appearance(props: {
   useLayoutEffect(() => {
     const focus = selectedIds.size ? selectedIds : new Set([...hl.strength].filter(([, s]) => s > ROLE_MIX.spared).map(([id]) => id))
     for (const m of meshes) {
-      if (m.isolate) { const og = m.isolate.geometry; m.mesh.remove(m.isolate); for (const k of Object.keys(og.attributes)) og.deleteAttribute(k); og.dispose(); m.isolate = undefined }   // los atributos son compartidos con la malla base: no liberarlos
+      if (m.isolate) { dropIsolate(m.mesh); m.isolate = undefined }
       if (!isolate || m.kind !== 'region' || !focus.size) continue
       const keepK = m.sets.map(st => st.regions.map(id => focus.has(id)))
       if (!keepK.some(a => a.some(Boolean))) continue
@@ -204,11 +205,13 @@ function Appearance(props: {
       const g = new THREE.BufferGeometry()
       for (const [k, a] of Object.entries(m.mesh.geometry.attributes)) g.setAttribute(k, a)
       g.setIndex(idx)
-      const ov = new THREE.Mesh(g, makeRegionMaterial(THREE.DoubleSide)); ov.userData.nlOverlay = true; ov.renderOrder = 2
+      const ov = new THREE.Mesh(g, makeRegionMaterial(THREE.DoubleSide)); ov.userData.nlOverlay = true; ov.userData.nlIsolate = true; ov.renderOrder = 2
       m.mesh.add(ov); m.isolate = ov
     }
     invalidate()
   }, [meshes, isolate, selectedIds, hl, invalidate, posKey])
+  // al desmontarse el visor: la malla base sigue en la caché y no debe llevarse la lesión aislada al visor siguiente
+  useLayoutEffect(() => () => { for (const m of meshes) if (m.isolate) { dropIsolate(m.mesh); m.isolate = undefined } }, [meshes])
 
   // 3) visibilidad / opacidad / contorno (barato: solo uniformes y flags)
   useLayoutEffect(() => {
