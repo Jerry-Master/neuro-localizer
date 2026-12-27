@@ -47,7 +47,7 @@
         "atlas_id": "ctx.l.lobe_temporal",
         "label": "Giro temporal superior posterior izquierdo (área de Wernicke)",
         "short_label": "Giro temporal superior posterior izquierdo",
-        "region": "Corteza perisilviana izquierda"
+        "region": "Corteza temporal izquierda"
       },
       "compatibility": "most",
       "specificity": "specific",

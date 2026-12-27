@@ -323,9 +323,12 @@ export const localize = (examIn: any, options: Options = {}): any => {
         if (!g.named) {
           // QA3-65-04: a gyrus with only supporting signs is a candidate in 3D too, even when the rule draws it as its own lesion.
           const sup = new Set(g.atlas.map((a) => a.atlas_id)), at = (id: string) => subSide(id, S).replace("{s}", lesion.toLowerCase());
-          const own = tpl.highlight.map((h) => (sup.has(at(h.atlas_id)) && h.role === "lesion" ? { ...h, role: "candidate" as const } : h));
+          // I-65-R2-01: and with no weakness of face or arm (lateral rule), the precentral gyrus is only possible too; the white matter is shown as possible.
+          const noM1 = !g.faceArm && !(tpl.gyri.medial ?? false), m1 = (id: string) => /^ctx\.[lr]\.precentral/.test(id);
+          const own = tpl.highlight.map((h) => ((sup.has(at(h.atlas_id)) || (noM1 && m1(at(h.atlas_id)))) && h.role === "lesion" ? { ...h, role: "candidate" as const } : h));
           const extra = g.atlas.filter((a) => !tpl.highlight.some((h) => at(h.atlas_id) === a.atlas_id));
-          tpl = { ...tpl, highlight: [...own, ...extra] };
+          const wm = parts.filter((p) => p.atlas_id.startsWith("wm.") && !tpl.highlight.some((h) => at(h.atlas_id) === p.atlas_id)).map((p) => ({ atlas_id: p.atlas_id, role: "candidate" as const }));
+          tpl = { ...tpl, highlight: [...own, ...extra, ...wm] };
         } else if (parts.length) {
           const base = tpl.gyri, known = new Set(g.atlas.map((a) => a.atlas_id));
           const has = (x: string) => g.atlas.some((a) => a.atlas_id.includes(x));
@@ -339,7 +342,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
           // M-65-01 / I-65-01: the rule's base is used only when it says more than a region (alternatives, extensive lesion).
           const pure = { es: /^Corteza( [a-zé ]+)? \{s_f\}$/.test(base.es), en: /^\{s\}( [a-z ]+)? cortex$/.test(base.en) };
           const es = pure.es && g.titled.es ? g.titled.es : `${base.es}: ${g.name.es}`, en = pure.en && g.titled.en ? g.titled.en : `${base.en}: ${g.name.en}`;
-          tpl = { ...tpl, structure: { ...tpl.structure, es, en, region: { es: base.es, en: base.en } } as any, highlight: [...g.atlas, ...rest] };
+          tpl = { ...tpl, structure: { ...tpl.structure, es, en, region: { es: pure.es && g.region.es ? g.region.es : base.es, en: pure.en && g.region.en ? g.region.en : base.en } } as any, highlight: [...g.atlas, ...rest] };
         }
       }
       // a sign that localizes on its own stays valid with something of the other side left over, but is not sure any more

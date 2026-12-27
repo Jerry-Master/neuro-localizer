@@ -104,7 +104,7 @@ export function gyriOf(explained: Fact[], S: Side, lesion: Side, locale: "es" | 
     const n = name(l), count = new Set(named.map((x) => x.g.name)).size + (aphasiaUnplaced ? 1 : 0);
     if (count === 1 && !aphasiaUnplaced) { // «giro frontal inferior izquierdo (…)», «left inferior frontal gyrus (…)»
       const i = n.indexOf(" ("); const head = i < 0 ? n : n.slice(0, i), tail = i < 0 ? "" : n.slice(i);
-      const t = l === "es" ? `${head} ${side.es.m}${tail}` : `${side.en} ${head}${tail}`; return t[0].toUpperCase() + t.slice(1);
+      const t = l === "es" ? `${head} ${/ y /.test(head) ? side.es.m + "s" : side.es.m}${tail}` : `${side.en} ${head}${tail}`; return t[0].toUpperCase() + t.slice(1);
     }
     if (!REGION[key] || lat) return null;
     return l === "es" ? `Corteza ${REGION[key].es} ${side.es.f}: ${n}` : `${side.en[0].toUpperCase()}${side.en.slice(1)} ${REGION[key].en} cortex: ${n}`;
@@ -112,5 +112,10 @@ export function gyriOf(explained: Fact[], S: Side, lesion: Side, locale: "es" | 
   const atlas = hits.flatMap((x) => x.g.atlas.map((a) => ({ atlas_id: `ctx.${s}.${a}`, role: x.g.whole || x.g.support ? ("candidate" as const) : ("lesion" as const) })))
     .filter((a, i, xs) => xs.findIndex((b) => b.atlas_id === a.atlas_id) === i || a.role === "lesion");
   const best = atlas.filter((a) => a.role === "lesion" || !atlas.some((b) => b.atlas_id === a.atlas_id && b.role === "lesion"));
-  return { parts, named: named.length, aphasiaUnplaced, titled: { es: titled("es"), en: titled("en") }, atlas: best.filter((a, i) => best.findIndex((b) => b.atlas_id === a.atlas_id) === i), name: { es: name("es"), en: name("en") } };
+  // I-65-01 (ronda 2): the region of the named gyri, for tie headlines. `null` = the rule's own base.
+  const regionName = (l: "es" | "en") => (!REGION[key] || lat ? null : l === "es" ? `Corteza ${REGION[key].es} ${side.es.f}` : `${side.en[0].toUpperCase()}${side.en.slice(1)} ${REGION[key].en} cortex`);
+  // I-65-R2-01: with no weakness of face or arm, a lateral rule has nothing that points to the precentral gyrus.
+  const faceArm = explained.some((f) => FACE(f.pointer, S) || ARM(f.pointer, S));
+  if (!named.length) for (const p of parts) if (p.atlas_id.startsWith("wm.")) p.role = "candidate";
+  return { parts, named: named.length, aphasiaUnplaced, faceArm, region: { es: regionName("es"), en: regionName("en") }, titled: { es: titled("es"), en: titled("en") }, atlas: best.filter((a, i) => best.findIndex((b) => b.atlas_id === a.atlas_id) === i), name: { es: name("es"), en: name("en") } };
 }

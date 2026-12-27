@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { localize } from "../src/index.ts";
 import { GYRI } from "../src/gyri.ts";
+import * as GYRI_MOD from "../src/gyri.ts";
 import { REGISTRY } from "./helpers.ts";
 import { exam } from "./battery.ts";
 
@@ -142,4 +143,26 @@ test("QA3-65-04: only supporting signs: the gyrus is a candidate in 3D too, and 
   const h = r.hypotheses.find((x: any) => x.parts);
   assert.ok(h && ids(h).includes("wm.l.corona_radiata"));
   assert.ok(!L3D(r).includes("ctx.l.caudalmiddlefrontal"));
+});
+
+// Ronda 2 de la revisión de la PR #65
+test("I-65-R2-01: gaze palsy and leg weakness only: precentral, frontal eye field and white matter are possible, none is the lesion", () => {
+  for (const [s, b] of [["R", "l"], ["L", "r"]] as const) {
+    const r = run({ "/cranial_nerves/eom/horizontal_gaze_palsy": s, [`/motor/groups/hip_flexion/${s}`]: "2", [`/motor/groups/ankle_dorsiflexion/${s}`]: "1", [`/reflexes/plantar/${s}`]: { response: "extensor" } });
+    const les = L3D(r).filter((x: string) => x.startsWith(`ctx.${b}.`));
+    assert.deepEqual(les, [], `${s}: ${les}`);
+    const cand = (JSON.stringify(r.highlight).match(/"atlas_id":"[^"]+","role":"candidate"/g) ?? []).map((x: string) => x.split('"')[3]);
+    assert.ok(cand.includes(`ctx.${b}.precentral`) && cand.includes(`wm.${b}.corona_radiata`), `${s}: ${cand}`);
+  }
+});
+test("I-65-01 (ronda 2): the region for ties comes from the named gyri, never «frontal» for the postcentral gyrus", () => {
+  const h = run({ "/sensory/cortical/graphesthesia/R": "impaired", ...face("R"), [APH]: "anomic" }).hypotheses.find((x: any) => /poscentral/.test(x.structure.label));
+  if (h) assert.doesNotMatch(h.structure.region ?? "", /frontal/);
+  const c = run({ [APH]: "conduction", ...hemi }).hypotheses[0];
+  assert.equal(c.structure.region, "Corteza frontoparietal izquierda");
+});
+test("M-65-R2-01: two structures in one name agree in plural", () => {
+  const { gyriOf } = GYRI_MOD;
+  const g = gyriOf([{ pointer: APH, value: "conduction" } as any], "R", "L", "es", false);
+  assert.match(g.titled.es ?? "", /arcuato izquierdos$/);
 });

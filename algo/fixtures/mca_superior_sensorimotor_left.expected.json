@@ -56,7 +56,7 @@
         "atlas_id": "ctx.l.lobe_frontal",
         "label": "Corteza frontoparietal izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro poscentral (mano)",
         "short_label": "Corteza frontoparietal izquierda: giro frontal inferior, giro precentral y giro poscentral (mano)",
-        "region": "Corteza frontal perisilviana izquierda"
+        "region": "Corteza frontoparietal izquierda"
       },
       "compatibility": "most",
       "specificity": "specific",
