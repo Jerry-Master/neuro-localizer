@@ -45,7 +45,7 @@ export function buildGraph(out: any, exam: any, l: Locale) {
     const viaGyrus = new Set<string>()
     for (const part of main || tied(h) ? h.parts ?? [] : []) {
       const id = `g:${h.id}:${part.atlas_id}`, found = part.findings.filter((p: string) => abn.includes(p)); if (!found.length) continue
-      nodes.push({ id, col: 'gyri', label: capital(part.label), tone: 'gyrus' })
+      nodes.push({ id, col: 'gyri', label: capital(part.label) + (part.role === 'candidate' ? ` (${l === 'es' ? 'posible' : 'possible'})` : ''), tone: 'gyrus' })
       for (const p of found) { viaGyrus.add(p); edges.push({ from: `f:${p}`, to: id, kind: 'explains' }) }
       edges.push({ from: id, to: `h:${h.id}`, kind: 'support' })
     }
@@ -73,7 +73,7 @@ function Breakdown({ h, l }: { h: any; l: Locale }) {
       <p className="nl-small nl-muted">{structureName(h, l)}</p>
       <ul className="nl-graph-balance">
         <li className="is-pro">{ux('graph.explains', l).replace('{n}', String(h.explains?.length ?? b.explained ?? 0))}{labels(h.explains).length > 0 && <>: {labels(h.explains).join(', ')}</>}</li>
-        {(h.parts ?? []).map((p: any) => <li key={p.atlas_id} className="is-pro" data-gyrus={p.atlas_id}>{capital(p.label)}: {labels(p.findings).join(', ')}</li>)}
+        {(h.parts ?? []).map((p: any) => <li key={p.atlas_id} className={p.role === 'candidate' ? 'is-neutral' : 'is-pro'} data-gyrus={p.atlas_id}>{capital(p.label)}{p.role === 'candidate' ? ` (${l === 'es' ? 'posible' : 'possible'})` : ''}: {labels(p.findings).join(', ')}</li>)}
         {(h.unexplained?.length ?? 0) > 0 && <li className="is-neutral">{ux('graph.unexplained', l).replace('{n}', String(h.unexplained.length))}: {labels(h.unexplained).join(', ')}</li>}
         {(h.contradicting?.length ?? 0) > 0 && <li className="is-con">{ux('graph.against', l).replace('{n}', String(h.contradicting.length))}: {labels(h.contradicting).join(', ')}</li>}
         {(b.hard ?? 0) > 0 && <li className="is-con">{ux('graph.hard', l)}</li>}

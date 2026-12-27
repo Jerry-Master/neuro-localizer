@@ -34,7 +34,7 @@ test('evolución: cuadro que progresa, solo cambios / todo, avisos y resultado c
   const note = resultCard(page).locator('[data-result="evolution"]')
   await expect(note).toContainText('ene 2026 → 15 abr → 12 jun')
   await expect(note).toContainText('progresa durante 6 meses')
-  await expect(resultCard(page).locator('.nl-result-title')).toContainText(/izquierda/)
+  await expect(resultCard(page).locator('.nl-result-title')).toContainText(/izquierd[ao]/)
   expect(await technicalLeaks(page)).toEqual([])
   await note.scrollIntoViewIfNeeded()
   await shot(page, 'evo-02-resultado')

@@ -156,7 +156,8 @@ export function evidencePhrases(h: any, exam: any, l: Locale): Evidence[] {
       : !fl || v === undefined || typeof v === 'object' ? pointerLabel(p, l)
       : v === 'present' ? fieldName(fl, l)
       : p.startsWith('/reflexes/superficial/') ? (es ? `Reflejo ${fl.label.es.toLowerCase()} ${valueText(fl, v, l).toLowerCase()}` : `${fl.label.en} reflex ${valueText(fl, v, l).toLowerCase()}`)
-      : fl.dir && (v === 'L' || v === 'R') ? `${fl.label[l]}: ${es ? `hacia la ${word(v, 'f', l)}` : `to the ${word(v, 'f', l)}`}`
+      // M-R4-05: «Hacia D» / «Hacia I» is a form abbreviation: in a sentence, «hacia la derecha» (gaze palsy, nystagmus…)
+      : (fl.dir || /^Hacia [DI]$/.test(valueText(fl, v, 'es'))) && (v === 'L' || v === 'R') ? `${fl.label[l]}: ${es ? `hacia la ${word(v, 'f', l)}` : `to the ${word(v, 'f', l)}`}`
       : `${fieldName(fl, l)}: ${valueText(fl, v, l).toLowerCase()}`
     if (!name) continue
     const g = rest.get(name) ?? { sides: new Set<Side>(), ptrs: [] }

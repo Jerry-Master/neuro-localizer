@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { localize } from "../src/index.ts";
 import { GYRI } from "../src/gyri.ts";
+import * as GYRI_MOD from "../src/gyri.ts";
 import { REGISTRY } from "./helpers.ts";
 import { exam } from "./battery.ts";
 
@@ -17,11 +18,11 @@ const ids = (h: any) => (h.parts ?? []).map((p: any) => p.atlas_id);
 test("Broca with face, arm and leg: inferior frontal and precentral gyri; the leg goes to the white matter", () => {
   const h = run({ [APH]: "broca", ...face("R"), ...arm("R"), ...leg("R", "4"), "/reflexes/plantar/R": { response: "extensor" } }).hypotheses[0];
   assert.deepEqual(ids(h), ["ctx.l.parsopercularis", "ctx.l.precentral.face", "ctx.l.precentral.hand", "wm.l.corona_radiata"]);
-  assert.match(h.structure.label, /giro frontal inferior .* y giro precentral \(cara, mano y brazo\)$/);
+  assert.equal(h.structure.label, "Giro frontal inferior y giro precentral izquierdos"); // R5-6: the bands stay in parts
 });
 test("only what was found is named: Broca and face, without an arm", () => {
   const h = run({ [APH]: "broca", ...face("R") }).hypotheses[0];
-  assert.match(h.structure.label, /giro precentral \(cara\)$/);
+  assert.equal(h.structure.label, "Giro frontal inferior y giro precentral izquierdos"); assert.ok(h.parts.some((p: any) => /\(cara\)$/.test(p.label)));
 });
 test("medial frontal: the leg is the paracentral lobule, the arm is not the lateral precentral gyrus", () => {
   const h = run({ ...leg("R"), ...arm("R", "4"), "/reflexes/plantar/R": { response: "extensor" }, "/reflexes/frontal_release/grasp/R": "present", "/mental_status/executive/abulia": "present" }).hypotheses[0];
@@ -98,4 +99,104 @@ test("the same with every language field filled in: the ACA stays in the differe
   const o = aca("broca", { fluency: "nonfluent", repetition: "impaired", naming: "impaired" });
   assert.match(o.hypotheses[0].structure.label, /extensa o dos lesiones/); assert.ok(o.hypotheses[0].confidence <= 0.6);
   assert.ok(o.hypotheses.slice(0, 3).some((x: any) => x.rule_ids[0] === "LOC-CTX-005"));
+});
+
+// 0.27.0: supporting signs (gaze, grasp, abulia, executive) are possible zones, never the lesion nor the name
+test("supporting signs do not name a gyrus nor draw a lesion", () => {
+  const h = run({ [APH]: "broca", ...face("R"), ...arm("R"), "/cranial_nerves/eom/gaze_deviation": "L", "/reflexes/plantar/R": { response: "extensor" } }).hypotheses[0];
+  assert.doesNotMatch(h.structure.label, /frontal medio/);
+  const fef = (h.parts ?? []).find((p: any) => p.atlas_id === "ctx.l.caudalmiddlefrontal");
+  if (fef) assert.equal(fef.role, "candidate");
+  const lesions = (h.highlight ?? h.highlight_regions ?? []).filter?.((x: any) => x.role === "lesion").map((x: any) => x.atlas_id) ?? [];
+  assert.ok(!lesions.includes("ctx.l.caudalmiddlefrontal"));
+});
+test("grasp reflex with leg weakness: the paracentral lobule is named, the supplementary motor area is only possible", () => {
+  const h = run({ ...leg("R"), ...arm("R", "4"), "/reflexes/plantar/R": { response: "extensor" }, "/reflexes/frontal_release/grasp/R": "present" }).hypotheses.find((x: any) => x.parts);
+  assert.match(h.structure.label, /paracentral izquierdo \(pierna\)$/); assert.doesNotMatch(h.structure.label, /frontal superior/);
+  assert.equal((h.parts ?? []).find((p: any) => p.atlas_id === "ctx.l.superiorfrontal")?.role, "candidate");
+});
+
+// Revisión de la PR #65 (MedBot I-65-01..03, M-65-01; NeuroQA-3 QA3-65-01..04)
+const L3D = (r: any) => (JSON.stringify(r.highlight).match(/"atlas_id":"[^"]+","role":"lesion"/g) ?? []).map((x: string) => x.split('"')[3]);
+const hemi = { ...face("R"), ...arm("R"), "/reflexes/plantar/R": { response: "extensor" } };
+test("I-65-01: the regional name covers every lobe of the named gyri", () => {
+  // R5-6: the name is the gyri themselves; the region (for ties) still covers every lobe.
+  assert.equal(run({ [APH]: "global", ...hemi }).hypotheses[0].structure.region, "Corteza perisilviana frontotemporal izquierda");
+  assert.equal(run({ [APH]: "conduction", ...hemi }).hypotheses[0].structure.region, "Corteza frontoparietal izquierda");
+  assert.equal(run({ [APH]: "broca", ...hemi }).hypotheses[0].structure.region, "Corteza frontal izquierda");
+});
+test("M-65-01: one gyrus is named alone, with its side and no regional prefix", () => {
+  assert.equal(run({ [APH]: "broca" }).hypotheses[0].structure.label, "Giro frontal inferior izquierdo (porciones opercular y triangular, área de Broca)");
+});
+test("I-65-02 / I-65-03: transcortical and anomic aphasias never draw Broca or Wernicke as the lesion", () => {
+  for (const t of ["transcortical_motor", "transcortical_sensory", "mixed_transcortical", "anomic"]) {
+    const r = run({ [APH]: t, ...hemi }), les = L3D(r);
+    assert.ok(!les.some((x) => /grp_broca|grp_wernicke|parsopercularis|parstriangularis|insula/.test(x)), `${t}: ${les}`);
+  }
+});
+test("I-65-03: an unclassified aphasia names the language cortex it draws", () => {
+  const h = run({ [APH]: "unclassified", "/mental_status/language/fluency": "nonfluent", ...hemi }).hypotheses[0];
+  assert.match(h.structure.label, /corteza perisilviana del lenguaje/);
+  assert.ok(ids(h).includes("ctx.l.grp_broca"));
+});
+test("QA3-65-04: only supporting signs: the gyrus is a candidate in 3D too, and the leg's white matter stays in parts", () => {
+  const r = run({ "/cranial_nerves/eom/horizontal_gaze_palsy": "R", ...leg("R"), "/motor/groups/ankle_dorsiflexion/R": "1", "/reflexes/plantar/R": { response: "extensor" } });
+  const h = r.hypotheses.find((x: any) => x.parts);
+  assert.ok(h && ids(h).includes("wm.l.corona_radiata"));
+  assert.ok(!L3D(r).includes("ctx.l.caudalmiddlefrontal"));
+});
+
+// Ronda 2 de la revisión de la PR #65
+test("I-65-R2-01: gaze palsy and leg weakness only: precentral, frontal eye field and white matter are possible, none is the lesion", () => {
+  for (const [s, b] of [["R", "l"], ["L", "r"]] as const) {
+    const r = run({ "/cranial_nerves/eom/horizontal_gaze_palsy": s, [`/motor/groups/hip_flexion/${s}`]: "2", [`/motor/groups/ankle_dorsiflexion/${s}`]: "1", [`/reflexes/plantar/${s}`]: { response: "extensor" } });
+    const les = L3D(r).filter((x: string) => x.startsWith(`ctx.${b}.`));
+    assert.deepEqual(les, [], `${s}: ${les}`);
+    const cand = (JSON.stringify(r.highlight).match(/"atlas_id":"[^"]+","role":"candidate"/g) ?? []).map((x: string) => x.split('"')[3]);
+    assert.ok(cand.includes(`ctx.${b}.precentral`) && cand.includes(`wm.${b}.corona_radiata`), `${s}: ${cand}`);
+  }
+});
+test("I-65-01 (ronda 2): the region for ties comes from the named gyri, never «frontal» for the postcentral gyrus", () => {
+  const h = run({ "/sensory/cortical/graphesthesia/R": "impaired", ...face("R"), [APH]: "anomic" }).hypotheses.find((x: any) => /poscentral/.test(x.structure.label));
+  if (h) assert.doesNotMatch(h.structure.region ?? "", /frontal/);
+  const c = run({ [APH]: "conduction", ...hemi }).hypotheses[0];
+  assert.equal(c.structure.region, "Corteza frontoparietal izquierda");
+});
+test("M-65-R2-01: two structures in one name agree in plural", () => {
+  const { gyriOf } = GYRI_MOD;
+  const g = gyriOf([{ pointer: APH, value: "conduction" } as any], "R", "L", "es", false);
+  assert.match(g.titled.es ?? "", /arcuato izquierdos$/);
+});
+
+// Ronda 3: afasias que respetan Broca y Wernicke, en las dos ramas y en los dos lados
+test("I-65-R3-01: transcortical and anomic aphasias never leave Broca or Wernicke as the lesion, with or without face/arm weakness", () => {
+  const LANGRE = /grp_broca|grp_wernicke|parsopercularis|parstriangularis|superiortemporal|bankssts|insula/;
+  for (const t of ["transcortical_motor", "transcortical_sensory", "mixed_transcortical", "anomic"])
+    for (const [s, dom] of [["R", "L"], ["L", "R"]] as const)
+      for (const extra of [{}, { [`/cranial_nerves/VII/lower_face/${s}`]: "weak", [`/motor/groups/shoulder_abduction/${s}`]: "3" }]) {
+        const o: any = { [APH]: t, "/cranial_nerves/eom/horizontal_gaze_palsy": s, [`/motor/groups/hip_flexion/${s}`]: "2", [`/motor/groups/ankle_dorsiflexion/${s}`]: "1", [`/reflexes/plantar/${s}`]: { response: "extensor" }, ...extra };
+        const ex = exam("gyri", Object.entries(o).map(([ptr, value]) => ({ ptr, value })) as any) as any;
+        if (dom === "R") ex.mental_status.language.dominant_hemisphere = "R";
+        const r = localize(ex, { registry: REGISTRY }) as any, les = L3D(r);
+        assert.ok(r.hypotheses.some((h: any) => h.side === dom && h.level === "cortex"), `${t} ${s}: no cortical hypothesis on the dominant side`);
+        assert.ok(!les.some((x) => LANGRE.test(x)), `${t} ${s} ${JSON.stringify(extra)}: ${les}`);
+      }
+});
+test("I-65-R3-01: transcortical motor with leg weakness and gaze palsy names the zones in front of or above Broca, as possible", () => {
+  const r = run({ [APH]: "transcortical_motor", "/cranial_nerves/eom/horizontal_gaze_palsy": "R", ...leg("R"), "/reflexes/plantar/R": { response: "extensor" } });
+  const h = r.hypotheses.find((x: any) => x.parts);
+  assert.match(h.structure.label, /por delante o por encima del área de Broca/);
+  const cand = (JSON.stringify(r.highlight).match(/"atlas_id":"[^"]+","role":"candidate"/g) ?? []).map((x: string) => x.split('"')[3]);
+  for (const z of ["ctx.l.rostralmiddlefrontal", "ctx.l.parsopercularis"]) assert.ok(cand.includes(z), z);
+});
+
+// Ronda 5: detalles para pulir
+test("R5: transcortical sensory with gaze palsy and leg weakness: the zones around Wernicke come first; nothing cortical is sure, so it is approximate", () => {
+  const r = run({ [APH]: "transcortical_sensory", "/cranial_nerves/eom/horizontal_gaze_palsy": "R", ...leg("R"), "/reflexes/plantar/R": { response: "extensor" } });
+  const ctx = r.highlight.regions.filter((x: any) => x.atlas_id.startsWith("ctx.l."));
+  assert.ok(ctx.findIndex((x: any) => /inferiorparietal|middletemporal/.test(x.atlas_id)) < ctx.findIndex((x: any) => /grp_wernicke/.test(x.atlas_id)));
+  assert.ok(r.hypotheses[0].confidence <= 0.6); assert.equal(r.headline.view, "approximate");
+});
+test("I-65-R2-02: transcortical motor aphasia with face and arm weakness is said in the name", () => {
+  assert.match(run({ [APH]: "transcortical_motor", ...hemi }).hypotheses[0].structure.label, /posible zona frontal por delante o por encima del área de Broca/);
 });
