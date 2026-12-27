@@ -45,6 +45,8 @@ const EXPLODE = `${PANEL} input[aria-valuetext]`
 const TRACT = { es: 'tracto corticoespinal iz', en: 'left corticospinal tract' }
 const PATHWAY = '.nl-vinsp [data-pathway]'
 const pickTract = async (d: Driver, l: Locale, again = false, need: Target = PATHWAY) => {
+  // A card folded by turning the model (#71) unfolds first, so its buttons can be shown and pressed.
+  if (!again) find('.nl-vinsp.is-min .nl-vinsp-head > div')?.click()
   if (!again && find(need)) return
   if (find(INSPECTOR)) find(`${INSPECTOR} .nl-vpanel-x`)?.click()
   await d.tap(rail(4)); d.spot(`${PANEL} .nl-vfind`); await d.type(`${PANEL} input[type="search"]`, TRACT[l]); await d.wait(300)
