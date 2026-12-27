@@ -396,7 +396,8 @@
                 },
                 "findings": {
                   "$ref": "#/$defs/pointers"
-                }
+                },
+                "role": { "enum": ["lesion", "candidate"], "description": "0.27.0: lesion = specific finding; candidate = supporting sign or a gyrus the atlas cannot split." }
               }
             }
           }

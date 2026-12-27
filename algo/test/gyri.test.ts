@@ -99,3 +99,18 @@ test("the same with every language field filled in: the ACA stays in the differe
   assert.match(o.hypotheses[0].structure.label, /extensa o dos lesiones/); assert.ok(o.hypotheses[0].confidence <= 0.6);
   assert.ok(o.hypotheses.slice(0, 3).some((x: any) => x.rule_ids[0] === "LOC-CTX-005"));
 });
+
+// 0.27.0: supporting signs (gaze, grasp, abulia, executive) are possible zones, never the lesion nor the name
+test("supporting signs do not name a gyrus nor draw a lesion", () => {
+  const h = run({ [APH]: "broca", ...face("R"), ...arm("R"), "/cranial_nerves/eom/gaze_deviation": "L", "/reflexes/plantar/R": { response: "extensor" } }).hypotheses[0];
+  assert.doesNotMatch(h.structure.label, /frontal medio/);
+  const fef = (h.parts ?? []).find((p: any) => p.atlas_id === "ctx.l.caudalmiddlefrontal");
+  if (fef) assert.equal(fef.role, "candidate");
+  const lesions = (h.highlight ?? h.highlight_regions ?? []).filter?.((x: any) => x.role === "lesion").map((x: any) => x.atlas_id) ?? [];
+  assert.ok(!lesions.includes("ctx.l.caudalmiddlefrontal"));
+});
+test("grasp reflex with leg weakness: the paracentral lobule is named, the supplementary motor area is only possible", () => {
+  const h = run({ ...leg("R"), ...arm("R", "4"), "/reflexes/plantar/R": { response: "extensor" }, "/reflexes/frontal_release/grasp/R": "present" }).hypotheses.find((x: any) => x.parts);
+  assert.match(h.structure.label, /paracentral \(pierna\)$/); assert.doesNotMatch(h.structure.label, /frontal superior/);
+  assert.equal((h.parts ?? []).find((p: any) => p.atlas_id === "ctx.l.superiorfrontal")?.role, "candidate");
+});

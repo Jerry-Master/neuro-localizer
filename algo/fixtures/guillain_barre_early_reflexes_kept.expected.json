@@ -224,7 +224,8 @@
             "/motor/groups/knee_flexion/L",
             "/motor/groups/ankle_dorsiflexion/L",
             "/motor/groups/ankle_plantarflexion/L"
-          ]
+          ],
+          "role": "lesion"
         },
         {
           "atlas_id": "wm.r.corona_radiata",
@@ -236,6 +237,7 @@
             "/motor/groups/finger_flexion/L",
             "/motor/groups/finger_abduction/L"
           ],
+          "role": "lesion",
           "label": "sustancia blanca subyacente o cápsula interna (fibras de cara y brazo)"
         }
       ],

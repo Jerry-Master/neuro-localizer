@@ -2,6 +2,15 @@
 
 Una entrada por PR que cambia `RULESET_VERSION` (ver `versioning.md`). Lote 03 = OK/incierto/incorrecto sobre 81 casos (variante conf).
 
+## 0.27.0 — 2026-12-27
+Precisión de la localización tras el cambio a giros (informe de revisión de 108 casos). Motor 0.17.0. Contrato: campo opcional nuevo `parts[].role`, sin subir `SCHEMA_VERSION` (está fijada en el esquema y en los atajos de UI). Pendiente de validación por un neurólogo.
+- **Signos específicos y de apoyo** (`algo/src/gyri.ts`): la desviación o paresia de la mirada, el reflejo de prensión, la abulia, la desinhibición, el juicio y las funciones ejecutivas son signos de apoyo. Ya no se nombran en la estructura ni se dibujan como lesión: su giro sale como candidato. La afasia transcortical motora sigue apuntando al área motora suplementaria (TAB-GYR-sfg_medial); la prensión pasa a TAB-GYR-sfg_grasp.
+- **Solo signos de apoyo**: la regla conserva su nombre y su lesión 3D; los giros de apoyo se añaden como candidatos.
+- **Nombre regional** (CTX-001, 002, 003): «Corteza izquierda/derecha: …» pasa a «Corteza frontal perisilviana / frontoparietal / perisilviana …: …».
+- **Afasia sin giro propio** (sin clasificar, anómica…): la corteza del lenguaje de la regla sigue siendo lesión en 3D, no candidata.
+- **Salida**: cada elemento de `parts` lleva `role` (`lesion` o `candidate`).
+- Dorados: `left_mca` «Corteza izquierda: giro frontal inferior, giro precentral y giro frontal medio posterior» → «Corteza frontal perisilviana izquierda: giro frontal inferior y giro precentral»; `aca_left_crural` pierde «y giro frontal superior, cara medial»; `right_mca_neglect` deja de pintar el frontal medio como lesión. No cambia ningún top-1 ni ninguna confianza.
+
 ## 0.26.0 — 2026-12-25
 Revisión externa de 0.24.0 y 0.25.0. Motor 0.16.0. Cada punto se reprodujo antes de cambiarlo.
 - **Un giro nunca contradice el territorio** (`algo/src/gyri.ts`): cada giro es de la cara medial (ACA) o de la lateral (ACM), y una regla solo nombra los de su territorio. El hallazgo que apunta a la otra cara sigue explicado, sin giro.

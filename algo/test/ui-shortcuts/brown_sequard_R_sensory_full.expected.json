@@ -164,7 +164,8 @@
             "/motor/groups/ankle_dorsiflexion/R",
             "/motor/groups/ankle_plantarflexion/R",
             "/motor/groups/hallux_extension/R"
-          ]
+          ],
+          "role": "lesion"
         }
       ],
       "unexplained": [

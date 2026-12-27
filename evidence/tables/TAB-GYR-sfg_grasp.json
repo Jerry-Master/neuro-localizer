@@ -1,0 +1,20 @@
+{
+  "id": "TAB-GYR-sfg_grasp",
+  "claim": "Reflejo de prensión contralateral → posible afectación de la cara medial del giro frontal superior (signo de apoyo: candidato, no lesión).",
+  "sources": [
+    {
+      "src": "brazis2022",
+      "section": "cap. 20, Tabla 20-6, «Frontal Lobe»",
+      "stance": "supports",
+      "says": "La cara medial del primer giro frontal se asocia a prensión y, en el hemisferio dominante, a afasia transcortical motora."
+    },
+    {
+      "src": "blumenfeld2021",
+      "section": "cap. 10, KCC 10.1, pp. 399-400",
+      "stance": "supports",
+      "says": "El reflejo de prensión es compatible con un infarto de la cerebral anterior, junto con otras alteraciones frontales; no fija por sí solo un giro."
+    }
+  ],
+  "verdict": "supported",
+  "notes": "0.27.0: signo poco específico; el motor lo dibuja como posible y no lo nombra en el titular."
+}

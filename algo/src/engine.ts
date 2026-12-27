@@ -27,8 +27,8 @@ const TIE_EPS = 0.10;
 /** A single lesion that wins only because the multifocal gate vetoed a better-scoring pair is CONTESTED (PR #27 review I-03): never above this confidence. */
 const CONTESTED_CAP = 0.6;
 export const SCHEMA_VERSION = "0.5.0";
-export const ENGINE_VERSION = "0.16.0";
-export const RULESET_VERSION = "0.26.0";
+export const ENGINE_VERSION = "0.17.0";
+export const RULESET_VERSION = "0.27.0";
 /** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
  *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
 const findTie = (kept: { c: number; coarse: boolean; h: { tpl: { level: string } } }[]): number[] => {
@@ -319,14 +319,20 @@ export const localize = (examIn: any, options: Options = {}): any => {
       if (tpl.gyri && (lesion === "L" || lesion === "R")) {
         const g = gyriOf(norm.abnormal.filter((f: Fact) => explains.includes(f.pointer)), S ?? opp(lesion), lesion, locale, tpl.gyri.medial ?? false);
         parts = g.parts;
-        if (parts.length) {
+        // 0.27.0: only specific findings name and draw a lesion; with none of them the rule keeps its own name and lesion.
+        if (!g.named) {
+          const extra = g.atlas.filter((a) => !tpl.highlight.some((h) => subSide(h.atlas_id, S).replace("{s}", lesion.toLowerCase()) === a.atlas_id));
+          if (extra.length) tpl = { ...tpl, highlight: [...tpl.highlight, ...extra] };
+        } else if (parts.length) {
           const base = tpl.gyri, known = new Set(g.atlas.map((a) => a.atlas_id));
           const has = (x: string) => g.atlas.some((a) => a.atlas_id.includes(x));
           if (has(".precentral.")) known.add(`ctx.${lesion.toLowerCase()}.precentral`);
           if (has(".parsopercularis")) known.add(`ctx.${lesion.toLowerCase()}.grp_broca`);
           const area = (id: string) => subSide(id, S).replace("{s}", lesion.toLowerCase());
           // 3D: the gyri with a finding are the lesion; the rest of the rule's cortex stays as a candidate
-          const rest = tpl.highlight.filter((h) => !known.has(area(h.atlas_id))).map((h) => (h.role === "lesion" && h.atlas_id.startsWith("ctx.") ? { ...h, role: "candidate" as const } : h));
+          // 0.27.0: an aphasia without its own gyrus keeps the rule's language cortex as the lesion.
+          const lang = (id: string) => /grp_broca|grp_wernicke|parsopercularis|parstriangularis|superiortemporal|insula/.test(id);
+          const rest = tpl.highlight.filter((h) => !known.has(area(h.atlas_id))).map((h) => (h.role === "lesion" && h.atlas_id.startsWith("ctx.") && !(g.aphasiaUnplaced && lang(h.atlas_id)) ? { ...h, role: "candidate" as const } : h));
           tpl = { ...tpl, structure: { ...tpl.structure, es: `${base.es}: ${g.name.es}`, en: `${base.en}: ${g.name.en}` }, highlight: [...g.atlas, ...rest] };
         }
       }
