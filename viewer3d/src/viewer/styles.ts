@@ -42,7 +42,10 @@ export const LESION_NAMES_ES: Record<LesionType, string> = {
 export const ROLE_NAMES_ES: Record<Role, string> = { lesion: 'Localización más compatible', candidate: 'Posible afectación', pathway: 'Vía implicada', spared: 'Sin signos de afectación' }
 export const TERRITORY_ROLE_ES = 'Territorio vascular compatible'
 /** Mezcla con el color base según el rol (= --nl-role-*-mix). */
-export const ROLE_MIX: Record<Role, number> = { lesion: 1, candidate: 0.55, pathway: 0.7, spared: 0.25 }
+// #70 review: candidate 0.4 so the 3D is as pale as the legend swatch (it was an intense magenta)
+export const ROLE_MIX: Record<Role, number> = { lesion: 1, candidate: 0.4, pathway: 0.7, spared: 0.25 }
+/** 3D-B-06: a vascular territory is context, not the lesion: its own colour (--nl-sys-territory), faint (= --nl-role-territory-mix). */
+export const TERRITORY_MIX = 0.45
 /** Colores en reposo por sistema (= --nl-sys-*). Clave = LayerDef.key (incluye claves futuras: white, cerebellum, cranial_nerves). */
 export const SYS_COLORS: Record<string, string> = {
   cortex: '#d8cdc4', white: '#cfc6bb', deep: '#bdb3ab', cerebellum: '#c4b5a4', brainstem: '#c9b8a8', cranial_nerves: '#e6c36a',

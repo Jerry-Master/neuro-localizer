@@ -272,10 +272,11 @@ p { margin: 0; }
 .nl-legend li { display: flex; align-items: center; gap: var(--nl-space-1); }
 .nl-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
 .nl-role-lesion { background: var(--nl-lesion-default); }
-.nl-role-candidate { background: color-mix(in srgb, var(--nl-lesion-default) 45%, var(--nl-surface)); }
+/* same mix and base as the 3D (ROLE_MIX, TERRITORY_MIX on the cortex at rest), so the swatch and the model match */
+.nl-role-candidate { background: color-mix(in srgb, var(--nl-lesion-default) 40%, var(--nl-sys-cortex)); }
 .nl-role-pathway { background: var(--nl-sys-white); }
 .nl-role-spared { background: var(--nl-state-normal-border); }
-.nl-role-territory { background: var(--nl-sys-territory); }
+.nl-role-territory { background: color-mix(in srgb, var(--nl-sys-territory) 45%, var(--nl-sys-cortex)); }
 .nl-sys-cortex { background: var(--nl-sys-cortex); } .nl-sys-brainstem { background: var(--nl-sys-brainstem); } .nl-sys-spinal { background: var(--nl-sys-spinal); }
 .nl-sys-vessels { background: var(--nl-sys-vessels-art); } .nl-sys-territories { background: var(--nl-sys-territory); } .nl-sys-deep { background: var(--nl-sys-deep); } .nl-sys-pns { background: var(--nl-sys-nerves); }
 .nl-switch-row { display: flex; align-items: center; gap: var(--nl-space-2); min-height: 40px; font-size: var(--nl-text-sm); }

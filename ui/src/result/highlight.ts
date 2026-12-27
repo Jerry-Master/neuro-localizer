@@ -95,6 +95,14 @@ export function paintedHypotheses(out: any): Set<string> {
   return ids
 }
 
+/** M1 (#70 review): an alternative at 15 % or more is plausible: its zones are drawn as possible (faint), never as the lesion,
+ *  and without its territory or pathway. Below that it stays in «En duda», in words only. */
+export const PLAUSIBLE = 0.15
+export function plausibleAlternatives(out: any, keep = paintedHypotheses(out)): Set<string> {
+  const hs: any[] = Array.isArray(out?.hypotheses) ? out.hypotheses : []
+  return new Set(hs.filter((h) => h?.id && !keep.has(h.id) && typeof h.confidence === 'number' && h.confidence >= PLAUSIBLE).map((h) => h.id))
+}
+
 /** Highlight the viewer should paint. A tie: every alternative or none, never a single camera focus. Missing atlas_id is dropped (Viewer assumes a string). */
 export function viewerPayload(out: any | null | undefined): HighlightPayload | null {
   if (!out) return null
@@ -102,10 +110,12 @@ export function viewerPayload(out: any | null | undefined): HighlightPayload | n
   if (/^undetermined/.test(view)) return null
   const mapped = mapHighlight(out.highlight, out.hypotheses)
   if (!mapped) return null
-  const keep = paintedHypotheses(out)
-  const painted = (r: { hypothesis?: string }) => !r.hypothesis || keep.has(r.hypothesis)
-  const regions = (mapped.regions ?? []).filter((r) => typeof r.atlas_id === 'string' && r.atlas_id && painted(r))
-  let payload: HighlightPayload = { ...mapped, regions, ...(mapped.spans ? { spans: mapped.spans.filter(painted) } : {}) }
+  const keep = paintedHypotheses(out), faint = plausibleAlternatives(out, keep)
+  /** Main hypotheses as they are; a plausible alternative only as possible zones; the rest is not drawn. */
+  const shown = <T extends { hypothesis?: string; role?: string }>(xs: T[]): T[] => xs.flatMap((r) => !r.hypothesis || keep.has(r.hypothesis) ? [r]
+    : faint.has(r.hypothesis) && (r.role === 'lesion' || r.role === 'candidate' || r.role === undefined) ? [{ ...r, role: 'candidate' as const }] : [])
+  const regions = shown((mapped.regions ?? []).filter((r) => typeof r.atlas_id === 'string' && r.atlas_id))
+  let payload: HighlightPayload = { ...mapped, regions, ...(mapped.spans ? { spans: shown(mapped.spans) } : {}) }
   const focus = payload.camera_hint?.focus
   if (typeof focus !== 'string' || !focus) payload = dropCamera(payload)
   const alts = headlineAlternatives(out)

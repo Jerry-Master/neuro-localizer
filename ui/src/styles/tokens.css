@@ -155,8 +155,9 @@
   /* Rol de la región en el resultado (mezcla con el color base; ver ROLE_MIX) */
   --nl-role-lesion-mix: 1;
   --nl-role-pathway-mix: 0.7;
-  --nl-role-candidate-mix: 0.55;
+  --nl-role-candidate-mix: 0.4;
   --nl-role-spared-mix: 0.25;
+  --nl-role-territory-mix: 0.45;
 }
 
 /* ---------- Tema oscuro ---------- */
