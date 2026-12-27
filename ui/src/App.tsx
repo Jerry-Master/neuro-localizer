@@ -276,7 +276,7 @@ export function App() {
   const header = (
     <header className="nl-header">
       {(desktop ? resView : mobileResult)
-        ? <button type="button" className="nl-btn nl-btn-tertiary" onClick={() => { setMobileResult(false); setResView(false) }}><ChevronLeft size={20} aria-hidden="true" />{t('common.action.edit')}</button>
+        ? <button type="button" className="nl-btn nl-btn-tertiary" onClick={() => { setMobileResult(false); setResView(false); setEvoView(false) }}><ChevronLeft size={20} aria-hidden="true" />{t('common.action.edit')}</button>
         : inEvo ? <button type="button" className="nl-btn nl-btn-tertiary" data-evo="to-form" onClick={() => { setEvoView(false); window.scrollTo(0, 0) }}><ChevronLeft size={20} aria-hidden="true" />{t('common.action.edit')}</button>
         : <div className="nl-brand"><Logo /><span className="nl-brand-sub">{t('app.subtitle')}</span></div>}
       <div className="nl-header-actions">

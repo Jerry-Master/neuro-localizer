@@ -6,7 +6,7 @@ import * as THREE from 'three'
 import { LAYERS, layerDefaults, LOADING_TEXT, loadingState, type LayerDef } from './layers'
 import { Registry, type RegistryJson } from './registry'
 import { lesionColor, ROLE_MIX, SYS_COLORS, territoryTint } from './styles'
-import { computeStats, cssVar, filteredIndex, makeRegionMaterial, type RegionMesh, type RegionSet } from './scene'
+import { assemble, basePosition, computeStats, cssVar, filteredIndex, fullIndex, makeRegionMaterial, type RegionMesh, type RegionSet } from './scene'
 import type { ClipState, ContextMode, HighlightPayload, LayerUiState, LesionType, Neuro3DViewerHandle, ResolvedEntry, Role, ViewName } from './types'
 import { explodeGroup, FIXED_GROUPS, functionalUnit, pathStationLabel, pathStations } from './anatomy'
 import { assetUrl } from './assetUrl'
@@ -68,6 +68,7 @@ function Layer({ def, lod, onLoaded }: { def: LayerDef; lod: 'high' | 'low'; onL
     gltf.scene.traverse(o => {
       const mesh = o as THREE.Mesh
       if (!mesh.isMesh || mesh.userData?.nlOverlay) return
+      assemble(mesh)   // la escena en caché puede venir separada por un visor anterior
       const ud = mesh.userData ?? {}
       const sets: RegionSet[] = []
       const main = mesh.geometry.getAttribute('_region') as THREE.BufferAttribute
@@ -247,7 +248,8 @@ function Appearance(props: {
 /* ------------------------------------------------------------------ v3: vista separada y plano de corte */
 /** Desplaza grupos anatómicos (lóbulos, núcleos, cerebelo, tronco…) alejándolos del centro del encéfalo. Las posiciones se
  *  escriben en CPU (copia float de las posiciones cuantizadas, solo la primera vez que se separa), así la selección, el
- *  encuadre y «Aislar» siguen funcionando. Con explode = 0 y sin separar nunca no toca nada. */
+ *  encuadre y «Aislar» siguen funcionando. Con explode = 0 y sin separar nunca no toca nada:
+ *  de la separación que dejó otro visor en la caché se encarga `assemble` al montar la capa. */
 function Exploder({ meshes, explode, onMoved }: { meshes: RegionMesh[]; explode: number; onMoved: () => void }) {
   const invalidate = useThree(s => s.invalidate)
   const plan = useMemo(() => {
@@ -260,10 +262,10 @@ function Exploder({ meshes, explode, onMoved }: { meshes: RegionMesh[]; explode:
       const vg = new Uint16Array(pos.count); m.mesh.updateWorldMatrix(true, false)
       for (let i = 0; i < pos.count; i++) {
         const g = rg[st.attr.getX(i)] ?? 0; vg[i] = g
-        if (i % 3 === 0) { p.fromBufferAttribute(pos, i).applyMatrix4(m.mesh.matrixWorld); const k = groups[g]; const c = cent.get(k) ?? { s: new THREE.Vector3(), n: 0 }; c.s.add(p); c.n++; cent.set(k, c) }
+        if (i % 3 === 0) { basePosition(m.mesh, i, p).applyMatrix4(m.mesh.matrixWorld); const k = groups[g]; const c = cent.get(k) ?? { s: new THREE.Vector3(), n: 0 }; c.s.add(p); c.n++; cent.set(k, c) }
       }
       // triangles whose 3 vertices share a group: while separated, triangles spanning two groups would be stretched into walls
-      const idx = m.mesh.geometry.getIndex(); const keep: number[] = []
+      const idx = fullIndex(m.mesh); const keep: number[] = []
       if (idx) for (let t = 0; t < idx.count; t += 3) { const a = idx.getX(t), b = idx.getX(t + 1), c = idx.getX(t + 2); if (vg[a] === vg[b] && vg[b] === vg[c]) keep.push(a, b, c) }
       const sameIdx = idx && keep.length < idx.count ? new THREE.BufferAttribute(pos.count > 65535 ? new Uint32Array(keep) : new Uint16Array(keep), 1) : null
       return { m, groups, vg, fullIdx: idx, sameIdx }
