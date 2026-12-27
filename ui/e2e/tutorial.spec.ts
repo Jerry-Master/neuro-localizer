@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { expect, horizontalOverflow, isDesktopLayout, markElbowFlexion, openApp, progress, sectionToggle, shot, smallTapTargets, test } from './fixtures'
+import { expect, horizontalOverflow, inputBtn, isDesktopLayout, markElbowFlexion, openApp, progress, sectionToggle, shot, smallTapTargets, test } from './fixtures'
 
 // Guided tutorial: the invitation in the header, the demos on the real app and the doctor's examination untouched.
 const invite = (page: Page) => page.locator('[data-tut="invite"]')
@@ -124,4 +124,36 @@ test('tutorial: en 3D, «Cerrar» del visor o Atrás terminan el tutorial; al re
   await page.goBack()
   await expect(tour(page)).toHaveCount(0)
   await expect(page.locator('[data-section-tile]').first()).toBeVisible()
+})
+
+test('tutorial: tocar enseguida donde estaba «Siguiente» avanza un solo paso, sin saltar de capítulo ni cerrar (N1)', async ({ page }) => {
+  await openApp(page)
+  await page.getByRole('button', { name: 'Tutorial', exact: true }).tap()
+  await at(page, 'sections')
+  const b = (await next(page).boundingBox())!
+  await next(page).tap()
+  // Blind taps on the same spot while step 2 is still appearing: they may only reach its «Siguiente» once it is in view,
+  // never a hidden or moving bubble (the chapter bar or the ×).
+  for (let k = 0; k < 3; k++) { await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await page.waitForTimeout(60) }
+  await expect(tour(page)).toHaveCount(1)
+  await expect(page.locator('[data-tutorial]')).toHaveAttribute('data-tutorial', /^(mark|scales|short)$/)
+})
+
+test('tutorial: Evolución vuelve a «Solo cambios» al salir, si era lo elegido', async ({ page }) => {
+  await openApp(page)
+  await inputBtn(page, 'Casos de ejemplo').tap()
+  await page.locator('[data-series="left_frontal_progressive"]').tap()
+  await expect(page.locator('[data-evolution]')).toBeVisible()
+  await page.locator('[data-evo="only"]').tap()
+  await expect(page.locator('[data-evo="only"]')).toHaveAttribute('aria-checked', 'true')
+  await page.getByRole('button', { name: 'Más opciones' }).tap()
+  await page.locator('[data-tut="menu"]').tap()
+  await at(page, 'sections')
+  await page.locator('.nl-tut-chapters').getByRole('button', { name: 'Evolución' }).tap()
+  await played(page, 'date')
+  await expect(page.locator('[data-evo="all"]')).toHaveAttribute('aria-checked', 'true')   // «Todo» while touring
+  await page.getByRole('button', { name: 'Salir del tutorial' }).tap()
+  await expect(tour(page)).toHaveCount(0)
+  await expect(page.locator('[data-evo="only"]')).toHaveAttribute('aria-checked', 'true')
+  expect(await page.evaluate(() => localStorage.getItem('nl-evo-mode'))).toBe('only')
 })

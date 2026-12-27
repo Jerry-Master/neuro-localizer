@@ -15,8 +15,7 @@ export const Bold = ({ text }: { text: string }) => <>{text.split('|').map((x, i
 
 /** The doctor's own choice between «Solo cambios» and «Todo», kept like the theme (nl-theme). */
 const MODE = 'nl-evo-mode'
-/** The tutorial shows «Todo» (a new date copies the last one, so «Solo cambios» would start empty) without saving it. */
-const savedOnly = () => { if (document.documentElement.classList.contains('nl-tut-on')) return false; try { return localStorage.getItem(MODE) !== 'all' } catch { return true } }
+const savedOnly = () => { try { return localStorage.getItem(MODE) !== 'all' } catch { return true } }
 
 /** Directions with a symbol in their label (triangle down, triangle up, square). */
 const TAGGED: string[] = ['worse', 'better', 'expected']
@@ -27,9 +26,13 @@ export function EvolutionView({ series, rows, scale, picked, onScale, desktop, o
   const { l } = useT()
   const i = activeIndex(series), act = series.exams[i], prev = series.exams[i - 1]
   const [onlyPref, setPref] = useState(savedOnly)
-  const setOnly = (v: boolean) => { setPref(v); try { localStorage.setItem(MODE, v ? 'only' : 'all') } catch { /* private mode */ } }
+  const setOnly = (v: boolean) => { setPref(v); setTourAll(false); try { localStorage.setItem(MODE, v ? 'only' : 'all') } catch { /* private mode */ } }
   const [why, setWhy] = useState<string | null>(null)
-  const only = onlyPref && !!prev
+  // The tutorial shows «Todo» (a new date copies the last one, so «Solo cambios» would start empty) without saving it;
+  // read on every render, so leaving the tutorial brings back the doctor's choice.
+  const touring = document.documentElement.classList.contains('nl-tut-on')
+  const [tourAll, setTourAll] = useState(true)   // until the doctor picks a view during the tutorial
+  const only = !(touring && tourAll) && onlyPref && !!prev
   const n = series.exams.length
   // Columns: the active date and the ones before it; on wide screens also later ones while they fit.
   const cols = useMemo(() => {

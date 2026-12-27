@@ -32,7 +32,7 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
   const [trying, setTrying] = useState(false)
   const [done, setDone] = useState(false)       // the demo has played once
   const [moving, setMoving] = useState(false)   // the bubble has just moved: taps on it wait a moment
-  const [pos, setPos] = useState<Placed | null>(null)
+  const [pos, setPos] = useState<(Placed & { step: number }) | null>(null)
   const [waiting, setWaiting] = useState(false)   // 3D steps: the model is still loading
   const step = TUTORIAL[i]
   const target = useRef<Target | null>(null), dock = useRef<'top' | 'bottom' | undefined>(undefined)
@@ -62,6 +62,8 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
       }
       target.current = s.spot; setReady(true)
       await s.demo(d, l)
+      // The last scroll of a demo can still move the bubble: «done» only once it has settled.
+      await new Promise((ok) => window.setTimeout(ok, 250)); if (ctl.signal.aborted) return
       setDone(true)
       if (!s.tryIt) return
       setTrying(true)
@@ -90,7 +92,7 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
         const avoid = (step.avoid ?? []).map((q) => boxOf(q)).filter((x): x is Box => !!x)
         // In 3D, «Cerrar» and the structure's name stay visible above; on a phone, the legend and the prototype notice below.
         const viewer = step.chapter === 'viewer'
-        const top = viewer ? Math.max(66, bottomOf('.nl-vclose') + 8, bottomOf('.nl-vpill') + 8) : 66
+        const top = viewer ? Math.max(66, bottomOf('.nl-vclose') + 8, bottomOf('.nl-vpill') + 8) : step.tight && view.w < PHONE && view.h < 700 ? 12 : 66
         const low = viewer && view.w < PHONE ? Math.min(topOf('.nl-legend'), topOf('.nl-vproto')) : Infinity
         const bottom = Number.isFinite(low) ? Math.max(12, view.h - low + 8) : 12
         const f = [size.w, size.h, view.w, view.h, dock.current ?? '', Math.round(top), Math.round(bottom)].join('|')
@@ -99,18 +101,18 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
           const better = !cur || f !== frame || cost(p, size, b, view, avoid) < cost(cur, size, b, view, avoid)
           if (better && (!cur || Math.abs(p.x - cur.x) + Math.abs(p.y - cur.y) > 2 || p.tip !== cur.tip)) {
             if (cur) { movedAt.current = performance.now(); setMoving(true); window.setTimeout(() => setMoving(performance.now() - movedAt.current < GUARD_MS), GUARD_MS + 20) }
-            cur = p; setPos(p)
+            cur = p; setPos({ ...p, step: i })
           }
           frame = f
         }
       }
       // «Cargando…» only until the model is first on screen: a layer loading later must not resize the bubble under the finger.
-      if (step.chapter === 'viewer') { shown ||= !!find(loaded); const w = !shown; setWaiting((x) => (x === w ? x : w)) }
+      { shown ||= step.chapter !== 'viewer' || !!find(loaded); const w = !shown; setWaiting((x) => (x === w ? x : w)) }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [step])
+  }, [step, i])
 
   useEffect(() => { if (ready) next.current?.focus({ preventScroll: true }) }, [ready, i])
   useEffect(() => {
@@ -132,13 +134,20 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
     return () => window.removeEventListener('keydown', key, true)
   }, [go, i, onExit, trying])
 
+  // A «tight» step on a short phone hides the bottom bar it does not use, so the whole table fits (U9).
+  useEffect(() => {
+    const root = document.documentElement
+    if (step.tight) root.dataset.tutTight = ''
+    return () => { delete root.dataset.tutTight }
+  }, [step])
   const chapter = CHAPTERS.indexOf(step.chapter)
+  const shown = !!pos && pos.step === i && ready
   return (
     <div className="nl-tut" data-tutorial={step.id} data-ready={ready || undefined} data-done={done || undefined} data-moving={moving || undefined}>
       <div className={`nl-tut-block${trying ? ' is-open' : ''}`} aria-hidden="true" />
       <div ref={ring} className={`nl-tut-ring${step.dim === 'soft' ? ' is-dim is-soft' : step.dim ? ' is-dim' : ''}`} aria-hidden="true" />
       <div ref={finger} className="nl-tut-finger" aria-hidden="true"><i /></div>
-      <section ref={bubble} onClickCapture={(e) => { if (performance.now() - movedAt.current < GUARD_MS) { e.preventDefault(); e.stopPropagation() } }} className={`nl-tut-bubble${pos && ready ? ' is-in' : ''}`} role="dialog" aria-modal="true" aria-label={tut('step', l, { i: i + 1, n: TUTORIAL.length })} data-side={pos?.side}
+      <section ref={bubble} onClickCapture={(e) => { if (performance.now() - movedAt.current < GUARD_MS && !next.current?.contains(e.target as Node)) { e.preventDefault(); e.stopPropagation() } }} className={`nl-tut-bubble${shown ? ' is-in' : ''}`} role="dialog" aria-modal="true" aria-label={tut('step', l, { i: i + 1, n: TUTORIAL.length })} data-side={pos?.side}
         style={pos ? { transform: `translate(${Math.round(pos.x)}px, ${Math.round(pos.y)}px)`, ['--tip' as string]: `${Math.round(pos.tip)}px` } : undefined}>
         <div className="nl-tut-chapters">
           {CHAPTERS.map((c, k) => {

@@ -234,9 +234,10 @@ export function App() {
   const setScene = useCallback(async (scene: Scene) => {
     const mine = ++sceneRun.current   // a step left half way must not finish setting its scene over the next one
     // Steps 11–16 share one open viewer: the model, its layers and the structure found stay between them.
+    // Only a scene that was set up to the end counts: a viewer step left while loading must not be «kept» half built.
     const keep = scene === 'viewer' && lastScene.current === 'viewer'
-    lastScene.current = scene
-    if (keep) { showHeldVisor(true); await painted(); return }
+    lastScene.current = null
+    if (keep) { lastScene.current = scene; showHeldVisor(true); await painted(); return }
     const withResult = scene === 'result' || scene === 'viewer'
     setPanel(scene === 'review' ? 'review' : null); setDateSheet(null); setConfirmAsk(null); setAlertMsg(null); setToastMsg(null); setAnswering(null); setProblems([])
     setNature(''); setConfirmDefaults(false); setOpenMore(new Set()); setFocus(null); setScalePick(null)
@@ -256,6 +257,7 @@ export function App() {
     if (mine !== sceneRun.current) return
     if (scene === 'viewer') { showHeldVisor(true); await onScreen('.nl-viewer.is-full') }
     if (scene === 'review') await onScreen('.nl-review-foot')
+    if (mine === sceneRun.current) lastScene.current = scene
   }, [l])
   const endTutorial = useCallback((finished: boolean, byBack = false) => {
     if (!aside.current) return

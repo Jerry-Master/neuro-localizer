@@ -13,6 +13,8 @@
 .nl-tut-bubble { position: absolute; left: 0; top: 0; width: min(300px, calc(100vw - 24px)); padding: 6px 6px 6px 14px; background: var(--nl-surface); color: var(--nl-text); box-shadow: 0 6px 24px rgba(14, 22, 32, .34); pointer-events: auto; opacity: 0; font-family: var(--nl-font-sans); }
 /* It jumps to its place (no slide): a bubble moving under the finger lost taps on «Siguiente». */
 .nl-tut-bubble.is-in { opacity: 1; transition: opacity 160ms linear; }
+/* Hidden, it takes no taps: a tap must never land on a bubble the doctor cannot see, nor on where it was (N1). */
+.nl-tut-bubble:not(.is-in) { pointer-events: none; }
 .nl-tut-bubble::before { content: ""; position: absolute; width: 14px; height: 14px; background: inherit; transform: rotate(45deg); }
 .nl-tut-bubble[data-side="below"]::before { top: -7px; left: calc(var(--tip) - 7px); }
 .nl-tut-bubble[data-side="above"]::before { bottom: -7px; left: calc(var(--tip) - 7px); }
@@ -46,4 +48,9 @@
   .nl-tut-bubble { width: calc(100vw - 24px); }
   .nl-tut-top p { font-size: 1rem; margin-bottom: 2px; }
   .nl-tut-where { margin-top: 4px; }
+}
+
+/* Evolución steps on a short phone: the bottom bar («Fecha», «Localizar») is not used there and would hide the last rows. */
+@media (max-height: 699px) and (max-width: 719px) {
+  :root.nl-tut-on[data-tut-tight] .nl-actionbar { visibility: hidden; }
 }
