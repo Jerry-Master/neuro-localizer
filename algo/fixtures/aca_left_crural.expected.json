@@ -9,7 +9,7 @@
   "status": "localized",
   "headline": {
     "view": "localized",
-    "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna) y giro frontal superior, cara medial"
+    "label": "Lóbulo paracentral izquierdo (pierna)"
   },
   "derived_signs": [
     {
@@ -45,8 +45,9 @@
       "side": "L",
       "structure": {
         "atlas_id": "ctx.l.paracentral",
-        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna) y giro frontal superior, cara medial (área motora suplementaria)",
-        "short_label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna) y giro frontal superior, cara medial"
+        "label": "Lóbulo paracentral izquierdo (pierna)",
+        "short_label": "Lóbulo paracentral izquierdo (pierna)",
+        "region": "Corteza frontal medial izquierda"
       },
       "compatibility": "most",
       "specificity": "specific",
@@ -108,14 +109,16 @@
             "/motor/groups/knee_flexion/R",
             "/motor/groups/ankle_dorsiflexion/R",
             "/motor/groups/ankle_plantarflexion/R"
-          ]
+          ],
+          "role": "lesion"
         },
         {
           "atlas_id": "ctx.l.superiorfrontal",
           "label": "giro frontal superior, cara medial (área motora suplementaria)",
           "findings": [
             "/reflexes/frontal_release/grasp/R"
-          ]
+          ],
+          "role": "candidate"
         },
         {
           "atlas_id": "wm.l.corona_radiata",
@@ -125,6 +128,7 @@
             "/motor/groups/finger_flexion/R",
             "/motor/groups/finger_abduction/R"
           ],
+          "role": "lesion",
           "label": "sustancia blanca subyacente o cápsula interna (fibras de cara y brazo)"
         }
       ],
@@ -384,7 +388,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna) y giro frontal superior, cara medial (área motora suplementaria)"
+        "label": "Lóbulo paracentral izquierdo (pierna)"
       },
       {
         "atlas_id": "ctx.l.superiorfrontal",
@@ -392,7 +396,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna) y giro frontal superior, cara medial (área motora suplementaria)"
+        "label": "Lóbulo paracentral izquierdo (pierna)"
       },
       {
         "atlas_id": "ctx.l.paracentral",
@@ -400,7 +404,7 @@
         "lesion_type": "unspecified",
         "confidence": 0.95,
         "hypothesis": "h1",
-        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna) y giro frontal superior, cara medial (área motora suplementaria)"
+        "label": "Lóbulo paracentral izquierdo (pierna)"
       },
       {
         "atlas_id": "terr.aca.l.main",
@@ -465,7 +469,7 @@
     "confident": {
       "scope": "structure",
       "code": "structure",
-      "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna) y giro frontal superior, cara medial (área motora suplementaria)",
+      "label": "Lóbulo paracentral izquierdo (pierna)",
       "probability": 0.98
     },
     "most_likely": null,
@@ -497,7 +501,7 @@
       {
         "scope": "structure",
         "code": "structure",
-        "label": "Corteza frontal medial izquierda: lóbulo paracentral (pierna) y giro frontal superior, cara medial (área motora suplementaria)",
+        "label": "Lóbulo paracentral izquierdo (pierna)",
         "probability": 0.98
       }
     ]

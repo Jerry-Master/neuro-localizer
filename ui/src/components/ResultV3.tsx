@@ -35,6 +35,7 @@ export function Multifocal({ out, lesions, exam }: { out: any; lesions: any[]; e
           )
         })}
       </ol>
+      <p className="nl-small" data-ladder-note>{ux('ladder.note', l)}</p>
     </section>
   )
 }
