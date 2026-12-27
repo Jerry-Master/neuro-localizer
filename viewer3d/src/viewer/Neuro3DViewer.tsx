@@ -431,7 +431,7 @@ function Rig(props: {
     // aim halfway between the lesion and the hemisphere's centre, with a radius that holds the hemisphere's sphere
     let r = pnsOnly ? Math.max(s.radius * 1.8, isLesion ? 120 : 80) : Math.max(s.radius * 1.25, isLesion ? 30 : 18)
     let t = c   // camera target
-    if (isLesion && ids.every(id => id.startsWith('ctx.'))) {
+    if (isLesion && ids.some(id => id.startsWith('ctx.')) && ids.every(id => id.startsWith('ctx.') || id.startsWith('wm.'))) {   // cortex, with or without its white matter (Wernicke)
       const side = s.center.x < 0 ? 'l' : 'r', hb = new THREE.Box3()
       for (const m of meshes) if (m.layer === 'cortex' && m.hemi === side) { m.mesh.updateWorldMatrix(true, false); if (!m.mesh.geometry.boundingBox) m.mesh.geometry.computeBoundingBox(); hb.union(m.mesh.geometry.boundingBox!.clone().applyMatrix4(m.mesh.matrixWorld)) }
       if (!hb.isEmpty()) {
