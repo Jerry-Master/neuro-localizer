@@ -69,7 +69,8 @@
       "structure": {
         "atlas_id": "ctx.l.hemisphere",
         "label": "Corteza perisilviana frontotemporal izquierda: giro frontal inferior (porciones opercular y triangular, área de Broca), giro precentral (cara, mano y brazo) y giro temporal superior posterior (área de Wernicke)",
-        "short_label": "Corteza perisilviana frontotemporal izquierda: giro frontal inferior, giro precentral y giro temporal superior posterior"
+        "short_label": "Corteza perisilviana frontotemporal izquierda: giro frontal inferior, giro precentral y giro temporal superior posterior",
+        "region": "Corteza frontal perisilviana izquierda"
       },
       "compatibility": "most",
       "specificity": "specific",

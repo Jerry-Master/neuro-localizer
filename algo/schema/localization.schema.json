@@ -1072,6 +1072,10 @@
         "short_label": {
           "type": "string",
           "description": "0.4.1 short label for titles (structure only): label up to the first «;», without long parenthetical asides, capitalized."
+        },
+        "region": {
+          "type": "string",
+          "description": "0.27.0: the rule's own region of a structure named by its gyri, for ties and short titles."
         }
       }
     },

@@ -46,7 +46,8 @@
       "structure": {
         "atlas_id": "ctx.l.lobe_frontal",
         "label": "Giro frontal inferior izquierdo (porciones opercular y triangular, área de Broca)",
-        "short_label": "Giro frontal inferior izquierdo"
+        "short_label": "Giro frontal inferior izquierdo",
+        "region": "Corteza perisilviana izquierda"
       },
       "compatibility": "most",
       "specificity": "specific",

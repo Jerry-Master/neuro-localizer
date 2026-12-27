@@ -68,7 +68,8 @@
       "structure": {
         "atlas_id": "ctx.r.lobe_parietal",
         "label": "Corteza frontoparietal derecha: giro precentral (cara, mano y brazo) y lobulillo parietal inferior",
-        "short_label": "Corteza frontoparietal derecha: giro precentral y lobulillo parietal inferior"
+        "short_label": "Corteza frontoparietal derecha: giro precentral y lobulillo parietal inferior",
+        "region": "Corteza frontoparietal derecha"
       },
       "compatibility": "most",
       "specificity": "specific",

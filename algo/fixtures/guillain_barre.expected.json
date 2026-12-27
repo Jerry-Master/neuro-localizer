@@ -208,7 +208,8 @@
       "structure": {
         "atlas_id": "ctx.r.paracentral",
         "label": "Lóbulo paracentral derecho (pierna)",
-        "short_label": "Lóbulo paracentral derecho (pierna)"
+        "short_label": "Lóbulo paracentral derecho (pierna)",
+        "region": "Corteza frontal medial derecha"
       },
       "compatibility": "less",
       "specificity": "specific",

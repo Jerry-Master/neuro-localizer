@@ -515,7 +515,7 @@ export const localize = (examIn: any, options: Options = {}): any => {
     return {
       id, rank: i + 1, level: h.tpl.level, ...(h.tpl.sublevel ? { sublevel: h.tpl.sublevel } : {}),
       ...(h.span ? { span: { from: segToken(h.span.from), to: segToken(h.span.to) } } : {}),
-      side: h.lesion, structure: { ...(h.tpl.structure.atlas_id ? { atlas_id: A(h.tpl.structure.atlas_id) } : {}), label: structureLabel, short_label: shortLabel(structureLabel) },
+      side: h.lesion, structure: { ...(h.tpl.structure.atlas_id ? { atlas_id: A(h.tpl.structure.atlas_id) } : {}), label: structureLabel, short_label: shortLabel(structureLabel), ...(regionOf.has(i) ? { region: regionOf.get(i) } : {}) },
       compatibility: bucket(kept[i], i), specificity: coarse ? "coarse" : "specific",
       syndrome: h.tpl.syndrome ? { code: h.tpl.syndrome.code, label: h.tpl.syndrome[locale] } : null,
       vascular_territory: h.tpl.territory ? { atlas_id: A(h.tpl.territory.atlas_id), label: L(h.tpl.territory[locale]) } : null,
