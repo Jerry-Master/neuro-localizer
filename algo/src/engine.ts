@@ -329,7 +329,10 @@ export const localize = (examIn: any, options: Options = {}): any => {
           const noM1 = !g.faceArm && !(tpl.gyri.medial ?? false), m1 = (id: string) => /^ctx\.[lr]\.precentral/.test(id);
           // I-65-R3-01: an aphasia that spares Broca and Wernicke draws them as possible, never as the lesion.
           const lang = (id: string) => /grp_broca|grp_wernicke|parsopercularis|parstriangularis|superiortemporal|bankssts|insula/.test(id);
-          const own = tpl.highlight.map((h) => ((sup.has(at(h.atlas_id)) || (noM1 && m1(at(h.atlas_id))) || (g.sparing && lang(at(h.atlas_id)))) && h.role === "lesion" ? { ...h, role: "candidate" as const } : h));
+          // M-65-R4-01: the frontal eye field and the middle frontal gyrus are supporting zones: with only supporting signs they are
+          // possible, never the only lesion under a name that points elsewhere (gaze deviation with a transcortical sensory aphasia).
+          const support = (id: string) => /\.(grp_fef|caudalmiddlefrontal|rostralmiddlefrontal)$/.test(id);
+          const own = tpl.highlight.map((h) => ((sup.has(at(h.atlas_id)) || support(at(h.atlas_id)) || (noM1 && m1(at(h.atlas_id))) || (g.sparing && lang(at(h.atlas_id)))) && h.role === "lesion" ? { ...h, role: "candidate" as const } : h));
           if (g.sparing && !(tpl.gyri.medial ?? false)) tpl = { ...tpl, structure: { ...tpl.structure, ...(parts.some((p) => p.atlas_id.startsWith("wm.")) ? { es: `${g.sparing.es}, o sustancia blanca subyacente`, en: `${g.sparing.en}, or underlying white matter` } : { es: g.sparing.es, en: g.sparing.en }) } };
           const extra = g.atlas.filter((a) => !tpl.highlight.some((h) => at(h.atlas_id) === a.atlas_id));
           const wm = parts.filter((p) => p.atlas_id.startsWith("wm.") && !tpl.highlight.some((h) => at(h.atlas_id) === p.atlas_id)).map((p) => ({ atlas_id: p.atlas_id, role: "candidate" as const }));

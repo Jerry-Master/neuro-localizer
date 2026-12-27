@@ -305,7 +305,8 @@ export const LOCALIZE: LocRule[] = [
       gyri: undefined, never: ["/cranial_nerves/II/**"],
       structure: { atlas_id: "ctx.{s}.lobe_frontal", es: "Corteza frontal {s_f}: por delante o por encima del área de Broca, o área motora suplementaria", en: "{s} frontal cortex: in front of or above Broca's area, or supplementary motor area" },
       territory: vt("terr.aca.{s}.territory", "ACA {s_f} o zona frontera ACA–ACM", "{s} ACA or ACA–MCA border zone"),
-      highlight: [{ atlas_id: "ctx.{s}.caudalmiddlefrontal", role: "lesion" }, { atlas_id: "ctx.{s}.rostralmiddlefrontal", role: "lesion" }, { atlas_id: "ctx.{s}.superiorfrontal", role: "candidate" }, { atlas_id: "terr.aca.{s}.territory", role: "territory" }] } }] },
+      // M-65-R4-01: «in front of or above Broca, or the supplementary motor area» names no single gyrus: every zone is possible.
+      highlight: [{ atlas_id: "ctx.{s}.caudalmiddlefrontal", role: "candidate" }, { atlas_id: "ctx.{s}.rostralmiddlefrontal", role: "candidate" }, { atlas_id: "ctx.{s}.superiorfrontal", role: "candidate" }, { atlas_id: "terr.aca.{s}.territory", role: "territory" }] } }] },
 
   { id: "LOC-BS-031", stage: "localize", forEach: "side", validation: "corrected_pending_recheck", review: `${MB} LOC-BS-031`,
     // 0.9.0 (NeuroQA Wallenberg): (a) the body pain/temperature PATTERN (the form shortcut sends it without face or level) counts as the
