@@ -26,9 +26,13 @@ export function EvolutionView({ series, rows, scale, picked, onScale, desktop, o
   const { l } = useT()
   const i = activeIndex(series), act = series.exams[i], prev = series.exams[i - 1]
   const [onlyPref, setPref] = useState(savedOnly)
-  const setOnly = (v: boolean) => { setPref(v); try { localStorage.setItem(MODE, v ? 'only' : 'all') } catch { /* private mode */ } }
+  const setOnly = (v: boolean) => { setPref(v); setTourAll(false); try { localStorage.setItem(MODE, v ? 'only' : 'all') } catch { /* private mode */ } }
   const [why, setWhy] = useState<string | null>(null)
-  const only = onlyPref && !!prev
+  // The tutorial shows «Todo» (a new date copies the last one, so «Solo cambios» would start empty) without saving it;
+  // read on every render, so leaving the tutorial brings back the doctor's choice.
+  const touring = document.documentElement.classList.contains('nl-tut-on')
+  const [tourAll, setTourAll] = useState(true)   // until the doctor picks a view during the tutorial
+  const only = !(touring && tourAll) && onlyPref && !!prev
   const n = series.exams.length
   // Columns: the active date and the ones before it; on wide screens also later ones while they fit.
   const cols = useMemo(() => {
