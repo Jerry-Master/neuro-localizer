@@ -10,6 +10,8 @@ Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d
 - [ ] UI-B-17 · Textos — «del octubre 2026» → «de octubre», «1 campos no se reconocen», botón «Editar la exploración» cuando se vuelve a Evolución, y `isDenial` solo en español (`ui/src/i18n/ux.ts:26`, `ui/src/App.tsx:198`, `ui/src/parse/ask-where.ts:14`) (revisión de #34–#40, ronda 2).
 - [ ] UI-B-19 · Leyenda de Evolución en modo oscuro — «Negro: esperable» describe un cuadrado que en oscuro es blanco (`ui/src/i18n/evo.ts`, `lg.expected`).
 - [ ] UI-B-18 · Detalles visuales — a 360 px cinco títulos de apartado sobresalen 1–6 px de su baldosa (`cota.css`); en escritorio alguna baldosa dice «Resto normal» sin «Sin confirmar» (`SectionGrid.tsx:42`); el chip de patrón sensitivo no marca que su panel está abierto (revisión de #34–#40, ronda 2).
+- [ ] UI-B-20 · Matriz: un hallazgo sale a favor y en contra — con «Mirada desviada a la izquierda», la fila de la mirada da ✓ a la subcortical y la fila «signos corticales (desviación de la mirada…)» le da ✗. Es el caso de práctica del tutorial (`Matrix` en `ui/src/components/ResultCota.tsx`).
+- [ ] UI-B-21 · Dictado en inglés: «Broca aphasia» deja «aphasia» como pregunta pendiente aunque ya ha entendido el tipo (`ui/src/parse/parser.ts`).
 
 ## Feature
 - [ ] UI-F-24 · Fuerza y reflejos por formulario, demasiado largos en móvil — la sección de fuerza mide 2500 px y cada músculo muestra un solo lado: marcar 3/5 en tibial anterior izquierdo cuesta 5 toques (con el buscador, 4 para todo el pie). Probar una rejilla D / I por músculo. Visto en UI-F-10.

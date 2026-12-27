@@ -1,5 +1,5 @@
 import { BookOpen, ChartNoAxesGantt, ChevronLeft, Ellipsis, ListChecks, Mic, Plus, TriangleAlert } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { FIELDS, lookupLeaf, SECTIONS } from './catalog/catalog'
 import type { Locale } from './catalog/types'
 import { Ctx, type AppCtx, type FocusRequest, type FocusSide } from './app/ctx'
@@ -37,6 +37,16 @@ import { MiniMap, SectionGrid, SectionSteps } from './components/SectionGrid'
 import { Sheet } from './components/Sheet'
 import { ConfirmDialog } from './components/ConfirmDialog'
 import { ViewerPanel } from './components/Viewer'
+import { TutorialButton } from './components/TutorialButton'
+import { tut } from './i18n/tutorial'
+import { closeVisor, openVisor } from './router/hash'
+import { readMemory, writeMemory, type TutorialMemory } from './tutorial/memory'
+import { practiceSeries, scriptedStt, type Scene } from './tutorial/practice'
+
+const Tutorial = lazy(() => import('./tutorial/Tutorial'))
+/** Next paint (or a short timer when the tab is hidden and nothing is painted). */
+const painted = () => new Promise<void>((ok) => { requestAnimationFrame(() => ok()); window.setTimeout(ok, 120) })
+const onScreen = async (sel: string, ms = 5000) => { const t0 = Date.now(); while (!document.querySelector(sel) && Date.now() - t0 < ms) await painted() }
 
 type Panel = null | 'voice' | 'review' | 'final' | 'examples' | 'syndrome' | 'builder'
 const useDesktop = () => {
@@ -189,6 +199,58 @@ export function App() {
     if (started) setConfirmAsk({ kind: 'file', opened: o }); else openFile(o)
   }
   const askExample = (id: string) => { if (started) setConfirmAsk({ kind: 'example', id }); else void openExample(id) }
+  // ---- Guided tutorial: it plays on this same app with a practice case. What the doctor had is put aside and comes back on exit.
+  const [memory, setMemory] = useState<TutorialMemory>(readMemory)
+  const remember = useCallback((m: TutorialMemory) => { setMemory(m); writeMemory(m) }, [])
+  const [touring, setTouring] = useState(false)
+  const [tutNote, setTutNote] = useState<'dismissed' | 'done' | null>(null)
+  const [sceneNo, setSceneNo] = useState(0)   // new key for the result card: every step finds its folds closed
+  const aside = useRef<(() => void) | null>(null)
+  const practiceResult = useRef<{ exam: any; out: any } | null>(null)
+  useEffect(() => { if (!tutNote) return; const id = window.setTimeout(() => setTutNote(null), 7000); return () => window.clearTimeout(id) }, [tutNote])
+  const startTutorial = () => {
+    const y = window.scrollY
+    aside.current = () => {
+      dispatch({ type: 'openFile', series }); setEvoView(evoView); setOpen(open); setOpenMore(openMore); setResult(result); setSentExam(sentExam); setNature(nature)
+      setConfirmDefaults(confirmDefaults); setMobileResult(mobileResult); setResView(resView); setScalePick(scalePick)
+      requestAnimationFrame(() => window.scrollTo(0, y))
+    }
+    document.documentElement.classList.add('nl-tut-on')
+    setMenu(false); setTutNote(null); setTouring(true)
+  }
+  const sceneRun = useRef(0)
+  const setScene = useCallback(async (scene: Scene) => {
+    const mine = ++sceneRun.current   // a step left half way must not finish setting its scene over the next one
+    const withResult = scene === 'result' || scene === 'viewer'
+    setPanel(scene === 'review' ? 'review' : null); setDateSheet(null); setConfirmAsk(null); setAlertMsg(null); setToastMsg(null); setAnswering(null); setProblems([])
+    setNature(''); setConfirmDefaults(false); setOpenMore(new Set()); setFocus(null); setScalePick(null)
+    dispatch({ type: 'openFile', series: practiceSeries(scene, l) })
+    setOpen(scene === 'motor' || scene === 'scale' ? 'motor' : scene === 'cognition' ? 'cognition' : '')
+    setEvoView(scene === 'course' || scene === 'changes')
+    if (scene !== 'viewer') closeVisor()
+    if (withResult) {
+      if (!practiceResult.current) { const exam = serialize(activeExam(practiceSeries('ready', l)).state, { locale: l, allowOpen: true }); practiceResult.current = { exam, out: await runEngine(exam) } }
+      if (mine !== sceneRun.current) return
+      const { exam, out } = practiceResult.current
+      setSentExam(exam); setResult({ ...out }); setMobileResult(true); setResView(true); setSceneNo((n) => n + 1)
+    } else { setMobileResult(false); setResView(false); setResult(null) }
+    window.scrollTo(0, 0)
+    await painted(); await painted()
+    if (withResult) await onScreen('.nl-result')
+    if (mine !== sceneRun.current) return
+    if (scene === 'viewer') { openVisor(); await onScreen('.nl-viewer.is-full') }
+    if (scene === 'review') await onScreen('.nl-review-foot')
+  }, [l])
+  const endTutorial = useCallback((finished: boolean) => {
+    sceneRun.current += 1
+    closeVisor(); setPanel(null); setDateSheet(null); setConfirmAsk(null)
+    aside.current?.(); aside.current = null
+    document.documentElement.classList.remove('nl-tut-on')
+    setTouring(false)
+    if (finished) { remember({ hidden: true, step: 0 }); setTutNote('done') }
+  }, [remember])
+  const onTutorialStep = useCallback((step: number) => setMemory((m) => { const n = { ...m, step }; writeMemory(n); return n }), [])
+
   const showEvo = () => { setMobileResult(false); setResView(false); setEvoView(true); window.scrollTo(0, 0) }
 
   const header = (
@@ -198,15 +260,19 @@ export function App() {
         : inEvo ? <button type="button" className="nl-btn nl-btn-tertiary" data-evo="to-form" onClick={() => { setEvoView(false); window.scrollTo(0, 0) }}><ChevronLeft size={20} aria-hidden="true" />{t('common.action.edit')}</button>
         : <div className="nl-brand"><Logo /><span className="nl-brand-sub">{t('app.subtitle')}</span></div>}
       <div className="nl-header-actions">
+        {!memory.hidden && !touring && !inEvo && !(desktop ? resView : mobileResult) && (
+          <TutorialButton l={l} resume={memory.step > 0} onOpen={startTutorial} onHide={() => { remember({ ...memory, hidden: true }); setTutNote('dismissed') }} />
+        )}
         {desktop && !inEvo && <>
           <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('examples')}><BookOpen size={18} aria-hidden="true" />{ux('examples.button', l)}</button>
           <button type="button" className="nl-btn nl-btn-secondary" data-evo="open" onClick={showEvo}><ChartNoAxesGantt size={18} aria-hidden="true" />{evo('open', l)}</button>
-          <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('voice')}><Mic size={18} aria-hidden="true" />{t('input.voice')}</button>
+          <button type="button" className="nl-btn nl-btn-secondary" data-tut="voice" onClick={() => setPanel('voice')}><Mic size={18} aria-hidden="true" />{t('input.voice')}</button>
         </>}
         <span className="nl-menu">
           <button type="button" className="nl-icon-btn" aria-label={t('app.menu')} aria-expanded={menu} onClick={() => setMenu((m) => !m)}><Ellipsis size={22} /></button>
           {menu && (
             <span className="nl-menu-pop nl-menu-right" role="menu">
+              <button type="button" role="menuitem" data-tut="menu" onClick={startTutorial}>{tut('open', l)}</button>
               <button type="button" role="menuitem" onClick={() => { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('nl-theme', r.dataset.theme) } catch { /* ignore */ } setMenu(false) }}>{l === 'es' ? 'Tema claro / oscuro' : 'Light / dark theme'}</button>
               <a role="menuitem" className="nl-menu-link" href="./revision.html">{ux('review.link', l)}</a>
               <button type="button" role="menuitem" data-file="save" onClick={() => { setMenu(false); saveFile() }}>{ux('file.save', l)}</button>
@@ -221,7 +287,7 @@ export function App() {
 
   const inputBar = (
     <div className="nl-inputs" role="group" aria-label={t('input.title')}>
-      <button type="button" className="nl-input-btn" onClick={() => setPanel('voice')}><Mic size={22} aria-hidden="true" />{t('input.voice')}</button>
+      <button type="button" className="nl-input-btn" data-tut="voice" onClick={() => setPanel('voice')}><Mic size={22} aria-hidden="true" />{t('input.voice')}</button>
       <button type="button" className="nl-input-btn" onClick={() => setPanel('examples')}><BookOpen size={22} aria-hidden="true" />{ux('examples.button', l)}</button>
       <button type="button" className="nl-input-btn" data-evo="open" onClick={showEvo}><ChartNoAxesGantt size={22} aria-hidden="true" />{evo('open', l)}</button>
     </div>
@@ -277,7 +343,7 @@ export function App() {
     </div>
   )
 
-  const resultBlock = result ? <ResultCard out={result} nature={nature} setNature={setNature} exam={sentExam} onExamine={(id, ptr, side) => {
+  const resultBlock = result ? <ResultCard key={sceneNo} out={result} nature={nature} setNature={setNature} exam={sentExam} onExamine={(id, ptr, side) => {
     // Open that section in the form (mobile: back from the result screen), at the field when there is one, on its side (UI-B-03).
     const ref = ptr ? FIELDS.find((r) => r.field.ptr === ptr) : undefined
     goTo(id, ptr, ref?.group.id, !!ref?.group.more || !!ref?.field.more, side, 'start')
@@ -378,7 +444,7 @@ export function App() {
         {reviewSheet && (!desktop || inEvo) && reviewSheet}
         {panel === 'voice' && (
           <Sheet title={t('voice.title')} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
-            <VoiceCapture initialText={params.get('review') ?? ''} dated={inEvo ? { series, dispatch } : undefined} onDone={() => setPanel('review')} />
+            <VoiceCapture stt={touring ? scriptedStt : undefined} initialText={params.get('review') ?? ''} dated={inEvo ? { series, dispatch } : undefined} onDone={() => setPanel('review')} />
           </Sheet>
         )}
         {panel === 'examples' && (
@@ -445,6 +511,9 @@ export function App() {
           onAdd={(m) => { dispatch({ type: 'addDate', at: m }); setDateSheet(null) }} onMove={(id, m) => { dispatch({ type: 'moveDate', id, at: m }); setDateSheet(null) }}
           onOnset={(onset) => { dispatch({ type: 'setOnset', onset }); setDateSheet(null) }} onRemove={(id) => { setDateSheet(null); setConfirmAsk({ kind: 'date', id }) }} />}
         <input ref={fileRef} type="file" accept=".json,application/json" hidden data-file="input" onChange={(e) => void pickFile(e.target.files?.[0])} />
+        {touring && <Suspense fallback={null}><Tutorial l={l} start={memory.step} onStep={onTutorialStep} setScene={setScene} onExit={endTutorial} /></Suspense>}
+        {tutNote && !touring && <div className="nl-toast nl-toast-stay" role="status" data-tut="note"><span>{tut(tutNote, l)}</span>
+          {tutNote === 'dismissed' && <button type="button" onClick={() => { remember({ ...memory, hidden: false }); setTutNote(null) }}>{tut('undo', l)}</button>}</div>}
         {alertMsg && <div className="nl-toast nl-toast-stay" role="alert"><span>{alertMsg}</span><button type="button" onClick={() => setAlertMsg(null)}>{t('common.action.close')}</button></div>}
         {toastMsg && !alertMsg && <div className="nl-toast" role="status">{toastMsg}</div>}
       </div>

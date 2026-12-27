@@ -1,0 +1,86 @@
+import type { Page } from '@playwright/test'
+import { expect, horizontalOverflow, isDesktopLayout, markElbowFlexion, openApp, progress, sectionToggle, shot, smallTapTargets, test } from './fixtures'
+
+// Guided tutorial: the invitation in the header, the demos on the real app and the doctor's examination untouched.
+const invite = (page: Page) => page.locator('[data-tut="invite"]')
+const tour = (page: Page) => page.locator('[data-tutorial]')
+const next = (page: Page) => page.locator('.nl-tut-next')
+const at = async (page: Page, id: string) => expect(page.locator(`[data-tutorial="${id}"][data-ready]`)).toBeVisible({ timeout: 30_000 })
+const STEPS = ['sections', 'mark', 'scales', 'short', 'dictate', 'confirm', 'localize', 'result', 'matrix', 'graph', 'rotate', 'layers', 'explode', 'find', 'pathway', 'isolate', 'date', 'changes']
+const startAt = (page: Page, id: string) => page.addInitScript((step) => localStorage.setItem('nl-tutorial', JSON.stringify({ hidden: false, step })), STEPS.indexOf(id))
+
+test('tutorial: un toque lo quita, se puede deshacer y queda en el menú', async ({ page }) => {
+  await openApp(page)
+  await expect(invite(page)).toBeVisible()
+  expect((await horizontalOverflow(page)).over).toBe(false)
+  expect(await smallTapTargets(page, '.nl-header')).toEqual([])
+  await shot(page, 'tut-01-boton')
+  await page.getByRole('button', { name: 'No mostrar el tutorial' }).tap()
+  await expect(invite(page)).toHaveCount(0)
+  await page.getByRole('button', { name: 'Deshacer' }).tap()
+  await expect(invite(page)).toBeVisible()
+  await page.getByRole('button', { name: 'No mostrar el tutorial' }).tap()
+  await page.reload({ waitUntil: 'networkidle' })
+  await expect(page.locator('[data-section-tile]').first()).toBeVisible()
+  await expect(invite(page)).toHaveCount(0)
+  await page.getByRole('button', { name: 'Más opciones' }).tap()
+  await page.locator('[data-tut="menu"]').tap()
+  await at(page, 'sections')
+})
+
+test('tutorial: empieza en el primer paso y el dedo marca el signo', async ({ page }) => {
+  await openApp(page)
+  await page.getByRole('button', { name: 'Tutorial', exact: true }).tap()
+  await at(page, 'sections')
+  await expect(sectionToggle(page, 'motor')).toHaveAttribute('aria-expanded', 'true', { timeout: 15_000 })   // opened by the demo
+  await next(page).tap(); await at(page, 'mark')
+  const row = page.locator('[data-ptr="/motor/groups/elbow_flexion/{S}"]')
+  await expect(row.locator('.nl-side').first().locator('.nl-seg-btn.is-on')).toHaveText('2', { timeout: 15_000 })
+  await expect(page.locator('.nl-tut-bubble.is-in')).toBeVisible()
+  expect(await smallTapTargets(page, '.nl-tut-bar')).toEqual([])
+  await shot(page, 'tut-02-marcar')
+})
+
+test('tutorial: el deslizador separa las estructuras', async ({ page }) => {
+  await startAt(page, 'explode')
+  await openApp(page)
+  await page.getByRole('button', { name: 'Seguir', exact: true }).tap()
+  await at(page, 'explode')
+  const slider = page.locator('.nl-vpanel input[aria-valuetext]')
+  await expect.poll(async () => Number(await slider.inputValue().catch(() => '0')), { timeout: 60_000 }).toBeGreaterThan(0.3)
+  await page.keyboard.press('Escape')
+  await expect(tour(page)).toHaveCount(0)
+  await expect(page.locator('.nl-viewer.is-full')).toHaveCount(0)
+  await expect(page.locator('[data-section-tile]').first()).toBeVisible()
+})
+
+test('tutorial: todos los pasos, y al salir la exploración sigue como estaba', async ({ page }) => {
+  test.setTimeout(240_000)
+  await page.emulateMedia({ reducedMotion: 'reduce' })   // same steps without waits: straight to their end state
+  await openApp(page)
+  await markElbowFlexion(page, 4)
+    await page.getByRole('button', { name: 'Tutorial', exact: true }).tap()
+  for (const id of STEPS) {
+    await at(page, id)
+    await expect(page.locator('.nl-tut-bubble.is-in')).toBeInViewport({ ratio: 0.99 })
+    await next(page).tap()
+  }
+  await expect(tour(page)).toHaveCount(0)
+  await expect(page.locator('[data-tut="note"]')).toHaveText('Tu exploración sigue como la dejaste')
+  await expect(sectionToggle(page, 'motor')).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator('[data-ptr="/motor/groups/elbow_flexion/{S}"] .nl-side').first().locator('.nl-seg-btn.is-on')).toHaveText('4')
+  await expect(progress(page).first()).toContainText('1 hallazgo alterado')
+  await expect(invite(page)).toHaveCount(0)
+  expect(await isDesktopLayout(page) || (await page.evaluate(() => location.hash)) === '').toBe(true)
+})
+
+test('tutorial: el capítulo se elige en el propio globo', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openApp(page)
+  await page.getByRole('button', { name: 'Tutorial', exact: true }).tap()
+  await at(page, 'sections')
+  await page.locator('.nl-tut-chapters').getByRole('button', { name: 'Evolución' }).tap()
+  await at(page, 'date')
+  await page.getByRole('button', { name: 'Salir del tutorial' }).tap()
+  await expect(page.getByRole('button', { name: 'Seguir', exact: true })).toBeVisible()
+})
