@@ -8,7 +8,7 @@ The machine-readable files are the source of truth. This doc covers conventions,
 | Exam input schema (JSON Schema 2020-12, Ajv `strict:true`) | `algo/schema/exam.schema.json` |
 | Localization output schema (embeds the Neuro3D highlight payload) | `algo/schema/localization.schema.json` |
 | 10 worked cases (input + golden output) | `algo/fixtures/<case>.input.json`, `<case>.expected.json` |
-| Rules (declarative data + validation status) | `algo/src/rules.ts`, `rules-pns.ts`, `discriminators.ts`; table **`algo/RULES.md`** (generated) |
+| Rules (declarative data + validation status) | `algo/src/rules.ts`, `rules-pns.ts`, `discriminators.ts`; table **`algo/RULES.md`** (generated with `cd algo && npm run docs`, not in git) |
 | Myotome/reflex tables (MedBot P1) | `algo/src/data/muscles.ts`, `algo/src/data/roots.ts` |
 | Engine + run commands | `algo/README.md` |
 | Atlas IDs | `docs/atlas-registry-draft.json` + `viewer3d/public/registry.json` (Neuro3D; pinned, §5) |

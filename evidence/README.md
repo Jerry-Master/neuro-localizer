@@ -2,7 +2,7 @@
 
 Cada regla del motor (`evidence/rules/<ID>.json`), cada caso dorado (`evidence/cases/<id>.json`) y cada entrada del léxico
 (`evidence/lexicon/<término>.json`) cita sus fuentes. Los signos que cambian con el tiempo (`algo/src/temporal.ts`, `algo/src/series.ts`) van en `evidence/temporal/<CÓDIGO>.json`. Índice navegable: [`docs/evidence/index.md`](../docs/evidence/index.md)
-(se genera con `node algo/scripts/evidence-index.ts`; no editar a mano).
+(no está en git: se genera con `cd algo && npm run docs` y CI lo adjunta como artefacto `generated-docs`).
 
 ## Formato (validado por `evidence/schema.json`)
 ```json

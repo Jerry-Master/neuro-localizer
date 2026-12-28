@@ -106,7 +106,7 @@ Orden: por comienzo del intervalo y, si coincide, la menos precisa primero (`202
 **Evidencia**
 - (15) La comprobación es por página y por términos; de casi todos los artículos se ha leído solo el resumen. Falta el visto bueno de un neurólogo (ALG-C-07).
 - (16) StatPearls tiene licencia no comercial: se cita, no se copia. Los casos propios que reproducían los de un libro se rehicieron o se borraron.
-- (17) La historia de git, pública, aún contiene citas literales, esos casos y la carpeta `chats/`. Borrarla reescribe la historia y no se ha hecho: decidir antes de comercializar, con consejo legal.
+- (17) La historia de git, pública, aún contiene citas literales, esos casos y la carpeta `chats/` (fuera del árbol desde 2026-12-28; copia local de José fuera del repo). Borrarla de la historia la reescribe y no se ha hecho: decidir antes de comercializar, con consejo legal.
 
 ## D-0.20.0 — Ruleset 0.20.0: segunda fuente para las reglas flojas (2026-12-24, ⚑ pendiente de Jose y de validación clínica)
 - (1) La memoria visual pasa a los dos lóbulos temporales mediales: Blumenfeld 3e (p. 913) dice que el lado derecho no está demostrado; Brazis lo sigue atribuyendo al derecho. Se elige no afirmar un lado.

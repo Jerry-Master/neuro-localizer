@@ -1,7 +1,7 @@
 # @neuroloc/engine — deterministic lesion localization (Phase 1)
 
 A pure TypeScript library with no UI dependencies and no Node imports in `src/` (except `src/cli.ts`). It runs in the browser.
-Input: `schema/exam.schema.json`. Output: `schema/localization.schema.json` (0.2.1). Rule table: `RULES.md` (generated). Contract: `../docs/01-data-contract.md`.
+Input: `schema/exam.schema.json`. Output: `schema/localization.schema.json` (0.2.1). Rule table: `RULES.md` (generated with `npm run docs`, not in git). Contract: `../docs/01-data-contract.md`.
 
 ```bash
 npm install                 # typescript, ajv, @types/node (dev only)
@@ -11,7 +11,7 @@ npm run build               # dist/ (ES modules + .d.ts) for the UI bundle
 npm run localize -- fixtures/left_mca.input.json            # CLI; registry defaults to ../docs/atlas-registry-draft.json
 npm run regen-expected      # regenerate fixtures/*.expected.json (review the diff clinically first!)
 node test/margins.ts        # top1/top2 weight table for every golden
-node test/gen-rules-md.ts   # regenerate RULES.md
+npm run docs                # RULES.md, REVIEW-FOR-AI.md, ../docs/evidence/index.md (git-ignored; CI artifact "generated-docs")
 ```
 
 ```ts

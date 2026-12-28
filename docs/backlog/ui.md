@@ -18,6 +18,9 @@ Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d
 - [ ] UI-F-24 · Fuerza y reflejos por formulario, demasiado largos en móvil — la sección de fuerza mide 2500 px y cada músculo muestra un solo lado: marcar 3/5 en tibial anterior izquierdo cuesta 5 toques (con el buscador, 4 para todo el pie). Probar una rejilla D / I por músculo. Visto en UI-F-10.
 
 ## Refactor
+- [ ] UI-R-05 · Partir `ui/src/parse/parser.ts` (78 KB) y `ui/src/catalog/catalog.ts` (84 KB) por sección clínica, sin cambiar el orden de las reglas del parser (plan de agilidad, PR 6).
+- [ ] UI-R-06 · Adelgazar `ui/src/App.tsx` (26 `useState`, 51 hooks): hooks propios en `ui/src/app/` (avisos, localizar, pantallas, hojas de preajuste, altura de la barra) y `ActionBar`/menús como componentes; objetivo < 250 líneas (plan de agilidad, PR 7).
+- [ ] UI-R-07 · `npm run test:changed` (`vitest related`) y `npm run e2e:changed` (`--only-changed`, un dispositivo) para probar en local solo lo tocado (plan de agilidad, PR 3, junto con ALG-R-06).
 - [ ] UI-R-03 · Limpieza — código sin uso (`terr`/`sug`/`ScaleTag` en `Result.tsx`, `EVENT` en `when.ts:20`, `openMore` en `MiniMap`, regla anulada en `viewer.css:55`), `<p class="nl-result-loc">` vacío y `.nl-let` sin `aria-hidden` (`ResultCota.tsx`), `.rv-blockh` enfocable en escritorio (`ReviewApp.tsx`) (revisión de #34–#40, ronda 2).
 - [ ] UI-R-04 · Cobertura e2e — el primer dibujado a pantalla completa tiene un margen de 30 s que podría tapar una regresión: medir y fijar un presupuesto (`ui/e2e/fullscreen.spec.ts:7`); Rinne/Weber hasta localizar; `smallTapTargets` en dictado de Evolución, menú de archivo y `[data-where]`; `notes.spec.ts` sin «Maniobras, dolor y autonómico». Un fallo único sin explicar en `review-proposal.spec.ts:4` (Pixel 7, 15 s al tocar «Dictar») (revisión de #34–#40, ronda 2).
 
