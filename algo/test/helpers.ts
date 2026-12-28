@@ -15,17 +15,27 @@ export const validateExam = ajv.compile(load("schema/exam.schema.json"));
 export const validateOut = ajv.compile(load("schema/localization.schema.json"));
 export const errs = (v: any) => JSON.stringify(v.errors?.slice(0, 5), null, 1);
 
-/** Versions are masked for golden comparison: registry_version belongs to Neuro3D; engine/ruleset versions live only in
- *  engine.ts constants (docs/versioning.md), so a bump never touches fixtures. Goldens pin behavior, not version strings. */
-/** Goldens store version placeholders, so regenerating never rewrites files just because a version moved (docs/versioning.md). */
-export const pinVersions = (o: any) => ({ ...o, ...(o.engine ? { engine: { version: "<engine>", ruleset_version: "<ruleset>" } } : {}) });
-export const mask = (o: any) => {
-  const c = structuredClone(o);
-  c.registry_version = "<registry>";
-  if (c.engine) c.engine = { version: "<engine>", ruleset_version: "<ruleset>" };
-  c.highlight.registry_version = "<registry>";
-  return c;
-};
+// ---- goldens (fixtures/golden.json): the clinical summary of each golden case, one line per case, instead of the whole engine
+// output. A golden fails when the answer a doctor would read changes (status, headline, top-3 hypotheses with side, level,
+// structure and confidence to 0.05, the confident rung, warnings, the course of a series), not when a sentence is reworded.
+// Regenerate: npm run regen-expected (review the diff clinically before committing).
+const r05 = (x: number) => Math.round(x * 20) / 20;
+export const clinical = (o: any) => ({
+  status: o.status,
+  headline: o.headline ? `${o.headline.view}: ${o.headline.label ?? "—"}` : null,
+  confident: o.summary?.confident?.code ?? null,
+  top: (o.hypotheses ?? []).slice(0, 3).map((h: any) => `${h.rule_ids.filter((id: string) => !id.startsWith("RNK-")).join("+")} ${h.side} ${h.level} ${h.structure?.atlas_id ?? "—"} ${r05(h.confidence)}`),
+  unknown: r05(o.unknown_mass ?? 0),
+  warnings: [...new Set<string>((o.warnings ?? []).map((w: any) => w.code))].sort(),
+  ...(o.evolution ? { course: o.evolution.course, changes: (o.evolution.changes ?? []).map((c: any) => `${c.index} ${c.pointer} ${c.direction}`) } : {}),
+});
+export const GOLDEN_FILE = "fixtures/golden.json";
+let golden: Record<string, any> | undefined;
+/** The golden summary of one case: `left_mca`, `cognition/<n>`, `series/<n>`, `ui-shortcuts/<n>`. */
+export const goldenOf = (key: string): any => (golden ??= load(GOLDEN_FILE))[key];
+/** One case per line, keys sorted: two PRs that change different cases do not conflict. */
+export const formatGolden = (g: Record<string, any>): string =>
+  "{\n" + Object.keys(g).sort().map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(g[k])}`).join(",\n") + "\n}\n";
 
 // ---- atlas IDs: enumerated regions + load-time pattern expansion (sc_tract_pattern, sc_midline_pattern)
 const ids = new Set<string>(REGISTRY.regions.map((r: any) => r.id));

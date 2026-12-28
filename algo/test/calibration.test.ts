@@ -6,6 +6,7 @@ import { localize } from "../src/index.ts";
 import { CALIBRATION } from "../src/calibration.ts";
 import { REGISTRY, ROOT, load, validateOut, errs } from "./helpers.ts";
 import { bench, score, reliability, ABSTAIN } from "./bench.ts";
+import { SWEEP } from "./tier.ts";
 
 const UND = readdirSync(ROOT + "fixtures/undetermined").filter((f) => f.endsWith(".input.json")).sort();
 
@@ -20,7 +21,7 @@ for (const f of UND) test(`no lo sé: ${f.replace(".input.json", "")} abstains`,
   }
 });
 
-test("calibration on the synthetic bench: ECE < 0.10, abstains on «no lo sé» exams, never on complete goldens", () => {
+test("calibration on the synthetic bench: ECE < 0.10, abstains on «no lo sé» exams, never on complete goldens", SWEEP, () => {
   const r = reliability(score(bench()));
   console.log(`bench: ${r.n} positives, ${r.nNeg} negatives · Brier ${r.brier.toFixed(3)} · ECE ${r.ece.toFixed(3)} · coverage ${r.coverage.toFixed(2)} · accuracy when answering ${r.answeredAccuracy.toFixed(3)}`);
   assert.ok(r.ece < 0.1, `ECE ${r.ece}`);

@@ -5,6 +5,7 @@ import { localize } from "../src/index.ts";
 import { signAbnormal } from "../src/signs-data.ts";
 import { REGISTRY, validateExam, errs } from "./helpers.ts";
 import { oneSigns, exam } from "./battery.ts";
+import { SWEEP } from "./tier.ts";
 
 const run = (signs: [string, unknown][]) => {
   const e = exam("signs", signs.map(([ptr, value]) => ({ ptr, value })) as any);
@@ -50,7 +51,7 @@ test("a manoeuvre supports the diagnosis it tests and does not displace it", () 
   assert.equal(b.rule_ids[0], a.rule_ids[0]); assert.ok(b.explains.includes("/signs/maneuvers/phalen/R"));
 });
 
-test("no field of the exam is inert: each one is explained by a possibility or opens a notice", () => {
+test("no field of the exam is inert: each one is explained by a possibility or opens a notice", SWEEP, () => {
   const used = new Map<string, boolean>();
   for (const s of oneSigns()) {
     const o: any = localize(exam("inert", [s]), { registry: REGISTRY }), key = s.ptr.replace(/\/[LR](?=\/|$)/, "/{S}");

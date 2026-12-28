@@ -9,6 +9,7 @@ import { CASES, REGISTRY, load, validateOut } from "./helpers.ts";
 import { CASES_B03, b03Exam, judge } from "./b03/run.ts";
 import { SX, syn9Exam } from "./b03/syn9.ts";
 import { oneSigns, exam as batteryExam } from "./battery.ts";
+import { SWEEP } from "./tier.ts";
 
 const run = (e: any) => localize(e, { registry: REGISTRY });
 const C = (prefix: string) => { const c = CASES_B03.find((x) => x.id.startsWith(prefix)); assert.ok(c, prefix); return c; };
@@ -99,7 +100,7 @@ test("b03 #31 B14 isolated IV palsy: trochlear nerve + IV-specific exams suggest
 });
 
 // ---- DISCRIMINATE relevance (generic + Wallenberg with dysphagia only)
-test("DISCRIMINATE: every suggestion is referenced by a rule of its rule_ids (fixtures + 81 b03 cases × 2 + single-sign battery)", () => {
+test("DISCRIMINATE: every suggestion is referenced by a rule of its rule_ids (fixtures + 81 b03 cases × 2 + single-sign battery)", SWEEP, () => {
   let n = 0;
   const check = (o: any, ctx: string) => { assertRelevant(o, ctx); n += disc(o).length; };
   for (const f of CASES) check(run(load(`fixtures/${f}.input.json`)), f);
@@ -120,7 +121,7 @@ test("DISCRIMINATE: Wallenberg with dysphagia only → brainstem / cranial-nerve
 });
 
 // ---- status → headline (docs/decisions.md D-0.4.1): never a structure in the title when the engine cannot localize
-test("headline: consistent with status on fixtures, b03 cases and the single-sign battery", () => {
+test("headline: consistent with status on fixtures, b03 cases and the single-sign battery", SWEEP, () => {
   const VIEW: Record<string, string[]> = { insufficient_data: ["insufficient"], undetermined: ["undetermined", "undetermined_height"], no_rule_matched: ["undetermined"],
     low_confidence: ["approximate"], localized: ["localized"], inconsistent_findings: ["localized"], multifocal: ["multifocal"] };
   const check = (o: any, ctx: string) => {

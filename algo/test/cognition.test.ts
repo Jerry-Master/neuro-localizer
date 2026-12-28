@@ -21,9 +21,9 @@ test("nondominant resolves to the hemisphere opposite the language-dominant one"
   assert.equal(side(exam({ ...vs, language: { dominant_hemisphere: "R" } }, "left")), "L");
 });
 
-// Golden cases in fixtures/cognition: coarse rules, pending neuropsychology review. Regenerate with test/regen-cognition.ts.
+// Golden cases in fixtures/cognition: coarse rules, pending neuropsychology review. Their clinical summary is in fixtures/golden.json (npm run regen-expected).
 import { readdirSync } from "node:fs";
-import { ROOT, load, mask, validateExam, validateOut, errs } from "./helpers.ts";
+import { ROOT, load, clinical, goldenOf, validateExam, validateOut, errs } from "./helpers.ts";
 const TOP: Record<string, string> = { attention_isolated: "LOC-CRS-042", att_sustained_alerting: "COG-ATT-ALERT", att_selective_orienting: "COG-ATT-ORIENT",
   att_divided_executive: "COG-ATT-EXEC", amnesic_medial_temporal: "COG-MEM-MTL", memory_retrieval_frontosubcortical: "COG-MEM-RETR",
   verbal_memory_left_mtl: "COG-MEM-MTL-VERBAL", semantic_anterior_temporal: "COG-MEM-SEM", dysexecutive_prefrontal: "COG-EXE-DLPFC",
@@ -36,7 +36,7 @@ for (const f of readdirSync(ROOT + "fixtures/cognition").filter((x) => x.endsWit
     const input = load(`fixtures/cognition/${f}`), out: any = localize(input, { registry: REGISTRY });
     assert.ok(validateExam(input), errs(validateExam));
     assert.ok(validateOut(out), errs(validateOut));
-    assert.deepEqual(mask(out), mask(load(`fixtures/cognition/${n}.expected.json`)));
+    assert.deepEqual(clinical(out), goldenOf(`cognition/${n}`), "if intended: npm run regen-expected");
     assert.equal((out as any).hypotheses[0].rule_ids[0], TOP[n]);
   });
 }

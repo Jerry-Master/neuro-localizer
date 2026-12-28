@@ -12,6 +12,7 @@
     "shots": "node scripts/screenshots.mjs",
     "test:e2e": "playwright test -c e2e/playwright.config.ts",
     "e2e": "playwright test -c e2e/playwright.config.ts",
+    "e2e:changed": "playwright test -c e2e/playwright.config.ts --only-changed=origin/main --project=desktop-chrome",
     "typecheck:e2e": "tsc -p e2e/tsconfig.json"
   },
   "dependencies": {

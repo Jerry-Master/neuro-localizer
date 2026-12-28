@@ -12,6 +12,7 @@ Proyectos: `webkit-iphone15` y `chromium-pixel7` (táctil, `tap()`), `desktop-ch
 cd ui && npm run e2e
 npm run e2e -- --project=webkit-iphone15   # un solo proyecto
 E2E_PORT=4391 npm run e2e                  # si el puerto 4175 está ocupado
+npm run e2e:changed                        # en local: solo las specs cambiadas frente a origin/main, en escritorio
 ```
 
 **Salidas:** informe HTML `ui/e2e/build/report/html/` (`npx playwright show-report e2e/build/report/html`), JSON `ui/e2e/build/report/results.json`, trazas `ui/e2e/build/test-results/`, capturas por proyecto `ui/e2e/build/shots/steps/<proyecto>/` y de fallos `ui/e2e/build/shots/FAIL__*.png`. Rutas cambiables con `E2E_REPORT_DIR`, `E2E_OUTPUT_DIR`, `E2E_SHOTS_DIR`. `ui/e2e/build/` está ignorado por git.

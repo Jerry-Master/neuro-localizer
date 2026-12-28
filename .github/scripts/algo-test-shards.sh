@@ -1,27 +1,25 @@
 #!/usr/bin/env bash
-# Engine test shards for CI (.github/workflows/ci.yml, job algo-tests).
+# Engine test shards for CI (.github/workflows/ci.yml, job algo-tests). Runs the FULL tier (NEUROLOC_FULL=1: the sweep
+# tests over the synthetic battery that `npm test` skips locally, see algo/test/tier.ts).
 #
-# node --test --test-shard splits by file, not by duration, and put the two heaviest files
-# (battery + atlas-coverage) in the same shard. So the split is explicit and balanced by measured duration:
-#   families  -> test/families.test.ts         (~400 s with ruleset 0.23.0, so it runs in FAMILIES_PARTS parts: NEUROLOC_SHARD
-#                gives each part every n-th exam of the battery, and together they cover all of them)
-#   battery   -> test/battery.test.ts          (~126 s on main, ~142 s on the #29 stack)
-#   rest      -> every other test/**/*.test.ts (atlas-coverage ~108-127 s + b03, multifocal, calibration, ...)
+# node --test --test-shard splits by file, not by duration, so the split is explicit and balanced by measured duration
+# (engine 0.17.1, 2026-12-28, local wall time with the other shards running):
+#   battery -> test/battery.test.ts         (~90 s: 2 591 single-sign + 37 012 two-sign exams)
+#   atlas   -> test/atlas-coverage.test.ts  (~80 s: every atlas id highlighted across the battery)
+#   rest    -> every other test/**/*.test.ts (~40 s; the A/B families check, ~400 s, was removed with the PN/CN migration)
 # New test files land in "rest" automatically.
 #
 # Usage (from algo/):
-#   bash ../.github/scripts/algo-test-shards.sh check          # verify the partition only
-#   bash ../.github/scripts/algo-test-shards.sh <shard>        # verify, then run that shard
-#   bash ../.github/scripts/algo-test-shards.sh families 1/2   # the same, one part of the exams
-# The check fails if any test file is in no shard or in more than one, if a named shard file is missing,
-# if the glob misses a tracked *.test.ts file, or if ci.yml does not run every part of families.
+#   bash ../.github/scripts/algo-test-shards.sh check     # verify the partition only
+#   bash ../.github/scripts/algo-test-shards.sh <shard>   # verify, then run that shard
+# The check fails if any test file is in no shard or in more than one, if a named shard file is missing, if the glob misses
+# a tracked *.test.ts file, or if ci.yml does not run every shard.
 set -euo pipefail
 
-SHARDS=(families battery rest)
-FAMILIES_PARTS=2
+SHARDS=(battery atlas rest)
 CI_YML="../.github/workflows/ci.yml"
-NAMED_families="test/families.test.ts"
 NAMED_battery="test/battery.test.ts"
+NAMED_atlas="test/atlas-coverage.test.ts"
 
 # Same glob as "npm test" (node --test "test/**/*.test.ts").
 mapfile -t ALL < <(shopt -s globstar nullglob; for f in test/**/*.test.ts; do printf '%s\n' "$f"; done | sed 's#^\./##' | sort -u)
@@ -30,9 +28,9 @@ files_for() {
   local shard="$1" f
   for f in "${ALL[@]}"; do
     case "$shard" in
-      families) [ "$f" = "$NAMED_families" ] && printf '%s\n' "$f" ;;
-      battery)  [ "$f" = "$NAMED_battery" ] && printf '%s\n' "$f" ;;
-      rest)     [ "$f" != "$NAMED_families" ] && [ "$f" != "$NAMED_battery" ] && printf '%s\n' "$f" ;;
+      battery) [ "$f" = "$NAMED_battery" ] && printf '%s\n' "$f" ;;
+      atlas)   [ "$f" = "$NAMED_atlas" ] && printf '%s\n' "$f" ;;
+      rest)    [ "$f" != "$NAMED_battery" ] && [ "$f" != "$NAMED_atlas" ] && printf '%s\n' "$f" ;;
     esac
   done
   return 0
@@ -52,7 +50,7 @@ check() {
     done < <(git ls-files -- 'test/*.test.ts' 'test/**/*.test.ts' | sort -u)
   fi
 
-  for f in "$NAMED_families" "$NAMED_battery"; do
+  for f in "$NAMED_battery" "$NAMED_atlas"; do
     printf '%s\n' "${ALL[@]}" | grep -qxF "$f" || { echo "::error::named shard file $f not found"; errors=1; }
   done
 
@@ -64,9 +62,8 @@ check() {
     if [ "$count" -ne 1 ]; then echo "::error::$f is assigned to $count shards (must be exactly 1)"; errors=1; fi
   done
 
-  for ((i = 1; i <= FAMILIES_PARTS; i++)); do
-    grep -qF "families $i/$FAMILIES_PARTS" "$CI_YML" || { echo "::error::ci.yml does not run families $i/$FAMILIES_PARTS"; errors=1; }
-  done
+  local want; want="shard: [$(printf '%s, ' "${SHARDS[@]}" | sed 's/, $//')]"
+  grep -qF "$want" "$CI_YML" || { echo "::error::ci.yml does not have \"$want\""; errors=1; }
 
   for s in "${SHARDS[@]}"; do
     echo "shard $s: $(files_for "$s" | wc -l) file(s)"
@@ -80,18 +77,11 @@ check() {
 shard="${1:-}"
 if [ "$shard" = check ]; then check; exit $?; fi
 ok=0; for s in "${SHARDS[@]}"; do [ "$shard" = "$s" ] && ok=1; done
-if [ "$ok" -ne 1 ]; then echo "usage: $0 check|families|battery|rest [i/n]" >&2; exit 2; fi
-part="${2:-}"
-if [ -n "$part" ]; then
-  # Only families splits its exams; any other file would silently run a part of its cases.
-  if [ "$shard" != families ] || ! [[ "$part" =~ ^[1-9]/$FAMILIES_PARTS$ ]] || [ "${part%/*}" -gt "$FAMILIES_PARTS" ]; then
-    echo "::error::part $part is not valid for shard $shard" >&2; exit 2
-  fi
-  export NEUROLOC_SHARD="$part"
-fi
+if [ "$ok" -ne 1 ]; then echo "usage: $0 check|battery|atlas|rest" >&2; exit 2; fi
 
 check
 mapfile -t FILES < <(files_for "$shard")
 [ "${#FILES[@]}" -gt 0 ] || { echo "::error::shard $shard has no files"; exit 1; }
-echo "running shard $shard${part:+ $part}: ${FILES[*]}"
+echo "running shard $shard (full tier): ${FILES[*]}"
+export NEUROLOC_FULL=1
 exec node --test "${FILES[@]}"

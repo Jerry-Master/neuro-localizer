@@ -6,10 +6,11 @@ Input: `schema/exam.schema.json`. Output: `schema/localization.schema.json` (0.2
 ```bash
 npm install                 # typescript, ajv, @types/node (dev only)
 npm run typecheck           # tsc --noEmit (strict)
-npm test                    # node:test (Node ≥ 23.6, type stripping): fixtures, Ajv strict:true, registry IDs, margins, near-misses, terminology
+npm test                    # fast tier (~10 s; sweeps over the battery skipped); npm run test:full = everything (CI)
+#                           node:test (Node ≥ 23.6, type stripping): fixtures, Ajv strict:true, registry IDs, margins, near-misses, terminology
 npm run build               # dist/ (ES modules + .d.ts) for the UI bundle
 npm run localize -- fixtures/left_mca.input.json            # CLI; registry defaults to ../docs/atlas-registry-draft.json
-npm run regen-expected      # regenerate fixtures/*.expected.json (review the diff clinically first!)
+npm run regen-expected      # regenerate fixtures/golden.json, the clinical summary of each case (review the diff clinically first!)
 node test/margins.ts        # top1/top2 weight table for every golden
 npm run docs                # RULES.md, REVIEW-FOR-AI.md, ../docs/evidence/index.md (git-ignored; CI artifact "generated-docs")
 ```

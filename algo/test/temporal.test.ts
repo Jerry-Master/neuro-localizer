@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { localize, localizeSeries, isMoment, daysBetween, elapsed } from "../src/index.ts";
 import { TIME_CAP } from "../src/temporal.ts";
-import { REGISTRY, ROOT, load, mask, validateExam, validateOut, errs } from "./helpers.ts";
+import { REGISTRY, ROOT, load, clinical, goldenOf, validateExam, validateOut, errs } from "./helpers.ts";
 
 const opt = { registry: REGISTRY };
 const warn = (o: any, code: string) => o.warnings.find((w: any) => w.code === code);
@@ -76,7 +76,7 @@ for (const n of NAMES) test(`series ${n}`, () => {
   for (const e of s.exams) assert.ok(validateExam(e.exam), errs(validateExam));
   assert.ok(validateExam(exam), errs(validateExam));
   assert.ok(validateOut({ ...out }), errs(validateOut));
-  assert.deepEqual(mask(out), mask(load(`fixtures/series/${n}.expected.json`)));
+  assert.deepEqual(clinical(out), goldenOf(`series/${n}`), "if intended: npm run regen-expected");
   assert.deepEqual(localizeSeries(s, opt).out, out, "deterministic");
   assert.equal(out.hypotheses[0].rule_ids[0], x.top);
   assert.equal(out.evolution.course, x.course);

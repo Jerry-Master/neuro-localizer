@@ -3,7 +3,7 @@ name: CI (tests + e2e, no deploy)
 # PR gate (required status check "e2e" on main, with "up to date" enforced), so nothing reaches main without the full
 # suite green. Jobs run in parallel to keep wall time low:
 #   changes  → docs-only PRs skip everything below (the gate still reports green)
-#   algo-tests (matrix) → engine tests (algo) in 4 balanced shards: families (two halves of its exams) | battery | rest (atlas-coverage + others);
+#   algo-tests (matrix) → engine tests (algo), full tier (sweeps over the synthetic battery), in 3 balanced shards: battery | atlas | rest;
 #                         .github/scripts/algo-test-shards.sh fails if a test file is in no shard or in more than one
 #   ui-checks → vitest, typecheck (app + e2e), generated docs as the "generated-docs" artifact; no browsers
 #   e2e-device (matrix) → one runner per Playwright project (iPhone 15 WebKit, Pixel 7 in two parts) and three for Desktop Chrome
@@ -57,7 +57,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [families 1/2, families 2/2, battery, rest]
+        shard: [battery, atlas, rest]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
