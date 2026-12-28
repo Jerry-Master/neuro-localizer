@@ -1,25 +1,30 @@
-import { BookOpen, ChartNoAxesGantt, ChevronLeft, Ellipsis, ListChecks, Mic, Plus, TriangleAlert } from 'lucide-react'
+import { BookOpen, ChartNoAxesGantt, ListChecks, Mic, TriangleAlert } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
-import { FIELDS, lookupLeaf, SECTIONS } from './catalog/catalog'
+import { useActionBarHeight, useDesktop, type Panel } from './app/layout'
+import { useNotices } from './app/notices'
+import { useLocalizeRun } from './app/localize-run'
+import { useTutorial } from './app/tutorial'
+import { Header } from './app/Header'
+import { ExamplesSheet } from './app/ExamplesSheet'
+import { EvoBar, EvoMain } from './app/Evolution'
+import { ConfirmAsk, type ConfirmKind } from './app/ConfirmAsk'
+import { FIELDS, SECTIONS } from './catalog/catalog'
 import type { Locale } from './catalog/types'
 import { Ctx, type AppCtx, type FocusRequest, type FocusSide } from './app/ctx'
-import { EXAMPLES, EXAMPLE_GROUPS, SERIES_EXAMPLES } from './app/examples'
+import { EXAMPLES, SERIES_EXAMPLES } from './app/examples'
 import { tr, trn } from './i18n/strings'
-import { blockers, serialize } from './model/exam'
+import { blockers } from './model/exam'
 import { abnormalCount } from './model/defaults'
 import { fileName, fromFile, toFile, type Opened } from './model/file'
-import { activeExam, activeIndex, evolutionOf, initialSeries, seriesReducer, toSeries } from './model/series'
+import { activeExam, activeIndex, evolutionOf, initialSeries, seriesReducer } from './model/series'
 import { countWorse, evolutionRows } from './model/evolution-rows'
 import { longDate } from './model/moment'
-import { evo, evoN } from './i18n/evo'
+import { evo } from './i18n/evo'
 import { ux, uxn } from './i18n/ux'
-import { validateExam } from './model/validate'
-import { runEngine, runSeries } from './engine/run'
-import { Bold, EvolutionView } from './components/evolution/EvolutionView'
+import { Bold } from './components/evolution/EvolutionView'
 import { DateSheet, type DateSheetMode } from './components/evolution/DateSheet'
 import { autoScale, type Scale } from './components/evolution/Timeline'
 import { VoiceCapture } from './components/Capture'
-import { Logo } from './components/Logo'
 import { FinalCheck } from './components/FinalCheck'
 import { NATURES, ResultCard } from './components/Result'
 import { shownPayload } from './result/affected'
@@ -35,26 +40,13 @@ import type { Preset } from './catalog/types'
 import { SectionView } from './components/Section'
 import { MiniMap, SectionGrid, SectionSteps } from './components/SectionGrid'
 import { Sheet } from './components/Sheet'
-import { ConfirmDialog } from './components/ConfirmDialog'
 import { ViewerPanel } from './components/Viewer'
 import { TutorialButton } from './components/TutorialButton'
 import { tut } from './i18n/tutorial'
-import { holdVisor, releaseVisor, showHeldVisor } from './router/hash'
-import { readMemory, writeMemory, type TutorialMemory } from './tutorial/memory'
-import { practiceSeries, scriptedStt, type Scene } from './tutorial/practice'
+import { practiceSeries, scriptedStt } from './tutorial/practice'
 
 const Tutorial = lazy(() => import('./tutorial/Tutorial'))
 /** Next paint (or a short timer when the tab is hidden and nothing is painted). */
-const painted = () => new Promise<void>((ok) => { requestAnimationFrame(() => ok()); window.setTimeout(ok, 120) })
-const onScreen = async (sel: string, ms = 5000) => { const t0 = Date.now(); while (!document.querySelector(sel) && Date.now() - t0 < ms) await painted() }
-
-type Panel = null | 'voice' | 'review' | 'final' | 'examples' | 'syndrome' | 'builder'
-const useDesktop = () => {
-  const q = '(min-width: 1100px)'
-  const [d, setD] = useState(() => typeof matchMedia !== 'undefined' && matchMedia(q).matches)
-  useEffect(() => { const m = matchMedia(q); const f = () => setD(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f) }, [])
-  return d
-}
 
 export function App() {
   const params = new URLSearchParams(location.search)
@@ -72,14 +64,8 @@ export function App() {
   // All sections folded at rest: each header already says what will be sent.
   const [open, setOpen] = useState<string>('')
   const [panel, setPanel] = useState<Panel>(null)
-  const [result, setResult] = useState<any>(null)
-  const [sentExam, setSentExam] = useState<any>(null)
-  const [busy, setBusy] = useState(false)
-  const [engineError, setEngineError] = useState(false)
-  const [problems, setProblems] = useState<string[]>([])
   const [nature, setNature] = useState('')
   const [confirmDefaults, setConfirmDefaults] = useState(false)
-  const [toastMsg, setToastMsg] = useState<string | null>(null)
   const [menu, setMenu] = useState(false)
   const [syn, setSyn] = useState<Preset | null>(null)
   /** the dictated question the open sheet answers */
@@ -87,28 +73,16 @@ export function App() {
   const [builder, setBuilder] = useState<Builder | null>(null)
   const [synSide, setSynSide] = useState<PresetSide | undefined>(undefined)
   const [mobileResult, setMobileResult] = useState(false)
-  // The fixed «Localizar» bar can wrap and grow: publish its real height so nothing (checkbox, last cards, Anosognosia) hides under it.
   const barRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = barRef.current
-    const root = document.documentElement
-    if (!el) { root.style.removeProperty('--nl-actionbar-real'); return }
-    const set = () => root.style.setProperty('--nl-actionbar-real', `${el.offsetHeight}px`)
-    set()
-    if (typeof ResizeObserver === 'undefined') return
-    const ro = new ResizeObserver(set); ro.observe(el)
-    return () => { ro.disconnect(); root.style.removeProperty('--nl-actionbar-real') }
-  })
   const [resView, setResView] = useState(false) // desktop: result on its own screen (viewer left, result right)
   const desktop = useDesktop()
-  /** Something was lost or refused: it stays until the doctor closes it (a toast is gone in 2 s). */
-  const [alertMsg, setAlertMsg] = useState<string | null>(null)
-  const toastT = useRef<number | undefined>(undefined)
+  useActionBarHeight(barRef)
+  const { toastMsg, setToastMsg, alertMsg, setAlertMsg, toast } = useNotices()
+  const { result, setResult, sentExam, setSentExam, busy, engineError, problems, setProblems, localize: run } = useLocalizeRun()
   const t = (k: Parameters<typeof tr>[0], p?: Record<string, string | number>) => tr(k, l, p)
 
   useEffect(() => { document.documentElement.lang = l }, [l])
   useEffect(() => { try { const th = localStorage.getItem('nl-theme'); if (th) document.documentElement.dataset.theme = th } catch { /* ignore */ } }, [])
-  const toast = useCallback((m: string) => { setToastMsg(m); window.clearTimeout(toastT.current); toastT.current = window.setTimeout(() => setToastMsg(null), 2000) }, [])
   const toggleMore = useCallback((id: string, on?: boolean) => setOpenMore((s) => {
     const n = new Set(s); const want = on ?? !n.has(id); if (want) n.add(id); else n.delete(id); return n
   }), [])
@@ -123,7 +97,7 @@ export function App() {
   const toReview = unconf + state.pending.length
   const blocked = blockers(state).length > 0
   const canLocalize = nFindings > 0 || state.pending.length > 0
-  const [confirmAsk, setConfirmAsk] = useState<null | { kind: 'new' } | { kind: 'example'; id: string } | { kind: 'date'; id: string } | { kind: 'file'; opened: Opened }>(null)
+  const [confirmAsk, setConfirmAsk] = useState<null | ConfirmKind>(null)
   const inEvo = evoView && !(desktop ? resView : mobileResult)
   const ev = useMemo(() => (inEvo ? evolutionOf(series, l, confirmDefaults) : null), [inEvo, series, l, confirmDefaults])
   const rows = useMemo(() => (inEvo ? evolutionRows(series.exams, ev, l) : []), [inEvo, series, ev, l])
@@ -144,25 +118,11 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const localize = async () => {
-    setEngineError(false); setProblems([])
-    // Dates matter only with several exams or a known onset; otherwise the engine reads the exam without presuming any time.
-    const dated = multi || series.onset ? toSeries(series, { locale: l, confirmDefaults }) : null
-    let exam: any
-    try { exam = serialize(state, { locale: l, confirmDefaults, allowOpen: true }) } catch { setPanel('final'); return }
-    for (const x of dated?.exams ?? [{ at: '', exam }]) {
-      const v = validateExam(x.exam, l)
-      if (!v.ok) { console.error('[NeuroUI] validación', v.raw); setProblems(multi ? v.problems.map((p) => `${longDate(x.at, l)}: ${p}`) : v.problems); setPanel('final'); return }
-    }
-    setBusy(true)
-    try {
-      const r = dated ? await runSeries(dated) : { exam, out: await runEngine(exam) }
-      exam = r.exam
-      setResult(r.out); setSentExam(exam); setPanel(null); setNature('')
-      if (desktop) setResView(true); else setMobileResult(true)
-      window.scrollTo(0, 0)
-    } catch (e) { console.error('[NeuroUI] motor', e); setEngineError(true) } finally { setBusy(false) }
-  }
+  const localize = () => run({ series, state, l, confirmDefaults, multi }, () => setPanel('final'), () => {
+    setPanel(null); setNature('')
+    if (desktop) setResView(true); else setMobileResult(true)
+    window.scrollTo(0, 0)
+  })
 
 
   const lesionType = NATURES.find((n) => n.id === nature)?.viewer
@@ -199,122 +159,36 @@ export function App() {
     if (started) setConfirmAsk({ kind: 'file', opened: o }); else openFile(o)
   }
   const askExample = (id: string) => { if (started) setConfirmAsk({ kind: 'example', id }); else void openExample(id) }
-  // ---- Guided tutorial: it plays on this same app with a practice case. What the doctor had is put aside and comes back on exit.
-  const [memory, setMemory] = useState<TutorialMemory>(readMemory)
-  const remember = useCallback((m: TutorialMemory) => { setMemory(m); writeMemory(m) }, [])
-  const [touring, setTouring] = useState(false)
-  const [tutNote, setTutNote] = useState<'dismissed' | 'done' | null>(null)
-  const [sceneNo, setSceneNo] = useState(0)   // new key for the result card: every step finds its folds closed
-  const aside = useRef<(() => void) | null>(null)
-  // The practice case's result, worked out once per language as soon as the tutorial starts, so step 8 does not wait for it.
-  const practiceResult = useRef<{ l: Locale; run: Promise<{ exam: any; out: any }> } | null>(null)
-  const practice = useCallback(() => {
-    if (practiceResult.current?.l !== l) {
-      const exam = serialize(activeExam(practiceSeries('ready', l)).state, { locale: l, allowOpen: true })
-      const run = runEngine(exam).then((out) => ({ exam, out }))
-      run.catch(() => { practiceResult.current = null })
-      practiceResult.current = { l, run }
-    }
-    return practiceResult.current.run
-  }, [l])
-  useEffect(() => { if (!tutNote) return; const id = window.setTimeout(() => setTutNote(null), 7000); return () => window.clearTimeout(id) }, [tutNote])
-  const startTutorial = () => {
-    void practice().catch(() => {})
-    const y = window.scrollY
-    aside.current = () => {
+  // ---- Guided tutorial (app/tutorial.ts): this is how the app puts its screen aside and sets each scene.
+  const { memory, remember, touring, tutNote, setTutNote, sceneNo, startTutorial, setScene, endTutorial, onTutorialStep } = useTutorial(l, {
+    putAside: () => () => {
       dispatch({ type: 'openFile', series }); setEvoView(evoView); setOpen(open); setOpenMore(openMore); setResult(result); setSentExam(sentExam); setNature(nature)
       setConfirmDefaults(confirmDefaults); setMobileResult(mobileResult); setResView(resView); setScalePick(scalePick)
-      requestAnimationFrame(() => window.scrollTo(0, y))
-    }
-    document.documentElement.classList.add('nl-tut-on')
-    // Back, «Cerrar» in the viewer or Escape there end the tutorial and give the examination back; nothing leaves the app.
-    holdVisor(() => endRef.current(false))
-    history.pushState({ ...history.state, nlTutorial: true }, '')
-    lastScene.current = null
-    setMenu(false); setTutNote(null); setTouring(true)
-  }
-  const endRef = useRef<(finished: boolean, byBack?: boolean) => void>(() => {})
-  const lastScene = useRef<Scene | null>(null)
-  useEffect(() => {
-    if (!touring) return
-    const back = () => endRef.current(false, true)
-    window.addEventListener('popstate', back)
-    return () => window.removeEventListener('popstate', back)
-  }, [touring])
-  const sceneRun = useRef(0)
-  const setScene = useCallback(async (scene: Scene) => {
-    const mine = ++sceneRun.current   // a step left half way must not finish setting its scene over the next one
-    // Steps 11–16 share one open viewer: the model, its layers and the structure found stay between them.
-    // Only a scene that was set up to the end counts: a viewer step left while loading must not be «kept» half built.
-    const keep = scene === 'viewer' && lastScene.current === 'viewer'
-    lastScene.current = null
-    if (keep) { lastScene.current = scene; showHeldVisor(true); await painted(); return }
-    const withResult = scene === 'result' || scene === 'viewer'
-    setPanel(scene === 'review' ? 'review' : null); setDateSheet(null); setConfirmAsk(null); setAlertMsg(null); setToastMsg(null); setAnswering(null); setProblems([])
-    setNature(''); setConfirmDefaults(false); setOpenMore(new Set()); setFocus(null); setScalePick(null)
-    dispatch({ type: 'openFile', series: practiceSeries(scene, l) })
-    setOpen(scene === 'motor' || scene === 'scale' ? 'motor' : scene === 'cognition' ? 'cognition' : '')
-    setEvoView(scene === 'course' || scene === 'changes')
-    if (scene !== 'viewer') showHeldVisor(false)
-    if (withResult) {
-      const { exam, out } = await practice()
-      if (mine !== sceneRun.current) return
-      setSentExam(exam); setResult({ ...out }); setMobileResult(true); setResView(true); setSceneNo((n) => n + 1)
-    } else { setMobileResult(false); setResView(false); setResult(null) }
-    window.scrollTo(0, 0)
-    await painted(); await painted()
-    if (withResult) await onScreen('.nl-result')
-    if (mine !== sceneRun.current) return
-    if (scene === 'viewer') { showHeldVisor(true); await onScreen('.nl-viewer.is-full') }
-    if (scene === 'review') await onScreen('.nl-review-foot')
-    if (mine === sceneRun.current) lastScene.current = scene
-  }, [l, practice])
-  const endTutorial = useCallback((finished: boolean, byBack = false) => {
-    if (!aside.current) return
-    sceneRun.current += 1
-    releaseVisor(); setPanel(null); setDateSheet(null); setConfirmAsk(null)
-    // Drop the tutorial's own history entry, unless Back already did.
-    if (!byBack && history.state?.nlTutorial) history.back()
-    aside.current?.(); aside.current = null
-    document.documentElement.classList.remove('nl-tut-on')
-    setTouring(false)
-    if (finished) { remember({ hidden: true, step: 0 }); setTutNote('done') }
-  }, [remember])
-  endRef.current = endTutorial
-  const onTutorialStep = useCallback((step: number) => setMemory((m) => { const n = { ...m, step }; writeMemory(n); return n }), [])
+    },
+    reset: (scene) => {
+      setPanel(scene === 'review' ? 'review' : null); setDateSheet(null); setConfirmAsk(null); setAlertMsg(null); setToastMsg(null); setAnswering(null); setProblems([])
+      setNature(''); setConfirmDefaults(false); setOpenMore(new Set()); setFocus(null); setScalePick(null)
+      dispatch({ type: 'openFile', series: practiceSeries(scene, l) })
+      setOpen(scene === 'motor' || scene === 'scale' ? 'motor' : scene === 'cognition' ? 'cognition' : '')
+      setEvoView(scene === 'course' || scene === 'changes')
+    },
+    showResult: (exam, out) => { setSentExam(exam); setResult({ ...out }); setMobileResult(true); setResView(true) },
+    hideResult: () => { setMobileResult(false); setResView(false); setResult(null) },
+    closeSheets: () => { setPanel(null); setDateSheet(null); setConfirmAsk(null) },
+    closeMenu: () => setMenu(false),
+  })
 
   const showEvo = () => { setMobileResult(false); setResView(false); setEvoView(true); window.scrollTo(0, 0) }
 
+  const inResult = desktop ? resView : mobileResult
   const header = (
-    <header className="nl-header">
-      {(desktop ? resView : mobileResult)
-        ? <button type="button" className="nl-btn nl-btn-tertiary" onClick={() => { setMobileResult(false); setResView(false); setEvoView(false) }}><ChevronLeft size={20} aria-hidden="true" />{t('common.action.edit')}</button>
-        : inEvo ? <button type="button" className="nl-btn nl-btn-tertiary" data-evo="to-form" onClick={() => { setEvoView(false); window.scrollTo(0, 0) }}><ChevronLeft size={20} aria-hidden="true" />{t('common.action.edit')}</button>
-        : <div className="nl-brand"><Logo /><span className="nl-brand-sub">{t('app.subtitle')}</span></div>}
-      <div className="nl-header-actions">
-        {!memory.hidden && !touring && !inEvo && !(desktop ? resView : mobileResult) && (
-          <TutorialButton l={l} resume={memory.step > 0} onOpen={startTutorial} onHide={() => { remember({ ...memory, hidden: true }); setTutNote('dismissed') }} />
-        )}
-        {desktop && !inEvo && <>
-          <button type="button" className="nl-btn nl-btn-secondary" onClick={() => setPanel('examples')}><BookOpen size={18} aria-hidden="true" />{ux('examples.button', l)}</button>
-          <button type="button" className="nl-btn nl-btn-secondary" data-evo="open" onClick={showEvo}><ChartNoAxesGantt size={18} aria-hidden="true" />{evo('open', l)}</button>
-          <button type="button" className="nl-btn nl-btn-secondary" data-tut="voice" onClick={() => setPanel('voice')}><Mic size={18} aria-hidden="true" />{t('input.voice')}</button>
-        </>}
-        <span className="nl-menu">
-          <button type="button" className="nl-icon-btn" aria-label={t('app.menu')} aria-expanded={menu} onClick={() => setMenu((m) => !m)}><Ellipsis size={22} /></button>
-          {menu && (
-            <span className="nl-menu-pop nl-menu-right" role="menu">
-              <button type="button" role="menuitem" data-tut="menu" onClick={startTutorial}>{tut('open', l)}</button>
-              <button type="button" role="menuitem" onClick={() => { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('nl-theme', r.dataset.theme) } catch { /* ignore */ } setMenu(false) }}>{l === 'es' ? 'Tema claro / oscuro' : 'Light / dark theme'}</button>
-              <a role="menuitem" className="nl-menu-link" href="./revision.html">{ux('review.link', l)}</a>
-              <button type="button" role="menuitem" data-file="save" onClick={() => { setMenu(false); saveFile() }}>{ux('file.save', l)}</button>
-              <button type="button" role="menuitem" data-file="open" onClick={() => { setMenu(false); fileRef.current?.click() }}>{ux('file.open', l)}</button>
-              <button type="button" role="menuitem" onClick={() => { setMenu(false); if (!nFindings && !multi) { startNew() } else setConfirmAsk({ kind: 'new' }) }}>{t('app.newExam')}</button>
-            </span>
-          )}
-        </span>
-      </div>
-    </header>
+    <Header l={l} desktop={desktop} inResult={inResult} inEvo={inEvo} menu={menu} setMenu={setMenu}
+      tutorialButton={!memory.hidden && !touring && !inEvo && !inResult && (
+        <TutorialButton l={l} resume={memory.step > 0} onOpen={startTutorial} onHide={() => { remember({ ...memory, hidden: true }); setTutNote('dismissed') }} />
+      )}
+      onBackFromResult={() => { setMobileResult(false); setResView(false); setEvoView(false) }} onBackFromEvo={() => { setEvoView(false); window.scrollTo(0, 0) }}
+      onExamples={() => setPanel('examples')} onEvo={showEvo} onVoice={() => setPanel('voice')} onTutorial={startTutorial}
+      onSave={saveFile} onOpenFile={() => fileRef.current?.click()} onNew={() => { if (!nFindings && !multi) { startNew() } else setConfirmAsk({ kind: 'new' }) }} />
   )
 
   const inputBar = (
@@ -391,26 +265,12 @@ export function App() {
 
   const scale = scalePick?.id === series.active ? scalePick.scale : autoScale(series, at)
   const nWorse = countWorse(rows, at)
-  const evoBar = (
-    <div className="nl-actionbar nl-evo-bar" ref={barRef}>
-      <div className="nl-evo-counts">{/* same count as the form (fields); how many signs the table groups them in is on its own switch */}<span>{evoN('altered', nAbnormal, l)}</span>{nWorse > 0 && <b>{evoN('worsen', nWorse, l)}</b>}</div>
-      <button type="button" className="nl-btn nl-btn-primary-blue" data-evo="date" onClick={() => setDateSheet({ kind: 'new' })}><Plus size={20} aria-hidden="true" />{evo('date', l)}</button>
-      <button type="button" className="nl-btn nl-btn-primary nl-localize" disabled={busy || !canLocalize} onClick={() => setPanel('final')} aria-label={`${t('common.action.localize')}, ${evoN('altered', nAbnormal, l)}`}>
-        {busy ? t('copy.loading.localize') : t('common.action.localize')}{!busy && nAbnormal > 0 && <span className="nl-localize-count" aria-hidden="true">{nAbnormal}</span>}
-      </button>
-    </div>
-  )
+  const evoBar = <EvoBar l={l} barRef={barRef} nAbnormal={nAbnormal} nWorse={nWorse} busy={busy} canLocalize={canLocalize} onDate={() => setDateSheet({ kind: 'new' })} onLocalize={() => setPanel('final')} />
   const evoMain = (
-    <main className="nl-evo-main">
-      {engineError && <p className="nl-notice nl-notice-warn" role="alert"><TriangleAlert size={16} aria-hidden="true" />{t('copy.error.engine')}</p>}
-      {series.exams.map((d) => ({ d, n: reviewCounts(d.state.entries, d.state.pending.length).unconf + d.state.pending.length })).filter((x) => x.n > 0).map(({ d, n }) => (
-        <button key={d.id} type="button" className="nl-review-banner" data-review-date={d.at} onClick={() => { dispatch({ type: 'selectDate', id: d.id }); setPanel('review') }}>
-          <ListChecks size={20} aria-hidden="true" />{longDate(d.at, l)}: {trn('actionbar.pending', n, l)}<span className="nl-review-banner-cta">{t('actionbar.review')}</span>
-        </button>))}
-      <EvolutionView series={series} rows={rows} scale={scale} picked={scalePick?.id === series.active} onScale={(s) => setScalePick({ id: series.active, scale: s })} desktop={desktop} onSelect={(id) => dispatch({ type: 'selectDate', id })} onOnset={() => setDateSheet({ kind: 'onset' })}
-        onDictate={() => setPanel('voice')} onEditDate={(id) => setDateSheet({ kind: 'edit', id })} onAddChange={() => { setEvoView(false); setOpen(''); window.scrollTo(0, 0) }}
-        onCell={(ptr) => { const hit = lookupLeaf(ptr); if (hit) goTo(hit.ref.section.id, hit.ref.field.ptr, hit.ref.group.id, !!hit.ref.group.more || !!hit.ref.field.more, hit.side) }} />
-    </main>
+    <EvoMain l={l} desktop={desktop} engineError={engineError} series={series} rows={rows} scale={scale} picked={scalePick?.id === series.active}
+      onScale={(s) => setScalePick({ id: series.active, scale: s })} onSelect={(id) => dispatch({ type: 'selectDate', id })} onReview={(id) => { dispatch({ type: 'selectDate', id }); setPanel('review') }}
+      onOnset={() => setDateSheet({ kind: 'onset' })} onDictate={() => setPanel('voice')} onEditDate={(id) => setDateSheet({ kind: 'edit', id })}
+      onAddChange={() => { setEvoView(false); setOpen(''); window.scrollTo(0, 0) }} goTo={goTo} />
   )
 
   // Over the course every date has its own review: say which one, and go on to the next date with something to confirm.
@@ -479,30 +339,7 @@ export function App() {
             <VoiceCapture stt={touring ? scriptedStt : undefined} initialText={params.get('review') ?? ''} dated={inEvo ? { series, dispatch } : undefined} onDone={() => setPanel('review')} />
           </Sheet>
         )}
-        {panel === 'examples' && (
-          <Sheet title={ux('examples.title', l)} subtitle={ux('examples.subtitle', l)} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
-            <section className="nl-example-group" aria-labelledby="exg-series">
-              <h3 id="exg-series" className="nl-example-group-title">{evo('ex.group', l)} <span className="nl-example-count">{SERIES_EXAMPLES.length}</span></h3>
-              <ul className="nl-examples">
-                {SERIES_EXAMPLES.map((e) => <li key={e.id}><button type="button" className="nl-example" data-series={e.id} onClick={() => askExample(e.id)}><ChartNoAxesGantt size={20} aria-hidden="true" /><span>{e.name[l]}</span></button></li>)}
-              </ul>
-            </section>
-            {EXAMPLE_GROUPS.map((g) => (
-              <section key={g.id} className="nl-example-group" aria-labelledby={`exg-${g.id}`}>
-                <h3 id={`exg-${g.id}`} className="nl-example-group-title">{g[l]} <span className="nl-example-count">{g.items.length}</span></h3>
-                <ul className="nl-examples">
-                  {g.items.map((e) => (
-                    <li key={e.id}>
-                      <button type="button" className="nl-example" data-example={e.id} onClick={() => askExample(e.id)}>
-                        <BookOpen size={20} aria-hidden="true" /><span>{e.name![l]}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </Sheet>
-        )}
+        {panel === 'examples' && <ExamplesSheet l={l} desktop={desktop} onClose={() => setPanel(null)} onPick={askExample} />}
         {panel === 'syndrome' && syn && (
           <Sheet title={syn.group === 'cn.VII' ? `${ux('syndrome.facial', l)} ${syn.label[l].toLowerCase()}` : syn.label[l]} onClose={() => setPanel(null)} variant={desktop ? 'dialog' : 'sheet'}>
             <SyndromeBody key={`${syn.id}:${synSide ?? ''}`} preset={syn} initialSide={synSide} onApply={(side) => applySyndrome(syn, side)} />
@@ -525,10 +362,7 @@ export function App() {
         )}
         <button id="nl-localize-direct" type="button" hidden onClick={localize} />
         {confirmAsk && (
-          <ConfirmDialog
-            title={confirmAsk.kind === 'new' ? t('app.newExam') : confirmAsk.kind === 'date' ? evo('remove', l) : confirmAsk.kind === 'file' ? ux('file.open', l) : ux('examples.title', l)}
-            message={confirmAsk.kind === 'new' ? t('app.newExamConfirm') : confirmAsk.kind === 'date' ? evo('removed.ask', l, { d: longDate(series.exams.find((d) => d.id === confirmAsk.id)?.at ?? '', l) }) : confirmAsk.kind === 'file' ? ux('file.replace', l) : ux('examples.replace', l)}
-            onClose={() => setConfirmAsk(null)}
+          <ConfirmAsk l={l} ask={confirmAsk} series={series} onClose={() => setConfirmAsk(null)}
             onConfirm={async () => {
               const ask = confirmAsk
               if (ask.kind === 'file') { setConfirmAsk(null); openFile(ask.opened); return }

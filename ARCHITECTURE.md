@@ -55,8 +55,8 @@ formulario ─► ui/src/catalog (catalog.ts: campos, opciones, preajustes) ─�
 
 | Carpeta | Papel |
 |---|---|
-| `App.tsx` | Composición de pantallas y casi todo el estado de la app (grande; ver backlog UI-R-06). |
-| `app/` | Contexto compartido (`ctx.tsx`) y ejemplos. |
+| `App.tsx` | Estado de pantallas (qué hoja, qué sección, resultado o formulario) y composición: formulario, resultado, evolución y hojas. |
+| `app/` | Piezas de `App.tsx`: `tutorial.ts` (tutorial guiado: escenas, historial, visor retenido), `localize-run.ts` (validar y ejecutar el motor), `notices.ts` (toast y alerta), `layout.ts` (escritorio/móvil, altura de la barra), `Header.tsx` (cabecera y menú ⋯), `Evolution.tsx` (pantalla y barra de evolución), `ExamplesSheet.tsx`, `ConfirmAsk.tsx`; además el contexto compartido (`ctx.tsx`) y los ejemplos. |
 | `catalog/` | Catálogo de campos, contrastado con el esquema por `test/catalog.test.ts`: una sección clínica por archivo en `sections/` (`mental`, `cognition`, `cranial`, `motor`, `reflexes`, `sensory`, `gait`, `other`), piezas comunes en `fields.ts` (enums, constructores, músculos, reflejos), patrones de una palabra en `syndromes.ts`; `catalog.ts` las reúne en orden y construye los índices. También tipos, ayudas, notas y léxico de MedBot (**generado**). |
 | `parse/` | Dictado: `split.ts` (cláusulas), `lexicon.ts` (frases y síndromes), `parser.ts` (orden de las reglas a mano, **el orden importa**, y `parseText`) con las reglas en `rules/<sección>.ts` (`mental`, `cranial`, `motor`, `reflexes`, `sensory`, `coordination`, `other`; comunes en `rules/shared.ts`), `catalogRules.ts` (todo campo dictable por su etiqueta), `when.ts` (fechas), `hearing.ts`, `negation.ts`. |
 | `model/` | Estado del formulario (`store.ts`), «normal sin confirmar» (`defaults.ts`), exam JSON (`exam.ts`), varias fechas (`series.ts`), preajustes, búsqueda, archivo. |
