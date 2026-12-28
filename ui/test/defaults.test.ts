@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { lookupLeaf, SECTIONS } from '../src/catalog/catalog'
-import { abnormalCount, DEFAULT_SECTIONS, defaultPatches, initialState, NOT_BY_DEFAULT, notByDefault, sectionSummary, untouchedSections } from '../src/model/defaults'
-import { FIELDS } from '../src/catalog/catalog'
+import { abnormalCount, DEFAULT_SECTIONS, initialState, sectionSummary, untouchedSections } from '../src/model/defaults'
 import { dtrAsymmetry } from '../src/components/FieldRow'
 import { isDefault } from '../src/model/types'
 import { SCHEMA_ACCEPTS_DEFAULT, serialize } from '../src/model/exam'
@@ -20,16 +19,15 @@ describe('normal por defecto', () => {
     expect(exam.reflexes.deep_tendon.biceps.L).toBe('2+')
     expect(exam.cranial_nerves).toBeDefined()
     expect(exam.coordination).toBeDefined()
-    expect(exam.gait).toBeUndefined() // marcha y Romberg: not by default
+    expect(exam.gait?.romberg).toBeDefined()
     expect(exam.sensory.overall.pain_temp).toBe('normal')
-    expect(exam.mental_status).toBeUndefined() // not in the default list: not examined
+    expect(exam.mental_status).toBeDefined()
     for (const id of DEFAULT_SECTIONS) {
       const sum = sectionSummary(sec(id), st.entries, 'es')
       expect(sum).toMatchObject({ status: 'normal', confirmed: 0 })
       expect(sum.text).toBe(`${sum.byDefault} normales sin confirmar`)
     }
     expect(Object.values(st.entries).every(isDefault)).toBe(true)
-    expect(sectionSummary(sec('mental'), st.entries, 'es').text).toBe('No explorado · no se envía')
     expect(abnormalCount(st.entries)).toBe(0)
     // exam 0.2.2 on disk accepts 'default': untouched defaults go out as such (Ajv strict above).
     expect(SCHEMA_ACCEPTS_DEFAULT).toBe(true)
@@ -151,27 +149,13 @@ describe('D · I · Bilateral: each side keeps its own value', () => {
   })
 })
 
-describe('NOT_BY_DEFAULT (MedBot/VP): start as «No explorado»', () => {
-  const all = () => DEFAULT_SECTIONS.flatMap((id) => defaultPatches(id).map((p) => p.ptr))
-  it('every entry maps to real catalog fields', () => {
-    for (const x of NOT_BY_DEFAULT) expect(FIELDS.some(({ field }) => (x.endsWith('/') ? field.ptr.startsWith(x) : field.ptr === x)), x).toBe(true)
-  })
-  it('none of them is sent at rest', () => {
-    const ptrs = all()
-    for (const p of ptrs) expect(notByDefault(p.replace(/\/(L|R)(?=\/|$)/, '/{S}')), p).toBe(false)
+describe('every section starts as «normal, not confirmed»', () => {
+  it('includes what is not part of a routine exam, sent as default', () => {
     const exam = send(initialState())
-    expect(exam.cranial_nerves.II?.fundus).toBeUndefined()
-    expect(exam.cranial_nerves.II?.visual_fields).toBeUndefined()
-    expect(exam.reflexes.plantar).toBeUndefined()
-    expect(exam.reflexes.clonus).toBeUndefined()
-    expect(exam.reflexes.superficial).toBeUndefined()
-    expect(exam.reflexes.frontal_release).toBeUndefined()
-    expect(exam.sensory.overall).toEqual({ pain_temp: 'normal', light_touch: 'normal' })
-    expect(exam.sensory.level).toBeUndefined()
-    expect(exam.sphincters).toBeUndefined()
-    expect(exam.gait).toBeUndefined()
-    expect(DEFAULT_SECTIONS).not.toContain('gait') // no gait field left by default
-    expect(exam.cranial_nerves.II.acuity).toEqual({ R: 'normal', L: 'normal' }) // the rest of CN II stays
+    expect(exam.cranial_nerves.II.fundus).toBeDefined()
+    expect(exam.reflexes.plantar).toBeDefined()
+    expect(exam.sphincters).toBeDefined()
+    expect(new Set(Object.values(exam.meta.provenance))).toEqual(new Set(['default']))
   })
 })
 
@@ -200,7 +184,7 @@ describe('«Sustituye el normal por defecto»', () => {
     expect(st.entries['/sensory/overall/pain_temp'].replacedDefault).toBeUndefined()
   })
   it('not flagged when nothing default was replaced', () => {
-    const st = reducer(initialState(), { type: 'set', ptr: '/reflexes/plantar/R/response', v: 'extensor' })
+    const st = reducer(reducer(initialState(), { type: 'sectionUnexplored', section: 'reflexes' }), { type: 'set', ptr: '/reflexes/plantar/R/response', v: 'extensor' })
     expect(st.entries['/reflexes/plantar/R/response'].replacedDefault).toBeUndefined()
   })
 })
