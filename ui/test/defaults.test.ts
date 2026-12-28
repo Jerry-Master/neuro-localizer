@@ -28,7 +28,6 @@ describe('normal por defecto', () => {
       expect(sum.text).toBe(`${sum.byDefault} normales sin confirmar`)
     }
     expect(Object.values(st.entries).every(isDefault)).toBe(true)
-    expect(sectionSummary(sec('maneuvers'), st.entries, 'es').text).toBe('No explorado · no se envía') // no normal values
     expect(abnormalCount(st.entries)).toBe(0)
     // exam 0.2.2 on disk accepts 'default': untouched defaults go out as such (Ajv strict above).
     expect(SCHEMA_ACCEPTS_DEFAULT).toBe(true)

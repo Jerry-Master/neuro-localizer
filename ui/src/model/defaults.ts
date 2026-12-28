@@ -10,8 +10,8 @@ import { fieldName, valueState, valueText } from './format'
 import type { Entry, ExamState, Patch } from './types'
 import { emptyState } from './types'
 
-/** Every section starts as "Normal, not confirmed" (Jose, 2026-12-28), maneuvers excepted: it has no normal value. */
-export const DEFAULT_SECTIONS: readonly string[] = SECTIONS.filter((s) => s.id !== 'maneuvers').map((s) => s.id)
+/** Every section starts as "Normal, not confirmed" (Jose, 2026-12-28). */
+export const DEFAULT_SECTIONS: readonly string[] = SECTIONS.map((s) => s.id)
 export const isDefaultSection = (id: string) => DEFAULT_SECTIONS.includes(id)
 
 /** Normal values of the fields visible by default in a section (no "Más", no dependent or conditional fields). */
