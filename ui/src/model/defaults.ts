@@ -10,34 +10,14 @@ import { fieldName, valueState, valueText } from './format'
 import type { Entry, ExamState, Patch } from './types'
 import { emptyState } from './types'
 
-/** Sections that start as "Normal" (VP brief). Gait left the list: every gait field is in NOT_BY_DEFAULT. */
-export const DEFAULT_SECTIONS = ['cranial', 'motor', 'sensory', 'reflexes', 'coordination'] as const
-export const isDefaultSection = (id: string) => (DEFAULT_SECTIONS as readonly string[]).includes(id)
-
-/** Not normal by default (MedBot/VP): not part of a routine bedside exam, so they start as «No explorado».
- *  Catalog pointer templates; a trailing '/' excludes every field under that prefix. */
-export const NOT_BY_DEFAULT: readonly string[] = [
-  '/cranial_nerves/II/fundus/{S}',            // fondo de ojo
-  '/cranial_nerves/II/visual_fields/',        // campos visuales (patrón, hemicampo, ojo)
-  '/reflexes/plantar/',                       // cutáneo-plantar / Babinski
-  '/reflexes/clonus/',                        // clonus
-  '/sensory/overall/proprioception',          // propiocepción
-  '/sensory/overall/vibration',               // vibración
-  '/sensory/level/',                          // nivel sensitivo (and its convention)
-  '/sensory/level_convention',
-  '/sensory/patterns/saddle/',                // silla de montar
-  '/sphincters/',                             // esfínteres
-  '/gait/',                                   // marcha (patrón, tándem, talones, puntillas, lateropulsión) y Romberg
-  '/reflexes/superficial/',                   // abdominales y demás superficiales
-  '/reflexes/frontal_release/',               // liberación frontal
-]
-export const notByDefault = (ptr: string) => NOT_BY_DEFAULT.some((x) => (x.endsWith('/') ? ptr.startsWith(x) : ptr === x))
+/** Every section starts as "Normal, not confirmed" (Jose, 2026-12-28), maneuvers excepted: it has no normal value. */
+export const DEFAULT_SECTIONS: readonly string[] = SECTIONS.filter((s) => s.id !== 'maneuvers').map((s) => s.id)
+export const isDefaultSection = (id: string) => DEFAULT_SECTIONS.includes(id)
 
 /** Normal values of the fields visible by default in a section (no "Más", no dependent or conditional fields). */
 export function defaultPatches(sectionId: string): Patch[] {
   return FIELDS.filter(({ section, group, field }) =>
-    section.id === sectionId && !group.more && group.kind !== 'regions' && !field.more && !notByDefault(field.ptr)
-    && field.normal !== undefined && field.control !== 'hidden' && !field.requires && !field.visibleIf)
+    section.id === sectionId && !group.more && group.kind !== 'regions' && !field.more && field.normal !== undefined && field.control !== 'hidden' && !field.requires && !field.visibleIf)
     .flatMap(({ field }) => (isSided(field) ? [leafPtr(field, 'R'), leafPtr(field, 'L')] : [field.ptr]).map((ptr) => ({ ptr, v: field.normal as Value })))
 }
 
