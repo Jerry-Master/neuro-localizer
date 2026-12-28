@@ -1,4 +1,4 @@
-// Shared loader for evidence/. Used by scripts/evidence-index.ts, test/evidence.test.ts and test/gen-review-doc.ts.
+// Shared loader for evidence/. Used by scripts/evidence-index.ts, test/evidence.test.ts and scripts/gen-review-doc.ts.
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { toRuleCitations, type EvidenceDoc, type RuleCitations, type Source } from "../src/evidence.ts";
