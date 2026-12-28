@@ -101,7 +101,7 @@ test('dictado: «afasia de Broca y desviación de la mirada a la izquierda» dej
   const confirm = page.locator('.nl-review-foot .nl-btn-primary')
   await expect(confirm).toContainText(/2 hallazgos/i)
   await confirm.tap()
-  await expect(filled(page, 'Estado mental, lenguaje y habla')).toContainText('1/10')
+  await expect(filled(page, 'Estado mental, lenguaje y habla')).toContainText('1✗')
   await expect(filled(page, 'Pares craneales')).toContainText('1✗')
 })
 
@@ -116,6 +116,6 @@ test('dictado: «hipoestesia en silla de montar y retención de orina» conserva
   const confirm = page.locator('.nl-review-foot .nl-btn-primary')
   await expect(confirm).toContainText(/1 hallazgo/i)
   await confirm.tap()
-  await expect(filled(page, 'Esfínteres y función sacra')).toContainText('1/4')
+  await expect(filled(page, 'Esfínteres y función sacra')).toContainText('1✗')
   await expect(filled(page, 'Sensibilidad')).toContainText('1✗')
 })

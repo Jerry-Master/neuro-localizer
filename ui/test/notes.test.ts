@@ -32,8 +32,12 @@ describe('named signs', () => {
     const alt = put([['/signs/movement/rest_tremor/R', 'present'], ['/signs/cognition/moca', 21]])
     expect(abnormalCount(alt)).toBe(2); expect(contextPhrases(alt, 'es')).toEqual([])
   })
-  it('they are not normal by default nor asked for as «pending to examine»', () => {
-    expect(Object.keys(initialState().entries).filter(isSign)).toEqual([])
+  it('manoeuvres start as default normals and are not asked for as «pending to examine»', () => {
+    const def = Object.entries(initialState().entries).filter(([p]) => isSign(p))
+    expect(def.length).toBeGreaterThan(0)
+    expect(def.every(([, e]) => e.src === 'default')).toBe(true)
+    expect(abnormalCount(initialState().entries)).toBe(0)
+    expect(contextPhrases(initialState().entries, 'es')).toEqual([])
     expect(pendingItems(initialState().entries).map((i) => i.section)).not.toContain('maneuvers')
     for (const { field, group } of signs) { expect(isNoteGroup(group.id), field.ptr).toBe(true); expect(SECTIONS.some((s) => s.groups.includes(group))).toBe(true) }
   })

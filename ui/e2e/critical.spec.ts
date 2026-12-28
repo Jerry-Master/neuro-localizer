@@ -22,6 +22,9 @@ test('formulario: marcar un hallazgo, «No explorado» y Localizar da una locali
 
 test('cero hallazgos: «No has marcado hallazgos alterados» y qué falta explorar', async ({ page }) => {
   await openApp(page)
+  await openSection(page, 'gait')                                  // everything starts filled: something is pending only once «No explorado»
+  await section(page, 'gait').locator('.nl-sec-btn').tap()
+  await expect(section(page, 'gait')).toHaveClass(/nl-sec-unexplored/)
   await localize(page)
   const zero = page.locator('[data-result="zero"]')
   await expect(zero).toContainText('No has marcado hallazgos alterados')
