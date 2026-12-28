@@ -2,6 +2,7 @@
 // Deterministic: rule order, side order (L, R) and stable sorting fix every tie.
 import { gyriOf, type GyrusPart } from "./gyri.ts";
 import { normalize, opp, SIDES, get, mrc, type Side, type Fact } from "./normalize.ts";
+import { globMatch, globSegs, segs } from "./pointer.ts";
 import { signNotices, signWeight } from "./signs-data.ts";
 import { PREDICATES, dominantHemisphere, type Ctx, type Sign, type Params } from "./predicates.ts";
 import { DERIVE, LOCALIZE, RANK_RULE, NRM_RULE, type Cond, type LocRule, type HypTemplate } from "./rules.ts";
@@ -27,7 +28,7 @@ const TIE_EPS = 0.10;
 /** A single lesion that wins only because the multifocal gate vetoed a better-scoring pair is CONTESTED (PR #27 review I-03): never above this confidence. */
 const CONTESTED_CAP = 0.6;
 export const SCHEMA_VERSION = "0.5.0";
-export const ENGINE_VERSION = "0.17.0";
+export const ENGINE_VERSION = "0.17.1";
 export const RULESET_VERSION = "0.27.0";
 /** Indices (into `kept`) of tied specific hypotheses, or [] (D-0.9.2): top two closer than TIE_EPS (up to three tied), or top-1
  *  below 0.5 with a different level and a real competitor (c1 < 2·c2). */
@@ -94,16 +95,10 @@ export const evalCond = (c: Cond, ctx: Ctx): Ev => {
   return r.ok ? { ok: true, cites: r.cites, signIds: [], params: r.params ?? {} } : FAIL;
 };
 
-/** Glob over pointer segments: '*' = one segment, '**' = zero or more. */
-const globMatch = (pat: string[], seg: string[]): boolean => {
-  if (!pat.length) return !seg.length;
-  if (pat[0] === "**") return globMatch(pat.slice(1), seg) || (seg.length > 0 && globMatch(pat, seg.slice(1)));
-  return seg.length > 0 && (pat[0] === "*" || pat[0] === seg[0]) && globMatch(pat.slice(1), seg.slice(1));
-};
 /** A whole-system glob (`/motor/**`, `/sensory/**`, `/**`): it says «this lesion can coexist with any such finding», not «it produces it». The multifocal gate
  *  (PR #27, ALG-B-09) only counts what a rule explains through a narrower glob as covered by the best single lesion. */
 const BROAD_GLOB = /^(\/(motor|reflexes|sensory|coordination|gait))?\/\*\*$/;
-const matches = (globs: string[], p: string) => globs.some((g) => globMatch(g.split("#")[0].split("/").slice(1), p.split("/").slice(1)));
+const matches = (globs: string[], p: string) => { const seg = segs(p); return globs.some((g) => globMatch(globSegs(g), seg)); };
 /** ALG-B-08: «/pointer#R» explains a compound finding (e.g. the hemibody pattern) only when its own `side` is that one. */
 const sideAgrees = (g: string, value: unknown) => {
   const s = g.split("#")[1]; if (!s) return true;
