@@ -42,8 +42,8 @@ export function SectionGrid({ onOpen }: { onOpen: (id: string) => void }) {
               {fresh.length > 0 && sum.byDefault > 0 && <span className="nl-tile-default nl-only-phone"><CircleDashed size={16} aria-hidden="true" />{ux('tile.default', l)}</span>}
               {fresh.length > 0
                 ? <button type="button" className="nl-btn" onClick={(e) => { e.stopPropagation(); dispatch({ type: 'shortcut', patches: fresh }) }}><Check size={16} aria-hidden="true" />{l === 'es' ? 'Resto normal' : 'Rest normal'}</button>
-                : noteOnly ? null
                 : sum.byDefault > 0 ? <span className="nl-tile-default"><CircleDashed size={16} aria-hidden="true" />{ux('tile.default', l)}</span>
+                : noteOnly ? null
                 : st.done > 0 ? <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Check size={18} aria-hidden="true" />{l === 'es' ? 'Completo' : 'Complete'}</span> : null}
             </div>
           </div>
