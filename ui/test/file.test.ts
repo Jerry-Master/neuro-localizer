@@ -39,3 +39,11 @@ it('rejects arrays and restores replaced defaults after reopening', () => {
   const s = seriesReducer(initialSeries(), { type: 'set', ptr, v: '3' })
   expect(fromFile(toFile(s)).series.exams[0].state.entries[ptr].replacedDefault).toBe('5')
 })
+
+it('reconciles an inconsistent default sensory summary on import', () => {
+  const j = JSON.parse(toFile(initialSeries()))
+  j.exams[0].entries['/sensory/level/pain_temp/L'] = { v: 'T10', src: 'form', ok: true }
+  const { series, skipped } = fromFile(JSON.stringify(j))
+  expect(skipped).toBe(0)
+  expect(series.exams[0].state.entries['/sensory/overall/pain_temp'].v).toBe('abnormal')
+})

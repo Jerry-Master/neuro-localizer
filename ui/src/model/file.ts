@@ -3,7 +3,6 @@
 import { lookupLeaf } from '../catalog/catalog'
 import type { Value } from '../catalog/types'
 import { isMoment } from '../../../algo/src/index.ts'
-import { reconcile } from './defaults'
 import { prune } from './store'
 import { dateProblem, isBefore, seriesOf, type OnsetKind, type SeriesState } from './series'
 import type { Entry, ExamState, Source } from './types'
@@ -54,7 +53,7 @@ export function fromFile(text: string): Opened {
       if (normal !== undefined && e.replacedDefault === normal) entries[p].replacedDefault = normal
       if (e.wasDefault === true && e.v === normal) entries[p].wasDefault = true
     }
-    const state: ExamState = { ...emptyState(), entries: prune(reconcile(entries)) }
+    const state: ExamState = { ...emptyState(), entries: prune(entries) }
     return { at: x.at, state }
   })
   const onset = j.onset === undefined ? undefined : { at: j.onset?.at, kind: j.onset?.kind }
