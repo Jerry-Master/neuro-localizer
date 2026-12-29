@@ -51,7 +51,7 @@ test('solo avisa de cambios sin guardar, sin almacenar el caso en el navegador',
   await openSection(page, 'maneuvers')
   await page.locator('[data-ptr="/signs/maneuvers/lhermitte"]').getByRole('button', { name: 'Alterado' }).tap()
   expect(await warns()).toBe(true)
-  await page.locator('.nl-menu > button').tap()
+  await page.locator('.nl-header .nl-menu > button').tap()
   await Promise.all([page.waitForEvent('download'), page.locator('[data-file="save"]').tap()])
   expect(await warns()).toBe(false)
 })
