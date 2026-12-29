@@ -29,6 +29,47 @@ function Original({ raw }: { raw?: string }) {
 /** A question with a single answer is a proposal to confirm, not a choice: its term must not act as a hidden confirm button. */
 export const isSingleProposal = (p: Pending) => p.options.length === 1 && p.options[0].patch.length > 0
 
+// UI-B-28: the keyed row owns its draft. Only explicit confirmation changes the exam.
+function PendingActions({ p }: { p: Pending }) {
+  const { dispatch, l, toast } = useApp()
+  const { t } = useT()
+  const single = isSingleProposal(p)
+  const [selected, setSelected] = useState<number | null>(single ? 0 : null)
+  const empty = selected !== null && p.options[selected].patch.length === 0
+  function confirm() {
+    if (selected === null) return
+    dispatch({ type: 'resolve', id: p.id, option: selected })
+    toast(t(empty ? 'review.nothingAdded' : 'review.confirmedToast'))
+  }
+  return (
+    <>
+      {single ? (
+        <p className="nl-rrow-proposal">{p.options[0].patch.map((x) => describePatch(x, l)).join(' · ')}</p>
+      ) : p.options.length > 0 && (
+        <div className="nl-chips">
+          {p.options.map((o, i) => (
+            <button key={i} type="button" className={selected === i ? 'nl-chip is-on' : 'nl-chip'}
+              aria-pressed={selected === i} onClick={() => setSelected(i)}>
+              {o.label ? tx(o.label, l) : o.patch.map((x) => describePatch(x, l)).join(' · ')}
+            </button>
+          ))}
+        </div>
+      )}
+      {empty && <p className="nl-hint" role="status">{t('review.noPatch')}</p>}
+      <div className="nl-rrow-actions">
+        {p.options.length > 0 && (
+          <button type="button" className="nl-btn nl-btn-primary sm" disabled={selected === null} onClick={confirm}>
+            <Check size={16} aria-hidden="true" />{t('common.action.confirm')}
+          </button>
+        )}
+        <button type="button" className="nl-btn nl-btn-tertiary nl-danger sm" onClick={() => dispatch({ type: 'dismiss', id: p.id })}>
+          <X size={16} aria-hidden="true" />{t('common.action.discard')}
+        </button>
+      </div>
+    </>
+  )
+}
+
 /** "Revisar y confirmar": nothing reaches the engine until the doctor confirms it here or in the form. */
 export function ReviewBody({ onWhere }: { /** open the place where a question without answers can be answered */ onWhere: (where: AskWhere, p: Pending) => void }) {
   const { state, dispatch, l, toast } = useApp()
@@ -59,26 +100,8 @@ export function ReviewBody({ onWhere }: { /** open the place where a question wi
               </div>
               <p className="nl-rrow-q">{tx(p.question, l)}</p>
               {p.note && <p className="nl-muted nl-small">{p.note}</p>}
-              {isSingleProposal(p) ? (
-                <>
-                  {/* One proposal (e.g. a lexicon term): show what will be written; only «Confirmar» applies it (UI-B-01). */}
-                  <p className="nl-rrow-proposal">{p.options[0].patch.map((x) => describePatch(x, l)).join(' · ')}</p>
-                  <div className="nl-rrow-actions">
-                    <button type="button" className="nl-btn nl-btn-primary sm" onClick={() => { dispatch({ type: 'resolve', id: p.id, option: 0 }); toast(t('review.confirmedToast')) }}><Check size={16} aria-hidden="true" />{t('common.action.confirm')}</button>
-                    <button type="button" className="nl-btn nl-btn-tertiary nl-danger sm" onClick={() => dispatch({ type: 'dismiss', id: p.id })}><X size={16} aria-hidden="true" />{t('common.action.discard')}</button>
-                  </div>
-                </>
-              ) : (
-                <div className="nl-chips">
-                  {where && <button type="button" className="nl-btn nl-btn-primary sm" data-where={where.kind === 'section' ? where.id : where.builder.id} onClick={() => onWhere(where, p)}>{where.kind === 'builder' ? ux('review.complete', l) : ux('review.goTo', l, { s: SECTIONS.find((s) => s.id === where.id)?.title[l] ?? '' })}</button>}
-                  {p.options.map((o, i) => (
-                    <button key={i} type="button" className="nl-chip" onClick={() => { dispatch({ type: 'resolve', id: p.id, option: i }); toast(t('review.confirmedToast')) }}>
-                      {o.label ? tx(o.label, l) : o.patch.map((x) => describePatch(x, l)).join(' · ')}
-                    </button>
-                  ))}
-                  <button type="button" className="nl-btn nl-btn-tertiary nl-danger" onClick={() => dispatch({ type: 'dismiss', id: p.id })}><X size={16} aria-hidden="true" />{t('common.action.discard')}</button>
-                </div>
-              )}
+              {where && <button type="button" className="nl-btn nl-btn-primary sm" data-where={where.kind === 'section' ? where.id : where.builder.id} onClick={() => onWhere(where, p)}>{where.kind === 'builder' ? ux('review.complete', l) : ux('review.goTo', l, { s: SECTIONS.find((s) => s.id === where.id)?.title[l] ?? '' })}</button>}
+              <PendingActions p={p} />
               {p.options.length === 0 && !where && <p className="nl-hint">{t('review.chooseValue')}</p>}
               <Original raw={p.raw} />
             </div>
