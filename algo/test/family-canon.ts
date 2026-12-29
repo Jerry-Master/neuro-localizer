@@ -1,7 +1,6 @@
-// Phase-3 families PoC (PN + CN): canonical forms used to prove the table-generated rules are identical to the
-// hand-written ones they replace (golden diff 0). Baseline: test/data/family-baseline.json (node test/gen-family-baseline.ts,
-// generated ONCE from the hand-written rules at d24e2d3; never regenerate it from the generated rules).
-import { createHash } from "node:crypto";
+// Phase-3 families (PN + CN): canonical rule form used to prove the table-generated rules are identical to the hand-written
+// ones they replaced. Baseline: test/data/family-baseline.json, generated ONCE from the hand-written rules at d24e2d3 (its
+// generator and the frozen output hashes of the A/B check were removed with that check; never regenerate the baseline).
 
 export const FAMILY_IDS = ["LOC-PN-010", "LOC-PN-011", "LOC-PN-012", "LOC-PN-020", "LOC-PN-021", "LOC-PN-022", "LOC-PN-030", "LOC-PN-031",
   "LOC-PN-040", "LOC-PN-041", "LOC-PN-050", "LOC-CN-003", "LOC-CN-006", "LOC-CN-007", "LOC-CN-008"];
@@ -18,13 +17,3 @@ export const canon = (x: any, key = ""): any => {
   }
   return x;
 };
-/** Engine output minus what phase-3 priority 1 adds on purpose (schema_version, engine versions, headline, DISCRIMINATE suggestions, short_label). */
-export const maskP3 = (o: any): any => {
-  const c = structuredClone(o);
-  delete c.schema_version; delete c.headline;
-  c.engine = { version: "0.5.0", ruleset_version: "0.6.0" }; // version bumps are intended: pin to the baseline's (d24e2d3)
-  c.suggested_exams = (c.suggested_exams ?? []).filter((s: any) => s.code !== "DISCRIMINATE");
-  for (const h of c.hypotheses ?? []) delete h.structure?.short_label;
-  return c;
-};
-export const hash = (o: any) => createHash("sha1").update(JSON.stringify(o)).digest("hex").slice(0, 16);

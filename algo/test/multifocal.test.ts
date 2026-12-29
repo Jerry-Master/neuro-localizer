@@ -7,6 +7,7 @@ import { localize } from "../src/index.ts";
 import { scoreCombo, findMultifocal, MF_PARSIMONY } from "../src/multifocal.ts";
 import { CASES, REGISTRY, load, run, validateOut, validateExam, errs, atlasIds, atlasIdExists } from "./helpers.ts";
 import { oneSigns, exam } from "./battery.ts";
+import { SWEEP } from "./tier.ts";
 
 const MF: Record<string, string[]> = {
   wallenberg_right__peroneal_left: ["LOC-BS-031:R", "LOC-PN-010:L"],
@@ -40,7 +41,7 @@ for (const [id, want] of Object.entries(MF)) {
 test("single-lesion goldens are never multifocal", () => {
   for (const n of CASES) { const o = run(n); assert.notEqual(o.status, "multifocal", n); assert.equal(o.multifocal, undefined, n); }
 });
-test("single-sign exams are never multifocal (a second lesion needs findings of its own)", () => {
+test("single-sign exams are never multifocal (a second lesion needs findings of its own)", SWEEP, () => {
   for (const [i, s] of oneSigns().entries()) {
     const o: any = localize(exam(`one-${i}`, [s]), { registry: REGISTRY });
     assert.notEqual(o.status, "multifocal", `${s.ptr}=${JSON.stringify(s.value)}`);

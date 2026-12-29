@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { localize } from "../src/index.ts";
 import { REGISTRY, validateExam, errs } from "./helpers.ts";
 import { exam, oneSigns, twoSigns } from "./battery.ts";
+import { SWEEP } from "./tier.ts";
 
 const run = (o: Record<string, unknown>) => {
   const e = exam("qa4", Object.entries(o).map(([ptr, value]) => ({ ptr, value })) as any);
@@ -69,7 +70,7 @@ test("texts: the crossed straight leg raise names its leg; one acute phase notic
   assert.ok(w.warnings.filter((x: any) => x.code === "ACUTE_PHASE_UMN_MAY_BE_FLACCID").length <= 1);
 });
 
-test("battery sample: the first hypothesis has the highest confidence, both sides of a tie are kept, no option is compared with itself", () => {
+test("battery sample: the first hypothesis has the highest confidence, both sides of a tie are kept, no option is compared with itself", SWEEP, () => {
   const all = twoSigns(oneSigns()).filter((_, i) => i % 40 === 0);
   for (const p of all) {
     const o = localize(exam("s", p), { registry: REGISTRY }) as any, tag = JSON.stringify(p);

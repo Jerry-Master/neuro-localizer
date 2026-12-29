@@ -10,8 +10,9 @@
     "typecheck": "tsc -p tsconfig.json",
     "build": "tsc -p tsconfig.build.json",
     "test": "node --test \"test/**/*.test.ts\"",
+    "test:full": "NEUROLOC_FULL=1 node --test \"test/**/*.test.ts\"",
     "localize": "node src/cli.ts localize",
-    "regen-expected": "node test/regen-expected.ts && node test/regen-ui-shortcuts.ts",
+    "regen-expected": "node test/regen-golden.ts",
     "docs": "node scripts/gen-rules-md.ts && node scripts/gen-review-doc.ts && node scripts/evidence-index.ts"
   },
   "engines": { "node": ">=23.6" },

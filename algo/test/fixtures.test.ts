@@ -1,12 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CASES, REGISTRY, ancestors, VIEWER_REGISTRY, EXPECTED_TOP, marginOK, load, run, mask, validateExam, validateOut, errs, atlasIdExists, atlasIds, spanOK, citedPointers, get } from "./helpers.ts";
+import { readdirSync } from "node:fs";
+import { CASES, REGISTRY, ROOT, ancestors, VIEWER_REGISTRY, EXPECTED_TOP, marginOK, load, run, clinical, goldenOf, GOLDEN_FILE, validateExam, validateOut, errs, atlasIdExists, atlasIds, spanOK, citedPointers, get } from "./helpers.ts";
 
 import { TESTED_REGISTRY_VERSION, DEFAULT_REGISTRY_VERSION } from "../src/engine.ts";
 
 test("there are 56 fixtures, each with a reviewed expected top-1", () => {
   assert.equal(CASES.length, 56);
   assert.deepEqual(Object.keys(EXPECTED_TOP).sort(), CASES);
+});
+test("golden.json holds exactly one summary per golden case (fixtures, cognition, series, UI shortcuts)", () => {
+  const names = (dir: string, ext: string, pre: string) => readdirSync(ROOT + dir).filter((f) => f.endsWith(ext)).map((f) => pre + f.slice(0, -ext.length));
+  const want = [...CASES, ...names("fixtures/cognition", ".input.json", "cognition/"), ...names("fixtures/series", ".series.json", "series/"),
+    ...names("test/ui-shortcuts", ".input.json", "ui-shortcuts/")].sort();
+  assert.deepEqual(Object.keys(load(GOLDEN_FILE)).sort(), want, "npm run regen-expected");
 });
 test("foot_drop_l5_dermatome keeps L5 as a differential", () => {
   const out = run("foot_drop_l5_dermatome");
@@ -28,12 +35,10 @@ test("side enum {L,R,bilateral,midline} is used by at least one fixture output p
 for (const name of CASES) {
   test(`${name}`, async (t) => {
     const input = load(`fixtures/${name}.input.json`);
-    const expected = load(`fixtures/${name}.expected.json`);
     const out = run(name);
     await t.test("input conforms to exam.schema.json", () => assert.ok(validateExam(input), errs(validateExam)));
     await t.test("output conforms to localization.schema.json", () => assert.ok(validateOut(out), errs(validateOut)));
-    await t.test("expected conforms to localization.schema.json", () => assert.ok(validateOut(expected), errs(validateOut)));
-    await t.test("output matches expected (golden)", () => assert.deepEqual(mask(out), mask(expected)));
+    await t.test("clinical summary matches golden.json", () => assert.deepEqual(clinical(out), goldenOf(name), "if intended: npm run regen-expected"));
     await t.test("deterministic", () => assert.deepEqual(run(name), out));
     await t.test("registry_version comes from the registry", () => {
       assert.equal(out.registry_version, REGISTRY.registry_version);
@@ -43,11 +48,9 @@ for (const name of CASES) {
       const missing = citedPointers(out).filter((p) => get(input, p) === undefined);
       assert.deepEqual(missing, []);
     });
-    await t.test("every emitted/expected atlas ID exists in the registry", () => {
-      for (const o of [out, expected]) {
-        assert.deepEqual(atlasIds(o).filter((id) => !atlasIdExists(id)), [], "regions");
-        assert.deepEqual((o.highlight.spans ?? []).filter((s: any) => !spanOK(s)), [], "spans");
-      }
+    await t.test("every emitted atlas ID exists in the registry", () => {
+      assert.deepEqual(atlasIds(out).filter((id) => !atlasIdExists(id)), [], "regions");
+      assert.deepEqual((out.highlight.spans ?? []).filter((s: any) => !spanOK(s)), [], "spans");
     });
     await t.test("fallback_atlas_id (if any) is a `parent` ancestor, never a display_approx fallback", () => {
       for (const r of out.highlight.regions) if (r.fallback_atlas_id) assert.ok(ancestors(r.atlas_id).includes(r.fallback_atlas_id), r.atlas_id);

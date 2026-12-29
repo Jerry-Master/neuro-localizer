@@ -7,7 +7,7 @@ import { readdirSync } from "node:fs";
 import { localize } from "../src/index.ts";
 import { normalize } from "../src/normalize.ts";
 import { LEAVES } from "../src/data/leaves.ts";
-import { CASES, EXPECTED_TOP, REGISTRY, ROOT, load } from "./helpers.ts";
+import { CASES, EXPECTED_TOP, REGISTRY, ROOT, goldenOf, load } from "./helpers.ts";
 
 export interface Item { id: string; exam: any; truth?: { rule: string; side: string }; kind: "full" | "drop" | "noise" | "mirror" | "negative" }
 
@@ -37,8 +37,8 @@ export function bench(seed = 7): Item[] {
   const pick = <X>(xs: X[]) => xs[Math.floor(r() * xs.length)];
   for (const name of CASES) {
     r = rng(seed ^ hash(name));
-    const input = load(`fixtures/${name}.input.json`), exp = load(`fixtures/${name}.expected.json`);
-    const truth = { rule: EXPECTED_TOP[name], side: exp.hypotheses[0].side };
+    const input = load(`fixtures/${name}.input.json`);
+    const truth = { rule: EXPECTED_TOP[name], side: goldenOf(name).top[0].split(" ")[1] }; // golden.json top: "<rules> <side> …"
     out.push({ id: name, exam: input, truth, kind: "full" });
     const abn = normalize(input).abnormal.map((f) => f.pointer), all = leafPtrs(input);
     for (const rate of [0.25, 0.5, 0.75]) for (let k = 0; k < 4; k++) {

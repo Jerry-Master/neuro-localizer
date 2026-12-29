@@ -7,6 +7,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { localize } from "../src/index.ts";
 import { REGISTRY, load, atlasIds } from "./helpers.ts";
 import { oneSigns, twoSigns, exam, sharded } from "./battery.ts";
+import { SWEEP } from "./tier.ts";
 
 const R = JSON.parse(readFileSync(new URL("../../viewer3d/pipeline/renderable-ids.json", import.meta.url), "utf8"));
 const REG = JSON.parse(readFileSync(new URL("../../viewer3d/public/registry.json", import.meta.url), "utf8"));
@@ -38,7 +39,7 @@ test("every atlas id highlighted for the fixtures (single + multifocal) is drawa
     ...readdirSync(new URL("../fixtures/multifocal/", import.meta.url)).map((f) => `fixtures/multifocal/${f}`)];
   for (const f of files) { const o: any = localize(load(f), { registry: REGISTRY }); for (const a of ids(o)) assert.ok(drawable(a), `${f}: ${a}`); }
 });
-test("every atlas id highlighted across the single- and two-sign battery is drawable", () => {
+test("every atlas id highlighted across the single- and two-sign battery is drawable", SWEEP, () => {
   const ONE = oneSigns(); const bad = new Set<string>();
   for (const [i, s] of sharded([...ONE.map((x) => [x]), ...twoSigns(ONE)]).entries()) {
     const o: any = localize(exam(`c${i}`, s), { registry: REGISTRY });

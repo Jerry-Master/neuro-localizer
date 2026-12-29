@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { localize } from "../src/index.ts";
-import { ROOT, load, mask, REGISTRY, CASES, validateExam, validateOut, errs, atlasIdExists, atlasIds, get, citedPointers } from "./helpers.ts";
+import { ROOT, load, clinical, goldenOf, REGISTRY, CASES, validateExam, validateOut, errs, atlasIdExists, atlasIds, get, citedPointers } from "./helpers.ts";
 import { CASES_B03, b03Exam } from "./b03/run.ts";
 
 const NAMES = readdirSync(`${ROOT}test/ui-shortcuts`).filter((f) => f.endsWith(".input.json")).map((f) => f.replace(".input.json", "")).sort();
@@ -18,7 +18,7 @@ test("5 shortcut exams, each with a golden", () => assert.equal(NAMES.length, 5)
 for (const n of NAMES) test(`${n}: input/output schema, golden, determinism, atlas ids, cited pointers`, () => {
   const input = ex(n), out = run(input);
   assert.ok(validateExam(input), errs(validateExam)); assert.ok(validateOut(out), errs(validateOut));
-  assert.deepEqual(mask(out), mask(load(`test/ui-shortcuts/${n}.expected.json`)));
+  assert.deepEqual(clinical(out), goldenOf(`ui-shortcuts/${n}`), "if intended: npm run regen-expected");
   assert.deepEqual(run(input), out);
   for (const id of atlasIds(out)) assert.ok(atlasIdExists(id), id);
   assert.deepEqual(citedPointers(out).filter((p) => get(input, p) === undefined), []);
