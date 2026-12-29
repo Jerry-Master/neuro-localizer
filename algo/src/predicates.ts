@@ -2,6 +2,7 @@
 // whether it holds, the input pointers it cites and optional template params.
 // Thresholds follow docs/medical-review.md "01-data-contract v0 — revisión MedBot".
 import { get, mrc, isWeak, dtrRank, opp, type Side, type Normalized, type Mrc } from "./normalize.ts";
+import { globMatch, segs } from "./pointer.ts";
 import { MUSCLES, MUSCLE, ARM, LEG, ARM_DISTAL, LEG_DISTAL, DTR, ARM_DTR, LEG_DTR } from "./data/muscles.ts";
 import { segIndex, segShift } from "./segments.ts";
 import { zonesOf, type Zone } from "./sensory.ts";
@@ -642,7 +643,7 @@ const noSensoryRegions = (ctx: Ctx): Res => {
  * «roots carry every modality» cannot be confident when the loss is dissociated like this (MedBot fix-verify). */
 /** ALG-F-11: at least `min` findings under these globs were examined and NONE is abnormal (cites them). */
 const examinedNormal = (ctx: Ctx, a: any): Res => {
-  const res = (a.globs as string[]).map((g) => new RegExp("^" + g.split("/").slice(1).map((s) => (s === "**" ? "(?:/[^/]+)*" : s === "*" ? "/[^/]+" : "/" + s)).join("") + "$"));
+  const res = (a.globs as string[]).map(plainGlobRe);
   const hit = [...ctx.norm.facts.keys()].filter((p) => res.some((re) => re.test(p)));
   const bad = new Set(ctx.norm.abnormal.map((f) => f.pointer));
   return hit.length >= (a.min ?? 1) && !hit.some((p) => bad.has(p)) ? yes(hit) : NO;
@@ -735,10 +736,13 @@ const moreAffected = (ctx: Ctx, a: any): Res => {
 };
 
 // ---------------------------------------------------------------- coarse fallback (rules-coarse.ts)
-const gm = (pat: string[], seg: string[]): boolean => {
-  if (!pat.length) return !seg.length;
-  if (pat[0] === "**") return gm(pat.slice(1), seg) || (seg.length > 0 && gm(pat, seg.slice(1)));
-  return seg.length > 0 && (pat[0] === "*" || pat[0] === seg[0]) && gm(pat.slice(1), seg.slice(1));
+const gm = globMatch;
+/** examinedNormal's globs: segments taken literally into the RegExp (no «#side», no escaping), compiled once per glob. */
+const PLAIN_RE = new Map<string, RegExp>();
+const plainGlobRe = (g: string): RegExp => {
+  let re = PLAIN_RE.get(g);
+  if (!re) PLAIN_RE.set(g, (re = new RegExp("^" + segs(g).map((s) => (s === "**" ? "(?:/[^/]+)*" : s === "*" ? "/[^/]+" : "/" + s)).join("") + "$")));
+  return re;
 };
 const subS = (ctx: Ctx, t: string) => (ctx.S ? t.replaceAll("{S}", ctx.S).replaceAll("{O}", opp(ctx.S)) : t);
 /** Abnormal findings matching any item: glob g ({S}/{O} substituted), optional allowed values v, optional object field match obj.
@@ -747,10 +751,10 @@ const abn = (ctx: Ctx, a: any): Res => {
   const items: { g: string; v?: unknown[]; obj?: Record<string, unknown> }[] = a.items;
   const ex: string[] = (a.exclude ?? []).map((g: string) => subS(ctx, g));
   const hits = ctx.norm.abnormal.filter((f) => {
-    const seg = f.pointer.split("/").slice(1);
-    if (ex.some((g) => gm(g.split("/").slice(1), seg))) return false;
+    const seg = segs(f.pointer);
+    if (ex.some((g) => gm(segs(g), seg))) return false;
     return items.some((it) => {
-      if (!gm(subS(ctx, it.g).split("/").slice(1), seg)) return false;
+      if (!gm(segs(subS(ctx, it.g)), seg)) return false;
       if (it.v && !it.v.map((x) => (typeof x === "string" ? subS(ctx, x) : x)).includes(f.value)) return false;
       if (it.obj) for (const [k, want] of Object.entries(it.obj)) {
         const got = (f.value as any)?.[k];

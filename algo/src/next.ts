@@ -15,6 +15,7 @@ import { isArea } from "./sensory.ts";
 import { MUSCLES } from "./data/muscles.ts";
 import { RADIC_ROOTS } from "./data/roots.ts";
 import { get, normalize } from "./normalize.ts";
+import { globRe, segs } from "./pointer.ts";
 import type { Cond } from "./dsl.ts";
 
 export interface Outcome { value: unknown; abnormal: boolean; top: { label: string; level: string; side: string; confidence: number } | null; confident: string | null; status: string }
@@ -47,7 +48,7 @@ const dist = (o: any): Map<string, number> => {
   return m;
 };
 const setPtr = (o: any, ptr: string, v: unknown) => {
-  const ks = ptr.split("/").slice(1); let c = o;
+  const ks = segs(ptr); let c = o;
   for (const k of ks.slice(0, -1)) c = c[k] = c[k] && typeof c[k] === "object" ? c[k] : {};
   c[ks[ks.length - 1]] = structuredClone(v);
 };
@@ -59,7 +60,6 @@ const condPointers = (c: Cond, out: string[]) => {
   else if ("val" in c) out.push(c.val);
   else if ("fn" in c) for (const it of ((c.args as any)?.items ?? []) as { g: string }[]) out.push(it.g);
 };
-const globRe = (g: string) => new RegExp("^" + g.split("#")[0].split("/").slice(1).map((s) => (s === "**" ? "(?:/[^/]+)*" : s === "*" ? "/[^/]+" : "/" + s.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))).join("") + "$");
 
 /** Globs (with {S}/{O} bound to both sides) relevant to one rule. Specific clues first. */
 function relevant(h: { rule_ids: string[] }, sides: ("L" | "R")[] = ["L", "R"]): { strong: string[]; weak: string[] } {

@@ -11,6 +11,7 @@ import { CATCH_ALL } from "./rules-coarse.ts";
 import { LEAVES } from "./data/leaves.ts";
 import { isArea } from "./sensory.ts";
 import { opp, SIDES, get } from "./normalize.ts";
+import { globRe, segs } from "./pointer.ts";
 import { SIDE_F, SIDE_LADO, render, type Locale } from "./i18n.ts";
 import type { Params } from "./predicates.ts";
 import { DISCRIMINATORS } from "./discriminators.ts";
@@ -66,7 +67,7 @@ export function clueGlobs(rule: RuleLike, tpl: RuleLike["hyp"], S: "L" | "R" | u
   strong.filter((g) => !g.endsWith("/**")).forEach((g) => add(g, 2));
   return out;
 }
-export const globRe = (g: string) => new RegExp("^" + g.split("#")[0].split("/").slice(1).map((s) => (s === "**" ? "(?:/[^/]+)*" : s === "*" ? "/[^/]+" : "/" + s.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))).join("") + "$");
+export { globRe };
 
 /** Typed exam template for the UI (i18n): never free text. */
 export function examTemplate(p: string): { template_id: string; params: Record<string, string> } {
@@ -118,7 +119,7 @@ export interface DiscInput {
 }
 
 export const setPtr = (o: any, ptr: string, v: unknown) => {
-  const ks = ptr.split("/").slice(1); let c = o;
+  const ks = segs(ptr); let c = o;
   for (const k of ks.slice(0, -1)) c = c[k] = c[k] && typeof c[k] === "object" ? c[k] : {};
   c[ks[ks.length - 1]] = structuredClone(v);
 };

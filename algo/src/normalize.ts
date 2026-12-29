@@ -2,6 +2,7 @@
 // classify abnormal findings, normalize MRC grades and compute sensory levels.
 import { signAbnormal } from "./signs-data.ts";
 import { segIndex, segShift, isSegment } from "./segments.ts";
+import { segs } from "./pointer.ts";
 
 export type Side = "L" | "R";
 export const SIDES: readonly Side[] = ["L", "R"];
@@ -14,7 +15,7 @@ export interface LevelInfo { segment: string; pointers: string[]; source: "input
 
 export const get = (doc: unknown, pointer: string): unknown => {
   let cur: any = doc;
-  for (const k of pointer.split("/").slice(1)) {
+  for (const k of segs(pointer)) {
     if (cur === null || typeof cur !== "object" || !(k in cur)) return undefined;
     cur = cur[k];
   }
