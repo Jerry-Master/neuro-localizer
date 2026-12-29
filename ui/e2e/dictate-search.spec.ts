@@ -112,6 +112,7 @@ test('dictado: «hipoestesia en silla de montar y retención de orina» conserva
   await process(page).tap()
   const review = page.locator('.nl-review').first()
   await review.getByRole('button', { name: 'Bilateral · todas modalidades · Hipo' }).tap()
+  await review.locator('.nl-row-review').getByRole('button', { name: 'Confirmar', exact: true }).tap()
   await expect(review).toContainText('Vejiga')
   const confirm = page.locator('.nl-review-foot .nl-btn-primary')
   await expect(confirm).toContainText(/1 hallazgo/i)

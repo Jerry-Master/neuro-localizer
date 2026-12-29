@@ -15,7 +15,7 @@ async function leaveReviewWithoutGrading(page: import('@playwright/test').Page) 
     // Single proposals (UI-B-01) have their own «Confirmar» button instead of a term chip.
     const single = page.locator('.nl-review .nl-row-review').filter({ has: page.locator('.nl-rrow-proposal') })
     if (await single.count()) { await single.first().getByRole('button', { name: 'Confirmar', exact: true }).tap(); continue }
-    const groups = page.locator('.nl-review .nl-row-review .nl-chips')
+    const groups = page.locator('.nl-review .nl-row-review')
     let tapped = false
     const n = await groups.count()
     for (let g = 0; g < n; g++) {
@@ -24,6 +24,7 @@ async function leaveReviewWithoutGrading(page: import('@playwright/test').Page) 
       const label = (await chips.first().innerText()).replace(/\s+/g, ' ').trim()
       if (GRADE_CHIP.test(label)) continue
       await chips.first().tap()
+      await groups.nth(g).getByRole('button', { name: 'Confirmar', exact: true }).tap()
       tapped = true
       break
     }

@@ -87,6 +87,7 @@ export const STRINGS = {
   'review.keep': e('Seguir en la exploración', 'Continue with the examination'),
   'review.questions': e('Necesita tu decisión', 'Needs your decision'),
   'review.notUnderstood': e('Texto sin interpretar (no se ha añadido nada)', 'Text not interpreted (nothing was added)'),
+  'review.noPatch': e('Al confirmar se cerrará la pregunta sin añadir datos a la exploración.', 'Confirming will close this question without adding data to the exam.'),
   'review.confirmedToast': e('Hallazgo confirmado', 'Finding confirmed'),
   'review.allConfirmedToast': e('Hallazgos confirmados', 'Findings confirmed'),
   'review.nothingAdded': e('No se ha añadido ningún hallazgo.', 'No findings were added.'),
