@@ -54,6 +54,7 @@ export function App() {
   const [l] = useState<Locale>(params.get('lang') === 'en' ? 'en' : 'es')
   // One patient = one or more dated exams. The form always edits the active date (`state`).
   const [series, dispatch] = useReducer(seriesReducer, undefined, initialSeries)
+  const saved = useRef(series)
   const state = activeExam(series).state
   const multi = series.exams.length > 1
   const [evoView, setEvoView] = useState(false)
@@ -131,7 +132,7 @@ export function App() {
   const payload = useMemo(() => shownPayload(result, sentExam), [result, sentExam])
   const reviewSubtitle = trn('review.subtitle', toReview, l, { pending: state.pending.length })
 
-  const startNew = () => { dispatch({ type: 'reset' }); setConfirmDefaults(false); setResult(null); setMobileResult(false); setResView(false); setEvoView(false); setOpen('') }
+  const startNew = () => { saved.current = initialSeries(); dispatch({ type: 'openFile', series: saved.current }); setConfirmDefaults(false); setResult(null); setMobileResult(false); setResView(false); setEvoView(false); setOpen('') }
   const openExample = async (id: string) => {
     const e = EXAMPLES.find((x) => x.id === id), s = SERIES_EXAMPLES.find((x) => x.id === id)
     if (e) dispatch({ type: 'load', exam: await e.load() })
@@ -144,9 +145,17 @@ export function App() {
     const a = document.createElement('a'); a.href = url; a.download = fileName(series); a.click()
     window.setTimeout(() => URL.revokeObjectURL(url), 30_000)
     const open = series.exams.reduce((n, d) => n + d.state.pending.length, 0)
-    toast(open ? ux('file.savedOpen', l, { n: open }) : ux('file.saved', l))
+    const unparsed = series.exams.some(d => d.state.unparsed.length)
+    saved.current = series
+    if (open || unparsed) {
+      setAlertMsg([open && ux('file.savedOpen', l), unparsed && ux('file.savedUnparsed', l)].filter(Boolean).join(' '))
+    } else {
+      setAlertMsg(null)
+      toast(ux('file.saved', l))
+    }
   }
   const openFile = (o: Opened) => {
+    saved.current = o.series
     dispatch({ type: 'openFile', series: o.series })
     setConfirmDefaults(false); setResult(null); setMobileResult(false); setResView(false); setOpen(''); setPanel(null); setEvoView(o.series.exams.length > 1)
     if (o.skipped) setAlertMsg(ux('file.skipped', l, { n: o.skipped })); else { setAlertMsg(null); toast(ux('file.opened', l)) }
@@ -177,6 +186,22 @@ export function App() {
     closeSheets: () => { setPanel(null); setDateSheet(null); setConfirmAsk(null) },
     closeMenu: () => setMenu(false),
   })
+
+  // The tutorial temporarily replaces the exam. Keep protecting the one put aside.
+  const realSeries = useRef(series)
+  useEffect(() => {
+    if (!touring) realSeries.current = series
+    const current = realSeries.current
+    const omitted = current.exams.some(d => d.state.pending.length || d.state.unparsed.length)
+    if (!omitted && current.exams === saved.current.exams && current.onset === saved.current.onset) return
+    const warn = (event: BeforeUnloadEvent) => {
+      if (!omitted && toFile(current) === toFile({ ...saved.current, active: current.active })) return
+      event.preventDefault()
+      event.returnValue = true
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [series, touring])
 
   const showEvo = () => { setMobileResult(false); setResView(false); setEvoView(true); window.scrollTo(0, 0) }
 

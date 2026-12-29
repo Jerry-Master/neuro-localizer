@@ -43,3 +43,15 @@ test('abrir un archivo pide permiso si ya hay algo escrito, aunque solo esté an
   await expect(page.getByRole('alert')).toContainText('no se reconocen')
   await expect(page.locator('.nl-localize-count')).toHaveText('1')
 })
+
+test('solo avisa de cambios sin guardar, sin almacenar el caso en el navegador', async ({ page }) => {
+  await openApp(page)
+  const warns = () => page.evaluate(() => !window.dispatchEvent(new Event('beforeunload', { cancelable: true })))
+  expect(await warns()).toBe(false)
+  await openSection(page, 'maneuvers')
+  await page.locator('[data-ptr="/signs/maneuvers/lhermitte"]').getByRole('button', { name: 'Alterado' }).tap()
+  expect(await warns()).toBe(true)
+  await page.locator('.nl-menu > button').tap()
+  await Promise.all([page.waitForEvent('download'), page.locator('[data-file="save"]').tap()])
+  expect(await warns()).toBe(false)
+})
