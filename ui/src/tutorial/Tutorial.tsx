@@ -32,6 +32,7 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
   const [run, setRun] = useState(0)
   const [ready, setReady] = useState(false)
   const [trying, setTrying] = useState(false)
+  const firstTry = useRef<string | null>(null)
   const [done, setDone] = useState(false)       // the demo has played once
   const [moving, setMoving] = useState(false)   // the bubble has just moved: taps on it wait a moment
   const [pos, setPos] = useState<(Placed & { step: number }) | null>(null)
@@ -70,6 +71,7 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
       await new Promise((ok) => window.setTimeout(ok, 250)); if (ctl.signal.aborted) return
       setDone(true)
       if (!s.tryIt) return
+      firstTry.current ??= s.id
       setTrying(true)
       // Gestures of the viewer repeat until the doctor touches something. Steps that travel (search, pathway) play once.
       if (instant || !['rotate', 'layers', 'explode'].includes(s.id)) return
@@ -216,7 +218,7 @@ export default function Tutorial({ l, start, onStep, setScene, onExit }: {
             )}
             <p aria-live="polite">{tut(step.text(media('(pointer: coarse)')), l)}</p>
             {waiting && <span className="nl-tut-note" role="status">{tut('loading', l)}</span>}
-            {trying && !waiting && <span className="nl-tut-note nl-tut-try">{tut('try', l)}</span>}
+            {trying && !waiting && firstTry.current === step.id && <span className="nl-tut-note nl-tut-try">{tut('try', l)}</span>}
           </div>
           <button type="button" className="nl-tut-icon" onClick={() => onExit(false)} aria-label={tut('exit', l)} title={tut('exit', l)}><X size={18} aria-hidden="true" /></button>
         </div>

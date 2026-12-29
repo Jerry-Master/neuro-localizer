@@ -44,6 +44,19 @@ test('tutorial: empieza en el primer paso y el dedo marca el signo', async ({ pa
   await shot(page, 'tut-02-marcar')
 })
 
+test('tutorial: la invitación a probar aparece solo en el primer paso interactivo', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await startAt(page, 'rotate')
+  await openApp(page)
+  await page.getByRole('button', { name: 'Seguir', exact: true }).tap()
+  await played(page, 'rotate')
+  await expect(page.getByText('Ahora puedes probarlo tú.')).toBeVisible()
+  await next(page).tap()
+  await played(page, 'layers')
+  await expect(page.getByText('Ahora puedes probarlo tú.')).toHaveCount(0)
+  await expect(page.locator('.nl-tut-block')).toHaveClass(/is-open/)
+})
+
 test('tutorial: el deslizador separa las estructuras', async ({ page }) => {
   await startAt(page, 'explode')
   await openApp(page)
