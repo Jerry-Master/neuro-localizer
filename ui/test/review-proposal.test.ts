@@ -56,3 +56,19 @@ describe('conflict «Hay dos valores distintos»: choosing the dictated value ap
     expect(nor.entries['/cranial_nerves/pupils/size/R']).toMatchObject({ v: 'normal', ok: true })
   })
 })
+
+it('UI-B-28: confirmar 4/5 aplica los doce valores derechos y deja Babinski pendiente', () => {
+  const text = 'hemiparesia derecha, Babinski izquierdo'
+  const state = reducer(emptyState(), { type: 'import', src: 'voice', text, ...parseText(text) })
+  const [grade] = state.pending
+  const option = grade.options.findIndex(o => o.label?.es === '4/5')
+  const after = reducer(state, { type: 'resolve', id: grade.id, option })
+  const muscles = Object.entries(after.entries).filter(([ptr, entry]) => ptr.startsWith('/motor/groups/') && entry.src === 'voice')
+  expect(muscles).toHaveLength(12)
+  for (const [ptr, entry] of muscles) {
+    expect(ptr).toMatch(/\/R$/)
+    expect(entry).toMatchObject({ v: '4', ok: true })
+  }
+  expect(Object.values(after.entries).filter(e => !e.ok)).toHaveLength(1)
+  expect(reducer(state, { type: 'dismiss', id: grade.id }).entries).toEqual(state.entries)
+})
