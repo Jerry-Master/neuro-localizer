@@ -95,3 +95,14 @@ describe('evidence says only what was recorded', () => {
     expect(say(['/cranial_nerves/eom/horizontal_gaze_palsy'], exam, 'en').join()).toMatch(/to the right/)
   })
 })
+
+it('keeps separate spinal levels separate in ALS', () => {
+  const { out, h, exam } = run('als')
+  expect(affectedOf(out, h, exam, reg as any, 'es').affected).toContain('Asta anterior C6, L4, ambos lados — segunda motoneurona')
+})
+
+it('names both sides of facial weakness', () => {
+  const exam = { cranial_nerves: { VII: { lower_face: { R: 'weak', L: 'weak' } } } }
+  const h = { explains: ['R', 'L'].map(s => '/cranial_nerves/VII/lower_face/' + s) }
+  expect(evidencePhrases(h, exam, 'es').map(x => x.text)).toEqual(['Parálisis facial derecha', 'Parálisis facial izquierda'])
+})

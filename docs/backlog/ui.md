@@ -3,9 +3,7 @@
 Ver [README](README.md) para el formato y el flujo. El visor 3D va en [3d.md](3d.md).
 
 ## Bug
-- [ ] UI-B-13 · Diplejía facial: un lado sale en campos crudos — con parálisis facial bilateral la evidencia nombra la izquierda y deja la derecha sin traducir (`ui/src/result/evidence.ts:80`) (revisión de #34–#40, ronda 2).
 - [ ] UI-B-14 · Aviso al guardar con preguntas abiertas — `file.savedOpen` es un aviso de 2 s; debe quedarse hasta «Cerrar», como los de error (`ui/src/App.tsx`). Además: al guardar no se avisa de que `unparsed` no se guarda, `fromFile` no aplica `reconcile` ni guarda `replacedDefault`, y acepta `entries: []` (`ui/src/model/file.ts`) (revisión de #34–#40, ronda 2).
-- [ ] UI-B-15 · Niveles medulares no contiguos — `Math.min`/`Math.max` los une en un solo tramo (`ui/src/result/affected.ts:64`) (revisión de #34–#40, ronda 2).
 - [ ] UI-B-16 · Texto perdido en silencio — el dictado descarta fragmentos antes de llegar a `unparsed` («Rinne negativo, derecho positivo» pierde el primer valor; «sin debilidad») y nadie avisa; con varias fechas, la comprobación final solo mira la activa (`ui/src/parse/hearing.ts`, `ask-where.ts`, `ui/src/components/FinalCheck.tsx`) (revisión de #34–#40, ronda 2).
 - [ ] UI-B-22 · Matriz: un hallazgo sale a favor y en contra — con «Mirada desviada a la izquierda», la fila de la mirada da ✓ a la subcortical y la fila «signos corticales (desviación de la mirada…)» le da ✗. Pasaba con el caso de práctica anterior del tutorial (`Matrix` en `ui/src/components/ResultCota.tsx`).
 - [ ] UI-B-23 · Dictado en inglés: «Broca aphasia» deja «aphasia» como pregunta pendiente aunque ya ha entendido el tipo (`ui/src/parse/rules/mental.ts`).
