@@ -1,38 +1,29 @@
-# @neuroloc/engine — deterministic lesion localization (Phase 1)
+# @neuroloc/engine — deterministic lesion localization
 
-A pure TypeScript library with no UI dependencies and no Node imports in `src/` (except `src/cli.ts`). It runs in the browser.
-Input: `schema/exam.schema.json`. Output: `schema/localization.schema.json` (0.2.1). Rule table: `RULES.md` (generated with `npm run docs`, not in git). Contract: `../docs/01-data-contract.md`.
+A pure TypeScript library with no UI dependencies and no Node imports in `src/` (except `src/cli.ts`); it runs in the browser.
+Input: `schema/exam.schema.json`. Output: `schema/localization.schema.json` (contract version: `SCHEMA_VERSION` in `src/engine.ts`).
+Contract: `../docs/01-data-contract.md`. **Where things live and what to touch for each kind of change: `../ARCHITECTURE.md`.**
 
 ```bash
 npm install                 # typescript, ajv, @types/node (dev only)
+npm test                    # fast tier (~10 s): goldens, schema, rules, evidence… sweeps over the synthetic battery are skipped
+npm run test:full           # everything, battery sweeps included (CI runs it in 3 shards)
 npm run typecheck           # tsc --noEmit (strict)
-npm test                    # fast tier (~10 s; sweeps over the battery skipped); npm run test:full = everything (CI)
-#                           node:test (Node ≥ 23.6, type stripping): fixtures, Ajv strict:true, registry IDs, margins, near-misses, terminology
-npm run build               # dist/ (ES modules + .d.ts) for the UI bundle
-npm run localize -- fixtures/left_mca.input.json            # CLI; registry defaults to ../docs/atlas-registry-draft.json
-npm run regen-expected      # regenerate fixtures/golden.json, the clinical summary of each case (review the diff clinically first!)
-node test/margins.ts        # top1/top2 weight table for every golden
+npm run regen-expected      # regenerate fixtures/golden.json, the clinical summary of each golden case (review the diff clinically!)
 npm run docs                # RULES.md, REVIEW-FOR-AI.md, ../docs/evidence/index.md (git-ignored; CI artifact "generated-docs")
+npm run localize -- fixtures/left_mca.input.json            # CLI; registry defaults to ../docs/atlas-registry-draft.json
+node test/margins.ts        # top1/top2 weight table for every golden
 ```
 
 ```ts
-import { localize } from "@neuroloc/engine";          // or ./src/index.ts
+import { localize, localizeSeries } from "./src/index.ts";
 const out = localize(exam, { registry });             // registry is optional: enables SEGMENT_NOT_VERTEBRAL and registry_version
 ```
 
-## Layout
-| File | Contents |
-|---|---|
-| `src/normalize.ts` | JSON Pointer `get`, facts, abnormal/normal classification, MRC → `{base, sub}`, recomputed sensory levels |
-| `src/predicates.ts` | Named clinical predicates (`umn`, `myotome`, `level`, `peroneal`, …) used by the rules |
-| `src/dsl.ts` | Rule types (Cond, DeriveRule, LocRule, HypTemplate, DiscRef) and helpers |
-| `src/rules.ts`, `src/rules-pns.ts` | **Declarative rules**: ID, conditions, hypothesis template, explains/contradicts, discriminators, highlight, es/en text, `validation`, `review` |
-| `src/discriminators.ts` | Shared discriminating findings (`DSC-*`, es/en labels); weights are set per hypothesis |
-| `src/engine.ts` | Interpreter: derive signs → localize → rank (RNK-PARS-001) → output, reasoning chain, warnings, highlight |
-| `src/data/muscles.ts`, `src/data/roots.ts` | Myotome and reflex tables (MedBot P1) and per-root rule data |
-| `src/i18n.ts` | es/en templates (MedBot terminology), side forms, nerve/aphasia names. Params hold codes; text is rendered |
-| `fixtures/` | 10 cases: `*.input.json` and golden `*.expected.json` |
-| `test/` | `fixtures.test.ts` (schema, golden, top-1, margin, registry pin + IDs, closed chain), `engine.test.ts` (statuses, near-misses, dominance), `terminology.test.ts` |
+## Tests
+- `fixtures/*.input.json` (56 golden cases) plus `fixtures/cognition/`, `fixtures/series/` and `test/ui-shortcuts/`: the expected answer of each is one line of `fixtures/golden.json` (status, headline, confident rung, top-3 with side, level, structure and confidence to 0.05, warnings, course of a series); `EXPECTED_TOP` in `test/helpers.ts` pins the reviewed top-1. `fixtures/multifocal/` and `fixtures/undetermined/` are checked by their own property tests (multifocal, calibration).
+- `test/battery.ts` builds the synthetic battery (every single finding and a sample of pairs); the sweep tests over it are marked `SWEEP` (`test/tier.ts`) and run only with `npm run test:full`.
+- File layout: `../ARCHITECTURE.md`, section «Motor».
 
 ## Conditions DSL (rules.ts)
 `{all:[…]}` · `{any:[…]}` · `{atLeast:n, of:[…]}` · `{not:c}` · `{val:"/pointer/{S}", in:[…]}` · `{sign:"SIGN.X", side:"S"|"O"|"any"}` · `{fn:"predicate", args}`.
@@ -50,6 +41,6 @@ Explains globs: `*` matches one pointer segment and `**` any number. `{ROOT_MUSC
 - ≥ 3 unexplained in h1 → `MULTIFOCAL_OR_UNEXPLAINED`, status `inconsistent_findings`.
 
 ## Registry and highlight
-- Pinned registry: `TESTED_REGISTRY_VERSION = DEFAULT_REGISTRY_VERSION = "0.4.4-draft"` (`src/engine.ts`); bump only with green tests. Ancestor walks follow `parent`, never `fallback_to` (`display_approx`). IDs are checked against `docs/atlas-registry-draft.json` and `viewer3d/public/registry.json`.
+- Pinned registry: `TESTED_REGISTRY_VERSION = DEFAULT_REGISTRY_VERSION` (`src/engine.ts`); bump only with green tests. Ancestor walks follow `parent`, never `fallback_to` (`display_approx`). IDs are checked against `docs/atlas-registry-draft.json` and `viewer3d/public/registry.json`.
 - Contract sides `L|R|bilateral|midline` map to highlight `l|r|m` via `toAtlasLat` (bilateral → both sides).
 - Highlight by rank: h1 lesion/pathway/spared/territory; lower ranks lesion → `candidate`, keep territory, drop pathway/spared. Cord tracts as `spans {atlas_id: sc.<lat>.<tract>, from, to}`. Accepted 02 §3 extensions: role `territory`, `fallback_atlas_id`, `lesion_pattern`, prerelease `registry_version`.
