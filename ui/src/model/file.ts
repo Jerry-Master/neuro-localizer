@@ -11,12 +11,12 @@ import { emptyState } from './types'
 const FORMAT = 'neurospot.exam-file/1'
 const SOURCES: Source[] = ['form', 'voice', 'ocr', 'shortcut', 'default']
 const KINDS: OnsetKind[] = ['approx', 'sudden', 'trauma']
-type FileEntry = { v: Value; src: Source; ok: boolean }
+type FileEntry = Pick<Entry, 'v' | 'src' | 'ok' | 'replacedDefault' | 'wasDefault'>
 
 export function toFile(s: SeriesState): string {
   return JSON.stringify({
     format: FORMAT, ...(s.onset ? { onset: s.onset } : {}), active: s.exams.findIndex((d) => d.id === s.active),
-    exams: s.exams.map((d) => ({ at: d.at, entries: Object.fromEntries(Object.entries(d.state.entries).map(([p, e]) => [p, { v: e.v, src: e.src, ok: e.ok }])) })),
+    exams: s.exams.map((d) => ({ at: d.at, entries: Object.fromEntries(Object.entries(d.state.entries).map(([p, e]) => [p, { v: e.v, src: e.src, ok: e.ok, replacedDefault: e.replacedDefault, wasDefault: e.wasDefault }])) })),
   }, null, 1)
 }
 export const fileName = (s: SeriesState) => `neurospot-${s.exams[s.exams.length - 1].at.slice(0, 10)}.json`
@@ -43,12 +43,15 @@ export function fromFile(text: string): Opened {
   if (j?.format !== FORMAT || !Array.isArray(j.exams) || !j.exams.length || j.exams.length > 200) throw new Error('not a neurospot file')
   let skipped = 0
   const exams = j.exams.map((x: any) => {
-    if (!isMoment(x?.at) || typeof x.entries !== 'object' || !x.entries) throw new Error('bad exam')
+    if (!isMoment(x?.at) || typeof x.entries !== 'object' || !x.entries || Array.isArray(x.entries)) throw new Error('bad exam')
     const entries: Record<string, Entry> = {}
     for (const [saved, was] of Object.entries<Partial<FileEntry>>(x.entries)) {
       const [p, e] = renamed(saved, was)
       if (!e || !validValue(p, e.v) || !SOURCES.includes(e.src as Source)) { skipped++; continue }
       entries[p] = { v: e.v, src: e.src as Source, ok: e.ok !== false }
+      const normal = lookupLeaf(p)?.ref.field.normal
+      if (normal !== undefined && e.replacedDefault === normal) entries[p].replacedDefault = normal
+      if (e.wasDefault === true && e.v === normal) entries[p].wasDefault = true
     }
     const state: ExamState = { ...emptyState(), entries: prune(entries) }
     return { at: x.at, state }

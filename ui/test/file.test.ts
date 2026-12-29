@@ -32,3 +32,18 @@ describe('save and open a file (UI-F-21)', () => {
     for (const bad of ['', '{}', '[]', 'hola', JSON.stringify(src), edit((j) => { j.exams = [] }), edit((j) => { j.exams[0].at = 'ayer' }), edit((j) => { j.exams[1].at = j.exams[0].at }), edit((j) => { j.onset.at = '2027-01' })]) expect(() => fromFile(bad), bad.slice(0, 40)).toThrow()
   })
 })
+
+it('rejects arrays and restores replaced defaults after reopening', () => {
+  expect(() => fromFile(edit(j => { j.exams[0].entries = [] }))).toThrow()
+  const ptr = '/motor/groups/elbow_flexion/R'
+  const s = seriesReducer(initialSeries(), { type: 'set', ptr, v: '3' })
+  expect(fromFile(toFile(s)).series.exams[0].state.entries[ptr].replacedDefault).toBe('5')
+})
+
+it('reconciles an inconsistent default sensory summary on import', () => {
+  const j = JSON.parse(toFile(initialSeries()))
+  j.exams[0].entries['/sensory/level/pain_temp/L'] = { v: 'T10', src: 'form', ok: true }
+  const { series, skipped } = fromFile(JSON.stringify(j))
+  expect(skipped).toBe(0)
+  expect(series.exams[0].state.entries['/sensory/overall/pain_temp'].v).toBe('abnormal')
+})
