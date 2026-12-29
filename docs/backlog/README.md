@@ -46,3 +46,6 @@ Una entrada por línea:
 - [ ] X-F-01 · Validación clínica y evaluación con casos reales — las reglas, los priors y la calibración son sintéticos y están «PENDIENTE de validación» (`docs/medical-review.md`, `docs/05-production-plan.md` §4).
 - [ ] X-F-02 · Trabajo regulatorio antes de cualquier uso clínico (`docs/05-production-plan.md` §4).
 - [ ] X-F-03 · Posible backend de voz (AWS Transcribe + Nova Micro, o Whisper en navegador/Lambda). Ramas borradas en la limpieza de 2026-12; solo locales y nunca subidas: se recuperan en el Mac de José con `git branch voz-aws 7441a02` mientras el reflog las conserve (~90 días). Contienen `5d1e434` (AWS) y `7441a02` (Whisper). Sin valor ahora; solo si se decide montar un backend.
+
+### Refactor
+- [ ] X-R-01 · Mapa para agentes — `ARCHITECTURE.md` (flujo exam → motor → UI → visor, recetas «para cambiar X toca Y», qué es generado), `CLAUDE.md` corto en `algo/`, `ui/` y `viewer3d/`, y `algo/README.md` al día (hoy dice «10 casos» y contrato 0.2.1) (plan de agilidad, PR 4).

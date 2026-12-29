@@ -5,7 +5,7 @@ name: CI (tests + e2e, no deploy)
 #   changes  → docs-only PRs skip everything below (the gate still reports green)
 #   algo-tests (matrix) → engine tests (algo) in 4 balanced shards: families (two halves of its exams) | battery | rest (atlas-coverage + others);
 #                         .github/scripts/algo-test-shards.sh fails if a test file is in no shard or in more than one
-#   ui-checks → vitest, typecheck (app + e2e); no browsers
+#   ui-checks → vitest, typecheck (app + e2e), generated docs as the "generated-docs" artifact; no browsers
 #   e2e-device (matrix) → one runner per Playwright project (iPhone 15 WebKit, Pixel 7 in two parts) and three for Desktop Chrome
 #                         (--shard; alone it took 05:31, the limit per runner is 5 min), inside the official Playwright
 #                         image (browsers preinstalled)
@@ -106,6 +106,18 @@ jobs:
         run: |
           npm run typecheck
           npm run typecheck:e2e
+      - name: Generated docs (RULES.md, REVIEW-FOR-AI.md, evidence index; not in git)
+        working-directory: algo
+        run: npm run docs
+      - name: Upload generated docs
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-docs
+          path: |
+            algo/RULES.md
+            algo/REVIEW-FOR-AI.md
+            docs/evidence/index.md
+          retention-days: 30
 
   e2e-device:
     name: e2e (${{ matrix.project }}${{ matrix.shard && format(' {0}', matrix.shard) || '' }})

@@ -1,6 +1,6 @@
 // Rule citations: a browser-safe view of evidence/<kind>/<ID>.json + evidence/sources.json, keyed by ID.
 // Pure (no node:fs): Node callers load the files with scripts/evidence-lib.ts (loadRuleCitations); the UI passes the parsed
-// JSON from Vite's import.meta.glob. Used by test/gen-review-doc.ts (REVIEW-FOR-AI.md) and by the review page.
+// JSON from Vite's import.meta.glob. Used by scripts/gen-review-doc.ts (REVIEW-FOR-AI.md) and by the review page.
 // Sources are cited, never quoted: `says` is our own wording of what the source states (X-B-01, evidence/README.md).
 
 export type Verdict = "supported" | "partial" | "corrected" | "needs-source";

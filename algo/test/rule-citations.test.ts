@@ -1,10 +1,8 @@
-// src/evidence.ts (rule citations keyed by rule ID) and their use in REVIEW-FOR-AI.md.
+// src/evidence.ts (rule citations keyed by rule ID). Their use in REVIEW-FOR-AI.md is checked by scripts/gen-review-doc.ts itself.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { toRuleCitations, VERDICTS } from "../src/evidence.ts";
-import { loadRuleCitations, ROOT } from "../scripts/evidence-lib.ts";
-import { RULES } from "../src/rules.ts";
+import { loadRuleCitations } from "../scripts/evidence-lib.ts";
 
 const CAT = { b: { authors: "Autor A", title: "Libro", edition: "3.ª ed.", publisher: "Ed", year: 2021, type: "textbook" }, w: { authors: null, title: "Web", type: "review", url: "https://x" } } as any;
 const doc = (o: Record<string, unknown> = {}) => ({
@@ -33,21 +31,5 @@ test("loadRuleCitations: every evidence/rules file is loaded with a known verdic
   for (const c of Object.values(m)) {
     assert.ok(VERDICTS.includes(c.verdict), c.ruleId);
     assert.ok(c.sources.length >= 1, `${c.ruleId}: no sources`);
-  }
-});
-
-test("REVIEW-FOR-AI.md: every rule has an Evidence line matching evidence/rules", () => {
-  const md = readFileSync(`${ROOT}algo/REVIEW-FOR-AI.md`, "utf8");
-  const cites = loadRuleCitations();
-  const sections = md.split(/\n(?=### )/);
-  for (const r of RULES as any[]) {
-    if (r.stage !== "derive" && r.stage !== "localize") continue;
-    const sec = sections.find((s) => s.startsWith(`### ${r.id} `));
-    assert.ok(sec, `${r.id}: no section (regenerate with node test/gen-review-doc.ts)`);
-    const c = cites[r.id];
-    if (c) {
-      assert.ok(sec.includes(`- Evidence (\`evidence/rules/${r.id}.json\`): **${c.verdict.toUpperCase()}**`), `${r.id}: evidence line missing or stale`);
-      for (const s of c.sources) assert.ok(sec.includes(s.ref), `${r.id}: source ${s.ref} missing`);
-    } else assert.ok(sec.includes("- Evidence: none"), `${r.id}: should say no evidence`);
   }
 });

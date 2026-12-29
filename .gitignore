@@ -54,3 +54,9 @@ Claude outputs/
 # Capturas temporales en rutas antiguas. Las nuevas (ui/e2e/build/) las cubre `build/` de arriba.
 docs/screenshots-qa/
 docs/screenshots-ui/
+
+# Generated reading views of the rules and evidence (source: algo/src/rules*.ts + evidence/). `cd algo && npm run docs`;
+# CI attaches them to each run as the "generated-docs" artifact.
+algo/REVIEW-FOR-AI.md
+algo/RULES.md
+docs/evidence/index.md
