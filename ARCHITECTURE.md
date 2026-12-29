@@ -57,8 +57,8 @@ formulario ─► ui/src/catalog (catalog.ts: campos, opciones, preajustes) ─�
 |---|---|
 | `App.tsx` | Composición de pantallas y casi todo el estado de la app (grande; ver backlog UI-R-06). |
 | `app/` | Contexto compartido (`ctx.tsx`) y ejemplos. |
-| `catalog/` | Catálogo de campos (`catalog.ts`, contrastado con el esquema por `test/catalog.test.ts`), tipos, ayudas, notas, léxico de MedBot (**generado**). |
-| `parse/` | Dictado: `split.ts` (cláusulas), `lexicon.ts` (frases y síndromes), `parser.ts` (reglas a mano, **el orden importa**), `catalogRules.ts` (todo campo dictable por su etiqueta), `when.ts` (fechas), `hearing.ts`, `negation.ts`. |
+| `catalog/` | Catálogo de campos, contrastado con el esquema por `test/catalog.test.ts`: una sección clínica por archivo en `sections/` (`mental`, `cognition`, `cranial`, `motor`, `reflexes`, `sensory`, `gait`, `other`), piezas comunes en `fields.ts` (enums, constructores, músculos, reflejos), patrones de una palabra en `syndromes.ts`; `catalog.ts` las reúne en orden y construye los índices. También tipos, ayudas, notas y léxico de MedBot (**generado**). |
+| `parse/` | Dictado: `split.ts` (cláusulas), `lexicon.ts` (frases y síndromes), `parser.ts` (orden de las reglas a mano, **el orden importa**, y `parseText`) con las reglas en `rules/<sección>.ts` (`mental`, `cranial`, `motor`, `reflexes`, `sensory`, `coordination`, `other`; comunes en `rules/shared.ts`), `catalogRules.ts` (todo campo dictable por su etiqueta), `when.ts` (fechas), `hearing.ts`, `negation.ts`. |
 | `model/` | Estado del formulario (`store.ts`), «normal sin confirmar» (`defaults.ts`), exam JSON (`exam.ts`), varias fechas (`series.ts`), preajustes, búsqueda, archivo. |
 | `result/` | Salida del motor → texto clínico (`present.ts`), evidencia (`evidence.ts`), afectado/respetado (`affected.ts`), grafo (`explain.ts`), resaltado del visor (`highlight.ts`). |
 | `components/` | Piezas de React; `Viewer.tsx` envuelve el visor 3D. |
@@ -83,7 +83,7 @@ Tests: `ui/test/*.test.ts` (vitest) y `ui/e2e/*.spec.ts` (Playwright: iPhone 15 
 **Campo nuevo de la exploración**
 1. `algo/schema/exam.schema.json`; luego `node test/gen-leaves.ts` en `algo/` (regenera `src/data/leaves.ts`).
 2. Si es anormal con otra lógica que «distinto de normal»: `leafAbnormal` en `algo/src/normalize.ts` (o `signs-data.ts` para `/signs/…`).
-3. UI: `ui/src/catalog/catalog.ts` (etiqueta, control, opciones). El dictado lo entiende solo por `catalogRules.ts`; para abreviaturas, una regla en `parser.ts` o una entrada de `lexicon-data.json`.
+3. UI: `ui/src/catalog/sections/<sección>.ts` (etiqueta, control, opciones). El dictado lo entiende solo por `catalogRules.ts`; para abreviaturas, una regla en `ui/src/parse/rules/<sección>.ts` o una entrada de `lexicon-data.json`.
 4. Si el formulario debe empezar «normal sin confirmar»: `ui/src/model/defaults.ts`.
 
 **Término del dictado:** sinónimos en `ui/src/parse/lexicon-data.json` o `catalogRules.ts`, con su fuente en `evidence/lexicon/`. `parser.ts` prueba sus reglas a mano y luego el catálogo; el catálogo gana solo si las reglas a mano no leyeron ese campo (`parseRest`).
