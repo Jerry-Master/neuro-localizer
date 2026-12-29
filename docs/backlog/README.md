@@ -42,6 +42,9 @@ Una entrada por línea:
 
 ## Transversal
 
+### Bug
+- [ ] X-B-01 · Verificar los derechos y completar los avisos de la distribución comercial — comprobar la licencia de los datos exactos de FreeSurfer/TemplateFlow, Allen y PAM50, y el alcance de los términos HCP en las mallas derivadas; incluir el aviso y texto de FreeSurfer exigidos por la parte B; revisar las licencias y atribuciones de los GLB que mezclan fuentes (corteza con Liu, tronco, médula y esquemas dependientes), y revisar los extractos de `evidence/` que se distribuirían. Documentar la licencia resultante por archivo y conseguir permiso o sustituir los materiales cuando las condiciones sean incompatibles (fuentes: `viewer3d/public/CREDITS.md`, `docs/asset-sources.md`, `evidence/README.md`).
+
 ### Feature
 - [ ] X-F-01 · Validación clínica y evaluación con casos reales — las reglas, los priors y la calibración son sintéticos y están «PENDIENTE de validación» (`docs/medical-review.md`, `docs/05-production-plan.md` §4).
 - [ ] X-F-02 · Trabajo regulatorio antes de cualquier uso clínico (`docs/05-production-plan.md` §4).

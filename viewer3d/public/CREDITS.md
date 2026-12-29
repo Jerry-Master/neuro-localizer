@@ -29,9 +29,10 @@ PROTOTIPO — NO APTO PARA USO CLÍNICO. Atlas promedio poblacional; no represen
   y compresión meshopt; etiquetas renombradas a IDs neurospot (mapeo en `docs/atlas-registry-draft.json`, `sources[atlas=liu_2023_arterial_territories]`).
 
 ## Vasos (assets/vessels.high.glb y assets/vessels.low.glb)
-- **BodyParts3D 4.0**, © The Database Center for Life Science (DBCLS), CC BY-SA 2.1 Japan según las cabeceras de los OBJ (CC BY 4.0 según el aviso actual de NBDC)
-  (https://creativecommons.org/licenses/by-sa/2.1/jp/). https://lifesciencedb.jp/bp3d/ ·
-  https://dbarchive.biosciencedbc.jp/data/bodyparts3d/
+- **BodyParts3D 4.0** © The Database Center for Life Science (DBCLS), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  El [aviso oficial de LSDB Archive](https://dbarchive.biosciencedbc.jp/update_histories/180) confirma que esta es la licencia vigente
+  de sus descargas y que las cabeceras CC BY-SA 2.1 Japan de algunos OBJ están desactualizadas.
+  Fuente: https://dbarchive.biosciencedbc.jp/data/bodyparts3d/
 - Modificaciones: selección de elementos arteriales por concepto FMA, reflejo izq./der. donde BP3D solo publica un
   lado, alineación afín (ICP) de los hemisferios BP3D a la pial de fsaverage, segundo afín contra las etiquetas del
   Allen Human Reference Atlas 3D 2020 (ver «Tronco») mezclado por vértice según la profundidad, ejes a Y-up, etiquetas -> `_REGION` con
