@@ -44,6 +44,19 @@ test('tutorial: empieza en el primer paso y el dedo marca el signo', async ({ pa
   await shot(page, 'tut-02-marcar')
 })
 
+test('tutorial: la invitación a probar aparece solo en el primer paso interactivo', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await startAt(page, 'rotate')
+  await openApp(page)
+  await page.getByRole('button', { name: 'Seguir', exact: true }).tap()
+  await played(page, 'rotate')
+  await expect(page.getByText('Ahora puedes probarlo tú.')).toBeVisible()
+  await next(page).tap()
+  await played(page, 'layers')
+  await expect(page.getByText('Ahora puedes probarlo tú.')).toHaveCount(0)
+  await expect(page.locator('.nl-tut-block')).toHaveClass(/is-open/)
+})
+
 test('tutorial: el deslizador separa las estructuras', async ({ page }) => {
   await startAt(page, 'explode')
   await openApp(page)
@@ -70,7 +83,7 @@ test('tutorial: todos los pasos, y al salir la exploración sigue como estaba', 
     await expect(async () => { await next(page).tap(); await expect(page.locator(`[data-tutorial="${id}"]`)).toHaveCount(0, { timeout: 1500 }) }).toPass({ timeout: 15_000 })
   }
   await expect(tour(page)).toHaveCount(0)
-  await expect(page.locator('[data-tut="note"]')).toContainText('Tu exploración sigue como la dejaste')
+  await expect(page.locator('[data-tut="note"]')).toContainText('Tu exploración sigue tal como la dejaste')
   await expect(sectionToggle(page, 'motor')).toHaveAttribute('aria-expanded', 'true')
   await expect(page.locator('[data-ptr="/motor/groups/elbow_flexion/{S}"] .nl-side').first().locator('.nl-seg-btn.is-on')).toHaveText('4')
   await expect(progress(page).first()).toContainText('1 hallazgo alterado')

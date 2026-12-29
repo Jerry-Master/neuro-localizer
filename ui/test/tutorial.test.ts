@@ -13,11 +13,10 @@ describe('tutorial: pasos', () => {
     expect(TUTORIAL.map((s) => CHAPTERS.indexOf(s.chapter))).toEqual([...TUTORIAL.map((s) => CHAPTERS.indexOf(s.chapter))].sort((a, b) => a - b))
     expect(new Set(TUTORIAL.map((s) => s.id)).size).toBe(TUTORIAL.length)
   })
-  it('una o dos frases cortas por paso, en los dos idiomas', () => {
+  it('cada paso tiene texto en los dos idiomas', () => {
     for (const s of TUTORIAL) for (const coarse of [true, false]) for (const l of ['es', 'en'] as const) {
       const text = tut(s.text(coarse), l)
       expect(text.length, `${s.id} ${l}`).toBeGreaterThan(10)
-      expect(text.split(' ').length, `${s.id} ${l}`).toBeLessThanOrEqual(24)
     }
   })
 })

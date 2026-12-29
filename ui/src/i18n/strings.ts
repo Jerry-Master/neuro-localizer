@@ -105,7 +105,6 @@ export const STRINGS = {
   'final.title': e('Comprobar antes de localizar', 'Check before localizing'),
   'final.recorded': e('Anotado', 'Recorded'),
   'final.omitted': e('No explorado (no se tiene en cuenta)', 'Not examined (not taken into account)'),
-  'final.omittedNone': e('Todos los sistemas tienen algún hallazgo anotado.', 'All systems have at least one finding recorded.'),
   'final.warnings': e('Revisa', 'Check'),
   'final.blocked': e('Antes de localizar, resuelve:', 'Before localizing, resolve:'),
   'final.go': e('Localizar', 'Localize'),
