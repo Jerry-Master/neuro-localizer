@@ -70,7 +70,7 @@ test('tutorial: todos los pasos, y al salir la exploración sigue como estaba', 
     await expect(async () => { await next(page).tap(); await expect(page.locator(`[data-tutorial="${id}"]`)).toHaveCount(0, { timeout: 1500 }) }).toPass({ timeout: 15_000 })
   }
   await expect(tour(page)).toHaveCount(0)
-  await expect(page.locator('[data-tut="note"]')).toContainText('Tu exploración sigue como la dejaste')
+  await expect(page.locator('[data-tut="note"]')).toContainText('Tu exploración sigue tal como la dejaste')
   await expect(sectionToggle(page, 'motor')).toHaveAttribute('aria-expanded', 'true')
   await expect(page.locator('[data-ptr="/motor/groups/elbow_flexion/{S}"] .nl-side').first().locator('.nl-seg-btn.is-on')).toHaveText('4')
   await expect(progress(page).first()).toContainText('1 hallazgo alterado')

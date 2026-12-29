@@ -52,13 +52,13 @@ export function FinalCheck({ problems, confirmDefaults, setConfirmDefaults, date
             <span>{ux('final.confirmDefaults', l)}</span>
           </label>
           <p className="nl-small nl-muted">{untouched.map((s) => s.title[l]).join(' · ')}</p>
-          <p className="nl-small nl-muted">{ux('final.confirmDefaultsHelp', l)}{dates > 1 && ` ${evo('confirmAll', l)}`}</p>
+          {dates > 1 && <p className="nl-small nl-muted">{evo('confirmAll', l)}</p>}
         </div>
       )}
-      <h3 className="nl-group-title">{t('final.omitted')}</h3>
-      {per.some((x) => x.n === 0)
-        ? <ul className="nl-final-list nl-omitted">{per.filter((x) => x.n === 0).map(({ s }) => <li key={s.id}><CircleDashed size={16} aria-hidden="true" />{s.title[l]}</li>)}</ul>
-        : <p className="nl-muted">{t('final.omittedNone')}</p>}
+      {per.some((x) => x.n === 0) && <>
+        <h3 className="nl-group-title">{t('final.omitted')}</h3>
+        <ul className="nl-final-list nl-omitted">{per.filter((x) => x.n === 0).map(({ s }) => <li key={s.id}><CircleDashed size={16} aria-hidden="true" />{s.title[l]}</li>)}</ul>
+      </>}
     </div>
   )
 }
