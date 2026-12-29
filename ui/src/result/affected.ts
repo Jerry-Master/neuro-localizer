@@ -1,7 +1,7 @@
 // «Afectado» and «Respetado» of the main hypothesis (UI-F-17): the regions the engine already highlights, in clinical words.
 import type { Locale } from '../catalog/types'
 import { fullName, type Reg } from './caption'
-import { viewerPayload } from './highlight'
+import { expandSpan, viewerPayload } from './highlight'
 import { headlineAlternatives, isTied } from './present'
 
 const e = (es: string, en: string) => ({ es, en })
@@ -46,12 +46,14 @@ export interface Affected { affected: string[]; spared: string[]; /** the engine
 
 function lines(items: { atlas_id: string; from?: string; to?: string }[], reg: Reg | null, l: Locale): string[] {
   const groups = new Map<string, Group>()
-  for (const r of items) {
+  for (const item of items) {
+    const ids = item.from && item.to ? expandSpan(item) : [item.atlas_id]
+    if (!ids.length) continue
+    const r = { atlas_id: ids[0] }
     const seg = r.atlas_id.split('.')
-    const span = seg[0] === 'sc' && !!r.from && !!r.to
-    const key = seg[0] === 'sc' ? seg[span ? 2 : 3] ?? seg[1] : seg[seg.length - 1]
+    const key = seg[0] === 'sc' ? seg[3] ?? seg[1] : seg[seg.length - 1]
     const side = seg.slice(1, 3).find((x) => x === 'l' || x === 'r') ?? ''
-    const lv = span ? [LEVELS.indexOf(r.from!), LEVELS.indexOf(r.to!)] : seg[0] === 'sc' ? [LEVELS.indexOf(seg[1])] : []
+    const lv = seg[0] === 'sc' ? ids.map(id => LEVELS.indexOf(id.split('.')[1])) : []
     const words = ['sc', 'bs', 'ctx'].includes(seg[0]) ? WORDS[key] : undefined
     const name = words ? words[l] : !reg ? null : l === 'en' ? englishName(reg, r.atlas_id) : fullName(reg, r.atlas_id)?.replace(/ (izquierd[oa]|derech[oa])$| \(lado (izquierdo|derecho)\)$/, '')
     if (!name) continue
@@ -61,8 +63,13 @@ function lines(items: { atlas_id: string; from?: string; to?: string }[], reg: R
   }
   // A structure listed once in the midline and again per side («cola de caballo») is one line.
   return [...groups.values()].map((g) => {
-    const a = Math.min(...g.lv), b = Math.max(...g.lv)
-    const lv = g.lv.length ? ` ${LEVELS[a].toUpperCase()}${b > a ? `–${LEVELS[b].toUpperCase()}` : ''}` : ''
+    const runs: number[][] = []
+    for (const i of [...new Set(g.lv)].sort((a, b) => a - b)) {
+      const last = runs[runs.length - 1]
+      if (last && last[1] + 1 === i) last[1] = i
+      else runs.push([i, i])
+    }
+    const lv = runs.length ? ' ' + runs.map(([a, b]) => a === b ? LEVELS[a] : `${LEVELS[a]}–${LEVELS[b]}`).join(', ').toUpperCase() : ''
     const [head, tail] = g.name.split(' — ')
     const s = g.sides.size > 1 ? (l === 'es' ? ', ambos lados' : ', both sides') : g.sides.size ? (l === 'es' ? `, lado ${g.sides.has('l') ? 'izquierdo' : 'derecho'}` : `, ${g.sides.has('l') ? 'left' : 'right'} side`) : ''
     return `${head}${lv}${s}${tail ? ` — ${tail}` : ''}`

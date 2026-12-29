@@ -75,9 +75,8 @@ export function evidencePhrases(h: any, exam: any, l: Locale): Evidence[] {
     const weakAt = (k: string) => at(exam, `/cranial_nerves/VII/${k}/${s}`) === 'weak'
     // explained because it is normal (a spared forehead), or only the eyelids: say the finding itself, never a palsy nobody recorded
     if (!weakAt('lower_face') && !weakAt('forehead')) { f.forEach((p) => push(findingText(p, at(exam, p), l), [p])); continue }
-    const vii = exam?.cranial_nerves?.VII, brow = vii?.forehead?.[s], other = s === 'R' ? 'L' : 'R'
+    const vii = exam?.cranial_nerves?.VII, brow = vii?.forehead?.[s]
     if (vii?.lower_face?.[s] === 'weak' && brow === 'normal') push(es ? `Parálisis facial ${word(s, 'f', l)} con la frente respetada` : `${s === 'R' ? 'Right' : 'Left'} facial palsy sparing the forehead`, f)
-    else if (vii?.lower_face?.[other] === 'weak' && left.has(`/cranial_nerves/VII/lower_face/${other}`)) f.forEach((p) => push(findingText(p, at(exam, p), l), [p]))
     else push(es ? `Parálisis facial ${word(s, 'f', l)}` : `${s === 'R' ? 'Right' : 'Left'} facial palsy`, f)
   }
 
