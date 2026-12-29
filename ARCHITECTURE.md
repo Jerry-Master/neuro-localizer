@@ -37,7 +37,8 @@ formulario ─► ui/src/catalog (catalog.ts: campos, opciones, preajustes) ─�
 | Archivo | Papel |
 |---|---|
 | `index.ts` | API pública (`localize`, `localizeSeries`, tablas). Lo que importan la UI y los tests. |
-| `engine.ts` | Intérprete completo y **único sitio de las versiones** (`RULESET_VERSION`, `ENGINE_VERSION`, `SCHEMA_VERSION`). `localize()` es largo: busca la etapa por sus comentarios `// ---- …` (localize, rank, multifocal, reasoning chain, hypotheses + highlight, warnings, suggested exams, certainty ladder, headline). |
+| `engine.ts` | `localize()`: encadena las etapas de `engine/` y monta la salida. **Único sitio de las versiones** (`RULESET_VERSION`, `ENGINE_VERSION`, `SCHEMA_VERSION`). |
+| `engine/` | Una etapa por archivo, en orden: `derive.ts` (quita valores por defecto, normaliza, signos derivados), `score.ts` (puntúa cada regla × lado: explica, contradice, discriminadores, giros), `rank.ts` (clave, softmax contra lo no modelado, topes, gruesas, multifocal, tope temporal), `reasoning.ts` (cadena), `hypotheses.ts` (hipótesis y resaltado 3D), `status.ts` (avisos y estado: empate, disputada, «no lo sé»), `suggest.ts` (qué explorar, DISCRIMINATE), `ladder.ts` (escalera de certeza), `headline.ts` (titular). Comunes: `eval.ts` (`evalCond`, globs, tramo medular), `text.ts` (parámetros y etiquetas). |
 | `dsl.ts` | Tipos de regla (`Cond`, `LocRule`, `HypTemplate`, `DeriveRule`) y ayudas `fn`, `sign`. |
 | `rules.ts` | Reúne todas las reglas: `DERIVE`, `LOCALIZE`, `RANK_RULE`… Las reglas viven en `rules.ts`, `rules-pns.ts`, `rules-syndromes.ts`, `rules-central.ts`, `rules-cognition.ts`, `rules-b03.ts`, `rules-coarse.ts` (red de seguridad gruesa), `signs.ts` (signos con nombre) y las familias generadas de tablas: `families/pn.ts`, `families/cn.ts`, `data/roots.ts`. |
 | `predicates.ts` | Predicados con nombre que usan las reglas (`PREDICATES`, al final del archivo). |

@@ -6,5 +6,5 @@ Mapa y recetas: `../ARCHITECTURE.md` (sección «Motor»). Reglas generales: `..
 - Un test suelto: `node --test test/<nombre>.test.ts`. Con barridos: `NEUROLOC_FULL=1 node --test test/battery.test.ts`.
 - `src/` no importa nada de Node (corre en el navegador); solo `src/cli.ts` y `scripts/` pueden.
 - Versiones solo en `src/engine.ts`. Regla nueva o cambiada: regla + `evidence/rules/<ID>.json` + `src/rule-history.ts` + changelog (`../docs/versioning.md`).
-- `engine.ts` y `predicates.ts` son largos: busca por el comentario de etapa (`// ---- rank`, `// ---- warnings`…) o por el nombre del predicado en vez de leerlos enteros.
+- `localize()` está partido en etapas (`src/engine/`, una por archivo; ver `../ARCHITECTURE.md`). El orden de los avisos es parte de la salida: no cambies el orden de las etapas ni de los `warn(...)`. `predicates.ts` es largo: busca el predicado por su nombre.
 - Generados: `src/data/leaves.ts` (`node test/gen-leaves.ts`), `fixtures/golden.json` (`npm run regen-expected`). No se editan a mano.
