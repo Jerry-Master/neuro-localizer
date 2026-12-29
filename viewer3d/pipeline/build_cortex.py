@@ -31,6 +31,22 @@ def hemi(den, h, atlas=None):
     reg[fef(pos, h) & (reg == idx[f"ctx.{lat}.caudalmiddlefrontal"])] = len(regions); regions.append(f"ctx.{lat}.grp_fef")
     nrm = normals(pos, tri)
     attrs = {"_REGION": (reg, regions)}
+    # Bandas esquemáticas según las notas ctx.*.(pre|post)central.* del registro.
+    # Fracciones ilustrativas, no límites funcionales medidos. Conservar _REGION
+    # para poder seleccionar el giro entero y sus territorios de forma independiente.
+    bands = reg.copy()
+    labels = regions.copy()
+    for gyrus in ("precentral", "postcentral"):
+        parent = f"ctx.{lat}.{gyrus}"
+        mask = reg == idx[parent]
+        x, _, z = pos[mask].T
+        height = (z - z.min()) / np.ptp(z)
+        lateral = np.abs(x) / np.abs(x).max()
+        part = np.select([height < 1/3, (height < 2/3) | (lateral > .55), lateral > .35], [0, 1, 2], default=3)
+        assert set(part) == {0, 1, 2, 3}
+        bands[mask] = len(labels) + part
+        labels.extend(f"{parent}.{name}" for name in ("face", "hand", "trunk", "leg"))
+    attrs["_BAND"] = (bands, labels)
     if atlas is not None:
         import terr_lib
         k = terr_lib.surface_labels(pos, nrm, lat, atlas)

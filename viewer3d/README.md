@@ -29,3 +29,9 @@ Eventos: `onResolved(entries)`, `onRegionSelected({id,label,territory,territoryL
 Etiquetas: `label_short` del registro si existe (≤ 14 car. + lado), si no `name_es` sin paréntesis; nunca el ID. Sin `lesion_type` → color único `--nl-lesion-default` y sin leyenda de tipos.
 Rendimiento: `frameloop="demand"`, DPR adaptativo (`PerformanceMonitor` + `AdaptiveDpr`, baja durante el gesto), etiquetas movidas por escritura directa al DOM (sin re-render de React por frame).
 Pipeline de assets (reproducible desde los atlas originales): `pipeline/README.md` y `../docs/viewer3d-pipeline.md`. Créditos: `public/CREDITS.md`.
+
+## Comprobación geométrica
+
+Desde `viewer3d/`, ejecuta `npm run assets:audit`. El programa decodifica los GLB publicados, aplica las matrices de mundo y compara identificadores, medias de vértices y cajas por nivel. Verifica las etiquetas de hemimédula por vértice, los 30 niveles medulares y su orden bilateral. El límite de 40 mm detecta cajas anómalas como la antigua mezcla de C1 y S3–S5. Las diferencias de centroide dependen del muestreo y las cajas pueden solaparse en una curva. Estas métricas sirven para detectar regresiones geométricas y requieren interpretación anatómica.
+
+Para regenerar estas capas con los atlas locales y el entorno de Python preparado según [el pipeline](pipeline/README.md), usa `bash pipeline/build_all.sh --raw ../atlas --skip-fetch --only cortex,spinal`. El LOD bajo recupera del alto cada segmento medular que desaparece durante el diezmado. El atributo secundario `_BAND` conserva la parcelación Desikan original en `_REGION`. Las bandas de cara, mano y brazo, tronco y pierna son esquemas definidos por las notas de `docs/atlas-registry-draft.json`. Se asignan por altura y distancia a la línea media con umbrales ilustrativos.

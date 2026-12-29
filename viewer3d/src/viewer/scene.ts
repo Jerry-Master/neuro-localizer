@@ -100,3 +100,51 @@ export function filteredIndex(m: RegionMesh, keep: (vertex: number) => boolean):
 /** Lee una variable CSS (tokens --nl-*) del documento. */
 export const cssVar = (name: string, fallback: string) =>
   (typeof document !== 'undefined' && getComputedStyle(document.documentElement).getPropertyValue(name).trim()) || fallback
+
+/** Trace elongated limb nerves along the centres of successive transverse bins.
+ * Roots and plexus groups branch, so they keep their separate station markers. */
+export function nerveTrace(meshes: RegionMesh[], ids: string[]) {
+  if (!ids.length || !ids.every(id => /^pns\.[^.]+\.[lr]\.(?!root_|.*_cord|.*_trunk)/.test(id))) return []
+  const bins = new Map<number, {sum:THREE.Vector3; count:number}>()
+  const p = new THREE.Vector3()
+  for (const m of meshes) {
+    if (m.layer !== 'pns' || m.kind !== 'region') continue
+    const st = m.sets[0], pos = m.mesh.geometry.getAttribute('position')
+    const keep = st.regions.map(id => ids.includes(id))
+    m.mesh.updateWorldMatrix(true,false)
+    for (let i=0; i<pos.count; i++) {
+      if (!keep[st.attr.getX(i)]) continue
+      p.fromBufferAttribute(pos,i).applyMatrix4(m.mesh.matrixWorld)
+      const k = Math.floor(p.y/12)
+      const bin = bins.get(k) ?? {sum:new THREE.Vector3(), count:0}
+      bin.sum.add(p); bin.count++; bins.set(k,bin)
+    }
+  }
+  return [...bins.values()].map(b => b.sum.divideScalar(b.count)).sort((a,b) => b.y-a.y)
+}
+
+/** Prefer a short unobstructed view from the affected side. Bounding boxes are
+ * a cheap proxy for occlusion, evaluated only when framing internal targets. */
+export function clearView(meshes: RegionMesh[], ids: string[], center: THREE.Vector3, initial: THREE.Vector3) {
+  const targets = new Set(ids)
+  const obstacles: THREE.Box3[] = []
+  for (const m of meshes) {
+    if (!m.mesh.visible || !['deep','brainstem','territories'].includes(m.layer)) continue
+    m.mesh.updateWorldMatrix(true,false)
+    for (const [id,st] of m.stats) {
+      if (targets.has(id)) continue
+      const box = st.box.clone().applyMatrix4(m.mesh.matrixWorld)
+      if (!box.containsPoint(center) && box.distanceToPoint(center)<65) obstacles.push(box)
+    }
+  }
+  const ray = new THREE.Ray(center)
+  let best = initial, score = Infinity
+  for (const angle of [0,.38,-.38,.75,-.75]) {
+    const dir = initial.clone().applyAxisAngle(new THREE.Vector3(0,1,0),angle)
+    if (initial.x*dir.x < 0) continue
+    ray.direction.copy(dir)
+    const cost = Math.abs(angle) + obstacles.reduce((n,box) => n + Number(ray.intersectsBox(box)),0)
+    if (cost < score) { best = dir; score = cost }
+  }
+  return best
+}

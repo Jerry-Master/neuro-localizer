@@ -251,7 +251,7 @@ def build(budget, cmap, k_slice):
             if hemi in have or hemi not in known: continue
             keep = ff[np.sign(vv[ff].mean(1)[:, 0]) == side]
             if len(keep) == 0: continue
-            B.add(cmap(vv), keep, hemi); have.add(hemi); rep.append((f"{hemi} (superficie)", len(keep)))
+            B.add(cmap(vv), keep, hemi, extra={"_HEMI": hemi}); have.add(hemi); rep.append((f"{hemi} (superficie)", len(keep)))
     if dropped: rep.append((f"descartados por levels_valid: {len(dropped)} IDs", 0))
     return B, rep
 
@@ -269,12 +269,30 @@ if __name__ == "__main__":
             B, rep = build(budget, cmap, k); n = B.tri_count() - B.schem
             if n <= cap: break
             k *= 0.95 * cap / n
+        # Cada pieza es un segmento independiente. Si el diezmado previo al corte
+        # lo borra por completo, recuperarlo del otro LOD, sin interpolar anatomía.
+        if lod == "high":
+            high = B
+        else:
+            missing = set(high.regions) - set(B.regions)
+            offset = restored = 0
+            for vertices, faces, labels in zip(high.P, high.F, high.R):
+                rid = high.regions[labels[0]]
+                if rid in missing:
+                    assert np.all(labels == labels[0])
+                    hemi = rid.rsplit(".", 1)[0] + ".hemicord"
+                    B.add(vertices, faces.astype(np.int64) - offset, rid, extra={"_HEMI": hemi})
+                    restored += len(faces)
+                offset += len(vertices)
+            assert not missing.difference(B.regions)
+            n += restored
+            print("Segmentos recuperados del LOD alto fuera del presupuesto base:", len(missing), "triángulos:", restored)
         P, N, R, F = B.arrays()
         write_glb(OUT / f"spinal.{lod}.raw.glb", "spinal", P, N, R, F, B.regions, "spinal", SRC, [0.9, 0.86, 0.78, 1],
                   sets=B.extra_sets(), contexts=B.context_arrays())
         print(lod, "tris:", n, "(regiones", len(F) - B.schem, "+ exterior", n - len(F) + B.schem, ") + esquemas", B.schem,
               "regions:", len(B.regions), "+ hemicord:", len(B.sets["_HEMI"]["regions"]), "k_slice=%.2f" % k)
-        assert n <= cap
+        assert n <= cap + (restored if lod == "low" else 0)
         if lod == "high":
             for kk, m in rep: print(f"   {m:6d}  {kk}")
             print("bbox three:", P.min(0).round(1), P.max(0).round(1))

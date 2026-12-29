@@ -150,6 +150,7 @@ def write_glb(path, name, P, N, R, F, regions, layer, source, color, sets=None, 
     p = add(P, 34962, 5126, "VEC3", True); n = add(N, 34962, 5126, "VEC3"); r = add(R, 34962, 5123, "SCALAR")
     attrs = {"POSITION": p, "NORMAL": n, "_REGION": r}; ex = {"regions": regions, "layer": layer}
     for an, (arr, ids) in (sets or {}).items():
+        if len(arr) != len(P): raise ValueError(f"{an}: {len(arr)} etiquetas para {len(P)} vértices")
         attrs[an] = add(arr.astype(np.uint16), 34962, 5123, "SCALAR"); ex.setdefault("region_sets", {})[an.lower()] = ids
     i = add(F.reshape(-1), 34963, 5125, "SCALAR")
     meshes = [{"name": name, "primitives": [{"attributes": attrs, "indices": i, "material": 0}], "extras": ex}]

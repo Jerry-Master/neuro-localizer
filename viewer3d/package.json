@@ -10,6 +10,7 @@
     "assets": "bash pipeline/build_all.sh",
     "shots": "node pipeline/screenshots.mjs",
     "perf": "node pipeline/perf.mjs",
+    "assets:audit": "node pipeline/audit.mjs",
     "assets:verify": "python3 pipeline/verify.py raw && python3 pipeline/verify.py outputs"
   },
   "dependencies": {

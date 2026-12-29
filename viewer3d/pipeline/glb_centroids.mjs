@@ -17,6 +17,15 @@ for (const f of process.argv.slice(3)) {
       const pos = prim.getAttribute('POSITION'); const sets = []
       if (ex.regions && prim.getAttribute('_REGION')) sets.push([prim.getAttribute('_REGION'), ex.regions])
       for (const [nm, ids] of Object.entries(ex.region_sets ?? {})) { const a = prim.getAttribute(nm.toUpperCase()) ?? prim.getAttribute(nm); if (a) sets.push([a, ids]) }
+      const hemi = prim.getAttribute('_HEMI'), region = prim.getAttribute('_REGION')
+      if (hemi && region) {
+        if (hemi.getCount() !== pos.getCount()) throw Error(f + ': incomplete _HEMI')
+        for (let i=0; i<pos.getCount(); i++) {
+          const id = ex.regions[region.getScalar(i)]
+          const wanted = id.split('.').slice(0,3).join('.') + '.hemicord'
+          if (ex.region_sets._hemi[hemi.getScalar(i)] !== wanted) throw Error(f + ': wrong _HEMI for ' + id)
+        }
+      }
       for (const [reg, ids] of sets) {
         const acc = {}
         for (let i = 0; i < pos.getCount(); i++) {

@@ -90,3 +90,6 @@ three.js (MIT), @react-three/fiber y drei (MIT), React (MIT), glTF-Transform (MI
 - **Esquema neurospot, no anatómico**: raíces C5–T1 y L1–S5 que salen de los segmentos de `spinal.high.glb`, cola de caballo
   (porción intratecal bajo el cono), plexos braquial y lumbosacro, nervios de los miembros sobre proporciones corporales estándar
   con sub-regiones de atrapamiento, y una silueta translúcida de contexto. Sin fuente externa. Pipeline: `viewer3d/pipeline/build_pns.py`.
+
+## Superposiciones del visor
+- Las bandas somatotópicas de los giros precentral y poscentral son subdivisiones esquemáticas de neurospot sobre fsaverage y Desikan-Killiany. Los límites son aproximados. Se conservan las etiquetas de los giros de origen.

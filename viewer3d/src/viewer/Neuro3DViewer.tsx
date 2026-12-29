@@ -6,7 +6,7 @@ import * as THREE from 'three'
 import { LAYERS, layerDefaults, LOADING_TEXT, loadingState, type LayerDef } from './layers'
 import { Registry, type RegistryJson } from './registry'
 import { lesionColor, ROLE_MIX, SYS_COLORS, TERRITORY_COLOR, TERRITORY_MIX, territoryTint } from './styles'
-import { assemble, basePosition, dropIsolate, computeStats, cssVar, filteredIndex, fullIndex, makeRegionMaterial, type RegionMesh, type RegionSet } from './scene'
+import { clearView, nerveTrace, assemble, basePosition, dropIsolate, computeStats, cssVar, filteredIndex, fullIndex, makeRegionMaterial, type RegionMesh, type RegionSet } from './scene'
 import type { ClipState, ContextMode, HighlightPayload, LayerUiState, LesionType, Neuro3DViewerHandle, ResolvedEntry, Role, ViewName } from './types'
 import { explodeGroup, FIXED_GROUPS, functionalUnit, pathStationLabel, pathStations } from './anatomy'
 import { assetUrl } from './assetUrl'
@@ -427,7 +427,7 @@ function Rig(props: {
       const dir = (spinal ? new THREE.Vector3(0.8 * sx, 0.15, 0.6) : new THREE.Vector3(sx, 0.1, 0)).normalize()
       if (isLesion) { setHiddenHemi(null); onView(null) }
       const r = Math.max(s.radius * 1.4, spinal ? 26 : 60)   // #71 review: 60 keeps the cerebellum and the whole brainstem in view (Horner)
-      const p = c.clone().addScaledVector(dir, fitDist(r))
+      const p = c.clone().addScaledVector(spinal ? dir : clearView(meshes, ids, c, dir), fitDist(r))
       controls.current?.setLookAt(p.x, p.y, p.z, c.x, c.y, c.z, animate)
       return
     }
@@ -461,6 +461,7 @@ function Rig(props: {
       const head = headSphere()
       if (head.radius > 0 && c.distanceTo(head.center) < head.radius) d = Math.max(d, head.radius * 1.15 + c.distanceTo(head.center) * 0.5)
     }
+    if (!n && !pnsOnly) dir = clearView(meshes, ids, c, dir)
     const p = t.clone().addScaledVector(dir, d)
     controls.current?.setLookAt(p.x, p.y, p.z, t.x, t.y, t.z, animate)
   }, [boundsOfIds, home, fitDist, headSphere, setHiddenHemi, onView, lesionSide, meshes])
@@ -530,7 +531,7 @@ function Rig(props: {
     if (lesionKey) framedLesion.current = true
     focusLesion(!first.current && anim()); first.current = false
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [payloadKey, lesionKey, homeKey])
+  }, [payloadKey, lesionKey, homeKey, size.width, size.height])
 
   // Mayús + arrastrar = desplazar
   useEffect(() => {
@@ -639,6 +640,8 @@ function centerOf(meshes: RegionMesh[], ids: string[]): THREE.Vector3 | null {
  *  del tronco), orientados para que la línea sea continua (descendente o ascendente). */
 export function pathPoints(meshes: RegionMesh[], ids: string[]): { points: THREE.Vector3[]; stations: { key: string; ids: string[]; at: THREE.Vector3 }[] } {
   const sts = pathStations(ids).map(st => {
+    const trace = nerveTrace(meshes, st.ids)
+    if (trace.length > 1) return { key: st.key, ids: st.ids, pts: trace }
     if (!st.series) { const c = centerOf(meshes, st.ids); return c ? { key: st.key, ids: st.ids, pts: [c] } : null }
     const byLevel = new Map<string, string[]>()
     for (const id of st.ids) { const lv = id.split('.')[1]; byLevel.set(lv, [...(byLevel.get(lv) ?? []), id]) }
